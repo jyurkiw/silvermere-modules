@@ -1,0 +1,20 @@
+//! Every pack's tests, as modules of one test binary: each pack keeps its tests in its own
+//! `tests/` folder, and a new test file goes in the list below.
+//!
+//! The tests use silvermere-lua's fixture worlds under the names its engine tests give
+//! them (`crate::casting`, `crate::combat_flow`), so a test moves between the two
+//! repositories unchanged.
+
+mod support;
+
+use silvermere_testkit::fixtures::casting;
+use silvermere_testkit::fixtures::combat as combat_flow;
+
+#[path = "../armsman/tests/engine.rs"]
+mod armsman_engine;
+#[path = "../armsman-weapons/tests/definitions.rs"]
+mod armsman_weapons_definitions;
+#[path = "../war-mage/tests/definitions.rs"]
+mod war_mage_definitions;
+#[path = "../war-mage/tests/engine.rs"]
+mod war_mage_engine;

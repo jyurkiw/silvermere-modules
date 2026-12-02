@@ -1,0 +1,21 @@
+# Every pack's tests against silvermere-lua's engine (see Cargo.toml for the commit).
+# rustup installs the toolchain rust-toolchain.toml names on the first cargo call.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --locked

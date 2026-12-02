@@ -1,6 +1,6 @@
 # silvermere-modules
 
-Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the MajorMUD server: new classes, items and the rules that go with them. They need silvermere's Lua scripting, from [jyurkiw/silvermere-lua](https://github.com/jyurkiw/silvermere-lua).
+Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the MajorMUD server: new classes, items and the rules that go with them. They need silvermere's Lua scripting, from [jyurkiw/silvermere-lua](https://github.com/jyurkiw/silvermere-lua): its `main` or later, which has the `cast` and `swing` hooks the packs use.
 
 | Pack | What it adds |
 |---|---|
@@ -21,9 +21,26 @@ silvermere scripts install jyurkiw/silvermere-modules:war-mage
 
 Until then, copy a pack's `.lua` files into the server's `scripts/` folder, set `scripts.enabled = true` in `silvermere.toml`, and run `silvermere scripts check`.
 
-## Status
+## Testing
 
-These packs need silvermere-lua's `main`, which has the `cast` and `swing` hooks they use. Each pack's `tests/` folder holds its tests, written against silvermere-lua's own test fixtures (the combat and casting worlds). They don't build here yet: that needs a test crate that depends on silvermere-lua, with those fixtures shared.
+Each pack keeps its tests in its own `tests/` folder. They run against silvermere-lua's engine and the fixture worlds its own tests use (`silvermere-testkit::fixtures`), as one test binary listed in `tests/packs.rs`:
+
+```bash
+cargo test
+```
+
+`Cargo.toml` pins silvermere-lua's crates to a branch of its repository, and `Cargo.lock` to a commit; `cargo update` moves to the branch's newest. To test against a local checkout of silvermere-lua instead, add this to `.cargo/config.toml` (not committed):
+
+```toml
+[patch."https://github.com/jyurkiw/silvermere-lua"]
+silvermere-engine = { path = "../silvermere-lua/crates/silvermere-engine" }
+silvermere-rules = { path = "../silvermere-lua/crates/silvermere-rules" }
+silvermere-script = { path = "../silvermere-lua/crates/silvermere-script" }
+silvermere-testkit = { path = "../silvermere-lua/crates/silvermere-testkit" }
+silvermere-types = { path = "../silvermere-lua/crates/silvermere-types" }
+```
+
+A new test file goes in the list in `tests/packs.rs`. The tests need no stock game files: the fixtures are records built in code.
 
 ## Layout
 
