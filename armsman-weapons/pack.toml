@@ -1,0 +1,4 @@
+name = "armsman-weapons"
+version = "0.1.0"
+description = "Throwing weapons, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the shops that sell them"
+requires = ">=1"
