@@ -12,11 +12,11 @@ Each pack's design notes are in its `design/` folder.
 
 ## Installing
 
-Once `smm`, the Silvermere Module Manager, is built (see silvermere-lua's `design/script-packs.md`):
+Once silvermere can install packs (see silvermere-lua's `design/script-packs.md`):
 
 ```bash
-smm install jyurkiw/silvermere-modules:armsman
-smm install jyurkiw/silvermere-modules:war-mage
+silvermere scripts install jyurkiw/silvermere-modules:armsman
+silvermere scripts install jyurkiw/silvermere-modules:war-mage
 ```
 
 Until then, copy a pack's `.lua` files into the server's `scripts/` folder, set `scripts.enabled = true` in `silvermere.toml`, and run `silvermere scripts check`.
