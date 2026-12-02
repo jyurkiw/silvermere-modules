@@ -1,0 +1,27 @@
+# The packs' tests: one test binary that runs every pack's tests/ against silvermere-lua's
+# engine and its shared fixture worlds (silvermere-testkit::fixtures). Not a pack and not
+# published; `cargo test` at the repository root runs it.
+[package]
+name = "silvermere-modules-tests"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+publish = false
+
+# silvermere-lua's crates, from one commit of its repository. To test against a local
+# checkout instead, see README "Testing".
+[dev-dependencies]
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+
+[lib]
+path = "tests/lib.rs"
+test = false
+doctest = false
+
+[[test]]
+name = "packs"
+path = "tests/packs.rs"
