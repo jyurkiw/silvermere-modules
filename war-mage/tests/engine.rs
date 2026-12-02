@@ -40,6 +40,7 @@ fn setup() -> World {
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: vec![("classes/war_mage.lua".into(), WAR_MAGE.into())],
         memory: 16 * 1024 * 1024,
+        budgets: Default::default(),
         lock: IdLock::parse("class war_mage = 16\n").unwrap(),
     }));
     lua::start(&mut w).expect("the War Mage script starts");
@@ -70,6 +71,7 @@ fn a_spellstrike_casts_first_then_swings_with_the_rest() {
             ),
         ],
         memory: 16 * 1024 * 1024,
+        budgets: Default::default(),
         lock: IdLock::parse("class war_mage = 16\n").unwrap(),
     }));
     lua::start(&mut w).unwrap();

@@ -64,6 +64,7 @@ fn setup() -> World {
             ("zz_probe.lua".into(), PROBE.into()),
         ],
         memory: 16 * 1024 * 1024,
+        budgets: Default::default(),
         lock: IdLock::parse(
             "class armsman = 21\nitem throwing_knife = 9000\nitem mjolnir = 9001\n\
              item incineration_gavel = 9002\n",
