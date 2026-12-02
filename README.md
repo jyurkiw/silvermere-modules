@@ -23,7 +23,7 @@ Until then, copy a pack's `.lua` files into the server's `scripts/` folder, set 
 
 ## Status
 
-These packs need silvermere-lua's `main`, which has the `cast` and `swing` hooks they use. Their tests move here with a test crate; until then they live in silvermere-lua's history (`lua/12-war-mage`, `lua/13-armsman`, `lua/16-swing-cast-hooks`).
+These packs need silvermere-lua's `main`, which has the `cast` and `swing` hooks they use. Each pack's `tests/` folder holds its tests, written against silvermere-lua's own test fixtures (the combat and casting worlds). They don't build here yet: that needs a test crate that depends on silvermere-lua, with those fixtures shared.
 
 ## Layout
 
