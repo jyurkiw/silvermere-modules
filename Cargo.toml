@@ -11,11 +11,11 @@ publish = false
 # silvermere-lua's crates, from one commit of its repository. To test against a local
 # checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "lua/18-shared-fixtures" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "lua/18-shared-fixtures" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "lua/18-shared-fixtures" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "lua/18-shared-fixtures" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "lua/18-shared-fixtures" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
 
 [lib]
 path = "tests/lib.rs"

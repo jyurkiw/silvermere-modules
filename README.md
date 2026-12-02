@@ -29,7 +29,7 @@ Each pack keeps its tests in its own `tests/` folder. They run against silvermer
 cargo test
 ```
 
-`Cargo.toml` pins silvermere-lua's crates to a branch of its repository, and `Cargo.lock` to a commit; `cargo update` moves to the branch's newest. To test against a local checkout of silvermere-lua instead, add this to `.cargo/config.toml` (not committed):
+`Cargo.toml` pins silvermere-lua's crates to its `main` branch, and `Cargo.lock` to a commit; `cargo update` moves to the branch's newest. To test against a local checkout of silvermere-lua instead, add this to `.cargo/config.toml` (not committed):
 
 ```toml
 [patch."https://github.com/jyurkiw/silvermere-lua"]
