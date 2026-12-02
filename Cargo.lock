@@ -740,7 +740,7 @@ dependencies = [
 [[package]]
 name = "silvermere-engine"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "jiff",
  "metrics",
@@ -758,7 +758,7 @@ dependencies = [
 [[package]]
 name = "silvermere-fsd"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -774,7 +774,7 @@ dependencies = [
 [[package]]
 name = "silvermere-net"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "socket2",
  "thiserror",
@@ -785,7 +785,7 @@ dependencies = [
 [[package]]
 name = "silvermere-rules"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "jiff",
  "rand",
@@ -796,7 +796,7 @@ dependencies = [
 [[package]]
 name = "silvermere-script"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "mlua",
  "silvermere-rules",
@@ -808,7 +808,7 @@ dependencies = [
 [[package]]
 name = "silvermere-testkit"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -832,7 +832,7 @@ dependencies = [
 [[package]]
 name = "silvermere-text"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -844,7 +844,7 @@ dependencies = [
 [[package]]
 name = "silvermere-types"
 version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#704e9803740691b23efaf47f701637300d038669"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=main#9f9bebd3d44843f36acead413040d201281aaa9b"
 dependencies = [
  "bitflags",
  "jiff",
