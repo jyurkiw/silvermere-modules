@@ -152,4 +152,60 @@ sm.on('pet_left_behind', function(m, p)
   return p ~= nil
 end)
 
+-- ---------------------------------------------------------------- fighting
+--
+-- A pet has no will of its own. It attacks what its owner attacks; when nothing its owner is
+-- attacking is in the room, a monster attacking its owner; and when it's fighting nothing,
+-- a monster attacking it. A monster it attacks may fight back: that's how a pet gets hurt.
+
+local function here(a, b) return a.room == b.room and a.map == b.map end
+local function same(a, b) return a ~= nil and b ~= nil and rawget(a, 'id') == rawget(b, 'id') end
+
+--- A monster still in the world and in the pet's room, or nil.
+local function beside(m, t)
+  if t == nil or t.hp == nil or not here(t, m) then return nil end
+  return t
+end
+
+--- The monster the owner is fighting, when it's beside the pet.
+local function owners_target(p, m)
+  local n = p.target
+  return n and beside(m, sm.monster(n))
+end
+
+--- Sets the pet on `t`, unless it's on it already.
+local function set_on(m, t)
+  if not same(m:target(), t) then m:attack(t) end
+end
+
+-- what its owner attacks
+sm.on('owner_attacks', function(p, target)
+  local m = M.pet_of(p)
+  if m and beside(m, target) then set_on(m, target) end
+end)
+
+-- each round its owner is attacked: the owner's own target first, else the attacker when
+-- the pet is fighting nothing here
+sm.on('owner_attacked', function(p, attacker)
+  local m = M.pet_of(p)
+  if m == nil then return end
+  local t = owners_target(p, m)
+  if t then
+    set_on(m, t)
+  elseif beside(m, m:target()) == nil and beside(m, attacker) then
+    m:attack(attacker)
+  end
+end)
+
+-- what attacks it, when it's fighting nothing else
+sm.on('pet_attacked', function(m, attacker)
+  if beside(m, m:target()) == nil and beside(m, attacker) then m:attack(attacker) end
+end)
+
+-- its kills are its owner's, and count on its sheet
+sm.on('monster_loot', function(dead, killer, pet)
+  if pet == nil or killer == nil then return end
+  M.update(killer, function(rec) rec.kills = (rec.kills or 0) + 1 end)
+end)
+
 return M

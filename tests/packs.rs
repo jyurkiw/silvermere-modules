@@ -16,6 +16,8 @@ mod armsman_engine;
 mod armsman_weapons_definitions;
 #[path = "../pets/tests/core.rs"]
 mod pets_core;
+#[path = "../pets/tests/fighting.rs"]
+mod pets_fighting;
 #[path = "../war-mage/tests/definitions.rs"]
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]
