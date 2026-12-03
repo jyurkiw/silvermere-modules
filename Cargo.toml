@@ -8,14 +8,16 @@ edition = "2024"
 rust-version = "1.100.0"
 publish = false
 
-# silvermere-lua's crates, from one commit of its repository. To test against a local
-# checkout instead, see README "Testing".
+# silvermere-lua's crates, from one commit of its repository. For now its
+# `scripts/tell-clears-prompt` branch: the pets pack needs the owned monsters and pack
+# settings in silvermere-lua's open pull requests #2-#12. Back to `main` once they're
+# merged. To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
 
 [lib]
 path = "tests/lib.rs"

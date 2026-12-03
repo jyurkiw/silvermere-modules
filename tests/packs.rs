@@ -14,6 +14,8 @@ use silvermere_testkit::fixtures::combat as combat_flow;
 mod armsman_engine;
 #[path = "../armsman-weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
+#[path = "../pets/tests/core.rs"]
+mod pets_core;
 #[path = "../war-mage/tests/definitions.rs"]
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]

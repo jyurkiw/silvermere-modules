@@ -7,6 +7,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [war-mage](war-mage) | The War Mage: a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). No shield. |
 | [armsman](armsman) | The Armsman: five tactics and five maneuvers (strike, kick, stomp, throw, sweep). Needs `armsman-weapons`. |
 | [armsman-weapons](armsman-weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
+| [pets](pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#12, not yet on `main`). |
 
 Each pack's design notes are in its `design/` folder.
 
