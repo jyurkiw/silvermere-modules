@@ -9,15 +9,15 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `scripts/monster-ac` branch: the pets pack needs the owned monsters and pack
-# settings in silvermere-lua's open pull requests #2-#13. Back to `main` once they're
-# merged. To test against a local checkout instead, see README "Testing".
+# `scripts/monster-anger` branch: the pets pack and the Warden need the owned monsters,
+# pack settings, coloured tells and m:anger in silvermere-lua's open pull requests
+# #2-#16. Back to `main` once they're merged. To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-ac" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-ac" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-ac" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-ac" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-ac" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-anger" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-anger" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-anger" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-anger" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/monster-anger" }
 
 [lib]
 path = "tests/lib.rs"

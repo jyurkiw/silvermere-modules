@@ -28,3 +28,5 @@ mod war_mage_engine;
 mod warden_definitions;
 #[path = "../warden/tests/gear.rs"]
 mod warden_gear;
+#[path = "../warden/tests/tame.rs"]
+mod warden_tame;

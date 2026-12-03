@@ -3,3 +3,18 @@ version = "0.1.0"
 description = "The Warden: a fighter who tames the beasts around it and fights beside them"
 requires = ">=1"
 depends = ["pets"]
+
+# design/warden.md. The odds are starting values for the balance sim.
+[settings]
+# the beasts a Warden can tame, by name; never a monster the stock charm rules mark as
+# never charmable (charm level 999 and above), whatever this list says
+tameable = [
+  "giant rat", "filthbug", "lashworm", "carrion beast",
+  "dire wolf", "silverfish", "dragonfish",
+]
+
+# 50%, plus 5% for each level the monster is below the Warden, up to 90%
+[settings.odds]
+base_pct = 50
+per_level_pct = 5
+max_pct = 90
