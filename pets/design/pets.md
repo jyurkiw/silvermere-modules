@@ -1,6 +1,6 @@
 # Pets
 
-Status: **proposed** (2026-12-02). The `pets` pack: what a pet does once it's yours, however
+Status: **ready for review** (2026-12-02), every question answered. The `pets` pack: what a pet does once it's yours, however
 you got it. Built on silvermere-lua's engine pieces (`design/pets.md` there). The Warden's
 taming is in [warden.md](../../warden/design/warden.md); leashes and summoned pets come
 later and use this pack too.
@@ -175,3 +175,4 @@ In `pack.toml`:
    disappears.
 8. Players can't attack pets for now.
 9. Names are short: 7 characters by default, never more than 10.
+10. `companion` shows the pet's character sheet; `name companion <name>` names it.

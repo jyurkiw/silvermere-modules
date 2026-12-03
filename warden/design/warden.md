@@ -1,6 +1,6 @@
 # The Warden 1.0
 
-Status: **proposed** (2026-12-02). A fighter who tames the beasts around it and fights
+Status: **ready for review** (2026-12-02), every question answered. A fighter who tames the beasts around it and fights
 beside them. Built on the [pets](../../pets/design/pets.md) pack. This replaces the old
 fork's Warden design (`design/warden.md` in jyurkiw/silvermere), whose companion shared the
 Warden's hit points and couldn't die. Here a companion is a real monster that can.
@@ -109,3 +109,4 @@ Leaving, dying and the rest come from the pets pack.
 4. A failed attempt always angers the monster.
 5. Only listed beasts can be tamed; never-charmable monsters never are.
 6. A new pet makes the old one leave.
+7. The odds: 50%, plus 5% a level below you, up to 90%, as starting values for the sim.
