@@ -228,6 +228,46 @@ fn an_attempt_takes_the_round() {
     lua::stop();
 }
 
+/// Fires the `cast` hook as a cast by hand (`auto` false) or in auto-combat; the first answer.
+fn cast(w: &mut World, p: SessionId, auto: bool) -> Value {
+    lua::fire(w, "cast", Tier::Action, |h, lua| {
+        let c = lua.create_table()?;
+        c.set("auto", auto)?;
+        (h.player(p)?, Value::Nil, Value::Nil, c).into_lua_multi(lua)
+    })
+    .into_iter()
+    .next()
+    .unwrap_or(Value::Nil)
+}
+
+// A spell takes the round as a tame does: no cast after a tame, no tame after a cast by hand.
+#[test]
+fn a_tame_and_a_cast_share_the_round() {
+    let mut w = with_warden(&never());
+    let (p, _rat) = warden_and_rat(&mut w, 1);
+    said(&mut w, p, "tame rat");
+    assert_eq!(cast(&mut w, p, false), Value::Boolean(false));
+    assert_eq!(
+        lines(&mut w, p),
+        ["You have already spent this round taming."]
+    );
+    // in auto-combat the cast is refused quietly; the swings are skipped too
+    assert_eq!(cast(&mut w, p, true), Value::Boolean(false));
+    assert!(lines(&mut w, p).is_empty());
+    lua::on_round(&mut w);
+    assert_eq!(cast(&mut w, p, false), Value::Nil);
+    assert_eq!(
+        said(&mut w, p, "tame rat"),
+        ["You have already cast a spell this round."]
+    );
+    lua::on_round(&mut w);
+    assert_eq!(
+        said(&mut w, p, "tame rat"),
+        ["The giant rat snarls and attacks you!"]
+    );
+    lua::stop();
+}
+
 #[test]
 fn not_a_beast_in_someone_elses_fight() {
     let mut w = with_warden(&always());

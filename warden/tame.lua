@@ -5,7 +5,8 @@
 -- Only a listed beast at or below your level can be tamed; one above it, or not on the list,
 -- ignores you and isn't angered. The attempt is rolled: success makes it your pet through
 -- the pets pack (any pet you had leaves), failure angers it. The list and the odds are
--- pack.toml's [settings].
+-- pack.toml's [settings]. An attempt takes the round, as a spell does: no swings, and no
+-- cast by hand, in the same round.
 
 local pets = sm.require('packs.pets.pets')
 local warden = sm.require('packs.warden.warden')
@@ -110,9 +111,22 @@ sm.on('swing', function(p, m, n)
   if n == 1 and warden.is_warden(p) and tried(p) then return false end
 end)
 
+-- a spell takes the round too: no cast after a tame, and no tame after a cast by hand
+sm.on('cast', function(p, m, spell, c)
+  if not warden.is_warden(p) then return end
+  if tried(p) then
+    if not c.auto then p:tell('You have already spent this round taming.') end
+    return false
+  end
+  if not c.auto then sm.session(p).cast = true end
+end)
+
 sm.on('round_tick', function()
   for _, p in ipairs(sm.players()) do
-    if warden.is_warden(p) then sm.session(p).tamed = nil end
+    if warden.is_warden(p) then
+      local st = sm.session(p)
+      st.tamed, st.cast = nil, nil
+    end
   end
 end)
 
@@ -125,6 +139,10 @@ sm.command{
     if m == nil then p:tell("You don't see " .. rest .. ' here.') return true end
     if tried(p) then
       p:tell('You have already tried this round.')
+      return true
+    end
+    if sm.session(p).cast then
+      p:tell('You have already cast a spell this round.')
       return true
     end
     if M.busy(p, m) then
