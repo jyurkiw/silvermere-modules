@@ -24,3 +24,7 @@ mod pets_fighting;
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]
 mod war_mage_engine;
+#[path = "../warden/tests/definitions.rs"]
+mod warden_definitions;
+#[path = "../warden/tests/gear.rs"]
+mod warden_gear;
