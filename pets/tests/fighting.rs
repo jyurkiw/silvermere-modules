@@ -132,3 +132,22 @@ fn a_pet_doesnt_stop_its_owner_hiding() {
     assert!(!monster_could_attack(&mut w, p));
     lua::stop();
 }
+
+#[test]
+fn a_pet_joins_its_owners_next_fight_too() {
+    use silvermere_engine::combat::attack::{Mode, attack_user_monster};
+    use silvermere_engine::monsters::active::remove_active_monster;
+    let mut w = with_pack(PACK, &[]);
+    let (p, pet) = owner_and_rat(&mut w, 1, 9, 20);
+    call(&mut w, "adopt", p, pet);
+    let first = spawn(&mut w, KOBOLD, ARENA, 3);
+    attack_user_monster(&mut w, p, first, Move::Attack, Move::Attack, Mode::Command);
+    assert_eq!(owned::target_of(&w, pet), Some(first));
+    remove_active_monster(&mut w, first, true);
+    // the next kobold is given the dead one's number
+    let second = spawn(&mut w, KOBOLD, ARENA, 3);
+    assert_eq!(second, first);
+    attack_user_monster(&mut w, p, second, Move::Attack, Move::Attack, Mode::Command);
+    assert_eq!(owned::target_of(&w, pet), Some(second));
+    lua::stop();
+}
