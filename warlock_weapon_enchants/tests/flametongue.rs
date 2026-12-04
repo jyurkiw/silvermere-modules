@@ -66,7 +66,7 @@ fn the_spell_and_its_scroll() {
     assert_eq!((s.minval, s.maxval), (0, 0));
     let scroll = item(&w, "scroll of flametongue");
     let it = &w.items[&scroll];
-    assert_eq!((it.cost, it.currency), (7, Currency::Silver));
+    assert_eq!((it.cost, it.currency), (17, Currency::Gold));
     assert_eq!(it.classes[0], WARLOCK);
     assert!(it.classes[1..].iter().all(|&c| c == ClassNo(0)));
     assert!(it.abilities.contains(&(Ability::LinkSpell, ftng.0)));
