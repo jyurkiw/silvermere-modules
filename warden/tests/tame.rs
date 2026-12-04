@@ -59,6 +59,10 @@ pub fn with_warden_and(pack: &str, extra: &[(&str, &str)]) -> World {
         ("packs/pets/pack.toml", PETS_PACK),
         ("packs/pets/pets.lua", PETS),
         ("packs/warden/pack.toml", pack),
+        (
+            crate::support::HELP_FORMAT_PATH,
+            crate::support::HELP_FORMAT,
+        ),
         ("packs/warden/warden.lua", WARDEN),
         ("packs/warden/tame.lua", TAME),
         ("packs/warden/companion.lua", COMPANION),

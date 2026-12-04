@@ -5,6 +5,8 @@
 --   * TACTIC: a stance kept with the character, changed at most once every 5 combat rounds
 --   * STRIKE, KICK, STOMP, THROW, SWEEP: maneuvers with cooldowns counted in combat rounds
 
+local H = sm.require('packs.help-format.help_format')
+
 local M = {}
 
 sm.define.class{
@@ -26,16 +28,19 @@ sm.define.class{
 
 sm.define.help{
   words = 'Armsmen',
-  text = table.concat({
-    'Armsmen',
-    '',
-    'Armsmen are the front-line fighters of any party: any weapon, any armour, good',
-    'combat and hit points, and no magic of their own. They fight by stance and by',
-    'maneuver, and the best of them guard the King.',
-    '',
-    'HP/Level: 6-10  Magic: None  Combat: Good  Weapons: Any  Armour: Any',
-    'Abilities: Tactics, Maneuvers. (HELP TACTICS, HELP MANEUVERS)',
-  }, '\n'),
+  text = H.class_help{
+    name = 'Armsmen', exp = 130,
+    text = {
+      'Armsmen are the front-line fighters of any party: any weapon, any armour, good '
+        .. 'combat and hit points, and no magic of their own. They fight by stance and by '
+        .. 'maneuver, and the best of them guard the King.',
+    },
+    stats = {
+      { 'HP/Level', '6-10' }, { 'Magic', 'None' }, { 'Combat', 'Good' },
+      { 'Weapons', 'Any' }, { 'Armour', 'Any' },
+    },
+    abilities = 'Tactics, Maneuvers. (HELP TACTICS, HELP MANEUVERS)',
+  },
 }
 
 sm.define.help{

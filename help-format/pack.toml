@@ -1,0 +1,4 @@
+name = "help-format"
+version = "0.1.0"
+description = "The stock HELP layout for packs: a class topic in the blue box the stock classes use"
+requires = ">=1"
