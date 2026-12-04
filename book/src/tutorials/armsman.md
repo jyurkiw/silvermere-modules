@@ -41,16 +41,16 @@ function M.tactic(p) return sm.saved(p).tactic or 'Balanced' end
 
 The chosen tactic lives in `sm.saved(p).tactic`. It's kept with the character across logoffs. Saved keys are shared by every pack, so pick names that won't clash with another pack's.
 
-## 2. The TACTIC command
+## 2. The TACTICS command
 
 ```lua
 sm.command{
-  word = 'tactic', min = 3,
+  word = 'tactics', min = 3,
   allow = is_armsman,
   run = function(p, words, rest)
     local now = M.tactic(p)
     if rest == '' then
-      p:tell('Your tactic: ' .. now .. '.')
+      for _, line in ipairs(M.tactics_list(p)) do p:tell(line) end
       return true
     end
     local t = M.find_tactic(rest)
@@ -67,10 +67,13 @@ sm.command{
 }
 ```
 
-- `min = 3` lets the player type `tac`.
+- A command matches when what's typed starts the word and is at least `min` letters long. `word = 'tactics', min = 3` takes `tac`, `tact`, `tactic` and `tactics`.
+- Alone, it lists the tactics the Armsman knows (`M.tactics_list`), marks the one in use, and says when the tactic can change. With a name, it takes that tactic.
 - `allow = is_armsman` keeps the word to Armsmen. For anyone else, the line goes on to the stock commands.
 - `rest` is everything after the command word.
 - `apply_mods` sets the standing numbers a tactic carries. Duck and Cover raises the player's resistance to spell damage with `p:set_mod('resist', 10 + p.level)`.
+
+MANEUVERS (`man`) is made the same way, with `word = 'maneuvers', min = 3`. It lists each maneuver the Armsman knows, whether it's ready (or how many rounds until it is), and its cooldown.
 
 ## 3. Keeping the tactic legal
 
