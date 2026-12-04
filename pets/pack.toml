@@ -1,0 +1,29 @@
+name = "pets"
+version = "0.1.0"
+description = "Pets: a monster of your own that follows you and fights beside you"
+requires = ">=1"
+
+[settings]
+# A pet's level, from its kind's experience value: the highest row whose `exp` it reaches.
+# Starting values from the stock world, for the balance sim to tune (design/pets.md).
+levels = [
+  { exp = 0, level = 1 },
+  { exp = 15, level = 2 },
+  { exp = 25, level = 3 },
+  { exp = 40, level = 4 },
+  { exp = 60, level = 6 },
+  { exp = 100, level = 9 },
+  { exp = 150, level = 12 },
+  { exp = 250, level = 15 },
+  { exp = 350, level = 18 },
+  { exp = 500, level = 21 },
+  { exp = 725, level = 25 },
+  { exp = 1000, level = 28 },
+  { exp = 1500, level = 32 },
+]
+
+# The bonus for a pet below its owner's level, for each level of the gap, up to max_levels.
+[settings.bonus]
+per_level_pct = 4       # hit points and damage
+accuracy_per_level = 1
+max_levels = 10         # at most +40% and +10 accuracy
