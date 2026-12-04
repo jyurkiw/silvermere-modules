@@ -27,7 +27,7 @@ sm.define.class{
 }
 
 sm.define.help{
-  words = 'Armsmen',
+  words = 'Armsmen Armsman',
   text = H.class_help{
     name = 'Armsmen', exp = 130,
     text = {

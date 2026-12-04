@@ -4,6 +4,8 @@ use silvermere_rules::rng::SeededRng;
 use silvermere_script::define::install;
 use silvermere_script::{IdLock, StockNames, load_sources};
 
+use silvermere_engine::help::matches_any_word;
+
 use crate::support::{help_format, screen_rows, vm};
 
 const ARMSMAN: &str = include_str!("../armsman.lua");
@@ -27,7 +29,16 @@ fn help_armsmen_is_the_stock_class_box() {
     )
     .expect("the Armsman loads for definitions");
     let (defs, _) = col.finish().unwrap_or_else(|missing| panic!("{missing:?}"));
-    let help = defs.help.iter().find(|h| h.words == "Armsmen").unwrap();
+    let help = defs
+        .help
+        .iter()
+        .find(|h| h.words.starts_with("Armsmen"))
+        .unwrap();
+    // HELP finds it by the class's name as well as the plural (HELP matches what's typed
+    // against the start of any of the topic's words)
+    for typed in ["armsmen", "armsman", "Armsman", "arms"] {
+        assert!(matches_any_word(typed, &help.words), "{typed}");
+    }
     let rows = screen_rows(&help.text);
     let row = |text: &str| format!("║ {text:<74}║");
     assert_eq!(rows[1], row(&format!("ARMSMEN{}EXP: 130%", " ".repeat(57))));

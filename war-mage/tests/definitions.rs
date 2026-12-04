@@ -52,6 +52,13 @@ fn the_class_is_defined_as_designed() {
     assert_eq!(lines[69], "Arch-Colonel");
     assert_eq!(lines[109], "Arch-Colonel");
     assert_eq!(defs.help[0].words, "War Mages");
+    // HELP finds it by the class's name as well as the plural
+    for typed in ["war mage", "war mages", "War Mage"] {
+        assert!(
+            silvermere_engine::help::matches_any_word(typed, &defs.help[0].words),
+            "{typed}"
+        );
+    }
     // the stock class box (help-format)
     let rows = screen_rows(&defs.help[0].text);
     let row = |text: &str| format!("║ {text:<74}║");
