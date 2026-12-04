@@ -46,7 +46,8 @@ sm.define.help{
 sm.define.help{
   words = 'Tactics',
   text = table.concat({
-    'TACTIC shows your stance; TACTIC <name> takes another (once every 5 rounds).',
+    'TACTICS (TAC) lists the tactics you know; TACTIC <name> takes another (once every',
+    '5 rounds).',
     '  Balanced (1)      no change',
     '  Aggressive (1)    +20% swing speed, +5 crit, the shield gives no armour but may',
     '                    knock your foe down (10 x its DR + its AC percent a round)',
@@ -64,6 +65,8 @@ sm.define.help{
 sm.define.help{
   words = 'Maneuvers',
   text = table.concat({
+    'MANEUVERS (MAN) lists the maneuvers you know and when each is ready.',
+    '',
     'STRIKE (2)  your next blow: harder to land, double damage if it does.  2 rounds',
     'KICK (4)    your foe hits 20% less often next round.                  2 rounds',
     'STOMP (6)   foes are likelier to attack you next round.               3 rounds',
@@ -207,18 +210,39 @@ end)
 
 -- ---------------------------------------------------------------- the TACTIC command
 
+local SHIELD_NOTE = { need = '(needs a shield)', forbid = '(no shield)' }
+
+--- The TACTICS list: the tactics `p` knows, the one in use marked, each one's shield rule,
+--- and when the tactic can next change.
+function M.tactics_list(p)
+  local now, out = M.tactic(p), { 'Your tactics (* the one you fight with):' }
+  for _, t in ipairs(M.TACTICS) do
+    if p.level >= t.level then
+      local mark = t.name == now and ' * ' or '   '
+      local note = SHIELD_NOTE[t.shield]
+      out[#out + 1] = note and (mark .. string.format('%-16s', t.name) .. note) or (mark .. t.name)
+    end
+  end
+  local st = state(p)
+  if M.locked(p) then
+    out[#out + 1] = 'You can change tactics once your maneuvers recover.'
+  elseif st.tactic_wait > 0 then
+    out[#out + 1] = 'You can change tactics in ' .. st.tactic_wait
+      .. (st.tactic_wait == 1 and ' round.' or ' rounds.')
+  else
+    out[#out + 1] = 'TACTIC <name> takes another.'
+  end
+  return out
+end
+
+-- TACTICS (or TAC, TACT, TACTIC) alone lists them; with a name it takes that one
 sm.command{
-  word = 'tactic', min = 3,
+  word = 'tactics', min = 3,
   allow = is_armsman,
   run = function(p, words, rest)
     local now = M.tactic(p)
     if rest == '' then
-      p:tell('Your tactic: ' .. now .. '.')
-      local open = {}
-      for _, t in ipairs(M.TACTICS) do
-        if p.level >= t.level then open[#open + 1] = t.name end
-      end
-      p:tell('You know: ' .. table.concat(open, ', ') .. '.')
+      for _, line in ipairs(M.tactics_list(p)) do p:tell(line) end
       return true
     end
     local t = M.find_tactic(rest)
@@ -241,6 +265,53 @@ sm.command{
     apply_mods(p)
     p:tell('You take up ' .. t.name .. ' Tactics.')
     p:say_room(p.name .. ' shifts into a ' .. t.name:lower() .. ' stance.')
+    return true
+  end,
+}
+
+-- ---------------------------------------------------------------- the MANEUVERS command
+
+M.MANEUVER_ORDER = { 'strike', 'kick', 'stomp', 'throw', 'sweep' }
+
+local function rounds_word(n) return n .. (n == 1 and ' round' or ' rounds') end
+
+--- Whether maneuver `which` is ready for `p`: "ready", "1 of 2 ready", "2 of 2 ready", or
+--- "ready in N rounds".
+function M.readiness(p, which)
+  local slots = state(p).cd[which] or { 0, 0 }
+  local charges = (M.tactic(p) == M.MANEUVERS[which].double) and 2 or 1
+  local ready, least = 0, nil
+  for i = 1, charges do
+    if slots[i] <= 0 then
+      ready = ready + 1
+    elseif least == nil or slots[i] < least then
+      least = slots[i]
+    end
+  end
+  if ready == 0 then return 'ready in ' .. rounds_word(least) end
+  if charges == 1 then return 'ready' end
+  return ready .. ' of 2 ready'
+end
+
+--- The MANEUVERS list: the maneuvers `p` knows, whether each is ready, and its cooldown.
+function M.maneuvers_list(p)
+  local out = {}
+  for _, which in ipairs(M.MANEUVER_ORDER) do
+    if p.level >= M.MANEUVERS[which].level then
+      out[#out + 1] = string.format('  %-7s %-18s %s cooldown', which:upper(),
+        M.readiness(p, which), rounds_word(M.cooldown(p, which)))
+    end
+  end
+  if #out == 0 then return { 'You have not learned any maneuvers yet.' } end
+  table.insert(out, 1, 'Your maneuvers:')
+  return out
+end
+
+sm.command{
+  word = 'maneuvers', min = 3,
+  allow = is_armsman,
+  run = function(p)
+    for _, line in ipairs(M.maneuvers_list(p)) do p:tell(line) end
     return true
   end,
 }

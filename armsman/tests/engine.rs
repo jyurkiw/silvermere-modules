@@ -96,6 +96,22 @@ fn said(w: &mut World, id: SessionId, line: &str) -> Vec<String> {
     lines(w, id)
 }
 
+/// As `said`, but each line keeps its leading spaces, for lists laid out in columns.
+fn listed(w: &mut World, id: SessionId, line: &str) -> Vec<String> {
+    lines(w, id);
+    execute_input(w, id, line, false);
+    let text = crate::combat_flow::raw(w, id).replace("\x1b[79D\x1b[K", "\r\n");
+    crate::support::strip_ansi(&text)
+        .split("\r\n")
+        .map(|l| {
+            l.trim_end_matches([' ', '\u{7}'])
+                .trim_start_matches('\u{7}')
+                .to_owned()
+        })
+        .filter(|l| !l.trim().is_empty() && !l.starts_with("[HP="))
+        .collect()
+}
+
 /// The last blow the probe saw by `who`.
 fn last_blow(_w: &World, who: &str) -> Table {
     let seen: Table = lua::host().unwrap().global("seen").unwrap();
@@ -119,16 +135,6 @@ fn rounds(w: &mut World, n: usize) {
 fn tactic_shows_changes_and_keeps_its_rules() {
     let mut w = setup();
     let id = armsman(&mut w, "Kasimir", 6);
-    let out = said(&mut w, id, "tactic");
-    assert!(
-        out.contains(&"Your tactic: Balanced.".to_owned()),
-        "{out:?}"
-    );
-    assert!(
-        out.iter()
-            .any(|l| l.contains("Aggressive") && l.contains("Precise")),
-        "{out:?}"
-    );
     // above your level
     assert_eq!(
         said(&mut w, id, "tactic threat"),
@@ -156,6 +162,122 @@ fn tactic_shows_changes_and_keeps_its_rules() {
     lua::stop();
 }
 
+// TACTICS (TAC, TACT, TACTIC) alone: the tactics known, the one in use marked, each one's
+// shield rule, and when the tactic can next change
+#[test]
+fn tactics_lists_the_tactics_known() {
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 6);
+    let list = vec![
+        "Your tactics (* the one you fight with):",
+        " * Balanced",
+        "   Aggressive",
+        "   Defensive       (needs a shield)",
+        "   Precise         (no shield)",
+        "TACTIC <name> takes another.",
+    ];
+    for word in ["tac", "tact", "tactic", "tactics", "TAC"] {
+        assert_eq!(listed(&mut w, id, word), list, "{word}");
+    }
+    said(&mut w, id, "tactic aggressive");
+    assert_eq!(
+        listed(&mut w, id, "tac"),
+        vec![
+            "Your tactics (* the one you fight with):",
+            "   Balanced",
+            " * Aggressive",
+            "   Defensive       (needs a shield)",
+            "   Precise         (no shield)",
+            "You can change tactics in 5 rounds.",
+        ]
+    );
+    rounds(&mut w, 4);
+    assert_eq!(
+        listed(&mut w, id, "tac").last().unwrap(),
+        "You can change tactics in 1 round."
+    );
+    // a tactic opens at its level
+    let id = armsman(&mut w, "Alaric", 30);
+    let out = listed(&mut w, id, "tac");
+    assert_eq!(out.len(), 12, "{out:?}");
+    assert_eq!(out[10], "   Aegis");
+    // a second charge recovering holds the tactic
+    said(&mut w, id, "tactic destroyer");
+    rounds(&mut w, 5);
+    said(&mut w, id, "strike");
+    said(&mut w, id, "strike");
+    assert_eq!(
+        listed(&mut w, id, "tac").last().unwrap(),
+        "You can change tactics once your maneuvers recover."
+    );
+    lua::stop();
+}
+
+// MANEUVERS (MAN): the maneuvers known, whether each is ready, and its cooldown
+#[test]
+fn maneuvers_lists_the_maneuvers_known_and_when_they_are_ready() {
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 1);
+    assert_eq!(
+        listed(&mut w, id, "man"),
+        vec!["You have not learned any maneuvers yet."]
+    );
+    let id = armsman(&mut w, "Alaric", 6);
+    let list = vec![
+        "Your maneuvers:",
+        "  STRIKE  ready              2 rounds cooldown",
+        "  KICK    ready              2 rounds cooldown",
+        "  STOMP   ready              3 rounds cooldown",
+    ];
+    for word in ["man", "mane", "maneuver", "maneuvers"] {
+        assert_eq!(listed(&mut w, id, word), list, "{word}");
+    }
+    said(&mut w, id, "strike");
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  ready in 2 rounds  2 rounds cooldown"
+    );
+    rounds(&mut w, 1);
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  ready in 1 round   2 rounds cooldown"
+    );
+    // Threatening takes a round off Stomp's cooldown
+    rounds(&mut w, 5);
+    let id = armsman(&mut w, "Gunnar", 8);
+    said(&mut w, id, "tactic threatening");
+    assert_eq!(
+        listed(&mut w, id, "man")[3],
+        "  STOMP   ready              2 rounds cooldown"
+    );
+    // a doubling tactic gives two charges
+    let id = armsman(&mut w, "Brand", 25);
+    said(&mut w, id, "tactic destroyer");
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  2 of 2 ready       2 rounds cooldown"
+    );
+    said(&mut w, id, "strike");
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  1 of 2 ready       2 rounds cooldown"
+    );
+    // both recovering: the sooner one counts, whichever charge it is
+    rounds(&mut w, 1);
+    said(&mut w, id, "strike");
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  ready in 1 round   2 rounds cooldown"
+    );
+    rounds(&mut w, 1);
+    said(&mut w, id, "strike");
+    assert_eq!(
+        listed(&mut w, id, "man")[1],
+        "  STRIKE  ready in 1 round   2 rounds cooldown"
+    );
+    lua::stop();
+}
+
 #[test]
 fn a_shield_put_on_under_precise_drops_to_balanced() {
     let mut w = setup();
@@ -175,8 +297,15 @@ fn a_shield_put_on_under_precise_drops_to_balanced() {
 fn other_classes_get_the_stock_words() {
     let mut w = setup();
     let other = kang(&mut w, "Bob", MessageLevel::High);
-    let out = said(&mut w, other, "tactic");
-    assert!(!out.iter().any(|l| l.contains("Your tactic")), "{out:?}");
+    for word in ["tac", "tactic", "tactics", "man", "maneuvers"] {
+        let out = said(&mut w, other, word);
+        assert!(
+            !out.iter().any(|l| l.starts_with("Your tactics")
+                || l.starts_with("Your maneuvers")
+                || l.contains("any maneuvers")),
+            "{word}: {out:?}"
+        );
+    }
     let out = said(&mut w, other, "strike");
     assert!(
         !out.iter().any(|l| l.contains("crushing strike")),
