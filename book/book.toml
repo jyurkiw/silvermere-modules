@@ -1,0 +1,11 @@
+[book]
+title = "silvermere-modules"
+description = "Lua script packs for silvermere: how they work, and how to write your own"
+authors = ["Jeffrey Yurkiw"]
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/jyurkiw/silvermere-modules"
+edit-url-template = "https://github.com/jyurkiw/silvermere-modules/edit/main/book/{path}"
+site-url = "/silvermere-modules/"
