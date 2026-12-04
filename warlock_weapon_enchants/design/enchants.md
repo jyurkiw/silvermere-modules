@@ -14,7 +14,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
 
 ### Flametongue (ftng): built
 
-- **Learning it:** level 3. Scroll at the Newhaven spell shop (48) and at Aiken in Silvermere (shop 9), 7 silver.
+- **Learning it:** level 3. Scroll at the Newhaven spell shop (48) and at Aiken in Silvermere (shop 9), 17 gold.
 - **Casting:** 6 mana, 3 minutes.
 - **Burn:** each landed blow burns for extra damage, a separate row like a proc: 1-4 at level 3, rising to 3-7 at level 11. "Your strike burns <target> for <damage>!"
 - **Heat proc:** 25% on each landed blow. For 2 rounds, the next frost jet does 20% more. Only one at a time; another proc sets it back to 2 rounds.
@@ -24,7 +24,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
 
 ### Shock Strike (sbld)
 
-- **Learning it:** level 6. Scroll at Aiken, 10 gold.
+- **Learning it:** level 6. Scroll at Aiken, 60 gold.
 - **Casting:** 10 mana, 3 minutes.
 - **Shock:** each landed blow shocks for a flat 2 (level 6) to 4 (level 12). "Your strike shocks <target> for <damage>!"
 - **Ionized Air proc:** lasts 2 rounds. "The air around you hums with static electricity!"
@@ -44,7 +44,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
 
 ### Athame (atng)
 
-- **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 1.2 platinum.
+- **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 500 gold.
 - **Casting:** 24 mana, 5 minutes.
 - **Surge:** extra damage of a random arcane type (fire, cold or lightning), 40-65, on 20% of landed blows and on every critical. "Power surges around you, burning/freezing/electrocuting <target> for <damage>!"
 - **Arcane anomaly:** an eldritch bolt makes an arcane anomaly for 3 rounds. "An arcane anomaly forms nearby and floats towards you."
@@ -60,5 +60,5 @@ These weren't in the design, so they're starting points to review.
 - **Frost jet's 20%:** it is 20% of the damage frost jet dealt (after the monster's cold resistance), rounded, at least 1, dealt with no further resistance.
 - **A frost jet that kills:** it still uses the heat up, with no extra line.
 - **Mana:** the costs are as given: 6, 10, 16 and 24. The last two are double their spells' (sunbolt 8, eldritch bolt 12), more than "+2-5".
-- **Athame's price:** 1.2 platinum is 120 gold (100 gold to the platinum), less than Shining Strike's 125 gold.
+- **Prices:** each scroll is a little under its attack spell's, about 5/6 of it: Flametongue 17 gold (frost jet 20), Shock Strike 60 (lightning bolt 75), Shining Strike 125 (sunbolt 150), Athame 500 (eldritch bolt 600).
 - **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.
