@@ -1,0 +1,11 @@
+name = "invisibility"
+version = "0.1.0"
+description = "Invisibility (Mages) and Mercy (Priests): monsters are half as likely to pick the caster when someone else is there to take the hits"
+requires = ">=1"
+
+# design/invisibility.md
+[settings]
+# points taken off each monster's roll to attack a player under either spell. A monster
+# attacks a player it sees on a roll under 50 (less 5 for each monster already on them),
+# so 25 halves it. Alone, the caster is still the monster's only choice.
+draw = 25
