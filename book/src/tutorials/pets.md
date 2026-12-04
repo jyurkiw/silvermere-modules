@@ -198,7 +198,7 @@ end)
 
 ## 7. Commands
 
-`commands.lua` adds COMPANION (the pet's sheet), NAME COMPANION, FREE, and PET, SCRATCH and BELLYRUB. Two patterns are worth copying.
+`commands.lua` adds COMPANION (the pet's sheet), NAME COMPANION, FREE, and PET, SCRATCH and BELLYRUB, and the HELP COMPANION topic that explains them. The topic is built where the `name_max` setting is read, so the limit it quotes is always the one the server uses. Two patterns are worth copying.
 
 **Hand the line on when it isn't yours.** NAME is a stock word too, so the command takes only `name companion ...` and returns `false` for anything else:
 

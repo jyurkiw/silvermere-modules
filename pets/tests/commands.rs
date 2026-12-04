@@ -174,3 +174,73 @@ fn a_pet_takes_no_gifts() {
     );
     lua::stop();
 }
+
+/// The help topics the pets pack defines, loaded with `pack` as its pack.toml.
+fn help_topics(pack: &str) -> Vec<(String, String)> {
+    use silvermere_rules::rng::SeededRng;
+    use silvermere_script::define::install;
+    use silvermere_script::{StockNames, load_sources};
+    let vm = crate::support::vm();
+    let col = install(vm.lua(), IdLock::default(), StockNames::default()).unwrap();
+    load_sources(
+        &vm,
+        &[
+            ("packs/pets/pack.toml".into(), pack.into()),
+            ("packs/pets/pets.lua".into(), crate::pets_core::PETS.into()),
+            ("packs/pets/commands.lua".into(), COMMANDS.into()),
+        ],
+        &mut SeededRng::new(0),
+    )
+    .expect("the pets pack loads for definitions");
+    let (defs, _) = col.finish().unwrap();
+    defs.help.into_iter().map(|h| (h.words, h.text)).collect()
+}
+
+// the Warden's help and TAME's send players to HELP COMPANION
+#[test]
+fn help_companion_tells_what_a_pet_does_and_its_commands() {
+    use silvermere_engine::help::matches_any_word;
+    let topics = help_topics(PACK);
+    let (words, text) = topics
+        .iter()
+        .find(|(w, _)| matches_any_word("companion", w))
+        .expect("a Companion topic");
+    for typed in ["comp", "companions", "pet", "pets"] {
+        assert!(matches_any_word(typed, words), "{typed}");
+    }
+    for command in [
+        "COMPANION ",
+        "NAME COMPANION <name>",
+        "FREE ",
+        "PET, SCRATCH, BELLYRUB",
+    ] {
+        assert!(text.contains(command), "{command}: {text}");
+    }
+    assert!(
+        text.contains("gone for good") && text.contains("one at a time"),
+        "{text}"
+    );
+    // the name limit is the pack's setting
+    assert!(text.contains("up to 7 of them"), "{text}");
+    let (_, text) = help_topics(&PACK.replace("name_max = 7", "name_max = 9"))
+        .into_iter()
+        .find(|(w, _)| matches_any_word("companion", w))
+        .unwrap();
+    assert!(text.contains("up to 9 of them"), "{text}");
+    // the command column lines up
+    let cols: Vec<usize> = text
+        .lines()
+        .filter(|l| l.starts_with("  "))
+        .map(|l| {
+            l.len()
+                - l[2..]
+                    .split("  ")
+                    .skip(1)
+                    .collect::<Vec<_>>()
+                    .join("  ")
+                    .trim_start()
+                    .len()
+        })
+        .collect();
+    assert!(cols.windows(2).all(|w| w[0] == w[1]), "{cols:?}\n{text}");
+}
