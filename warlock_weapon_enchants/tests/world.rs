@@ -24,6 +24,7 @@ pub const SHOCK_STRIKE: &str = include_str!("../shock_strike.lua");
 pub const SHINING_STRIKE: &str = include_str!("../shining_strike.lua");
 pub const ATHAME: &str = include_str!("../athame.lua");
 pub const ACCRETION_BLADE: &str = include_str!("../accretion_blade.lua");
+pub const WYRMTONGUE: &str = include_str!("../wyrmtongue.lua");
 
 pub const WARLOCK: ClassNo = ClassNo(11);
 pub const BLUR: SpellNo = SpellNo(129);

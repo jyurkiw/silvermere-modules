@@ -61,7 +61,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 - Any consumption clears every stack. All of its damage is cut by the monster's armour, as a weapon blow's is.
 - "Detritus" or "debris" is picked at random for each line.
 
-### Wyrmtongue (wtng): designed, not built
+### Wyrmtongue (wtng): built
 
 - **Learning it:** level 28. Scroll at the aged titan (shop 75), 25 platinum (2,500 gold).
 - **Casting:** 32 mana, 5 minutes. "You cast Wyrmtongue on your <weapon>." / "It glows with an inner heat."
@@ -90,7 +90,7 @@ These weren't in the design, so they're starting points to review.
 - **Athame's anomaly:** only a successful eldritch bolt makes or sets off an anomaly. It is only made while Athame is on, but one already made can be set off after Athame ends. Setting one off doesn't make another.
 - **Athame's explosion:** "basically fireball" is one roll of the stock fireball's base damage, 33-45 (settings), dealt as fire to every monster in the room that isn't someone's own. The eldritch bolt's target takes it too.
 - **Athame's mana:** the 6-9 mana comes back when the anomaly runs out unused.
-- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`, and `swing` for Accretion Blade's round of blows). The scrolls copy the scroll of blur.
+- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`, and `swing` for Accretion Blade's round of blows). The scrolls copy the scroll of blur. Wyrmtongue has a cast message of its own (`cast_texts` in `M.define`), with the caster's line left empty so the script can name the weapon.
 
 ## Choices for Accretion Blade and Wyrmtongue
 
@@ -110,6 +110,10 @@ Starting points, to review:
 - **Owned monsters** are left out of the sweep, as in Athame's explosion.
 - **No weapon:** "your <weapon>" reads "your weapon" when nothing is wielded.
 - **Falling below 10 stacks** is silent. Dragonfire then hits only its target.
+- **The sweep line** is said only when there's another monster in the room to sweep.
+- **The spell ending** clears Wyrmtongue's stacks at the end of that round, as Accretion Blade's are.
+- **Wyrmtongue's own lines:** "You cast Wyrmtongue on your <weapon>." / "It glows with an inner heat." replace the stock cast line; the others in the room still see the stock ones. Its ending line: "The heat fades from your weapon."
+
 
 Engine support needed (silvermere-lua, stacked after #22):
 
