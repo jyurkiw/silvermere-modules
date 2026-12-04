@@ -2,4 +2,4 @@ name = "armsman"
 version = "0.1.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
-depends = ["armsman-weapons"]
+depends = ["armsman-weapons", "help-format"]

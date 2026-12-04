@@ -6,7 +6,7 @@ use silvermere_script::define::{Target, install};
 use silvermere_script::{IdLock, Kind, StockNames, Tier, Vm, load_sources};
 use silvermere_types::enums::{Ability, ArmourType, Magery, WeaponClass};
 
-use crate::support::vm;
+use crate::support::{screen_rows, vm};
 
 const WAR_MAGE: &str = include_str!("../war_mage.lua");
 
@@ -17,6 +17,7 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
     load_sources(
         &vm,
         &[
+            crate::support::help_format(),
             ("classes/war_mage.lua".into(), WAR_MAGE.into()),
             (
                 "zz_test.lua".into(),
@@ -51,7 +52,25 @@ fn the_class_is_defined_as_designed() {
     assert_eq!(lines[69], "Arch-Colonel");
     assert_eq!(lines[109], "Arch-Colonel");
     assert_eq!(defs.help[0].words, "War Mages");
-    assert!(defs.help[0].text.contains("Abilities: Spellstrike."));
+    // HELP finds it by the class's name as well as the plural
+    for typed in ["war mage", "war mages", "War Mage"] {
+        assert!(
+            silvermere_engine::help::matches_any_word(typed, &defs.help[0].words),
+            "{typed}"
+        );
+    }
+    // the stock class box (help-format)
+    let rows = screen_rows(&defs.help[0].text);
+    let row = |text: &str| format!("║ {text:<74}║");
+    assert_eq!(
+        rows[1],
+        row(&format!("WAR MAGES{}EXP: 220%", " ".repeat(55)))
+    );
+    assert!(rows.contains(&row(
+        "HP/Level: 5-9  Magic: Mage-1  Combat: Good  Weapons: Any  Armour: Chain"
+    )));
+    assert!(rows.contains(&row("Abilities: Spellstrike.")), "{rows:#?}");
+    assert!(rows.iter().all(|r| r.chars().count() == 77), "{rows:#?}");
 }
 
 fn call(vm: &Vm, source: &str) -> Vec<i64> {

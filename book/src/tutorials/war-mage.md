@@ -19,7 +19,10 @@ name = "war-mage"
 version = "0.1.0"
 description = "The War Mage: a Battle-Mage who casts through the weapon in hand (Spellstrike)"
 requires = ">=1"
+depends = ["help-format"]
 ```
+
+`help-format` is a small library pack that lays out a help topic the way the stock ones look ([below](#the-help-topic)).
 
 ## 2. The class
 
@@ -40,14 +43,35 @@ sm.define.class{
 - `id` names the class for scripts. `number = 16` pins its number. Characters store their class as a number, so it must never move. Without `number`, the first free one from 16 is taken and kept in `ids.lock`.
 - `hp`, `exp` (the experience percentage), `magic` (school and level), `fighting`, `weapons` and `armour` are the class record's fields, as a stock class has them.
 
-The players' `help` gets a topic too:
+### The help topic
+
+`help warlocks` shows the stock class topic: a 77-column box drawn in blue double lines, with the name and its experience percentage on the top row, then the description, the stats, and the abilities, each ruled off. A new class's topic should look the same. `help-format`'s `class_help` builds that box:
 
 ```lua
+local H = sm.require('packs.help-format.help_format')
+
 sm.define.help{
   words = 'War Mages',
-  text = table.concat({ 'War Mages', '', 'The King\'s Battle-Mage corps has two halves. ...' }, '\n'),
+  text = H.class_help{
+    name = 'War Mages', exp = 220,
+    text = {
+      'The King\'s Battle-Mage corps has two halves. ...',
+      'Spellstrike: wielding a weapon, cast a single-target attack spell ...',
+    },
+    stats = {
+      { 'HP/Level', '5-9' }, { 'Magic', 'Mage-1' }, { 'Combat', 'Good' },
+      { 'Weapons', 'Any' }, { 'Armour', 'Chain' },
+    },
+    abilities = 'Spellstrike.',
+  },
 }
 ```
+
+- `text` is a list of paragraphs. Each is wrapped to fit the box, with a blank row between them.
+- `stats` is a list of `{ label, value }` pairs, set out like the stock row. A row too long for the box goes on over the next one, as the Warden's armour steps do.
+- The colours, the cleared screen and the line ends are the stock topics', so the topic sits among them unnoticed.
+
+A topic that has to break the layout doesn't use `class_help`. It writes its own text, or builds a box from `H.box`, `H.paragraphs`, `H.pairs` and `H.wrap`.
 
 ## 3. A gear rule: no shield
 

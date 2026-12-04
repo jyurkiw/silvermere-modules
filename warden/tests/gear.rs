@@ -37,7 +37,10 @@ fn setup() -> World {
         w.items.insert(it.number, it);
     }
     w.script_setup = Some(Arc::new(ScriptSetup {
-        sources: vec![("packs/warden/warden.lua".into(), WARDEN.into())],
+        sources: vec![
+            crate::support::help_format(),
+            ("packs/warden/warden.lua".into(), WARDEN.into()),
+        ],
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
         lock: IdLock::parse("class warden:warden = 17\n").unwrap(),

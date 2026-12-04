@@ -16,6 +16,25 @@ end
 
 local SOCIALS = S.socials or {}
 
+-- HELP COMPANION: what a pet does and the commands for it, however the pet was had (the
+-- Warden's TAME help sends players here)
+sm.define.help{
+  words = 'Companion Companions Pets',
+  text = table.concat({
+    'A companion is a beast of your own. It follows you, attacks what you attack, and',
+    'defends you against what attacks you. One weaker than you fights harder, and the',
+    'further below you it is, the more. Its kills are yours. You have one at a time.',
+    '',
+    'It stays with you when you log off and is back beside you when you return. A',
+    'companion that dies is gone for good, and one that outlives you wanders off.',
+    '',
+    '  COMPANION               its level, hit points, kills and bonus',
+    '  NAME COMPANION <name>   names it: letters only, up to ' .. NAME_MAX .. ' of them',
+    '  FREE                    lets it go',
+    '  PET, SCRATCH, BELLYRUB  show it some affection',
+  }, '\n'),
+}
+
 local function no_pet(p) p:tell('You have no companion.') end
 
 --- Whether `s` starts with `prefix`, any case, the prefix taken as typed (no patterns).
