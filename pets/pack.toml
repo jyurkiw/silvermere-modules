@@ -4,6 +4,10 @@ description = "Pets: a monster of your own that follows you and fights beside yo
 requires = ">=1"
 
 [settings]
+# The longest pet name, in letters. At most 10, a character's first name limit, so a name
+# always fits the monster lines.
+name_max = 7
+
 # A pet's level, from its kind's experience value: the highest row whose `exp` it reaches.
 # Starting values from the stock world, for the balance sim to tune (design/pets.md).
 levels = [
@@ -27,3 +31,15 @@ levels = [
 per_level_pct = 4       # hit points and damage
 accuracy_per_level = 1
 max_levels = 10         # at most +40% and +10 accuracy
+
+# The replies to PET, SCRATCH and BELLYRUB: `you` to the owner, `room` to the others there.
+# {pet} is the pet ("Fang", or "your giant rat" / "Devin's giant rat" until it's named) and
+# {owner} the owner's name. A kind not listed, or an action a kind leaves out, uses `default`.
+[settings.socials.default]
+pet = { you = "You pet {pet}. It leans into your hand.", room = "{owner} pets {pet}." }
+scratch = { you = "You scratch {pet} behind the ears. It closes its eyes.", room = "{owner} scratches {pet} behind the ears." }
+bellyrub = { you = "You rub {pet}'s belly. It squirms happily.", room = "{owner} rubs {pet}'s belly." }
+
+[settings.socials."giant rat"]
+pet = { you = "You stroke {pet}. Its whiskers twitch.", room = "{owner} strokes {pet}." }
+bellyrub = { you = "You rub {pet}'s belly. It squeaks and nibbles your finger.", room = "{owner} rubs {pet}'s belly, and gets nibbled." }
