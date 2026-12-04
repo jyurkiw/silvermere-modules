@@ -1,0 +1,64 @@
+# Warlock weapon enchants
+
+Self buffs a Warlock casts on their own weapon. Each one adds elemental damage to melee blows, like a flaming weapon, while it lasts. Each also works with one of the Warlock's attack spells. An enchant comes about two levels before its spell: frost jet, lightning bolt, sunbolt and eldritch bolt.
+
+Most of them share the same shape. A blow procs a short buff, and the attack spell uses it up.
+
+- They last the standard 3 minutes (60 rounds of lasting spells, which tick every 3 seconds). Athame lasts 5 minutes (100).
+- "Ticks" and "rounds" for the procs are combat rounds: `round_tick`, the end of each round of auto-combat.
+- The scrolls can be used by Warlocks (class 11) only.
+
+Meteor swarm and dragon breath enchants aren't designed yet.
+
+## The enchants
+
+### Flametongue (ftng): built
+
+- **Learning it:** level 3. Scroll at the Newhaven spell shop (48) and at Aiken in Silvermere (shop 9), 7 silver.
+- **Casting:** 6 mana, 3 minutes.
+- **Burn:** each landed blow burns for extra damage, a separate row like a proc: 1-4 at level 3, rising to 3-7 at level 11. "Your strike burns <target> for <damage>!"
+- **Heat proc:** 25% on each landed blow. For 2 rounds, the next frost jet does 20% more. Only one at a time; another proc sets it back to 2 rounds.
+  - Proc line: "The air around you heats up."
+  - Ending line, if it runs out unused: "The air around you cools down."
+- **Frost jet:** a successful frost jet uses the heat up. Right after frost jet's damage: "<target>'s heated body is cracked by cold for <damage>!"
+
+### Shock Strike (sbld)
+
+- **Learning it:** level 6. Scroll at Aiken, 10 gold.
+- **Casting:** 10 mana, 3 minutes.
+- **Shock:** each landed blow shocks for a flat 2 (level 6) to 4 (level 12). "Your strike shocks <target> for <damage>!"
+- **Ionized Air proc:** lasts 2 rounds. "The air around you hums with static electricity!"
+  - The next lightning bolt costs less (1 mana at level 6 up to 4 at level 12, given back after the cast) and is easier to cast.
+  - Casting lightning bolt uses it up. "The air around you calms." is said when it's used and when it runs out.
+
+### Shining Strike (gldf)
+
+- **Learning it:** level 10. Scroll at Aiken, 125 gold.
+- **Casting:** 16 mana, 3 minutes.
+- **Glare:** every landed blow blinds the target: -5% accuracy for 1 round. Fire resistance resists it; fire immunity stops it.
+  - "The glare from your mirrored weapon blinds <target>!"
+  - "The glare from your mirrored weapon is resisted!"
+  - "The glare from your mirrored weapon does nothing!"
+  - "<target> recovers from their blindness." (only when it runs out)
+- **Sunbolt:** a sunbolt at a blinded target uses the glare up and confuses it, as the confusion spell does, for 3 rounds. "Your Sunbolt blinds <target> and they stumble around blind!"
+
+### Athame (atng)
+
+- **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 1.2 platinum.
+- **Casting:** 24 mana, 5 minutes.
+- **Surge:** extra damage of a random arcane type (fire, cold or lightning), 40-65, on 20% of landed blows and on every critical. "Power surges around you, burning/freezing/electrocuting <target> for <damage>!"
+- **Arcane anomaly:** an eldritch bolt makes an arcane anomaly for 3 rounds. "An arcane anomaly forms nearby and floats towards you."
+  - The next eldritch bolt uses it up, and it explodes as a fireball: "An explosion rocks the room for <damage>!"
+  - Otherwise it dissipates and gives back 6-9 mana: "The anomaly settles on your skin. You feel energized!"
+
+## Choices made while building
+
+These weren't in the design, so they're starting points to review.
+
+- **The spells' own lines:** the lines as each enchant starts and ends (Flametongue: "Your weapon bursts into flame!" / "The flames around your weapon die away.").
+- **The proc line once:** a proc's line is said when it starts, not again when a later blow sets it back to its full rounds.
+- **Frost jet's 20%:** it is 20% of the damage frost jet dealt (after the monster's cold resistance), rounded, at least 1, dealt with no further resistance.
+- **A frost jet that kills:** it still uses the heat up, with no extra line.
+- **Mana:** the costs are as given: 6, 10, 16 and 24. The last two are double their spells' (sunbolt 8, eldritch bolt 12), more than "+2-5".
+- **Athame's price:** 1.2 platinum is 120 gold (100 gold to the platinum), less than Shining Strike's 125 gold.
+- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.

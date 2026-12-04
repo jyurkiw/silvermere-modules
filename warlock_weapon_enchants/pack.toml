@@ -1,0 +1,13 @@
+name = "warlock_weapon_enchants"
+version = "0.1.0"
+description = "Warlock weapon enchantments: self buffs that add elemental damage to each blow and feed the warlock's attack spells"
+requires = ">=1"
+
+# design/enchants.md. The numbers are starting values for balance tuning.
+[settings.flametongue]
+# the chance on each landed blow that the air heats up, and how many combat rounds it stays
+# hot for frost jet
+proc_pct = 25
+proc_rounds = 2
+# frost jet's extra cold damage while the air is hot, in percent of its own damage
+bonus_pct = 20

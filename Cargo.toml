@@ -9,15 +9,16 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `scripts/rest-hook` branch: the pets pack and the Warden need the owned monsters,
-# pack settings, coloured tells, m:anger and the rested hook in silvermere-lua's open pull
-# requests #2-#17. Back to `main` once they're merged. To test against a local checkout instead, see README "Testing".
+# `scripts/item-currency` branch: the pets pack, the Warden and the warlock weapon
+# enchants need the owned monsters, pack settings, coloured tells, m:anger, the rested
+# hook, spell definitions, cast_done, struck, monster spells and item currencies in
+# silvermere-lua's open pull requests #2-#22. Back to `main` once they're merged. To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/rest-hook" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/rest-hook" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/rest-hook" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/rest-hook" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/rest-hook" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/item-currency" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/item-currency" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/item-currency" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/item-currency" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/item-currency" }
 
 [lib]
 path = "tests/lib.rs"
