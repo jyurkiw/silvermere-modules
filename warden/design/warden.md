@@ -105,6 +105,11 @@ While the Warden rests, its pet beside it heals faster: on each of the Warden's 
 
 - **Leashes**, sold or found, for pets that can't be tamed.
 - **Summoned companions** at higher levels.
+- **PvP.** When Wardens get PvP work, a pet that kills a player needs handling on its own:
+  the death goes through the room's safe-Colliseum check like any death (no penalty in a
+  safe Colliseum, whoever lands the blow), but the attacker's side (the PvP level range and
+  evil points, checked today only for a player's own attack) has to be applied for the pet's
+  owner. Today a pet can't attack a player at all.
 
 ## Decisions
 
