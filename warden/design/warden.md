@@ -1,6 +1,6 @@
 # The Warden 1.0
 
-Status: **ready for review** (2026-12-02), every question answered. A fighter who tames the beasts around it and fights
+Status: **built** (2026-12-03): the class and gear in `warden.lua`, taming in `tame.lua`. Every question answered. Two details the build settled: a `tame` happens when it's typed and the round's swings after it are skipped (one attempt a round, and no spell cast by hand in the same round, before or after), and the javelins aren't tagged ranged, since the Armsman's weapons pack already tags them thrown. A fighter who tames the beasts around it and fights
 beside them. Built on the [pets](../../pets/design/pets.md) pack. This replaces the old
 fork's Warden design (`design/warden.md` in jyurkiw/silvermere), whose companion shared the
 Warden's hit points and couldn't die. Here a companion is a real monster that can.
