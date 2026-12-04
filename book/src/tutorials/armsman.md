@@ -18,10 +18,10 @@ name = "armsman"
 version = "0.1.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
-depends = ["armsman-weapons"]
+depends = ["armsman-weapons", "help-format"]
 ```
 
-The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, and `sm.define.help` for "Armsmen", "Tactics" and "Maneuvers".
+The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, and `sm.define.help` for "Armsmen" (laid out by `help-format`'s `class_help`), "Tactics" and "Maneuvers".
 
 ## 1. Tactics as data
 

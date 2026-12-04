@@ -19,7 +19,7 @@ name = "warden"
 version = "0.1.0"
 description = "The Warden: a fighter who tames the beasts around it and fights beside them"
 requires = ">=1"
-depends = ["pets"]
+depends = ["pets", "help-format"]
 
 [settings]
 tameable = [
