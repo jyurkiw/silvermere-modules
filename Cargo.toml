@@ -9,16 +9,16 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `rooms/04-new-rooms` branch: the Newhaven arena needs the room hooks and sm.room in
-# silvermere-lua's open pull requests #31 and #32, and the Old Trade Road the new rooms
-# and maps stacked on them. Back to `main` once they're merged.
+# `monsters/pets-no-free-attack` branch: the pets pack answers the monster_may_attack
+# hook in silvermere-lua's open pull request #35, whose branch has main merged in (the
+# room hooks, the new rooms and maps). Back to `main` once it's merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "rooms/04-new-rooms" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "rooms/04-new-rooms" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "rooms/04-new-rooms" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "rooms/04-new-rooms" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "rooms/04-new-rooms" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
 
 [lib]
 path = "tests/lib.rs"

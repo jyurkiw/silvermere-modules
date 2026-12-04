@@ -740,7 +740,7 @@ dependencies = [
 [[package]]
 name = "silvermere-engine"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "jiff",
  "metrics",
@@ -758,7 +758,7 @@ dependencies = [
 [[package]]
 name = "silvermere-fsd"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -774,7 +774,7 @@ dependencies = [
 [[package]]
 name = "silvermere-net"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "socket2",
  "thiserror",
@@ -785,7 +785,7 @@ dependencies = [
 [[package]]
 name = "silvermere-rules"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "jiff",
  "rand",
@@ -796,7 +796,7 @@ dependencies = [
 [[package]]
 name = "silvermere-script"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "mlua",
  "serde",
@@ -811,7 +811,7 @@ dependencies = [
 [[package]]
 name = "silvermere-testkit"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -835,7 +835,7 @@ dependencies = [
 [[package]]
 name = "silvermere-text"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -847,7 +847,7 @@ dependencies = [
 [[package]]
 name = "silvermere-types"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F04-new-rooms#d047188419daf5ccd700bd3febd25461c556355b"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fpets-no-free-attack#0c520e01badca89616f777bd05b6d1febe8087e6"
 dependencies = [
  "bitflags",
  "jiff",
