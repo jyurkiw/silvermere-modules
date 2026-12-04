@@ -27,13 +27,20 @@ M.AGED_TITAN = 75     -- Very Powerful Spells, the aged titan in the Ancient Kee
 
 --- Defines an enchant: `id`, `name`, `short`, `level`, `mana`, `rounds` (its duration),
 --- `desc` (up to 2 lines), `on` and `off` (the lines as it starts and ends), `cost` and
---- `currency` (its scroll's price) and `shops`.
+--- `currency` (its scroll's price) and `shops`. `cast_texts` (optional) replaces the cast
+--- lines: the caster's, the target's and the room's.
 function M.define(e)
   local lines = e.id .. '_lines'
   sm.define.message{ id = lines, texts = { e.off, '', e.on } }
+  local msgnum
+  if e.cast_texts then
+    sm.define.message{ id = e.id .. '_cast', texts = e.cast_texts }
+    msgnum = sm.id.message(e.id .. '_cast')
+  end
   sm.define.spell{
     id = e.id, like = M.BLUR, name = e.name, short = e.short, desc = e.desc,
     level = e.level, mana = e.mana, duration = e.rounds, magery = 'Mage', magelvl = 2,
+    msgnum = msgnum,
     -- the work is all in the scripts: blur's dodge, of nothing, only holds the slot
     minval = 0, maxval = 0,
     abilities = { { name = 'Dodge' }, { name = 'DescMsg', value = sm.id.message(lines) } },

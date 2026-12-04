@@ -55,3 +55,16 @@ melee_min = 5
 melee_max = 9
 meteor_min = 9
 meteor_max = 12
+
+[settings.wyrmtongue]
+# every landed blow adds a stack of heat, up to max_stacks; a stack lasts stack_rounds
+# combat rounds (each new one sets it back), then one falls off and the count starts again
+max_stacks = 20
+stack_rounds = 12
+# each stack takes this much off the next dragonfire's mana, in percent
+discount_pct = 2
+# with this many stacks a dragonfire sweeps the room; a dragonfire uses up
+# consume_min-consume_max stacks
+sweep_at = 10
+consume_min = 10
+consume_max = 15

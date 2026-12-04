@@ -44,3 +44,5 @@ mod wwe_shining_strike;
 mod wwe_shock_strike;
 #[path = "../warlock_weapon_enchants/tests/world.rs"]
 mod wwe_world;
+#[path = "../warlock_weapon_enchants/tests/wyrmtongue.rs"]
+mod wwe_wyrmtongue;

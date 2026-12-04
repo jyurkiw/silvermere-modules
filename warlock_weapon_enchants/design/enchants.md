@@ -61,7 +61,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 - Any consumption clears every stack. All of its damage is cut by the monster's armour, as a weapon blow's is.
 - "Detritus" or "debris" is picked at random for each line.
 
-### Wyrmtongue (wtng): designed, not built
+### Wyrmtongue (wtng): built
 
 - **Learning it:** level 28. Scroll at the aged titan (shop 75), 45 platinum (4,500 gold).
 - **Casting:** 32 mana, 5 minutes. "You cast Wyrmtongue on your <weapon>." / "It glows with an inner heat."
@@ -110,6 +110,10 @@ Starting points, to review:
 - **Owned monsters** are left out of the sweep, as in Athame's explosion.
 - **No weapon:** "your <weapon>" reads "your weapon" when nothing is wielded.
 - **Falling below 10 stacks** is silent. Dragonfire then hits only its target.
+- **The sweep line** is said only when there's another monster in the room to sweep.
+- **The spell ending** clears Wyrmtongue's stacks at the end of that round, as Accretion Blade's are.
+- **Wyrmtongue's own lines:** "You cast Wyrmtongue on your <weapon>." / "It glows with an inner heat." replace the stock cast line; the others in the room still see the stock ones. Its ending line: "The heat fades from your weapon."
+
 
 Engine support needed (silvermere-lua, stacked after #22):
 
