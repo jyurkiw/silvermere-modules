@@ -1,0 +1,12 @@
+name = "newhaven-arena"
+version = "0.1.0"
+description = "The Newhaven arena rebuilt from room hooks: the level caps and the spawns, with no Arena room type"
+requires = ">=1"
+
+# design/newhaven-arena.md
+[settings]
+# the chance, in percent, that an arena room with more players than wild monsters spawns
+# one on a combat round (the stock Arena type's 90)
+chance = 90
+# the monster group the arena spawns from (the stock rooms' 6)
+group = 6

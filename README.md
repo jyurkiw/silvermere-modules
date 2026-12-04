@@ -12,6 +12,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [warlock_weapon_enchants](warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
 | [help-format](help-format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
 | [invisibility](invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
+| [newhaven-arena](newhaven-arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
 
 Each pack's design notes are in its `design/` folder.
 

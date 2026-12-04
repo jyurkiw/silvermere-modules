@@ -19,3 +19,4 @@
 - [A monster of your own: pets](tutorials/pets.md)
 - [Spells with scripted effects: weapon enchants](tutorials/weapon-enchants.md)
 - [Changing who monsters pick: Invisibility](tutorials/invisibility.md)
+- [Rooms that run on hooks: the Newhaven arena](tutorials/newhaven-arena.md)

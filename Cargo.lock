@@ -613,9 +613,9 @@ checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "log",
  "once_cell",
@@ -739,8 +739,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-engine"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "jiff",
  "metrics",
@@ -757,8 +757,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-fsd"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -773,8 +773,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-net"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "socket2",
  "thiserror",
@@ -784,8 +784,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-rules"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "jiff",
  "rand",
@@ -795,8 +795,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-script"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "mlua",
  "serde",
@@ -810,8 +810,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-testkit"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -834,8 +834,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-text"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -846,8 +846,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-types"
-version = "1.0.7"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fcast-rolled#bb24805d36fc0317705e4797272f42cdd4b146e0"
+version = "1.0.8"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=rooms%2F03-hooks#66869bea073e00668e1dcf07d2871dafa8549af6"
 dependencies = [
  "bitflags",
  "jiff",
