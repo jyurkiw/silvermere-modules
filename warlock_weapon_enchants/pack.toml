@@ -11,3 +11,10 @@ proc_pct = 25
 proc_rounds = 2
 # frost jet's extra cold damage while the air is hot, in percent of its own damage
 bonus_pct = 20
+
+[settings.shock_strike]
+# the chance on each landed blow that the air ionizes, and how many combat rounds it lasts
+proc_pct = 25
+proc_rounds = 2
+# what ionized air adds to the next lightning bolt's chance to cast
+chance_add = 10

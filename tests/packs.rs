@@ -34,5 +34,7 @@ mod warden_rest;
 mod warden_tame;
 #[path = "../warlock_weapon_enchants/tests/flametongue.rs"]
 mod wwe_flametongue;
+#[path = "../warlock_weapon_enchants/tests/shock_strike.rs"]
+mod wwe_shock_strike;
 #[path = "../warlock_weapon_enchants/tests/world.rs"]
 mod wwe_world;
