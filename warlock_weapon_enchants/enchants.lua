@@ -64,11 +64,12 @@ end
 
 -- ------------------------------------------------------------------ procs
 
--- proc name -> { off = line told when it runs out }
+-- proc name -> { off = line told when it runs out, ran_out = function(p) or nil }
 local PROCS = {}
 
---- Registers a proc and the line told when it runs out unused.
-function M.proc_kind(name, off) PROCS[name] = { off = off } end
+--- Registers a proc, the line told when it runs out unused, and what else happens then
+--- (`ran_out(p)`, optional).
+function M.proc_kind(name, off, ran_out) PROCS[name] = { off = off, ran_out = ran_out } end
 
 local function procs(p)
   local st = sm.session(p)
@@ -106,6 +107,7 @@ sm.on('round_tick', function()
           list[name] = nil
           local k = PROCS[name]
           if k and k.off then p:tell(k.off) end
+          if k and k.ran_out then k.ran_out(p) end
         else
           list[name] = left - 1
         end

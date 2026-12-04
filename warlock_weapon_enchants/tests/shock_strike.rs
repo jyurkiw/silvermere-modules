@@ -62,7 +62,7 @@ fn the_spell_and_its_scroll() {
     let scroll = item(&w, "scroll of shock strike");
     assert_eq!(
         (w.items[&scroll].cost, w.items[&scroll].currency),
-        (10, Currency::Gold)
+        (60, Currency::Gold)
     );
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
     assert!(sells(AIKEN));

@@ -32,6 +32,8 @@ mod warden_gear;
 mod warden_rest;
 #[path = "../warden/tests/tame.rs"]
 mod warden_tame;
+#[path = "../warlock_weapon_enchants/tests/athame.rs"]
+mod wwe_athame;
 #[path = "../warlock_weapon_enchants/tests/flametongue.rs"]
 mod wwe_flametongue;
 #[path = "../warlock_weapon_enchants/tests/shining_strike.rs"]
