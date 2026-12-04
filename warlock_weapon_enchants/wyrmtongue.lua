@@ -2,7 +2,7 @@
 -- the heat makes the next dragonfire cheaper; with enough of it, dragonfire sweeps the
 -- room.
 --
---   * level 28, 32 mana, 5 minutes; the scroll is 45 platinum at the aged titan
+--   * level 28, 32 mana, 5 minutes; the scroll is 25 platinum at the aged titan
 --   * every landed blow adds a stack of heat, up to 20. A stack lasts 12 rounds, each new
 --     one setting that back; when it runs out one stack falls off and the 12 start again
 --   * dragonfire costs 2% less a stack (its mana given back after the cast)
@@ -32,7 +32,7 @@ E.define{
   cast_texts = { '', '%s casts %s upon you!', '%s casts %s on %s!' },
   on = '',
   off = 'The heat fades from your weapon.',
-  cost = 45, currency = 'Platinum', shops = { E.AGED_TITAN },
+  cost = 25, currency = 'Platinum', shops = { E.AGED_TITAN },
 }
 
 --- The name of the player's weapon, or "weapon" with none in hand.

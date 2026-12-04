@@ -102,7 +102,7 @@ fn the_spell_and_its_scroll() {
     let scroll = item(&w, "scroll of wyrmtongue");
     assert_eq!(
         (w.items[&scroll].cost, w.items[&scroll].currency),
-        (45, Currency::Platinum)
+        (25, Currency::Platinum)
     );
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
     assert!(sells(AGED_TITAN) && !sells(BLUE_TOWER));
