@@ -9,7 +9,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [armsman-weapons](armsman-weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
 | [pets](pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13, not yet on `main`). |
 | [warden](warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets`, and silvermere-lua's PRs #2-#16. |
-| [warlock_weapon_enchants](warlock_weapon_enchants) | Warlock weapon enchants: self buffs that add elemental damage to each blow and feed the Warlock's attack spells. So far Flametongue (frost jet). Needs silvermere-lua's PRs #2-#22. |
+| [warlock_weapon_enchants](warlock_weapon_enchants) | Warlock weapon enchants: self buffs that add elemental damage to each blow and feed the Warlock's attack spells. So far Flametongue (frost jet) and Shock Strike (lightning bolt). Needs silvermere-lua's PRs #2-#22. |
 
 Each pack's design notes are in its `design/` folder.
 

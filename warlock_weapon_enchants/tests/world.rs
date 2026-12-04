@@ -20,10 +20,12 @@ use silvermere_types::records::{Shop, ShopSlot};
 pub const PACK: &str = include_str!("../pack.toml");
 pub const ENCHANTS: &str = include_str!("../enchants.lua");
 pub const FLAMETONGUE: &str = include_str!("../flametongue.lua");
+pub const SHOCK_STRIKE: &str = include_str!("../shock_strike.lua");
 
 pub const WARLOCK: ClassNo = ClassNo(11);
 pub const BLUR: SpellNo = SpellNo(129);
 pub const FROST_JET: SpellNo = SpellNo(5);
+pub const LIGHTNING_BOLT: SpellNo = SpellNo(8);
 pub const BLUR_SCROLL: ItemNo = ItemNo(373);
 pub const AIKEN: ShopNo = ShopNo(9);
 pub const NEWHAVEN: ShopNo = ShopNo(48);
@@ -102,7 +104,15 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
         &[(Ability::DamageArmour, 0)],
     );
     fjet.element = Element::from_code(0);
+    // lightning bolt: the same, 5 mana, no difficulty, lightning
+    let mut lbol = fjet.clone();
+    lbol.number = LIGHTNING_BOLT;
+    lbol.name = "lightning bolt".into();
+    lbol.shortnm = "lbol".into();
+    (lbol.mana, lbol.diff) = (5, 0);
+    lbol.element = Element::from_code(3);
     w.spells.insert(FROST_JET, fjet);
+    w.spells.insert(LIGHTNING_BOLT, lbol);
     for m in casting::messages() {
         w.messages.entry(m.number).or_insert(m);
     }
@@ -176,7 +186,7 @@ pub fn item(w: &World, name: &str) -> ItemNo {
         .unwrap_or_else(|| panic!("no item {name}"))
 }
 
-/// Vesper, a Warlock of `level` who knows frost jet and every spell the pack defined, with
+/// Vesper, a Warlock of `level` who knows frost jet, lightning bolt and every spell the pack defined, with
 /// a sure cast and mana to spare, and a giant rat of 200 hit points.
 pub fn warlock_and_rat(w: &mut World, level: u16) -> (SessionId, ActiveMonsterId) {
     let p = kang(w, "Vesper", MessageLevel::High);
@@ -189,8 +199,9 @@ pub fn warlock_and_rat(w: &mut World, level: u16) -> (SessionId, ActiveMonsterId
     c.spellbook = vec![SpellNo(0); 100];
     c.nspellslots = 100;
     c.spellbook[0] = FROST_JET;
+    c.spellbook[1] = LIGHTNING_BOLT;
     for (i, n) in defined.into_iter().enumerate() {
-        c.spellbook[1 + i] = n;
+        c.spellbook[2 + i] = n;
     }
     let rat = spawn(w, RAT, ARENA, 1);
     let m = w.active_monsters.peek_mut(rat).unwrap();
@@ -205,4 +216,12 @@ pub fn enchant(w: &mut World, p: SessionId, n: SpellNo, rounds: i16) {
     let i = c.spells.iter().position(|s| s.0 == 0).unwrap();
     c.spells[i] = n;
     c.spellrnds[i] = rounds;
+}
+
+/// The player casts the spell `short` at the rat in auto-combat; the lines.
+pub fn cast_at_rat(w: &mut World, p: SessionId, short: &str) -> Vec<String> {
+    casting::run(w, p, &format!("{short} rat"));
+    casting::energy_round(w, p);
+    assert!(silvermere_engine::combat::autocombat::do_autocombat_for_user(w, p));
+    lines(w, p)
 }

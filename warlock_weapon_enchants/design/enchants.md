@@ -22,7 +22,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
   - Ending line, if it runs out unused: "The air around you cools down."
 - **Frost jet:** a successful frost jet uses the heat up. Right after frost jet's damage: "<target>'s heated body is cracked by cold for <damage>!"
 
-### Shock Strike (sbld)
+### Shock Strike (sbld): built
 
 - **Learning it:** level 6. Scroll at Aiken, 10 gold.
 - **Casting:** 10 mana, 3 minutes.
@@ -61,4 +61,7 @@ These weren't in the design, so they're starting points to review.
 - **A frost jet that kills:** it still uses the heat up, with no extra line.
 - **Mana:** the costs are as given: 6, 10, 16 and 24. The last two are double their spells' (sunbolt 8, eldritch bolt 12), more than "+2-5".
 - **Athame's price:** 1.2 platinum is 120 gold (100 gold to the platinum), less than Shining Strike's 125 gold.
+- **Shock Strike's proc chance:** the design gives none, so it starts at Flametongue's 25% (a setting).
+- **Shock Strike's easier cast:** the design gives no number. Ionized air adds 10 to lightning bolt's chance to cast (a setting).
+- **Shock Strike's mana back:** it comes after the cast. A failed bolt costs half its mana, so it gets half back.
 - **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.
