@@ -10,8 +10,8 @@ publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
 # `monsters/pets-no-free-attack` branch: the pets pack answers the monster_may_attack
-# hook in silvermere-lua's open pull request #35 (based on main, which has the room hooks
-# the Newhaven arena needs). Back to `main` once it's merged.
+# hook in silvermere-lua's open pull request #35, whose branch has main merged in (the
+# room hooks, the new rooms and maps). Back to `main` once it's merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
 silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/pets-no-free-attack" }
