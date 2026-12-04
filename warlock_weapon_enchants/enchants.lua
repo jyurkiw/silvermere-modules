@@ -1,7 +1,7 @@
 -- The warlock weapon enchants' shared parts (design/enchants.md):
 --
---   * M.define{...}: an enchant's lasting spell, its lines, its scroll and the shops that
---     sell it
+--   * M.define{...}: an enchant's lasting spell, its lines (and its own cast message, if
+--     it has one), its scroll and the shops that sell it
 --   * M.on(p, id): whether the enchant is on the player
 --   * procs: the short buffs an enchant's blows give, counted in combat rounds, that the
 --     warlock's attack spells consume

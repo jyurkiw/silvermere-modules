@@ -90,7 +90,7 @@ These weren't in the design, so they're starting points to review.
 - **Athame's anomaly:** only a successful eldritch bolt makes or sets off an anomaly. It is only made while Athame is on, but one already made can be set off after Athame ends. Setting one off doesn't make another.
 - **Athame's explosion:** "basically fireball" is one roll of the stock fireball's base damage, 33-45 (settings), dealt as fire to every monster in the room that isn't someone's own. The eldritch bolt's target takes it too.
 - **Athame's mana:** the 6-9 mana comes back when the anomaly runs out unused.
-- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`, and `swing` for Accretion Blade's round of blows). The scrolls copy the scroll of blur.
+- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`, and `swing` for Accretion Blade's round of blows). The scrolls copy the scroll of blur. Wyrmtongue has a cast message of its own (`cast_texts` in `M.define`), with the caster's line left empty so the script can name the weapon.
 
 ## Choices for Accretion Blade and Wyrmtongue
 
