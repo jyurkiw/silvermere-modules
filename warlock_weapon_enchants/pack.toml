@@ -29,3 +29,17 @@ max_stacks = 5
 glare_rounds = 2
 # a sunbolt at a blinded monster confuses it (stock confusion) for this many of its rounds
 confuse_rounds = 3
+
+[settings.athame]
+# the chance on each landed blow (every critical one surges) of a surge of fire, cold or
+# lightning, and its damage
+surge_pct = 20
+surge_min = 40
+surge_max = 65
+# an eldritch bolt's arcane anomaly: the combat rounds it waits for the next bolt, the
+# fireball it explodes into, and the mana it gives back if it settles instead
+anomaly_rounds = 3
+explosion_min = 33
+explosion_max = 45
+mana_min = 6
+mana_max = 9

@@ -42,7 +42,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
   - "<target> recovers from their blindness." (only when it runs out)
 - **Sunbolt:** a sunbolt at a blinded target uses the glare up and confuses it, as the confusion spell does, for 3 rounds. "Your Sunbolt blinds <target> and they stumble around blind!"
 
-### Athame (atng)
+### Athame (atng): built
 
 - **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 1.2 platinum.
 - **Casting:** 24 mana, 5 minutes.
@@ -68,4 +68,7 @@ These weren't in the design, so they're starting points to review.
 - **Shining Strike's length:** players and monsters attack in either order in a round, and `round_tick` comes after both. So the "1 tick" glare lasts to the end of the round after the blow (setting `glare_rounds = 2`); otherwise a monster that attacks first in the round would never be blinded.
 - **Shining Strike against fire resistance:** immunity (100% or more) always stops it; a resistance of N% resists it N% of the time.
 - **Shining Strike's confusion:** a sunbolt only confuses when it succeeds and does damage. The confusion is the stock spell's (63) at its own strength, for 3 of the monster's rounds.
+- **Athame's anomaly:** only a successful eldritch bolt makes or sets off an anomaly. It is only made while Athame is on, but one already made can be set off after Athame ends. Setting one off doesn't make another.
+- **Athame's explosion:** "basically fireball" is one roll of the stock fireball's base damage, 33-45 (settings), dealt as fire to every monster in the room that isn't someone's own. The eldritch bolt's target takes it too.
+- **Athame's mana:** the 6-9 mana comes back when the anomaly runs out unused.
 - **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.
