@@ -31,7 +31,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
   - The next lightning bolt costs less (1 mana at level 6 up to 4 at level 12, given back after the cast) and is easier to cast.
   - Casting lightning bolt uses it up. "The air around you calms." is said when it's used and when it runs out.
 
-### Shining Strike (gldf)
+### Shining Strike (gldf): built
 
 - **Learning it:** level 10. Scroll at Aiken, 125 gold.
 - **Casting:** 16 mana, 3 minutes.
@@ -64,4 +64,8 @@ These weren't in the design, so they're starting points to review.
 - **Shock Strike's proc chance:** the design gives none, so it starts at Flametongue's 25% (a setting).
 - **Shock Strike's easier cast:** the design gives no number. Ionized air adds 10 to lightning bolt's chance to cast (a setting).
 - **Shock Strike's mana back:** it comes after the cast. A failed bolt costs half its mana, so it gets half back.
+- **Shining Strike's stacking:** "-5% accuracy per hit" is read as stacking, each glaring blow another 5% off the monster's chance to hit, up to 5 blows (25%). The glare is set back to its full length by each blow. The amount and the cap are settings.
+- **Shining Strike's length:** players and monsters attack in either order in a round, and `round_tick` comes after both. So the "1 tick" glare lasts to the end of the round after the blow (setting `glare_rounds = 2`); otherwise a monster that attacks first in the round would never be blinded.
+- **Shining Strike against fire resistance:** immunity (100% or more) always stops it; a resistance of N% resists it N% of the time.
+- **Shining Strike's confusion:** a sunbolt only confuses when it succeeds and does damage. The confusion is the stock spell's (63) at its own strength, for 3 of the monster's rounds.
 - **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.
