@@ -1,0 +1,170 @@
+//! The Old Trade Road (old-trade-road/old_trade_road.lua): room 1/47 becomes the Western
+//! Gate with an exit west, and the road starts on a map of its own.
+//!
+//! The world is the combat fixture with room 1/47 and its three stock neighbours as blank
+//! rooms: the stock exits north (46), south (48) and east (449).
+
+use crate::casting::{lines, plr};
+use crate::combat_flow::world as combat_world;
+
+use std::sync::Arc;
+
+use silvermere_engine::lua::{self, ScriptSetup};
+use silvermere_engine::movement::move_user::move_user;
+use silvermere_engine::world::blank;
+use silvermere_engine::{SessionId, World};
+use silvermere_script::{IdLock, Kind};
+use silvermere_testkit::fixtures::base::enter;
+use silvermere_types::enums::{ExitType, MessageLevel};
+use silvermere_types::ids::{RoomId, RoomKey};
+use silvermere_types::records::Exit;
+
+pub const PACK: &str = include_str!("../pack.toml");
+pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
+
+const GATE: RoomKey = RoomKey::new(1, 47);
+const ROAD: RoomKey = RoomKey::new(18, 1);
+const WEST: i16 = 3;
+const EAST: i16 = 2;
+
+const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smaller than the \
+    Main gates across the city, they stand over ten feet high, and are made of three foot \
+    thick, steel-banded hardwood. A guard tower stands north of the gate, manned by a lone \
+    sentry. Westwall St. continues to the north and south, while Crown street angles off to \
+    the east.";
+
+fn exit(room: u32) -> Exit {
+    Exit {
+        target: RoomId(room),
+        ..Exit::NONE
+    }
+}
+
+/// The world with the pack defined, and the lock the definitions left.
+fn world() -> World {
+    let mut w = combat_world();
+    let state = w.room_state.values().next().unwrap().clone();
+    let mut gate = blank::clear_room(GATE);
+    gate.name = "Intersection".into();
+    gate.exits[0] = exit(46);
+    gate.exits[1] = exit(48);
+    gate.exits[2] = exit(449);
+    w.rooms.insert(GATE, gate);
+    for n in [46, 48, 449] {
+        w.rooms
+            .insert(RoomKey::new(1, n), blank::clear_room(RoomKey::new(1, n)));
+    }
+    for n in [47, 46, 48, 449] {
+        let mut st = state.clone();
+        st.monsters = Default::default();
+        st.nummonsters = 0;
+        w.room_state.insert(RoomKey::new(1, n), st);
+    }
+    w.script_setup = Some(Arc::new(ScriptSetup {
+        sources: vec![
+            ("packs/old-trade-road/pack.toml".into(), PACK.into()),
+            (
+                "packs/old-trade-road/old_trade_road.lua".into(),
+                SCRIPT.into(),
+            ),
+        ],
+        memory: 16 * 1024 * 1024,
+        budgets: Default::default(),
+        lock: IdLock::default(),
+    }));
+    lua::define_into_world(&mut w).expect("the definitions apply");
+    lua::start(&mut w).expect("the pack starts");
+    w
+}
+
+/// What the player was sent, as rows on their screen, untrimmed.
+fn screen(w: &mut World, id: SessionId) -> Vec<String> {
+    let prompt = silvermere_engine::tell::prompt_bytes(w, id);
+    let palette = silvermere_engine::tell::palette_of(w, id);
+    let s = w.session_mut(id).unwrap();
+    let b = s.output.render(palette, &prompt);
+    s.output.clear();
+    crate::support::screen_rows(&String::from_utf8_lossy(&b))
+}
+
+fn at(w: &World, id: SessionId) -> RoomKey {
+    w.session(id).unwrap().room_key().unwrap()
+}
+
+#[test]
+fn the_intersection_becomes_the_western_gate() {
+    let w = world();
+    let gate = w.room(GATE).unwrap();
+    assert_eq!(gate.name, "Western Gate");
+    let desc: Vec<&str> = gate
+        .desc
+        .iter()
+        .map(String::as_str)
+        .filter(|l| !l.is_empty())
+        .collect();
+    assert!(
+        desc.iter().all(|l| l.len() <= 70 && !l.starts_with(' ')),
+        "{desc:?}"
+    );
+    assert_eq!(
+        desc.join(" "),
+        GATE_DESC.split_whitespace().collect::<Vec<_>>().join(" ")
+    );
+    // the stock exits stay; west is new, onto the road's map
+    assert_eq!(gate.exits[0].target, RoomId(46));
+    assert_eq!(gate.exits[1].target, RoomId(48));
+    assert_eq!(gate.exits[2].target, RoomId(449));
+    let west = gate.exits[WEST as usize];
+    assert_eq!(
+        (west.kind, west.target, west.par1),
+        (ExitType::MapChange, RoomId(1), 18)
+    );
+    lua::stop();
+}
+
+#[test]
+fn the_road_starts_on_map_18_west_of_the_gate() {
+    let w = world();
+    let road = w.room(ROAD).unwrap();
+    assert_eq!(road.name, "The Old Trade Road");
+    let east = road.exits[EAST as usize];
+    assert_eq!(
+        (east.kind, east.target, east.par1),
+        (ExitType::MapChange, RoomId(47), 1)
+    );
+    let lock = &w.script_setup.as_ref().unwrap().lock;
+    assert_eq!(
+        lock.get(Kind::Map, "old-trade-road:old_trade_road"),
+        Some(18)
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_player_walks_out_of_the_gate_and_back() {
+    let mut w = world();
+    let id = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    plr(&mut w, id).verbose = 1; // rooms shown with their descriptions
+    lines(&mut w, id);
+    assert!(move_user(&mut w, id, WEST, 0));
+    assert_eq!(at(&w, id), ROAD);
+    let seen = lines(&mut w, id).join(" ");
+    assert!(seen.contains("The Old Trade Road"), "{seen}");
+    assert!(seen.contains("worn smooth by generations"), "{seen}");
+    assert!(move_user(&mut w, id, EAST, 0));
+    assert_eq!(at(&w, id), GATE);
+    let rows = screen(&mut w, id);
+    assert!(rows.iter().any(|r| r.trim() == "Western Gate"), "{rows:#?}");
+    // the game indents the paragraph 4 spaces and wraps it to the screen
+    let first = rows
+        .iter()
+        .position(|r| r.contains("Before you stands"))
+        .unwrap_or_else(|| panic!("{rows:#?}"));
+    assert!(
+        rows[first].starts_with("    Before you stands"),
+        "{rows:#?}"
+    );
+    assert!(rows[first + 1].starts_with(|c: char| c != ' '), "{rows:#?}");
+    assert!(rows.iter().all(|r| r.trim_end().len() <= 79), "{rows:#?}");
+    lua::stop();
+}

@@ -20,3 +20,4 @@
 - [Spells with scripted effects: weapon enchants](tutorials/weapon-enchants.md)
 - [Changing who monsters pick: Invisibility](tutorials/invisibility.md)
 - [Rooms that run on hooks: the Newhaven arena](tutorials/newhaven-arena.md)
+- [New rooms and a new map: the Old Trade Road](tutorials/old-trade-road.md)

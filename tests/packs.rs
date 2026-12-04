@@ -24,6 +24,8 @@ mod invis_spells;
 mod invis_world;
 #[path = "../newhaven-arena/tests/arena.rs"]
 mod newhaven_arena;
+#[path = "../old-trade-road/tests/road.rs"]
+mod old_trade_road;
 #[path = "../pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../pets/tests/core.rs"]

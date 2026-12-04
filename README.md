@@ -13,6 +13,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [help-format](help-format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
 | [invisibility](invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
 | [newhaven-arena](newhaven-arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
+| [old-trade-road](old-trade-road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18). Needs silvermere-lua's new rooms and maps. |
 
 Each pack's design notes are in its `design/` folder.
 

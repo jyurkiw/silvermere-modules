@@ -37,7 +37,7 @@ The server checks every manifest before any script runs. A missing `pack.toml`, 
 
 Scripts give their new records names: `sm.id.item('throwing_axe')`. Inside a pack, the name is the pack's own. In `scripts/ids.lock` it's `armsman-weapons:throwing_axe`, so two packs can each have a `throwing_axe`. To name another pack's record, give it in full: `sm.id.item('armsman-weapons:mjolnir')`.
 
-A name gets its number the first time it's used: classes from 16, items from 9000, shops from 900, spells from 2000, text blocks and messages from 20000. The number never changes after that, because characters store their class and items by number. Commit `ids.lock` with the scripts.
+A name gets its number the first time it's used: classes from 16, items from 9000, shops from 900, spells from 2000, text blocks and messages from 20000. A new map (`sm.id.map`) gets the first map number nothing uses, from 18, and a new room the next free number on its map, written `map/room` in the lock. The number never changes after that, because characters store their class and items by number. Commit `ids.lock` with the scripts.
 
 Saved values are the pack's own in the same way. `sm.saved(p).tactic` in the `armsman` pack is stored as `armsman:tactic`.
 

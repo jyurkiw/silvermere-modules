@@ -1,0 +1,6 @@
+name = "old-trade-road"
+version = "0.1.0"
+description = "The Old Trade Road: the city's Western Gate and a new map west of it"
+requires = ">=1"
+
+# design/old-trade-road.md
