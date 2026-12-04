@@ -7,6 +7,7 @@ You'll use:
 - owned monsters: `m:set_owner`, `p:pets()`, `sm.spawn{ owner = p }`
 - `sm.saved` records, and `s:update`
 - the pet hooks: `owner_attacks`, `owner_attacked`, `pet_attacked`, `pet_died`, `owner_died`, `pet_left_behind`
+- `monster_may_attack`, to hold a monster back
 - `login`, `logout`, `level_changed` and `monster_loot`
 - `m:set_bonus` and `m:set_display_name`
 - commands that hand the line on when it isn't theirs
@@ -186,6 +187,20 @@ end)
 ```
 
 `m:attack(t)` sets the pet on a monster. `beside` makes sure the target is still alive and in the pet's room.
+
+The game has two more ways a monster turns on a player by itself:
+- **The free swing:** one monster in the room may take a swing at a player walking out.
+- **Watching:** HIDE, SNEAK, CLOSE and LOCK ask whether a monster in the room would attack.
+
+A pet with an evil alignment passes both of the game's tests, so it would bite its own owner on the way out. `monster_may_attack` lets the pack hold it back. Returning `false` refuses; any other answer leaves it to the game:
+
+```lua
+sm.on('monster_may_attack', function(m, p, why)
+  if m:owner() ~= nil then return false end
+end)
+```
+
+`why` is `"free"` or `"watching"`. A pack that wants an unruly pet could let it through now and then.
 
 A pet's kills go to its owner. `monster_loot` gets the pet that made the kill, so the pack counts it on the record:
 

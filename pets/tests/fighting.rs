@@ -11,6 +11,7 @@ use silvermere_engine::lua;
 use silvermere_engine::monsters::owned;
 use silvermere_rules::combat::Move;
 use silvermere_script::mlua::Value;
+use silvermere_types::enums::Alignment;
 use silvermere_types::ids::ActiveMonsterId;
 
 fn full(w: &mut World, m: ActiveMonsterId) {
@@ -92,5 +93,42 @@ fn a_pets_kills_count_on_its_record() {
         panic!("a record")
     };
     assert_eq!(t.get::<i64>(4).unwrap(), 1, "one kill");
+    lua::stop();
+}
+
+/// An evil pet that always takes its swing, as the one that bit its owner walking out.
+fn evil(w: &mut World, m: ActiveMonsterId) {
+    let mon = w.active_monsters.peek_mut(m).unwrap();
+    mon.followpct = 100;
+    mon.alignment = Alignment::ChaoticEvil;
+    mon.friendly = 0;
+}
+
+#[test]
+fn a_pet_takes_no_free_swing_at_a_player_walking_out() {
+    use silvermere_engine::movement::move_user::give_monsters_a_free_attack;
+    let mut w = with_pack(PACK, &[]);
+    let (p, pet) = owner_and_rat(&mut w, 1, 9, 20);
+    call(&mut w, "adopt", p, pet);
+    evil(&mut w, pet);
+    give_monsters_a_free_attack(&mut w, p);
+    let attackers = |w: &World| w.session(p).unwrap().player().unwrap().attackers;
+    assert_eq!(attackers(&w), 0, "its owner walks out unbitten");
+    // a wild monster beside it still swings
+    let wild = spawn(&mut w, RAT, ARENA, 2);
+    evil(&mut w, wild);
+    give_monsters_a_free_attack(&mut w, p);
+    assert_eq!(attackers(&w), 1);
+    lua::stop();
+}
+
+#[test]
+fn a_pet_doesnt_stop_its_owner_hiding() {
+    use silvermere_engine::combat::monster_could_attack;
+    let mut w = with_pack(PACK, &[]);
+    let (p, pet) = owner_and_rat(&mut w, 1, 9, 20);
+    call(&mut w, "adopt", p, pet);
+    evil(&mut w, pet);
+    assert!(!monster_could_attack(&mut w, p));
     lua::stop();
 }

@@ -202,6 +202,12 @@ sm.on('pet_attacked', function(m, attacker)
   if beside(m, m:target()) == nil and beside(m, attacker) then m:attack(attacker) end
 end)
 
+-- it turns on no player by itself: no free swing at someone walking out of the room (an evil
+-- pet would bite its own owner), and it doesn't count as a monster watching a player hide
+sm.on('monster_may_attack', function(m, p, why)
+  if m:owner() ~= nil then return false end
+end)
+
 -- its kills are its owner's, and count on its sheet
 sm.on('monster_loot', function(dead, killer, pet)
   if pet == nil or killer == nil then return end
