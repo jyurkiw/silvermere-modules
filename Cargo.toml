@@ -9,15 +9,16 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `scripts/tell-clears-prompt` branch: the pets pack needs the owned monsters and pack
-# settings in silvermere-lua's open pull requests #2-#12. Back to `main` once they're
-# merged. To test against a local checkout instead, see README "Testing".
+# `scripts/cast-rolled` branch: the pets pack, the Warden and the warlock weapon
+# enchants need the owned monsters, pack settings, coloured tells, m:anger, the rested
+# hook, spell definitions, cast_done, struck, monster spells, item currencies, armoured
+# damage and cast_done's roll in silvermere-lua's open pull requests #2-#24. Back to `main` once they're merged. To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/tell-clears-prompt" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/cast-rolled" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/cast-rolled" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/cast-rolled" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/cast-rolled" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/cast-rolled" }
 
 [lib]
 path = "tests/lib.rs"

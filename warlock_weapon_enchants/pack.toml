@@ -1,0 +1,70 @@
+name = "warlock_weapon_enchants"
+version = "0.1.0"
+description = "Warlock weapon enchantments: self buffs that add elemental damage to each blow and feed the warlock's attack spells"
+requires = ">=1"
+
+# design/enchants.md. The numbers are starting values for balance tuning.
+[settings.flametongue]
+# the chance on each landed blow that the air heats up, and how many combat rounds it stays
+# hot for frost jet
+proc_pct = 25
+proc_rounds = 2
+# frost jet's extra cold damage while the air is hot, in percent of its own damage
+bonus_pct = 20
+
+[settings.shock_strike]
+# the chance on each landed blow that the air ionizes, and how many combat rounds it lasts
+proc_pct = 25
+proc_rounds = 2
+# what ionized air adds to the next lightning bolt's chance to cast
+chance_add = 10
+
+[settings.shining_strike]
+# each glaring blow takes this much off the monster's chance to hit, in percent, up to
+# max_stacks blows' worth
+accuracy_pct = 5
+max_stacks = 5
+# combat rounds the glare lasts: 2 is to the end of the round after the blow, so the
+# monster's attacks in between are blinded whichever side the round starts with
+glare_rounds = 2
+# a sunbolt at a blinded monster confuses it (stock confusion) for this many of its rounds
+confuse_rounds = 3
+
+[settings.athame]
+# the chance on each landed blow (every critical one surges) of a surge of fire, cold or
+# lightning, and its damage
+surge_pct = 20
+surge_min = 40
+surge_max = 65
+# an eldritch bolt's arcane anomaly: the combat rounds it waits for the next bolt, the
+# fireball it explodes into, and the mana it gives back if it settles instead
+anomaly_rounds = 3
+explosion_min = 33
+explosion_max = 45
+mana_min = 6
+mana_max = 9
+
+[settings.accretion_blade]
+# the chance on each landed blow (every critical one adds) of a stack of floating debris,
+# the stacks that activate it, and the combat rounds active debris waits before it crumbles
+proc_pct = 50
+activate_at = 3
+active_rounds = 2
+# the damage of each stack: after a round of blows, and on each meteor of a meteor swarm
+melee_min = 5
+melee_max = 9
+meteor_min = 9
+meteor_max = 12
+
+[settings.wyrmtongue]
+# every landed blow adds a stack of heat, up to max_stacks; a stack lasts stack_rounds
+# combat rounds (each new one sets it back), then one falls off and the count starts again
+max_stacks = 20
+stack_rounds = 12
+# each stack takes this much off the next dragonfire's mana, in percent
+discount_pct = 2
+# with this many stacks a dragonfire sweeps the room; a dragonfire uses up
+# consume_min-consume_max stacks
+sweep_at = 10
+consume_min = 10
+consume_max = 15

@@ -1,6 +1,6 @@
 # The Warden 1.0
 
-Status: **ready for review** (2026-12-02), every question answered. A fighter who tames the beasts around it and fights
+Status: **built** (2026-12-03): the class and gear in `warden.lua`, taming in `tame.lua`. Every question answered. Two details the build settled: a `tame` happens when it's typed and the round's swings after it are skipped (one attempt a round, and no spell cast by hand in the same round, before or after), and the javelins aren't tagged ranged, since the Armsman's weapons pack already tags them thrown. A fighter who tames the beasts around it and fights
 beside them. Built on the [pets](../../pets/design/pets.md) pack. This replaces the old
 fork's Warden design (`design/warden.md` in jyurkiw/silvermere), whose companion shared the
 Warden's hit points and couldn't die. Here a companion is a real monster that can.
@@ -11,6 +11,7 @@ Warden's hit points and couldn't die. Here a companion is a real monster that ca
 - [The early game](#the-early-game)
 - [The class](#the-class)
 - [Messages](#messages)
+- [Resting](#resting)
 - [Later](#later)
 - [Decisions](#decisions)
 
@@ -95,6 +96,10 @@ Carried over from the old design, to revisit once taming plays well:
 | someone else's pet, or a monster another player is fighting | "The giant rat is in no state to listen." |
 
 Leaving, dying and the rest come from the pets pack.
+
+## Resting
+
+While the Warden rests, its pet beside it heals faster: on each of the Warden's rest ticks (every 21 seconds) it heals three times its own 30-second rate, as a resting player heals three times theirs. A rat (1 every 30 seconds) fills in about a minute instead of six. The multiplier is `rest_multiplier` in `pack.toml`. In `companion.lua`.
 
 ## Later
 

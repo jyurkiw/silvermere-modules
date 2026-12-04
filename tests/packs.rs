@@ -14,9 +14,39 @@ use silvermere_testkit::fixtures::combat as combat_flow;
 mod armsman_engine;
 #[path = "../armsman-weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
+#[path = "../invisibility/tests/spells.rs"]
+mod invis_spells;
+#[path = "../invisibility/tests/world.rs"]
+mod invis_world;
+#[path = "../pets/tests/commands.rs"]
+mod pets_commands;
 #[path = "../pets/tests/core.rs"]
 mod pets_core;
+#[path = "../pets/tests/fighting.rs"]
+mod pets_fighting;
 #[path = "../war-mage/tests/definitions.rs"]
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]
 mod war_mage_engine;
+#[path = "../warden/tests/definitions.rs"]
+mod warden_definitions;
+#[path = "../warden/tests/gear.rs"]
+mod warden_gear;
+#[path = "../warden/tests/rest.rs"]
+mod warden_rest;
+#[path = "../warden/tests/tame.rs"]
+mod warden_tame;
+#[path = "../warlock_weapon_enchants/tests/accretion_blade.rs"]
+mod wwe_accretion_blade;
+#[path = "../warlock_weapon_enchants/tests/athame.rs"]
+mod wwe_athame;
+#[path = "../warlock_weapon_enchants/tests/flametongue.rs"]
+mod wwe_flametongue;
+#[path = "../warlock_weapon_enchants/tests/shining_strike.rs"]
+mod wwe_shining_strike;
+#[path = "../warlock_weapon_enchants/tests/shock_strike.rs"]
+mod wwe_shock_strike;
+#[path = "../warlock_weapon_enchants/tests/world.rs"]
+mod wwe_world;
+#[path = "../warlock_weapon_enchants/tests/wyrmtongue.rs"]
+mod wwe_wyrmtongue;
