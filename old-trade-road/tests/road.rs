@@ -51,7 +51,8 @@ fn world() -> World {
     gate.exits[2] = exit(449);
     w.rooms.insert(GATE, gate);
     for n in [46, 48, 449] {
-        w.rooms.insert(RoomKey::new(1, n), blank::clear_room(RoomKey::new(1, n)));
+        w.rooms
+            .insert(RoomKey::new(1, n), blank::clear_room(RoomKey::new(1, n)));
     }
     for n in [47, 46, 48, 449] {
         let mut st = state.clone();
@@ -101,7 +102,10 @@ fn the_intersection_becomes_the_western_gate() {
         .map(String::as_str)
         .filter(|l| !l.is_empty())
         .collect();
-    assert!(desc.iter().all(|l| l.len() <= 70 && !l.starts_with(' ')), "{desc:?}");
+    assert!(
+        desc.iter().all(|l| l.len() <= 70 && !l.starts_with(' ')),
+        "{desc:?}"
+    );
     assert_eq!(
         desc.join(" "),
         GATE_DESC.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -111,7 +115,10 @@ fn the_intersection_becomes_the_western_gate() {
     assert_eq!(gate.exits[1].target, RoomId(48));
     assert_eq!(gate.exits[2].target, RoomId(449));
     let west = gate.exits[WEST as usize];
-    assert_eq!((west.kind, west.target, west.par1), (ExitType::MapChange, RoomId(1), 18));
+    assert_eq!(
+        (west.kind, west.target, west.par1),
+        (ExitType::MapChange, RoomId(1), 18)
+    );
     lua::stop();
 }
 
@@ -121,9 +128,15 @@ fn the_road_starts_on_map_18_west_of_the_gate() {
     let road = w.room(ROAD).unwrap();
     assert_eq!(road.name, "The Old Trade Road");
     let east = road.exits[EAST as usize];
-    assert_eq!((east.kind, east.target, east.par1), (ExitType::MapChange, RoomId(47), 1));
+    assert_eq!(
+        (east.kind, east.target, east.par1),
+        (ExitType::MapChange, RoomId(47), 1)
+    );
     let lock = &w.script_setup.as_ref().unwrap().lock;
-    assert_eq!(lock.get(Kind::Map, "old-trade-road:old_trade_road"), Some(18));
+    assert_eq!(
+        lock.get(Kind::Map, "old-trade-road:old_trade_road"),
+        Some(18)
+    );
     lua::stop();
 }
 
@@ -147,7 +160,10 @@ fn a_player_walks_out_of_the_gate_and_back() {
         .iter()
         .position(|r| r.contains("Before you stands"))
         .unwrap_or_else(|| panic!("{rows:#?}"));
-    assert!(rows[first].starts_with("    Before you stands"), "{rows:#?}");
+    assert!(
+        rows[first].starts_with("    Before you stands"),
+        "{rows:#?}"
+    );
     assert!(rows[first + 1].starts_with(|c: char| c != ' '), "{rows:#?}");
     assert!(rows.iter().all(|r| r.trim_end().len() <= 79), "{rows:#?}");
     lua::stop();
