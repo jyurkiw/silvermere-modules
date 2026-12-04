@@ -2,3 +2,4 @@ name = "war-mage"
 version = "0.1.0"
 description = "The War Mage: a Battle-Mage who casts through the weapon in hand (Spellstrike)"
 requires = ">=1"
+depends = ["help-format"]

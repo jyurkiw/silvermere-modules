@@ -60,6 +60,7 @@ fn setup() -> World {
     }
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: vec![
+            crate::support::help_format(),
             ("classes/armsman.lua".into(), ARMSMAN.into()),
             ("zz_probe.lua".into(), PROBE.into()),
         ],

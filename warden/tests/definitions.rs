@@ -6,7 +6,7 @@ use silvermere_script::define::{Target, install};
 use silvermere_script::{IdLock, Kind, StockNames, Tier, Vm, load_sources};
 use silvermere_types::enums::{Ability, ArmourType, Magery, WeaponClass};
 
-use crate::support::vm;
+use crate::support::{screen_rows, vm};
 
 pub const WARDEN: &str = include_str!("../warden.lua");
 
@@ -29,6 +29,7 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
     load_sources(
         &vm,
         &[
+            crate::support::help_format(),
             ("packs/warden/warden.lua".into(), WARDEN.into()),
             (
                 "zz_test.lua".into(),
@@ -67,7 +68,24 @@ fn the_class_is_defined_as_designed() {
     assert_eq!(lines[69], "Huntsman");
     assert_eq!(lines[109], "Huntsman");
     assert_eq!(defs.help[0].words, "Wardens");
-    assert!(defs.help[0].text.contains("Weapons: Two-handed and ranged"));
+    // the stock class box (help-format), its long stats wrapped over two rows
+    let rows = screen_rows(&defs.help[0].text);
+    let row = |text: &str| format!("║ {text:<74}║");
+    assert_eq!(rows[1], row(&format!("WARDENS{}EXP: 140%", " ".repeat(57))));
+    assert!(
+        rows.contains(&row(
+            "HP/Level: 7-11  Magic: None  Combat: Average  Weapons: Two-handed and"
+        )),
+        "{rows:#?}"
+    );
+    assert!(
+        rows.contains(&row(
+            "ranged  Armour: Leather; chain from level 10; scale from level 20"
+        )),
+        "{rows:#?}"
+    );
+    assert!(rows.contains(&row("Abilities: Taming. (HELP TAMING, HELP COMPANION)")));
+    assert!(rows.iter().all(|r| r.chars().count() == 77), "{rows:#?}");
 }
 
 #[test]
