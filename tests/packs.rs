@@ -32,6 +32,8 @@ mod warden_gear;
 mod warden_rest;
 #[path = "../warden/tests/tame.rs"]
 mod warden_tame;
+#[path = "../warlock_weapon_enchants/tests/accretion_blade.rs"]
+mod wwe_accretion_blade;
 #[path = "../warlock_weapon_enchants/tests/athame.rs"]
 mod wwe_athame;
 #[path = "../warlock_weapon_enchants/tests/flametongue.rs"]

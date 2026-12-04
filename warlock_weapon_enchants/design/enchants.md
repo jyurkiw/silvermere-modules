@@ -49,7 +49,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
   - The next eldritch bolt uses it up, and it explodes as a fireball: "An explosion rocks the room for <damage>!"
   - Otherwise it dissipates and gives back 6-9 mana: "The anomaly settles on your skin. You feel energized!"
 
-### Accretion Blade (acbl): designed, not built
+### Accretion Blade (acbl): built
 
 - **Learning it:** level 22. Scroll at the aged titan (Very Powerful Spells, shop 75, in the Ancient Keep), 2,750 gold.
 - **Casting:** 28 mana, 5 minutes.
@@ -74,7 +74,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 These weren't in the design, so they're starting points to review.
 
-- **The spells' own lines:** the lines as each enchant starts and ends (Flametongue: "Your weapon bursts into flame!" / "The flames around your weapon die away.").
+- **The spells' own lines:** the lines as each enchant starts and ends (Flametongue: "Your weapon bursts into flame!" / "The flames around your weapon die away."; Accretion Blade: "Grit and stone begin to cling to your weapon." / "The grit falls away from your weapon.").
 - **The proc line once:** a proc's line is said when it starts, not again when a later blow sets it back to its full rounds.
 - **Frost jet's 20%:** it is 20% of the damage frost jet dealt (after the monster's cold resistance), rounded, at least 1, dealt with no further resistance.
 - **A frost jet that kills:** it still uses the heat up, with no extra line.
@@ -103,7 +103,7 @@ Settled with you:
 
 Starting points, to review:
 
-- **Accretion's stacks before activation** stay while the spell is on; the spell ending clears them. Meteors don't touch them, only active debris.
+- **Accretion's stacks before activation** stay while the spell is on; the spell ending clears them at the end of that round. Meteors don't touch them, only active debris. Active debris finishes even if the spell ends first.
 - **Melee consumption timing:** it's counted in combat rounds (`round_tick`). Activated in round N, the debris is consumed at the end of round N+1 if the Warlock swung at all that round, at the monster it last struck. If that monster is gone, it crumbles instead.
 - **Armour:** cut once for each pummel line (once for melee, once for each meteor), by the monster's damage resistance, as a blow is. The debris has no element.
 - **Wyrmtongue's mana:** given back after the cast, as Shock Strike's is, so the full cost is still needed to cast. 2% of dragonfire's 16 mana per stack, rounded. A failed dragonfire gets half back and uses no stacks.
@@ -113,5 +113,5 @@ Starting points, to review:
 
 Engine support needed (silvermere-lua, stacked after #22):
 
-- `m:damage{ ..., armour = true }`: cut by the monster's damage resistance, as a weapon blow is.
-- `r.rolled` on `cast_done`: the damage rolled before the target's resistance, for the sweep.
+- `m:damage{ ..., armour = true }`: cut by the monster's damage resistance, as a weapon blow is (jyurkiw/silvermere-lua#23).
+- `r.rolled` on `cast_done`: the damage rolled before the target's resistance, for the sweep (jyurkiw/silvermere-lua#24). It is the spell's own roll, without the caster's spell damage bonus.

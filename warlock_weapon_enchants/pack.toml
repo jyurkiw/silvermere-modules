@@ -43,3 +43,15 @@ explosion_min = 33
 explosion_max = 45
 mana_min = 6
 mana_max = 9
+
+[settings.accretion_blade]
+# the chance on each landed blow (every critical one adds) of a stack of floating debris,
+# the stacks that activate it, and the combat rounds active debris waits before it crumbles
+proc_pct = 50
+activate_at = 3
+active_rounds = 2
+# the damage of each stack: after a round of blows, and on each meteor of a meteor swarm
+melee_min = 5
+melee_max = 9
+meteor_min = 9
+meteor_max = 12

@@ -23,6 +23,7 @@ pub const FLAMETONGUE: &str = include_str!("../flametongue.lua");
 pub const SHOCK_STRIKE: &str = include_str!("../shock_strike.lua");
 pub const SHINING_STRIKE: &str = include_str!("../shining_strike.lua");
 pub const ATHAME: &str = include_str!("../athame.lua");
+pub const ACCRETION_BLADE: &str = include_str!("../accretion_blade.lua");
 
 pub const WARLOCK: ClassNo = ClassNo(11);
 pub const BLUR: SpellNo = SpellNo(129);
@@ -31,10 +32,13 @@ pub const LIGHTNING_BOLT: SpellNo = SpellNo(8);
 pub const SUNBOLT: SpellNo = SpellNo(56);
 pub const CONFUSION: SpellNo = SpellNo(63);
 pub const ELDRITCH_BOLT: SpellNo = SpellNo(136);
+pub const METEOR_SWARM: SpellNo = SpellNo(285);
+pub const DRAGONFIRE: SpellNo = SpellNo(288);
 pub const BLUR_SCROLL: ItemNo = ItemNo(373);
 pub const AIKEN: ShopNo = ShopNo(9);
 pub const NEWHAVEN: ShopNo = ShopNo(48);
 pub const BLUE_TOWER: ShopNo = ShopNo(174);
+pub const AGED_TITAN: ShopNo = ShopNo(75);
 
 fn shop(n: ShopNo, name: &str) -> Shop {
     Shop {
@@ -132,8 +136,22 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
     ebol.shortnm = "ebol".into();
     ebol.mana = 12;
     ebol.element = Element::from_code(4);
+    // meteor swarm: a quarter round's energy, 4 mana, magic
+    let mut mete = ebol.clone();
+    mete.number = METEOR_SWARM;
+    mete.name = "meteor swarm".into();
+    mete.shortnm = "mete".into();
+    (mete.mana, mete.energy) = (4, 250);
+    // dragonfire: 16 mana, fire
+    let mut dfir = sbol.clone();
+    dfir.number = DRAGONFIRE;
+    dfir.name = "dragonfire".into();
+    dfir.shortnm = "dfir".into();
+    dfir.mana = 16;
     w.spells.insert(SUNBOLT, sbol);
     w.spells.insert(ELDRITCH_BOLT, ebol);
+    w.spells.insert(METEOR_SWARM, mete);
+    w.spells.insert(DRAGONFIRE, dfir);
     // the stock confusion: a 25% chance to lose an action, for 10 rounds when cast
     w.spells.insert(
         CONFUSION,
@@ -179,6 +197,7 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
         (AIKEN, "Mage Spell Shop"),
         (NEWHAVEN, "Newhaven Spell Shop"),
         (BLUE_TOWER, "Jorah's Mage Spells"),
+        (AGED_TITAN, "Very Powerful Spells"),
     ] {
         w.shops.insert(n, shop(n, name));
     }
@@ -228,7 +247,8 @@ pub fn item(w: &World, name: &str) -> ItemNo {
         .unwrap_or_else(|| panic!("no item {name}"))
 }
 
-/// Vesper, a Warlock of `level` who knows frost jet, lightning bolt, sunbolt, eldritch bolt and every spell the pack defined, with
+/// Vesper, a Warlock of `level` who knows frost jet, lightning bolt, sunbolt, eldritch bolt,
+/// meteor swarm, dragonfire and every spell the pack defined, with
 /// a sure cast and mana to spare, and a giant rat of 200 hit points.
 pub fn warlock_and_rat(w: &mut World, level: u16) -> (SessionId, ActiveMonsterId) {
     let p = kang(w, "Vesper", MessageLevel::High);
@@ -244,8 +264,10 @@ pub fn warlock_and_rat(w: &mut World, level: u16) -> (SessionId, ActiveMonsterId
     c.spellbook[1] = LIGHTNING_BOLT;
     c.spellbook[2] = SUNBOLT;
     c.spellbook[3] = ELDRITCH_BOLT;
+    c.spellbook[4] = METEOR_SWARM;
+    c.spellbook[5] = DRAGONFIRE;
     for (i, n) in defined.into_iter().enumerate() {
-        c.spellbook[4 + i] = n;
+        c.spellbook[6 + i] = n;
     }
     let rat = spawn(w, RAT, ARENA, 1);
     let m = w.active_monsters.peek_mut(rat).unwrap();
