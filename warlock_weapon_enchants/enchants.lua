@@ -16,11 +16,14 @@ M.FROST_JET = 5
 M.LIGHTNING_BOLT = 8
 M.SUNBOLT = 56
 M.ELDRITCH_BOLT = 136
+M.METEOR_SWARM = 285
+M.DRAGONFIRE = 288
 
 -- shops
 M.AIKEN = 9           -- Mage Spell Shop, Silvermere
 M.NEWHAVEN = 48       -- Newhaven Spell Shop
 M.BLUE_TOWER = 174    -- Jorah's Mage Spells, Blue Tower
+M.AGED_TITAN = 75     -- Very Powerful Spells, the aged titan in the Ancient Keep
 
 --- Defines an enchant: `id`, `name`, `short`, `level`, `mana`, `rounds` (its duration),
 --- `desc` (up to 2 lines), `on` and `off` (the lines as it starts and ends), `cost` and
