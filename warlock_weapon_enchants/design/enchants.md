@@ -51,7 +51,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 ### Accretion Blade (acbl): built
 
-- **Learning it:** level 22. Scroll at the aged titan (Very Powerful Spells, shop 75, in the Ancient Keep), 2,750 gold.
+- **Learning it:** level 22. Scroll at the aged titan (Very Powerful Spells, shop 75, in the Ancient Keep), 1,500 gold.
 - **Casting:** 28 mana, 5 minutes.
 - **Detritus stacks:** a landed blow adds a stack 50% of the time, and every critical one adds a stack. "Detritus/Debris float around the room!"
 - **Activation:** at 3 stacks the debris activates. "The area is thick with detritus/debris!" The 3 stacks carry into the active debris, and procs after activation keep adding to it, each one more damage.
@@ -63,7 +63,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 ### Wyrmtongue (wtng): designed, not built
 
-- **Learning it:** level 28. Scroll at the aged titan (shop 75), 45 platinum (4,500 gold).
+- **Learning it:** level 28. Scroll at the aged titan (shop 75), 25 platinum (2,500 gold).
 - **Casting:** 32 mana, 5 minutes. "You cast Wyrmtongue on your <weapon>." / "It glows with an inner heat."
 - **Heat stacks:** every landed blow adds a stack, up to 20. A stack lasts 12 rounds; each new stack sets that back to 12, and when it runs out one stack falls off and the 12 rounds start again.
 - **Cheaper dragonfire:** the next dragonfire costs 2% less for each stack (up to 40% at 20 stacks).
@@ -79,7 +79,7 @@ These weren't in the design, so they're starting points to review.
 - **Frost jet's 20%:** it is 20% of the damage frost jet dealt (after the monster's cold resistance), rounded, at least 1, dealt with no further resistance.
 - **A frost jet that kills:** it still uses the heat up, with no extra line.
 - **Mana:** the costs are as given: 6, 10, 16 and 24. The last two are double their spells' (sunbolt 8, eldritch bolt 12), more than "+2-5".
-- **Prices:** each scroll is a little under its attack spell's, about 5/6 of it: Flametongue 17 gold (frost jet 20), Shock Strike 60 (lightning bolt 75), Shining Strike 125 (sunbolt 150), Athame 500 (eldritch bolt 600).
+- **Prices:** each scroll is a little under its attack spell's, about 5/6 of it: Flametongue 17 gold (frost jet 20), Shock Strike 60 (lightning bolt 75), Shining Strike 125 (sunbolt 150), Athame 500 (eldritch bolt 600), Accretion Blade 1,500 (meteor swarm 1,750), Wyrmtongue 25 platinum, or 2,500 gold (dragonfire 3,000).
 - **Shock Strike's proc chance:** the design gives none, so it starts at Flametongue's 25% (a setting).
 - **Shock Strike's easier cast:** the design gives no number. Ionized air adds 10 to lightning bolt's chance to cast (a setting).
 - **Shock Strike's mana back:** it comes after the cast. A failed bolt costs half its mana, so it gets half back.

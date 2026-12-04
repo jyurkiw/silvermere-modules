@@ -2,7 +2,7 @@
 -- gathers in the air, then pummels the monster at the end of the next round of blows or
 -- on each meteor of a meteor swarm.
 --
---   * level 22, 28 mana, 5 minutes; the scroll is 2,750 gold at the aged titan
+--   * level 22, 28 mana, 5 minutes; the scroll is 1,500 gold at the aged titan
 --   * half of landed blows, and every critical one, add a stack of floating debris
 --   * at 3 stacks the debris is active: after the warlock's next round of blows it
 --     pummels the monster last struck for 5-9 a stack, or each meteor that round takes
@@ -33,7 +33,7 @@ E.define{
   desc = { 'Your blows knock loose debris that gathers', 'and pummels your foe.' },
   on = 'Grit and stone begin to cling to your weapon.',
   off = 'The grit falls away from your weapon.',
-  cost = 2750, currency = 'Gold', shops = { E.AGED_TITAN },
+  cost = 1500, currency = 'Gold', shops = { E.AGED_TITAN },
 }
 
 --- 'detritus' or 'debris', at random for each line; `cap` for a line's first word.

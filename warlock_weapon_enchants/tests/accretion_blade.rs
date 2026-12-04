@@ -105,7 +105,7 @@ fn the_spell_and_its_scroll() {
     let scroll = item(&w, "scroll of accretion blade");
     assert_eq!(
         (w.items[&scroll].cost, w.items[&scroll].currency),
-        (2750, Currency::Gold)
+        (1500, Currency::Gold)
     );
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
     assert!(sells(AGED_TITAN) && !sells(BLUE_TOWER));
