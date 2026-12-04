@@ -22,6 +22,7 @@ use silvermere_types::ids::{ActiveMonsterId, ClassNo, ItemNo};
 
 pub const PACK: &str = include_str!("../pack.toml");
 const TAME: &str = include_str!("../tame.lua");
+const COMPANION: &str = include_str!("../companion.lua");
 
 /// The pack's settings with every attempt succeeding.
 fn always() -> String {
@@ -60,6 +61,7 @@ pub fn with_warden_and(pack: &str, extra: &[(&str, &str)]) -> World {
         ("packs/warden/pack.toml", pack),
         ("packs/warden/warden.lua", WARDEN),
         ("packs/warden/tame.lua", TAME),
+        ("packs/warden/companion.lua", COMPANION),
     ];
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: sources

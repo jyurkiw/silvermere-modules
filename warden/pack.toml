@@ -13,6 +13,10 @@ tameable = [
   "dire wolf", "silverfish", "dragonfish",
 ]
 
+# while the Warden rests, its pet beside it heals this many times its own 30-second rate on
+# each of the Warden's rest ticks (every 21 seconds), as a resting player heals 3x theirs
+rest_multiplier = 3
+
 # 50%, plus 5% for each level the monster is below the Warden, up to 90%
 [settings.odds]
 base_pct = 50

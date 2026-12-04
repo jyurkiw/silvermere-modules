@@ -11,6 +11,7 @@ Warden's hit points and couldn't die. Here a companion is a real monster that ca
 - [The early game](#the-early-game)
 - [The class](#the-class)
 - [Messages](#messages)
+- [Resting](#resting)
 - [Later](#later)
 - [Decisions](#decisions)
 
@@ -95,6 +96,10 @@ Carried over from the old design, to revisit once taming plays well:
 | someone else's pet, or a monster another player is fighting | "The giant rat is in no state to listen." |
 
 Leaving, dying and the rest come from the pets pack.
+
+## Resting
+
+While the Warden rests, its pet beside it heals faster: on each of the Warden's rest ticks (every 21 seconds) it heals three times its own 30-second rate, as a resting player heals three times theirs. A rat (1 every 30 seconds) fills in about a minute instead of six. The multiplier is `rest_multiplier` in `pack.toml`. In `companion.lua`.
 
 ## Later
 
