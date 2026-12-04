@@ -68,6 +68,13 @@ fn the_class_is_defined_as_designed() {
     assert_eq!(lines[69], "Huntsman");
     assert_eq!(lines[109], "Huntsman");
     assert_eq!(defs.help[0].words, "Wardens");
+    // HELP finds it by the class's name as well as the plural
+    for typed in ["warden", "wardens"] {
+        assert!(
+            silvermere_engine::help::matches_any_word(typed, &defs.help[0].words),
+            "{typed}"
+        );
+    }
     // the stock class box (help-format), its long stats wrapped over two rows
     let rows = screen_rows(&defs.help[0].text);
     let row = |text: &str| format!("║ {text:<74}║");
