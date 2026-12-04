@@ -22,6 +22,8 @@ mod help_format;
 mod invis_spells;
 #[path = "../invisibility/tests/world.rs"]
 mod invis_world;
+#[path = "../newhaven-arena/tests/arena.rs"]
+mod newhaven_arena;
 #[path = "../pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../pets/tests/core.rs"]
