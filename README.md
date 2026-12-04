@@ -10,6 +10,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [pets](pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13, not yet on `main`). |
 | [warden](warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets`, and silvermere-lua's PRs #2-#16. |
 | [warlock_weapon_enchants](warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
+| [invisibility](invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
 
 Each pack's design notes are in its `design/` folder.
 

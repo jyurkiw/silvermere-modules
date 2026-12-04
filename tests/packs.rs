@@ -14,6 +14,10 @@ use silvermere_testkit::fixtures::combat as combat_flow;
 mod armsman_engine;
 #[path = "../armsman-weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
+#[path = "../invisibility/tests/spells.rs"]
+mod invis_spells;
+#[path = "../invisibility/tests/world.rs"]
+mod invis_world;
 #[path = "../pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../pets/tests/core.rs"]
