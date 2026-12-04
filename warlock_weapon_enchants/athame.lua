@@ -1,7 +1,7 @@
 -- Athame (design/enchants.md): the warlock's weapon becomes a ritual blade, surging with
 -- arcane power, and an eldritch bolt leaves an anomaly the next one sets off.
 --
---   * level 17, 24 mana, 5 minutes; the scroll is 1.2 platinum (120 gold) at the Blue
+--   * level 17, 24 mana, 5 minutes; the scroll is 500 gold at the Blue
 --     Tower
 --   * a fifth of landed blows, and every critical one, surge for 40-65 more as fire, cold
 --     or lightning
@@ -28,8 +28,7 @@ E.define{
   desc = { 'Makes your weapon a ritual blade, surging with', 'arcane fire, frost and lightning.' },
   on = 'Your weapon thrums with arcane power!',
   off = 'The arcane power drains from your weapon.',
-  -- 1.2 platinum
-  cost = 120, currency = 'Gold', shops = { E.BLUE_TOWER },
+  cost = 500, currency = 'Gold', shops = { E.BLUE_TOWER },
 }
 
 E.proc_kind(M.ANOMALY, 'The anomaly settles on your skin. You feel energized!', function(p)

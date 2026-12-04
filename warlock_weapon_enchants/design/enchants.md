@@ -44,7 +44,7 @@ Meteor swarm and dragon breath enchants aren't designed yet.
 
 ### Athame (atng): built
 
-- **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 1.2 platinum.
+- **Learning it:** level 17. Scroll at the Blue Tower (Jorah's Mage Spells, shop 174), 500 gold.
 - **Casting:** 24 mana, 5 minutes.
 - **Surge:** extra damage of a random arcane type (fire, cold or lightning), 40-65, on 20% of landed blows and on every critical. "Power surges around you, burning/freezing/electrocuting <target> for <damage>!"
 - **Arcane anomaly:** an eldritch bolt makes an arcane anomaly for 3 rounds. "An arcane anomaly forms nearby and floats towards you."
@@ -60,7 +60,7 @@ These weren't in the design, so they're starting points to review.
 - **Frost jet's 20%:** it is 20% of the damage frost jet dealt (after the monster's cold resistance), rounded, at least 1, dealt with no further resistance.
 - **A frost jet that kills:** it still uses the heat up, with no extra line.
 - **Mana:** the costs are as given: 6, 10, 16 and 24. The last two are double their spells' (sunbolt 8, eldritch bolt 12), more than "+2-5".
-- **Athame's price:** 1.2 platinum is 120 gold (100 gold to the platinum), less than Shining Strike's 125 gold.
+- **Athame's price:** raised from the first 1.2 platinum (120 gold) to 500 gold, closer to eldritch bolt's own 600.
 - **Shock Strike's proc chance:** the design gives none, so it starts at Flametongue's 25% (a setting).
 - **Shock Strike's easier cast:** the design gives no number. Ionized air adds 10 to lightning bolt's chance to cast (a setting).
 - **Shock Strike's mana back:** it comes after the cast. A failed bolt costs half its mana, so it gets half back.

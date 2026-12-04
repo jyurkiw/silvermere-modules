@@ -78,7 +78,7 @@ fn the_spell_and_its_scroll() {
     let scroll = item(&w, "scroll of athame");
     assert_eq!(
         (w.items[&scroll].cost, w.items[&scroll].currency),
-        (120, Currency::Gold)
+        (500, Currency::Gold)
     );
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
     assert!(sells(BLUE_TOWER) && !sells(AIKEN));
