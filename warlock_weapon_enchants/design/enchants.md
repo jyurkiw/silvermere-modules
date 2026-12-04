@@ -1,8 +1,8 @@
 # Warlock weapon enchants
 
-Self buffs a Warlock casts on their own weapon. Each one adds elemental damage to melee blows, like a flaming weapon, while it lasts. Each also works with one of the Warlock's attack spells. An enchant comes about two levels before its spell: frost jet, lightning bolt, sunbolt, eldritch bolt, meteor swarm and dragonfire.
+Self buffs a Warlock casts on their own weapon. Each one does something to the Warlock's melee blows while it lasts: the first four add elemental damage, like a flaming weapon, and the last two build up stacks. Each also works with one of the Warlock's attack spells. An enchant comes about two levels before its spell: frost jet, lightning bolt, sunbolt, eldritch bolt, meteor swarm and dragonfire.
 
-Most of them share the same shape. A blow procs a short buff, and the attack spell uses it up.
+Most of them share the same shape. A blow procs a short buff, and the attack spell uses it up. Accretion Blade and Wyrmtongue build stacks over several rounds instead, which the spell (or, for Accretion Blade, a round of blows) uses up.
 
 - They last the standard 3 minutes (60 rounds of lasting spells, which tick every 3 seconds). Athame, Accretion Blade and Wyrmtongue last 5 minutes (100).
 - "Ticks" and "rounds" for the procs are combat rounds: `round_tick`, the end of each round of auto-combat.
@@ -90,7 +90,7 @@ These weren't in the design, so they're starting points to review.
 - **Athame's anomaly:** only a successful eldritch bolt makes or sets off an anomaly. It is only made while Athame is on, but one already made can be set off after Athame ends. Setting one off doesn't make another.
 - **Athame's explosion:** "basically fireball" is one roll of the stock fireball's base damage, 33-45 (settings), dealt as fire to every monster in the room that isn't someone's own. The eldritch bolt's target takes it too.
 - **Athame's mana:** the 6-9 mana comes back when the anomaly runs out unused.
-- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`). The scrolls copy the scroll of blur.
+- **How they're built:** each enchant is a copy of the stock blur, its dodge set to nothing. The slot only shows the spell is on; the work is in the pack's hooks (`struck`, `cast_done`, `round_tick`, and `swing` for Accretion Blade's round of blows). The scrolls copy the scroll of blur.
 
 ## Choices for Accretion Blade and Wyrmtongue
 
