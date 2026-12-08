@@ -9,16 +9,15 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `monsters/draw-rolls-first` branch: the armsman's STOMP needs a taunting player rolled
-# first, silvermere-lua's open pull request #36 (main, with #35, plus that). Back to
-# `main` once it's merged.
+# `scripts/sysop-commands` branch: sysop-tools' #room needs a `#` command word and
+# `p.sysop`, silvermere-lua's open pull request #38. Back to `main` once it's merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/draw-rolls-first" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/draw-rolls-first" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/draw-rolls-first" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/draw-rolls-first" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "monsters/draw-rolls-first" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
 
 [lib]
 path = "tests/lib.rs"
