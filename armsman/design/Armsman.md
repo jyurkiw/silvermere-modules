@@ -21,7 +21,7 @@ You get all 5 maneuvers by level 10. At 2 (Strike/Bash), 4 (Kick), 6 (Stomp), 8 
 
 * Strike/Bash - Strike hard with your next attack ([-25% + 1%/2 levels] accuracy on first attack round, but deal double damage if it hits). 2 rounds cooldown.
 * Kick - Kick your opponent to knock them off-balance (Reduce target enemiy's accuracy by 20% for 1 round). 2 rounds cooldown. (instant maneuver)
-* Stomp - Stomp your foot to intimidate and distract (+20% chance to be attacked). 3 rounds cooldown (instant maneuver).
+* Stomp - Stomp your foot to intimidate and distract (+50% chance to be attacked, and rolled before anyone else: each foe all but surely attacks you next round; `stomp_draw` in pack.toml). 3 rounds cooldown (instant maneuver).
 * Sweep - Sweep your weapon through mutiple enemies (hits all enemies) next round instead of attacking. 5 rounds cooldown.
 * Throw - Throw a hand weapon at a target (off-turn instant attack). 2 rounds cooldown. Requires hand weapon in inventory (non-consumable. See new weapon list)
 

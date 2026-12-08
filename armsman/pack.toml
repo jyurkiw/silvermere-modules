@@ -1,5 +1,13 @@
 name = "armsman"
-version = "0.1.0"
+version = "0.2.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
 depends = ["armsman-weapons", "help-format"]
+
+# design/Armsman.md
+[settings]
+# points STOMP adds to each monster's roll to attack the armsman, the round after. A
+# monster attacks a player it sees on a roll under 50 (less 5 for each monster already
+# on them), and rolls a stomping armsman before anyone else, so 50 makes it all but
+# certain: each foe in the room turns on the armsman.
+stomp_draw = 50

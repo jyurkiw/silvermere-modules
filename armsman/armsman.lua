@@ -69,11 +69,18 @@ sm.define.help{
     '',
     'STRIKE (2)  your next blow: harder to land, double damage if it does.  2 rounds',
     'KICK (4)    your foe hits 20% less often next round.                  2 rounds',
-    'STOMP (6)   foes are likelier to attack you next round.               3 rounds',
+    'STOMP (6)   foes turn on you next round.                              3 rounds',
     'THROW (8)   throw your best throwing weapon at your foe, now.         2 rounds',
     'SWEEP (10)  next round, one blow at every foe here instead.           5 rounds',
   }, '\n'),
 }
+
+-- pack.toml's [settings]; a script loaded without the pack (the tests) gets the defaults
+local S = sm.settings() or {}
+local STOMP_DRAW = S.stomp_draw or 50
+if math.type(STOMP_DRAW) ~= 'integer' or STOMP_DRAW < 0 or STOMP_DRAW > 1000 then
+  error('armsman: settings.stomp_draw must be a whole number from 0 to 1000', 0)
+end
 
 local function armsman_class() return sm.id.class('armsman') end
 local function is_armsman(p) return p.class ~= nil and p.class == armsman_class() end
@@ -443,7 +450,7 @@ sm.on('monster_choice', function(m, p)
   if not is_armsman(p) then return 0 end
   local draw = 0
   if M.tactic(p) == 'Threatening' then draw = draw + 10 + p.level // 2 end
-  if state(p).stomp then draw = draw + 20 end
+  if state(p).stomp then draw = draw + STOMP_DRAW end
   return draw
 end)
 
