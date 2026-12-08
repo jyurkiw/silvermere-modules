@@ -740,7 +740,7 @@ dependencies = [
 [[package]]
 name = "silvermere-engine"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "jiff",
  "metrics",
@@ -758,7 +758,7 @@ dependencies = [
 [[package]]
 name = "silvermere-fsd"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -774,7 +774,7 @@ dependencies = [
 [[package]]
 name = "silvermere-net"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "socket2",
  "thiserror",
@@ -785,7 +785,7 @@ dependencies = [
 [[package]]
 name = "silvermere-rules"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "jiff",
  "rand",
@@ -796,7 +796,7 @@ dependencies = [
 [[package]]
 name = "silvermere-script"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "mlua",
  "serde",
@@ -811,7 +811,7 @@ dependencies = [
 [[package]]
 name = "silvermere-testkit"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -835,7 +835,7 @@ dependencies = [
 [[package]]
 name = "silvermere-text"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -847,7 +847,7 @@ dependencies = [
 [[package]]
 name = "silvermere-types"
 version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=monsters%2Fdraw-rolls-first#a089ff81d8d01733afaa86a3dbc819617bf9cf0a"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=scripts%2Fsysop-commands#e280082630ed40935a1ea39260eb2bcb675d9c07"
 dependencies = [
  "bitflags",
  "jiff",

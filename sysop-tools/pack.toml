@@ -1,0 +1,4 @@
+name = "sysop-tools"
+version = "0.1.0"
+description = "Commands for operators: #room shows the map and room number you stand in"
+requires = ">=1"
