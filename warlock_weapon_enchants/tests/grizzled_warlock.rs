@@ -8,6 +8,7 @@ use crate::wwe_world::{
 
 use silvermere_engine::lua;
 use silvermere_types::enums::RoomType;
+use silvermere_types::flags::RoomFlags;
 
 #[test]
 fn the_grizzled_warlock_sells_every_enchant_in_the_arena_entrance() {
@@ -27,6 +28,11 @@ fn the_grizzled_warlock_sells_every_enchant_in_the_arena_entrance() {
     let room = w.room(ARENA_ENTRANCE).unwrap();
     assert_eq!(room.room_type, RoomType::Shop);
     assert_eq!(room.name, "Arena Entrance", "the name is kept");
+    assert!(room.flags.contains(RoomFlags::PROTECTED), "a safe room");
+    assert!(
+        room.flags.contains(RoomFlags::PATROL),
+        "its stock flag is kept"
+    );
     assert!(room.desc[0].starts_with("Fighters pass through"));
     let shop = &w.shops[&room.shopnum];
     assert_eq!(shop.name, "The Grizzled Warlock");

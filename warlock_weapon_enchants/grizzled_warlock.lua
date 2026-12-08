@@ -17,6 +17,8 @@ sm.define.shop{ id = 'grizzled_warlock', like = E.AIKEN, name = 'The Grizzled Wa
 
 sm.define.room{ change = E.GRIZZLED_ROOM, room_type = 'Shop',
   shopnum = sm.id.shop('grizzled_warlock'),
+  -- a safe room: no fighting in the shop (Patrol was its stock flag, kept)
+  flags = { 'Protected', 'Patrol' },
   desc = 'Fighters pass through this hall on their way into the arena. A grizzled warlock '
       .. 'has claimed the corner by the door, behind a battered table stacked with scrolls '
       .. 'whose seals flicker with flame, frost and lightning. He studies every weapon that '

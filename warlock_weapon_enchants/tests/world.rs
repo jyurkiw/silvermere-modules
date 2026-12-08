@@ -207,6 +207,7 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
     }
     let mut entrance = blank::clear_room(ARENA_ENTRANCE);
     entrance.name = "Arena Entrance".into();
+    entrance.flags = silvermere_types::flags::RoomFlags::PATROL;
     w.rooms.insert(ARENA_ENTRANCE, entrance);
     let mut sources = vec![
         (

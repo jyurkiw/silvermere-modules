@@ -122,7 +122,7 @@ Engine support needed (silvermere-lua, stacked after #22):
 
 ## The grizzled warlock
 
-A shop of his own in the Arena Entrance (1/203), "The Grizzled Warlock", sells the scroll of every enchant above, at the prices given. The room becomes a Shop room with a new description; its name, exits and flags stay as they are.
+A shop of his own in the Arena Entrance (1/203), "The Grizzled Warlock", sells the scroll of every enchant above, at the prices given. The room becomes a Shop room with a new description, and a Protected (safe) room; its name, exits and stock Patrol flag stay as they are.
 
 - **Why:** the scrolls used to sell at Aiken, Silvermere's Mage Spell Shop (9). It has too few free slots for them beside other packs' scrolls (invisibility's), and a shop with no slot for a definition's item stops the server's start.
 - **The other shops** (Newhaven, the Blue Tower, the aged titan) still sell the scrolls they did.
