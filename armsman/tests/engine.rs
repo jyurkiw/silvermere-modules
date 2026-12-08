@@ -493,9 +493,60 @@ fn threatening_and_stomp_draw_attacks() {
     said(&mut w, id, "tactic threatening");
     assert_eq!(draw(&mut w), 10 + 5);
     said(&mut w, id, "stomp");
-    assert_eq!(draw(&mut w), 10 + 5 + 20);
+    assert_eq!(draw(&mut w), 10 + 5 + 50);
     rounds(&mut w, 1);
     assert_eq!(draw(&mut w), 15, "the stomp lasts a round");
+    lua::stop();
+}
+
+/// Through the game's own choice of target, with another player beside the armsman: a
+/// monster picks either, but after a STOMP it turns on the armsman. (A monster takes a turn
+/// for each player in its room, so two attacks a round here.)
+#[test]
+fn after_a_stomp_the_monster_turns_on_the_armsman() {
+    use silvermere_engine::monsters::combat_ai::do_monster_combat;
+    let mut w = setup();
+    let other = kang(&mut w, "Brakka", MessageLevel::High);
+    let id = armsman(&mut w, "Kasimir", 10);
+    let rat = spawn(&mut w, RAT, ARENA, 1);
+    // one monster round on a fresh room: the rat's attacks on the armsman and the other
+    let attacked = |w: &mut World| -> (i32, i32) {
+        for v in [id, other] {
+            let c = w.session_mut(v).unwrap().character.as_mut().unwrap();
+            c.attackers = 0;
+            c.hp = c.maxhp;
+        }
+        let m = w.active_monsters.peek_mut(rat).unwrap();
+        m.energy = m.maxenergy as u16;
+        do_monster_combat(w);
+        let n = |w: &World, v| w.session(v).unwrap().player().unwrap().attackers;
+        (n(w, id), n(w, other))
+    };
+    let (mut mine, mut theirs) = (0, 0);
+    for _ in 0..40 {
+        let (a, b) = attacked(&mut w);
+        assert_eq!(a + b, 2);
+        mine += a;
+        theirs += b;
+    }
+    assert!(
+        mine > 10 && theirs > 10,
+        "either may be picked: {mine} to {theirs}"
+    );
+    let (mut mine, mut theirs) = (0, 0);
+    for _ in 0..20 {
+        said(&mut w, id, "stomp");
+        let (a, b) = attacked(&mut w);
+        assert!(a >= 1, "the stomp draws the first attack");
+        mine += a;
+        theirs += b;
+        rounds(&mut w, 3);
+    }
+    // the second, on an armsman already attacked once: 95 in 100
+    assert!(
+        theirs <= 4,
+        "the stomp draws nearly every attack: {mine} to {theirs}"
+    );
     lua::stop();
 }
 
