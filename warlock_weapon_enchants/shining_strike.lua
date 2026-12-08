@@ -1,7 +1,7 @@
 -- Shining Strike (design/enchants.md): the warlock's weapon shines like a mirror, the glare
 -- blinds what it strikes, and a sunbolt at a blinded monster leaves it stumbling.
 --
---   * level 10, 16 mana, 3 minutes; the scroll is 125 gold at Aiken
+--   * level 10, 16 mana, 3 minutes; the scroll is 125 gold at the grizzled warlock
 --   * each landed blow blinds the monster: 5% off its chance to hit, to the end of the next
 --     round; fire resistance may resist it, fire immunity stops it
 --   * a sunbolt at a blinded monster uses the glare up and confuses it for 3 rounds
@@ -21,7 +21,7 @@ E.define{
   desc = { 'Polishes your weapon to a mirror, its glare', 'blinding what it strikes.' },
   on = 'Your weapon gleams like a mirror!',
   off = 'The gleam fades from your weapon.',
-  cost = 125, currency = 'Gold', shops = { E.AIKEN },
+  cost = 125, currency = 'Gold', shops = {},
 }
 
 -- the blinded monsters, by id: { stacks, left (rounds), by (the player's id) }

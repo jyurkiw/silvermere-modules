@@ -14,7 +14,7 @@ use silvermere_script::IdLock;
 use silvermere_types::enums::{
     Ability, Element, ItemType, Magery, MessageLevel, ShopType, SpellTarget, SpellType,
 };
-use silvermere_types::ids::{ActiveMonsterId, ClassNo, ItemNo, ShopNo, SpellNo};
+use silvermere_types::ids::{ActiveMonsterId, ClassNo, ItemNo, RoomKey, ShopNo, SpellNo};
 use silvermere_types::records::{Shop, ShopSlot};
 
 pub const PACK: &str = include_str!("../pack.toml");
@@ -25,6 +25,9 @@ pub const SHINING_STRIKE: &str = include_str!("../shining_strike.lua");
 pub const ATHAME: &str = include_str!("../athame.lua");
 pub const ACCRETION_BLADE: &str = include_str!("../accretion_blade.lua");
 pub const WYRMTONGUE: &str = include_str!("../wyrmtongue.lua");
+pub const GRIZZLED: &str = include_str!("../grizzled_warlock.lua");
+/// The Arena Entrance, where the grizzled warlock keeps his shop.
+pub const ARENA_ENTRANCE: RoomKey = RoomKey::new(1, 203);
 
 pub const WARLOCK: ClassNo = ClassNo(11);
 pub const BLUR: SpellNo = SpellNo(129);
@@ -202,6 +205,10 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
     ] {
         w.shops.insert(n, shop(n, name));
     }
+    let mut entrance = blank::clear_room(ARENA_ENTRANCE);
+    entrance.name = "Arena Entrance".into();
+    entrance.flags = silvermere_types::flags::RoomFlags::PATROL;
+    w.rooms.insert(ARENA_ENTRANCE, entrance);
     let mut sources = vec![
         (
             "packs/warlock_weapon_enchants/pack.toml".to_string(),

@@ -1,7 +1,7 @@
 -- Flametongue (design/enchants.md): the warlock's weapon burns what it strikes, and the heat it
 -- leaves feeds frost jet.
 --
---   * level 3, 6 mana, 3 minutes; the scroll is 17 gold at Aiken and in Newhaven
+--   * level 3, 6 mana, 3 minutes; the scroll is 17 gold at the grizzled warlock and in Newhaven
 --   * each landed blow burns for 1-4 more at level 3, rising to 3-7 at level 11
 --   * a landed blow may heat the air around the warlock for 2 rounds: the next frost jet
 --     that succeeds uses it up and cracks the target with 20% more, as cold
@@ -20,7 +20,7 @@ E.define{
   desc = { 'Sheathes your weapon in flame, burning what it', 'strikes and heating the air for frost jet.' },
   on = 'Your weapon bursts into flame!',
   off = 'The flames around your weapon die away.',
-  cost = 17, currency = 'Gold', shops = { E.AIKEN, E.NEWHAVEN },
+  cost = 17, currency = 'Gold', shops = { E.NEWHAVEN },
 }
 
 E.proc_kind(M.HEAT, 'The air around you cools down.')

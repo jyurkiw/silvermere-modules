@@ -12,7 +12,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 ### Flametongue (ftng): built
 
-- **Learning it:** level 3. Scroll at the Newhaven spell shop (48) and at Aiken in Silvermere (shop 9), 17 gold.
+- **Learning it:** level 3. Scroll at the Newhaven spell shop (48) and at the grizzled warlock, 17 gold.
 - **Casting:** 6 mana, 3 minutes.
 - **Burn:** each landed blow burns for extra damage, a separate row like a proc: 1-4 at level 3, rising to 3-7 at level 11. "Your strike burns <target> for <damage>!"
 - **Heat proc:** 25% on each landed blow. For 2 rounds, the next frost jet does 20% more. Only one at a time; another proc sets it back to 2 rounds.
@@ -22,7 +22,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 ### Shock Strike (sbld): built
 
-- **Learning it:** level 6. Scroll at Aiken, 60 gold.
+- **Learning it:** level 6. Scroll at the grizzled warlock, 60 gold.
 - **Casting:** 10 mana, 3 minutes.
 - **Shock:** each landed blow shocks for a flat 2 (level 6) to 4 (level 12). "Your strike shocks <target> for <damage>!"
 - **Ionized Air proc:** lasts 2 rounds. "The air around you hums with static electricity!"
@@ -31,7 +31,7 @@ Most of them share the same shape. A blow procs a short buff, and the attack spe
 
 ### Shining Strike (gldf): built
 
-- **Learning it:** level 10. Scroll at Aiken, 125 gold.
+- **Learning it:** level 10. Scroll at the grizzled warlock, 125 gold.
 - **Casting:** 16 mana, 3 minutes.
 - **Glare:** every landed blow blinds the target: -5% accuracy for 1 round. Fire resistance resists it; fire immunity stops it.
   - "The glare from your mirrored weapon blinds <target>!"
@@ -119,3 +119,10 @@ Engine support needed (silvermere-lua, stacked after #22):
 
 - `m:damage{ ..., armour = true }`: cut by the monster's damage resistance, as a weapon blow is (jyurkiw/silvermere-lua#23).
 - `r.rolled` on `cast_done`: the damage rolled before the target's resistance, for the sweep (jyurkiw/silvermere-lua#24). It is the spell's own roll, without the caster's spell damage bonus.
+
+## The grizzled warlock
+
+A shop of his own in the Arena Entrance (1/203), "The Grizzled Warlock", sells the scroll of every enchant above, at the prices given. The room becomes a Shop room with a new description, and a Protected (safe) room; its name, exits and stock Patrol flag stay as they are.
+
+- **Why:** the scrolls used to sell at Aiken, Silvermere's Mage Spell Shop (9). It has too few free slots for them beside other packs' scrolls (invisibility's), and a shop with no slot for a definition's item stops the server's start.
+- **The other shops** (Newhaven, the Blue Tower, the aged titan) still sell the scrolls they did.

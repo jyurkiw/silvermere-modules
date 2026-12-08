@@ -1,7 +1,7 @@
 -- Shock Strike (design/enchants.md): the warlock's weapon shocks what it strikes, and the
 -- charge it leaves in the air makes the next lightning bolt cheaper and easier.
 --
---   * level 6, 10 mana, 3 minutes; the scroll is 60 gold at Aiken
+--   * level 6, 10 mana, 3 minutes; the scroll is 60 gold at the grizzled warlock
 --   * each landed blow shocks for 2 more at level 6, rising to 4 at level 12
 --   * a landed blow may ionize the air for 2 rounds: the next lightning bolt is easier to
 --     cast, uses it up, and gives back 1 mana at level 6, rising to 4 at level 12
@@ -22,7 +22,7 @@ E.define{
   desc = { 'Charges your weapon with lightning, shocking what', 'it strikes and readying the air for a bolt.' },
   on = 'Your weapon crackles with lightning!',
   off = 'The lightning around your weapon fades.',
-  cost = 60, currency = 'Gold', shops = { E.AIKEN },
+  cost = 60, currency = 'Gold', shops = {},
 }
 
 E.proc_kind(M.IONIZED, CALM)
