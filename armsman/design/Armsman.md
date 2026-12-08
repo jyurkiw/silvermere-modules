@@ -19,11 +19,13 @@ Bodyguard and the upper echelons of the Royal Army.
 # Maneuvers
 You get all 5 maneuvers by level 10. At 2 (Strike/Bash), 4 (Kick), 6 (Stomp), 8 (Throw), 10 (Sweep)
 
-* Strike/Bash - Strike hard with your next attack ([-25% + 1%/2 levels] accuracy on first attack round, but deal double damage if it hits). 2 rounds cooldown.
-* Kick - Kick your opponent to knock them off-balance (Reduce target enemiy's accuracy by 20% for 1 round). 2 rounds cooldown. (instant maneuver)
-* Stomp - Stomp your foot to intimidate and distract (+50% chance to be attacked, and rolled before anyone else: each foe all but surely attacks you next round; `stomp_draw` in pack.toml). 3 rounds cooldown (instant maneuver).
-* Sweep - Sweep your weapon through mutiple enemies (hits all enemies) next round instead of attacking. 5 rounds cooldown.
-* Throw - Throw a hand weapon at a target (off-turn instant attack). 2 rounds cooldown. Requires hand weapon in inventory (non-consumable. See new weapon list)
+Each maneuver has two cooldowns. After any maneuver there is a general cooldown of 6 rounds before you can use another maneuver or change tactics. Each maneuver also has its own cooldown, below, counted from its use and tracked separately. When a maneuver's own cooldown ends you see its ready line (Strike: "You regain your footing."). All the numbers and lines are pack.toml settings.
+
+* Strike/Bash - Strike hard with your next attack ([-25% + 1%/2 levels] accuracy on first attack round, but deal double damage if it hits). 18 rounds cooldown.
+* Kick - Kick your opponent to knock them off-balance (Reduce target enemiy's accuracy by 20% for 1 round). 12 rounds cooldown. (instant maneuver)
+* Stomp - Stomp your foot to intimidate and distract (+50% chance to be attacked, and rolled before anyone else: each foe all but surely attacks you next round; `stomp_draw` in pack.toml). 12 rounds cooldown (instant maneuver).
+* Sweep - Sweep your weapon through mutiple enemies (hits all enemies) next round instead of attacking. 24 rounds cooldown.
+* Throw - Throw a hand weapon at a target (off-turn instant attack). 12 rounds cooldown. Requires hand weapon in inventory (non-consumable. See new weapon list)
 
 # Tactics
 
@@ -209,7 +211,7 @@ Both are Magical 5 (Mjolnir) and Magical 4 (the Gavel), and both carry `Thrown`.
   monster's lightning resistance cuts its share.
 - **Stun:** the throw's main target loses its next turn. This uses the stock knock-down
   (`DOWN` for one round), so a stunned monster makes no attacks that round.
-- **Cooldown:** Throw's cooldown goes up by **3 rounds**, from 2 to 5.
+- **Cooldown:** Throw's cooldown goes up by **3 rounds**, from 12 to 15.
 - It comes back to the pack like any throwing weapon.
 
 **In the game, but not obtainable:** the item record is installed with limit 1, but no
@@ -223,7 +225,7 @@ shop, monster or room has it until its quest is designed.
 - **Immolate:** the target burns for **15-25 fire damage a round for 5 rounds**, cut by
   its fire resistance. A second throw before the burn ends restarts it; burns don't
   stack.
-- **Cooldown:** Throw's cooldown goes up by **4 rounds**, from 2 to 6.
+- **Cooldown:** Throw's cooldown goes up by **4 rounds**, from 12 to 16.
 
 The burn runs for 5 of the 6 rounds between throws, so most of the Gavel's damage comes
 from the burn.
@@ -256,13 +258,15 @@ limit, works out at about:
 ### How they fit the class
 
 - **Melee loss against throw gain, at a glance:** wielding Mjolnir gives up about a
-  third of a level-50 limited weapon's melee damage. In return, every 5 rounds it makes
+  third of a level-50 limited weapon's melee damage. In return, every 15 rounds it makes
   an area throw of about 50 damage a target and stuns one monster. Against a single
   monster that's a loss; against a group it's a big gain, and the stun is the real prize.
   The Gavel gives up about the same share of melee, and adds roughly 34 thrown damage
-  plus 100 burn damage every 6 rounds. Both sets of numbers go through the balance sim.
+  plus 100 burn damage every 16 rounds. (The longer maneuver cooldowns tripled the time
+  between throws; the trade wants another look.) Both sets of numbers go through the balance sim.
 - **Destroyer:** Destroyer's second Throw charge works with both. Each charge carries the
-  weapon's extra cooldown, so two throws of Mjolnir in a row lock the tactic for 5 rounds.
+  weapon's extra cooldown, so after two throws of Mjolnir the tactic stays locked until the
+  second charge recovers, 15 rounds after it was thrown.
 - **Other classes:** anyone allowed a 1H blunt weapon can wield them in melee, at the low
   melee damage. Only an Armsman's THROW unlocks the thrown effects.
 

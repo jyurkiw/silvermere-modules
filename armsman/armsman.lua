@@ -62,25 +62,62 @@ sm.define.help{
   }, '\n'),
 }
 
+-- pack.toml's [settings]; a script loaded without the pack (the tests) gets the defaults
+local S = sm.settings() or {}
+
+local function whole(v, name, lo, hi)
+  if math.type(v) ~= 'integer' or v < lo or v > hi then
+    error('armsman: settings.' .. name .. ' must be a whole number from ' .. lo .. ' to '
+      .. hi, 0)
+  end
+  return v
+end
+
+local STOMP_DRAW = whole(S.stomp_draw or 50, 'stomp_draw', 0, 1000)
+
+-- rounds after any maneuver before another, or a change of tactics
+M.GENERAL = whole(S.general_cooldown or 6, 'general_cooldown', 0, 1000)
+
+-- each maneuver's own cooldown in rounds, and its line when it's ready again
+local COOLDOWNS = { strike = 18, kick = 12, stomp = 12, throw = 12, sweep = 24 }
+local READY = {
+  strike = 'You regain your footing.',
+  kick = 'You find your balance for another kick.',
+  stomp = 'You catch your breath for another challenge.',
+  throw = 'Your arm is ready for another throw.',
+  sweep = 'Your arms recover from the sweep.',
+}
+for which, n in pairs(COOLDOWNS) do
+  COOLDOWNS[which] = whole((S.cooldowns or {})[which] or n, 'cooldowns.' .. which, 1, 1000)
+  local line = (S.ready or {})[which] or READY[which]
+  if type(line) ~= 'string' or line == '' then
+    error('armsman: settings.ready.' .. which .. ' must be a line of text', 0)
+  end
+  READY[which] = line
+end
+
+local function rounds_word(n) return n .. (n == 1 and ' round' or ' rounds') end
+
 sm.define.help{
   words = 'Maneuvers',
   text = table.concat({
     'MANEUVERS (MAN) lists the maneuvers you know and when each is ready.',
     '',
-    'STRIKE (2)  your next blow: harder to land, double damage if it does.  2 rounds',
-    'KICK (4)    your foe hits 20% less often next round.                  2 rounds',
-    'STOMP (6)   foes turn on you next round.                              3 rounds',
-    'THROW (8)   throw your best throwing weapon at your foe, now.         2 rounds',
-    'SWEEP (10)  next round, one blow at every foe here instead.           5 rounds',
+    string.format('STRIKE (2)  your next blow: harder to land, double damage if it does. %3d rounds',
+      COOLDOWNS.strike),
+    string.format('KICK (4)    your foe hits 20%% less often next round.                 %3d rounds',
+      COOLDOWNS.kick),
+    string.format('STOMP (6)   foes turn on you next round.                             %3d rounds',
+      COOLDOWNS.stomp),
+    string.format('THROW (8)   throw your best throwing weapon at your foe, now.        %3d rounds',
+      COOLDOWNS.throw),
+    string.format('SWEEP (10)  next round, one blow at every foe here instead.          %3d rounds',
+      COOLDOWNS.sweep),
+    '',
+    'After any maneuver you wait ' .. rounds_word(M.GENERAL) .. ' before another, or a change',
+    'of tactics. Each maneuver also has its own cooldown, above.',
   }, '\n'),
 }
-
--- pack.toml's [settings]; a script loaded without the pack (the tests) gets the defaults
-local S = sm.settings() or {}
-local STOMP_DRAW = S.stomp_draw or 50
-if math.type(STOMP_DRAW) ~= 'integer' or STOMP_DRAW < 0 or STOMP_DRAW > 1000 then
-  error('armsman: settings.stomp_draw must be a whole number from 0 to 1000', 0)
-end
 
 local function armsman_class() return sm.id.class('armsman') end
 local function is_armsman(p) return p.class ~= nil and p.class == armsman_class() end
@@ -144,17 +181,22 @@ end
 
 -- base cooldown in rounds, the level it opens at, which tactic doubles its charges
 M.MANEUVERS = {
-  strike = { level = 2, cooldown = 2, double = 'Destroyer' },
-  kick = { level = 4, cooldown = 2, double = 'Aegis' },
-  stomp = { level = 6, cooldown = 3, double = 'Aegis' },
-  throw = { level = 8, cooldown = 2, double = 'Destroyer' },
-  sweep = { level = 10, cooldown = 5, double = 'Destroyer' },
+  strike = { level = 2, double = 'Destroyer' },
+  kick = { level = 4, double = 'Aegis' },
+  stomp = { level = 6, double = 'Aegis' },
+  throw = { level = 8, double = 'Destroyer' },
+  sweep = { level = 10, double = 'Destroyer' },
 }
+for which, m in pairs(M.MANEUVERS) do
+  m.cooldown = COOLDOWNS[which]
+  m.ready = READY[which]
+end
 
 local function state(p)
   local st = sm.session(p)
   st.cd = st.cd or {}          -- maneuver -> { rounds left for charge 1, charge 2 }
   st.tactic_wait = st.tactic_wait or 0
+  st.general = st.general or 0  -- rounds left before any maneuver
   return st
 end
 
@@ -194,9 +236,15 @@ end
 
 local function tick(p)
   local st = state(p)
-  for _, slots in pairs(st.cd) do
-    for i = 1, 2 do if slots[i] > 0 then slots[i] = slots[i] - 1 end end
+  for which, slots in pairs(st.cd) do
+    for i = 1, 2 do
+      if slots[i] > 0 then
+        slots[i] = slots[i] - 1
+        if slots[i] == 0 then p:tell(M.MANEUVERS[which].ready) end
+      end
+    end
   end
+  if st.general > 0 then st.general = st.general - 1 end
   if st.tactic_wait > 0 then st.tactic_wait = st.tactic_wait - 1 end
   st.stomp = nil
   st.countered = nil
@@ -280,8 +328,6 @@ sm.command{
 
 M.MANEUVER_ORDER = { 'strike', 'kick', 'stomp', 'throw', 'sweep' }
 
-local function rounds_word(n) return n .. (n == 1 and ' round' or ' rounds') end
-
 --- Whether maneuver `which` is ready for `p`: "ready", "1 of 2 ready", "2 of 2 ready", or
 --- "ready in N rounds".
 function M.readiness(p, which)
@@ -311,6 +357,10 @@ function M.maneuvers_list(p)
   end
   if #out == 0 then return { 'You have not learned any maneuvers yet.' } end
   table.insert(out, 1, 'Your maneuvers:')
+  local general = state(p).general
+  if general > 0 then
+    out[#out + 1] = 'You can maneuver again in ' .. rounds_word(general) .. '.'
+  end
   return out
 end
 
@@ -466,6 +516,11 @@ local function maneuver(word, fn)
         p:tell('You have not learned to ' .. word .. ' yet.')
         return true
       end
+      local st = state(p)
+      if st.general > 0 then
+        p:tell('You can\'t maneuver again for ' .. rounds_word(st.general) .. '.')
+        return true
+      end
       local slot, left = M.take_charge(p, word)
       if not slot then
         p:tell('You can\'t ' .. word .. ' for ' .. left .. ' more rounds.')
@@ -474,11 +529,16 @@ local function maneuver(word, fn)
       local res = fn(p, rest)
       if res == false then
         -- nothing happened: the charge comes back
-        state(p).cd[word][slot] = 0
-      elseif type(res) == 'number' then
-        -- a heavier maneuver (Mjolnir, the Gavel) takes longer to recover from
-        state(p).cd[word][slot] = state(p).cd[word][slot] + res
+        st.cd[word][slot] = 0
+        return true
       end
+      if type(res) == 'number' then
+        -- a heavier maneuver (Mjolnir, the Gavel) takes longer to recover from
+        st.cd[word][slot] = st.cd[word][slot] + res
+      end
+      -- the general cooldown: no maneuver, and no change of tactics, for a while
+      st.general = M.GENERAL
+      st.tactic_wait = math.max(st.tactic_wait, M.GENERAL)
       return true
     end,
   }
