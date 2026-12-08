@@ -65,7 +65,7 @@ fn the_spell_and_its_scroll() {
         (60, Currency::Gold)
     );
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
-    assert!(sells(AIKEN));
+    assert!(!sells(AIKEN));
     assert!(!sells(NEWHAVEN) && !sells(BLUE_TOWER));
     lua::stop();
 }

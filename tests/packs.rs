@@ -50,6 +50,8 @@ mod wwe_accretion_blade;
 mod wwe_athame;
 #[path = "../warlock_weapon_enchants/tests/flametongue.rs"]
 mod wwe_flametongue;
+#[path = "../warlock_weapon_enchants/tests/grizzled_warlock.rs"]
+mod wwe_grizzled_warlock;
 #[path = "../warlock_weapon_enchants/tests/shining_strike.rs"]
 mod wwe_shining_strike;
 #[path = "../warlock_weapon_enchants/tests/shock_strike.rs"]

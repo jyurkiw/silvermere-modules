@@ -71,7 +71,7 @@ fn the_spell_and_its_scroll() {
     assert!(it.classes[1..].iter().all(|&c| c == ClassNo(0)));
     assert!(it.abilities.contains(&(Ability::LinkSpell, ftng.0)));
     let sells = |shop| w.shops[&shop].stock.iter().any(|s| s.item == scroll);
-    assert!(sells(AIKEN) && sells(NEWHAVEN));
+    assert!(sells(NEWHAVEN) && !sells(AIKEN));
     assert!(!sells(BLUE_TOWER));
     lua::stop();
 }
