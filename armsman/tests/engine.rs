@@ -205,7 +205,14 @@ fn tactics_lists_the_tactics_known() {
     said(&mut w, id, "tactic destroyer");
     rounds(&mut w, 5);
     said(&mut w, id, "strike");
+    // the general cooldown holds the tactic too
+    assert_eq!(
+        listed(&mut w, id, "tac").last().unwrap(),
+        "You can change tactics in 6 rounds."
+    );
+    rounds(&mut w, 6);
     said(&mut w, id, "strike");
+    rounds(&mut w, 6);
     assert_eq!(
         listed(&mut w, id, "tac").last().unwrap(),
         "You can change tactics once your maneuvers recover."
@@ -225,55 +232,58 @@ fn maneuvers_lists_the_maneuvers_known_and_when_they_are_ready() {
     let id = armsman(&mut w, "Alaric", 6);
     let list = vec![
         "Your maneuvers:",
-        "  STRIKE  ready              2 rounds cooldown",
-        "  KICK    ready              2 rounds cooldown",
-        "  STOMP   ready              3 rounds cooldown",
+        "  STRIKE  ready              18 rounds cooldown",
+        "  KICK    ready              12 rounds cooldown",
+        "  STOMP   ready              12 rounds cooldown",
     ];
     for word in ["man", "mane", "maneuver", "maneuvers"] {
         assert_eq!(listed(&mut w, id, word), list, "{word}");
     }
     said(&mut w, id, "strike");
-    assert_eq!(
-        listed(&mut w, id, "man")[1],
-        "  STRIKE  ready in 2 rounds  2 rounds cooldown"
-    );
+    let out = listed(&mut w, id, "man");
+    assert_eq!(out[1], "  STRIKE  ready in 18 rounds 18 rounds cooldown");
+    assert_eq!(out[4], "You can maneuver again in 6 rounds.");
+    rounds(&mut w, 5);
+    let out = listed(&mut w, id, "man");
+    assert_eq!(out[1], "  STRIKE  ready in 13 rounds 18 rounds cooldown");
+    assert_eq!(out[4], "You can maneuver again in 1 round.");
     rounds(&mut w, 1);
     assert_eq!(
-        listed(&mut w, id, "man")[1],
-        "  STRIKE  ready in 1 round   2 rounds cooldown"
+        listed(&mut w, id, "man").len(),
+        4,
+        "the general cooldown is over"
     );
     // Threatening takes a round off Stomp's cooldown
-    rounds(&mut w, 5);
     let id = armsman(&mut w, "Gunnar", 8);
     said(&mut w, id, "tactic threatening");
     assert_eq!(
         listed(&mut w, id, "man")[3],
-        "  STOMP   ready              2 rounds cooldown"
+        "  STOMP   ready              11 rounds cooldown"
     );
     // a doubling tactic gives two charges
     let id = armsman(&mut w, "Brand", 25);
     said(&mut w, id, "tactic destroyer");
+    rounds(&mut w, 5);
     assert_eq!(
         listed(&mut w, id, "man")[1],
-        "  STRIKE  2 of 2 ready       2 rounds cooldown"
+        "  STRIKE  2 of 2 ready       18 rounds cooldown"
     );
     said(&mut w, id, "strike");
     assert_eq!(
         listed(&mut w, id, "man")[1],
-        "  STRIKE  1 of 2 ready       2 rounds cooldown"
+        "  STRIKE  1 of 2 ready       18 rounds cooldown"
     );
-    // both recovering: the sooner one counts, whichever charge it is
-    rounds(&mut w, 1);
+    // both recovering: the sooner one counts
+    rounds(&mut w, 6);
     said(&mut w, id, "strike");
     assert_eq!(
         listed(&mut w, id, "man")[1],
-        "  STRIKE  ready in 1 round   2 rounds cooldown"
+        "  STRIKE  ready in 12 rounds 18 rounds cooldown"
     );
-    rounds(&mut w, 1);
-    said(&mut w, id, "strike");
+    rounds(&mut w, 12);
     assert_eq!(
         listed(&mut w, id, "man")[1],
-        "  STRIKE  ready in 1 round   2 rounds cooldown"
+        "  STRIKE  1 of 2 ready       18 rounds cooldown"
     );
     lua::stop();
 }
@@ -390,15 +400,52 @@ fn maneuvers_open_by_level_and_recover_by_rounds() {
         said(&mut w, id, "strike"),
         vec!["You set your feet for a crushing strike."]
     );
+    // the general cooldown, then the strike's own
     assert_eq!(
         said(&mut w, id, "strike"),
-        vec!["You can't strike for 2 more rounds."]
+        vec!["You can't maneuver again for 6 rounds."]
     );
-    rounds(&mut w, 2);
+    assert_eq!(
+        said(&mut w, id, "kick"),
+        vec!["You have not learned to kick yet."]
+    );
+    rounds(&mut w, 6);
+    assert_eq!(
+        said(&mut w, id, "strike"),
+        vec!["You can't strike for 12 more rounds."]
+    );
+    // a line when it's ready again, and none before
+    rounds(&mut w, 11);
+    assert!(lines(&mut w, id).is_empty());
+    rounds(&mut w, 1);
+    assert_eq!(lines(&mut w, id), vec!["You regain your footing."]);
     assert_eq!(
         said(&mut w, id, "strike"),
         vec!["You set your feet for a crushing strike."]
     );
+    lua::stop();
+}
+
+#[test]
+fn each_maneuver_says_when_it_is_ready_again() {
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 10);
+    let _rat = spawn(&mut w, RAT, ARENA, 1);
+    execute_input(&mut w, id, "a rat", false);
+    pack(&mut w, id, KNIFE);
+    for (word, cooldown, ready) in [
+        ("kick", 12, "You find your balance for another kick."),
+        ("stomp", 12, "You catch your breath for another challenge."),
+        ("throw", 12, "Your arm is ready for another throw."),
+        ("sweep", 24, "Your arms recover from the sweep."),
+    ] {
+        said(&mut w, id, word);
+        rounds(&mut w, cooldown - 1);
+        let before = lines(&mut w, id);
+        assert!(!before.iter().any(|l| l == ready), "{word}: {before:?}");
+        rounds(&mut w, 1);
+        assert!(lines(&mut w, id).iter().any(|l| l == ready), "{word}");
+    }
     lua::stop();
 }
 
@@ -412,19 +459,21 @@ fn destroyer_gives_a_second_strike_and_holds_the_tactic() {
         said(&mut w, id, "strike"),
         vec!["You set your feet for a crushing strike."]
     );
+    rounds(&mut w, 6);
     assert_eq!(
         said(&mut w, id, "strike"),
         vec!["You set your feet for a crushing strike."]
     );
+    rounds(&mut w, 6);
     assert_eq!(
         said(&mut w, id, "strike"),
-        vec!["You can't strike for 2 more rounds."]
+        vec!["You can't strike for 6 more rounds."]
     );
     assert_eq!(
         said(&mut w, id, "tactic balanced"),
         vec!["You can't change tactics until your maneuvers recover."]
     );
-    rounds(&mut w, 2);
+    rounds(&mut w, 12);
     assert!(
         said(&mut w, id, "tactic balanced").contains(&"You take up Balanced Tactics.".to_owned())
     );
@@ -540,7 +589,7 @@ fn after_a_stomp_the_monster_turns_on_the_armsman() {
         assert!(a >= 1, "the stomp draws the first attack");
         mine += a;
         theirs += b;
-        rounds(&mut w, 3);
+        rounds(&mut w, 12);
     }
     // the second, on an armsman already attacked once: 95 in 100
     assert!(
@@ -645,7 +694,7 @@ fn a_plain_throw_never_picks_mjolnir_or_the_gavel() {
             .any(|l| l.starts_with("You throw your throwing knife")),
         "{out:?}"
     );
-    rounds(&mut w, 2);
+    rounds(&mut w, 12);
     assert_eq!(
         said(&mut w, id, "throw spear"),
         vec!["You have no spear to throw."]
@@ -683,10 +732,15 @@ fn mjolnir_strikes_every_foe_stuns_the_target_and_recovers_slowly() {
         "{out:?}"
     );
     assert_eq!(w.script_stuns.len(), 1);
-    // the throw's 2 rounds and Mjolnir's 3 more
+    // the general cooldown; then the throw's 12 rounds and Mjolnir's 3 more
     assert_eq!(
         said(&mut w, id, "throw"),
-        vec!["You can't throw for 5 more rounds."]
+        vec!["You can't maneuver again for 6 rounds."]
+    );
+    rounds(&mut w, 6);
+    assert_eq!(
+        said(&mut w, id, "throw"),
+        vec!["You can't throw for 9 more rounds."]
     );
     lua::stop();
 }

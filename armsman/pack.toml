@@ -1,5 +1,5 @@
 name = "armsman"
-version = "0.2.0"
+version = "0.3.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
 depends = ["armsman-weapons", "help-format"]
@@ -11,3 +11,24 @@ depends = ["armsman-weapons", "help-format"]
 # on them), and rolls a stomping armsman before anyone else, so 50 makes it all but
 # certain: each foe in the room turns on the armsman.
 stomp_draw = 50
+
+# rounds after any maneuver before the armsman can use another, or change tactics
+general_cooldown = 6
+
+# each maneuver's own cooldown in rounds, counted from its use (Threatening takes 1 off
+# Stomp's; a throw of Mjolnir or the Gavel adds its own). Destroyer and Aegis give some
+# maneuvers a second charge, each recovering on its own.
+[settings.cooldowns]
+strike = 18
+kick = 12
+stomp = 12
+throw = 12
+sweep = 24
+
+# the line the armsman sees when a maneuver is ready again
+[settings.ready]
+strike = "You regain your footing."
+kick = "You find your balance for another kick."
+stomp = "You catch your breath for another challenge."
+throw = "Your arm is ready for another throw."
+sweep = "Your arms recover from the sweep."
