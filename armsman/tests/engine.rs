@@ -5,9 +5,11 @@ use crate::combat_flow::{ARENA, RAT, alive, kang, lines, monster_round, round, s
 
 use std::sync::Arc;
 
+use silvermere_engine::combat::{Mode, attack_user_monster};
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, ScriptSetup};
 use silvermere_engine::{SessionId, World};
+use silvermere_rules::combat::Move;
 use silvermere_script::IdLock;
 use silvermere_script::mlua::Table;
 use silvermere_types::enums::{ItemType, MessageLevel, WornLocation};
@@ -480,34 +482,91 @@ fn destroyer_gives_a_second_strike_and_holds_the_tactic() {
     lua::stop();
 }
 
+/// A round of the Armsman's with a full pool of `energy`, not 1000 (an auto-combat round
+/// starts only with the pool full).
+fn round_with(w: &mut World, id: SessionId, rat: ActiveMonsterId, energy: i64) {
+    let c = w.session_mut(id).unwrap().character.as_mut().unwrap();
+    c.energy = energy as u16;
+    c.maxenergy = energy as u16;
+    attack_user_monster(w, id, rat, Move::Attack, Move::Attack, Mode::Auto);
+}
+
+/// The damage of a strike readied before a round of `blows` blows at `cost` each; a miss is
+/// tried again once the cooldowns are over.
+fn strike(w: &mut World, id: SessionId, rat: ActiveMonsterId, cost: i64, blows: i64) -> i64 {
+    for _ in 0..100 {
+        rounds(w, 24);
+        assert_eq!(
+            said(w, id, "strike"),
+            vec!["You set your feet for a crushing strike."]
+        );
+        let before = hp(w, rat);
+        round_with(w, id, rat, cost * blows);
+        let out = lines(w, id);
+        let c = w.session(id).unwrap().player().unwrap();
+        assert_eq!(c.energy, 0, "the strike was the round");
+        let lost = i64::from(before - hp(w, rat));
+        if let Some(l) = out.iter().find(|l| l.starts_with("Your strike lands")) {
+            let said: i64 = l
+                .trim_start_matches("Your strike lands with crushing force on giant rat for ")
+                .trim_end_matches(" damage!")
+                .parse()
+                .unwrap_or_else(|_| panic!("{l}"));
+            assert_eq!(said, lost, "{out:?}");
+            return lost;
+        }
+        assert!(
+            out.contains(&"Your strike misses giant rat.".to_owned()),
+            "{out:?}"
+        );
+        assert_eq!(lost, 0, "the round's own blows don't follow: {out:?}");
+    }
+    panic!("no strike landed");
+}
+
+fn mean(v: &[i64]) -> f64 {
+    v.iter().sum::<i64>() as f64 / v.len() as f64
+}
+
 #[test]
-fn a_strike_is_harder_to_land_and_doubles_a_hit() {
+fn a_strike_trades_the_round_for_a_critical_hit() {
     let mut w = setup();
     let id = armsman(&mut w, "Kasimir", 10);
     let rat = spawn(&mut w, RAT, ARENA, 1);
-    if let Some(m) = w.active_monsters.values_mut().find(|m| m.number == rat) {
-        m.hp = 30000;
-        m.maxhp = 30000;
+    tough(&mut w);
+    let (cost, _, _, min, max) = blow_after(&mut w, id, rat);
+    let cut = last_blow(&w, "Kasimir").get::<i64>("dr").unwrap() / 10;
+    lines(&mut w, id);
+    // one blow: a critical hit's roll, twice the maximum to four times it
+    let one: Vec<i64> = (0..150).map(|_| strike(&mut w, id, rat, cost, 1)).collect();
+    for &d in &one {
+        assert!(
+            ((2 * max - cut).max(0)..=4 * max - cut).contains(&d),
+            "{d} from {min}-{max}"
+        );
     }
-    let (_, _, h0, _, _) = blow_after(&mut w, id, rat);
-    said(&mut w, id, "strike");
-    w.session_mut(id)
-        .unwrap()
-        .character
-        .as_mut()
-        .unwrap()
-        .energy = 1000;
-    let seen_before: Table = lua::host().unwrap().global("seen").unwrap();
-    let n = seen_before.raw_len();
-    round(&mut w, id, rat);
-    let seen: Table = lua::host().unwrap().global("seen").unwrap();
-    let first: Table = seen.get(n + 1).unwrap();
-    // -25 + level/2 on the first blow only
-    assert_eq!(first.get::<i64>("hit").unwrap(), h0 - 25 + 5);
-    if seen.raw_len() > n + 1 {
-        let second: Table = seen.get(n + 2).unwrap();
-        assert_eq!(second.get::<i64>("hit").unwrap(), h0);
+    // two blows: the same roll twice, the better kept
+    let two: Vec<i64> = (0..150).map(|_| strike(&mut w, id, rat, cost, 2)).collect();
+    for &d in &two {
+        assert!(((2 * max - cut).max(0)..=4 * max - cut).contains(&d), "{d}");
     }
+    // the better of two is a third of the maximum more on average
+    let gain = mean(&two) - mean(&one);
+    assert!(gain > max as f64 / 6.0, "{gain} for {min}-{max}");
+    // four blows: the third and fourth add an ordinary roll each, without the reroll
+    let four: Vec<i64> = (0..150).map(|_| strike(&mut w, id, rat, cost, 4)).collect();
+    for &d in &four {
+        assert!(
+            ((2 * max + 2 * min - cut).max(0)..=6 * max - cut).contains(&d),
+            "{d}"
+        );
+    }
+    let added = mean(&four) - mean(&two);
+    let expect = (min + max) as f64;
+    assert!(
+        (expect * 0.75..=expect * 1.25).contains(&added),
+        "{added} for {min}-{max}"
+    );
     lua::stop();
 }
 
@@ -682,10 +741,51 @@ fn hp(w: &World, mon: ActiveMonsterId) -> i16 {
 }
 
 #[test]
+fn a_throw_deals_double_its_weapons_damage() {
+    let mut w = setup();
+    {
+        let k = w.items.get_mut(&ItemNo(KNIFE)).unwrap();
+        k.mindmg = 10;
+        k.maxdmg = 12;
+    }
+    let id = armsman(&mut w, "Kasimir", 10);
+    let _rat = spawn(&mut w, RAT, ARENA, 1);
+    tough(&mut w);
+    execute_input(&mut w, id, "a rat", false);
+    pack(&mut w, id, KNIFE);
+    let mut seen = vec![];
+    for _ in 0..100 {
+        rounds(&mut w, 18);
+        let out = said(&mut w, id, "throw");
+        if let Some(l) = out
+            .iter()
+            .find(|l| l.starts_with("You throw your throwing knife at giant rat for "))
+        {
+            let d: i64 = l
+                .trim_start_matches("You throw your throwing knife at giant rat for ")
+                .trim_end_matches(" damage!")
+                .parse()
+                .unwrap();
+            seen.push(d);
+        }
+    }
+    assert!(seen.len() >= 20, "{seen:?}");
+    // 10-12 doubled is 20-24, less a little armour; a critical hit is far above that, and
+    // a plain blow's 10-12 would show below
+    assert!(
+        seen.iter().all(|d| (16..=24).contains(d) || *d >= 40),
+        "{seen:?}"
+    );
+    assert!(seen.iter().filter(|d| (16..=24).contains(*d)).count() > seen.len() / 2);
+    lua::stop();
+}
+
+#[test]
 fn a_plain_throw_never_picks_mjolnir_or_the_gavel() {
     let mut w = setup();
     let id = armsman(&mut w, "Kasimir", 10);
     let _rat = spawn(&mut w, RAT, ARENA, 1);
+    tough(&mut w);
     execute_input(&mut w, id, "a rat", false);
     pack(&mut w, id, MJOLNIR);
     let out = said(&mut w, id, "throw");

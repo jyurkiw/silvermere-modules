@@ -21,11 +21,11 @@ You get all 5 maneuvers by level 10. At 2 (Strike/Bash), 4 (Kick), 6 (Stomp), 8 
 
 Each maneuver has two cooldowns. After any maneuver there is a general cooldown of 6 rounds before you can use another maneuver or change tactics. Each maneuver also has its own cooldown, below, counted from its use and tracked separately. When a maneuver's own cooldown ends you see its ready line (Strike: "You regain your footing."). All the numbers and lines are pack.toml settings.
 
-* Strike/Bash - Strike hard with your next attack ([-25% + 1%/2 levels] accuracy on first attack round, but deal double damage if it hits). 18 rounds cooldown.
+* Strike/Bash - Trade all the attacks of your next round for one strike ([-25% + 1%/2 levels] accuracy). It deals a critical hit's damage (twice the blow's maximum to four times it). With a second attack in the round, the damage is rolled twice and the better roll kept. The 3rd and later attacks are used up by the strike, and each adds an ordinary attack's damage (without the reroll). 18 rounds cooldown.
 * Kick - Kick your opponent to knock them off-balance (Reduce target enemiy's accuracy by 20% for 1 round). 12 rounds cooldown. (instant maneuver)
 * Stomp - Stomp your foot to intimidate and distract (+50% chance to be attacked, and rolled before anyone else: each foe all but surely attacks you next round; `stomp_draw` in pack.toml). 12 rounds cooldown (instant maneuver).
 * Sweep - Sweep your weapon through mutiple enemies (hits all enemies) next round instead of attacking. 24 rounds cooldown.
-* Throw - Throw a hand weapon at a target (off-turn instant attack). 12 rounds cooldown. Requires hand weapon in inventory (non-consumable. See new weapon list)
+* Throw - Throw a hand weapon at a target (off-turn instant attack) for double its damage (`throw_damage` in pack.toml). 12 rounds cooldown. Requires hand weapon in inventory (non-consumable. See new weapon list)
 
 # Tactics
 

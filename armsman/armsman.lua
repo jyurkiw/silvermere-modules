@@ -75,6 +75,9 @@ end
 
 local STOMP_DRAW = whole(S.stomp_draw or 50, 'stomp_draw', 0, 1000)
 
+-- percent THROW adds to a thrown weapon's damage (100: double)
+M.THROW_DAMAGE = whole(S.throw_damage or 100, 'throw_damage', 0, 1000)
+
 -- rounds after any maneuver before another, or a change of tactics
 M.GENERAL = whole(S.general_cooldown or 6, 'general_cooldown', 0, 1000)
 
@@ -103,7 +106,7 @@ sm.define.help{
   text = table.concat({
     'MANEUVERS (MAN) lists the maneuvers you know and when each is ready.',
     '',
-    string.format('STRIKE (2)  your next blow: harder to land, double damage if it does. %3d rounds',
+    string.format('STRIKE (2)  next round, one crushing blow instead of all your blows. %3d rounds',
       COOLDOWNS.strike),
     string.format('KICK (4)    your foe hits 20%% less often next round.                 %3d rounds',
       COOLDOWNS.kick),
@@ -113,6 +116,11 @@ sm.define.help{
       COOLDOWNS.throw),
     string.format('SWEEP (10)  next round, one blow at every foe here instead.          %3d rounds',
       COOLDOWNS.sweep),
+    '',
+    "A strike is harder to land but deals a critical hit's damage. With a second",
+    'blow in the round, the damage is rolled twice and the better kept; each blow',
+    string.format("after the second adds a blow's damage. Thrown weapons deal +%d%% damage.",
+      M.THROW_DAMAGE),
     '',
     'After any maneuver you wait ' .. rounds_word(M.GENERAL) .. ' before another, or a change',
     'of tactics. Each maneuver also has its own cooldown, above.',
@@ -416,10 +424,9 @@ local function own_blow(p, a, d)
   elseif t == 'Destroyer' then
     a.hit_pct = a.hit_pct + 20
   end
-  local st = state(p)
-  if st.strike then
-    a.hit_pct = a.hit_pct - 25 + p.level // 2
-  end
+  -- what a blow of this round costs and rolls, for a readied Strike (the swing hook)
+  state(p).round = { energy = a.energy, mindmg = a.mindmg, maxdmg = a.maxdmg,
+                     hit_pct = a.hit_pct }
 end
 
 -- the numbers of a blow against an Armsman
@@ -458,13 +465,6 @@ end)
 sm.on('blow', function(att, def, b, mv)
   if is_armsman(att) then
     local st = state(att)
-    if st.strike then
-      st.strike = nil
-      if b.outcome == 'hit' then
-        b.damage = b.damage * 2
-        att:tell('Your strike lands with crushing force!')
-      end
-    end
     -- Aggressive: the shield's weight behind the blows, once a round
     if M.tactic(att) == 'Aggressive' and not st.knocked and def.down == false then
       local sh = shield_of(att)
@@ -674,14 +674,15 @@ maneuver('throw', function(p, rest)
   local it = sm.item(w)
   if it:has_tag('mjolnir') then return M.throw_mjolnir(p, m, w) end
   if it:has_tag('gavel') then return M.throw_gavel(p, m, w) end
-  local name = it.name
-  local r = p:extra_blow{ target = m, weapon = w }
+  local name, foe_name = it.name, m.name
+  -- the foe's name first: a throw that kills leaves no monster to ask
+  local r = p:extra_blow{ target = m, weapon = w, damage_pct = M.THROW_DAMAGE }
   if r.outcome == 'hit' then
-    p:tell('You throw your ' .. name .. ' at ' .. m.name .. ' for ' .. r.damage .. ' damage!')
+    p:tell('You throw your ' .. name .. ' at ' .. foe_name .. ' for ' .. r.damage .. ' damage!')
   else
-    p:tell('You throw your ' .. name .. ' at ' .. m.name .. ', but miss.')
+    p:tell('You throw your ' .. name .. ' at ' .. foe_name .. ', but miss.')
   end
-  p:say_room(p.name .. ' throws ' .. p.his .. ' ' .. name .. ' at ' .. m.name .. '!')
+  p:say_room(p.name .. ' throws ' .. p.his .. ' ' .. name .. ' at ' .. foe_name .. '!')
 end)
 
 maneuver('sweep', function(p)
@@ -689,11 +690,59 @@ maneuver('sweep', function(p)
   p:tell('You ready a sweeping blow.')
 end)
 
+-- the most blows a round has (the game's MAX_BLOWS)
+M.MAX_BLOWS = 6
+
+-- the blows of a round with `pool` energy at `cost` a blow
+function M.round_blows(pool, cost)
+  return math.min(M.MAX_BLOWS, pool // math.max(1, cost))
+end
+
+-- a Strike's damage before armour, from the round's blow `r` and the `blows` it trades: a
+-- critical hit's roll (twice the blow's maximum to four times it), rolled twice and the
+-- better kept with a second blow; each blow after the second adds an ordinary roll
+function M.strike_damage(r, blows)
+  local function crit() return math.random(r.maxdmg * 2, r.maxdmg * 4) end
+  local dmg = crit()
+  if blows >= 2 then dmg = math.max(dmg, crit()) end
+  for _ = 3, blows do
+    dmg = dmg + math.random(r.mindmg, math.max(r.mindmg, r.maxdmg))
+  end
+  return dmg
+end
+
+-- a readied Strike takes the next round: one blow for all of the round's
+local function strike_round(p, m, st)
+  local r = st.round
+  if r == nil then return end
+  local blows = M.round_blows(p.energy, r.energy)
+  -- (a blow costs at most the full pool a round starts with, so there is always one)
+  if blows < 1 then return end
+  st.strike = nil
+  local name = m.name
+  -- the blow's hit chance, less 25 and plus 1 for each 2 levels; the damage is the strike's
+  local b = p:extra_blow{ target = m, hit_pct = r.hit_pct - 25 + p.level // 2,
+                          damage_pct = -100 }
+  p:say_room(p.name .. ' puts everything into one crushing strike at ' .. name .. '!')
+  if b ~= nil and landed(b) then
+    local dealt = m:damage{ amount = M.strike_damage(r, blows), armour = true, by = p }
+    p:tell('Your strike lands with crushing force on ' .. name .. ' for ' .. dealt
+      .. ' damage!')
+  else
+    p:tell('Your strike misses ' .. name .. '.')
+  end
+  -- the strike was the round
+  return false
+end
+
 -- a readied Sweep takes the next round: one blow at every foe here instead of the round's
 sm.on('swing', function(p, m, n)
   if n ~= 1 or not is_armsman(p) then return end
   local st = state(p)
-  if not st.sweep then return end
+  if not st.sweep then
+    if st.strike then return strike_round(p, m, st) end
+    return
+  end
   st.sweep = nil
   p:tell('You sweep your weapon through your foes!')
   p:say_room(p.name .. ' sweeps ' .. p.his .. ' weapon through ' .. p.his .. ' foes!')

@@ -184,28 +184,35 @@ end)
 
 A maneuver's function returns `false` when nothing happened (no foe to kick), and the charge comes back.
 
-## 6. Changing a blow after it's rolled
+## 6. Trading a round for one blow
 
-STRIKE makes the next blow harder to land but doubles its damage. The `fighter` hook lowers the hit chance. The `blow` hook, which sees the outcome, doubles the damage:
+STRIKE gives up the next round's blows for one crushing blow. It needs to know how many blows the round would have had: as many as the round's energy pays for, at most six. The `fighter` hook, which runs before the round, sees what a blow costs (`a.energy`) and rolls (`a.mindmg`, `a.maxdmg`), and keeps them:
 
 ```lua
-sm.on('blow', function(att, def, b, mv)
-  if is_armsman(att) then
-    local st = state(att)
-    if st.strike then
-      st.strike = nil
-      if b.outcome == 'hit' then
-        b.damage = b.damage * 2
-        att:tell('Your strike lands with crushing force!')
-      end
-    end
-  end
-end)
+state(p).round = { energy = a.energy, mindmg = a.mindmg, maxdmg = a.maxdmg,
+                   hit_pct = a.hit_pct }
+```
+
+The `swing` hook on blow 1 counts the blows from the player's energy and makes the strike:
+
+- **Landing:** `p:extra_blow{ target = m, hit_pct = ..., damage_pct = -100 }` decides whether it lands, and deals no damage itself.
+- **Damage:** a critical hit's roll, twice the blow's maximum to four times it. With a second blow it's rolled twice and the better kept. Each blow after the second adds an ordinary roll.
+- **Dealing it:** `m:damage{ amount = ..., armour = true, by = p }` deals it through the monster's armour, as a weapon blow would. Returning `false` makes the strike the round.
+
+```lua
+local blows = M.round_blows(p.energy, r.energy)
+st.strike = nil
+local b = p:extra_blow{ target = m, hit_pct = r.hit_pct - 25 + p.level // 2,
+                        damage_pct = -100 }
+if b ~= nil and landed(b) then
+  m:damage{ amount = M.strike_damage(r, blows), armour = true, by = p }
+end
+return false
 ```
 
 ## 7. Blows outside the round
 
-- **THROW** throws a weapon from the pack at once: `p:extra_blow{ target = m, weapon = w }` makes one blow outside the round with that weapon, and returns its `outcome` and `damage`.
+- **THROW** throws a weapon from the pack at once: `p:extra_blow{ target = m, weapon = w, damage_pct = 100 }` makes one blow outside the round with that weapon, at double damage, and returns its `outcome` and `damage`. Take the monster's name before the blow: one that kills it leaves no monster to ask.
 - **Counter Attack** strikes back when hit. In the `blow` hook, a hit on the Armsman may queue `def:counter{ target = att, hit_pct = -10, crit_add = def.level }`. It's made after the monster's attack ends, and the `counter` hook tells the player how it went.
 - **SWEEP** replaces the next round with one blow at every foe in the room. The `swing` hook fires before each blow of the auto-combat round. On blow 1 it makes the sweep's blows and returns `false`, which ends the round there:
 
