@@ -879,6 +879,7 @@ fn the_gavel_sets_its_target_burning_for_five_rounds() {
 fn a_readied_sweep_strikes_every_foe_and_is_the_round() {
     let mut w = setup();
     let id = armsman(&mut w, "Kasimir", 10);
+    let watcher = kang(&mut w, "Brakka", MessageLevel::High);
     let rat = spawn(&mut w, RAT, ARENA, 1);
     let other = spawn(&mut w, RAT, ARENA, 2);
     tough(&mut w);
@@ -888,18 +889,36 @@ fn a_readied_sweep_strikes_every_foe_and_is_the_round() {
         vec!["You ready a sweeping blow."]
     );
     lines(&mut w, id);
+    lines(&mut w, watcher);
     round(&mut w, id, rat);
     let out = lines(&mut w, id);
+    let seen = lines(&mut w, watcher);
     assert_eq!(
         out[0], "You sweep your weapon through your foes!",
         "{out:?}"
     );
     let c = w.session(id).unwrap().player().unwrap();
     assert_eq!(c.energy, 0, "the sweep was the round");
-    // a blow at each (each may miss); the round's own blows don't follow
-    let hit = out.iter().filter(|l| l.ends_with(" damage.")).count();
-    let lost = (30000 - hp(&w, rat)) + (30000 - hp(&w, other));
-    assert_eq!(hit > 0, lost > 0, "{out:?}");
+    // a blow at each, hit or miss, told to the armsman and the room alike; the round's own
+    // blows don't follow
+    let mine: Vec<&String> = out
+        .iter()
+        .filter(|l| l.starts_with("Your sweep "))
+        .collect();
+    let theirs: Vec<&String> = seen
+        .iter()
+        .filter(|l| l.starts_with("Kasimir's sweep "))
+        .collect();
+    assert_eq!(mine.len(), 2, "{out:?}");
+    assert_eq!(theirs.len(), 2, "{seen:?}");
+    assert!(seen.contains(&"Kasimir sweeps his weapon through his foes!".to_owned()));
+    let dealt: i32 = mine
+        .iter()
+        .filter_map(|l| l.strip_prefix("Your sweep hits giant rat for "))
+        .map(|l| l.trim_end_matches(" damage!").parse::<i32>().unwrap())
+        .sum();
+    let lost = i32::from(30000 - hp(&w, rat)) + i32::from(30000 - hp(&w, other));
+    assert_eq!(dealt, lost, "{out:?}");
     assert!(w.autocombat.queued(id), "the fight goes on");
     // the next round is an ordinary one
     round(&mut w, id, rat);
@@ -908,4 +927,40 @@ fn a_readied_sweep_strikes_every_foe_and_is_the_round() {
         "a sweep is used once"
     );
     lua::stop();
+}
+
+#[test]
+fn a_sweep_that_kills_goes_on_to_the_next_foe() {
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 10);
+    // until a sweep kills its first foe: the next still gets its blow, and the round ends
+    let rat = spawn(&mut w, RAT, ARENA, 1);
+    spawn(&mut w, RAT, ARENA, 2);
+    tough(&mut w);
+    for _ in 0..100 {
+        w.active_monsters
+            .values_mut()
+            .find(|m| m.number == rat)
+            .unwrap()
+            .hp = 1;
+        execute_input(&mut w, id, "a rat", false);
+        execute_input(&mut w, id, "sweep", false);
+        lines(&mut w, id);
+        round(&mut w, id, rat);
+        let out = lines(&mut w, id);
+        if out
+            .iter()
+            .any(|l| l == "Your sweep hits giant rat for 1 damage!")
+        {
+            assert_eq!(
+                out.iter().filter(|l| l.starts_with("Your sweep ")).count(),
+                2,
+                "{out:?}"
+            );
+            lua::stop();
+            return;
+        }
+        rounds(&mut w, 24);
+    }
+    panic!("no sweep killed its foe");
 }
