@@ -1,5 +1,5 @@
 name = "armsman"
-version = "0.3.0"
+version = "0.4.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
 depends = ["armsman-weapons", "help-format"]
@@ -14,6 +14,10 @@ stomp_draw = 50
 
 # rounds after any maneuver before the armsman can use another, or change tactics
 general_cooldown = 6
+
+# percent THROW adds to the thrown weapon's damage: 100 doubles it. Mjolnir and the
+# Incineration Gavel deal their own damage and don't take it.
+throw_damage = 100
 
 # each maneuver's own cooldown in rounds, counted from its use (Threatening takes 1 off
 # Stomp's; a throw of Mjolnir or the Gavel adds its own). Destroyer and Aegis give some
