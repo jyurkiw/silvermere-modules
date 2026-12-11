@@ -747,10 +747,16 @@ sm.on('swing', function(p, m, n)
   p:tell('You sweep your weapon through your foes!')
   p:say_room(p.name .. ' sweeps ' .. p.his .. ' weapon through ' .. p.his .. ' foes!')
   for _, foe_m in ipairs(p:monsters_here()) do
-    if foe_m.name ~= nil then
+    -- the name first: a blow that kills leaves the monster without one
+    local name = foe_m.name
+    if name ~= nil then
       local r = p:extra_blow{ target = foe_m }
-      if r.outcome == 'hit' then
-        p:tell('' .. foe_m.name .. ' takes ' .. r.damage .. ' damage.')
+      if r ~= nil and r.outcome == 'hit' then
+        p:tell('Your sweep hits ' .. name .. ' for ' .. r.damage .. ' damage!')
+        p:say_room(p.name .. "'s sweep hits " .. name .. ' for ' .. r.damage .. ' damage!')
+      elseif r ~= nil then
+        p:tell('Your sweep misses ' .. name .. '.')
+        p:say_room(p.name .. "'s sweep misses " .. name .. '.')
       end
     end
   end
