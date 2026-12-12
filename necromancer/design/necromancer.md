@@ -1,7 +1,6 @@
 # The Necromancer
 
-Status: **second draft** (2026-12-11), with open [questions](#questions). The first draft's
-temporary minions moved to the [Djinn](../../djinn/design/djinn.md). This one summons a pet
+Status: **second draft** (2026-12-11), with open [questions](#questions). This one summons a pet
 that grows with its kills, decays when it rests or idles, and takes traits at milestones.
 The numbers are placeholders for the balance sim.
 
@@ -18,6 +17,7 @@ any other, one at a time, and it dies as often as any other.
 - [Traits](#traits)
 - [Spells](#spells)
 - [Messages](#messages)
+- [Temporary pets](#temporary-pets)
 - [What it needs](#what-it-needs)
 - [Settings](#settings)
 - [Questions](#questions)
@@ -93,7 +93,7 @@ two from traits, which growth only lets you cast:
 A New pet at 80% is weaker than a Warden's pet of its level (100%), and the gap closes
 after about three good kills. Reinforced and Girded are stronger only through their traits.
 
-The pet's name shows its stage and traits on `look` and its character sheet: "a girded
+**The Necromancer can't name its pets.** The pet's name shows its stage and traits on `look` and its character sheet: "a girded
 zombie with weeping claws and a thick hide".
 
 ## Growth
@@ -217,8 +217,7 @@ once.
   undead, never the grown pet.
 - **It's temporary:** it lasts 5 minutes, with the warnings at 80% and 90% of that ("<pet>
   is starting to slip your control!", "<pet> is slipping your control!"), then it collapses.
-  The clock is the pets pack's temporary-pet clock the [Djinn](../../djinn/design/djinn.md)
-  uses, stopped while you're logged off.
+  See [Temporary pets](#temporary-pets).
 - **It doesn't grow, take traits or scale**, and it isn't Detonate's or Reconstitute's
   target: those spells only touch the grown pet.
 - **Bosses** are monsters worth more than `boss_exp` experience (a setting), and anything
@@ -279,13 +278,30 @@ lightning). Fire and cold need nothing new.
 | A minor trait replaced | "<pet>'s hide softens as its claws harden." | the same |
 | Refused | "<pet> isn't strong enough to take that." | |
 
+## Temporary pets
+
+The pets pack has no temporary pets yet. Control Undead needs:
+
+- **A lifetime**, saved with the pet. When it runs out, the pet is removed with its own
+  message, not "Your pet ... has died."
+- **Warnings** at 80% and 90% of the lifetime.
+- **Auto-friendly:** the pet is the Necromancer's the moment the spell lands, and fights
+  beside it that round. It never attacks the Necromancer or its party.
+- **Logging off** stops the clock. The pet leaves with you and comes back with the time it
+  had left.
+- **Pets have a kind**, so a controlled undead and the grown pet can be out together, and a
+  new one replaces only the one of its kind.
+
+This belongs in the pets pack, as a hook any later class can use.
+
 ## What it needs
 
 | Piece | Where | Notes |
 |---|---|---|
 | A Necromancy realm | engine hook | a pack defines a realm: name, mana stat, levels |
-| Pet kinds, two at once | pets pack | the grown pet and a controlled undead side by side; the Djinn wants kinds too |
-| Temporary pets | pets pack | Control Undead, shared with the Djinn |
+| Pet kinds, two at once | pets pack | the grown pet and a controlled undead side by side |
+| Temporary pets | pets pack | Control Undead: see [Temporary pets](#temporary-pets) |
+| Pets that can't be named | pets pack | a pack flag; the Smoke Binder wants it too |
 | Acid damage | engine, maybe | the only breath element the engine lacks: see Questions |
 | Pet state from other packs | pets pack | growth and traits saved with the pet row |
 | Stage power | pets pack | a multiplier beside the weaker-pet bonus, through `set_bonus` |
@@ -325,7 +341,7 @@ From the first draft, still standing:
 
 From this draft (2026-12-11):
 
-3. **Temporary pets go to the Djinn.**
+3. **Temporary pets are Control Undead's** (the Djinn stub became the Smoke Binder, whose genies aren't temporary).
 4. **Necromancer pets grow, decay and take traits**: stages New, Established, Reinforced
    and Girded; a major trait, then a minor one; the minor can be swapped, the major can't.
 5. **A dead pet is gone**, and the next starts at New. It dies as often as any other pet.
@@ -358,3 +374,6 @@ From this draft (2026-12-11):
   own).
 - More traits, and traits only some base pets can take.
 - Help topic and level titles.
+- **Set aside from the first draft** (the Djinn stub held them, and the Smoke Binder doesn't
+  use them): marking a monster so a servant rises when it dies, a strong servant that guards
+  its caster, and Frenzy (the pet attacks twice for half its hit points).
