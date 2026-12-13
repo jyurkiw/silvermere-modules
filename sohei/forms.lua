@@ -5,14 +5,14 @@
 --     2    way of the bull           bull    1   60   +2 to +5 max damage, lucky crits
 --     3    way of the lotus          lotu    2    -   heals a little, as the Swan
 --     5    way of the ox             ox      3   60   +10 Strength
---     7    way of the ringing staff  ring    3   20   the next hit dazes the foe
+--     7    way of the ringing staff  ring    3   10   the next hit dazes the foe
 --     9    way of the mountain       moun    4   45   +10 AC, +2 DR, 10% slower blows
 --    12    way of the crane          cran    4   20   each hit clips a second foe for half
 --    15    way of the meteor         metr    6    -   every foe in the room, its own roll
 --    18    way of the iron skin      iskn    6   40   +5 DR, the first hit a round halved
 --    21    way of the hungry ghost   ghst   20    -   one sure crit; the foe takes a quarter,
 --                                                     the Sohei heals 4 times that
---    24    way of the typhoon        typh    6   20   the next hit hurls the foe out
+--    24    way of the typhoon        typh    6   10   the next hit hurls the foe out
 --    27    way of the golden bell    bell    8   28   the next three hits on it halved
 --    30    way of the shaking heavens heav  12   28   +15 crit, crits rolled three times
 --    35    way of the still water    stil   15    -   clears poison and slow
@@ -31,6 +31,10 @@ local M = {}
 M.SWAN = 36       -- way of the swan: a Kai self heal
 M.MANTIS = 106    -- way of the mantis: a lasting Kai self buff, no level scaling
 M.PURIFY = 1268   -- purify: the Mystic's cure
+
+-- the "next hit" charges (Ringing Staff, Typhoon) fall off unused after 30 seconds: a
+-- spent charge still listed, or one a relog gives back, lasts only that long
+M.CHARGE = 10
 
 M.CLASS = 19
 
@@ -62,7 +66,7 @@ local forms = {
       '%s plants their feet, as steady as an ox.' },
     off = 'The strength of the ox leaves you.' },
   { id = 'ringing_staff', name = 'way of the ringing staff', short = 'ring', level = 7,
-    kai = 3, like = M.MANTIS, lasts = 20, attack = true,
+    kai = 3, like = M.MANTIS, lasts = M.CHARGE, attack = true,
     desc = { 'Your next blow that lands rings out and', 'dazes the foe: it loses its next attack.' },
     cast = { 'The rings of your weapon begin to hum.',
       'The rings of %s\'s weapon begin to hum.' },
@@ -100,7 +104,7 @@ local forms = {
     desc = { 'One blow that feeds on your foe: it takes', 'a quarter, and you heal four times that.' },
     cast = { '', '' } },
   { id = 'typhoon', name = 'way of the typhoon', short = 'typh', level = 24, kai = 6,
-    like = M.MANTIS, lasts = 20, attack = true,
+    like = M.MANTIS, lasts = M.CHARGE, attack = true,
     desc = { 'Your next blow that lands hurls the foe', 'out of the room.' },
     cast = { 'The wind rises around you as you wind up like a typhoon.',
       'The wind rises around %s.' },
@@ -224,9 +228,9 @@ local function spend(p, spell)
   if c then c[spell] = nil end
 end
 
--- Typhoon: never on a pet or a boss (a monster whose kind waits hours to come back: the
--- lair bosses and the rooms' own special monsters). A stationary monster is refused by
--- the walk itself.
+-- Typhoon: never on a pet or a boss. A boss is a monster whose kind waits more than 5
+-- minutes to come back; the engine keeps that wait in whole hours (`regenhrs`), so any
+-- wait at all (an hour or more) counts. A stationary monster is refused by the walk itself.
 function M.unmovable(m)
   return m:owner() ~= nil or (m.regenhrs or 0) > 0
 end

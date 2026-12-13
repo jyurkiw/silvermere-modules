@@ -623,6 +623,32 @@ fn the_typhoon_hurls_the_foe_out_through_an_exit() {
     lua::stop();
 }
 
+/// The "next hit" charges last 10 rounds (30 seconds), and one that has fallen off unused
+/// fires no more, whatever the session still holds.
+#[test]
+fn the_charges_fall_off_after_thirty_seconds() {
+    for (short, mark) in [("ring", "temple bell"), ("typh", "typhoon")] {
+        let mut w = probed(3);
+        let id = sohei(&mut w, "Devin", 24);
+        flag(&mut w, "hit", true);
+        let rat = sturdy(&mut w, RAT, 30);
+        run(&mut w, id, &format!("invoke {short}"));
+        let n = form(&w, short);
+        assert_eq!(rounds_of(&mut w, id, n), Some(10), "{short}");
+        // the spell ends, as its last round would end it
+        let c = plr(&mut w, id);
+        let i = c.spells.iter().position(|s| *s == n).unwrap();
+        (c.spells[i], c.spellrnds[i]) = (silvermere_types::ids::SpellNo(0), 0);
+        lines(&mut w, id);
+        round(&mut w, id, rat);
+        let out = lines(&mut w, id);
+        assert!(!has(&out, mark), "{short}: {out:?}");
+        assert!(!w.script_stuns.contains_key(&rat), "{short}");
+        assert_eq!(down(&w, rat), 0, "{short}");
+        lua::stop();
+    }
+}
+
 #[test]
 fn the_typhoon_fires_once() {
     let mut w = probed(3);
@@ -666,7 +692,8 @@ fn bosses_and_stationary_monsters_hold_their_ground() {
         flag(&mut w, "hit", true);
         let kobold = monster_in(&mut w, KOBOLD, CLEARING, 40);
         if boss {
-            w.monsters.get_mut(&KOBOLD).unwrap().regenhrs = 12;
+            // an hour, the shortest wait the engine keeps, is past 5 minutes
+            w.monsters.get_mut(&KOBOLD).unwrap().regenhrs = 1;
         } else {
             w.active_monsters.peek_mut(kobold).unwrap().grouprole = GroupRole::Stationary;
         }
