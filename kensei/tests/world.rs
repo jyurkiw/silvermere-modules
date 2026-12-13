@@ -244,6 +244,8 @@ pub fn kensei(w: &mut World, name: &str, level: u16, known: &[&str]) -> SessionI
     for (slot, s) in c.spellbook.iter_mut().zip(book) {
         *slot = s;
     }
+    // the class's abilities (Critical, Dodge) in the player's numbers
+    silvermere_engine::items::equip::recalc(w, id);
     id
 }
 

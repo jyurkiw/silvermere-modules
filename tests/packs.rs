@@ -32,6 +32,8 @@ mod invis_spells;
 mod invis_world;
 #[path = "../kensei/tests/class.rs"]
 mod kensei_class;
+#[path = "../kensei/tests/jutsu.rs"]
+mod kensei_jutsu;
 #[path = "../kensei/tests/world.rs"]
 mod kensei_world;
 #[path = "../newhaven-arena/tests/arena.rs"]
