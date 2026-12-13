@@ -75,6 +75,10 @@ end
 
 local STOMP_DRAW = whole(S.stomp_draw or 50, 'stomp_draw', 0, 1000)
 
+-- points THREATENING adds to the armsman's share of the attacks, over an even share of the
+-- players in the room: 25 makes it 75% beside one other player, 45% in a room of five
+local THREATEN_SHARE = whole(S.threaten_share or 25, 'threaten_share', 0, 100)
+
 -- percent THROW adds to a thrown weapon's damage (100: double)
 M.THROW_DAMAGE = whole(S.throw_damage or 100, 'throw_damage', 0, 1000)
 
@@ -496,10 +500,23 @@ sm.on('counter', function(p, m, outcome, damage, killed)
   end
 end)
 
+-- a draw no roll can miss: the monster turns on the armsman
+local CERTAIN = 1000
+
+-- Threatening, on one monster's choice of target: whether it turns on the armsman for
+-- certain. Otherwise the game's own odds stand, an even share among the n players in the
+-- room, so the armsman's share is r + (1 - r)/n; r = share * n/(n - 1) makes it an even
+-- share plus THREATEN_SHARE points, whatever the number in the room.
+function M.threatened(p)
+  local n = #sm.room.players(p.map, p.room)
+  if n < 2 then return false end
+  return math.random() * 100 * (n - 1) < THREATEN_SHARE * n
+end
+
 sm.on('monster_choice', function(m, p)
   if not is_armsman(p) then return 0 end
   local draw = 0
-  if M.tactic(p) == 'Threatening' then draw = draw + 10 + p.level // 2 end
+  if M.tactic(p) == 'Threatening' and M.threatened(p) then draw = CERTAIN end
   if state(p).stomp then draw = draw + STOMP_DRAW end
   return draw
 end)

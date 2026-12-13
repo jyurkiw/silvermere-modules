@@ -45,7 +45,7 @@ Error Message: You must have a shield equipped to use Defensive Tactics.
 
 ## Threatening
 Description: Threaten enemies so they attack you.
-Mechanics: All enemies have an additional (10 + 0.5/level)% chance to attack you. Reduces stomp maneuver cooldown by 1 round.
+Mechanics: You take 25 points more than an even share of the attacks on the players in the room, however many there are: 75% beside one other player, 58% in a room of three, 50% of four, 45% of five. (Each monster turns on you for certain on 25·n/(n−1)% of its choices, and otherwise picks as usual; `threaten_share` in pack.toml.) Reduces stomp maneuver cooldown by 1 round.
 
 ## Precise
 Description: Focus on accuracy over damage. Shield forbidden.
