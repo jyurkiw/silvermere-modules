@@ -16,11 +16,11 @@ publish = false
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
 # the rng_guard feature for the RNG_guard pack (the server binary builds it in by default)
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/book-slots", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/book-slots" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/book-slots" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/book-slots" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/book-slots" }
 
 [lib]
 path = "tests/lib.rs"
