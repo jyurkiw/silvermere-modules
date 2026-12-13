@@ -1,10 +1,12 @@
 # The Warrior Mystic (Sohei)
 
-Status: **rough design** (2026-12-08). Nothing built. The class's numbers are placeholders for
-the balance sim; the mace numbers were set against the stock two-handed blunt weapons and the
-Blue Tower's (below). More forms come after testing and brainstorming. A cousin of the Mystic
-and the Ninja: it builds and spends Kai as the Mystic does and crits as the Ninja does, but it
-wears scale, swings a two-handed staff or club, and has no stealth. Its sister class is the
+Status: **built** (2026-12-13) in this pack (`sohei.lua`, `forms.lua`, `gear.lua`), on
+commons; the numbers are still placeholders for the balance sim. Where the build differs
+from this design, the pack's PR lists it (the Bull's scaling in Lua, Still Water clearing
+only the stock slow, the Golden Bell halving blows but not spells, the shortened room
+descriptions). A cousin of the Mystic and the Ninja: it builds and spends Kai as the Mystic
+does and crits as the Ninja does, but it wears scale, swings a two-handed staff or club, and
+has no stealth. Its sister class is the
 [Sword Saint (Kensei)](../../kensei/design/kensei.md), which shares its Kai and engine hooks.
 
 - [Summary](#summary)
@@ -369,7 +371,7 @@ staff or club for that."
 | 24 | Way of the Typhoon | `typh` | 6 | next hit | the next blow that lands hurls the foe out of the room, into a random adjacent room it could legally walk into ([below](#way-of-the-typhoon)) | `blow` + a forced `commons.walk.monster` ([built with](#built-with)) |
 | 27 | Way of the Golden Bell | `bell` | 8 | 28 | the golden-bell art: a ringing ward that halves the next three blows or spells that land, then fades | `struck` + a counter |
 | 30 | Way of the Shaking Heavens | `heav` | 12 | 28 | +15 crit chance, and while it lasts crits are rolled three times, keeping the best (Bull's lucky crits, stronger) | `fighter` (`crit`) + `commons.combat.lucky_crits` (3) |
-| 35 | Way of the Still Water | `stil` | 15 | - | clears poison and the Sohei's own dazes and slows | stock cure, plus Lua for the rest |
+| 35 | Way of the Still Water | `stil` | 15 | - | clears poison and the Sohei's own dazes and slows (built: poison and the stock slow only, [to fix later](#to-fix-later)) | stock cure, plus Lua for the rest |
 
 Notes:
 
@@ -605,6 +607,18 @@ crit), the stock `Damage` spell ability (the max-damage part), `Monster:stun` an
 2. **The meteor hammer is two-handed blunt** here, though it's a rope weapon. Fine as a
    two-hander for the Sohei, or should it be its own type later?
 3. **180% experience** is a guess, for the sim to settle.
+
+## To fix later
+
+1. **Way of the Still Water clears only one slow.** The design wants it to clear poison and
+   all of the Sohei's own dazes and slows. As built, it cures poison and takes off just the
+   stock `slow` (spell 59). `sm.define.spell` merges repeated abilities, so a defined spell
+   holds only one `RemoveSpell`. The fix is engine work: either let a defined spell keep
+   repeated abilities, or give Lua a way to end a lasting spell on a player
+   (`p:remove_spell(n)`, say). Then `cast_done` takes off each slow and daze in a list. Also,
+   as in stock, when the removal pass takes a spell off, the rest of that cast doesn't apply:
+   with both on, the slow goes on the first invoke and the poison on the second. Accepted for
+   now (2026-12-13).
 
 ## Decisions
 

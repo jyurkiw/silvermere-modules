@@ -50,6 +50,14 @@ mod pets_core;
 mod pets_fighting;
 #[path = "../rng_guard/tests/guard.rs"]
 mod rng_guard;
+#[path = "../sohei/tests/definitions.rs"]
+mod sohei_definitions;
+#[path = "../sohei/tests/forms.rs"]
+mod sohei_forms;
+#[path = "../sohei/tests/rules.rs"]
+mod sohei_rules;
+#[path = "../sohei/tests/world.rs"]
+mod sohei_world;
 #[path = "../sysop-tools/tests/room.rs"]
 mod sysop_tools_room;
 #[path = "../war-mage/tests/definitions.rs"]
