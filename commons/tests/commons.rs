@@ -11,6 +11,7 @@ pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../commons.lua");
 pub const COMBAT: &str = include_str!("../combat.lua");
 pub const WALK: &str = include_str!("../walk.lua");
+pub const POWERS: &str = include_str!("../powers.lua");
 
 /// commons' files, as a server loads them.
 pub fn sources() -> Vec<(String, String)> {
@@ -18,6 +19,7 @@ pub fn sources() -> Vec<(String, String)> {
         ("packs/commons/pack.toml".to_string(), PACK.to_string()),
         ("packs/commons/combat.lua".to_string(), COMBAT.to_string()),
         ("packs/commons/walk.lua".to_string(), WALK.to_string()),
+        ("packs/commons/powers.lua".to_string(), POWERS.to_string()),
         ("packs/commons/commons.lua".to_string(), SCRIPT.to_string()),
     ]
 }
