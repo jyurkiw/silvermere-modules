@@ -740,7 +740,7 @@ dependencies = [
 [[package]]
 name = "silvermere-engine"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "jiff",
  "metrics",
@@ -750,6 +750,7 @@ dependencies = [
  "silvermere-script",
  "silvermere-text",
  "silvermere-types",
+ "silvermere_rng_guard",
  "slotmap",
  "thiserror",
  "tracing",
@@ -758,7 +759,7 @@ dependencies = [
 [[package]]
 name = "silvermere-fsd"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -774,7 +775,7 @@ dependencies = [
 [[package]]
 name = "silvermere-net"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "socket2",
  "thiserror",
@@ -785,7 +786,7 @@ dependencies = [
 [[package]]
 name = "silvermere-rules"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "jiff",
  "rand",
@@ -796,7 +797,7 @@ dependencies = [
 [[package]]
 name = "silvermere-script"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "mlua",
  "serde",
@@ -811,7 +812,7 @@ dependencies = [
 [[package]]
 name = "silvermere-testkit"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -835,7 +836,7 @@ dependencies = [
 [[package]]
 name = "silvermere-text"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -847,12 +848,21 @@ dependencies = [
 [[package]]
 name = "silvermere-types"
 version = "1.2.0"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fbook-slots#311ec51c72b97ee7217f7bc7073dd85c0ce9eb78"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
 dependencies = [
  "bitflags",
  "jiff",
  "serde",
  "thiserror",
+]
+
+[[package]]
+name = "silvermere_rng_guard"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fwalk-primitives#830a0bb221c8c80d175e197b08f39aa29a50c7c9"
+dependencies = [
+ "rand",
+ "silvermere-rules",
 ]
 
 [[package]]

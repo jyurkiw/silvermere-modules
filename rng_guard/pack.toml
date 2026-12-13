@@ -1,0 +1,10 @@
+name = "rng_guard"
+version = "0.1.0"
+description = "RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used"
+requires = ">=1"
+
+# silvermere-lua's design/script-library.md, "The script RNG"
+[settings]
+# A seed for the scripts' stream, for runs you want to repeat (with the server's own
+# game.rng_seed). Leave it out and the stream is seeded from the OS at each start.
+# seed = 1234
