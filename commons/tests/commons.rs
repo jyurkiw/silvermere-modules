@@ -10,12 +10,14 @@ use silvermere_script::IdLock;
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../commons.lua");
 pub const COMBAT: &str = include_str!("../combat.lua");
+pub const WALK: &str = include_str!("../walk.lua");
 
 /// commons' files, as a server loads them.
 pub fn sources() -> Vec<(String, String)> {
     vec![
         ("packs/commons/pack.toml".to_string(), PACK.to_string()),
         ("packs/commons/combat.lua".to_string(), COMBAT.to_string()),
+        ("packs/commons/walk.lua".to_string(), WALK.to_string()),
         ("packs/commons/commons.lua".to_string(), SCRIPT.to_string()),
     ]
 }

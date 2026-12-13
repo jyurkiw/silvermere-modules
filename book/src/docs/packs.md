@@ -60,6 +60,11 @@ local commons = sm.require('packs.commons.commons').at_least(1)
   - `combat.sure_blows(function(attacker, defender, r) return chance end)`, at load: a flat chance to land (0-100) in place of the game's, and no dodge. `nil` leaves the blow alone.
   - `combat.extra_blow(p, { target = m, hit_chance = 95, crit_rolls = 2, ... })`: `p:extra_blow` with a sure and a lucky option for that blow alone. A pack that only does this calls `combat.use()` at load.
   - The answers are asked for every blow, a player's, a monster's and a script's extra blow, with the roll hook's `r` (`r.move`, `r.extra`), so each picks its own blows.
+- **`commons.walk`**: walks, over silvermere's `m:walk`, `p:walk` and `sm.room.exits`.
+  - `walk.monster(m, dir, { forced, quiet, followers, on_done })`: `dir` is a direction, a list of them tried in order, or `'random'`, every exit of the monster's room in an order from `math.random` (so it follows the rng_guard pack).
+  - `walk.player(p, dir, { on_done })`.
+  - Each answers `true` and the way it went, or `false` and why not, and gives the same to `on_done`. In a blow's hooks, where the engine's walks can't run, the walk is handed to `sm.after_blow`: it answers `nil` and is made once the blow is over, its answer going to `on_done`. That's how a `blow` hook throws the foe out of the room after the hit lands.
+  - `walk.way_back(from, to)`: the direction out of room `to` that leads to room `from` (each `{ map = n, room = n }`), or `nil` (exits needn't go both ways). `walk.shuffled_exits(map, room)`: a room's exits in a random order.
 - It registers no hook of its own: installed alone, it changes nothing in the game. A helper does something only when a pack calls it.
 
 ## Installing a pack

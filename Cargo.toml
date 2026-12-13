@@ -9,18 +9,18 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `engine/drop-crit-flat` branch: commons.combat needs the roll hooks and the rng_guard pack
-# `silvermere_rng_guard` and `sm.rng_guard`, the top of a stack of open pull requests there
-# (it has everything `engine/say-room-colour` had, now on its `main`). Back to `main` once
-# they're merged.
+# `engine/walk-primitives` branch: commons needs the roll hooks and the walk primitives,
+# and the rng_guard pack `silvermere_rng_guard` and `sm.rng_guard`, the top of a stack of
+# open pull requests there (it has everything `engine/say-room-colour` had, now on its
+# `main`). Back to `main` once they're merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
 # the rng_guard feature for the RNG_guard pack (the server binary builds it in by default)
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
 
 [lib]
 path = "tests/lib.rs"
