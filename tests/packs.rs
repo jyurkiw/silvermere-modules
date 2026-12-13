@@ -38,6 +38,8 @@ mod pets_commands;
 mod pets_core;
 #[path = "../pets/tests/fighting.rs"]
 mod pets_fighting;
+#[path = "../rng_guard/tests/guard.rs"]
+mod rng_guard;
 #[path = "../sysop-tools/tests/room.rs"]
 mod sysop_tools_room;
 #[path = "../war-mage/tests/definitions.rs"]
