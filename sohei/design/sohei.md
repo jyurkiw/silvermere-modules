@@ -16,7 +16,8 @@ wears scale, swings a two-handed staff or club, and has no stealth. Its sister c
 - [The stock weapons it measures against](#the-stock-weapons-it-measures-against)
 - [The Jade Ring Armoury, above Colin's](#the-jade-ring-armoury-above-colins)
 - [The Traveling Wagon](#the-traveling-wagon)
-- [Engine hooks needed](#engine-hooks-needed)
+- [Suggested forms (brainstorm)](#suggested-forms-brainstorm)
+- [What it's built on](#what-its-built-on)
 - [Questions](#questions)
 - [Decisions](#decisions)
 
@@ -115,9 +116,9 @@ What it does:
    levels to a cap of 30, so no Lua is needed for this part; check the stock scaling formula
    when it's built.
 2. **Lucky crits.** While it lasts, when one of the Sohei's blows is a critical hit, the
-   damage is rolled twice and the higher roll taken. This needs an
-   [engine hook](#engine-hooks-needed): the crit's damage is rolled inside the combat rules,
-   where the `blow` hook only sees the result.
+   damage is rolled twice and the higher roll taken: `commons.combat.lucky_crits`, answering 2
+   for the Sohei's blows while the form lasts. It rolls again on the engine's `damage_roll`
+   hook, inside the blow, where the `blow` hook would only see the result.
 3. **Duration:** 3 minutes, set in the spell's duration units (Way of the Tiger's is 60);
    confirm the tick length when it's built.
 
@@ -309,18 +310,294 @@ Look text (fresh, ours):
 | star-metal meteor hammer | Two weights of dark, faintly glittering metal, said to be forged from a fallen star, joined by a cord of braided silver wire. |
 | twelve-ringed staff | An abbot's staff, tall as a man and banded in gold, its head a great ring of bronze from which twelve smaller rings hang. When it moves, the air itself seems to ring. |
 
-## Engine hooks needed
+## Suggested forms (brainstorm)
 
-Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded:
+Added 2026-12-12. A first pass at the Sohei's later forms, for testing and brainstorming;
+nothing here is decided except that **Way of the Meteor** is one of them, and that every
+form is named "Way of the ..." (2026-12-12). They're built against the
+Mystic's list, so the two classes level side by side, but they're Chinese-coded and made for a
+fighter swinging a great staff or club in scale.
 
-1. **Which Kai powers a class learns** (`learns_power`), shared with the Kensei.
-2. **Lucky crits.** A field in the `fighter` hook's attacker table, say `crit_rolls` (default
-   1): when a blow crits, the combat rules roll its damage that many times and keep the
-   highest. Way of the Bull sets it to 2 for the Sohei's blows while the form lasts. A field
-   rather than a Bull-only rule, so other packs can use it.
+### The Mystic's list, for reference
 
-Already there: `can_use` (weapons, and shields if needed), `fighter` (to set `crit_rolls`
-while the form lasts), and the stock `Damage` spell ability (the max-damage part).
+From the stock data. "Lasts" is the spell's duration field, in the game's own units.
+
+| Level | Power | Kai | Lasts | What it does |
+|---|---|---|---|---|
+| 2 | way of the swan | 1 | - | heals |
+| 3 | way of the owl | 2 | 60 | mind shield |
+| 4 | way of the cat | 3 | 60 | stealth |
+| 5 | way of the tiger | 3 | 60 | +2 damage (rising with level) |
+| 6 | way of the rat | 4 | 60 | immune to poison |
+| 7 | way of the boar | 4 | 20 | more damage, less defence |
+| 8 | way of the dragon | 3 | - | fire attack, one foe, whole round |
+| 9 | way of the monkey | 3 | 40 | dodge |
+| 10 | way of the mantis | 6 | 20 | faster blows |
+| 12 | way of the tortoise | 3 | 45 | damage resistance |
+| 15 | way of the bear | 4 | 30 | more damage, slower and clumsier |
+| 16 | way of the troll | 5 | 10 | regeneration |
+| 18 | way of the cobra | 6 | 80 | poison strike |
+| 21 | hypnotic hands | 7 | 7 | lowers a foe's accuracy |
+| 24 | way of the exploding fist | 5 | - | a big punch, one foe |
+| 27 | pressure points | 8 | 40 | crit and damage bonuses |
+| 30 | hand of death | 12 | 28 | heavy damage over time |
+| 35 | purify | 15 | - | cures poison |
+
+The Sohei gives up the Mystic's stealth, dodge and unarmed attacks. Its forms lean into what
+it keeps: heavy blows, crits, armour, and hitting a whole room at once.
+
+### The suggestions
+
+Costs and durations are placeholders near the Mystic's at the same level. In game the names
+are lower case, as the stock powers are ("way of the iron skin"); the longest is 26
+characters, inside the stock limit (the longest stock spell name is 29). Short names were
+checked against every stock spell (`mete`, `iron`, `fall` and `skin` are taken). **Attack forms need a
+two-handed blunt weapon in hand**: the `cast` hook refuses them otherwise, with "You need a
+staff or club for that."
+
+| Level | Form | Short | Kai | Lasts | What it does | Built with |
+|---|---|---|---|---|---|---|
+| 2 | Way of the Bull | `bull` | 1 | 3 min | +2 to +5 max damage, lucky crits ([above](#way-of-the-bull)) | stock `Damage` + `commons.combat.lucky_crits` |
+| 3 | Way of the Lotus | `lotu` | 2 | - | sits in meditation for a moment: heals a little, like the Swan | stock heal |
+| 5 | Way of the Ox | `ox` | 3 | 60 | the ox's strength: +10 Strength, so the heaviest staves swing without the weak-arm penalty, and stock's +1 max damage per 10 Strength above 50 follows | stock stat ability |
+| 7 | Way of the Ringing Staff | `ring` | 3 | next hit | the staff's rings ring out: the next blow that lands dazes the foe, which loses its next attack | `blow` + the existing `Monster:stun(1)` (it loses its next attack) |
+| 9 | Way of the Mountain | `moun` | 4 | 45 | a rooted stance: +10 AC and +2 damage resistance, but 10% slower blows | stock abilities |
+| 12 | Way of the Crane | `cran` | 4 | 20 | wide, sweeping strikes: each blow that lands also clips a second foe in the room for half its damage | `blow` + Lua damage (as the Armsman's Sweep makes its own blows) |
+| 15 | **Way of the Meteor** | `metr` | 6 | - | hits every foe in the room, each for its own roll ([below](#way-of-the-meteor)) | stock whole-room attack spell |
+| 18 | Way of the Iron Skin | `iskn` | 6 | 40 | skin hardened like iron by long temple training: +5 damage resistance, and the first blow that lands on the Sohei each round does half damage | stock abilities + `struck` |
+| 21 | Way of the Hungry Ghost | `ghst` | 20 | - | one blow, the whole round: 95% to hit, always a crit, the foe takes a quarter and the Sohei heals 4 times what the foe took: the "oh no" button ([below](#way-of-the-hungry-ghost)) | `swing` + `commons.combat.extra_blow` + `p:heal` |
+| 24 | Way of the Typhoon | `typh` | 6 | next hit | the next blow that lands hurls the foe out of the room, into a random adjacent room it could legally walk into ([below](#way-of-the-typhoon)) | `blow` + a forced `commons.walk.monster` ([built with](#built-with)) |
+| 27 | Way of the Golden Bell | `bell` | 8 | 28 | the golden-bell art: a ringing ward that halves the next three blows or spells that land, then fades | `struck` + a counter |
+| 30 | Way of the Shaking Heavens | `heav` | 12 | 28 | +15 crit chance, and while it lasts crits are rolled three times, keeping the best (Bull's lucky crits, stronger) | `fighter` (`crit`) + `commons.combat.lucky_crits` (3) |
+| 35 | Way of the Still Water | `stil` | 15 | - | clears poison and the Sohei's own dazes and slows | stock cure, plus Lua for the rest |
+
+Notes:
+
+- **The crit line:** the Bull (2) and the Shaking Heavens (30) make the Sohei's crits its
+  signature, as the Ninja's backstab is its: a Ninja in armour, swinging for crits.
+- **The Ox and the Mountain** stand in for the Mystic's Tiger and Tortoise, bent toward heavy weapons
+  and heavy armour.
+- **The Crane and the Meteor** are the room-clearing forms the Mystic doesn't have; they're the
+  reason to pick up a staff instead of a sword.
+- **No stealth, dodge or unarmed forms**, by design.
+- **Way of the Elephant is dropped** (2026-12-12): a knock-down on every crit, on the class
+  with the most crits, risked being too strong. Way of the Iron Skin moves down to 18 in its
+  place, and the Hungry Ghost takes 21.
+
+### Way of the Meteor
+
+The Sohei brings its weapon down on the ground with all its strength, and the earth bursts
+into flying shards of stone.
+
+| Field | Value |
+|---|---|
+| name / short | `way of the meteor` / `metr` |
+| level | 15 (placeholder) |
+| cost | 6 Kai (placeholder) |
+| target | every foe in the room: the stock whole-room attack target (`FullAttack`, the one ice storm uses), which leaves the party alone |
+| damage | each foe rolled separately: 8-20 at level 15, +1 min and +2 max every 5 levels after (placeholder) |
+| damage type | physical (`DamageArmour`): armour counts, so a heavily armoured foe takes less |
+| time | the whole round (energy 1000), like Way of the Dragon |
+| needs | a two-handed blunt weapon in hand |
+
+What the players see. A line for each foe, each with its own damage:
+
+```
+You smash the ground like a meteor!
+Sharp stone shards shred the orc for 14 damage!
+Sharp stone shards shred the goblin for 9 damage!
+Sharp stone shards shred the goblin for 17 damage!
+Sharp stone shards shred the bandit chief for 12 damage!
+```
+
+| When | Line |
+|---|---|
+| the caster | "You smash the ground like a meteor!", then a line for each foe: "Sharp stone shards shred the orc for 14 damage!" |
+| the room | "Devin smashes the ground like a meteor!", then the same line for each foe |
+| armour stops it all | "Sharp stone shards glance off the orc's armour." |
+| no foes in the room | "You smash the ground like a meteor, but there is nothing to hit." The Kai is still spent. |
+| no staff or club in hand | "You need a staff or club for that." Nothing is spent. |
+
+Build note: check that the stock whole-room attack spell already prints one line per foe,
+each from its own roll. If it prints a single line, the pack prints the per-foe lines from the
+`cast_done` hook instead.
+
+### Way of the Typhoon
+
+Replaces Way of the Falling Mountain (one big overhead blow), which was weak, and more damage
+isn't what this class lacks: its crits and great weapons already supply that. The Typhoon
+gives it control instead. The Sohei winds up and swings like a storm, and the foe is thrown
+bodily out of the room.
+
+| Field | Value |
+|---|---|
+| name / short | `way of the typhoon` / `typh` |
+| level | 24 (placeholder) |
+| cost | 6 Kai (placeholder) |
+| target | self; it fires on the next blow that lands, within 1 minute |
+| needs | a two-handed blunt weapon in hand |
+
+What it does:
+
+1. **The blow lands as normal**, with its damage and its chance to crit.
+2. **Then the foe is hurled out of the room** through a random exit it could legally walk
+   through: the same rules a wandering monster obeys (below). The exits are tried in random
+   order until one works.
+3. **It lands in a heap:** knocked down for 1 round in the new room.
+4. **No legal exit:** it slams into the wall instead, and is knocked down for 2 rounds where it
+   stands. The Kai is spent either way.
+5. **Never on:** stationary monsters (the game's shopkeepers, bosses that keep to their lair),
+   quest monsters, the room's own special monster, and anyone's pet. These take the blow and
+   stay put.
+6. **After the push:** anyone fighting it stops, as when any foe leaves (the engine already
+   tells them their target is gone). The monster may well come back in. It isn't killed, so no
+   experience comes from the push itself.
+
+What it's for: splitting a room of foes, getting a monster off a hurt party member, or
+clearing the way. It's a fighter's answer to the Mystic's Hypnotic Hands at about the same
+level.
+
+Messages (placeholders):
+
+| Who sees it | Line |
+|---|---|
+| the Sohei | "You swing like a typhoon, hurling the orc out of the room to the north!" |
+| the room left | "Devin swings like a typhoon, hurling the orc out of the room to the north!" |
+| the room it lands in | "An orc comes flying in from the south and crashes to the ground!" |
+| no legal exit | "The orc slams into the wall and crumples to the ground!" (and the room sees it too) |
+| a monster it can't move | the blow lands as normal, and "The orc staggers, but holds its ground." |
+
+#### Built with
+
+**No engine work left.** The rules a push needs are the stock move's:
+
+- **Moving a monster through an exit** is `move_monster` (monsters/move_monster.rs), which
+  enforces every rule a push needs: monsters keep to rooms of their own area (so a dungeon
+  monster can't be pushed into the city), locked doors, gates and keyed exits refuse it,
+  special exits (map changes, spell, toll, item, hidden and remote exits) refuse it, a trapped
+  exit springs on it, and a full room refuses it.
+- **Combat** already drops a target that's left the room, and tells the player
+  (combat/autocombat.rs).
+
+The shared [Lua movement design](https://github.com/jyurkiw/silvermere-lua/blob/main/design/lua-movement.md) is in, its
+primitives in the engine and its friendly calls in commons (the Kensei's Mongoose jutsu uses
+them too):
+
+1. **The push:** `commons.walk.monster(m, 'random', { forced = true, quiet = true, on_done })`,
+   over the engine's `m:walk`. A monster's own walk refuses when it's held, half the time when
+   it's slowed, while it's getting up, and while it waits for its group leader, and a leader
+   takes its group along. A forced walk skips those and takes no followers, but keeps every
+   rule of the exit and the room (and still refuses stationary monsters). `'random'` tries
+   every exit in an order from `math.random` (so it follows the rng_guard pack), where Flee
+   tries one, and the answer says which way it went.
+2. **After the blow:** the `blow` hook runs mid-blow, where a walk can't be made, so
+   `commons.walk.monster` hands it to the engine's `sm.after_blow`: it's made once the blow is
+   over, and `on_done(ok, why)` gets the answer. There the pack knocks the foe down
+   (`m:knock_down`) and prints the lines: 1 round in the new room, or 2 against the wall when
+   `ok` is false.
+3. **A line to another room:** `sm.room.tell(map, room, text)` for the arrival line, in the
+   room where the Sohei isn't.
+4. **Room hooks** don't run for monster moves yet (no monster move runs them). When they do, a
+   push should be `ctx.how = 'push'`, and can't be refused.
+
+Tests on the fixture worlds: a push through an open exit; refused by a locked door, a
+map-change exit, another area's room and a full room; a stationary monster stays; with every
+exit refused, nothing moves; and the pusher's auto-combat drops the target.
+
+The pack side is about 40 lines of Lua: invoke and hold the charge, fire it in the `blow`
+hook on the next hit, check the never-on list, walk it, knock down, print the lines.
+
+### Way of the Hungry Ghost
+
+Added 2026-12-12, from the old Falling Mountain, and set to these rules the same day. The hungry
+ghosts of the old tales are spirits whose hunger is never filled; the Sohei calls one into its
+weapon, and the blow feeds on the foe's life.
+
+It's an emergency button, not a damage form: **it hits for little and heals for a lot.** The
+damage it does is a quarter of what a good crit does; what it buys is most of the Sohei's hit
+points back, once, at the price of its Kai for a long while.
+
+| Field | Value |
+|---|---|
+| name / short | `way of the hungry ghost` / `ghst` |
+| level | 21 |
+| cost | **20 Kai** (about 10 minutes to earn back; decided 2026-12-12) |
+| target | the Sohei's combat target; it takes the whole round |
+| needs | a two-handed blunt weapon in hand |
+
+What it does:
+
+1. **One blow, the whole round:** the Sohei's round makes no other blows.
+2. **95% to land, flat.** The usual hit roll and the foe's dodge are skipped; a 5% miss does
+   nothing and heals nothing, and the Kai is spent.
+3. **Always a crit, from doubled damage.** The Sohei's damage range is doubled (weapon,
+   Strength and Damage bonuses, the Bull's included), then rolled as a crit: 2x to 4x the
+   doubled maximum. Then the target's armour comes off, as for any blow. Call this the
+   **roll**.
+4. **The foe takes a quarter of the roll.**
+5. **The Sohei heals 4 times the damage the foe took**, up to its maximum hit points. Against
+   a foe that survives, that's the whole roll; against one with fewer hit points left than its
+   quarter, it's 4 times what the foe had left.
+6. **No lucky crit:** it's already a crit, and the Bull's second roll doesn't apply.
+7. **No cooldown:** the cost is the limit.
+
+The numbers (before armour; the Sohei's crit chance doesn't matter here):
+
+| Sohei | Damage range | Roll (heals, if the foe survives) | Foe takes |
+|---|---|---|---|
+| level 21: nine-ringed staff (9-28), Str 100, the Bull (+5) | 9-38 | 152-304 (avg 228) | 38-76 (avg 57) |
+| level 30: twelve-ringed staff (11-34), Str 100, the Bull | 11-44 | 176-352 (avg 264) | 44-88 (avg 66) |
+| level 50: twelve-ringed staff, dwarf Str 110, the Bull, a bard's song of heroism (+10) | 13-55 | 220-440 (avg 330) | 55-110 (avg 83) |
+
+So a Sohei hits for about 100 and heals about 400 at the top end. With 7-11 hit points a
+level, that's near a full heal at 21 and most of the pool at 50.
+
+**Weak foes:** the heal is capped at 4 times the damage the foe actually took (decided
+2026-12-12), so a Hungry Ghost on a nearly dead rat with 10 hit points left heals only 40. To
+heal in full, the Sohei has to use it on a foe that can take the quarter.
+
+**Kai:** a Kai class's pool is its level minus 1, refilled one point each 30-second tick (faster
+with a ManaRate item). At 20 Kai the Hungry Ghost is the whole pool at level 21 and costs about
+**10 minutes** to earn back. A 20-minute recharge would have meant about 40 Kai and level 41;
+20 Kai at level 21 was kept (2026-12-12).
+
+Built with: the `cast` hook holds the charge for the Sohei's next round; in that round the
+`swing` hook makes the blow with `commons.combat.extra_blow(p, { target = m,
+damage_pct = 100, crit_add = 1000, hit_chance = 95, dealt_pct = 25 })`, heals 4 times the
+damage it dealt with `p:heal`, and returns `false` to end the round with its energy spent.
+`crit_add = 1000` forces the crit: the chance is squeezed above 40 but still comes out over
+100. `hit_chance` is commons' sure blow, on the roll hooks: a flat chance in place of the hit
+roll, and no dodge. `dealt_pct` is the engine's: the foe takes a quarter, and the answer's
+`damage` is what it took (held to the hit points it had left), which is all the heal needs.
+The pack calls `commons.combat.use()` at load, so the roll hooks are in place.
+
+Messages (placeholders):
+
+| When | Line |
+|---|---|
+| it lands | "A hungry ghost howls through your weapon as it falls on the orc for 100 damage! You drink in 400 hit points." |
+| the room | "A ghostly howl rises from Devin's weapon as it falls on the orc!" |
+| it misses | "Your weapon falls with a hungry howl, but misses the orc." |
+| no target | "There is no one here for the hungry ghost to feed on." Nothing is spent. |
+
+## What it's built on
+
+Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded. Everything
+below is built: the engine pieces on silvermere-lua's stacked `engine/*` branches, commons on
+silvermere-modules' `commons/*` branches, none merged yet. The pack lists
+`depends = ["commons"]` and loads it with `sm.require('packs.commons.commons')`.
+
+| Need | Engine (hook or primitive) | commons |
+|---|---|---|
+| Sohei learn only their forms | `learns_power(player, spell)`, shared with the Kensei | - |
+| Lucky crits (Bull 2, Shaking Heavens 3) | the `damage_roll` roll hook | `commons.combat.lucky_crits` |
+| The Typhoon's push | `m:walk(dirs, { forced, quiet })`, `sm.after_blow`, `sm.room.exits`, `sm.room.tell` | `commons.walk.monster(m, 'random', ...)` |
+| The Hungry Ghost's blow | `p:extra_blow` with `dealt_pct` and `critical`; the `hit_roll` and `dodge_roll` roll hooks | `commons.combat.extra_blow` with `hit_chance` |
+| The Hungry Ghost's heal | `p:heal(amount)`, capped at the player's maximum, never from 0 | - |
+
+Already there before: `can_use` (weapons, and shields if needed), `fighter` (Shaking Heavens'
+crit), the stock `Damage` spell ability (the max-damage part), `Monster:stun` and
+`Monster:knock_down` (Ringing Staff and the Typhoon), `p:extra_blow` and the `swing` hook.
 
 ## Questions
 
@@ -340,7 +617,16 @@ while the form lasts), and the stock `Damage` spell ability (the max-damage part
    are only in the look text (2026-12-08).
 5. Class number 19, record weapon `All` narrowed by `can_use`, armour `Scalemail`.
 6. Way of the Bull: level 2, 3 minutes, +2 max damage scaling to +5 at level 20 through the
-   stock `Damage` ability, and lucky crits through a new `crit_rolls` field.
+   stock `Damage` ability, and lucky crits (now `commons.combat.lucky_crits`).
 7. The Jade Ring Armoury up from 1/354 (exit down), five weapons just above Colin's.
 8. The Traveling Wagon north of 1/2326 (exit south), eight weapons from level 10 to 30, on a
    par with the Blue Tower.
+9. Way of the Hungry Ghost (suggested): 20 Kai at level 21, about a 10-minute recharge; 95% flat
+   to hit, always a crit from doubled damage, the foe takes a quarter, the Sohei heals 4 times
+   the damage the foe took (2026-12-12).
+10. Kai costs: a really powerful form or jutsu is priced as a counter-balance, either costing more
+   Kai than comes back while it lasts (the Kensei's Returning Blade Jutsu) or simply being very
+   expensive (Way of the Hungry Ghost, 20 Kai and no duration). It isn't a general rule: the
+   other forms may cost less than they earn back (2026-12-13).
+11. Built on the commons pack: the engine keeps only hooks and primitives, and lucky crits, the
+   Hungry Ghost's sure blow and the Typhoon's push are commons calls (2026-12-13).
