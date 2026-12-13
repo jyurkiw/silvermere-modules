@@ -10,7 +10,12 @@ use crate::kensei_world::{
     BATTLE_AXE, BLADES, CLASS, CLUB, HELFGRIM, MYSTIC, SWAN, item_no, kensei, said, spell_no,
     world,
 };
+use crate::kensei_world::{JUTSU, KENSEI};
 use crate::support::screen_rows;
+use silvermere_engine::help::matches_any_word;
+use silvermere_rules::rng::SeededRng;
+use silvermere_script::define::install;
+use silvermere_script::{IdLock, Kind, StockNames, load_sources};
 
 #[test]
 fn the_class_is_defined_as_designed() {
@@ -42,7 +47,7 @@ fn the_level_titles_follow_the_stock_bands() {
     let block = w.classes[&CLASS].titles;
     let text: String = w
         .text_blocks
-        .iter()
+        .values()
         .filter(|b| b.number == block)
         .map(|b| b.text.as_str())
         .collect();
@@ -72,36 +77,44 @@ fn the_level_titles_follow_the_stock_bands() {
     lua::stop();
 }
 
-#[test]
-fn help_shows_the_class_box_and_the_jutsu() {
-    let mut w = world();
-    let id = kensei(&mut w, "Devin", 1, &[]);
-    let lines = said(&mut w, id, "help kensei");
-    let text = lines.join("\n");
-    assert!(text.contains("KENSEI"), "{text}");
-    assert!(text.contains("EXP: 200%"), "{text}");
-    assert!(text.contains("given their lives to a single blade"), "{text}");
-    assert!(text.contains("Weapons: One-handed blades"), "{text}");
-    assert!(text.contains("Abilities: Jutsu, critical hits, dodge. (HELP JUTSU)"), "{text}");
-    let jutsu = said(&mut w, id, "help jutsu").join("\n");
-    assert!(jutsu.contains("Quick Draw (2)"), "{jutsu}");
-    assert!(jutsu.contains("Peerless Blade (35)"), "{jutsu}");
-    lua::stop();
+/// The pack's HELP topics, as the definitions give them to the server.
+fn topics() -> Vec<(String, String)> {
+    let vm = crate::support::vm();
+    let mut stock = StockNames::default();
+    for n in [37, 350] {
+        stock.add(Kind::Spell, n, "");
+    }
+    let col = install(vm.lua(), IdLock::default(), stock).unwrap();
+    let mut src = crate::commons::sources();
+    src.retain(|(p, _)| p.ends_with(".lua"));
+    src.push(crate::support::help_format());
+    src.push(("packs/kensei/jutsu.lua".into(), JUTSU.into()));
+    src.push(("packs/kensei/kensei.lua".into(), KENSEI.into()));
+    load_sources(&vm, &src, &mut SeededRng::new(0)).expect("the Kensei loads for definitions");
+    let (defs, _) = col.finish().unwrap_or_else(|missing| panic!("{missing:?}"));
+    defs.help.into_iter().map(|h| (h.words, h.text)).collect()
 }
 
 #[test]
-fn the_class_box_is_the_stock_box() {
-    let w = world();
-    let topic = w
-        .help
-        .iter()
-        .find(|h| h.words.contains("Kensei"))
-        .expect("a Kensei topic");
-    let rows = screen_rows(&topic.text);
+fn help_kensei_is_the_stock_class_box() {
+    let topics = topics();
+    let (words, text) = topics.iter().find(|(w, _)| w.starts_with("Kensei")).unwrap();
+    for typed in ["kensei", "sword", "Sword Saints"] {
+        assert!(matches_any_word(typed, words), "{typed}");
+    }
+    let rows = screen_rows(text);
     let row = |text: &str| format!("║ {text:<74}║");
     assert_eq!(rows[1], row(&format!("KENSEI{}EXP: 200%", " ".repeat(58))));
+    assert!(rows.iter().any(|r| r.contains("given their lives to a single blade")), "{rows:#?}");
+    assert!(
+        rows.contains(&row("Abilities: Jutsu, critical hits, dodge. (HELP JUTSU)")),
+        "{rows:#?}"
+    );
     assert!(rows.iter().all(|r| r.chars().count() == 77), "{rows:#?}");
-    lua::stop();
+    let (_, jutsu) = topics.iter().find(|(w, _)| w == "Jutsu").unwrap();
+    assert!(jutsu.contains("Quick Draw (2)"), "{jutsu}");
+    assert!(jutsu.contains("Peerless Blade (35)"), "{jutsu}");
+    assert!(jutsu.lines().all(|l| l.len() <= 79), "{jutsu}");
 }
 
 /// A can_use refusal's line, `Some(None)` for the stock line, `None` when allowed.
@@ -139,17 +152,12 @@ fn a_kensei_wields_blades_and_the_newhaven_club_only() {
 }
 
 #[test]
-fn the_stock_blades_are_tagged() {
-    let w = world();
+fn every_tagged_stock_blade_may_be_wielded() {
+    let mut w = world();
+    let id = kensei(&mut w, "Devin", 1, &[]);
     for n in BLADES {
-        assert!(
-            w.item_tags
-                .get(&ItemNo(n))
-                .is_some_and(|t| t.iter().any(|t| t == "blade")),
-            "{n}"
-        );
+        assert_eq!(wield(&mut w, id, ItemNo(n)), None, "{n}");
     }
-    assert!(!w.item_tags.get(&BATTLE_AXE).is_some_and(|t| !t.is_empty()));
     lua::stop();
 }
 
@@ -175,10 +183,6 @@ fn the_new_swords_are_as_the_table() {
         assert_eq!(ab(Ability::BackstabMin), Some(bsmin), "{name}");
         assert_eq!(ab(Ability::BackstabMax), Some(bsmax), "{name}");
         assert!(!it.desc[0].is_empty(), "{name}");
-        assert!(
-            w.item_tags[&it.number].iter().any(|t| t == "blade"),
-            "{name}"
-        );
     }
     lua::stop();
 }

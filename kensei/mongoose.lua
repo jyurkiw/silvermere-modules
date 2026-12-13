@@ -2,15 +2,14 @@
 -- in, the Kensei darts through an exit, strikes a foe in the next room, and darts back; the
 -- foe comes after it. Dancing Mongoose strikes every foe there.
 --
--- Two steps, since a script can spend Kai only through an invoke (p:add_mana only gives):
+--   MONGOOSE <direction> [foe]   Striking Mongoose: one foe, the one named or one at random
+--   MONGOOSE <direction> ALL     Dancing Mongoose: every foe there
 --
---   MONGOOSE <direction> [foe]   readies the dart: checked, nothing spent
---   INVOKE MONG (or DMNG)        pays the Kai and darts
---
--- A readied dart is kept for one minute, and only while the Kensei stays where it readied.
+-- The command checks the book and pays the Kai itself (p:spend_mana): the stock INVOKE
+-- looks for its target in the caster's own room, so `invoke mong` only answers with the
+-- usage. Nothing is spent when the dart is refused.
 
 local K = sm.require('packs.kensei.kensei')
-local J = sm.require('packs.kensei.jutsu')
 local walk = sm.require('packs.commons.commons').walk
 
 local M = {}
@@ -35,7 +34,7 @@ end
 local function striking() return sm.id.spell('striking_mongoose') end
 local function dancing() return sm.id.spell('dancing_mongoose') end
 
-local USAGE = 'Usage: MONGOOSE <direction> [foe], then INVOKE MONG (or DMNG) to dart.'
+local USAGE = 'Usage: MONGOOSE <direction> [foe], or MONGOOSE <direction> ALL.'
 local NOTHING = 'There is nothing to strike that way.'
 
 -- the monsters in `room` whose name has a word starting with `word`
@@ -58,6 +57,9 @@ function M.check(p, dir, foe)
   if not e.open then return 'The way ' .. dir .. ' is shut.' end
   local foes = sm.room.monsters(e.map, e.room)
   if #foes == 0 then return NOTHING end
+  if sm.room.flags(e.map, e.room).protected then
+    return 'You may not fight in there.'
+  end
   local pick = nil
   if foe ~= nil and foe ~= '' then
     pick = named(foes, foe)
@@ -69,60 +71,6 @@ function M.check(p, dir, foe)
   return nil, { dir = dir, back = back, from = from, to = { map = e.map, room = e.room },
     foe = pick and pick.id }
 end
-
-local function plan_of(p)
-  local st = J.state(p)
-  local plan = st.mongoose
-  if plan and (plan.from.map ~= p.map or plan.from.room ~= p.room) then
-    st.mongoose = nil
-    plan = nil
-  end
-  return plan
-end
-
-sm.command{
-  word = 'mongoose', min = 4,
-  allow = K.is_kensei,
-  run = function(p, words, rest)
-    if not K.knows(p, striking()) then
-      p:tell('You have not learned the mongoose jutsu.')
-      return true
-    end
-    local word, foe = rest:match('^(%S+)%s*(.-)%s*$')
-    local dir = word and M.direction(word)
-    if dir == nil then
-      p:tell(USAGE)
-      return true
-    end
-    local why, plan = M.check(p, dir, foe)
-    if why then
-      p:tell(why)
-      return true
-    end
-    plan.rounds = J.ARMED
-    J.state(p).mongoose = plan
-    p:tell('You crouch, ready to dart ' .. dir .. '. INVOKE MONG to strike'
-      .. (K.knows(p, dancing()) and ', or DMNG to strike them all.' or '.'))
-    return true
-  end,
-}
-
--- the check again when the jutsu is invoked: nothing spent when the dart can't go
-sm.on('cast', function(p, target, n, c)
-  if n ~= striking() and n ~= dancing() then return end
-  if not K.is_kensei(p) then return end
-  local plan = plan_of(p)
-  if plan == nil then
-    p:tell(USAGE)
-    return false
-  end
-  local why = M.check(p, plan.dir, nil)
-  if why then
-    J.state(p).mongoose = nil
-    p:tell(why)
-    return false
-  end
-end)
 
 -- the foes to strike, once there
 local function targets(p, plan, all)
@@ -168,30 +116,43 @@ local function dart(p, plan, all, cost)
   end
 end
 
-sm.on('cast_done', function(p, target, n, r)
-  if r.outcome ~= 'success' or not K.is_kensei(p) then return end
-  if n ~= striking() and n ~= dancing() then return end
-  local st = J.state(p)
-  local plan = st.mongoose
-  st.mongoose = nil
-  if plan == nil then return end
-  dart(p, plan, n == dancing(), sm.spell(n).mana)
-end)
-
--- a readied dart lapses after a minute
-sm.on('round_tick', function()
-  for _, p in ipairs(sm.players()) do
-    if K.is_kensei(p) then
-      local st = J.state(p)
-      local plan = st.mongoose
-      if plan then
-        plan.rounds = plan.rounds - 1
-        if plan.rounds <= 0 then
-          st.mongoose = nil
-          p:tell('You straighten, and let the dart go.')
-        end
-      end
+sm.command{
+  word = 'mongoose', min = 4,
+  allow = K.is_kensei,
+  run = function(p, words, rest)
+    local word, foe = rest:match('^(%S+)%s*(.-)%s*$')
+    local dir = word and M.direction(word)
+    if dir == nil then
+      p:tell(USAGE)
+      return true
     end
+    local all = foe:lower() == 'all'
+    local n = all and dancing() or striking()
+    if not K.knows(p, n) then
+      p:tell(all and 'You have not learned Dancing Mongoose Jutsu.'
+        or 'You have not learned Striking Mongoose Jutsu.')
+      return true
+    end
+    local why, plan = M.check(p, dir, not all and foe or nil)
+    if why then
+      p:tell(why)
+      return true
+    end
+    local cost = sm.spell(n).mana
+    if not p:spend_mana(cost) then
+      p:tell('You do not have enough kai to invoke that power.')
+      return true
+    end
+    dart(p, plan, all, cost)
+    return true
+  end,
+}
+
+-- INVOKE MONG and DMNG can't name a direction: they answer with the usage, nothing spent
+sm.on('cast', function(p, target, n, c)
+  if (n == striking() or n == dancing()) and K.is_kensei(p) then
+    p:tell(USAGE)
+    return false
   end
 end)
 

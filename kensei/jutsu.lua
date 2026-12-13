@@ -3,8 +3,9 @@
 -- (Dodge for the guards, the troll's heal for Steady Breath, a Dodge of 0 for those whose
 -- work is all here); the rest arm a form that this file's hooks carry out.
 --
--- An invoke costs none of the round's energy (the `cast` hook makes it free). The Mongoose
--- jutsu are in mongoose.lua.
+-- An invoke is a quick action: it costs none of the round's energy (every jutsu has energy
+-- 0, and the `cast` hook makes sure), and a typed INVOKE keeps the Kensei's auto-combat on
+-- (`keeps_combat`). The Mongoose jutsu are in mongoose.lua.
 
 local K = sm.require('packs.kensei.kensei')
 
@@ -86,6 +87,9 @@ jutsu{ id = 'swallows_return', name = "swallow's return jutsu", short = 'swal', 
 jutsu{ id = 'eight_directions', name = 'eight directions jutsu', short = 'eigh', level = 15,
   kai = 6,
   desc = { 'Your next round is one blow at every foe in', 'the room.' } }
+jutsu{ id = 'striking_mongoose', name = 'striking mongoose jutsu', short = 'mong', level = 16,
+  kai = 6,
+  desc = { 'MONGOOSE <direction> [foe]: dart in, strike one', 'foe, and dart back.' } }
 jutsu{ id = 'steady_breath', like = M.TROLL, name = 'steady breath jutsu', short = 'stea',
   level = 18, kai = 5, lasts = 10,
   msgnum = msg('stea_invoke', 'You invoke the %s, and your breathing steadies.',
@@ -109,6 +113,9 @@ jutsu{ id = 'no_mind', name = 'no-mind jutsu', short = 'nomi', level = 30, kai =
   lasts = 28, value = 0, msgnum = INVOKE,
   desc = { 'The flurry: cheaper blows, likelier to be', 'critical.' },
   abilities = held('nomi_end', 'Your mind returns to you.', 'Your mind empties; only the blade remains.') }
+jutsu{ id = 'dancing_mongoose', name = 'dancing mongoose jutsu', short = 'dmng', level = 32,
+  kai = 12,
+  desc = { 'MONGOOSE <direction> ALL: strike every foe in', 'the next room, and dart back.' } }
 jutsu{ id = 'peerless_blade', name = 'peerless blade jutsu', short = 'peer', level = 35,
   kai = 15, lasts = 60, value = 0, msgnum = INVOKE,
   desc = { 'Every round is a Quick Draw round.' },
@@ -128,15 +135,15 @@ sm.define.help{
     '  Flowing Water (9)     your blows cost 15% less energy',
     "  Swallow's Return (12) your next hit is followed by a second cut",
     '  Eight Directions (15) next round, one blow at every foe in the room',
-    '  Striking Mongoose (16) MONGOOSE <direction> [foe], then INVOKE MONG: dart',
-    '                        through the exit, strike one foe, and dart back',
+    '  Striking Mongoose (16) MONGOOSE <direction> [foe]: dart through the exit,',
+    '                        strike one foe, and dart back; it follows you',
     '  Steady Breath (18)    heal over time',
     '  Foreseeing Eye (21)   +40 dodge for 3 rounds',
     '  Sundering Cut (24)    next round your blows ignore armour, +25 crit',
     '  Finishing Stroke (27) kill your foe outright below 20% of its health',
     '  No-Mind (30)          +10 crit, blows cost 25% less energy',
-    '  Dancing Mongoose (32) MONGOOSE <direction>, then INVOKE DMNG: strike every',
-    '                        foe in the next room, and dart back',
+    '  Dancing Mongoose (32) MONGOOSE <direction> ALL: strike every foe in the',
+    '                        next room, and dart back',
     '  Peerless Blade (35)   every round a Quick Draw round, for 3 minutes',
   }, '\n'),
 }
@@ -188,6 +195,11 @@ local function jutsu_id(n)
     if spell(id) == n then return id end
   end
 end
+
+-- a typed INVOKE of a jutsu leaves the fight going
+sm.on('keeps_combat', function(p, n)
+  if K.is_kensei(p) and K.is_jutsu(n) then return true end
+end)
 
 sm.on('cast', function(p, target, n, c)
   if not K.is_kensei(p) or not K.is_jutsu(n) then return end

@@ -37,7 +37,7 @@ pub const GUILD_STREET: RoomKey = RoomKey::new(1, 221);
 pub const SWORD_SHOP: ShopNo = ShopNo(5);
 
 /// The stock blades the pack tags (swords.lua's M.BLADES).
-pub const BLADES: [i32; 100] = [
+pub const BLADES: [i32; 99] = [
     64, 65, 67, 68, 69, 70, 72, 76, 115, 204, 205, 218, 220, 221, 265, 272, 295, 325, 342, 350,
     351, 352, 356, 359, 361, 364, 369, 372, 453, 458, 493, 497, 512, 514, 523, 609, 612, 633, 635,
     636, 646, 686, 711, 749, 822, 823, 917, 926, 932, 953, 954, 955, 969, 1004, 1005, 1023, 1082,
