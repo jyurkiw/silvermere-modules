@@ -769,8 +769,10 @@ sm.on('swing', function(p, m, n)
     if name ~= nil then
       local r = p:extra_blow{ target = foe_m }
       if r ~= nil and r.outcome == 'hit' then
-        p:tell('Your sweep hits ' .. name .. ' for ' .. r.damage .. ' damage!')
-        p:say_room(p.name .. "'s sweep hits " .. name .. ' for ' .. r.damage .. ' damage!')
+        -- in the red of the game's own damage lines
+        p:tell('Your sweep hits ' .. name .. ' for ' .. r.damage .. ' damage!', 'red')
+        p:say_room(p.name .. "'s sweep hits " .. name .. ' for ' .. r.damage .. ' damage!',
+          'red')
       elseif r ~= nil then
         p:tell('Your sweep misses ' .. name .. '.')
         p:say_room(p.name .. "'s sweep misses " .. name .. '.')
