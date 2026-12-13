@@ -15,6 +15,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 | [newhaven-arena](newhaven-arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
 | [sysop-tools](sysop-tools) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
 | [old-trade-road](old-trade-road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18). Needs silvermere-lua's new rooms and maps. |
+| [rng_guard](rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
 
 Each pack's design notes are in its `design/` folder.
 

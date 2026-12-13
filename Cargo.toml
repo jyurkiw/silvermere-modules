@@ -9,16 +9,17 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `engine/say-room-colour` branch: the armsman's sweep tells the room its hits in red with
-# `p:say_room(text, 'red')`, silvermere-lua's open pull request #40 (which has #38's
-# `#` command word and `p.sysop`, now merged). Back to `main` once #40 is merged.
+# `engine/rng-guard` branch: the rng_guard pack needs `silvermere_rng_guard` and
+# `sm.rng_guard`, the top of a stack of open pull requests there (it has everything
+# `engine/say-room-colour` had, now on its `main`). Back to `main` once they're merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
+# the rng_guard feature for the RNG_guard pack (the server binary builds it in by default)
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/rng-guard", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/rng-guard" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/rng-guard" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/rng-guard" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/rng-guard" }
 
 [lib]
 path = "tests/lib.rs"
