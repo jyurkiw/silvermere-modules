@@ -598,13 +598,79 @@ fn threatening_and_stomp_draw_attacks() {
     let rat = spawn(&mut w, RAT, ARENA, 1);
     let draw = |w: &mut World| silvermere_engine::lua::combat::monster_draw(w, rat, id);
     assert_eq!(draw(&mut w), 0);
+    // alone in the room, every attack is the armsman's already: nothing to draw
     said(&mut w, id, "tactic threatening");
-    assert_eq!(draw(&mut w), 10 + 5);
+    assert_eq!(draw(&mut w), 0);
     said(&mut w, id, "stomp");
-    assert_eq!(draw(&mut w), 10 + 5 + 50);
+    assert_eq!(draw(&mut w), 50);
     rounds(&mut w, 1);
-    assert_eq!(draw(&mut w), 15, "the stomp lasts a round");
+    assert_eq!(draw(&mut w), 0, "the stomp lasts a round");
+    // beside another player, a monster's choice is either certain or the game's own
+    let _other = kang(&mut w, "Brakka", MessageLevel::High);
+    let draws: Vec<i32> = (0..200).map(|_| draw(&mut w)).collect();
+    assert!(draws.iter().all(|&d| d == 0 || d == 1000), "{draws:?}");
+    let certain = draws.iter().filter(|&&d| d == 1000).count();
+    assert!(
+        (70..=130).contains(&certain),
+        "half certain beside one other: {certain} in 200"
+    );
     lua::stop();
+}
+
+/// The armsman's share of a monster's attacks, through the game's own choice of target,
+/// in a room of `n` players: (under Balanced, under Threatening).
+fn shares(n: usize, rounds_each: usize) -> (f64, f64) {
+    use silvermere_engine::monsters::combat_ai::do_monster_combat;
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 10);
+    let mut all = vec![id];
+    for name in ["Brakka", "Corin", "Dagny", "Eluf"].iter().take(n - 1) {
+        all.push(kang(&mut w, name, MessageLevel::High));
+    }
+    let rat = spawn(&mut w, RAT, ARENA, 1);
+    let share = |w: &mut World| {
+        let (mut mine, mut every) = (0, 0);
+        for _ in 0..rounds_each {
+            for &v in &all {
+                let c = w.session_mut(v).unwrap().character.as_mut().unwrap();
+                c.attackers = 0;
+                c.hp = c.maxhp;
+            }
+            // a new session order, as the slow cycle makes
+            silvermere_engine::cycles::slow::shuffle_mappings(w);
+            let m = w.active_monsters.peek_mut(rat).unwrap();
+            m.energy = m.maxenergy as u16;
+            do_monster_combat(w);
+            let n = |w: &World, v| w.session(v).unwrap().player().unwrap().attackers;
+            mine += n(w, id);
+            every += all.iter().map(|&v| n(w, v)).sum::<i32>();
+        }
+        f64::from(mine) / f64::from(every)
+    };
+    let even = share(&mut w);
+    said(&mut w, id, "tactic threatening");
+    let threat = share(&mut w);
+    lua::stop();
+    (even, threat)
+}
+
+/// Threatening adds 25 points to the armsman's share, whatever the number of players: 75%
+/// beside one other, 45% in a room of five.
+#[test]
+fn threatening_takes_an_even_share_and_a_quarter_more() {
+    for n in 2..=5 {
+        let (even, threat) = shares(n, 1000);
+        let want = 1.0 / n as f64 + 0.25;
+        println!("{n} players: {even:.3} balanced, {threat:.3} threatening, {want:.3} wanted");
+        assert!(
+            (threat - want).abs() < 0.05,
+            "{n} players: {threat:.3}, not {want:.3}"
+        );
+        assert!(
+            (even - 1.0 / n as f64).abs() < 0.07,
+            "{n} players, balanced: {even:.3}"
+        );
+    }
 }
 
 /// Through the game's own choice of target, with another player beside the armsman: a

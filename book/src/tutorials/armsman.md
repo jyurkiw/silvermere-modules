@@ -119,14 +119,22 @@ local function own_blow(p, a, d)
 end
 ```
 
-Threatening makes monsters pick the Armsman more often. The `monster_choice` hook adds to the monster's roll to attack a player:
+Threatening makes monsters pick the Armsman more often. The `monster_choice` hook adds to the monster's roll to attack a player, and a player with a positive draw is rolled before the others. A fixed draw can't give the Armsman less than half the attacks, though, since a first roll already succeeds half the time. So the hook draws for certain on some choices and leaves the rest to the game's even odds. With `n` players in the room, a certain draw on a fraction `r` of the choices gives the Armsman `r + (1 - r)/n` of the attacks, and `r = 0.25·n/(n - 1)` makes that an even share plus 25 points: 75% beside one other player, 45% in a room of five.
 
 ```lua
+local CERTAIN = 1000
+
+function M.threatened(p)
+  local n = #sm.room.players(p.map, p.room)
+  if n < 2 then return false end
+  return math.random() * 100 * (n - 1) < THREATEN_SHARE * n
+end
+
 sm.on('monster_choice', function(m, p)
   if not is_armsman(p) then return 0 end
   local draw = 0
-  if M.tactic(p) == 'Threatening' then draw = draw + 10 + p.level // 2 end
-  if state(p).stomp then draw = draw + 20 end
+  if M.tactic(p) == 'Threatening' and M.threatened(p) then draw = CERTAIN end
+  if state(p).stomp then draw = draw + STOMP_DRAW end
   return draw
 end)
 ```
