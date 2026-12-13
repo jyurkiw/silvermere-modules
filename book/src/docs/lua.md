@@ -17,6 +17,7 @@ Every `*.lua` file under `scripts.dir` runs, in path order, **twice**:
 
 - **Libraries:** `table`, `string`, `math` and `utf8`. There's no `io`, `os` or `debug`, and no coroutines.
 - **`math.random`** draws from the game's own seeded generator, so a seeded test replays exactly.
+- **RNG_guard.** By default scripts share the server's random stream, so a pack that draws numbers (with `math.random`, or through the game's rolls for it, such as an extra blow) takes numbers the stock game would have used. A seeded server then comes out differently with the pack installed. With the [rng_guard](https://github.com/jyurkiw/silvermere-modules/tree/main/rng_guard) pack installed, every pack draws from a stream of its own, and the server's stream sees only the stock game's draws. Packs don't change for it, and can't tell which stream they have.
 - **Budgets:** every call into a script may run only so many instructions, by the kind of hook it is:
 
   | Tier | Default | For |
