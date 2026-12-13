@@ -739,8 +739,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-engine"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "jiff",
  "metrics",
@@ -757,8 +757,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-fsd"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 
 [[package]]
 name = "silvermere-modules-tests"
@@ -773,8 +773,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-net"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "socket2",
  "thiserror",
@@ -784,8 +784,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-rules"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "jiff",
  "rand",
@@ -795,8 +795,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-script"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "mlua",
  "serde",
@@ -810,8 +810,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-testkit"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -834,8 +834,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-text"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "serde",
  "silvermere-types",
@@ -846,8 +846,8 @@ dependencies = [
 
 [[package]]
 name = "silvermere-types"
-version = "1.0.8"
-source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fsay-room-colour#047df4aac3585fccde8d4b349dfe0e4c3f178bc8"
+version = "1.2.0"
+source = "git+https://github.com/jyurkiw/silvermere-lua?branch=engine%2Fdrop-crit-flat#7ed64f33f9e47079fccecdd9a37c23e6f4bfd0a6"
 dependencies = [
  "bitflags",
  "jiff",
