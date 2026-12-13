@@ -20,6 +20,8 @@ mod armsman_weapons_definitions;
 mod commons;
 #[path = "../commons/tests/combat.rs"]
 mod commons_combat;
+#[path = "../commons/tests/walk.rs"]
+mod commons_walk;
 #[path = "../help-format/tests/format.rs"]
 mod help_format;
 #[path = "../invisibility/tests/spells.rs"]

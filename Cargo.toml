@@ -9,16 +9,16 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `engine/drop-crit-flat` branch: commons.combat needs the roll hooks, the top of a stack of
-# open pull requests there (it has everything `engine/say-room-colour` had, now on its
-# `main`). Back to `main` once they're merged.
+# `engine/walk-primitives` branch: commons needs the roll hooks and the walk primitives, the
+# top of a stack of open pull requests there (it has everything `engine/say-room-colour`
+# had, now on its `main`). Back to `main` once they're merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/drop-crit-flat" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/walk-primitives" }
 
 [lib]
 path = "tests/lib.rs"
