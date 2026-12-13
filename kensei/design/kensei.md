@@ -1,8 +1,10 @@
 # The Sword Saint (Kensei)
 
-Status: **rough design** (2026-12-08). Nothing built. The class's numbers are placeholders for
-the balance sim; the sword numbers were run against the stock game data (below). More jutsu
-come after testing and brainstorming. A cousin of the Mystic and the Ninja: it builds and spends
+Status: **built** (2026-12-13) as the `kensei` pack: the class, the weapon rule, the four swords
+and Kurogane's Forge, and all fifteen jutsu below, on silvermere-lua's PR #61 (spending Kai from a
+command, a room's flags, and keeping auto-combat through an invoke). The class's numbers are
+placeholders for the balance sim; the sword numbers were run against the stock game data (below).
+More jutsu come after testing and brainstorming. A cousin of the Mystic and the Ninja: it builds and spends
 Kai as the Mystic does, and crits as they do, but it fights with one blade and fights well.
 Its sister class is the [Warrior Mystic (Sohei)](../../sohei/design/sohei.md).
 
