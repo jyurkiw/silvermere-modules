@@ -16,6 +16,8 @@ mod armsman_engine;
 mod armsman_help;
 #[path = "../armsman-weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
+#[path = "../commons/tests/commons.rs"]
+mod commons;
 #[path = "../help-format/tests/format.rs"]
 mod help_format;
 #[path = "../invisibility/tests/spells.rs"]

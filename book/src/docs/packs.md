@@ -41,6 +41,22 @@ A name gets its number the first time it's used: classes from 16, items from 900
 
 Saved values are the pack's own in the same way. `sm.saved(p).tactic` in the `armsman` pack is stored as `armsman:tactic`.
 
+## Library packs and commons
+
+A library pack has no game of its own: other packs `sm.require` its files and list it in `depends`. [help-format](https://github.com/jyurkiw/silvermere-modules/tree/main/help-format) is one (the stock HELP box), and **commons** is the shared one: the friendly API over silvermere's hooks and calls, so the engine keeps only the ways in and each pack doesn't write its own.
+
+```toml
+depends = ["commons"]
+```
+
+```lua
+local commons = sm.require('packs.commons.commons').at_least(1)
+```
+
+- `commons.at_least(n)` stops the pack loading, with a clear error, on a server whose commons is older than the one it was written for. `commons.VERSION` goes up only when a helper changes in a way that breaks its callers.
+- Its helpers are grouped by area, each reached as `commons.<area>`. None has moved in yet: they move from the engine one at a time.
+- It registers no hook of its own: installed alone, it changes nothing in the game. A helper does something only when a pack calls it.
+
 ## Installing a pack
 
 ```bash
