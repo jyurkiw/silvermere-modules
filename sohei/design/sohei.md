@@ -1,10 +1,12 @@
 # The Warrior Mystic (Sohei)
 
-Status: **rough design** (2026-12-08). Nothing built. The class's numbers are placeholders for
-the balance sim; the mace numbers were set against the stock two-handed blunt weapons and the
-Blue Tower's (below). More forms come after testing and brainstorming. A cousin of the Mystic
-and the Ninja: it builds and spends Kai as the Mystic does and crits as the Ninja does, but it
-wears scale, swings a two-handed staff or club, and has no stealth. Its sister class is the
+Status: **built** (2026-12-13) in this pack (`sohei.lua`, `forms.lua`, `gear.lua`), on
+commons; the numbers are still placeholders for the balance sim. Where the build differs
+from this design, the pack's PR lists it (the Bull's scaling in Lua, Still Water clearing
+only the stock slow, the Golden Bell halving blows but not spells, the shortened room
+descriptions). A cousin of the Mystic and the Ninja: it builds and spends Kai as the Mystic
+does and crits as the Ninja does, but it wears scale, swings a two-handed staff or club, and
+has no stealth. Its sister class is the
 [Sword Saint (Kensei)](../../kensei/design/kensei.md), which shares its Kai and engine hooks.
 
 - [Summary](#summary)
