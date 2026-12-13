@@ -10,12 +10,13 @@ Its sister class is the [Warrior Mystic (Sohei)](../../sohei/design/sohei.md).
 - [The class](#the-class)
 - [Level titles](#level-titles)
 - [Kai and jutsu](#kai-and-jutsu)
-- [Iaijutsu](#iaijutsu)
+- [Quick Draw Jutsu](#quick-draw-jutsu)
 - [Weapons and armour](#weapons-and-armour)
 - [The new swords](#the-new-swords)
 - [Against the katana and the ninjato](#against-the-katana-and-the-ninjato)
 - [Helfgrim's back room](#helfgrims-back-room)
-- [Engine hooks needed](#engine-hooks-needed)
+- [Suggested jutsu (brainstorm)](#suggested-jutsu-brainstorm)
+- [What it's built on](#what-its-built-on)
 - [Questions](#questions)
 - [Decisions](#decisions)
 
@@ -29,7 +30,7 @@ Its sister class is the [Warrior Mystic (Sohei)](../../sohei/design/sohei.md).
 - **Armour:** leather only, at every level. Dodge makes up for it.
 - **Kai**, built and spent as the Mystic's is, powers its forms. The forms are called
   **jutsu**: `jutsu` and `jut` list them, and `powers` still works.
-- **First jutsu, Iaijutsu** (level 2, 1 Kai): the Kensei goes first next round, and its first
+- **First jutsu, Quick Draw Jutsu** (level 2, 1 Kai): the Kensei goes first next round, and its first
   attack has a better chance to crit.
 - **New swords** in a back room of Helfgrim's Blades (1/355), kept by a smith from a foreign
   land: the kodachi, chokuto, tachi and tanto. Anyone who can wield one-handed blades can use
@@ -96,21 +97,24 @@ Sixteen ranks in the stock level bands. A new text block, after the War Mage's 3
   `sm.define.spell`, invoked with `INVOKE` (or its short name) like a Mystic's power, and paid
   for in Kai.
 - **`jutsu` and `jut`**: a pack command (`sm.command{ word = 'jutsu', min = 3 }`, allowed for
-  Kensei only) that shows the same list as `powers`, under the heading "jutsu". `powers` keeps
-  working, since the engine's Kai check lets it. `spells` is refused as it is for a Mystic.
+  Kensei only) that shows the same list as `powers`, under the heading "jutsu":
+  `commons.powers.show(p, 'jutsu')`. `powers` keeps working, since the engine's Kai check lets
+  it. `spells` is refused as it is for a Mystic.
 - **The first jutsu comes at level 2.** More come later.
 - **Kensei learn only jutsu; Mystics never learn jutsu.** Today the engine hands every Kai
   class every Kai power at its level (`update_kai_powers` walks all magery-Kai spells). Left
   alone, a level-2 Kensei would learn Way of the Swan and a level-2 Mystic would learn
-  Iaijutsu. This needs an [engine hook](#engine-hooks-needed).
+  Quick Draw Jutsu. The engine's `learns_power` hook sorts it out
+  ([What it's built on](#what-its-built-on)).
 
-## Iaijutsu
+## Quick Draw Jutsu
 
-The art of the draw: the Kensei settles its hand on the hilt and strikes before the foe can.
+From iaijutsu, the art of the draw: the Kensei settles its hand on the hilt and strikes
+before the foe can.
 
 | Field | Value |
 |---|---|
-| name / short | `iaijutsu` / `iaij` |
+| name / short | `quick draw jutsu` / `quic` |
 | level | 2 |
 | cost | 1 Kai (the same as Way of the Swan, the Mystic's level-2 power) |
 | target | self |
@@ -121,12 +125,12 @@ What it does:
 1. **The Kensei goes first next round.** Its next combat round is walked before every other
    player's. The medium cycle walks players in session order and then monsters, so "first"
    puts it ahead of the rest of its party and of any other player in the room (the PvP case).
-   This needs an [engine hook](#engine-hooks-needed).
+   The engine's `round_order` hook does it ([What it's built on](#what-its-built-on)).
 2. **Its first attack that round crits more often:** +20 crit chance on the first blow only
    (placeholder for the sim). Done in the `fighter` hook: raise `a.crit` on the Kensei's first
    blow of the round, counted per round and reset in `round_tick`.
 3. **Invoking it costs no blows.** A stock casting
-   round makes no blows; Iaijutsu is meant to be paired with an attack, so invoking it in
+   round makes no blows; Quick Draw Jutsu is meant to be paired with an attack, so invoking it in
    combat is a quick action like the Armsman's instant maneuvers, done in the `cast` hook.
 4. **No cooldown**: Kai is the limit. At level 2 the pool holds about one use.
 
@@ -269,30 +273,238 @@ Description (fresh):
 > sleeves tied back, kneels before a half-polished blade and pays you no mind. The doorway
 > east leads back into Helfgrim's shop.
 
-## Engine hooks needed
+## Suggested jutsu (brainstorm)
 
-Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded:
+Added 2026-12-12. A first pass at the Kensei's later jutsu, for testing and brainstorming;
+nothing here is decided. They level beside the Mystic's powers (the stock list is in the
+[Sohei doc](../../sohei/design/sohei.md#the-mystics-list-for-reference)) and the Sohei's forms,
+at about the same costs.
 
-1. **Which Kai powers a class learns.** A hook in `update_kai_powers`, say
-   `learns_power(player, spell)`, where a script can answer `false`. The Kensei pack keeps
-   jutsu for Kensei and keeps the Mystic's powers from them; the Sohei pack does the same for
-   its forms. Without it every Kai class learns every Kai power.
-2. **Round order.** A hook the medium cycle asks before it walks the players, say
-   `round_order(player)` returning a number (higher goes first, default 0), so Iaijutsu can
-   put the Kensei first.
-3. **Showing the powers list from Lua**, for `jutsu`: `p:show_powers()` (the engine's
-   `display_users_spells` with `Cmd::Powers`), or a way to give the heading a class's own word.
-   If the engine already has a command-alias hook, use that instead.
+**Who the Kensei is, in its jutsu:** the Sohei is the heavy hitter, with great weapons, armour,
+huge crits and whole-room attacks. The Kensei is the **duelist**:
+- **It strikes first:** Quick Draw Jutsu, and Peerless Blade at the top.
+- **It dodges and answers:** its Dodge 25 is its armour, and its jutsu make dodges count.
+- **It swings often:** fighting 5 and quick blades mean many blows a round, and every blow is
+  a chance to crit. That makes multi-crit rounds its signature, where the Sohei's is one huge
+  crit.
+- **It cuts through:** one armour-piercing cut, and one finishing stroke.
 
-Already there: `can_use` (weapons), `fighter` (Iaijutsu's crit), `cast` (to make
-the invoke free of blows), `round_tick` (to reset per-round counts).
+It gets one room attack (Eight Directions) and one heal (Steady Breath), both weaker than the Sohei's, and it
+alone can strike into the next room (the Mongoose jutsu).
+
+**Names:** every jutsu is "<English name> Jutsu", since the game is in English (decided
+2026-12-12): "Quick Draw Jutsu", "Striking Mongoose Jutsu". The help text may name the
+Japanese sword-art term it's drawn from (iaijutsu, zanshin, kaeshi-waza, tsubame gaeshi, ...)
+as flavour. Short names were checked against every stock spell (`swif`, `brea`, `draw` and
+`danc` are taken).
+
+"Lasts" is the spell's duration field: it counts down once a medium cycle, every 3 seconds, so
+60 is 3 minutes. Kai comes back 1 point every 30 seconds (one point per 10 duration units).
+
+| Level | Jutsu | Short | Kai | Lasts | What it does | Built with |
+|---|---|---|---|---|---|---|
+| 2 | Quick Draw Jutsu | `quic` | 1 | next round | goes first next round, +20 crit on the first blow ([above](#quick-draw-jutsu)) | `round_order` + `fighter` |
+| 3 | Lingering Mind Jutsu | `ling` | 2 | 60 (3 min) | watchful calm: +10 dodge | stock `Dodge` ability |
+| 5 | Spirit Shout Jutsu | `shou` | 2 | - | a shout that freezes one foe: it loses its next attack | `Monster:stun(1)` |
+| 7 | Returning Blade Jutsu | `retu` | 6 | 30 (90 s) | each blow the Kensei dodges is answered with a counter-blow, at most one a round; costs twice the Kai earned back while it lasts ([below](#returning-blade-jutsu)) | `blow` (a monster's blow, outcome "dodged") + `Player:counter` |
+| 9 | Flowing Water Jutsu | `flow` | 3 | 40 (2 min) | blows cost 15% less energy: about 17.6% more blows over a fight, short of the 6-blow cap ([below](#flowing-water-jutsu)) | `fighter` (`a.energy`) |
+| 12 | Swallow's Return Jutsu | `swal` | 4 | next hit | the next blow that lands is followed at once by a second cut, at +10 crit; if the first was a crit, so is the second ([below](#swallows-return-jutsu)) | `blow` (`b.critical`) + `Player:extra_blow` |
+| 15 | Eight Directions Jutsu | `eigh` | 6 | - | the whole round: one ordinary blow at every foe in the room, each with its own hit and crit roll | `swing` + `Player:extra_blow` for each foe |
+| 16 | **Striking Mongoose Jutsu** | `mong` | 6 | - | from the next room: darts through the exit, strikes one foe at +15 crit, and darts back ([below](#striking-mongoose-jutsu)) | `commons.walk`, `sm.room.exits`, `p:extra_blow`, `m:anger` ([built with](#built-with)) |
+| 18 | Steady Breath Jutsu | `stea` | 5 | 10 (30 s) | steady breathing heals over time, like Way of the Troll: the Kensei's only heal | stock heal over time |
+| 21 | Foreseeing Eye Jutsu | `fore` | 6 | 3 rounds | reads every attack before it comes: +40 dodge, briefly | stock `Dodge` ability |
+| 24 | Sundering Cut Jutsu | `sund` | 6 | next round | every blow of the Kensei's next combat round ignores armour: no damage resistance and half the foe's defence, at +25 crit ([below](#sundering-cut-jutsu)) | `fighter` (`d.dr`, `d.dv`, `a.crit`) + `round_tick` |
+| 27 | Finishing Stroke Jutsu | `fini` | 8 | instant | kills the Kensei's target outright when it's below 20% of its maximum hit points, and the Kensei is told when one is; bosses are immune ([below](#finishing-stroke-jutsu)) | `cast` + `blow` + `Monster:damage`, and a new `regenhrs` read |
+| 30 | No-Mind Jutsu | `nomi` | 12 | 28 (84 s) | the flurry: +10 crit and blows cost 25% less energy | `fighter` (`a.crit`, `a.energy`) |
+| 32 | **Dancing Mongoose Jutsu** | `dmng` | 12 | - | the higher form: darts into the next room, strikes every foe there once, and darts back | as Striking Mongoose, with a blow at each foe |
+| 35 | Peerless Blade Jutsu | `peer` | 15 | 3 min | every round is a Quick Draw round: first, with +20 crit on the first blow, at no Kai each | `round_order` + `fighter` |
+
+Notes:
+
+- **Dodge and counter** (Lingering Mind, Returning Blade, Foreseeing Eye) is the Kensei's defence. It wears
+  leather, so it lives by not being hit, and Returning Blade turns every miss into a blow back.
+- **The flurry** (Flowing Water, No-Mind) is where its multi-crits come from: more blows at a
+  higher crit chance. The two stack to 40% cheaper blows; stock caps a round at 6 blows, which
+  holds them in. The sim should check the pair against the Sohei's Shaking Heavens.
+- **No engine work left:** every hook and primitive the jutsu need is in silvermere-lua, and
+  the friendly calls are the commons pack's ([What it's built on](#what-its-built-on)). The
+  rest uses hooks and calls the engine always had: the
+  `blow` hook fires on a monster's blows at a player too, with the outcome, and the `fighter`
+  hook can change energy, crit and the defender's armour.
+
+### Returning Blade Jutsu
+
+It lasts 30 duration units, 90 seconds, in which the Kensei earns back 3 Kai. It costs 6, so it
+can't be kept up for ever: run back to back, it drains 3 Kai each 90 seconds. With a ManaRate
+item doubling the regen, it about breaks even, which is what that item is for. (Decided
+2026-12-12, for its power; the other jutsu may cost less than comes back, 2026-12-13.)
+
+### Flowing Water Jutsu
+
+What it actually does: **each blow costs 15% less energy.** In auto-combat each round adds the
+player's full 1000 energy to what's left over from the last one, and blows are struck while the
+next one fits, to at most 6 a round. The leftover carries over, so over a fight the blows come
+to 1000 divided by a blow's cost a round on average. A blow 15% cheaper gives 1 / 0.85, **about
+17.6% more blows over a fight**, whatever the Kensei's cost (one round may gain a blow and the
+next not). The 6-blow cap still holds: a Kensei already near it gains less, and one at it
+gains nothing.
+
+It doesn't raise the fast-blow
+crit bonus (blows under 200 energy crit more): that's worked out before the `fighter` hook
+runs, from the stock cost. It's only "more blows", and that's kept as it is (decided
+2026-12-13).
+
+### Swallow's Return Jutsu
+
+The next blow that lands is followed at once by a second cut, `p:extra_blow` at the same foe.
+**If the first blow was a crit (`b.critical`), the second is one too** (`crit_add = 1000`);
+otherwise the second is at +10 crit. Decided 2026-12-12.
+
+### Sundering Cut Jutsu
+
+**Every blow of the Kensei's next combat round** ignores armour: the foe's damage resistance
+counts as 0, its defence is halved, and each blow is at +25 crit. It's set off by invoking and
+spent at the end of that round (`round_tick`), whether the blows land or not. Decided
+2026-12-12. Invoking it in combat costs no blows, as Quick Draw Jutsu doesn't, so it's used
+the round before.
+
+### Finishing Stroke Jutsu
+
+Decided 2026-12-12.
+
+- **Instant:** invoking it costs none of the round's blows (as Quick Draw Jutsu), and it
+  strikes the Kensei's combat target at once.
+- **The kill:** if the target is below 20% of its maximum hit points, the stroke kills it,
+  every hit point it has left (`Monster:damage`), with no roll. If it's healthier, nothing
+  happens and **nothing is spent**: "The orc isn't weak enough for a finishing stroke."
+- **The call-out:** after each of the Kensei's blows (the `blow` hook), when its target has
+  just dropped below 20%, the Kensei is told once per foe: "The orc staggers: it's open to a
+  finishing stroke!" Only a Kensei who knows the jutsu gets the line, and never about a boss.
+- **Bosses are immune:** any monster whose respawn wait is more than an hour (stock
+  `regenhrs` of 2 or more) can't be finished: "The dragon is too mighty to fall to a single
+  stroke." Nothing is spent. In the stock data that's about 150 of 1,300 monster kinds.
+  Lua reads it as `m.regenhrs`.
+
+Messages (placeholders):
+
+| When | Line |
+|---|---|
+| it lands | "You step through the orc with a single finishing stroke!" Room: "Devin cuts the orc down with a single stroke!" |
+| the call-out | "The orc staggers: it's open to a finishing stroke!" |
+| too healthy | "The orc isn't weak enough for a finishing stroke." |
+| a boss | "The dragon is too mighty to fall to a single stroke." |
+
+### Striking Mongoose Jutsu
+
+Added 2026-12-12. The mongoose darts in, bites, and is gone before the snake can strike. The
+Kensei stands in one room, darts through an exit into the next, cuts a foe there, and is back
+where it started before the foe can answer.
+
+| Field | Value |
+|---|---|
+| name / short | `striking mongoose jutsu` / `mong`; the higher form `dancing mongoose jutsu` / `dmng` (`danc` is taken) |
+| level | 16 (placeholder) |
+| cost | 6 Kai (placeholder) |
+| how it's used | `mongoose <direction> [foe]`: `mongoose east`, or `mongoose east orc` to pick one |
+| target | one foe in the adjacent room through that exit: the one named, or one at random |
+| needs | a one-handed blade in hand, and not already fighting |
+
+What it does:
+
+1. **Darts through the exit,** as an ordinary walk with every rule a walk has: a locked door, a
+   hidden or special exit, a room that refuses the Kensei, or too heavy a load stops it, and
+   nothing is spent.
+2. **Strikes once:** an ordinary blow at the foe, at +15 crit.
+3. **Darts back** the way it came. If the way back is shut (a one-way exit, a door that closed),
+   the Kensei is stuck in the foe's room, and the fight is on.
+4. **The foe is angered** and comes after the Kensei, through the exit, if it can.
+
+What it's for: **pulling.** A party waiting in a quiet room sends the Kensei to cut one monster
+out of a crowded room, and that one follows it back alone. It's also an opening blow on a foe
+that hasn't seen it coming.
+
+**In a party** (decided 2026-12-12), the dart is a real walk, with the stock rules for parties:
+- **The Kensei leads the party:** the party follows it, in and back, as it follows any walk.
+- **The Kensei is a member:** walking off leaves the party, as it does for any member who walks
+  away from the leader. It has to ask to be invited back.
+
+**Refused before anything moves,** with nothing spent:
+- no exit that way, or no foe in that room: "There is nothing to strike that way."
+- the room through the exit is one where fighting isn't allowed (a safe room)
+- the Kensei is already in a fight
+
+**Dancing Mongoose Jutsu** (level 32, 12 Kai) is the higher form: the same dart in and back,
+with one ordinary blow at **every foe in that room**, each with its own hit and crit roll. Then
+the whole room comes after the Kensei. That's a pull of everything at once, for a party that
+can take it.
+
+Messages (placeholders):
+
+| Who sees it | Line |
+|---|---|
+| the Kensei | "You dart east like a striking mongoose!" then the blow's line, then "You dart back the way you came." |
+| the room left | "Devin darts east!" and later "Devin darts back in from the east." |
+| the foe's room | "Devin darts in from the west, strikes, and is gone!" |
+| stuck in the foe's room | "The way back is shut!" |
+| Dancing Mongoose | "You dance through the room like a mongoose among snakes!" then each blow's line |
+
+#### Built with
+
+Nothing new: the shared [Lua movement design](https://github.com/jyurkiw/silvermere-lua/blob/main/design/lua-movement.md)
+in silvermere-lua is in, its primitives in the engine and its friendly calls in commons
+(the Sohei's Typhoon uses them too).
+
+- **The command:** `mongoose <direction> [foe]` (min. `mong`), a pack command. The stock
+  `INVOKE` looks for its target in the caster's own room and the `cast` hook doesn't see the
+  words typed, so `invoke mong east orc` can't work; `invoke mong` alone answers with the
+  usage. The jutsu is still a spell in the Kensei's book, so it's learned at its level and
+  listed by `jutsu`; the command checks the book (`p:has_spell`) and spends the Kai
+  (`p:add_mana`).
+- **Looking before the dart:** `sm.room.exits(map, room)` gives the room through the exit,
+  `sm.room.monsters(map, room)` who's there, and `commons.walk.way_back(from, to)` the exit
+  back. No foe, a safe room, or no way back: refused, nothing spent.
+- **The dart:** `commons.walk.player(p, dir)`, the same path as a typed move, with every
+  check and room hook a walk has, answering whether the player went and why not. A member who
+  walks off leaves the party, and a leader's followers step after it. (`sm.room.move` is a
+  teleport, which skips the exit's rules and the party, so it won't do.) A command runs at
+  the Action tier, so the walk is made at once.
+- **The blow:** `p:extra_blow{ target = m, crit_add = 15 }`; Dancing Mongoose makes one at each
+  foe.
+- **The foe follows:** `m:anger(p)`.
+- **Back:** `commons.walk.player(p, back)`.
+
+Tests on the fixture worlds: a dart through an open exit and back; refused by a locked door, an
+empty room and a safe room, with nothing spent; stuck when the way back is one-way; the struck
+foe follows; a leader's party follows it in and back; a member who uses it leaves the party;
+Dancing Mongoose strikes each foe once.
+
+## What it's built on
+
+Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded. Everything
+below is built: the engine pieces on silvermere-lua's stacked `engine/*` branches, commons on
+silvermere-modules' `commons/*` branches, none merged yet. The pack lists
+`depends = ["commons"]` and loads it with `sm.require('packs.commons.commons')`.
+
+| Need | Engine (hook or primitive) | commons |
+|---|---|---|
+| Kensei learn only jutsu, Mystics never do | `learns_power(player, spell)` in `update_kai_powers`: `false` keeps a power from a class | - |
+| Quick Draw Jutsu goes first | `round_order(player)`, asked before the medium cycle walks the players: higher goes first | - |
+| `jutsu` lists the book | `p:book()`, the book as POWERS lists it (read-only) | `commons.powers.show(p, 'jutsu')` |
+| The Mongoose's dart | `p:walk(dir)`, `sm.room.exits`, `sm.room.monsters` | `commons.walk.player`, `commons.walk.way_back` |
+| Finishing Stroke leaves bosses alone | `m.regenhrs`, the monster's respawn wait | - |
+
+Already there before: `can_use` (weapons), `fighter` (Quick Draw Jutsu's crit), `cast` (to make
+the invoke free of blows), `round_tick` (to reset per-round counts), `blow`, `p:extra_blow`,
+`m:anger`.
 
 ## Questions
 
-1. **Iaijutsu's crit bonus**: +20 on the first blow, flat. Should it rise with level?
+1. **Quick Draw Jutsu's crit bonus**: +20 on the first blow, flat. Should it rise with level?
 2. **Dodge 25** is the Mystic's and Ninja's value; the sim may want it moved, since the Kensei
    also has fighting 5.
 3. **200% experience** is a guess, for the sim to settle.
+4. **Does the Mongoose come back?** As written it darts back after the blow (a pull). Or it
+   stays in the foe's room and the fight starts there (a charge)?
 
 ## Decisions
 
@@ -303,10 +515,21 @@ the invoke free of blows), `round_tick` (to reset per-round counts).
 3. The resource is called Kai on screen, as the stock game calls it (2026-12-08).
 4. HP 4-8 a level, the Ninja's (2026-12-08).
 5. Class number 18, record weapon `Any 1-H` narrowed by `can_use`, armour `Studded Rigid Leather`.
-6. `jutsu`/`jut` list the powers; `powers` still works.
-7. Iaijutsu: level 2, 1 Kai, first next round, +20 crit on the first blow (placeholder).
+6. `jutsu`/`jut` list the powers (`commons.powers`); `powers` still works.
+7. Quick Draw Jutsu: level 2, 1 Kai, first next round, +20 crit on the first blow (placeholder).
    Invoking it costs none of the round's blows (2026-12-08).
 8. The four blades as the table, at the request's ratios, except the tachi, raised to 5-15
    (2026-12-08); none beats the katana, so no cascade; backstab penalties keep the ninjato the
    better Ninja weapon. The long sword is named `tachi` (2026-12-08).
 9. Kurogane's Forge, west of 1/355, exit east back.
+10. Every jutsu is named "<English name> Jutsu" (Quick Draw Jutsu, Striking Mongoose Jutsu, ...),
+   since the game is in English (2026-12-12).
+11. Returning Blade Jutsu costs more Kai than comes back while it lasts, for its power: 6 Kai for
+   90 seconds (2026-12-12). Costing more than comes back is a counter-balance for really
+   powerful forms and jutsu, not a general rule (2026-12-13).
+12. Swallow's Return Jutsu: a crit is followed by a crit. Sundering Cut Jutsu: every blow of the
+   next round. Finishing Stroke Jutsu: instant, a call-out at 20%, and bosses (a respawn wait
+   over an hour) immune (2026-12-12).
+13. Flowing Water Jutsu stays as written: 15% cheaper blows and nothing more (2026-12-13).
+14. Built on the commons pack: the engine keeps only hooks and primitives, and the jutsu list
+   and the Mongoose's walks are commons calls (2026-12-13).
