@@ -1,0 +1,5 @@
+name = "kensei"
+version = "0.1.0"
+description = "The Kensei (Sword Saint): a duelist with one blade who spends Kai on jutsu, the sword forms of its school"
+requires = ">=1"
+depends = ["commons", "help-format"]

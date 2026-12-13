@@ -30,6 +30,10 @@ mod help_format;
 mod invis_spells;
 #[path = "../invisibility/tests/world.rs"]
 mod invis_world;
+#[path = "../kensei/tests/class.rs"]
+mod kensei_class;
+#[path = "../kensei/tests/world.rs"]
+mod kensei_world;
 #[path = "../newhaven-arena/tests/arena.rs"]
 mod newhaven_arena;
 #[path = "../old-trade-road/tests/road.rs"]
