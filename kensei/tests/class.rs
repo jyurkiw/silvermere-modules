@@ -7,8 +7,7 @@ use silvermere_types::ids::{ItemNo, SpellNo};
 
 use crate::combat_flow::SHORTSWORD;
 use crate::kensei_world::{
-    BATTLE_AXE, BLADES, CLASS, CLUB, HELFGRIM, MYSTIC, SWAN, item_no, kensei, said, spell_no,
-    world,
+    BATTLE_AXE, BLADES, CLASS, CLUB, HELFGRIM, MYSTIC, SWAN, item_no, kensei, said, spell_no, world,
 };
 use crate::kensei_world::{JUTSU, KENSEI};
 use crate::support::screen_rows;
@@ -36,7 +35,11 @@ fn the_class_is_defined_as_designed() {
         .collect();
     assert_eq!(
         abilities,
-        [(Ability::Critical, 10), (Ability::Dodge, 25), (Ability::Bash, 0)]
+        [
+            (Ability::Critical, 10),
+            (Ability::Dodge, 25),
+            (Ability::Bash, 0)
+        ]
     );
     lua::stop();
 }
@@ -98,14 +101,21 @@ fn topics() -> Vec<(String, String)> {
 #[test]
 fn help_kensei_is_the_stock_class_box() {
     let topics = topics();
-    let (words, text) = topics.iter().find(|(w, _)| w.starts_with("Kensei")).unwrap();
+    let (words, text) = topics
+        .iter()
+        .find(|(w, _)| w.starts_with("Kensei"))
+        .unwrap();
     for typed in ["kensei", "sword", "Sword Saints"] {
         assert!(matches_any_word(typed, words), "{typed}");
     }
     let rows = screen_rows(text);
     let row = |text: &str| format!("║ {text:<74}║");
     assert_eq!(rows[1], row(&format!("KENSEI{}EXP: 200%", " ".repeat(58))));
-    assert!(rows.iter().any(|r| r.contains("given their lives to a single blade")), "{rows:#?}");
+    assert!(
+        rows.iter()
+            .any(|r| r.contains("given their lives to a single blade")),
+        "{rows:#?}"
+    );
     assert!(
         rows.contains(&row("Abilities: Jutsu, critical hits, dodge. (HELP JUTSU)")),
         "{rows:#?}"
@@ -118,7 +128,11 @@ fn help_kensei_is_the_stock_class_box() {
 }
 
 /// A can_use refusal's line, `Some(None)` for the stock line, `None` when allowed.
-fn wield(w: &mut silvermere_engine::World, id: silvermere_engine::SessionId, item: ItemNo) -> Option<Option<String>> {
+fn wield(
+    w: &mut silvermere_engine::World,
+    id: silvermere_engine::SessionId,
+    item: ItemNo,
+) -> Option<Option<String>> {
     lua::refuse_use(w, id, item, "wield").map(|m| {
         m.map(|m| {
             let d = format!("{m:?}");
@@ -146,7 +160,8 @@ fn a_kensei_wields_blades_and_the_newhaven_club_only() {
         assert_eq!(wield(&mut w, id, n), None, "{name}");
     }
     // anyone else may wield the axe
-    let other = crate::combat_flow::kang(&mut w, "Ayla", silvermere_types::enums::MessageLevel::High);
+    let other =
+        crate::combat_flow::kang(&mut w, "Ayla", silvermere_types::enums::MessageLevel::High);
     assert_eq!(wield(&mut w, other, BATTLE_AXE), None);
     lua::stop();
 }
@@ -227,7 +242,8 @@ fn kuroganes_forge_is_west_of_helfgrims() {
 fn a_kensei_learns_only_jutsu_and_a_mystic_never_does() {
     let mut w = world();
     let k = kensei(&mut w, "Devin", 2, &[]);
-    let mystic = crate::combat_flow::kang(&mut w, "Ayla", silvermere_types::enums::MessageLevel::High);
+    let mystic =
+        crate::combat_flow::kang(&mut w, "Ayla", silvermere_types::enums::MessageLevel::High);
     crate::casting::plr(&mut w, mystic).class = MYSTIC;
     let quick = spell_no(&w, "quic");
     assert!(lua::learns_power(&mut w, k, quick));
@@ -278,8 +294,14 @@ fn jutsu_lists_the_book_and_jut_is_short_for_it() {
     let id = kensei(&mut w, "Devin", 3, &["quic", "ling"]);
     let list = said(&mut w, id, "jutsu");
     assert_eq!(list[0], "You have the following jutsu:", "{list:?}");
-    assert!(list.iter().any(|l| l.contains("quick draw jutsu")), "{list:?}");
-    assert!(list.iter().any(|l| l.contains("lingering mind jutsu")), "{list:?}");
+    assert!(
+        list.iter().any(|l| l.contains("quick draw jutsu")),
+        "{list:?}"
+    );
+    assert!(
+        list.iter().any(|l| l.contains("lingering mind jutsu")),
+        "{list:?}"
+    );
     assert_eq!(said(&mut w, id, "jut"), list);
     // POWERS still works
     let powers = said(&mut w, id, "powers");

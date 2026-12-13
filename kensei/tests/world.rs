@@ -10,10 +10,12 @@ use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
 use silvermere_script::IdLock;
 use silvermere_types::enums::{
-    Ability, ItemType, Magery, MessageLevel, ShopType, SpellTarget, SpellType, WeaponType,
+    Ability, Magery, MessageLevel, ShopType, SpellTarget, SpellType, WeaponType,
 };
 use silvermere_types::flags::PlayerSettings;
-use silvermere_types::ids::{ActiveMonsterId, ClassNo, ItemNo, MonsterNo, RoomKey, ShopNo, SpellNo};
+use silvermere_types::ids::{
+    ActiveMonsterId, ClassNo, ItemNo, MonsterNo, RoomKey, ShopNo, SpellNo,
+};
 use silvermere_types::records::{Shop, ShopSlot};
 
 use crate::casting::spell;
@@ -41,9 +43,9 @@ pub const BLADES: [i32; 99] = [
     64, 65, 67, 68, 69, 70, 72, 76, 115, 204, 205, 218, 220, 221, 265, 272, 295, 325, 342, 350,
     351, 352, 356, 359, 361, 364, 369, 372, 453, 458, 493, 497, 512, 514, 523, 609, 612, 633, 635,
     636, 646, 686, 711, 749, 822, 823, 917, 926, 932, 953, 954, 955, 969, 1004, 1005, 1023, 1082,
-    1084, 1165, 1168, 1249, 1257, 1295, 1327, 1334, 1337, 1338, 1350, 1355, 1435, 1449, 1453,
-    1454, 1487, 1495, 1498, 1505, 1506, 1508, 1511, 1530, 1590, 1592, 1594, 1596, 1616, 1622,
-    1624, 1626, 1647, 1651, 1653, 1654, 1693, 1739, 1740, 1803, 1854, 1904,
+    1084, 1165, 1168, 1249, 1257, 1295, 1327, 1334, 1337, 1338, 1350, 1355, 1435, 1449, 1453, 1454,
+    1487, 1495, 1498, 1505, 1506, 1508, 1511, 1530, 1590, 1592, 1594, 1596, 1616, 1622, 1624, 1626,
+    1647, 1651, 1653, 1654, 1693, 1739, 1740, 1803, 1854, 1904,
 ];
 
 /// The pack's files and the libraries it needs, as a server loads them; `extra` after them.
@@ -179,10 +181,14 @@ pub fn bare() -> World {
     cleaver.wpntype = WeaponType::TwoHandSharp;
     w.items.insert(cleaver.number, cleaver);
     w.shops.insert(SWORD_SHOP, shop(SWORD_SHOP, "Sword Shop"));
-    for (key, name) in [(HELFGRIM, "Helfgrim's Blades"), (GUILD_STREET, "Guild Street")] {
+    for (key, name) in [
+        (HELFGRIM, "Helfgrim's Blades"),
+        (GUILD_STREET, "Guild Street"),
+    ] {
         let mut r = blank::clear_room(key);
         r.name = name.into();
-        w.room_state.insert(key, silvermere_engine::world::RoomState::of(&r));
+        w.room_state
+            .insert(key, silvermere_engine::world::RoomState::of(&r));
         w.rooms.insert(key, r);
     }
     let east = &mut w.rooms.get_mut(&HELFGRIM).unwrap().exits[2];
@@ -277,9 +283,4 @@ pub fn said(w: &mut World, id: SessionId, line: &str) -> Vec<String> {
     crate::combat_flow::lines(w, id);
     silvermere_engine::commands::input::execute_input(w, id, line, false);
     crate::combat_flow::lines(w, id)
-}
-
-/// The item kind, to check a definition.
-pub fn is_weapon(w: &World, n: ItemNo) -> bool {
-    w.items[&n].item_type == ItemType::Weapon
 }

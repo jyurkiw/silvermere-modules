@@ -83,7 +83,10 @@ fn quick_draw_goes_first_with_a_keener_first_blow() {
     rounds(&mut w, 1);
     assert_eq!(lua::round_order(&mut w, id), 0);
     let lines = said(&mut w, id, "invoke quic");
-    assert!(has_line(&lines, "You settle your hand upon the hilt of your blade."), "{lines:?}");
+    assert!(
+        has_line(&lines, "You settle your hand upon the hilt of your blade."),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 39, "1 Kai");
     assert_eq!(lua::round_order(&mut w, id), 1, "first next round");
     round(&mut w, id, m);
@@ -91,7 +94,10 @@ fn quick_draw_goes_first_with_a_keener_first_blow() {
     assert_eq!(num(&seen[0], "crit"), plain[0] + 20);
     assert!(seen.len() > 1 && plain.len() > 1);
     assert_eq!(num(&seen[1], "crit"), plain[1], "the first blow only");
-    assert!(has_line(&crate::combat_flow::lines(&mut w, id), "You draw and strike in a single motion!"));
+    assert!(has_line(
+        &crate::combat_flow::lines(&mut w, id),
+        "You draw and strike in a single motion!"
+    ));
     // spent at the round's end
     rounds(&mut w, 1);
     assert_eq!(lua::round_order(&mut w, id), 0);
@@ -107,7 +113,10 @@ fn quick_draw_lapses_unused_after_a_minute() {
     assert_eq!(lua::round_order(&mut w, id), 1);
     crate::combat_flow::lines(&mut w, id);
     rounds(&mut w, 1);
-    assert!(has_line(&crate::combat_flow::lines(&mut w, id), "You ease your grip upon your hilt."));
+    assert!(has_line(
+        &crate::combat_flow::lines(&mut w, id),
+        "You ease your grip upon your hilt."
+    ));
     assert_eq!(lua::round_order(&mut w, id), 0);
     lua::stop();
 }
@@ -130,7 +139,12 @@ fn lasting_jutsu_take_their_slot_and_their_kai() {
     let mut w = setup();
     let all = ["ling", "retu", "flow", "stea", "fore", "nomi", "peer"];
     let id = kensei(&mut w, "Devin", 35, &all);
-    w.session_mut(id).unwrap().character.as_mut().unwrap().maxmana = 200;
+    w.session_mut(id)
+        .unwrap()
+        .character
+        .as_mut()
+        .unwrap()
+        .maxmana = 200;
     w.session_mut(id).unwrap().character.as_mut().unwrap().mana = 200;
     let mut left = 200;
     for (short, kai, lasts) in [
@@ -223,7 +237,10 @@ fn spirit_shout_freezes_the_foe_and_needs_one() {
     let mut w = setup();
     let id = kensei(&mut w, "Devin", 5, &["shou"]);
     let lines = said(&mut w, id, "invoke shou");
-    assert!(has_line(&lines, "You have no foe before you to shout at."), "{lines:?}");
+    assert!(
+        has_line(&lines, "You have no foe before you to shout at."),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 40, "nothing spent");
     let m = kobold(&mut w, 1000);
     round(&mut w, id, m);
@@ -271,7 +288,12 @@ fn swallows_return_follows_the_next_hit_with_a_second_cut() {
     let m = kobold(&mut w, 1000);
     said(&mut w, id, "invoke swal");
     assert_eq!(mana(&w, id), 36);
-    let lines = fight_until(&mut w, id, m, "Your blade turns back like a swallow in flight!");
+    let lines = fight_until(
+        &mut w,
+        id,
+        m,
+        "Your blade turns back like a swallow in flight!",
+    );
     let n = lines
         .iter()
         .filter(|l| l.contains("like a swallow"))
@@ -285,7 +307,10 @@ fn eight_directions_is_a_blow_at_every_foe() {
     let mut w = setup();
     let id = kensei(&mut w, "Devin", 15, &["eigh"]);
     let lines = said(&mut w, id, "invoke eigh");
-    assert!(has_line(&lines, "There is no foe here to cut."), "{lines:?}");
+    assert!(
+        has_line(&lines, "There is no foe here to cut."),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 40);
     let k = kobold(&mut w, 1000);
     let _r = foe(&mut w, RAT, 41, 1000, 1000);
@@ -293,7 +318,10 @@ fn eight_directions_is_a_blow_at_every_foe() {
     assert_eq!(mana(&w, id), 34);
     round(&mut w, id, k);
     let lines = crate::combat_flow::lines(&mut w, id);
-    assert!(has_line(&lines, "You cut in all eight directions!"), "{lines:?}");
+    assert!(
+        has_line(&lines, "You cut in all eight directions!"),
+        "{lines:?}"
+    );
     let at = |name: &str| {
         lines
             .iter()
@@ -312,17 +340,35 @@ fn finishing_stroke_kills_a_weak_foe_and_spares_the_rest() {
     round(&mut w, id, m);
     rounds(&mut w, 1);
     let lines = said(&mut w, id, "invoke fini");
-    assert!(has_line(&lines, "The kobold thief isn't weak enough for a finishing stroke."), "{lines:?}");
+    assert!(
+        has_line(
+            &lines,
+            "The kobold thief isn't weak enough for a finishing stroke."
+        ),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 40, "nothing spent");
     // a boss is never weak enough
     w.monsters.get_mut(&KOBOLD).unwrap().regenhrs = 2;
     w.active_monsters.peek_mut(m).unwrap().hp = 100;
     let lines = said(&mut w, id, "invoke fini");
-    assert!(has_line(&lines, "The kobold thief is too mighty to fall to a single stroke."), "{lines:?}");
+    assert!(
+        has_line(
+            &lines,
+            "The kobold thief is too mighty to fall to a single stroke."
+        ),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 40);
     w.monsters.get_mut(&KOBOLD).unwrap().regenhrs = 0;
     let lines = said(&mut w, id, "invoke fini");
-    assert!(has_line(&lines, "You step through the kobold thief with a single finishing stroke!"), "{lines:?}");
+    assert!(
+        has_line(
+            &lines,
+            "You step through the kobold thief with a single finishing stroke!"
+        ),
+        "{lines:?}"
+    );
     assert_eq!(mana(&w, id), 32);
     assert_eq!(hp_of(&w, m), None, "dead");
     lua::stop();
@@ -337,7 +383,9 @@ fn the_kensei_is_told_once_when_a_foe_can_be_finished() {
     let more = fight_until_n(&mut w, id, m, 3);
     let all: Vec<&String> = lines.iter().chain(more.iter()).collect();
     assert_eq!(
-        all.iter().filter(|l| l.contains("open to a finishing stroke")).count(),
+        all.iter()
+            .filter(|l| l.contains("open to a finishing stroke"))
+            .count(),
         1,
         "{all:#?}"
     );
@@ -358,4 +406,3 @@ fn fight_until_n(w: &mut World, id: SessionId, m: ActiveMonsterId, n: usize) -> 
     }
     all
 }
-
