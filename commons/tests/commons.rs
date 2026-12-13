@@ -9,9 +9,19 @@ use silvermere_script::IdLock;
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../commons.lua");
+pub const COMBAT: &str = include_str!("../combat.lua");
+
+/// commons' files, as a server loads them.
+pub fn sources() -> Vec<(String, String)> {
+    vec![
+        ("packs/commons/pack.toml".to_string(), PACK.to_string()),
+        ("packs/commons/combat.lua".to_string(), COMBAT.to_string()),
+        ("packs/commons/commons.lua".to_string(), SCRIPT.to_string()),
+    ]
+}
 
 /// A pack of the tests' own, depending on commons.
-const USER_PACK: &str = "name = \"user\"
+pub const USER_PACK: &str = "name = \"user\"
 version = \"0.1.0\"
 description = \"a pack that uses commons\"
 requires = \">=1\"
@@ -21,10 +31,7 @@ depends = [\"commons\"]
 /// The casting world with commons and, when given, the user pack's `script`.
 fn world(script: Option<&str>) -> Result<World, String> {
     let mut w = crate::casting::world();
-    let mut sources = vec![
-        ("packs/commons/pack.toml".to_string(), PACK.to_string()),
-        ("packs/commons/commons.lua".to_string(), SCRIPT.to_string()),
-    ];
+    let mut sources = sources();
     if let Some(script) = script {
         sources.push(("packs/user/pack.toml".to_string(), USER_PACK.to_string()));
         sources.push(("packs/user/user.lua".to_string(), script.to_string()));

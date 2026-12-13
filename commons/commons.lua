@@ -8,8 +8,9 @@
 -- What lives here: the friendly API over the engine's hooks and calls (walks with their
 -- options, lucky crits and sure blows on the roll hooks, the power list's layout), so the
 -- engine keeps only the ways in and each pack doesn't write its own. Each area is a file of
--- its own under commons/, required here and reached as commons.<area>; none has moved in
--- yet.
+-- its own under commons/, required here and reached as commons.<area>:
+--
+--   commons.combat   lucky crits and sure blows, on the roll hooks (combat.lua)
 --
 -- A helper only does something when a pack calls it: commons registers no hook of its own
 -- at load, so installing it changes nothing in the game.
@@ -19,6 +20,8 @@ local M = {}
 -- Raised when a helper changes in a way that breaks the packs calling it; adding a helper
 -- doesn't raise it.
 M.VERSION = 1
+
+M.combat = sm.require('packs.commons.combat')
 
 -- An error, at the caller, unless this commons is at least `version`.
 function M.at_least(version)

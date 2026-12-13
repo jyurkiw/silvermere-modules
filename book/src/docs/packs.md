@@ -54,7 +54,12 @@ local commons = sm.require('packs.commons.commons').at_least(1)
 ```
 
 - `commons.at_least(n)` stops the pack loading, with a clear error, on a server whose commons is older than the one it was written for. `commons.VERSION` goes up only when a helper changes in a way that breaks its callers.
-- Its helpers are grouped by area, each reached as `commons.<area>`. None has moved in yet: they move from the engine one at a time.
+- Its helpers are grouped by area, each reached as `commons.<area>`. They move in from the engine one at a time.
+- **`commons.combat`**: lucky crits and sure blows, on silvermere's roll hooks.
+  - `combat.lucky_crits(function(attacker, defender, r) return n end)`, at load: a critical's damage is rolled `n` times (at most 5) and the best kept. `nil` or 1 leaves the blow as the game rolls it.
+  - `combat.sure_blows(function(attacker, defender, r) return chance end)`, at load: a flat chance to land (0-100) in place of the game's, and no dodge. `nil` leaves the blow alone.
+  - `combat.extra_blow(p, { target = m, hit_chance = 95, crit_rolls = 2, ... })`: `p:extra_blow` with a sure and a lucky option for that blow alone. A pack that only does this calls `combat.use()` at load.
+  - The answers are asked for every blow, a player's, a monster's and a script's extra blow, with the roll hook's `r` (`r.move`, `r.extra`), so each picks its own blows.
 - It registers no hook of its own: installed alone, it changes nothing in the game. A helper does something only when a pack calls it.
 
 ## Installing a pack
