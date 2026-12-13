@@ -995,6 +995,49 @@ fn a_readied_sweep_strikes_every_foe_and_is_the_round() {
     lua::stop();
 }
 
+/// A sweep's hits are in the red of the game's own damage lines, to the armsman and the
+/// room; its announcement isn't.
+#[test]
+fn a_sweeps_hits_are_red() {
+    let mut w = setup();
+    let id = armsman(&mut w, "Kasimir", 10);
+    let watcher = kang(&mut w, "Brakka", MessageLevel::High);
+    let rat = spawn(&mut w, RAT, ARENA, 1);
+    tough(&mut w);
+    execute_input(&mut w, id, "a rat", false);
+    said(&mut w, id, "sweep");
+    lines(&mut w, watcher);
+    // sweep until one hits
+    let mut seen = (String::new(), String::new());
+    for _ in 0..20 {
+        round(&mut w, id, rat);
+        seen = (
+            crate::combat_flow::raw(&mut w, id),
+            crate::combat_flow::raw(&mut w, watcher),
+        );
+        if seen.0.contains("Your sweep hits") {
+            break;
+        }
+        rounds(&mut w, 30);
+        said(&mut w, id, "sweep");
+        lines(&mut w, watcher);
+    }
+    let (mine, theirs) = seen;
+    assert!(
+        mine.contains("\x1b[1;31mYour sweep hits giant rat for "),
+        "{mine:?}"
+    );
+    assert!(
+        theirs.contains("\x1b[1;31mKasimir's sweep hits giant rat for "),
+        "{theirs:?}"
+    );
+    assert!(
+        !mine.contains("\x1b[1;31mYou sweep your weapon"),
+        "the announcement keeps its colour: {mine:?}"
+    );
+    lua::stop();
+}
+
 #[test]
 fn a_sweep_that_kills_goes_on_to_the_next_foe() {
     let mut w = setup();

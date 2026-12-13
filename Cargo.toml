@@ -9,15 +9,16 @@ rust-version = "1.100.0"
 publish = false
 
 # silvermere-lua's crates, from one commit of its repository. For now its
-# `scripts/sysop-commands` branch: sysop-tools' #room needs a `#` command word and
-# `p.sysop`, silvermere-lua's open pull request #38. Back to `main` once it's merged.
+# `engine/say-room-colour` branch: the armsman's sweep tells the room its hits in red with
+# `p:say_room(text, 'red')`, silvermere-lua's open pull request #40 (which has #38's
+# `#` command word and `p.sysop`, now merged). Back to `main` once #40 is merged.
 # To test against a local checkout instead, see README "Testing".
 [dev-dependencies]
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "scripts/sysop-commands" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/say-room-colour" }
 
 [lib]
 path = "tests/lib.rs"
