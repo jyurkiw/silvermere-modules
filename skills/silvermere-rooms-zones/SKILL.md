@@ -1,0 +1,63 @@
+---
+name: silvermere-rooms-zones
+description: Build Silvermere rooms and zones in a Lua pack — new maps (sm.id.map), new rooms, changes laid over stock rooms, exits both ways, monster spawns, and room hooks (before_enter, after_enter, tick). Use when a pack adds a zone, a shop's room, a back room or upstairs room off a stock room, changes a stock room's name, description or exits, or makes a room behave differently (caps, spawns, arenas).
+---
+
+# Rooms and zones
+
+Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) and
+`book/src/tutorials/newhaven-arena.md` (room hooks). Reference: silvermere-lua's
+`docs/scripting.md#new-rooms-and-maps` and `#room-hooks`.
+
+## Steps
+
+1. **Draw it first.** List the rooms and their exits. For a run of rooms use
+   `tools/zonemap.py` (edit `MAIN`/`BRANCH`), which stops if two rooms land on one square.
+2. **A new map** for a zone: `M.MAP = sm.id.map('my_zone')`. It gets the first unused number
+   (18 on a stock world) and keeps it in `ids.lock`. One or two rooms off a city room (a back
+   room behind a shop) can go on the stock map instead: `map = 1`.
+3. **New rooms:** `sm.define.room{ id = 'smithy_back', map = M.MAP, name = '...', desc = '...',
+   exits = { east = { map = 1, room = 355 } } }`. A new room starts with nothing: no exits, no
+   monsters, no spawning.
+4. **The way in:** lay a change over the stock room. Only the fields given change, and
+   `exits` adds or replaces only the directions named:
+
+   ```lua
+   sm.define.room{ change = { map = 1, room = 355 }, exits = { west = 'smithy_back' } }
+   ```
+
+5. **Exits are one way.** Give every new room its way back. A direction set to `false`
+   removes an exit. Before using a direction off a stock room, check the room doesn't already
+   use it (read-only DB: `room_exits` for that map and room), or you replace its stock exit.
+6. **Descriptions** written new. `desc` as one paragraph is wrapped to 70 columns and may need
+   at most 7 lines (the load errors with the count if not). Don't indent it. A list keeps lines
+   exactly.
+7. **Spawns** through the room's fields (`mongroup`, `minlevel`, `maxlevel`, `maxmonsters`,
+   `regendelay`, `room_type = 'Lair'`, `specmon`). `maxlevel = 0` spawns nothing on its own.
+8. **Behaviour** with room hooks, each filtered to a map (and rooms, and `who`):
+   - `before_enter`: return a string to refuse the walk with that line. Ignored when
+     `ctx.forced` (teleports, summons). Never move anyone from a `before_` hook.
+   - `after_enter`: runs after the move; fix forced arrivals here with `sm.room.move`.
+   - `tick`: each combat round for each hooked room with someone in it. Use it for spawns with
+     `sm.room.spawn(map, room, { group, minlevel, maxlevel, no_delay })`.
+   - `sm.room.players` and `sm.room.monsters` (wild monsters only, not pets).
+
+## Traps
+
+- **Names and numbers:** a room's number is given the first time it loads and kept in
+  `ids.lock`. Commit the lock. Adding rooms later never moves the old ones.
+- **Exits to names** are checked after every script has loaded. A typo stops the start with
+  the name, so a test that loads the pack catches it.
+- **Across maps** an exit becomes a Map Change exit automatically.
+- **Not covered yet:** locked doors, keys, tolls and other exit types; monsters defined in
+  Lua. Check `docs/scripting.md#not-covered-yet` before planning on them, and list the gap in
+  the design doc.
+- **Removing the pack** removes its rooms. Their floor items and monsters aren't saved.
+
+## Tests
+
+Build the stock rooms the pack touches as blank rooms (no stock text), with the neighbours
+the exits need. Then check names, exits both ways and that a player can walk the route and is
+shown the description (`old-trade-road/tests/road.rs`). For hooks, walk players in
+(`move_user`), teleport them (`set_user_location`), run `rooms::run_queued` and tick with
+`rooms::tick` (`newhaven-arena/tests/arena.rs`).
