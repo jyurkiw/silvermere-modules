@@ -96,6 +96,11 @@ Mystic's resource, called Kai on screen; forms are magery-Kai spells the pack de
 list is `powers`. **Sohei learn only Sohei forms, and Mystics and Kensei never learn them**,
 which needs the same `learns_power` hook. The first form comes at level 2.
 
+**Invoking a form keeps the fight going**, as a jutsu does: the `keeps_combat` hook answers
+`true` for the Sohei's forms, so a typed `INVOKE` mid-fight leaves auto-combat on and the Sohei
+doesn't type `attack` again (2026-12-14). The forms' energy is unchanged: the buffs cost
+none, and the Meteor and the Hungry Ghost still take the round.
+
 ## Way of the Bull
 
 The Sohei calls up the bull's strength: its blows land harder, and its crits find the worst
