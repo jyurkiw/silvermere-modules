@@ -288,6 +288,27 @@ fn attack_forms_need_a_staff_or_club_and_cost_nothing_without() {
     lua::stop();
 }
 
+#[test]
+fn a_form_invoked_in_a_fight_keeps_the_fight_on() {
+    let mut w = world(1);
+    let id = sohei(&mut w, "Devin", 30);
+    sturdy(&mut w, RAT, 30);
+    for short in ["bull", "ring", "metr"] {
+        run(&mut w, id, "attack rat");
+        assert!(
+            silvermere_engine::combat::is_inside_autocombat(&w, id),
+            "{short}"
+        );
+        let out = run(&mut w, id, &format!("invoke {short}"));
+        assert!(!has(&out, "Combat Off"), "{short}: {out:?}");
+        assert!(
+            silvermere_engine::combat::is_inside_autocombat(&w, id),
+            "{short}"
+        );
+    }
+    lua::stop();
+}
+
 // --- Way of the Ringing Staff ------------------------------------------------------------
 
 #[test]

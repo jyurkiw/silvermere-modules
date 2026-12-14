@@ -379,6 +379,13 @@ local function foe(p)
   return m
 end
 
+-- a typed INVOKE of a form leaves the Sohei's fight going, as the Kensei's jutsu do
+M.FORM = {}
+for _, n in pairs(M.ids) do M.FORM[n] = true end
+sm.on('keeps_combat', function(p, spell)
+  if is_sohei(p) and M.FORM[spell] then return true end
+end)
+
 sm.on('cast', function(p, target, spell, c)
   if not is_sohei(p) or not M.ATTACK[spell] then return end
   if not M.armed(p) then

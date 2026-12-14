@@ -1,5 +1,5 @@
 name = "sohei"
-version = "0.1.0"
+version = "0.1.1"
 description = "The Sohei (Warrior Monk): a Kai fighter in scale with a two-handed staff or club, and the Ways it invokes"
 requires = ">=1"
 depends = ["commons", "help-format"]
