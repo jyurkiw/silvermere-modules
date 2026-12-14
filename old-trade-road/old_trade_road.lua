@@ -28,6 +28,36 @@ sm.define.room{ id = 'trade_road_1', map = M.MAP, name = 'The Old Trade Road',
   desc = 'The old trade road runs west from the Western Gates of Silvermere, its paving '
       .. 'stones worn smooth by generations of wagon wheels. To the east the gates stand '
       .. 'open, and the city wall stretches away to the north and south.',
-  exits = { east = M.GATE } }
+  exits = { east = M.GATE, west = 'trade_road_2' } }
 
+sm.define.room{ id = 'trade_road_2', map = M.MAP, name = 'The Old Trade Road',
+  desc = 'The old trade road continues west, its paving stones worn smooth by generations '
+      .. 'of wagon wheels. To the east lies te road back to the city of Silvermere and'
+      .. 'open fields spread out around you. The road spreads to the east and west.',
+  exits = { east = 'trade_road_1', west = 'trade_road_3' } }
+
+sm.define.room{ id = 'trade_road_3', map = M.MAP, name = 'The Old Trade Road',
+  desc = 'The old trade road continues west, its paving stones worn smooth by generations '
+      .. 'of wagon wheels. To the east lies te road back to the city of Silvermere and'
+      .. 'open fields spread out around you. The road spreads to the east and west.',
+  exits = { east = 'trade_road_2', west = 'trade_road_4' } }
+
+sm.define.room{ id = 'trade_road_4', map = M.MAP, name = 'The Old Trade Road',
+  desc = 'The old trade road continues west, its paving stones worn smooth by generations '
+      .. 'of wagon wheels. To the east lies te road back to the city of Silvermere and'
+      .. 'open fields spread out around you. The road spreads to the east and west.',
+  exits = { east = 'trade_road_3', west = 'trade_road_5' } }
+
+sm.define.room{ id = 'trade_road_5', map = M.MAP, name = 'The Old Trade Road',
+  desc = 'The old trade road continues west, its paving stones worn smooth by generations '
+      .. 'of wagon wheels. To the east lies te road back to the city of Silvermere and'
+      .. 'open fields spread out around you. The road spreads to the east and west.',
+  exits = { east = 'trade_road_4', northwest = 'trade_road_6' } }
+
+sm.define.room{ id = 'trade_road_6', map = M.MAP, name = 'The Old Trade Road',
+  desc = 'The old trade road continues west, its paving stones worn smooth by generations '
+      .. 'of wagon wheels. To the southeast lies te road back to the city of Silvermere and'
+      .. 'open fields spread out around you. The road spreads to the southeast and north.',
+  -- exits = { southeast = 'trade_road_7', north = 'trade_road_9' } }
+  exits = { southeast = 'trade_road_5' } }
 return M
