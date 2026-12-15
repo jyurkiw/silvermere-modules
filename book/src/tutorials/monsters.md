@@ -56,9 +56,11 @@ energy = 1000, ac = 12, dr = 2, bsdefense = 10,
 ```lua
 attacks = {
   { pct = 80, accuracy = 25, min = 2, max = 6, energy = 300,
-    hitmsg = sm.id.message('thief_stab') },
+    hitmsg = sm.id.message('thief_stab'),
+    defmsg = sm.id.message('thief_turned'), missmsg = sm.id.message('thief_missed') },
   { pct = 20, accuracy = 15, min = 1, max = 3, energy = 200,
-    hitmsg = sm.id.message('thief_kick') },
+    hitmsg = sm.id.message('thief_kick'),
+    defmsg = sm.id.message('thief_turned'), missmsg = sm.id.message('thief_missed') },
 },
 ```
 
@@ -67,7 +69,17 @@ attacks = {
 - **`min`, `max`** are its damage. The player's armour takes its share off.
 - **`energy`** (required) is the blow's cost from the monster's `energy`. Cheap attacks mean more blows a round.
 
-**The words.** Without messages the game writes its own lines. To give an attack its own, define a message and name it:
+**The words.** Each attack names three messages: `hitmsg` for a hit, `defmsg` for a blow that does no damage, and `missmsg` for a dodge or a miss. Attacks can share a message, as the stab and the kick share `defmsg` and `missmsg` here.
+
+> **A monster without a `weapon` must give every attack all three.** The game's built-in combat lines take their verb from the monster's weapon. With no weapon, a hit would read "Orc thief  you for 1 damage!", with the verb missing. So the server refuses such an attack at start, naming the message it lacks:
+>
+> ```text
+> sm.define.monster attack 2: a monster without a `weapon` needs `hitmsg`, `defmsg` and `missmsg` on each attack, and this one has no `defmsg`: the game's own combat lines take their verb from the weapon
+> ```
+>
+> A monster with a `weapon` may leave any of them out and get the game's wording.
+
+The hit:
 
 ```lua
 sm.define.message{ id = 'thief_stab',
@@ -77,15 +89,22 @@ sm.define.message{ id = 'thief_stab',
 - **The first text** goes to the player who is hit: `%s` is the monster's name, `%d` the damage.
 - **The second** goes to everyone else in the room: the monster, the player and the damage.
 - **The third** is left empty (`''`): a hit message doesn't use it.
-- **`defmsg`** (a blow that does no damage) and **`missmsg`** (a dodge or a miss) are messages too, but they use their three texts differently. See below.
 
-> **A monster without a `weapon` needs its own messages.** The game's built-in combat lines take their verb from the monster's weapon. With no weapon and no `hitmsg`, a hit would read "Orc thief  you for 1 damage!", with the verb missing. So the server refuses such an attack at start:
->
-> ```text
-> sm.define.monster attack 2: a monster without a `weapon` needs a `hitmsg` on each attack: the game's own hit line takes its verb from the weapon
-> ```
->
-> Misses and dodges aren't checked. Give a weaponless monster a `missmsg` and `defmsg` too if those lines should read well.
+The blows that don't hurt. These two messages share the work, so each text is labelled:
+
+```lua
+sm.define.message{ id = 'thief_turned', texts = {
+  '%s lunges at you, but your armour turns the blow.',   -- no damage, to the player
+  '%s lunges at %s%s, but the blow turns.',              -- no damage, to the room
+  '%s lunges at you, but you dodge!' } }                 -- a dodge, to the player
+sm.define.message{ id = 'thief_missed', texts = {
+  '%s lunges at %s%s, who dodges.',                      -- a dodge, to the room
+  '%s lunges at you and misses.',                        -- a miss, to the player
+  '%s lunges at %s%s and misses.' } }                    -- a miss, to the room
+```
+
+- **`%s%s` before the player:** these texts get the weapon's verb as their second value, and the thief has no weapon, so that `%s` prints nothing. The next `%s` prints the player's name. Write the action yourself ("lunges at").
+- **The others in the room** see these lines only if their message level is High (the `messages` setting). The player attacked always sees theirs, and everyone sees a hit.
 
 <details>
 <summary>Why every message has three texts, and what the <code>%s</code> are</summary>
@@ -121,8 +140,7 @@ A blow that doesn't hurt ends one of three ways. The game takes the lines for ea
 | the player dodges | `defmsg` text 3 | `missmsg` text 1 |
 | a miss | `missmsg` text 2 | `missmsg` text 3 |
 
-- **A dodge needs both messages.** If either is missing, the game uses its own dodge lines.
-- **Who sees them:** the player attacked always sees their line. The others in the room see a blow that does no damage, a dodge or a miss only if their message level is High (the `messages` setting). A hit's room line goes to everyone.
+- **A dodge needs both messages.** For a monster with a `weapon` that leaves either out, the game uses its own dodge lines.
 - **The values**, in order:
   - armour, to the player: monster, verb;
   - armour, to the room: monster, verb, player, "his/her/its";
@@ -130,16 +148,7 @@ A blow that doesn't hurt ends one of three ways. The game takes the lines for ea
   - dodge, to the room: monster, verb, player, weapon, "he/she/it";
   - miss, to the player: monster, verb, weapon;
   - miss, to the room: monster, verb, player, weapon.
-- **The verb and weapon** come from the monster's `weapon` item. A monster without one has an empty verb and weapon, so write the action into the text and pass over those slots with a `%s` that prints nothing:
-
-```lua
-sm.define.message{ id = 'thief_misses',
-  texts = { '',                                      -- text 1: dodge, to the room (not used here)
-            '%s lunges at you and misses.',          -- text 2: miss, to the player
-            '%s lunges at %s%s and misses.' } }      -- text 3: miss, to the room
-```
-
-  In text 3 the values are the monster, the (empty) verb, then the player: the second `%s` prints nothing, and the third prints the player's name.
+- **The verb and weapon** come from the monster's `weapon` item, and are empty without one. That's why the thief's texts pass over them with `%s%s` (above).
 
 </details>
 
@@ -380,6 +389,15 @@ sm.define.message{ id = 'thief_stab',
   texts = { '%s stabs you for %d damage!', '%s stabs %s for %s damage!', '' } }
 sm.define.message{ id = 'thief_kick',
   texts = { '%s kicks you in the shin for %d damage!', '%s kicks %s for %s damage!', '' } }
+-- the blows that don't hurt, shared by both attacks (section 3)
+sm.define.message{ id = 'thief_turned', texts = {
+  '%s lunges at you, but your armour turns the blow.',   -- no damage, to the player
+  '%s lunges at %s%s, but the blow turns.',              -- no damage, to the room
+  '%s lunges at you, but you dodge!' } }                 -- a dodge, to the player
+sm.define.message{ id = 'thief_missed', texts = {
+  '%s lunges at %s%s, who dodges.',                      -- a dodge, to the room
+  '%s lunges at you and misses.',                        -- a miss, to the player
+  '%s lunges at %s%s and misses.' } }                    -- a miss, to the room
 -- an arrival reads only text 1; a death only text 3 (section 7)
 sm.define.message{ id = 'thief_arrives',
   texts = { '%s slinks in from %s, one hand on a dagger.', '', '' } }
@@ -407,9 +425,11 @@ sm.define.monster{ id = 'orc_thief', name = 'orc thief',
   montype = 'Wanderer', genindex = 4, followpct = 40,
   attacks = {
     { pct = 80, accuracy = 25, min = 2, max = 6, energy = 300,
-      hitmsg = sm.id.message('thief_stab') },
+      hitmsg = sm.id.message('thief_stab'),
+      defmsg = sm.id.message('thief_turned'), missmsg = sm.id.message('thief_missed') },
     { pct = 20, accuracy = 15, min = 1, max = 3, energy = 200,
-      hitmsg = sm.id.message('thief_kick') },
+      hitmsg = sm.id.message('thief_kick'),
+      defmsg = sm.id.message('thief_turned'), missmsg = sm.id.message('thief_missed') },
   },
   items = { { item = 1, pct = 50, uses = 0 } },
   cash = { copper = 40, silver = 6 },
