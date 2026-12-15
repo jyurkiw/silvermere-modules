@@ -34,7 +34,7 @@ sm.define.room{ id = 'trade_road_2', map = M.MAP, name = 'The Old Trade Road',
   desc = 'The old trade road continues west, its paving stones worn smooth by generations '
       .. 'of wagon wheels. To the east lies the road back to the city of Silvermere and '
       .. 'open fields spread out around you. The road spreads to the east and west.',
-  room_type = 'Lair', genmonster = 50, maxmonsters = 2, regendeay = 3,
+  room_type = 'Lair', genmonster = 50, maxmonsters = 2, regendelay = 3,
   exits = { east = 'trade_road_1', west = 'trade_road_3' } }
 
 sm.define.room{ id = 'trade_road_3', map = M.MAP, name = 'The Old Trade Road',
