@@ -10,6 +10,8 @@ mod support;
 use silvermere_testkit::fixtures::casting;
 use silvermere_testkit::fixtures::combat as combat_flow;
 
+#[path = "../armsman/tests/debug.rs"]
+mod armsman_debug;
 #[path = "../armsman/tests/engine.rs"]
 mod armsman_engine;
 #[path = "../armsman/tests/help.rs"]
@@ -28,6 +30,10 @@ mod commons_walk;
 mod debugger_commands;
 #[path = "../debugger/tests/core.rs"]
 mod debugger_core;
+#[path = "../debugger/tests/markers.rs"]
+mod debugger_markers;
+#[path = "../debugger/tests/modes.rs"]
+mod debugger_modes;
 #[path = "../help-format/tests/format.rs"]
 mod help_format;
 #[path = "../invisibility/tests/spells.rs"]
@@ -64,6 +70,8 @@ mod sohei_rules;
 mod sohei_world;
 #[path = "../sysop-tools/tests/room.rs"]
 mod sysop_tools_room;
+#[path = "../war-mage/tests/debug.rs"]
+mod war_mage_debug;
 #[path = "../war-mage/tests/definitions.rs"]
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]

@@ -31,6 +31,7 @@ sm.on('ping', function(p)
   dbg.log('war', 'ai', 'error', 'no target')
   dbg.log('war', 'ai', 'info', 'bad %d format', 'x')
 end)
+sm.on('long', function() dbg.log('war', 'spawns', 'info', string.rep('word ', 40)) end)
 sm.on('war_list', function()
   for _, p in ipairs(dbg.packs()) do
     for _, f in ipairs(p.feeds) do log[#log + 1] = p.pack .. '.' .. f.name .. ' ' .. f.description end
@@ -87,7 +88,8 @@ fn nobody_subscribed_sees_nothing_and_a_subscriber_sees_their_levels() {
         [
             "[dbg] war.spawns info: made an orc",
             "[dbg] war.ai error: no target",
-            "[dbg] war.ai info: bad %d format (bad format: bad argument #2 to 'string.format' (number expected, got string))",
+            "[dbg] war.ai info: bad %d format (bad format: bad argument #2 to",
+            "[dbg]   'string.format' (number expected, got string))",
         ]
     );
     // trace on spawns only
@@ -130,4 +132,28 @@ fn logging_out_drops_the_subscriptions() {
     lua::on_logout(&mut w, id);
     call(&mut w, "ping", id, None, None);
     assert_eq!(log()[1], "false");
+}
+
+// the game wraps at 79 columns: a long line is split at spaces so every piece keeps its
+// tag and fits, the later pieces indented
+#[test]
+fn long_lines_are_split_so_each_piece_keeps_the_tag() {
+    let mut w = with_pack();
+    let id = kang(&mut w, "Kasimir", MessageLevel::High);
+    lines(&mut w, id);
+    call(&mut w, "sub", id, Some("spawns"), Some("trace"));
+    lua::fire(&mut w, "long", Tier::Event, |h, lua| {
+        h.player(id)?.into_lua_multi(lua)
+    });
+    let out = lines(&mut w, id);
+    assert!(out.len() >= 3, "{out:?}");
+    for l in &out {
+        assert!(l.starts_with("[dbg] "), "{l:?}");
+        assert!(l.chars().count() <= 79, "{l:?}");
+    }
+    let joined: Vec<&str> = out
+        .iter()
+        .flat_map(|l| l["[dbg] ".len()..].split_whitespace())
+        .collect();
+    assert_eq!(joined.iter().filter(|w| **w == "word").count(), 40);
 }
