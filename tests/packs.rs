@@ -68,6 +68,8 @@ mod sohei_rules;
 mod sohei_world;
 #[path = "../sysop-tools/tests/room.rs"]
 mod sysop_tools_room;
+#[path = "../war-mage/tests/debug.rs"]
+mod war_mage_debug;
 #[path = "../war-mage/tests/definitions.rs"]
 mod war_mage_definitions;
 #[path = "../war-mage/tests/engine.rs"]

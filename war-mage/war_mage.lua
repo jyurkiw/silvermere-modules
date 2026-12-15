@@ -10,6 +10,25 @@ local H = sm.require('packs.help-format.help_format')
 
 local M = {}
 
+-- debug feeds, when the debugger pack is installed (book: The debugger); without it these
+-- calls do nothing
+local dbg
+do
+  local ok, d = pcall(sm.require, 'packs.debugger.debugger')
+  if ok and type(d) == 'table' then dbg = d end
+end
+if dbg then
+  dbg.register('war-mage', { feeds = {
+    spellstrike = 'Spellstrike: triggered or refused, and the cast numbers it sets',
+    gear = 'gear refused to War Mages (no shield)',
+    round = 'per-round state: the critical chance cut on the blows after a cast',
+  } })
+end
+local function log(feed, level, fmt, ...)
+  if dbg then dbg.log('war-mage', feed, level, fmt, ...) end
+end
+local function wanted(feed) return dbg ~= nil and dbg.wanted('war-mage', feed) end
+
 -- Spellstrike's numbers: the cast costs one blow's energy, less this much (percent)
 M.SUCCESS_OFF = 10
 M.FAIL_OFF = 70
@@ -88,16 +107,25 @@ end
 
 -- no shield
 sm.on('can_use', function(p, item, how)
-  if how == 'wear' and is_war_mage(p) and sm.item(item).worn == 'OffHand' then
+  if not is_war_mage(p) then return end
+  local worn = sm.item(item).worn
+  if how == 'wear' and worn == 'OffHand' then
+    log('gear', 'info', '%s refused %s: no shield', p.name, tostring(sm.item(item).name))
     return false
   end
+  log('gear', 'trace', '%s may %s item %d (%s)', p.name, how, item, tostring(worn))
 end)
 
 -- out of mana, the fight stays melee until the player casts again
 sm.command{
   word = 'cast', min = 1,
   allow = function(p)
-    if is_war_mage(p) then sm.session(p).melee_only = nil end
+    if is_war_mage(p) then
+      if sm.session(p).melee_only then
+        log('spellstrike', 'info', '%s typed CAST: Spellstrike is back', p.name)
+      end
+      sm.session(p).melee_only = nil
+    end
     return false
   end,
   run = function() return false end,
@@ -106,22 +134,39 @@ sm.command{
 -- the round's blows don't keep the part of the fast-blow bonus the cast took
 sm.on('fighter', function(att, def, a, d, mv)
   local cut = att.class ~= nil and sm.session(att).crit_cut
-  if cut then a.crit = math.max(0, a.crit - cut) end
+  if cut then
+    local before = a.crit
+    a.crit = math.max(0, a.crit - cut)
+    log('round', 'trace', '%s blow: crit %d - %d = %d (the cast took that much)', att.name, before, cut, a.crit)
+  end
 end)
 
 -- Spellstrike: the auto-combat cast at a monster costs one weapon blow's energy (less a
 -- tenth, or most of it for a failed cast), takes the speed bonus a fast blow would have
 -- added to the critical chance, and the round goes on with the weapon on what's left
 sm.on('cast', function(p, m, spell, c)
-  if not c.auto or c.at ~= 'monster' or not is_war_mage(p) or p.weapon == 0 then return end
+  if not is_war_mage(p) then return end
+  if not c.auto or c.at ~= 'monster' or p.weapon == 0 then
+    log('spellstrike', 'trace', '%s cast %d: stock (auto %s, at %s, weapon %d)', p.name, spell,
+      tostring(c.auto), tostring(c.at), p.weapon)
+    return
+  end
   local s = sm.spell(spell)
-  if not M.is_spellstrike_spell(s) then return end
+  if not M.is_spellstrike_spell(s) then
+    log('spellstrike', 'trace', '%s cast %s: stock, not a single-target attack spell', p.name,
+      tostring(s.name))
+    return
+  end
   local st = sm.session(p)
   -- the round is melee: after a shortage, until the player casts again
-  if st.melee_only then return false end
+  if st.melee_only then
+    log('spellstrike', 'info', '%s: no Spellstrike, melee until CAST is typed', p.name)
+    return false
+  end
   if p.mana < s.mana then
     p:tell('You do not have enough mana to cast that spell.')
     st.melee_only = true
+    log('spellstrike', 'info', '%s: mana %d < %d for %s, melee from now', p.name, p.mana, s.mana, s.name)
     return false
   end
 
@@ -136,12 +181,21 @@ sm.on('cast', function(p, m, spell, c)
   c.then_melee = true
   -- the bonus the cast took doesn't also go on the blows after it
   st.crit_cut = to_cast
+  log('spellstrike', 'info', '%s channels %s at %s: energy %d (failed %d) of a %d blow', p.name,
+    s.name, tostring(m and m.name), c.energy, c.energy_if_failed, c.blow_energy)
+  if wanted('spellstrike') then
+    log('spellstrike', 'trace', 'chance %d + diff %d, fast bonus %d: %d to the cast, %d to the blows',
+      p.spellcast, s.diff, c.fast_bonus, to_cast, c.fast_bonus - to_cast)
+  end
 end)
 
 -- the crit cut lasts the round of the cast
 sm.on('round_tick', function()
   for _, p in ipairs(sm.players()) do
-    if is_war_mage(p) then sm.session(p).crit_cut = nil end
+    if is_war_mage(p) and sm.session(p).crit_cut then
+      log('round', 'trace', '%s: crit cut of %d cleared', p.name, sm.session(p).crit_cut)
+      sm.session(p).crit_cut = nil
+    end
   end
 end)
 
