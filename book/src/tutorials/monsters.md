@@ -79,7 +79,13 @@ sm.define.message{ id = 'thief_stab',
 - **The third** is left empty (`''`): a hit message doesn't use it.
 - **`defmsg`** (a blow that does no damage) and **`missmsg`** (a dodge or a miss) are messages too, but they use their three texts differently. See below.
 
-> **A monster without a `weapon` needs its own messages.** The game's built-in combat lines take their verb from the monster's weapon. With no weapon and no `hitmsg`, a hit reads "Orc thief  you for 1 damage!", with the verb missing. Give each attack of a weaponless monster a `hitmsg`, and a `missmsg` and `defmsg` too if its misses should read well.
+> **A monster without a `weapon` needs its own messages.** The game's built-in combat lines take their verb from the monster's weapon. With no weapon and no `hitmsg`, a hit would read "Orc thief  you for 1 damage!", with the verb missing. So the server refuses such an attack at start:
+>
+> ```text
+> sm.define.monster attack 2: a monster without a `weapon` needs a `hitmsg` on each attack: the game's own hit line takes its verb from the weapon
+> ```
+>
+> Misses and dodges aren't checked. Give a weaponless monster a `missmsg` and `defmsg` too if those lines should read well.
 
 <details>
 <summary>Why every message has three texts, and what the <code>%s</code> are</summary>
