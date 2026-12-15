@@ -47,9 +47,9 @@ Room 1/47 stays a stock room. The pack lays changes over it:
 M.GATE = { map = 1, room = 47 }
 
 sm.define.room{ change = M.GATE, name = 'Western Gate',
-  desc = 'Before you stands the Western Gates of Silvermere. Smaller than the Main gates '
-      .. 'across the city, they stand over ten feet high, ... while Crown street angles '
-      .. 'off to the east.',
+  desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
+    across the city, they stand over ten feet high, ... while Crown street angles
+    off to the east.]],
   exits = { west = 'trade_road_1' } }
 ```
 
@@ -66,7 +66,10 @@ sm.define.room{ change = M.GATE, name = 'Western Gate',
 - **Don't indent.** The game indents a description 4 spaces when it shows it, and wraps it to the player's screen.
 - **Line by line:** a list, `desc = { 'line one', 'line two' }`, is kept exactly as written instead.
 
-Lua joins strings with `..`, so a long paragraph can go over several lines of the script, as the gate's does. Leave a space at the end of each piece.
+**Long paragraphs:** write them as a Lua long string, `[[ ... ]]`, as the gate's is. It can go over as many lines of the script as you like:
+- **Line breaks count as spaces.** The wrap treats any run of spaces and line breaks as one space, so the script's lines needn't match the room's, and the indent at the start of each line is dropped.
+- **Don't build a paragraph with `..`.** Lua joins `'...gates' .. 'across...'` with nothing between them, giving "gatesacross". The server only sees the joined string, so it can't put the space back.
+- **The one thing a long string can't hold is `]]`.** If a description ever needs it, use `[=[ ... ]=]`.
 
 ## 5. A new room
 
