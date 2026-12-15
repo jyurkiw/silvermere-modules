@@ -9,6 +9,7 @@
 - [Hooks](docs/hooks.md)
 - [Testing a pack](docs/testing.md)
 - [smt, the database tool](docs/smt.md)
+- [The debugger: feeds, output and markers](docs/debugger.md)
 
 # Tutorials
 

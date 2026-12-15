@@ -102,7 +102,8 @@ sm.command{
       local all = M.all()
       if #all == 0 then p:tell('No markers yet.') return true end
       for i = math.max(1, #all - 19), #all do
-        p:tell(line(all[i]) .. (#all[i].notes > 0 and (' (' .. #all[i].notes .. ' notes)') or ''))
+        local k = #all[i].notes
+        p:tell(line(all[i]) .. (k > 0 and (' (' .. k .. (k == 1 and ' note)' or ' notes)')) or ''))
       end
     elseif sub == 'export' then
       local name = dbg.file_name(p) .. '-markers'

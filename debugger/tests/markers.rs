@@ -85,7 +85,7 @@ fn markers_are_numbered_noted_listed_and_exported() {
     assert_eq!(
         run(&mut w, id, "#mark list"),
         [
-            format!("MARK 0001 2025-12-15T08:00:00Z {at} orc stuck in the doorway (1 notes)"),
+            format!("MARK 0001 2025-12-15T08:00:00Z {at} orc stuck in the doorway (1 note)"),
             format!("MARK 0002 2025-12-15T08:01:01Z {at}"),
         ]
     );
