@@ -88,6 +88,7 @@ end)
 - **`dbg.log(pack, feed, level, format, ...)`** formats with `string.format`. It returns at once when nobody is subscribed, so leave your debug lines in. A bad format doesn't fail your hook: the line says what was wrong with it.
 - **`dbg.wanted(pack, feed)`** is true when anyone is subscribed. Check it before building text that costs something, such as walking a table.
 - **Choosing levels:** use `info` for decisions (what happened and why), `trace` for the numbers behind them, and `error` for what shouldn't happen.
+- **Document your lines** in a `debug.md` in your pack's folder: each feed, a sample of each line, and what every part of it means. See `war-mage/debug.md`.
 
 ## The pieces underneath
 
