@@ -24,6 +24,8 @@ mod commons_combat;
 mod commons_powers;
 #[path = "../commons/tests/walk.rs"]
 mod commons_walk;
+#[path = "../debugger/tests/core.rs"]
+mod debugger_core;
 #[path = "../help-format/tests/format.rs"]
 mod help_format;
 #[path = "../invisibility/tests/spells.rs"]

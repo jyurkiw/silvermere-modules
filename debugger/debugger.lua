@@ -1,0 +1,140 @@
+-- The debugger (silvermere-lua design/debug-plan.md, phase 2): a library other packs log
+-- through, and the operators' way to watch it.
+--
+--   local dbg = sm.require('packs.debugger.debugger')   -- pack.toml: depends = ["debugger"]
+--   dbg.register('war-mage', { feeds = { spellstrike = 'Spellstrike triggers and refusals' } })
+--   dbg.log('war-mage', 'spellstrike', 'info', 'triggered on %s for %d', m.name, dmg)
+--
+-- A line goes to every character subscribed to that pack and feed at that level or
+-- above. dbg.log returns at once when nobody is, so packs can leave their lines in.
+
+local M = {}
+
+-- levels, quietest first: a subscription at `info` gets `error` and `info` lines
+M.LEVELS = { 'error', 'info', 'trace' }
+local RANK = { error = 1, info = 2, trace = 3 }
+M.TAG = 'dbg'
+M.COLOUR = 'cyan'
+
+local packs = {}     -- pack -> { feeds = { feed -> description }, names = sorted feeds }
+local subs = {}      -- session id -> { player = p, feeds = { 'pack.feed' -> rank } }
+local listening = {} -- 'pack.feed' -> how many subscribed sessions
+
+local line_event = sm.event{ name = 'line' }
+
+local function check_name(what, s)
+  if type(s) ~= 'string' or not s:match('^[a-z][a-z0-9_-]*$') or #s > 32 then
+    error('debugger: ' .. what .. ' `' .. tostring(s) .. '`: lower-case letters, digits, _ and -', 3)
+  end
+end
+
+-- a pack's feeds: { feeds = { name = 'what it shows', ... } }. Registering again replaces.
+function M.register(pack, spec)
+  check_name('pack', pack)
+  if type(spec) ~= 'table' or type(spec.feeds) ~= 'table' then
+    error('debugger.register(pack, { feeds = { name = description } })', 2)
+  end
+  local feeds, names = {}, {}
+  for feed, desc in pairs(spec.feeds) do
+    check_name('feed', feed)
+    feeds[feed] = tostring(desc)
+    names[#names + 1] = feed
+  end
+  table.sort(names)
+  packs[pack] = { feeds = feeds, names = names }
+end
+
+-- the registered packs, sorted: { { pack = 'war-mage', feeds = { { name, description } } } }
+function M.packs()
+  local out = {}
+  for pack, p in pairs(packs) do
+    local feeds = {}
+    for _, f in ipairs(p.names) do feeds[#feeds + 1] = { name = f, description = p.feeds[f] } end
+    out[#out + 1] = { pack = pack, feeds = feeds }
+  end
+  table.sort(out, function(a, b) return a.pack < b.pack end)
+  return out
+end
+
+function M.known(pack, feed)
+  local p = packs[pack]
+  return p ~= nil and (feed == nil or p.feeds[feed] ~= nil)
+end
+
+-- whether anyone would see a line of `pack`'s `feed`: check it before building costly text
+function M.wanted(pack, feed)
+  return (listening[pack .. '.' .. feed] or 0) > 0
+end
+
+-- subscribes the character to a feed at a level (nil: info); `feed` nil means every feed
+-- of the pack. Returns the feeds it now has, or nil and why.
+function M.subscribe(p, pack, feed, level)
+  level = level or 'info'
+  if not RANK[level] then return nil, 'no level ' .. tostring(level) .. ' (error, info, trace)' end
+  local reg = packs[pack]
+  if not reg then return nil, 'no debug feeds for ' .. tostring(pack) end
+  if feed ~= nil and not reg.feeds[feed] then return nil, pack .. ' has no feed ' .. tostring(feed) end
+  local s = subs[p.id]
+  if not s then s = { player = p, feeds = {} } subs[p.id] = s end
+  local list = feed and { feed } or reg.names
+  for _, f in ipairs(list) do
+    local key = pack .. '.' .. f
+    if not s.feeds[key] then listening[key] = (listening[key] or 0) + 1 end
+    s.feeds[key] = RANK[level]
+  end
+  return list
+end
+
+-- unsubscribes the character: one feed, a pack's feeds (feed nil) or all (pack nil)
+function M.unsubscribe(p, pack, feed)
+  local s = subs[p.id]
+  if not s then return 0 end
+  local n = 0
+  for key in pairs(s.feeds) do
+    local kp, kf = key:match('^(.-)%.(.*)$')
+    if (pack == nil or kp == pack) and (feed == nil or kf == feed) then
+      s.feeds[key] = nil
+      listening[key] = listening[key] - 1
+      n = n + 1
+    end
+  end
+  if next(s.feeds) == nil then subs[p.id] = nil end
+  return n
+end
+
+-- the character's subscriptions, sorted: { { feed = 'pack.feed', level = 'info' } }
+function M.subscriptions(p)
+  local out = {}
+  local s = subs[p.id]
+  if s then
+    for key, rank in pairs(s.feeds) do out[#out + 1] = { feed = key, level = M.LEVELS[rank] } end
+  end
+  table.sort(out, function(a, b) return a.feed < b.feed end)
+  return out
+end
+
+-- delivers one finished line to one subscriber (D3 adds output modes)
+function M.deliver(p, text)
+  p:tell(text, { tag = M.TAG, colour = M.COLOUR })
+end
+
+-- a debug line: `fmt` and its arguments as string.format takes them
+function M.log(pack, feed, level, fmt, ...)
+  local key = pack .. '.' .. feed
+  if (listening[key] or 0) == 0 then return end
+  local rank = RANK[level]
+  if not rank then error('debugger.log: no level ' .. tostring(level), 2) end
+  local ok, text = pcall(string.format, tostring(fmt), ...)
+  if not ok then text = tostring(fmt) .. ' (bad format: ' .. tostring(text) .. ')' end
+  local line = key .. ' ' .. level .. ': ' .. text
+  for _, s in pairs(subs) do
+    local want = s.feeds[key]
+    if want and rank <= want then M.deliver(s.player, line) end
+  end
+  line_event(pack, feed, level, text)
+end
+
+-- a character leaving drops their live subscriptions (D2 keeps them across logins)
+sm.on('logout', function(p) M.unsubscribe(p) end)
+
+return M
