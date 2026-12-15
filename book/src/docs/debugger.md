@@ -38,7 +38,7 @@ It needs silvermere-lua's pull requests #64-#67 (pack events, tagged tells, debu
 
 - **Levels:** `error`, `info` and `trace`, from quietest to loudest. A subscription at `info` gets `error` and `info` lines. `info` is the default.
 - **Per character:** each character has their own subscriptions and mode, kept across logins. Run two characters at once to watch two feeds, or one feed from two rooms.
-- **On screen,** a line looks like `[dbg] war-mage.spellstrike info: triggered on orc for 12`, in cyan. The `[dbg] ` prefix is exact, so a client trigger can hide these lines or log them apart.
+- **On screen,** a line looks like `[dbg] war-mage.spellstrike info: triggered on orc for 12`, in cyan. The `[dbg] ` prefix is exact, so a client trigger can hide these lines or log them apart. A line longer than the game's 79 columns is split at spaces, and every piece starts with `[dbg] `. Pieces after the first are indented two spaces.
 - **In the file,** a character's lines go to `logs/debug/debugger--<name>.log`, each one starting with the UTC time.
 
 ## Markers: `#mark`

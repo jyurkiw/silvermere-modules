@@ -135,10 +135,35 @@ function M.file_name(p)
   return n
 end
 
+-- the game wraps lines at 79 columns, which would leave the rest of a long line without
+-- its `[dbg] ` tag; so a line is split at spaces into pieces that each fit with the tag,
+-- the pieces after the first indented two spaces
+M.WIDTH = 79
+function M.pieces(text)
+  local room = M.WIDTH - #M.TAG - 3
+  local out, rest = {}, text
+  while #rest > room do
+    local cut = room
+    local space = rest:sub(1, room + 1):match('^.*() ')
+    if space and space > room // 2 then cut = space - 1 end
+    out[#out + 1] = rest:sub(1, cut)
+    rest = '  ' .. rest:sub(cut + 1):gsub('^ +', '')
+  end
+  out[#out + 1] = rest
+  return out
+end
+
+-- tells a tagged line, split so every piece keeps the tag
+function M.tell(p, text, colour)
+  for _, piece in ipairs(M.pieces(text)) do
+    p:tell(piece, { tag = M.TAG, colour = colour or M.COLOUR })
+  end
+end
+
 -- delivers one finished line to one subscriber, by their mode
 function M.deliver(p, text)
   local m = modes[p.id]
-  if not m or m.screen then p:tell(text, { tag = M.TAG, colour = M.COLOUR }) end
+  if not m or m.screen then M.tell(p, text) end
   if m and m.file then sm.debug_write(M.file_name(p), text) end
 end
 

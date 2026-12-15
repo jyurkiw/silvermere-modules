@@ -52,7 +52,7 @@ function M.set(p, text)
     return list
   end)
   local l = line(mk)
-  p:tell(l, { tag = dbg.TAG, colour = 'yellow' })
+  dbg.tell(p, l, 'yellow')
   if dbg.mode(p).file then sm.debug_write(dbg.file_name(p), l) end
   return mk
 end

@@ -180,7 +180,7 @@ sm.on('cast', function(p, m, spell, c)
   c.energy_if_failed = M.cast_cost(c.blow_energy, false)
   c.then_melee = true
   -- the bonus the cast took doesn't also go on the blows after it
-  st.crit_cut = to_cast
+  st.crit_cut = to_cast > 0 and to_cast or nil
   log('spellstrike', 'info', '%s channels %s at %s: energy %d (failed %d) of a %d blow', p.name,
     s.name, tostring(m and m.name), c.energy, c.energy_if_failed, c.blow_energy)
   if wanted('spellstrike') then
