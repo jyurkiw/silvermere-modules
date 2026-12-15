@@ -4,6 +4,8 @@
 --   #debug list                     the debug-enabled packs and their feeds
 --   #debug on <pack>[.<feed>] [lvl] subscribe (level error, info or trace; info by default)
 --   #debug off <pack>[.<feed>]|all  unsubscribe
+--   #debug mode [screen|file|both]  where the lines go (screen by default); file is the
+--                                   server-side log, when the sysop has [scripts.debug] on
 --
 -- Subscriptions are kept with the character (sm.saved) and come back at login.
 
@@ -15,6 +17,32 @@ local function save(p)
   local keep = {}
   for _, s in ipairs(dbg.subscriptions(p)) do keep[s.feed] = s.level end
   sm.saved(p).subscriptions = next(keep) and keep or nil
+end
+
+local MODES = { screen = { true, false }, file = { false, true }, both = { true, true } }
+
+local function mode_name(m)
+  if m.screen and m.file then return 'both' end
+  return m.file and 'file' or 'screen'
+end
+
+local function mode(p, words)
+  local want = words[2] and words[2]:lower()
+  if want == nil then
+    p:tell('Debug lines go to: ' .. mode_name(dbg.mode(p)))
+    return
+  end
+  local m = MODES[want]
+  if not m then
+    p:tell('#debug mode screen, file or both', 'red')
+    return
+  end
+  dbg.set_mode(p, m[1], m[2])
+  sm.saved(p).mode = want ~= 'screen' and want or nil
+  p:tell('Debug lines go to: ' .. want)
+  if m[2] and not sm.debug_write(dbg.file_name(p), 'debug file opened') then
+    p:tell('Server debug files are off: the sysop turns them on with [scripts.debug].', 'yellow')
+  end
 end
 
 -- 'war-mage.spellstrike' -> 'war-mage', 'spellstrike'; 'war-mage' -> 'war-mage', nil
@@ -87,7 +115,8 @@ sm.command{
     elseif sub == 'list' then list(p)
     elseif sub == 'on' then on(p, words)
     elseif sub == 'off' then off(p, words)
-    else p:tell('#debug [show|list|on|off]') end
+    elseif sub == 'mode' then mode(p, words)
+    else p:tell('#debug [show|list|on|off|mode]') end
     return true
   end,
 }
@@ -95,6 +124,8 @@ sm.command{
 -- a character's subscriptions come back at login, for the feeds still registered
 sm.on('login', function(p)
   if not operator(p) then return end
+  local m = MODES[sm.saved(p).mode or 'screen']
+  if m then dbg.set_mode(p, m[1], m[2]) end
   local keep = sm.saved(p).subscriptions
   if type(keep) ~= 'table' then return end
   for key, level in pairs(keep) do

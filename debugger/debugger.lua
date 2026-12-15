@@ -19,6 +19,7 @@ M.COLOUR = 'cyan'
 local packs = {}     -- pack -> { feeds = { feed -> description }, names = sorted feeds }
 local subs = {}      -- session id -> { player = p, feeds = { 'pack.feed' -> rank } }
 local listening = {} -- 'pack.feed' -> how many subscribed sessions
+local modes = {}     -- session id -> { screen = bool, file = bool }; screen only by default
 
 local line_event = sm.event{ name = 'line' }
 
@@ -113,9 +114,32 @@ function M.subscriptions(p)
   return out
 end
 
--- delivers one finished line to one subscriber (D3 adds output modes)
+-- where a character's lines go: on screen (tagged tells), to their server-side file
+-- (`<data_dir>/logs/debug/debugger--<name>.log`, when the sysop has [scripts.debug] on), or both
+function M.mode(p)
+  local m = modes[p.id]
+  if not m then return { screen = true, file = false } end
+  return { screen = m.screen, file = m.file }
+end
+
+function M.set_mode(p, screen, file)
+  if not screen and not file then return nil, 'lines must go somewhere: screen, file or both' end
+  modes[p.id] = { screen = screen and true or false, file = file and true or false }
+  return true
+end
+
+-- the character's debug file name: their name, lower case, letters and digits only
+function M.file_name(p)
+  local n = tostring(p.name):lower():gsub('[^a-z0-9]', '')
+  if n == '' then n = 'session' .. tostring(p.id) end
+  return n
+end
+
+-- delivers one finished line to one subscriber, by their mode
 function M.deliver(p, text)
-  p:tell(text, { tag = M.TAG, colour = M.COLOUR })
+  local m = modes[p.id]
+  if not m or m.screen then p:tell(text, { tag = M.TAG, colour = M.COLOUR }) end
+  if m and m.file then sm.debug_write(M.file_name(p), text) end
 end
 
 -- a debug line: `fmt` and its arguments as string.format takes them
@@ -135,6 +159,9 @@ function M.log(pack, feed, level, fmt, ...)
 end
 
 -- a character leaving drops their live subscriptions (D2 keeps them across logins)
-sm.on('logout', function(p) M.unsubscribe(p) end)
+sm.on('logout', function(p)
+  M.unsubscribe(p)
+  modes[p.id] = nil
+end)
 
 return M

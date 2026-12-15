@@ -28,6 +28,8 @@ mod commons_walk;
 mod debugger_commands;
 #[path = "../debugger/tests/core.rs"]
 mod debugger_core;
+#[path = "../debugger/tests/modes.rs"]
+mod debugger_modes;
 #[path = "../help-format/tests/format.rs"]
 mod help_format;
 #[path = "../invisibility/tests/spells.rs"]
