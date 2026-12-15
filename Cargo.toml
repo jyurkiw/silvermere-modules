@@ -12,11 +12,11 @@ publish = false
 # checkout instead, see README "Testing".
 [dev-dependencies]
 # the rng_guard feature for the RNG_guard pack (the server binary builds it in by default)
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/kai-room-combat", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/kai-room-combat" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/kai-room-combat" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/kai-room-combat" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "engine/kai-room-combat" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
 
 [lib]
 path = "tests/lib.rs"
