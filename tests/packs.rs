@@ -10,6 +10,8 @@ mod support;
 use silvermere_testkit::fixtures::casting;
 use silvermere_testkit::fixtures::combat as combat_flow;
 
+#[path = "../armsman/tests/debug.rs"]
+mod armsman_debug;
 #[path = "../armsman/tests/engine.rs"]
 mod armsman_engine;
 #[path = "../armsman/tests/help.rs"]

@@ -9,6 +9,27 @@ local H = sm.require('packs.help-format.help_format')
 
 local M = {}
 
+-- debug feeds, when the debugger pack is installed (armsman/debug.md says what each line
+-- means); without it these calls do nothing
+local dbg
+do
+  local ok, d = pcall(sm.require, 'packs.debugger.debugger')
+  if ok and type(d) == 'table' then dbg = d end
+end
+if dbg then
+  dbg.register('armsman', { feeds = {
+    tactic = 'tactic changes, refusals and gear fall-backs',
+    maneuver = 'maneuvers used or refused, charges and cooldowns',
+    combat = 'blow numbers each tactic changes; knockdowns, counters, Strike and Sweep',
+    threat = 'monster target choices: Threatening and Stomp',
+    throw = 'THROW: the weapon chosen, Mjolnir, the Gavel and its burn',
+  } })
+end
+local function log(feed, level, fmt, ...)
+  if dbg then dbg.log('armsman', feed, level, fmt, ...) end
+end
+local function wanted(feed) return dbg ~= nil and dbg.wanted('armsman', feed) end
+
 sm.define.class{
   id = 'armsman', number = 21, name = 'Armsman',
   hp = '6-10', exp = 130, magic = 'None', fighting = 4,
@@ -261,6 +282,17 @@ local function tick(p)
   st.stomp = nil
   st.countered = nil
   st.knocked = nil
+  if wanted('maneuver') then
+    local parts = {}
+    for _, which in ipairs({ 'strike', 'kick', 'stomp', 'throw', 'sweep' }) do
+      local s = st.cd[which]
+      if s and (s[1] > 0 or s[2] > 0) then parts[#parts + 1] = which .. ' ' .. s[1] .. '/' .. s[2] end
+    end
+    if #parts > 0 or st.general > 0 or st.tactic_wait > 0 then
+      log('maneuver', 'trace', '%s after the round: %s; general %d, tactic wait %d', p.name,
+        #parts > 0 and table.concat(parts, ', ') or 'all charges ready', st.general, st.tactic_wait)
+    end
+  end
 end
 
 -- monsters a Kick put off balance: monster id -> rounds left
@@ -314,22 +346,34 @@ sm.command{
     end
     local t = M.find_tactic(rest)
     if t == nil then p:tell('There is no such tactic.') return true end
-    if p.level < t.level then p:tell('You have not learned that tactic.') return true end
+    if p.level < t.level then
+      log('tactic', 'info', '%s refused %s: level %d < %d', p.name, t.name, p.level, t.level)
+      p:tell('You have not learned that tactic.')
+      return true
+    end
     if t.name == now then p:tell('You are already fighting ' .. now .. '.') return true end
     local st = state(p)
     if M.locked(p) then
+      log('tactic', 'info', '%s refused %s: a second maneuver charge is recovering', p.name, t.name)
       p:tell('You can\'t change tactics until your maneuvers recover.')
       return true
     end
     if st.tactic_wait > 0 then
+      log('tactic', 'info', '%s refused %s: %d rounds of the change wait left', p.name, t.name,
+        st.tactic_wait)
       p:tell('You can\'t change tactics for ' .. st.tactic_wait .. ' more rounds.')
       return true
     end
     local why = shield_problem(t, p)
-    if why then p:tell(why) return true end
+    if why then
+      log('tactic', 'info', '%s refused %s: shield rule (%s)', p.name, t.name, t.shield)
+      p:tell(why)
+      return true
+    end
     sm.saved(p).tactic = t.name
     st.tactic_wait = M.CHANGE_ROUNDS
     apply_mods(p)
+    log('tactic', 'info', '%s: %s -> %s, no change for %d rounds', p.name, now, t.name, M.CHANGE_ROUNDS)
     p:tell('You take up ' .. t.name .. ' Tactics.')
     p:say_room(p.name .. ' shifts into a ' .. t.name:lower() .. ' stance.')
     return true
@@ -392,6 +436,8 @@ sm.on('equip_changed', function(p)
   if t and shield_problem(t, p) then
     sm.saved(p).tactic = 'Balanced'
     apply_mods(p)
+    log('tactic', 'info', '%s: %s -> Balanced, the gear broke its shield rule (%s)', p.name,
+      t.name, t.shield)
     p:tell('Your gear no longer suits ' .. t.name .. ' Tactics; you fall back to Balanced.')
   end
 end)
@@ -457,12 +503,26 @@ local function against(p, a, d)
   end
 end
 
+local function numbers(a, d)
+  return string.format('energy %d dmg %d-%d crit %d hit%+d | dv %d dr %d', a.energy, a.mindmg,
+    a.maxdmg, a.crit, a.hit_pct, d.dv, d.dr)
+end
+
 sm.on('fighter', function(att, def, a, d, mv)
+  local show = wanted('combat') and (is_armsman(att) or is_armsman(def))
+  local before = show and numbers(a, d)
   if is_armsman(att) then own_blow(att, a, d) end
   if is_armsman(def) then against(def, a, d) end
   -- a monster a Kick put off balance
   if att.class == nil and att.number ~= nil and kicked[att.id] then
     a.hit_pct = a.hit_pct - 20
+    log('combat', 'trace', '%s is off balance: hit -20', tostring(att.name))
+  end
+  if show then
+    local who = is_armsman(att) and att or def
+    log('combat', 'trace', '%s %s %s -> %s (%s): %s => %s', tostring(att.name), mv,
+      tostring(def.name), M.tactic(who), is_armsman(att) and 'own blow' or 'against',
+      before, numbers(a, d))
   end
 end)
 
@@ -474,8 +534,12 @@ sm.on('blow', function(att, def, b, mv)
       local sh = shield_of(att)
       if sh then
         st.knocked = true
-        if math.random(1, 100) <= 10 * sh.dr + sh.ac then
+        local roll, need = math.random(1, 100), 10 * sh.dr + sh.ac
+        log('combat', 'trace', '%s Aggressive shield roll %d vs %d (10 x dr %d + ac %d)',
+          att.name, roll, need, sh.dr, sh.ac)
+        if roll <= need then
           def:knock_down(1)
+          log('combat', 'info', '%s bowls %s over', att.name, tostring(def.name))
           att:tell('You bowl ' .. def.name .. ' over!')
         end
       end
@@ -486,6 +550,8 @@ sm.on('blow', function(att, def, b, mv)
     if not st.countered and (b.outcome == 'hit' or b.outcome == 'nodamage')
         and att.class == nil and math.random(1, 100) <= 25 then
       st.countered = true
+      log('combat', 'info', '%s counters %s (25%%): hit -10, crit +%d', def.name,
+        tostring(att.name), def.level)
       def:counter{ target = att, hit_pct = -10, crit_add = def.level }
     end
   end
@@ -516,8 +582,17 @@ end
 sm.on('monster_choice', function(m, p)
   if not is_armsman(p) then return 0 end
   local draw = 0
-  if M.tactic(p) == 'Threatening' and M.threatened(p) then draw = CERTAIN end
+  local threatening = M.tactic(p) == 'Threatening'
+  local took = threatening and M.threatened(p)
+  if took then draw = CERTAIN end
   if state(p).stomp then draw = draw + STOMP_DRAW end
+  if wanted('threat') and (threatening or draw > 0) then
+    log('threat', 'trace', '%s choosing among %d players: %s%s, draw %d', tostring(m.name),
+      #sm.room.players(p.map, p.room), p.name,
+      threatening and (took and ' Threatening took it' or ' Threatening missed') or '',
+      draw)
+  end
+  if took then log('threat', 'info', '%s turns on %s (Threatening)', tostring(m.name), p.name) end
   return draw
 end)
 
@@ -530,16 +605,21 @@ local function maneuver(word, fn)
     run = function(p, words, rest)
       local m = M.MANEUVERS[word]
       if p.level < m.level then
+        log('maneuver', 'info', '%s refused %s: level %d < %d', p.name, word, p.level, m.level)
         p:tell('You have not learned to ' .. word .. ' yet.')
         return true
       end
       local st = state(p)
       if st.general > 0 then
+        log('maneuver', 'info', '%s refused %s: general cooldown, %d rounds left', p.name, word,
+          st.general)
         p:tell('You can\'t maneuver again for ' .. rounds_word(st.general) .. '.')
         return true
       end
       local slot, left = M.take_charge(p, word)
       if not slot then
+        log('maneuver', 'info', '%s refused %s: no charge ready, %d rounds to the next', p.name,
+          word, left)
         p:tell('You can\'t ' .. word .. ' for ' .. left .. ' more rounds.')
         return true
       end
@@ -547,6 +627,7 @@ local function maneuver(word, fn)
       if res == false then
         -- nothing happened: the charge comes back
         st.cd[word][slot] = 0
+        log('maneuver', 'info', '%s %s: nothing done, charge %d given back', p.name, word, slot)
         return true
       end
       if type(res) == 'number' then
@@ -556,6 +637,10 @@ local function maneuver(word, fn)
       -- the general cooldown: no maneuver, and no change of tactics, for a while
       st.general = M.GENERAL
       st.tactic_wait = math.max(st.tactic_wait, M.GENERAL)
+      local charges = (M.tactic(p) == m.double) and 2 or 1
+      log('maneuver', 'info', '%s %s: charge %d of %d, recovers in %d rounds (+%d), general %d',
+        p.name, word, slot, charges, st.cd[word][slot], type(res) == 'number' and res or 0,
+        M.GENERAL)
       return true
     end,
   }
@@ -578,6 +663,7 @@ maneuver('kick', function(p)
   local m = foe(p)
   if not m then p:tell('You aren\'t fighting anything to kick.') return false end
   kicked[m.id] = 1
+  log('maneuver', 'info', '%s kicks %s: its hit chance -20 for 1 round', p.name, m.name)
   p:tell('You kick ' .. m.name .. ', knocking it off balance!')
   p:say_room(p.name .. ' kicks ' .. m.name .. ' off balance!')
 end)
@@ -596,7 +682,8 @@ function M.best_throw(p)
       local it = sm.item(n)
       if it:has_tag('thrown') and not (it:has_tag('mjolnir') or it:has_tag('gavel')) then
         local dmg = (it.mindmg or 0) + (it.maxdmg or 0)
-        if best == nil or dmg > best_dmg then best, best_dmg = n, dmg end
+        log('throw', 'trace', '%s could throw %s (item %d): min+max %d', p.name, tostring(it.name), n, dmg)
+      if best == nil or dmg > best_dmg then best, best_dmg = n, dmg end
       end
     end
   end
@@ -655,7 +742,10 @@ function M.throw_gavel(p, m, w)
   if landed(p:extra_blow{ target = m, weapon = w, damage_pct = -100 }) then
     local dealt = m:damage{ amount = roll(it, 100), element = 'fire', by = p }
     p:tell('It strikes for ' .. dealt .. ' damage, and ' .. name .. ' bursts into flame!')
-    if m.name ~= nil then M.burns[m.id] = { left = M.BURN_ROUNDS, by = p.id } end
+    if m.name ~= nil then
+      M.burns[m.id] = { left = M.BURN_ROUNDS, by = p.id }
+      log('throw', 'info', '%s burns for %d rounds', name, M.BURN_ROUNDS)
+    end
   else
     p:tell('It misses.')
   end
@@ -670,7 +760,8 @@ sm.on('round_tick', function()
     else
       local by = sm.player(b.by)
       if by.name == nil then by = nil end
-      m:damage{ amount = math.random(15, 25), element = 'fire', by = by }
+      local dealt = m:damage{ amount = math.random(15, 25), element = 'fire', by = by }
+      log('throw', 'trace', '%s burns for %s, %d rounds left', tostring(m.name), tostring(dealt), b.left - 1)
       b.left = b.left - 1
       if b.left <= 0 then M.burns[id] = nil end
     end
@@ -683,12 +774,22 @@ maneuver('throw', function(p, rest)
   local w
   if rest ~= nil and rest ~= '' then
     w = M.named_throw(p, rest)
-    if w == nil then p:tell('You have no ' .. rest .. ' to throw.') return false end
+    if w == nil then
+      log('throw', 'info', '%s: no thrown weapon named %s', p.name, rest)
+      p:tell('You have no ' .. rest .. ' to throw.')
+      return false
+    end
   else
     w = M.best_throw(p)
-    if w == nil then p:tell('You have nothing to throw.') return false end
+    if w == nil then
+      log('throw', 'info', '%s: nothing tagged thrown in the pack', p.name)
+      p:tell('You have nothing to throw.')
+      return false
+    end
   end
   local it = sm.item(w)
+  log('throw', 'info', '%s throws %s (item %d, %d-%d) at %s', p.name, tostring(it.name), w,
+    it.mindmg or 0, it.maxdmg or 0, tostring(m.name))
   if it:has_tag('mjolnir') then return M.throw_mjolnir(p, m, w) end
   if it:has_tag('gavel') then return M.throw_gavel(p, m, w) end
   local name, foe_name = it.name, m.name
@@ -742,10 +843,14 @@ local function strike_round(p, m, st)
                           damage_pct = -100 }
   p:say_room(p.name .. ' puts everything into one crushing strike at ' .. name .. '!')
   if b ~= nil and landed(b) then
-    local dealt = m:damage{ amount = M.strike_damage(r, blows), armour = true, by = p }
+    local amount = M.strike_damage(r, blows)
+    local dealt = m:damage{ amount = amount, armour = true, by = p }
+    log('combat', 'info', '%s Strike on %s: %d blows traded, %d rolled, %s dealt', p.name, name,
+      blows, amount, tostring(dealt))
     p:tell('Your strike lands with crushing force on ' .. name .. ' for ' .. dealt
       .. ' damage!')
   else
+    log('combat', 'info', '%s Strike on %s misses (%d blows traded)', p.name, name, blows)
     p:tell('Your strike misses ' .. name .. '.')
   end
   -- the strike was the round
@@ -761,6 +866,7 @@ sm.on('swing', function(p, m, n)
     return
   end
   st.sweep = nil
+  log('combat', 'info', '%s Sweep at %d foes', p.name, #p:monsters_here())
   p:tell('You sweep your weapon through your foes!')
   p:say_room(p.name .. ' sweeps ' .. p.his .. ' weapon through ' .. p.his .. ' foes!')
   for _, foe_m in ipairs(p:monsters_here()) do
