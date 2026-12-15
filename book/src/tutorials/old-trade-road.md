@@ -144,7 +144,7 @@ sm.define.room{ id = 'encampment_gate', map = M.MAP, name = 'Royal Military Enca
 ```
 
 - **From a hook:** for spawns the fields can't describe, such as "at least one engineer", use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how.
-- **Your own monsters:** `SENTRY` above is a monster number. Making a monster of your own in Lua (`sm.define.monster`) is the next piece of silvermere-lua's work. When it lands, this section shows how to make one and give it to a room. Until then, a room can spawn the game's own monsters by number.
+- **Your own monsters:** `SENTRY` above is a monster number: a stock one, or one your pack makes with `sm.define.monster` (`sm.id.monster('sentry')`). [Monsters from scratch](monsters.md) shows how to make one, and how a room's `mongroup`, `minlevel` and `maxlevel` choose it.
 
 ## 9. The tests
 
