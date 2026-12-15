@@ -54,6 +54,14 @@ fn world() -> World {
         w.rooms
             .insert(RoomKey::new(1, n), blank::clear_room(RoomKey::new(1, n)));
     }
+    // the monsters the pack's rooms name (the lair's wild dog): kinds of the fixture's
+    // first monster, renumbered
+    let kind = w.monsters.values().next().unwrap().clone();
+    for n in [50] {
+        let mut k = kind.clone();
+        k.number = silvermere_types::ids::MonsterNo(n);
+        w.monsters.insert(k.number, k);
+    }
     for n in [47, 46, 48, 449] {
         let mut st = state.clone();
         st.monsters = Default::default();
