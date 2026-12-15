@@ -177,12 +177,14 @@ cash = { copper = 40, silver = 6 },
 ## 5. How it looks
 
 ```lua
-desc = 'A wiry orc in a patched leather jerkin. Its eyes never leave your purse, '
-    .. 'and its hand never leaves its dagger.',
+desc = [[A wiry orc in a patched leather jerkin. Its eyes never leave your purse,
+  and its hand never leaves its dagger.]],
 gender = 'it', alignment = 'chaotic evil',
 ```
 
-- **`desc`** is one paragraph, as a room's is. It's broken into lines of up to 70 characters, and a monster has 4 lines. Don't indent it. LOOK joins the lines up again and wraps them to the player's screen. A list of lines is kept exactly as written.
+- **`desc`** is one paragraph, as a room's is. It's broken into lines of up to 70 characters, and a monster has 4 lines. LOOK joins the lines up again and wraps them to the player's screen.
+  - **Write it as a Lua long string**, `[[ ... ]]`, as here. Its line breaks and the indent after them count as single spaces, so the script's lines needn't match the monster's. Don't build it from pieces with `..`: Lua joins those with nothing between them ("purse,and").
+  - **A list of lines**, `desc = { 'A wiry orc', 'with a dagger.' }`, is kept as written, one entry a line. The game puts a space between lines when it joins them, so don't end them with one.
 - **`gender`:** `It`, `He` or `She`, in any case.
 - **`alignment`:** `Good`, `Evil`, `Chaotic Evil`, `Neutral`, `Lawful Good`, `Neutral Evil` or `Lawful Evil`. Two things depend on it:
   - **Following.** A `Neutral`, `Good` or `Lawful Good` monster always follows a player who attacks it. Any other follows only by its `followpct`.
@@ -417,8 +419,8 @@ sm.define.text{ id = 'thief_talk', link = sm.id.text('thief_greeting'),
 M.THIEF = sm.id.monster('orc_thief')
 
 sm.define.monster{ id = 'orc_thief', name = 'orc thief',
-  desc = 'A wiry orc in a patched leather jerkin. Its eyes never leave your purse, '
-      .. 'and its hand never leaves its dagger.',
+  desc = [[A wiry orc in a patched leather jerkin. Its eyes never leave your purse,
+    and its hand never leaves its dagger.]],
   gender = 'it', alignment = 'chaotic evil',
   level = 4, exp = 30, maxhp = 38, hpregen = 2,
   energy = 1000, ac = 12, dr = 2, bsdefense = 10,
