@@ -1,6 +1,6 @@
 # Packs
 
-A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack sits in a folder for its kind: `abilities`, `classes`, `items`, `monsters`, `quests`, `races`, `systems`, `tools` or `zones` (the [README](https://github.com/jyurkiw/silvermere-modules#layout) says which goes where). Pack names use underscores.
+A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack sits in a folder for its kind: `abilities`, `classes`, `items`, `monsters`, `quests`, `races`, `systems`, `tools` or `zones` (the [README](https://github.com/jyurkiw/silvermere-modules#layout) says which goes where). A pack may sit deeper in its kind's folder, as the spells do (`abilities/spells/invisibility`), but never inside another pack. Pack names use underscores.
 
 ```text
 classes/warden/
@@ -22,6 +22,7 @@ requires = ">=1"                # the script API versions it works with
 depends = [                     # other packs it needs, and where to get them
   { name = "pets", source = "jyurkiw/silvermere-modules:systems/pets" },
 ]
+origin = "github.com/jyurkiw/silvermere-modules"   # the repository that publishes it
 
 [settings]                      # the pack's own numbers, any TOML
 rest_multiplier = 3
@@ -31,9 +32,21 @@ base_pct = 50
 
 - **`requires`** must include the server's script API version (1). `">=1, <3"` gives a range.
 - **`depends`** names packs that must be installed too, and `scripts install` brings them along. It looks for each one beside the pack first (in the same folder of the repository), then at the entry's `source`. A plain name (`depends = ["pets"]`) finds only a pack beside it, so give a `source` for any pack in another folder, as the Warden does for `pets`.
+- **`origin`** names the repository that publishes the pack: `host/path`, with no `https://` and no `.git`. Every pack here has `origin = "github.com/jyurkiw/silvermere-modules"`. A pack published elsewhere names its own home (`bitbucket.org/them/their-mods`), and a copy or fork keeps the original's. The server only records it for now; it's meant to tell apart two authors' packs with the same name (silvermere-lua's [design/pack-namespaces.md](https://github.com/jyurkiw/silvermere-lua/blob/main/design/pack-namespaces.md)).
 - **`[settings]`** is the pack's own configuration. A script reads it with `sm.settings()`, which returns a fresh Lua table each call. A sysop tunes a pack by editing these numbers, without touching its scripts. The change takes a restart.
 
-The server checks every manifest before any script runs. A missing `pack.toml`, a `name` that isn't the folder, an unmet `requires` or a missing dependency stops the start and names the pack.
+The server checks every manifest before any script runs. A missing `pack.toml`, a `name` that isn't the folder, an unmet `requires`, a missing dependency or a field the server doesn't know stops the start and names the pack.
+
+## Which servers can run these packs
+
+A server refuses a `pack.toml` field it doesn't know, so a new manifest field needs a server that knows it, and `requires` (the script API version) doesn't cover that. Check this list before adding a field:
+
+| A pack that uses... | needs silvermere |
+|---|---|
+| `requires = ">=1"`: script API 1 | any release with packs |
+| `origin` | the release after 1.2.0. 1.2.0 and earlier refuse it: `unknown field origin` |
+
+Finding packs with `silvermere scripts search`, and packs deeper in a kind's folder, also need the release after 1.2.0.
 
 ## Names belong to their pack
 
