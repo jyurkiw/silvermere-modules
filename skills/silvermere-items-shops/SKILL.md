@@ -5,6 +5,10 @@ description: Add or change Silvermere items and shops in a Lua pack — sm.defin
 
 # Items and shops
 
+A pack that is mainly items and the shops that sell them goes in `items/`
+(`items/armsman_weapons`). Items a class or an ability needs can stay in that pack, as the
+Kensei's swords do.
+
 Read first: `book/src/tutorials/armsman-weapons.md` (the whole pattern) and
 `book/src/tutorials/weapon-enchants.md` (a spell's scroll and where it's sold). The fields
 each definition takes are in silvermere-lua's `docs/scripting.md#definitions`.
@@ -30,7 +34,7 @@ sm.define.item{
 - `tags` are labels for scripts (`sm.item(n):has_tag('thrown')`). Use a tag, not a list of
   item numbers, when another pack must recognise the items.
 - **Many alike items:** one function from short fields to `sm.define.item`
-  (`throwing{...}` in armsman-weapons), so each item is one line.
+  (`throwing{...}` in armsman_weapons), so each item is one line.
 
 ## Changing a stock item
 
@@ -70,5 +74,5 @@ sm.define.shop{ change = 5, items = { sm.id.item('kodachi'), sm.id.item('tanto')
 ## Tests
 
 Load the pack's definitions and check each item's fields, abilities and tags, and each shop's
-new stock (`armsman-weapons/tests/definitions.rs`). Test worlds need stand-ins for every stock
+new stock (`items/armsman_weapons/tests/definitions.rs`). Test worlds need stand-ins for every stock
 record the pack copies or changes: `like = 75` needs an item 75 in the fixture.

@@ -6,16 +6,17 @@ description: Test a silvermere-modules pack — Rust tests that run the pack's L
 # Testing a pack
 
 Read first: `book/src/docs/testing.md`. Look at a pack whose shape matches yours:
-`war-mage/tests/` (definitions + engine), `armsman/tests/engine.rs` (combat),
-`armsman-weapons/tests/definitions.rs` (items), `old-trade-road/tests/road.rs` (rooms),
-`newhaven-arena/tests/arena.rs` (room hooks), `sysop-tools/tests/room.rs` (a command).
+`classes/war_mage/tests/` (definitions + engine), `classes/armsman/tests/engine.rs` (combat),
+`items/armsman_weapons/tests/definitions.rs` (items), `zones/old_trade_road/tests/road.rs` (rooms),
+`zones/newhaven_arena/tests/arena.rs` (room hooks), `tools/room_command/tests/room.rs` (a command).
 
 ## Layout
 
-- Tests live in `<pack>/tests/*.rs`. Each file is added to `tests/packs.rs`:
+- Tests live in `<folder>/<pack>/tests/*.rs` (`classes/kensei/tests/`). Each file is added to
+  `tests/packs.rs`, with its path from the repository's top:
 
   ```rust
-  #[path = "../kensei/tests/engine.rs"]
+  #[path = "../classes/kensei/tests/engine.rs"]
   mod kensei_engine;
   ```
 

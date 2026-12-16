@@ -1,6 +1,6 @@
 # Rooms that run on hooks: the Newhaven arena
 
-The `newhaven-arena` pack rebuilds the stock game's two arena rooms from room hooks:
+The `newhaven_arena` pack rebuilds the stock game's two arena rooms from room hooks:
 - a level cap on who walks in;
 - spawns while players outnumber the monsters.
 
@@ -12,7 +12,7 @@ You'll use:
 - `sm.room.on` with a filter, for `before_enter`, `after_enter` and `tick`
 - `sm.room.players`, `sm.room.monsters`, `sm.room.spawn` and `sm.room.move`
 
-The script is [`newhaven-arena/newhaven_arena.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/newhaven-arena/newhaven_arena.lua). It needs silvermere-lua's room hooks (its pull requests #31 and #32).
+The script is [`zones/newhaven_arena/newhaven_arena.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/newhaven_arena/newhaven_arena.lua). It needs silvermere-lua's room hooks (its pull requests #31 and #32).
 
 ## 1. The rooms
 
@@ -92,7 +92,7 @@ end)
 
 ## 6. The tests
 
-The tests are in [`newhaven-arena/tests/arena.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/newhaven-arena/tests/arena.rs). They build the two arena rooms as the stock game has them, with a hall between them, and put the rat and the kobold in group 6.
+The tests are in [`zones/newhaven_arena/tests/arena.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/newhaven_arena/tests/arena.rs). They build the two arena rooms as the stock game has them, with a hall between them, and put the rat and the kobold in group 6.
 
 - **Walking:** they walk players in with `move_user`.
 - **Teleports:** they move players directly with `set_user_location`.

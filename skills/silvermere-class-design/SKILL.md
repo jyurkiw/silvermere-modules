@@ -11,11 +11,11 @@ without asking again.
 
 ## Where it goes
 
-- A new pack folder named for the class in kebab-case: `kensei/design/kensei.md`,
-  `war-mage/design/war-mage.md`. No `pack.toml` or Lua until the build starts.
-- Look at the docs beside it for the house style: `armsman/design/Armsman.md` (the user's
-  own first-draft style), `warden/design/warden.md`, `war-mage/design/war-mage.md`, and the
-  newest ones, `kensei/` and `sohei/`.
+- A new pack folder under `classes/`, named for the class with underscores: `classes/kensei/design/kensei.md`,
+  `classes/war_mage/design/war_mage.md`. No `pack.toml` or Lua until the build starts.
+- Look at the docs beside it for the house style: `classes/armsman/design/Armsman.md` (the user's
+  own first-draft style), `classes/warden/design/warden.md`, `classes/war_mage/design/war_mage.md`, and the
+  newest ones, `classes/kensei/` and `classes/sohei/`.
 
 ## What a doc holds
 

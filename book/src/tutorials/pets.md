@@ -12,7 +12,7 @@ You'll use:
 - `m:set_bonus` and `m:set_display_name`
 - commands that hand the line on when it isn't theirs
 
-The pack is two scripts: [`pets.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/pets/pets.lua), the pet itself, and [`commands.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/pets/commands.lua), the players' commands.
+The pack is two scripts: [`pets.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/pets/pets.lua), the pet itself, and [`commands.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/pets/commands.lua), the players' commands.
 
 ## 1. A pack for other packs
 
@@ -249,7 +249,7 @@ A sysop can add a kind's lines without touching the script.
 
 ## 8. Testing it
 
-The tests are in [`pets/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/pets/tests):
+The tests are in [`systems/pets/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/systems/pets/tests):
 
 - **`core.rs`**: levels from experience, adopting and the bonus, bad settings, one pet at a time, logoff and login, and a pet dying or outliving its owner.
 - **`fighting.rs`**: what a pet attacks, and its kills counting on its record.

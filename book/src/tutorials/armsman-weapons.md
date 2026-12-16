@@ -1,6 +1,6 @@
-# Items, shops and a treasure chest: armsman-weapons
+# Items, shops and a treasure chest: armsman_weapons
 
-`armsman-weapons` adds items and puts them in the world: throwing weapons in the shops, three named weapons, and a rare drop from the stock treasure chests. It has no hooks of its own beyond two text clauses. It's mostly definitions.
+`armsman_weapons` adds items and puts them in the world: throwing weapons in the shops, three named weapons, and a rare drop from the stock treasure chests. It has no hooks of its own beyond two text clauses. It's mostly definitions.
 
 You'll use:
 
@@ -10,7 +10,7 @@ You'll use:
 - `sm.clause`: Lua called from a text block
 - `p:give` and limited items
 
-The script is [`armsman-weapons/armsman_weapons.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/armsman-weapons/armsman_weapons.lua).
+The script is [`items/armsman_weapons/armsman_weapons.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/armsman_weapons.lua).
 
 ## 1. A new item from a stock one
 
@@ -139,7 +139,7 @@ end)
 
 ## 7. Testing it
 
-[`armsman-weapons/tests/definitions.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/armsman-weapons/tests/definitions.rs) loads the script and checks what it defines:
+[`items/armsman_weapons/tests/definitions.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/tests/definitions.rs) loads the script and checks what it defines:
 
 - each item's fields, abilities and tags;
 - the shops' new stock;

@@ -5,6 +5,9 @@ description: Build Silvermere rooms and zones in a Lua pack — new maps (sm.id.
 
 # Rooms and zones
 
+A pack whose main thing is rooms or maps goes in `zones/` (`zones/old_trade_road`). A room that
+belongs to another pack's feature, such as a class's shop, stays in that pack.
+
 Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) and
 `book/src/tutorials/newhaven-arena.md` (room hooks). Reference: silvermere-lua's
 `docs/scripting.md#new-rooms-and-maps` and `#room-hooks`.
@@ -58,6 +61,6 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
 
 Build the stock rooms the pack touches as blank rooms (no stock text), with the neighbours
 the exits need. Then check names, exits both ways and that a player can walk the route and is
-shown the description (`old-trade-road/tests/road.rs`). For hooks, walk players in
+shown the description (`zones/old_trade_road/tests/road.rs`). For hooks, walk players in
 (`move_user`), teleport them (`set_user_location`), run `rooms::run_queued` and tick with
-`rooms::tick` (`newhaven-arena/tests/arena.rs`).
+`rooms::tick` (`zones/newhaven_arena/tests/arena.rs`).

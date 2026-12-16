@@ -1,6 +1,6 @@
 # New rooms and a new map: the Old Trade Road
 
-The `old-trade-road` pack builds a new zone west of the city. So far it does two things:
+The `old_trade_road` pack builds a new zone west of the city. So far it does two things:
 - it turns a stock room, the Intersection of Westwall St. & Crown St. (1/47), into the city's Western Gate;
 - it opens a new map west of the gate, where the Old Trade Road starts.
 
@@ -14,7 +14,7 @@ You'll use:
 - `exits`, and `desc` given as one paragraph
 - the room fields that spawn monsters, and `sm.room.spawn`
 
-The script is [`old-trade-road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/old-trade-road/old_trade_road.lua), and the plan for the whole zone is [`old-trade-road/design/old-trade-road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/old-trade-road/design/old-trade-road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
+The script is [`zones/old_trade_road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/old_trade_road.lua), and the plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
 
 ## 1. Draw the map first
 
@@ -36,7 +36,7 @@ M.MAP = sm.id.map('old_trade_road')
 ```
 
 - **The first time** the pack is installed, `sm.id.map` gives the name the lowest map number that nothing uses. The game's own maps are 1-17, so on a stock world that's 18.
-- **After that,** the number is kept in `scripts/ids.lock`, as `map old-trade-road:old_trade_road = 18`. Another pack installed later gets 19, and this map stays 18.
+- **After that,** the number is kept in `scripts/ids.lock`, as `map old_trade_road:old_trade_road = 18`. Another pack installed later gets 19, and this map stays 18.
 - **Reading without taking:** `sm.map.next()` tells you which number the next new map would get, and `sm.map.exists(18)` whether the world has a map. Neither takes a number.
 
 ## 3. Changing a stock room: an overlay
@@ -80,7 +80,7 @@ sm.define.room{ id = 'trade_road_1', map = M.MAP, name = 'The Old Trade Road',
 ```
 
 - **`id` and `map` make a new room.** The room starts empty: no exits, no monsters and no spawning, except what its definition gives.
-- **Its number** is kept in the lock as `room old-trade-road:trade_road_1 = 18/1`. On a new map the rooms count from 1. On one of the world's maps, a new room goes after the highest room already there.
+- **Its number** is kept in the lock as `room old_trade_road:trade_road_1 = 18/1`. On a new map the rooms count from 1. On one of the world's maps, a new room goes after the highest room already there.
 - **Order doesn't matter:** each room's number is given as its definition loads, and the lock keeps it from then on. Adding a room later never moves the others.
 - **Commit `ids.lock`** with the pack, as for every other record.
 - **`sm.map.next_room(map)`** tells you which number the next new room on a map would get.
@@ -151,7 +151,7 @@ sm.define.room{ id = 'encampment_gate', map = M.MAP, name = 'Royal Military Enca
 
 ## 9. The tests
 
-The tests are in [`old-trade-road/tests/road.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/old-trade-road/tests/road.rs). They build room 1/47 and its three neighbours as blank rooms, so they need none of the game's files. Then they check:
+The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/tests/road.rs). They build room 1/47 and its three neighbours as blank rooms, so they need none of the game's files. Then they check:
 - the gate's name and description, and that its stock exits are kept;
 - that the road is on map 18, with Map Change exits both ways;
 - that a player walks out of the gate and back, and is shown the description indented and wrapped.

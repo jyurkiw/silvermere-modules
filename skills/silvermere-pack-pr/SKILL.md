@@ -11,8 +11,16 @@ its tests and a mutation check.
 ## Branch
 
 Off `main`, named `<pack>/<topic>` or `<pack>/NN-<topic>` for a numbered series:
-`armsman/stomp-draw`, `armsman/longer-cooldowns`, `zone/01-old-trade-road`,
+`armsman/stomp-draw`, `armsman/longer-cooldowns`, `zone/01-old_trade_road`,
 `sysop/room-command`. Never bare `git stash` to switch: commit, or stash with a name and say so.
+
+## Where a new pack goes
+
+In one of `abilities/`, `classes/`, `items/`, `monsters/`, `quests/`, `systems/`, `tools/` or
+`zones/`, by what it's mainly for (the README's Layout section has the rule and examples). The
+folder's name is the pack's `name`, with underscores (`war_mage`). Every `depends` entry gives
+its `source` (`jyurkiw/silvermere-modules:<folder>/<pack>`): a plain name is only found beside
+the pack, in the same folder.
 
 ## Before committing
 
@@ -20,7 +28,8 @@ Off `main`, named `<pack>/<topic>` or `<pack>/NN-<topic>` for a numbered series:
    0.2.0 to 0.3.0; a fix is a patch).
 2. **Docs that go with it:**
    - The pack's `design/*.md` where the build changed a decision.
-   - The README table row: what the pack adds, and what it needs (other packs, silvermere-lua PRs).
+   - The README: the pack's row in its folder's table (what it adds, and what it needs: other
+     packs, silvermere-lua PRs), and for a new pack its `scripts install` line under Installing.
    - `book/src/`: the pack's tutorial if it changes what the tutorial shows, `docs/hooks.md`
      "Used by" for a hook newly used, and a new tutorial for a new kind of pack (add it to
      `SUMMARY.md`).

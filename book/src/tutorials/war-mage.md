@@ -1,6 +1,6 @@
 # A class: the War Mage
 
-The War Mage is a Battle-Mage who holds a weapon and drives a spell through it, instead of keeping a hand free to throw it. This tutorial builds the `war-mage` pack: a new class, a help topic, a gear rule, and **Spellstrike**, a change to the auto-combat round.
+The War Mage is a Battle-Mage who holds a weapon and drives a spell through it, instead of keeping a hand free to throw it. This tutorial builds the `war_mage` pack: a new class, a help topic, a gear rule, and **Spellstrike**, a change to the auto-combat round.
 
 You'll use:
 
@@ -10,19 +10,21 @@ You'll use:
 - `sm.session`, `round_tick` and `fighter`: state that lasts one round
 - `sm.command`: watching a command without taking it over
 
-The whole pack is one file, [`war-mage/war_mage.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/war-mage/war_mage.lua), about 140 lines.
+The whole pack is one file, [`classes/war_mage/war_mage.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/war_mage/war_mage.lua), about 140 lines.
 
 ## 1. The manifest
 
 ```toml
-name = "war-mage"
+name = "war_mage"
 version = "0.1.0"
 description = "The War Mage: a Battle-Mage who casts through the weapon in hand (Spellstrike)"
 requires = ">=1"
-depends = ["help-format"]
+depends = [
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
 ```
 
-`help-format` is a small library pack that lays out a help topic the way the stock ones look ([below](#the-help-topic)).
+`help_format` is a small library pack that lays out a help topic the way the stock ones look ([below](#the-help-topic)). Its entry gives the pack's `source`, where it is in this repository (`tools/help_format`). The War Mage is in `classes/`, and the installer only looks for a plain-named dependency in the same folder, so a pack in another folder needs its `source`.
 
 ## 2. The class
 
@@ -45,10 +47,10 @@ sm.define.class{
 
 ### The help topic
 
-`help warlocks` shows the stock class topic: a 77-column box drawn in blue double lines, with the name and its experience percentage on the top row, then the description, the stats, and the abilities, each ruled off. A new class's topic should look the same. `help-format`'s `class_help` builds that box:
+`help warlocks` shows the stock class topic: a 77-column box drawn in blue double lines, with the name and its experience percentage on the top row, then the description, the stats, and the abilities, each ruled off. A new class's topic should look the same. `help_format`'s `class_help` builds that box:
 
 ```lua
-local H = sm.require('packs.help-format.help_format')
+local H = sm.require('packs.help_format.help_format')
 
 sm.define.help{
   words = 'War Mages',
@@ -186,7 +188,7 @@ sm.command{
 
 ## 7. Testing it
 
-The pack's tests are in [`war-mage/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/war-mage/tests):
+The pack's tests are in [`classes/war_mage/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/classes/war_mage/tests):
 
 - **`definitions.rs`** loads the script in a bare Lua VM (no world) to check the class record and to call `M.cast_cost` and `M.split_bonus` against the design's worked example.
 - **`engine.rs`** runs the script in the engine's casting fixture. A War Mage with a dagger fights a monster, and the tests read the round. They cover:

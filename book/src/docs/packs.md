@@ -1,9 +1,9 @@
 # Packs
 
-A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack is a top-level folder.
+A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack sits in a folder for its kind: `abilities`, `classes`, `items`, `monsters`, `quests`, `systems`, `tools` or `zones` (the [README](https://github.com/jyurkiw/silvermere-modules#layout) says which goes where). Pack names use underscores.
 
 ```text
-warden/
+classes/warden/
 ├── pack.toml          # the manifest
 ├── warden.lua         # the scripts: every *.lua file loads, in path order
 ├── tame.lua
@@ -19,7 +19,9 @@ name = "warden"                 # must be the folder's name
 version = "0.1.0"
 description = "The Warden: a fighter who tames the beasts around it"
 requires = ">=1"                # the script API versions it works with
-depends = ["pets"]              # other packs it needs
+depends = [                     # other packs it needs, and where to get them
+  { name = "pets", source = "jyurkiw/silvermere-modules:systems/pets" },
+]
 
 [settings]                      # the pack's own numbers, any TOML
 rest_multiplier = 3
@@ -28,14 +30,14 @@ base_pct = 50
 ```
 
 - **`requires`** must include the server's script API version (1). `">=1, <3"` gives a range.
-- **`depends`** names packs that must be installed too. `scripts install` brings them along when they sit beside the pack in the same repository.
+- **`depends`** names packs that must be installed too, and `scripts install` brings them along. It looks for each one beside the pack first (in the same folder of the repository), then at the entry's `source`. A plain name (`depends = ["pets"]`) finds only a pack beside it, so give a `source` for any pack in another folder, as the Warden does for `pets`.
 - **`[settings]`** is the pack's own configuration. A script reads it with `sm.settings()`, which returns a fresh Lua table each call. A sysop tunes a pack by editing these numbers, without touching its scripts. The change takes a restart.
 
 The server checks every manifest before any script runs. A missing `pack.toml`, a `name` that isn't the folder, an unmet `requires` or a missing dependency stops the start and names the pack.
 
 ## Names belong to their pack
 
-Scripts give their new records names: `sm.id.item('throwing_axe')`. Inside a pack, the name is the pack's own. In `scripts/ids.lock` it's `armsman-weapons:throwing_axe`, so two packs can each have a `throwing_axe`. To name another pack's record, give it in full: `sm.id.item('armsman-weapons:mjolnir')`.
+Scripts give their new records names: `sm.id.item('throwing_axe')`. Inside a pack, the name is the pack's own. In `scripts/ids.lock` it's `armsman_weapons:throwing_axe`, so two packs can each have a `throwing_axe`. To name another pack's record, give it in full: `sm.id.item('armsman_weapons:mjolnir')`.
 
 A name gets its number the first time it's used: classes from 16, items from 9000, shops from 900, spells from 2000, text blocks and messages from 20000. A new map (`sm.id.map`) gets the first map number nothing uses, from 18, and a new room the next free number on its map, written `map/room` in the lock. The number never changes after that, because characters store their class and items by number. Commit `ids.lock` with the scripts.
 
@@ -43,10 +45,12 @@ Saved values are the pack's own in the same way. `sm.saved(p).tactic` in the `ar
 
 ## Library packs and commons
 
-A library pack has no game of its own: other packs `sm.require` its files and list it in `depends`. [help-format](https://github.com/jyurkiw/silvermere-modules/tree/main/help-format) is one (the stock HELP box), and **commons** is the shared one: the friendly API over silvermere's hooks and calls, so the engine keeps only the ways in and each pack doesn't write its own.
+A library pack has no game of its own: other packs `sm.require` its files and list it in `depends`. [help_format](https://github.com/jyurkiw/silvermere-modules/tree/main/tools/help_format) is one (the stock HELP box), and **commons** is the shared one: the friendly API over silvermere's hooks and calls, so the engine keeps only the ways in and each pack doesn't write its own.
 
 ```toml
-depends = ["commons"]
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+]
 ```
 
 ```lua
@@ -73,13 +77,13 @@ local commons = sm.require('packs.commons.commons').at_least(1)
 ## Installing a pack
 
 ```bash
-silvermere scripts install jyurkiw/silvermere-modules:warden   # brings pets with it
+silvermere scripts install jyurkiw/silvermere-modules:classes/warden   # brings pets and help_format
 silvermere scripts list
 silvermere scripts update warden
 silvermere scripts remove warden
 ```
 
-`install` downloads the pack (and what it depends on), checks it as `scripts check` would, and writes `scripts/packs.lock` and `scripts/ids.lock`. If anything fails, nothing changes. Restart the server to load it.
+The part after `:` is the pack's folder in the repository. The [README](https://github.com/jyurkiw/silvermere-modules#installing) has the command for every pack here. `install` downloads the pack (and what it depends on), checks it as `scripts check` would, and writes `scripts/packs.lock` and `scripts/ids.lock`. If anything fails, nothing changes. Restart the server to load it.
 
 Scripts are off until `scripts.enabled = true` in `silvermere.toml`. Check a server's scripts without starting it:
 

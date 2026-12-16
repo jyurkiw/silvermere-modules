@@ -11,7 +11,7 @@ You'll use:
 - `m:damage{ element = ... }` and `p:add_mana`
 - settings for several scripts in one pack
 
-The pack has a shared script, [`enchants.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/warlock_weapon_enchants/enchants.lua), and one script per enchant: Flametongue, Shock Strike, Shining Strike, Athame, Accretion Blade and Wyrmtongue.
+The pack has a shared script, [`enchants.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/abilities/spells/warlock_weapon_enchants/enchants.lua), and one script per enchant: Flametongue, Shock Strike, Shining Strike, Athame, Accretion Blade and Wyrmtongue.
 
 ## 1. A spell that holds a slot
 
@@ -172,7 +172,7 @@ Each adds one idea to the same shape:
 
 ## 8. Testing it
 
-There's one test file per enchant in [`warlock_weapon_enchants/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/warlock_weapon_enchants/tests), sharing a world from `world.rs`. Each casts the enchant on a Warlock, fights a monster, and checks:
+There's one test file per enchant in [`abilities/spells/warlock_weapon_enchants/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/abilities/spells/warlock_weapon_enchants/tests), sharing a world from `world.rs`. Each casts the enchant on a Warlock, fights a monster, and checks:
 
 - the damage on each blow;
 - the proc starting, running out, and being used up by its spell;

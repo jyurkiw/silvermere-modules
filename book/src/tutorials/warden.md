@@ -10,7 +10,7 @@ You'll use:
 - `swing`, `cast` and `round_tick`: an action that takes the round
 - the `rested` hook
 
-The pack has three scripts: [`warden.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/warden/warden.lua) (the class and its gear), [`tame.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/warden/tame.lua) (the TAME command) and [`companion.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/warden/companion.lua) (healing at rest).
+The pack has three scripts: [`warden.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/warden/warden.lua) (the class and its gear), [`tame.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/warden/tame.lua) (the TAME command) and [`companion.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/warden/companion.lua) (healing at rest).
 
 ## 1. The manifest and its settings
 
@@ -19,7 +19,10 @@ name = "warden"
 version = "0.1.0"
 description = "The Warden: a fighter who tames the beasts around it and fights beside them"
 requires = ">=1"
-depends = ["pets", "help-format"]
+depends = [
+  { name = "pets", source = "jyurkiw/silvermere-modules:systems/pets" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
 
 [settings]
 tameable = [
@@ -199,7 +202,7 @@ end)
 
 ## 9. Testing it
 
-The tests are in [`warden/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/warden/tests):
+The tests are in [`classes/warden/tests/`](https://github.com/jyurkiw/silvermere-modules/tree/main/classes/warden/tests):
 
 - **`definitions.rs`**: the class record, the tagged bows, and the armour steps, called straight from Lua.
 - **`gear.rs`**: armour by level, and two-handed and tagged weapons.
