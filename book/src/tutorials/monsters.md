@@ -104,6 +104,56 @@ sm.define.message{ id = 'thief_missed', texts = {
 ```
 
 - **`%s%s` before the player:** these texts get the weapon's verb as their second value, and the thief has no weapon, so that `%s` prints nothing. The next `%s` prints the player's name. Write the action yourself ("lunges at").
+<details>
+<summary>What each <code>%s</code> in these lines gets</summary>
+
+Take the thief's no-damage line to the room, against a player named Gorin:
+
+```text
+'%s lunges at %s%s, but the blow turns.'
+```
+
+The game hands that text four values, and each `%s` takes the next:
+
+| `%s` | Value | For the thief |
+|---|---|---|
+| 1st | the monster | Orc thief |
+| 2nd | the verb | nothing: it has no weapon |
+| 3rd | the player | Gorin |
+| (none) | "his", "her" or "its" | not used by this text |
+
+So the room sees:
+
+```text
+Orc thief lunges at Gorin, but the blow turns.
+```
+
+The empty `%s` holds the verb's place. Leave it out and every value after it moves up one: the player's name lands on the pronoun's spot and the blank on the player's, giving "Orc thief lunges at , but the blow turns."
+
+The fourth value is there if you want it:
+
+```lua
+'%s lunges at %s%s, but the blow glances off %s armour.'
+-- Orc thief lunges at Gorin, but the blow glances off his armour.
+```
+
+Every line a blow that doesn't hurt can show, with its values in order:
+
+| The line | Its values |
+|---|---|
+| `defmsg` text 1: armour, to the player | monster, verb |
+| `defmsg` text 2: armour, to the room | monster, verb, player, "his/her/its" |
+| `defmsg` text 3: dodge, to the player | monster, verb, weapon |
+| `missmsg` text 1: dodge, to the room | monster, verb, player, weapon, "he/she/it" |
+| `missmsg` text 2: miss, to the player | monster, verb, weapon |
+| `missmsg` text 3: miss, to the room | monster, verb, player, weapon |
+
+- **The verb** comes from the monster's `weapon` item: its miss message's text 2 in the player's lines and in the armour line to the room, its text 3 in the other room lines. A weapon with no miss message lends its hit message's texts instead. The **weapon** value is the item's name.
+- **Without a `weapon`** both are empty, which is why the thief's room lines start `%s lunges at %s%s`: the action is written out, and the empty verb is passed over.
+- **Past the last value** each line has `*` values, so a `%s` too many prints `*`.
+
+</details>
+
 - **The others in the room** see these lines only if their message level is High (the `messages` setting). The player attacked always sees theirs, and everyone sees a hit.
 
 <details>
@@ -118,7 +168,7 @@ A message is the game's own record type: it always holds exactly three texts, an
 | `arrivemsg` | to the room | not used | not used |
 | `deathmsg` | not used | not used | to the room |
 
-**Filling in the blanks.** The game hands each text a fixed list of values, and each `%s` or `%d` takes the next one, in order. You can't skip one: to show the third value, the text needs two `%s` before it. A `%s` past the end of the list prints nothing. For a hit:
+**Filling in the blanks.** The game hands each text a fixed list of values, and each `%s` or `%d` takes the next one, in order. You can't skip one: to show the third value, the text needs two `%s` before it. A `%s` past the end of the list prints `*`, so don't write more than a line gets. For a hit:
 
 | Text | Values, in order | Example |
 |---|---|---|
@@ -141,14 +191,7 @@ A blow that doesn't hurt ends one of three ways. The game takes the lines for ea
 | a miss | `missmsg` text 2 | `missmsg` text 3 |
 
 - **A dodge needs both messages.** For a monster with a `weapon` that leaves either out, the game uses its own dodge lines.
-- **The values**, in order:
-  - armour, to the player: monster, verb;
-  - armour, to the room: monster, verb, player, "his/her/its";
-  - dodge, to the player: monster, verb, weapon;
-  - dodge, to the room: monster, verb, player, weapon, "he/she/it";
-  - miss, to the player: monster, verb, weapon;
-  - miss, to the room: monster, verb, player, weapon.
-- **The verb and weapon** come from the monster's `weapon` item, and are empty without one. That's why the thief's texts pass over them with `%s%s` (above).
+- **The values** each of these texts gets, and where the verb comes from, are in the note above ("What each `%s` in these lines gets").
 
 </details>
 
