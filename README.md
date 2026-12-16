@@ -172,6 +172,11 @@ depends = [                    # other packs it needs, each with where to get it
   { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
   { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
 ]
+origin = "github.com/jyurkiw/silvermere-modules"   # the repository that publishes it
 ```
+
+**Every pack names its `origin`**, this repository, as `host/path`. A pack published somewhere else names its own home.
+
+**Server versions:** silvermere refuses a `pack.toml` field it doesn't know, so these packs need a silvermere newer than 1.2.0, the first to read `origin`. 1.2.0 and earlier stop with `unknown field origin`. The book's [Packs](book/src/docs/packs.md#which-servers-can-run-these-packs) page keeps the list of which field needs which server.
 
 **Give every dependency its `source`.** The installer looks for a dependency beside the pack first, in the same folder (`classes/`), and then at its `source`. A pack that needs another in a different folder has to name where that one is. A plain name (`depends = ["help_format"]`) only finds a pack in the same folder.
