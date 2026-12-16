@@ -2,6 +2,7 @@ name = "pets"
 version = "0.1.0"
 description = "Pets: a monster of your own that follows you and fights beside you"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 
 [settings]
 # The longest pet name, in letters. At most 10, a character's first name limit, so a name

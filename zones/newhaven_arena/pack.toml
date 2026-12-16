@@ -2,6 +2,7 @@ name = "newhaven_arena"
 version = "0.1.0"
 description = "The Newhaven arena rebuilt from room hooks: the level caps and the spawns, with no Arena room type"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 
 # design/newhaven_arena.md
 [settings]

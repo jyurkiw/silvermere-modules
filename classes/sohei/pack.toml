@@ -2,6 +2,7 @@ name = "sohei"
 version = "0.1.1"
 description = "The Sohei (Warrior Monk): a Kai fighter in scale with a two-handed staff or club, and the Ways it invokes"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 depends = [
   { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
   { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
