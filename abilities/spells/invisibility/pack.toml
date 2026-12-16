@@ -2,6 +2,7 @@ name = "invisibility"
 version = "0.1.0"
 description = "Invisibility (Mages) and Mercy (Priests): monsters are half as likely to pick the caster when someone else is there to take the hits"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 
 # design/invisibility.md
 [settings]

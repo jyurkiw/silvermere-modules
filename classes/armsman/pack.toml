@@ -2,6 +2,7 @@ name = "armsman"
 version = "0.4.4"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 depends = [
   { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
   { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },

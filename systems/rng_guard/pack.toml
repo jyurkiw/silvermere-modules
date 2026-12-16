@@ -2,6 +2,7 @@ name = "rng_guard"
 version = "0.1.0"
 description = "RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 
 # silvermere-lua's design/script-library.md, "The script RNG"
 [settings]

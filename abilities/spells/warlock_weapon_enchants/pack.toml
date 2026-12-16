@@ -2,6 +2,7 @@ name = "warlock_weapon_enchants"
 version = "0.2.0"
 description = "Warlock weapon enchantments: self buffs that add elemental damage to each blow and feed the warlock's attack spells"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 
 # design/enchants.md. The numbers are starting values for balance tuning.
 [settings.flametongue]

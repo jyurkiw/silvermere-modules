@@ -2,6 +2,7 @@ name = "war_mage"
 version = "0.1.1"
 description = "The War Mage: a Battle-Mage who casts through the weapon in hand (Spellstrike)"
 requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
 depends = [
   { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
 ]
