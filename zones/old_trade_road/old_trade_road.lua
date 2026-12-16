@@ -7,6 +7,12 @@
 --
 -- Only the gate and the road's first room so far. The rest of the road comes later.
 
+-- local f-str implementation
+local function f(str, vars)
+  return (str:gsub("{(.-)}", function(k) return vars[k] or "{"..k.."}" end))
+end
+
+-- local M data table for this module, returned at the end
 local M = {}
 
 -- the new map: its number is given the first time and kept in ids.lock
@@ -22,71 +28,67 @@ sm.define.room{ change = M.GATE, name = 'Western Gate',
     steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
     sentry. Westwall St. continues to the north and south, while Crown street angles
     off to the east.]],
+  mongroup = 1,
   -- the stock exits north, south and east stay
   exits = { west = 'trade_road_1' } }
 
-sm.define.room{ id = 'trade_road_1', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road runs west from the Western Gates of Silvermere, its paving
-    stones worn smooth by generations of wagon wheels. To the east the gates stand
-    open, and the city wall stretches away to the north and south.]],
-  exits = { east = M.GATE, west = 'trade_road_2' } }
+local N = 'north'
+local NW = 'northwest'
+local W = 'west'
+local SW = 'southwest'
+local S = 'south'
+local SE = 'southeast'
+local E = 'east'
+local NE = 'northeast'
+local U = 'up'
+local D = 'down'
 
-sm.define.room{ id = 'trade_road_2', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road continues west, its paving stones worn smooth by generations
+local BACK = { [N] = S, [S] = N, [E] = W, [W] = E,
+    [NE] = SW, [SW] = NE, [NW] = SE, [SE] = NW,
+    [U] = D, [D] = U
+}
+
+local road_path = { W, W, W, W,
+    NW, N, N, NW, NW, W, NW,
+    N, N, N, N, N, N, N, N, N,
+    NW, W, W, W, NW,
+    N, N, N,
+    W, W, W,
+    NW, NW
+}
+
+local base_room_desc = 
+    ([[The old trade road continues west, its paving stones worn smooth by generations
     of wagon wheels. To the east lies the road back to the city of Silvermere and
-    open fields spread out around you. The road spreads to the east and west.]],
-  room_type = 'Lair', genmonster = 50, maxmonsters = 2, regendelay = 3,
-  exits = { east = 'trade_road_1', west = 'trade_road_3' } }
+    open fields spread out around you.]]):gsub("%s+", " ")
+local base_room_exit_desc =
+    ([[The road {verb} off in the distance to the {direction_out} and the {direction_in}]]):gsub("%s+", " ")
 
-sm.define.room{ id = 'trade_road_3', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road continues west, its paving stones worn smooth by generations
-    of wagon wheels. To the east lies the road back to the city of Silvermere and
-    open fields spread out around you. The road spreads to the east and west.]],
-  exits = { east = 'trade_road_2', west = 'trade_road_4' } }
+for i, direction_in in ipairs(road_path) do
+    local exits = { [BACK[direction_in]] = 'trade_road_'..(i) }
+    local direction_in = BACK[direction_in]
+    local direction_out = direction_in
+    local verb = 'stretches'
 
-sm.define.room{ id = 'trade_road_4', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road continues west, its paving stones worn smooth by generations
-    of wagon wheels. To the east lies the road back to the city of Silvermere and
-    open fields spread out around you. The road spreads to the east and west.]],
-  exits = { east = 'trade_road_3', west = 'trade_road_5' } }
-
-sm.define.room{ id = 'trade_road_5', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road continues west, its paving stones worn smooth by generations
-    of wagon wheels. To the east lies the road back to the city of Silvermere and
-    open fields spread out around you. The road spreads to the east and west.]],
-  exits = { east = 'trade_road_4', northwest = 'trade_road_6' } }
-
-sm.define.room{ id = 'trade_road_6', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[The old trade road continues west, its paving stones worn smooth by generations
-    of wagon wheels. To the southeast lies the road back to the city of Silvermere and
-    open fields spread out around you. The road spreads to the southeast and north.]],
-  exits = { southeast = 'trade_road_5', north = 'orc_hole_1' } }
-
--- The orc hole: an arena in the Newhaven style. Each round (5 seconds) it spawns up to
--- 2 monsters, until it holds one per player in the room (at least 2, at most 5).
-M.ORC_HOLE = sm.id.room('orc_hole_1', M.MAP)
-M.ORC_HOLE_MONSTERS = { 50, 6, 48, 18, 479 }  -- wild dog, orc rogue, dark goblin archer, orc sentry, half-orc sentry
-M.ORC_HOLE_MIN, M.ORC_HOLE_MAX = 2, 5
-M.ORC_HOLE_PER_ROUND = 2
-
-sm.define.room{ id = 'orc_hole_1', map = M.MAP, name = 'The Old Trade Road',
-  desc = [[A large sinkhole has opened up beside the road, and a small cave leads down. The
-    sound of war chants echoes from within. The road returns to the south.]],
-  minlevel = 0,
-  maxlevel = 0, -- no stock spawns: the hook does them all
-  maxmonsters = M.ORC_HOLE_MAX, -- the hook spawns up to this many
-  exits = { south = 'trade_road_6' } }
-
--- Arena-style spawn handler: each round, spawn up to M.ORC_HOLE_PER_ROUND monsters, until the room has one per player (at least M.ORC_HOLE_MIN, at most M.ORC_HOLE_MAX).
-sm.room.on('tick', { map = M.MAP, rooms = { M.ORC_HOLE }, who = 'player' }, function(ctx)
-  local map, room = ctx.room.map, ctx.room.room
-  local players = #sm.room.players(map, room)
-  local want = math.max(M.ORC_HOLE_MIN, math.min(M.ORC_HOLE_MAX, players))
-  local need = want - #sm.room.monsters(map, room)
-  for _ = 1, math.min(need, M.ORC_HOLE_PER_ROUND) do
-    local kind = M.ORC_HOLE_MONSTERS[math.random(#M.ORC_HOLE_MONSTERS)]
-    sm.room.spawn(map, room, { monster = kind, no_delay = true })
-  end
-end)
-
-return M
+    if road_path[i + 1] then
+        exits[road_path[i + 1]] = 'trade_road_'..(i + 2)
+        if direction_in == road_path[i + 1] then
+            verb = 'continues'
+        else
+            direction_out = road_path[i + 1]
+            verb = 'bends'
+        end
+    end
+    sm.define.room { id = 'trade_road_' .. (i + 1), map = M.MAP, name = 'The Old Trade Road',
+        desc = base_room_desc
+            ..f(
+                base_room_exit_desc,
+                {
+                    verb = verb,
+                    direction_out = direction_out,
+                    direction_in = direction_in
+                }
+            ),
+        exits = exits
+    }
+end
