@@ -16,7 +16,7 @@ mod armsman_debug;
 mod armsman_engine;
 #[path = "../classes/armsman/tests/help.rs"]
 mod armsman_help;
-#[path = "../items/armsman-weapons/tests/definitions.rs"]
+#[path = "../items/armsman_weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
 #[path = "../systems/commons/tests/commons.rs"]
 mod commons;
@@ -34,7 +34,7 @@ mod debugger_core;
 mod debugger_markers;
 #[path = "../tools/debugger/tests/modes.rs"]
 mod debugger_modes;
-#[path = "../tools/help-format/tests/format.rs"]
+#[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../abilities/spells/invisibility/tests/spells.rs"]
 mod invis_spells;
@@ -48,9 +48,9 @@ mod kensei_jutsu;
 mod kensei_mongoose;
 #[path = "../classes/kensei/tests/world.rs"]
 mod kensei_world;
-#[path = "../zones/newhaven-arena/tests/arena.rs"]
+#[path = "../zones/newhaven_arena/tests/arena.rs"]
 mod newhaven_arena;
-#[path = "../zones/old-trade-road/tests/road.rs"]
+#[path = "../zones/old_trade_road/tests/road.rs"]
 mod old_trade_road;
 #[path = "../systems/pets/tests/commands.rs"]
 mod pets_commands;
@@ -60,6 +60,8 @@ mod pets_core;
 mod pets_fighting;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
+#[path = "../tools/room_command/tests/room.rs"]
+mod room_command_room;
 #[path = "../classes/sohei/tests/definitions.rs"]
 mod sohei_definitions;
 #[path = "../classes/sohei/tests/forms.rs"]
@@ -68,13 +70,11 @@ mod sohei_forms;
 mod sohei_rules;
 #[path = "../classes/sohei/tests/world.rs"]
 mod sohei_world;
-#[path = "../tools/sysop-tools/tests/room.rs"]
-mod sysop_tools_room;
-#[path = "../classes/war-mage/tests/debug.rs"]
+#[path = "../classes/war_mage/tests/debug.rs"]
 mod war_mage_debug;
-#[path = "../classes/war-mage/tests/definitions.rs"]
+#[path = "../classes/war_mage/tests/definitions.rs"]
 mod war_mage_definitions;
-#[path = "../classes/war-mage/tests/engine.rs"]
+#[path = "../classes/war_mage/tests/engine.rs"]
 mod war_mage_engine;
 #[path = "../classes/warden/tests/definitions.rs"]
 mod warden_definitions;

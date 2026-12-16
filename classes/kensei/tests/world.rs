@@ -1,7 +1,7 @@
 //! The fixture world the Kensei's tests share: the combat fixture with the stock records the
 //! pack builds on (stand-ins for way of the owl and way of the troll, a Mystic and its way
 //! of the swan, the stock blades, the Newhaven club and a battle axe, Helfgrim's Blades and
-//! its shop), commons and help-format, and the pack running.
+//! its shop), commons and help_format, and the pack running.
 
 use std::sync::Arc;
 

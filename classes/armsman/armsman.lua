@@ -5,7 +5,7 @@
 --   * TACTIC: a stance kept with the character, changed at most once every 5 combat rounds
 --   * STRIKE, KICK, STOMP, THROW, SWEEP: maneuvers with cooldowns counted in combat rounds
 
-local H = sm.require('packs.help-format.help_format')
+local H = sm.require('packs.help_format.help_format')
 
 local M = {}
 

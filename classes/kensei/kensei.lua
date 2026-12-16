@@ -7,7 +7,7 @@
 --   * weapons: one-handed blades (tagged 'blade'), and the Newhaven club
 --   * armour: leather, by the class record (studded rigid leather and lighter)
 
-local H = sm.require('packs.help-format.help_format')
+local H = sm.require('packs.help_format.help_format')
 local commons = sm.require('packs.commons.commons').at_least(1)
 
 local M = {}

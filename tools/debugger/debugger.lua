@@ -1,9 +1,10 @@
 -- The debugger (silvermere-lua design/debug-plan.md, phase 2): a library other packs log
 -- through, and the operators' way to watch it.
 --
---   local dbg = sm.require('packs.debugger.debugger')   -- pack.toml: depends = ["debugger"]
---   dbg.register('war-mage', { feeds = { spellstrike = 'Spellstrike triggers and refusals' } })
---   dbg.log('war-mage', 'spellstrike', 'info', 'triggered on %s for %d', m.name, dmg)
+--   local dbg = sm.require('packs.debugger.debugger')
+--   -- pack.toml: depends = [{ name = "debugger", source = "jyurkiw/silvermere-modules:tools/debugger" }]
+--   dbg.register('war_mage', { feeds = { spellstrike = 'Spellstrike triggers and refusals' } })
+--   dbg.log('war_mage', 'spellstrike', 'info', 'triggered on %s for %d', m.name, dmg)
 --
 -- A line goes to every character subscribed to that pack and feed at that level or
 -- above. dbg.log returns at once when nobody is, so packs can leave their lines in.
@@ -45,7 +46,7 @@ function M.register(pack, spec)
   packs[pack] = { feeds = feeds, names = names }
 end
 
--- the registered packs, sorted: { { pack = 'war-mage', feeds = { { name, description } } } }
+-- the registered packs, sorted: { { pack = 'war_mage', feeds = { { name, description } } } }
 function M.packs()
   local out = {}
   for pack, p in pairs(packs) do

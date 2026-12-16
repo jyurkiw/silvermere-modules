@@ -3,7 +3,8 @@
 --   local commons = sm.require('packs.commons.commons')
 --   commons.at_least(1)   -- an error unless this commons has what the pack was written for
 --
--- A pack that uses it lists it in its pack.toml: depends = ["commons"].
+-- A pack that uses it lists it in its pack.toml:
+--   depends = [{ name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" }]
 --
 -- What lives here: the friendly API over the engine's hooks and calls (walks with their
 -- options, lucky crits and sure blows on the roll hooks, the power list's layout), so the

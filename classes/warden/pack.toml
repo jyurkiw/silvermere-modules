@@ -4,7 +4,7 @@ description = "The Warden: a fighter who tames the beasts around it and fights b
 requires = ">=1"
 depends = [
   { name = "pets", source = "jyurkiw/silvermere-modules:systems/pets" },
-  { name = "help-format", source = "jyurkiw/silvermere-modules:tools/help-format" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
 ]
 
 # design/warden.md. The odds are starting values for the balance sim.

@@ -75,7 +75,7 @@ fn the_class_is_defined_as_designed() {
             "{typed}"
         );
     }
-    // the stock class box (help-format), its long stats wrapped over two rows
+    // the stock class box (help_format), its long stats wrapped over two rows
     let rows = screen_rows(&defs.help[0].text);
     let row = |text: &str| format!("║ {text:<74}║");
     assert_eq!(rows[1], row(&format!("WARDENS{}EXP: 140%", " ".repeat(57))));

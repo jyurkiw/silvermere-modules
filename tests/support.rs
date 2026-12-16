@@ -7,11 +7,11 @@ pub fn vm() -> Vm {
     Vm::new(Limits::default()).expect("a new VM")
 }
 
-/// The help-format library's script and where a pack requires it from.
-pub const HELP_FORMAT_PATH: &str = "packs/help-format/help_format.lua";
-pub const HELP_FORMAT: &str = include_str!("../tools/help-format/help_format.lua");
+/// The help_format library's script and where a pack requires it from.
+pub const HELP_FORMAT_PATH: &str = "packs/help_format/help_format.lua";
+pub const HELP_FORMAT: &str = include_str!("../tools/help_format/help_format.lua");
 
-/// The help-format library, for loading beside a pack that requires it.
+/// The help_format library, for loading beside a pack that requires it.
 pub fn help_format() -> (String, String) {
     (HELP_FORMAT_PATH.into(), HELP_FORMAT.into())
 }

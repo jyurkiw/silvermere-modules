@@ -1,4 +1,4 @@
-//! The Armsman's class topic (armsman/armsman.lua): the stock class box, from help-format.
+//! The Armsman's class topic (armsman/armsman.lua): the stock class box, from help_format.
 
 use silvermere_rules::rng::SeededRng;
 use silvermere_script::define::install;

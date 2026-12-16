@@ -45,7 +45,7 @@ local function mode(p, words)
   end
 end
 
--- 'war-mage.spellstrike' -> 'war-mage', 'spellstrike'; 'war-mage' -> 'war-mage', nil
+-- 'war_mage.spellstrike' -> 'war_mage', 'spellstrike'; 'war_mage' -> 'war_mage', nil
 local function target(word)
   local pack, feed = word:match('^([^.]+)%.(.+)$')
   if pack then return pack, feed end

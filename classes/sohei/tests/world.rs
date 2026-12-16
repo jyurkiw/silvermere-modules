@@ -1,7 +1,7 @@
 //! The fixture world the Sohei's tests share: the combat fixture (the arena, the
 //! quarterstaff, a rat, a kobold and a slime) with stand-ins for the stock records the pack
 //! copies or changes, a Mystic with Way of the Tiger, and the pack running beside commons
-//! and help-format.
+//! and help_format.
 
 use crate::casting::{self, plr};
 use crate::combat_flow::{self, ARENA, QUARTERSTAFF, SHORTSWORD, WITCHUNTER, kang};

@@ -3,8 +3,8 @@ version = "0.4.4"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
 depends = [
-  { name = "armsman-weapons", source = "jyurkiw/silvermere-modules:items/armsman-weapons" },
-  { name = "help-format", source = "jyurkiw/silvermere-modules:tools/help-format" },
+  { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
 ]
 
 # design/Armsman.md

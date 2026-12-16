@@ -7,7 +7,7 @@
 --   * Kai powers of its own, the forms (forms.lua), learned only by the Sohei; it learns no
 --     other class's Kai powers
 
-local H = sm.require('packs.help-format.help_format')
+local H = sm.require('packs.help_format.help_format')
 local forms = sm.require('packs.sohei.forms')
 
 local M = {}

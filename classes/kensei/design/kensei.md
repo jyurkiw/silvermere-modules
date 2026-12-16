@@ -64,7 +64,7 @@ The class record:
 | `exp` | `100` | 200%; placeholder for the sim |
 | abilities | `Critical` 10, `Dodge` 25, `Bash` | the Mystic's and Ninja's crit and dodge. No `ClassStealth`, and no martial arts (`Punch`, `Kick`, `Jumpkick`): in the engine those only give unarmed moves, and don't touch crit or dodge |
 
-Help topic, in our own words, in the stock box (`help-format`'s `class_help`):
+Help topic, in our own words, in the stock box (`help_format`'s `class_help`):
 
 > Kensei are swordsmen who have given their lives to a single blade. They carry no shield and
 > want none, and they scorn the axe and the mace. Through long discipline they gather Kai and
@@ -485,7 +485,7 @@ Dancing Mongoose strikes each foe once.
 Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded. Everything
 below is built: the engine pieces on silvermere-lua's stacked `engine/*` branches, commons on
 silvermere-modules' `commons/*` branches, none merged yet. The pack lists
-`depends = ["commons"]` and loads it with `sm.require('packs.commons.commons')`.
+`depends = [{ name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" }]` and loads it with `sm.require('packs.commons.commons')`.
 
 | Need | Engine (hook or primitive) | commons |
 |---|---|---|

@@ -592,7 +592,7 @@ Messages (placeholders):
 Behaviour changes come from an engine hook plus Lua in the pack, never hard-coded. Everything
 below is built: the engine pieces on silvermere-lua's stacked `engine/*` branches, commons on
 silvermere-modules' `commons/*` branches, none merged yet. The pack lists
-`depends = ["commons"]` and loads it with `sm.require('packs.commons.commons')`.
+`depends = [{ name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" }]` and loads it with `sm.require('packs.commons.commons')`.
 
 | Need | Engine (hook or primitive) | commons |
 |---|---|---|

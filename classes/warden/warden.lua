@@ -5,7 +5,7 @@
 --   * armour: leather; chain from level 10; scale from level 20
 --   * weapons: two-handed, and ranged weapons (tagged 'ranged' here) of any kind
 
-local H = sm.require('packs.help-format.help_format')
+local H = sm.require('packs.help_format.help_format')
 
 local M = {}
 
