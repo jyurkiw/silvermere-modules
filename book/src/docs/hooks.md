@@ -20,9 +20,9 @@ The "Used by" column names the packs that use each hook, so their scripts show i
 |---|---|---|---|---|
 | `login` | player | — | Event | armsman, pets |
 | `logout` | player, still in the game | — | Event | pets |
-| `round_tick` | none: walk `sm.players()` | — | Event | armsman, war-mage, warden, warlock_weapon_enchants |
+| `round_tick` | none: walk `sm.players()` | — | Event | armsman, war_mage, warden, warlock_weapon_enchants |
 | `equip_changed` | player | — | Event | armsman |
-| `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war-mage, warden |
+| `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war_mage, warden |
 | `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | warden |
 | `level_changed` | player, old level, new level | — | Event | pets |
 
@@ -30,7 +30,7 @@ The "Used by" column names the packs that use each hook, so their scripts show i
 
 | Hook | Arguments | Return | Tier | Used by |
 |---|---|---|---|---|
-| `fighter` | attacker, defender, `a`, `d`, move | change the numbers in `a` and `d` that the blow is rolled from | Blow | armsman, war-mage, warlock_weapon_enchants |
+| `fighter` | attacker, defender, `a`, `d`, move | change the numbers in `a` and `d` that the blow is rolled from | Blow | armsman, war_mage, warlock_weapon_enchants |
 | `blow` | attacker, defender, `b`, move | set `b.damage` to change a hit's damage | Blow | armsman |
 | `struck` | player, monster, `b`, move | — (a player's blow landed and left the monster alive) | Action | warlock_weapon_enchants |
 | `swing` | player, monster, blow number | `false` ends the auto-combat round before this blow | Action | armsman, warden, warlock_weapon_enchants |
@@ -46,7 +46,7 @@ The "Used by" column names the packs that use each hook, so their scripts show i
 
 | Hook | Arguments | Return | Tier | Used by |
 |---|---|---|---|---|
-| `cast` | player, target or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | war-mage, warden, warlock_weapon_enchants |
+| `cast` | player, target or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | war_mage, warden, warlock_weapon_enchants |
 | `cast_done` | player, target or nil, spell number, `r` | — (after the cast went off) | Action | warlock_weapon_enchants |
 
 - **`cast`'s `c`:**
@@ -73,5 +73,5 @@ These come with owned monsters. The `pets` pack builds on all of them.
 
 These aren't `sm.on` hooks, but they're the other ways the game calls a script:
 
-- **`sm.command{ word, min, allow, run }`** adds a command, tried before the stock ones. `allow(p)` limits it (to a class, say), and `run` returning `false` lets the stock command have the line. Used by armsman, pets, war-mage and warden.
-- **`sm.clause(name, fn)`** is called by a text script line's `lua name` clause. Returning `false` stops the line. Used by armsman-weapons.
+- **`sm.command{ word, min, allow, run }`** adds a command, tried before the stock ones. `allow(p)` limits it (to a class, say), and `run` returning `false` lets the stock command have the line. Used by armsman, pets, war_mage and warden.
+- **`sm.clause(name, fn)`** is called by a text script line's `lua name` clause. Returning `false` stops the line. Used by armsman_weapons.

@@ -1,6 +1,6 @@
 ---
 name: silvermere-class-pack
-description: Build a Silvermere class as a Lua pack in silvermere-modules — pack.toml, sm.define.class, its HELP topic through help-format, gear rules with can_use, class commands and powers, settings — from its design doc. Use when implementing or changing a class pack (war-mage, armsman, warden, kensei, sohei, ...), adding a class command or power, or changing what a class may wield or wear.
+description: Build a Silvermere class as a Lua pack in silvermere-modules — pack.toml, sm.define.class, its HELP topic through help_format, gear rules with can_use, class commands and powers, settings — from its design doc. Use when implementing or changing a class pack (war_mage, armsman, warden, kensei, sohei, ...), adding a class command or power, or changing what a class may wield or wear.
 ---
 
 # Building a class pack
@@ -12,14 +12,22 @@ combat rules see `silvermere-combat-scripting`; for tests `silvermere-pack-testi
 ## The files
 
 ```text
-<pack>/
+classes/<pack>/      # underscores in the name: war_mage, smoke_binder
 ├── pack.toml        # name = the folder, version, description, requires = ">=1", depends, [settings]
 ├── <pack>.lua       # every *.lua loads, in path order; return the pack's table M
 ├── design/          # the design docs (not loaded)
 └── tests/           # Rust tests (not loaded), listed in tests/packs.rs
 ```
 
-`depends = ["help-format"]` for every class (its help box); add `pets` and so on as needed.
+Every class depends on `help_format` (its help box); add `pets` and so on as needed. Give each
+dependency its `source`: the installer looks only beside the pack (in `classes/`) for a plain
+name, and the libraries are in other folders:
+
+```toml
+depends = [
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
+```
 
 ## Steps
 
@@ -27,7 +35,7 @@ combat rules see `silvermere-combat-scripting`; for tests `silvermere-pack-testi
    weapons, armour, abilities, titles }`. Pin `number` (War Mage is 16): characters store
    classes by number, so it must never move. Check which numbers the other packs pinned.
 2. **The help topic.** `sm.define.help{ words = 'Kenseis', text = H.class_help{...} }` with
-   `local H = sm.require('packs.help-format.help_format')`. `stats` rows mirror the stock box
+   `local H = sm.require('packs.help_format.help_format')`. `stats` rows mirror the stock box
    (`HP/Level`, `Magic`, `Combat`, `Weapons`, `Armour`). Add the class's other words
    (`HELP ARMSMAN` as well as `Armsmen`).
 3. **Gear rules** the record can't say, in `can_use(p, item, how)`: return `false` for the

@@ -30,6 +30,9 @@ Each skill's `description` says when it applies, so the agent picks it up from t
 
 ## The rules every skill shares
 
+- **Where a pack goes:** one of `abilities/`, `classes/`, `items/`, `monsters/`, `quests/`,
+  `systems/`, `tools/` or `zones/`, by what it's mainly for (the README's Layout section). Pack
+  names use underscores, and every `depends` entry gives its `source`.
 - **Behaviour changes are a hook plus Lua.** If a pack needs the game to do something new,
   the engine (silvermere-lua) gets a general hook or API field, and the rule itself is Lua in
   a pack. Never hard-code a class rule in the engine.

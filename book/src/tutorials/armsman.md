@@ -11,17 +11,20 @@ You'll use:
 - `equip_changed` and `login`: keeping state in step with the character
 - `p:extra_blow`, `p:counter`, and the `swing` and `counter` hooks: blows outside the round
 
-The script is [`armsman/armsman.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/armsman/armsman.lua). It depends on the `armsman-weapons` pack for the weapons its THROW uses (the [next tutorial](armsman-weapons.md)):
+The script is [`classes/armsman/armsman.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/armsman/armsman.lua). It depends on the `armsman_weapons` pack for the weapons its THROW uses (the [next tutorial](armsman-weapons.md)):
 
 ```toml
 name = "armsman"
 version = "0.1.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
-depends = ["armsman-weapons", "help-format"]
+depends = [
+  { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
 ```
 
-The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, and `sm.define.help` for "Armsmen" (laid out by `help-format`'s `class_help`), "Tactics" and "Maneuvers".
+The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, and `sm.define.help` for "Armsmen" (laid out by `help_format`'s `class_help`), "Tactics" and "Maneuvers".
 
 ## 1. Tactics as data
 
@@ -239,7 +242,7 @@ end)
 
 ## 8. Finding a throwing weapon by tag
 
-THROW picks the best weapon tagged `thrown` in the pack. The tags come from `armsman-weapons`:
+THROW picks the best weapon tagged `thrown` in the pack. The tags come from `armsman_weapons`:
 
 ```lua
 function M.best_throw(p)
@@ -259,7 +262,7 @@ Mjolnir and the Incineration Gavel carry their own tags. THROW gives them specia
 
 ## 9. Testing it
 
-[`armsman/tests/engine.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/armsman/tests/engine.rs) plays an Armsman in the combat fixture. It covers:
+[`classes/armsman/tests/engine.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/classes/armsman/tests/engine.rs) plays an Armsman in the combat fixture. It covers:
 
 - choosing tactics, the change wait, and the shield rules;
 - each tactic's numbers on the blows;

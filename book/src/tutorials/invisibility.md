@@ -9,7 +9,7 @@ You'll use:
 - the `monster_choice` hook
 - a setting with a range check
 
-The script is [`invisibility/invisibility.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/invisibility/invisibility.lua).
+The script is [`abilities/spells/invisibility/invisibility.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/abilities/spells/invisibility/invisibility.lua).
 
 ## 1. The setting
 
@@ -87,7 +87,7 @@ When no roll succeeds, the monster attacks the last player it saw. That's why a 
 
 ## 4. Testing it
 
-[`invisibility/tests/spells.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/invisibility/tests/spells.rs) checks:
+[`abilities/spells/invisibility/tests/spells.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/abilities/spells/invisibility/tests/spells.rs) checks:
 
 - the spells, their scrolls and shops, and that only Mages and Priests can cast them;
 - casting them and wearing off with their own lines;

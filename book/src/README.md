@@ -6,9 +6,9 @@
 
 | Pack | What it adds |
 |---|---|
-| `war-mage` | The War Mage, a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). |
+| `war_mage` | The War Mage, a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). |
 | `armsman` | The Armsman: five tactics and five maneuvers. |
-| `armsman-weapons` | Throwing weapons, the shops that sell them, and three named weapons. |
+| `armsman_weapons` | Throwing weapons, the shops that sell them, and three named weapons. |
 | `pets` | A monster of your own that follows you and fights beside you. |
 | `warden` | The Warden, a fighter who tames beasts and fights beside them. |
 | `warlock_weapon_enchants` | Six self buffs on the Warlock's weapon that feed the Warlock's attack spells. |

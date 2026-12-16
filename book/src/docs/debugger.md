@@ -38,7 +38,7 @@ It needs silvermere-lua's pull requests #64-#67 (pack events, tagged tells, debu
 
 - **Levels:** `error`, `info` and `trace`, from quietest to loudest. A subscription at `info` gets `error` and `info` lines. `info` is the default.
 - **Per character:** each character has their own subscriptions and mode, kept across logins. Run two characters at once to watch two feeds, or one feed from two rooms.
-- **On screen,** a line looks like `[dbg] war-mage.spellstrike info: triggered on orc for 12`, in cyan. The `[dbg] ` prefix is exact, so a client trigger can hide these lines or log them apart. A line longer than the game's 79 columns is split at spaces, and every piece starts with `[dbg] `. Pieces after the first are indented two spaces.
+- **On screen,** a line looks like `[dbg] war_mage.spellstrike info: triggered on orc for 12`, in cyan. The `[dbg] ` prefix is exact, so a client trigger can hide these lines or log them apart. A line longer than the game's 79 columns is split at spaces, and every piece starts with `[dbg] `. Pieces after the first are indented two spaces.
 - **In the file,** a character's lines go to `logs/debug/debugger--<name>.log`, each one starting with the UTC time.
 
 ## Markers: `#mark`
@@ -71,15 +71,15 @@ depends = ["debugger"]
 ```lua
 local dbg = sm.require('packs.debugger.debugger')
 
-dbg.register('war-mage', { feeds = {
+dbg.register('war_mage', { feeds = {
   spellstrike = 'Spellstrike triggers and refusals',
   gear = 'gear the class may not use',
 } })
 
 sm.on('cast', function(p, target, spell, c)
-  dbg.log('war-mage', 'spellstrike', 'info', '%s cast %d', p.name, spell)
-  if dbg.wanted('war-mage', 'spellstrike') then
-    dbg.log('war-mage', 'spellstrike', 'trace', 'cast table: %s', describe(c))
+  dbg.log('war_mage', 'spellstrike', 'info', '%s cast %d', p.name, spell)
+  if dbg.wanted('war_mage', 'spellstrike') then
+    dbg.log('war_mage', 'spellstrike', 'trace', 'cast table: %s', describe(c))
   end
 end)
 ```
@@ -88,7 +88,7 @@ end)
 - **`dbg.log(pack, feed, level, format, ...)`** formats with `string.format`. It returns at once when nobody is subscribed, so leave your debug lines in. A bad format doesn't fail your hook: the line says what was wrong with it.
 - **`dbg.wanted(pack, feed)`** is true when anyone is subscribed. Check it before building text that costs something, such as walking a table.
 - **Choosing levels:** use `info` for decisions (what happened and why), `trace` for the numbers behind them, and `error` for what shouldn't happen.
-- **Document your lines** in a `debug.md` in your pack's folder: each feed, a sample of each line, and what every part of it means. See `war-mage/debug.md`.
+- **Document your lines** in a `debug.md` in your pack's folder: each feed, a sample of each line, and what every part of it means. See `classes/war_mage/debug.md`.
 
 ## The pieces underneath
 

@@ -1,40 +1,141 @@
 # silvermere-modules
 
-Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the MajorMUD server: new classes, items and the rules that go with them. They need silvermere's Lua scripting, from [jyurkiw/silvermere-lua](https://github.com/jyurkiw/silvermere-lua): its `main` or later, which has the `cast` and `swing` hooks the packs use.
-
-| Pack | What it adds |
-|---|---|
-| [war-mage](war-mage) | The War Mage: a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). No shield. Needs `help-format`. |
-| [armsman](armsman) | The Armsman: five tactics and five maneuvers (strike, kick, stomp, throw, sweep). Needs `armsman-weapons` and `help-format`. |
-| [armsman-weapons](armsman-weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
-| [pets](pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13, not yet on `main`). |
-| [warden](warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets` and `help-format`, and silvermere-lua's PRs #2-#16. |
-| [warlock_weapon_enchants](warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
-| [sohei](sohei) | The Sohei (Warrior Monk): a Kai fighter in scale who swings a two-handed staff or club for heavy crits, with thirteen forms (the Ways of the Bull, the Meteor, the Hungry Ghost, the Typhoon ...), the Jade Ring Armoury above Colin's Maces and a Traveling Wagon near the Blue Tower. Needs `commons` and `help-format`. |
-| [kensei](kensei) | The Kensei (Sword Saint): a duelist with one blade (one-handed blades and the Newhaven club, leather armour) who spends Kai on fifteen jutsu, listed by `jutsu`; the Mongoose jutsu dart into the next room to strike and back (`mongoose <direction> [foe]`). Four new swords sold in Kurogane's Forge, west of Helfgrim's Blades. Needs `commons` and `help-format`, and silvermere-lua's PR #61. |
-| [help-format](help-format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
-| [commons](commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`, `depends = ["commons"]`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it. Installed alone it changes nothing. |
-| [invisibility](invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
-| [newhaven-arena](newhaven-arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
-| [debugger](debugger) | Debug feeds: packs register feeds and log to them through `sm.require('packs.debugger.debugger')`; operators subscribe per character. Needs silvermere-lua's PRs #64-#67. |
-| [sysop-tools](sysop-tools) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
-| [old-trade-road](old-trade-road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18). Needs silvermere-lua's new rooms and maps. |
-| [rng_guard](rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
-
-Each pack's design notes are in its `design/` folder.
+Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the MajorMUD server: new classes, abilities, items, zones and the rules that go with them. They need silvermere's Lua scripting, from [jyurkiw/silvermere-lua](https://github.com/jyurkiw/silvermere-lua): its `main` or later, which has the `cast` and `swing` hooks the packs use.
 
 **Documentation and tutorials:** <https://jyurkiw.github.io/silvermere-modules/> (built from `book/`). They cover the packs, the Lua environment, every hook, how packs are tested, and how each pack here was built.
 
+## Layout
+
+Every pack lives in one of eight folders, by what it's mainly *for*:
+
+| Folder | A pack goes here when it's mainly... |
+|---|---|
+| [`abilities`](abilities) | new spells, powers or other abilities for existing classes (`abilities/spells/...`) |
+| [`classes`](classes) | a new class |
+| [`items`](items) | items, and the shops that sell them |
+| [`monsters`](monsters) | new monsters |
+| [`quests`](quests) | quests |
+| [`systems`](systems) | a game-wide rule, or a library other packs build on |
+| [`tools`](tools) | something for operators or pack authors, not players |
+| [`zones`](zones) | rooms and maps: a new area, or changes to an existing one |
+
+A pack is a self-contained whole, so it often holds more than its folder's kind:
+- **The Armsman** is in `classes`, though it also defines its tactics and maneuvers (abilities). Its throwing weapons and their shops are a pack of their own in `items`.
+- **Warlock weapon enchants** is in `abilities`, because it exists for its new Warlock spells, though it also adds shops to sell them.
+
+Put a pack where someone would look for its main thing. Use underscores in pack names (`war_mage`, not `war-mage`): the folder's name is the pack's name.
+
+`skills/` holds agent skills for working here, `book/` the documentation, `tests/` the test binary every pack's tests run in, and `tools/zonemap.py` draws a zone before you write it.
+
+## The packs
+
+Each pack's design notes are in its `design/` folder. A pack lists the packs it needs as `depends` in its `pack.toml`, and `scripts install` brings them along.
+
+### Abilities
+
+| Pack | What it adds |
+|---|---|
+| [warlock_weapon_enchants](abilities/spells/warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
+| [invisibility](abilities/spells/invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
+
+### Classes
+
+| Pack | What it adds |
+|---|---|
+| [armsman](classes/armsman) | The Armsman: five tactics and five maneuvers (strike, kick, stomp, throw, sweep). Needs `armsman_weapons` and `help_format`. |
+| [kensei](classes/kensei) | The Kensei (Sword Saint): a duelist with one blade (one-handed blades and the Newhaven club, leather armour) who spends Kai on fifteen jutsu, listed by `jutsu`; the Mongoose jutsu dart into the next room to strike and back (`mongoose <direction> [foe]`). Four new swords sold in Kurogane's Forge, west of Helfgrim's Blades. Needs `commons` and `help_format`, and silvermere-lua's PR #61. |
+| [sohei](classes/sohei) | The Sohei (Warrior Monk): a Kai fighter in scale who swings a two-handed staff or club for heavy crits, with thirteen forms (the Ways of the Bull, the Meteor, the Hungry Ghost, the Typhoon ...), the Jade Ring Armoury above Colin's Maces and a Traveling Wagon near the Blue Tower. Needs `commons` and `help_format`. |
+| [war_mage](classes/war_mage) | The War Mage: a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). No shield. Needs `help_format`. |
+| [warden](classes/warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets` and `help_format`, and silvermere-lua's PRs #2-#16. |
+
+Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer), [smoke_binder](classes/smoke_binder) and [warlord](classes/warlord).
+
+### Items
+
+| Pack | What it adds |
+|---|---|
+| [armsman_weapons](items/armsman_weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
+
+### Monsters and quests
+
+None yet.
+
+### Systems
+
+| Pack | What it adds |
+|---|---|
+| [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it. Installed alone it changes nothing. |
+| [pets](systems/pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13). |
+| [rng_guard](systems/rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
+
+### Tools
+
+| Pack | What it adds |
+|---|---|
+| [debugger](tools/debugger) | Debug feeds: packs register feeds and log to them through `sm.require('packs.debugger.debugger')`; operators subscribe per character. Needs silvermere-lua's PRs #64-#67. |
+| [help_format](tools/help_format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
+| [room_command](tools/room_command) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
+
+[`tools/zonemap.py`](tools/zonemap.py) isn't a pack: it lays a zone's rooms out on a grid and draws them, so two rooms never land on one spot (`python tools/zonemap.py`).
+
+### Zones
+
+| Pack | What it adds |
+|---|---|
+| [newhaven_arena](zones/newhaven_arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
+| [old_trade_road](zones/old_trade_road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18). Needs silvermere-lua's new rooms and maps. |
+
 ## Installing
 
-Once silvermere can install packs (see silvermere-lua's `design/script-packs.md`):
+Install a pack by its folder in this repository. Its dependencies come with it. Restart the server to load it.
+
+Abilities:
 
 ```bash
-silvermere scripts install jyurkiw/silvermere-modules:armsman
-silvermere scripts install jyurkiw/silvermere-modules:war-mage
+silvermere scripts install jyurkiw/silvermere-modules:abilities/spells/invisibility
+silvermere scripts install jyurkiw/silvermere-modules:abilities/spells/warlock_weapon_enchants
 ```
 
-Until then, copy a pack's `.lua` files into the server's `scripts/` folder, set `scripts.enabled = true` in `silvermere.toml`, and run `silvermere scripts check`.
+Classes:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:classes/armsman    # with armsman_weapons, help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/kensei     # with commons, help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/sohei      # with commons, help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/war_mage   # with help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/warden     # with pets, help_format
+```
+
+Items:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:items/armsman_weapons
+```
+
+Systems:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:systems/commons
+silvermere scripts install jyurkiw/silvermere-modules:systems/pets
+silvermere scripts install jyurkiw/silvermere-modules:systems/rng_guard
+```
+
+Tools:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:tools/debugger
+silvermere scripts install jyurkiw/silvermere-modules:tools/help_format
+silvermere scripts install jyurkiw/silvermere-modules:tools/room_command
+```
+
+Zones:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:zones/newhaven_arena
+silvermere scripts install jyurkiw/silvermere-modules:zones/old_trade_road
+```
+
+Add `@<tag or branch>` to install a particular version: `jyurkiw/silvermere-modules:classes/armsman@main`. Scripts are off until `scripts.enabled = true` in `silvermere.toml`. `silvermere scripts list`, `update <pack>` and `remove <pack>` manage what's installed, and `silvermere scripts check` checks a server's scripts without starting it.
 
 ## Testing
 
@@ -55,16 +156,21 @@ silvermere-testkit = { path = "../silvermere-lua/crates/silvermere-testkit" }
 silvermere-types = { path = "../silvermere-lua/crates/silvermere-types" }
 ```
 
-A new test file goes in the list in `tests/packs.rs`. The tests need no stock game files: the fixtures are records built in code.
+A new test file goes in the list in `tests/packs.rs`, with its path from the repository's top (`#[path = "../classes/armsman/tests/engine.rs"]`). The tests need no stock game files: the fixtures are records built in code.
 
-## Layout
+## A pack's manifest
 
-Each pack is a folder with a `pack.toml`:
+Each pack is a folder with a `pack.toml`. Its `name` is the folder's name:
 
 ```toml
 name = "armsman"
 version = "0.1.0"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"               # the silvermere script API version
-depends = ["armsman-weapons"]  # other packs it needs
+depends = [                    # other packs it needs, each with where to get it
+  { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
 ```
+
+**Give every dependency its `source`.** The installer looks for a dependency beside the pack first, in the same folder (`classes/`), and then at its `source`. A pack that needs another in a different folder has to name where that one is. A plain name (`depends = ["help_format"]`) only finds a pack in the same folder.
