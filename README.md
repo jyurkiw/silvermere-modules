@@ -6,7 +6,7 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 
 ## Layout
 
-Every pack lives in one of eight folders, by what it's mainly *for*:
+Every pack lives in one of nine folders, by what it's mainly *for*:
 
 | Folder | A pack goes here when it's mainly... |
 |---|---|
@@ -15,6 +15,7 @@ Every pack lives in one of eight folders, by what it's mainly *for*:
 | [`items`](items) | items, and the shops that sell them |
 | [`monsters`](monsters) | new monsters |
 | [`quests`](quests) | quests |
+| [`races`](races) | a new race |
 | [`systems`](systems) | a game-wide rule, or a library other packs build on |
 | [`tools`](tools) | something for operators or pack authors, not players |
 | [`zones`](zones) | rooms and maps: a new area, or changes to an existing one |
@@ -56,7 +57,7 @@ Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer)
 |---|---|
 | [armsman_weapons](items/armsman_weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
 
-### Monsters and quests
+### Monsters, quests and races
 
 None yet.
 
