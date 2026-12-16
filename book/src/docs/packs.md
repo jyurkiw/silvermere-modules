@@ -1,6 +1,6 @@
 # Packs
 
-A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack sits in a folder for its kind: `abilities`, `classes`, `items`, `monsters`, `quests`, `systems`, `tools` or `zones` (the [README](https://github.com/jyurkiw/silvermere-modules#layout) says which goes where). Pack names use underscores.
+A pack is a folder of Lua scripts with a `pack.toml` at its top. On a server it lives under `scripts/packs/<name>/`. In this repository, each pack sits in a folder for its kind: `abilities`, `classes`, `items`, `monsters`, `quests`, `races`, `systems`, `tools` or `zones` (the [README](https://github.com/jyurkiw/silvermere-modules#layout) says which goes where). Pack names use underscores.
 
 ```text
 classes/warden/

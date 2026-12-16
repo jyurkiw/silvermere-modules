@@ -16,8 +16,8 @@ Off `main`, named `<pack>/<topic>` or `<pack>/NN-<topic>` for a numbered series:
 
 ## Where a new pack goes
 
-In one of `abilities/`, `classes/`, `items/`, `monsters/`, `quests/`, `systems/`, `tools/` or
-`zones/`, by what it's mainly for (the README's Layout section has the rule and examples). The
+In one of `abilities/`, `classes/`, `items/`, `monsters/`, `quests/`, `races/`, `systems/`,
+`tools/` or `zones/`, by what it's mainly for (the README's Layout section has the rule and examples). The
 folder's name is the pack's `name`, with underscores (`war_mage`). Every `depends` entry gives
 its `source` (`jyurkiw/silvermere-modules:<folder>/<pack>`): a plain name is only found beside
 the pack, in the same folder.
