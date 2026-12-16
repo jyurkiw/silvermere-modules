@@ -24,6 +24,8 @@ mod commons;
 mod commons_combat;
 #[path = "../systems/commons/tests/powers.rs"]
 mod commons_powers;
+#[path = "../systems/commons/tests/spawns.rs"]
+mod commons_spawns;
 #[path = "../systems/commons/tests/walk.rs"]
 mod commons_walk;
 #[path = "../tools/debugger/tests/commands.rs"]

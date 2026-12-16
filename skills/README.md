@@ -38,6 +38,10 @@ Each skill's `description` says when it applies, so the agent picks it up from t
   a pack. Never hard-code a class rule in the engine.
 - **No stock game text in the repositories.** Never copy stock room, item, monster or help text
   into a pack, a doc or a test. Write new text, and change only the fields a pack needs.
+- **Shared helpers go in commons.** A helper more than one pack could use (a spawn list, a
+  walk, a list layout) goes in `systems/commons` as `commons.<area>`, with its own tests, and
+  the pack that first needs it lists `commons` in `depends`. Packs then call it rather than
+  each writing their own. Raise `commons.VERSION` only for a change that breaks callers.
 - **The stock database is read-only.** `E:/Repos/silvermere-lua/data/silvermere.db` is
   opened with `?mode=ro` for looking things up, and never committed.
 - **Small pull requests,** each tested, with a mutation check of the new tests.
