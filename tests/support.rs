@@ -9,7 +9,7 @@ pub fn vm() -> Vm {
 
 /// The help-format library's script and where a pack requires it from.
 pub const HELP_FORMAT_PATH: &str = "packs/help-format/help_format.lua";
-pub const HELP_FORMAT: &str = include_str!("../help-format/help_format.lua");
+pub const HELP_FORMAT: &str = include_str!("../tools/help-format/help_format.lua");
 
 /// The help-format library, for loading beside a pack that requires it.
 pub fn help_format() -> (String, String) {

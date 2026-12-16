@@ -14,8 +14,8 @@ use silvermere_types::enums::MessageLevel;
 use silvermere_types::ids::ClassNo;
 
 const ARMSMAN: &str = include_str!("../armsman.lua");
-const DEBUGGER: &str = include_str!("../../debugger/debugger.lua");
-const COMMANDS: &str = include_str!("../../debugger/commands.lua");
+const DEBUGGER: &str = include_str!("../../../tools/debugger/debugger.lua");
+const COMMANDS: &str = include_str!("../../../tools/debugger/commands.lua");
 
 fn setup() -> World {
     let mut w = world();

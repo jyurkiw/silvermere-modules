@@ -14,8 +14,8 @@ use silvermere_types::enums::{ItemType, WornLocation};
 use silvermere_types::ids::{ClassNo, ItemNo};
 
 const WAR_MAGE: &str = include_str!("../war_mage.lua");
-const DEBUGGER: &str = include_str!("../../debugger/debugger.lua");
-const COMMANDS: &str = include_str!("../../debugger/commands.lua");
+const DEBUGGER: &str = include_str!("../../../tools/debugger/debugger.lua");
+const COMMANDS: &str = include_str!("../../../tools/debugger/commands.lua");
 
 fn setup() -> World {
     let mut w = world();

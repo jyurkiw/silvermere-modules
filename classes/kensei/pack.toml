@@ -1,0 +1,8 @@
+name = "kensei"
+version = "0.1.0"
+description = "The Kensei (Sword Saint): a duelist with one blade who spends Kai on jutsu, the sword forms of its school"
+requires = ">=1"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "help-format", source = "jyurkiw/silvermere-modules:tools/help-format" },
+]

@@ -2,7 +2,10 @@ name = "armsman"
 version = "0.4.4"
 description = "The Armsman: tactics and maneuvers"
 requires = ">=1"
-depends = ["armsman-weapons", "help-format"]
+depends = [
+  { name = "armsman-weapons", source = "jyurkiw/silvermere-modules:items/armsman-weapons" },
+  { name = "help-format", source = "jyurkiw/silvermere-modules:tools/help-format" },
+]
 
 # design/Armsman.md
 [settings]
