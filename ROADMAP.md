@@ -51,6 +51,35 @@ Then:
   without killing him.
 - **The toad's poison,** after E4 (silvermere-lua#89).
 
+## Pack tables
+
+A database space of its own for each pack that asks for one: a PostgreSQL schema, or a
+SQLite file. It's big: it splits by database, by layer, and across three repos. The design,
+the plan and its decisions are in [pack_tables.md](systems/pack_tables/design/pack_tables.md).
+Nothing is built.
+
+**Terminology:** this feature is **pack tables**, never "mod tables" or "module DB".
+Silvermere already uses "mod" for Nightmare Redux `.mdb` mods (`/v1/mods`). The book will
+say so explicitly.
+
+PostgreSQL comes first in every part, SQLite second. It builds on `silvermere scripts
+install` / `update` / `remove`: a pack's space is made and its migrations run as steps of
+those.
+
+| Part | What | Where |
+|---|---|---|
+| 0 | Groundwork: the docs-anchor test; mod-tables.md deleted | silvermere-lua |
+| 1 | `[scripts.tables]`, and `[data]` / `[db]` in `pack.toml`, read and checked | silvermere-lua |
+| 2 | Spaces on PostgreSQL: schema, role, grants, admin URL, echo, migrations | silvermere-lua |
+| 3 | Spaces on SQLite: `data/packs/<pack>/`, the same runner | silvermere-lua |
+| 4 | Backups cover the spaces; install checks with docs-pointing errors | silvermere-lua |
+| 5 | `sm.store` at the memory level, written behind; `mock_sm` support | silvermere-lua, this repo |
+| 6 | The character load level | silvermere-lua |
+| 7 | Sharing between packs (after E3, [silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88)) | silvermere-lua |
+| 8 | Hooks: `character_deleted`, saving, room events | silvermere-lua |
+| 9 | Tools show `arena-spawn` lairs (orc hole, bridge, arena): their lists reach smt (needs no spaces; can go first) | this repo, silvermere-tools |
+| 10 | Docs: `docs/pack-tables.md`, a book chapter, the skills | all three |
+
 ## Quests planned
 
 - **Captain Janus** (the warmage camp): a quest giver, an alternative to the graveyard trainer
