@@ -21,8 +21,10 @@ M.GATE = { map = 1, room = 47 }
 -- the road's monsters, a file each under monsters/; each answers its monster's number
 M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
 M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+M.ROYAL_ARMY_WITCHUNTER = sm.require('packs.old_trade_road.monsters.royal_army_witchunter')
 M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
 M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
+M.CARNIVEROUS_GIANT_CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
 
 -- the road's rooms as a graph: the gate and the road are added to it, then defined
 local road = rb.graph()
@@ -35,17 +37,24 @@ local road = rb.graph()
 -- count as spaces, so the lines here needn't match the room's. The definition wraps it to
 -- the room's lines, and the game indents it when it shows it.
 rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
-  desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
-    across the city, they stand over ten feet high, and are made of three foot thick,
-    steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
-    sentry. Westwall St. continues to the north and south, while Crown street angles
-    off to the east.]],
-  spawn = rb.spawn_group{ group = 'Wanderer' } })
+    desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
+        across the city, they stand over ten feet high, and are made of three foot thick,
+        steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
+        sentry. Westwall St. continues to the north and south, while Crown street angles
+        off to the east.]],
+    spawn = rb.lair{
+        type = 'arena-spawn',
+        group = 'Wanderer',
+        monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER, M.ROYAL_ARMY_ENGINEER,
+                     M.ROYAL_ARMY_WITCHUNTER },
+        min = 6, max = 6, per_round = 6,
+        regendelay = 10 }
+    })
 
 local road_path = {
-    rb.W, rb.W, rb.W, rb.W,
+    rb.W, rb.W, rb.W, rb.W, rb.W,
     rb.NW, rb.N, rb.N, rb.NW, rb.NW, rb.W, rb.NW,
-    rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N,
+    rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N,
     rb.NW, rb.W, rb.W, rb.W, rb.NW,
     rb.N, rb.N, rb.N,
     rb.W, rb.W, rb.W,
@@ -54,12 +63,18 @@ local road_path = {
 
 local addendum_text = {
     ['dogs'] = 'Flies swarm the rotting carcas of a farmer\'s cow that lies nearby; food for wild dogs.',
-    ['goblin_bushes'] = 'Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.'
+    ['goblin_bushes'] = 'Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.',
+    ['cicada_singing'] = 'You can hear the soft sound of a low stringed instrument in the distance.'
 }
 
 local road_adendiums = {
     [2] = addendum_text['dogs'],
-    [4] = addendum_text['goblin_bushes']
+    [4] = addendum_text['goblin_bushes'],
+    [7] = addendum_text['cicada_singing'],
+    [9] = addendum_text['cicada_singing'],
+    [19] = addendum_text['cicada_singing'],
+    [21] = addendum_text['cicada_singing'],
+    [23] = addendum_text['cicada_singing'],
 }
 
 local base_room_desc = 
@@ -123,12 +138,12 @@ rb.path(road, {
     -- rooms 12 to 14 are the Western Bridge, rooms of their own in the middle of the road:
     -- they take nothing of the road's (name, description, spawning), only what they give here
     path_room_list = {
-        [12] = bridge_room('western_bridge_south',
+        [14] = bridge_room('western_bridge_south',
             [[The old trade road gives way to a sturdy wooden bridge over the Silver River. Its
               planks have seen better days, and the railings sag in places. Further out on the
               bridge, royal army soldiers stand guard.]]),
         -- the middle of the bridge, where the squad keeps watch over the engineer
-        [13] = bridge_room('western_bridge',
+        [15] = bridge_room('western_bridge',
             [[This sturdy wooden bridge has seen better days, but a squad of royal army
               soldiers stand guard as a royal engineer studies the bridge, taking stock of what
               repairs are necessary.]],
@@ -137,17 +152,20 @@ rb.path(road, {
             -- stays down a while
             rb.lair{ type = 'arena-spawn', group = 'Wanderer',
                 always = { M.ROYAL_ARMY_ENGINEER },
-                monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
+                monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_WITCHUNTER, M.ROYAL_ARMY_ARCHER },
                 min = 3, max = 3, per_round = 3, regendelay = 5 }),
-        [14] = bridge_room('western_bridge_north',
+        [16] = bridge_room('western_bridge_north',
             [[The sturdy wooden bridge ends here, its last planks resting on a stone footing
               set into the riverbank. Behind you, royal army soldiers stand guard over the
               bridge.]]),
     },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
-        [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1,
-            regendelay = 1 },
+        [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1, regendelay = 1 },
+        [8] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 1, regendelay = 1 },
+        [10] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 1, regendelay = 2 },
+        [20] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 },
+        [22] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 }
     },
     room_blueprints = {
         room_desc = base_room_desc,

@@ -25,7 +25,7 @@ return monsters.build_monster {
     },
     arrive = '%s hurries in from %s, ledger in hand.',
     death = 'The royal army engineer slumps against the railing, his ledger spilling into the river.',
-    names = { before = { 'harried', 'squinting', 'ink-stained' }, keep = true },
+    names = { before = { 'harried', 'squinting', 'tired' }, keep = true },
     greeting = 'The engineer looks up from his ledger. "Rotten through, half these planks. Mind your step."',
     answers = {
         { 'BRIDGE', 'The engineer sighs. "Three weeks to shore it up, if the timber comes. Six if it doesn\'t."' },
