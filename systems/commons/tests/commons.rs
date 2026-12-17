@@ -71,16 +71,16 @@ fn a_pack_requires_commons_and_checks_its_version() {
          VERSION = commons.at_least(1).VERSION",
     ))
     .expect("the pack loads");
-    assert_eq!(global::<i64>("VERSION"), 1);
+    assert_eq!(global::<i64>("VERSION"), 2);
     lua::stop();
 }
 
 #[test]
 fn a_pack_written_for_a_later_commons_is_refused() {
-    let Err(err) = world(Some("sm.require('packs.commons.commons').at_least(2)")) else {
-        panic!("commons 1 is too old");
+    let Err(err) = world(Some("sm.require('packs.commons.commons').at_least(3)")) else {
+        panic!("commons 2 is too old");
     };
-    assert!(err.contains("needs commons 2 or later"), "{err}");
+    assert!(err.contains("needs commons 3 or later"), "{err}");
     assert!(
         err.contains("user.lua"),
         "the error is the user pack's: {err}"

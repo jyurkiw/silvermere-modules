@@ -15,7 +15,7 @@
 --   commons.walk     walks with 'random', on_done and the blow's hand-over; way_back (walk.lua)
 --   commons.powers   the spellbook listed as the stock list, under a pack's name (powers.lua)
 --   commons.spawns   a room's own list of monsters, spawned on its tick (spawns.lua)
---   commons.rooms    a zone's rooms laid out from a list of directions (rooms.lua)
+--   commons.rooms    a zone's rooms as a graph of paths, branches and loops (rooms.lua)
 --   commons.monsters a basic monster and its messages and texts in one call (monsters.lua)
 --
 -- A helper only does something when a pack calls it: commons registers no hook of its own
@@ -25,7 +25,7 @@ local M = {}
 
 -- Raised when a helper changes in a way that breaks the packs calling it; adding a helper
 -- doesn't raise it.
-M.VERSION = 1
+M.VERSION = 2
 
 M.combat = sm.require('packs.commons.combat')
 M.walk = sm.require('packs.commons.walk')

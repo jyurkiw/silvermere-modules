@@ -6,12 +6,15 @@ The `old_trade_road` pack builds a new zone west of the city. So far it does two
 
 This tutorial goes through both, and then shows how to add rooms of your own and put monsters in them.
 
+> **Sections 3 to 7 write every room out in full, on purpose.** The gate's change, the first room, every exit and the way back from each are written by hand, so you can see the base structure a room is made of and what each piece does. Real packs don't build zones this way: [section 8](#8-a-zone-as-a-graph-with-commons) builds the same gate and road with commons' room graph, which writes the exits both ways and the descriptions for you, and then goes on to branches and loops. Read sections 3 to 7 to understand rooms; use section 8 to make them.
+
 You'll use:
 
 - `sm.define.room` with `change`, to lay changes over a stock room
 - `sm.define.room` with `id` and `map`, to make a new room
 - `sm.id.map`, `sm.map.next` and `sm.map.next_room`, for map and room numbers
 - `exits`, and `desc` given as one paragraph
+- commons' room graph: `rooms.graph`, `rooms.existing`, `rooms.path`, `rooms.link` and `rooms.define`
 - the room fields that spawn monsters, and `sm.room.spawn`
 
 The script is [`zones/old_trade_road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/old_trade_road.lua), and the plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
@@ -128,7 +131,155 @@ end
 - **Names can come first:** an exit can name a room defined later in the file, or in another file, since the names are checked after every script has loaded.
 - **Special rooms** (a bridge, a gate) are easier to read as definitions of their own.
 
-## 8. Monsters in your rooms
+Sections 3 to 7 write every definition out, to show what a room is made of. Section 8 builds
+the same rooms with commons.
+
+## 8. A zone as a graph, with commons
+
+The loop above makes one straight road. A zone also branches, loops back on itself, and joins
+the rooms that were there before it. [commons](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/commons/README.md#commonsrooms)
+builds all of that as a graph:
+- **A graph is a plain table** of rooms and their exits, kept by name.
+- **The builders only add to it.** They define nothing.
+- **One call to `rooms.define` walks it at the end** and makes each room.
+
+By the time `define` runs, every exit is known. So each room gets its way back without you
+writing it, and each description names every exit its room ended up with.
+
+The pack lists commons in `depends`, and loads it at the top of its file:
+
+```lua
+local rb = sm.require('packs.commons.commons').at_least(2).rooms
+local road = rb.graph()
+```
+
+### The same gate and road
+
+Here is everything sections 3, 5 and 7 wrote by hand: the gate's change, `trade_road_1`, and
+the loop's five rooms west of it. Built with commons, it's this:
+
+```lua
+local rb = sm.require('packs.commons.commons').at_least(2).rooms
+
+M.GATE = { map = 1, room = 47 }
+
+local road = rb.graph()
+rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
+  desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
+    across the city, they stand over ten feet high, ... while Crown street angles
+    off to the east.]] })
+rb.path(road, {
+  path = { rb.W, rb.W, rb.W, rb.W, rb.NW, rb.N },   -- trade_road_1 west of the gate, then the loop's steps
+  origin = 'gate',
+  path_id_base = 'trade_road_%d',
+  path_map_name = 'The Old Trade Road',
+  room_blueprints = {
+    room_desc = 'The old trade road winds on between the fields.',
+    verb_list = { 'runs', 'spreads out' },
+    room_exit_desc = ' The road %s to the %s.',
+    room_exit_addt = ', the %s',
+    room_exit_addt_final = ', and the %s',
+  },
+})
+rb.define(road, { pack = 'old_trade_road', map = M.MAP })
+```
+
+It makes the same records:
+- **The gate** gets the same change as section 3: its name, its description, and
+  `west = 'trade_road_1'`. Its stock exits stay.
+- **`trade_road_1` to `trade_road_6`** are the rooms of sections 5 and 7. Each is joined to the
+  one before and the one after, `trade_road_1` to the gate, both ways.
+- **What you no longer write:** the `BACK` table, the loop, each room's way back, the first
+  room's way on, and the gate's west exit.
+- **The one difference** is the descriptions. Each now ends with a sentence naming its exits,
+  "The road runs to the east, and the west."
+
+The parts, one at a time:
+
+### Adding a stock room: the gate
+
+Room 1/47 isn't one of the pack's rooms, but the road starts there, so it goes in the graph too:
+
+```lua
+M.GATE = { map = 1, room = 47 }
+
+rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
+  desc = [[Before you stands the Western Gates of Silvermere. ...]],
+  mongroup = 1 })
+```
+
+- **`'gate'` is its name in the graph.** Paths and links use it from then on. Only the graph
+  knows the name, and the room keeps its map and number.
+- **The room is given by map and number,** `{ map = 1, room = 47 }`, as stock rooms are
+  everywhere (section 3).
+- **The last table holds the fields to change,** exactly as `change` takes them in section 3:
+  the name, the description and the spawn group here.
+- **`define` doesn't make it.** It writes the overlay of section 3,
+  `sm.define.room{ change = M.GATE, ... }`, with these fields and the exits the graph gives the
+  gate. Only those change, so the gate keeps its stock exits north, south and east.
+- **Don't reuse a direction it has.** The graph only knows the exits it made, and a path sent
+  out through a direction the gate already uses would replace that exit.
+- **Only stock rooms.** Another pack's rooms can't be changed, so they can't join your graph.
+  Give your room an exit to one, and ask that pack for the way back.
+
+### A path from it
+
+```lua
+rb.path(road, {
+    path = { rb.W, rb.W, rb.W, rb.W, rb.NW, rb.N, ... },
+    origin = 'gate',
+    path_id_base = 'trade_road_%d',
+    path_map_name = 'The Old Trade Road',
+    path_addendum_list = { [2] = 'Flies swarm the rotting carcass of a cow ...' },
+    room_blueprints = { room_desc = '...', verb_list = { 'runs', 'spreads out' }, ... },
+})
+```
+
+- **One room each step:** `trade_road_1`, `trade_road_2`, and so on. Each is reached from the
+  one before by its step's direction, and joined to it both ways.
+- **Joined to the gate both ways:** `origin = 'gate'` is a room of the graph, so the gate gets
+  `west = trade_road_1`, and `trade_road_1` gets its way back east. The two are on different
+  maps, so both become Map Change exits.
+- **Descriptions** come from the blueprint: the base paragraph, the step's addendum if it has
+  one, and a sentence naming the room's exits.
+
+### Branches and loops
+
+```lua
+rb.path(road, { path = { rb.N, rb.N }, origin = 'trade_road_6',
+    path_id_base = 'farm_track_%d', ... })                        -- a branch
+rb.path(road, { path = { rb.S, rb.W, rb.N }, origin = 'trade_road_2',
+    to = 'trade_road_4', path_id_base = 'ditch_%d', ... })        -- a loop
+rb.link(road, 'farm_track_2', rb.W, 'trade_road_9')               -- a single exit, both ways
+rb.room(road, { id = 'shed', name = 'A Shed', desc = '...',
+    exits = { south = 'farm_track_2' } })                         -- a room of its own
+```
+
+- **A branch** is a path whose `origin` is a room already in the graph.
+- **A loop** is a path with a `to`: its last direction is the step into that room, so
+  `{ S, W, N }` makes two rooms and joins the second to `trade_road_4`.
+- **A junction** names all its exits. Here `trade_road_6`'s description would name the farm
+  track as well, using the blueprint's second verb ("spreads out") for three exits or more.
+- **Mistakes stop the load** with the line that made them: a room name used twice, or one exit
+  leading to two rooms.
+
+### Defining it
+
+```lua
+rb.define(road, { pack = 'old_trade_road', map = M.MAP })
+```
+
+- **`pack` is required.** commons is the file calling `sm.define`, so without it the rooms would
+  be named as commons' own. With it, `define` writes each name in full,
+  `old_trade_road:trade_road_1`.
+- **`map`** is the map of every new room that doesn't give its own. The gate keeps map 1.
+- **Order:** rooms are defined in the order they were added, the gate's change among them.
+
+To check a zone before installing it, run its file under a plain Lua with
+[mock_sm](https://github.com/jyurkiw/silvermere-modules/blob/main/tools/mock_sm/README.md),
+which prints each definition.
+
+## 9. Monsters in your rooms
 
 A room spawns monsters through its own fields, as the stock rooms do:
 
@@ -149,7 +300,7 @@ sm.define.room{ id = 'encampment_gate', map = M.MAP, name = 'Royal Military Enca
 - **From a hook:** for spawns the fields can't describe, such as "at least one engineer", use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how.
 - **Your own monsters:** `SENTRY` above is a monster number: a stock one, or one your pack makes with `sm.define.monster` (`sm.id.monster('sentry')`). [Monsters from scratch](monsters.md) shows how to make one, and how a room's `mongroup`, `minlevel` and `maxlevel` choose it.
 
-## 9. The tests
+## 10. The tests
 
 The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/tests/road.rs). They build room 1/47 and its three neighbours as blank rooms, so they need none of the game's files. Then they check:
 - the gate's name and description, and that its stock exits are kept;
@@ -158,7 +309,7 @@ The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurk
 
 The tests run the definitions, and then start the scripts again, as the server does at every start.
 
-## 10. Trying it
+## 11. Trying it
 
 Install the pack and restart the server (see [Packs](../docs/packs.md)). Walk to the intersection of Westwall St. and Crown St., and go west.
 

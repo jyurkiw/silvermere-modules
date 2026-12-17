@@ -9,7 +9,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
-local rb = sm.require('packs.commons.commons').at_least(1).rooms
+local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 -- local M data table for this module, returned at the end
 local M = {}
@@ -21,18 +21,23 @@ M.GATE = { map = 1, room = 47 }
 -- the road's monsters, a file each under monsters/; each answers its monster's number
 M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
 
+-- the road's rooms as a graph: the gate and the road are added to it, then defined
+local road = rb.graph()
+
+-- The gate is a stock room, so it joins the graph by its map and number, and define changes
+-- it (its name, its description, its new exit west) rather than making it. Its stock exits
+-- north, south and east stay.
+--
 -- A description is one paragraph, written as a long string ([[...]]): its line breaks
 -- count as spaces, so the lines here needn't match the room's. The definition wraps it to
 -- the room's lines, and the game indents it when it shows it.
-sm.define.room{ change = M.GATE, name = 'Western Gate',
+rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
   desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
     across the city, they stand over ten feet high, and are made of three foot thick,
     steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
     sentry. Westwall St. continues to the north and south, while Crown street angles
     off to the east.]],
-  mongroup = 1,
-  -- the stock exits north, south and east stay
-  exits = { west = 'trade_road_1' } }
+  mongroup = 1 })
 
 local road_path = {
     rb.W, rb.W, rb.W, rb.W,
@@ -64,11 +69,10 @@ local base_room_exit_desc =
 local base_room_exit_addt = ', the %s'
 local base_room_exit_addt_final = ', and the %s'
 
-rb.build_rooms_from_path {
-    pack = 'old_trade_road',
+-- the road leaves the gate westward, joined to it both ways
+rb.path(road, {
     path = road_path,
-    origin = M.GATE,
-    map = M.MAP,
+    origin = 'gate',
     path_id_base = 'trade_road_%d',
     path_map_name = 'The Old Trade Road',
     path_addendum_list = road_adendiums,
@@ -79,6 +83,8 @@ rb.build_rooms_from_path {
         room_exit_addt = base_room_exit_addt,
         room_exit_addt_final = base_room_exit_addt_final
     }
-}
+})
+
+rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
 return M
