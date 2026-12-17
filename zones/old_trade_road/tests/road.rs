@@ -558,7 +558,7 @@ fn go_trail_leads_off_room_6_down_a_warded_trail_to_the_hidden_camp() {
     let room_6 = RoomKey::new(18, 6);
     let desc = w.room(room_6).unwrap().desc.join(" ");
     assert!(
-        desc.contains("A narrow game trail, almost lost in the weeds"),
+        desc.contains("You almost miss an old game trail heading to the southwest"),
         "the addendum hints at it: {desc}"
     );
     assert!(

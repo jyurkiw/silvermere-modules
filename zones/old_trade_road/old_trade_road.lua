@@ -48,7 +48,7 @@ local addendum_text = {
     ['dogs'] = 'Flies swarm the rotting carcas of a farmer\'s cow that lies nearby; food for wild dogs.',
     ['goblin_bushes'] = 'Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.',
     ['cicada_singing'] = 'You can hear the soft sound of a low stringed instrument in the distance.',
-    ['game_trail'] = 'A narrow game trail, almost lost in the weeds, leads off to the southwest.'
+    ['game_trail'] = 'You almost miss an old game trail heading to the southwest, as your eyes slide over the break in the foliage without really focusing.'
 }
 
 local road_adendiums = {

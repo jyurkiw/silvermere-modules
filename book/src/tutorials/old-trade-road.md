@@ -768,7 +768,7 @@ room's exits says so: you find it by reading the room, and take it by typing GO 
 An addendum on room 6, as the dogs and the goblin have:
 
 ```lua
-['game_trail'] = 'A narrow game trail, almost lost in the weeds, leads off to the southwest.'
+['game_trail'] = 'You almost miss an old game trail heading to the southwest, as your eyes slide over the break in the foliage without really focusing.'
 ```
 
 The exits sentence still reads "The road runs into the distance to the southeast, and the
