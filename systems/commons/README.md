@@ -42,8 +42,24 @@ local rooms = sm.require('packs.commons.commons').rooms
 
 ## `commons.rooms`
 
-Lays out a run of rooms from a list of directions, each joined to the next both ways, with
-descriptions written from a shared base.
+Lays out a zone's rooms as a graph: paths of rooms, branches off them, loops back, rooms of
+their own, and stock rooms the zone joins onto. The builders only add rooms and exits to the graph, a plain table, and define
+nothing. `rooms.define` then walks it and defines each room once. By then every exit is known,
+so each description names the exits its room ended up with, a junction's branch included.
+
+```lua
+local rooms = sm.require('packs.commons.commons').at_least(2).rooms
+
+local g = rooms.graph()
+rooms.existing(g, 'gate', { map = 1, room = 47 })                                -- a stock room
+rooms.path(g, { path = { rooms.W, rooms.W, rooms.NW }, origin = 'gate', ... })   -- the road
+rooms.path(g, { path = { rooms.N, rooms.W }, origin = 'trade_road_2', ... })    -- a branch
+rooms.path(g, { path = { rooms.S, rooms.W, rooms.N }, origin = 'trade_road_1',
+    to = 'trade_road_2', ... })                                                  -- a loop
+rooms.link(g, 'farm_track_2', rooms.SW, 'trade_road_3')                          -- a link
+rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', exits = { south = 'farm_track_2' } })
+rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
+```
 
 ### Directions
 
@@ -51,53 +67,151 @@ descriptions written from a shared base.
 `rooms.U` and `rooms.D` are the direction names a room's `exits` take (`'north'`, ...).
 `rooms.BACK[dir]` is the opposite: `rooms.BACK[rooms.NE]` is `'southwest'`.
 
-### `rooms.build_rooms_from_path(opts)`
+### `rooms.graph()`
 
-Defines one room for each step of `path`. Each room is joined to the one before it and the one
-after it.
+An empty graph. Room names in it are your pack's own: `'trade_road_1'`, not
+`'old_trade_road:trade_road_1'`. `define` writes them in full.
+
+### `rooms.existing(g, key, room, fields)`
+
+Adds a room that's already in the world, a stock room, to the graph. It goes in under a name
+of your choosing, `key`, and from then on it's a room of the graph like any other:
+- A path can start at it (`origin = 'gate'`) or end at it (`to = 'gate'`).
+- `rooms.link` reaches it.
+- Either way it gets its exit to your room as well as the way back, so you don't give it one
+  by hand.
+
+| Argument | What it is |
+|---|---|
+| `key` | Its name in the graph, for `origin`, `to` and `link`: `'gate'`. Only the graph knows this name. It isn't a record, and it never reaches the server. |
+| `room` | The room, by map and number: `{ map = 1, room = 47 }`. Stock rooms have no names to go by. |
+| `fields` | Other `sm.define.room` fields to change on it (`name`, `desc`, `mongroup`, ...), or nil. Not `id`, `change`, `map` or `exits`: the graph gives the exits, and the room keeps its map and number. |
+
+Returns `key`.
+
+What `define` does with it:
+- **It changes the room, not makes it.** It writes
+  `sm.define.room { change = room, exits = { ... }, ...fields }`, the same overlay the road file
+  used to write by hand. The database never changes, and removing the pack gives the stock room
+  back at the next start.
+- **Only the graph's exits are added.** The room keeps its own exits in every other direction.
+  The graph doesn't know about them, so don't send a path out through a direction the room
+  already uses, or the path's exit replaces the stock one.
+- **Its description stays its own.** A room from `existing` takes no blueprint: give `desc` in
+  `fields` to change it.
+- **Exits to it name it by number.** An exit from one of your rooms leads to `{ map, room }`.
+  Across maps, as from map 18 back to the city's map 1, the server makes that a Map Change exit,
+  both ways.
+- **Only stock rooms.** A room another pack makes can't be changed, so it can't join your graph.
+  Reach it with an exit of your own (`origin` for a path that starts there, or a room's
+  `exits`), and ask that pack for the way back.
+
+> **Later: one graph for every pack.** The goal is to lift the last limit. Every pack that
+> defines rooms would add them to one shared graph, and that graph would be defined once, after
+> every pack has loaded. A pack could then join, branch off or loop back to another pack's rooms
+> both ways, and each description would name exits other packs added. Two things are open:
+> - **A moment at the end of loading.** The server has no hook that runs once all packs have
+>   loaded, and the shared graph needs one, or an equivalent in commons.
+> - **Names that keep their pack.** The rooms would still need to be named by the pack that
+>   added them (`old_trade_road:trade_road_1`), not by whichever pack runs `define`.
+
+```lua
+M.GATE = { map = 1, room = 47 }
+
+local g = rooms.graph()
+rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate', desc = [[Before you stands ...]] })
+rooms.path(g, { path = { rooms.W, rooms.W }, origin = 'gate', path_id_base = 'trade_road_%d', ... })
+rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
+-- 1/47 gets name, desc and west = trade_road_1, and keeps its exits north, south and east;
+-- trade_road_1 gets east = { map = 1, room = 47 }
+```
+
+### `rooms.path(g, opts)`
+
+Adds one room for each step of `path`, each joined both ways to the one before it and the one
+after it. With `to`, the last step leads into that room instead of a new one. Returns the new
+rooms' names, in order.
 
 | Field | What it is |
 |---|---|
-| `pack` | Your pack's name (required). |
 | `path` | For each room, the direction you go to reach it from the one before: `{ rooms.W, rooms.W, rooms.NW, ... }`. |
-| `origin` | Where the first room's way back leads: a room name, or `{ map = m, room = r }`. |
-| `map` | The map the rooms are on (`sm.id.map(...)`). |
+| `origin` | Where the path starts. A room already in the graph, yours or one from `rooms.existing`, makes the path a branch off it, joined both ways. A room outside the graph (a name, or `{ map = m, room = r }`) gets only the first room's way back: give that room's exit to the path in its own definition, or add it with `rooms.existing` instead. Leave it out for a path that starts nowhere. |
+| `to` | Where the path ends, or nil. The last direction in `path` is then the step into it, so the path adds one room fewer: `{ rooms.S, rooms.W, rooms.N }` makes two rooms, and the second's north exit is `to`. A room in the graph is joined both ways, which closes a loop or joins two paths; a room outside it gets only the exit to it. |
 | `path_id_base` | The rooms' names, with one `%d` for the step: `'trade_road_%d'` gives `trade_road_1`, `trade_road_2`, ... |
 | `path_map_name` | The name every room is shown by. |
 | `path_addendum_list` | Extra details by step, `{ [2] = 'Flies swarm ...' }`, or nil. Steps it leaves out get none. |
 | `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc`, `room_exit_addt`, `room_exit_addt_final`. |
+| `fields` | Other `sm.define.room` fields every room of the path takes (`mongroup`, `maxlevel`, a `map` of their own, ...), or nil. |
 
-- **Exits:** room `i` gets an exit back toward room `i - 1`, or `origin` for the first, in the
-  direction `rooms.BACK[path[i]]`. It also gets one forward to room `i + 1` in the next step's
-  direction. The last room has only its way back.
-- **Descriptions:** each room's description is `build_room_desc` of the blueprint, naming the way
-  back first, then the way on.
-- **The room the road starts from** still needs its own exit to the first room, given in its own
-  definition.
-- **What it doesn't set:** the rooms come out plain, with no spawns, room type or flags. Give
-  those in a later `sm.define.room { change = ... }`, or extend the builder.
+Two paths can't share a `path_id_base`: the second's names are already in the graph.
+
+### `rooms.link(g, from, dir, to, opts)`
+
+An exit from `from`, a room of the graph, through `dir` to `to`. When `to` is in the graph too,
+it also gets the way back, through `rooms.BACK[dir]`. That's how a loop closes, or two paths
+meet. `to` may also be a room outside the graph, which then needs its own exit back in its own
+definition. `{ one_way = true }` as `opts` leaves out the way back.
+
+### `rooms.room(g, spec)`
+
+Adds one room. `spec` holds `sm.define.room`'s fields (`name`, `desc`, `maxlevel`, ...), passed
+on as they are, and:
+
+| Field | What it is |
+|---|---|
+| `id` | Its name (required), not yet in the graph. |
+| `exits` | Exits of its own, `{ south = 'farm_track_2' }`. These are one way: use `rooms.link` for both. |
+| `room_blueprint` | Description fields, in place of `desc`: the description is written by `define`, naming the room's exits then. |
+| `adder_detail` | A sentence for the blueprint's description, after its base. |
+
+Returns the name.
+
+### `rooms.define(g, opts)`
+
+Defines every room of the graph, in the order they were added, with `sm.define.room`. A room
+from `rooms.existing` is changed rather than made (see above).
+
+| Field | What it is |
+|---|---|
+| `pack` | Your pack's name (required). |
+| `map` | The map of every room that doesn't give its own. |
+
+- **Exits:** each room gets every exit the graph holds for it. One exit used for two different
+  rooms stops the load with the room and the direction, at the line that made the second one.
+- **Descriptions:** a room with a blueprint gets `build_room_desc` of it, naming its exits in
+  the order they were made. On a path that's the way back first, then the way on, then any
+  branch or link. Three exits or more take the blueprint's second verb.
+- **What it doesn't set:** the rooms come out plain, with no spawns, room type or flags, unless
+  their `fields` give them. Or give those in a later `sm.define.room { change = ... }`.
 
 ```lua
-sm.define.room { change = M.GATE, exits = { west = 'trade_road_1' } }
-
-rooms.build_rooms_from_path {
-    pack = 'old_trade_road',
+local g = rooms.graph()
+rooms.existing(g, 'gate', M.GATE)
+local road = {
+    room_desc = 'The old trade road runs through open fields.',
+    verb_list = { 'runs', 'spreads out' },
+    room_exit_desc = ' The road %s into the distance to the %s.',
+    room_exit_addt = ', the %s',
+    room_exit_addt_final = ', and the %s',
+}
+rooms.path(g, {
     path = { rooms.W, rooms.W, rooms.NW },
-    origin = M.GATE,
-    map = M.MAP,
+    origin = 'gate',
     path_id_base = 'trade_road_%d',
     path_map_name = 'The Old Trade Road',
     path_addendum_list = { [2] = 'Flies swarm a dead cow beside the road.' },
-    room_blueprints = {
-        room_desc = 'The old trade road runs through open fields.',
-        verb_list = { 'runs', 'spreads out' },
-        room_exit_desc = ' The road %s into the distance to the %s.',
-        room_exit_addt = ', the %s',
-        room_exit_addt_final = ', and the %s',
-    },
-}
+    room_blueprints = road,
+})
+rooms.path(g, {
+    path = { rooms.N },
+    origin = 'trade_road_2',
+    path_id_base = 'farm_track_%d',
+    path_map_name = 'A Farm Track',
+    room_blueprints = road,
+})
+rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 -- trade_road_2: 'The old trade road runs through open fields. Flies swarm a dead cow beside
--- the road. The road runs into the distance to the east, and the northwest.'
+-- the road. The road spreads out into the distance to the east, the northwest, and the north.'
 ```
 
 A description is wrapped to the room's lines and may need at most 7. A long base and an

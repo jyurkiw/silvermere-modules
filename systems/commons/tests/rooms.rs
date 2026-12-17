@@ -1,6 +1,6 @@
-//! commons.rooms: a run of rooms laid out from a list of directions, each joined to the one
-//! before (the first to where the road starts) and the one after, with descriptions from a
-//! shared base, an extra detail where given, and a sentence naming the exits.
+//! commons.rooms: a zone's rooms as a graph. Paths, branches and loops are added to it,
+//! and nothing is defined until `define` walks it: each room then gets its exits both ways
+//! and a description naming the exits it ended up with.
 
 use std::sync::Arc;
 
@@ -12,30 +12,65 @@ use silvermere_types::records::Room;
 
 use crate::commons::{USER_PACK, sources};
 
+// A road west from a gate, a farm track branching north off its middle room, and the track
+// looping back to the road's end.
 const ROAD: &str = r#"
     local rooms = sm.require('packs.commons.commons').rooms
     local MAP = sm.id.map('road')
     sm.define.room{ id = 'start', map = MAP, name = 'Gate', desc = 'A gate.',
       exits = { west = 'road_1' } }
-    rooms.build_rooms_from_path {
-      pack = 'user',
+    local blueprint = {
+      room_desc = 'A dusty road.',
+      verb_list = { 'runs', 'spreads out' },
+      room_exit_desc = ' The road %s to the %s.',
+      room_exit_addt = ', the %s',
+      room_exit_addt_final = ', and the %s',
+    }
+    local g = rooms.graph()
+    ROAD_IDS = rooms.path(g, {
       path = { rooms.W, rooms.W, rooms.NW },
       origin = 'start',
-      map = MAP,
       path_id_base = 'road_%d',
       path_map_name = 'Dusty Road',
       path_addendum_list = { [2] = 'Flies buzz.' },
-      room_blueprints = {
-        room_desc = 'A dusty road.',
-        verb_list = { 'runs', 'spreads out' },
-        room_exit_desc = ' The road %s to the %s.',
-        room_exit_addt = ', the %s',
-        room_exit_addt_final = ', and the %s',
-      },
-    }
+      room_blueprints = blueprint,
+    })
+    rooms.path(g, {
+      path = { rooms.N, rooms.W },
+      origin = 'road_2',
+      path_id_base = 'track_%d',
+      path_map_name = 'Farm Track',
+      room_blueprints = blueprint,
+    })
+    rooms.link(g, 'track_2', rooms.SW, 'road_3')
+    LANE_IDS = rooms.path(g, {
+      path = { rooms.S, rooms.W, rooms.N },
+      origin = 'road_1',
+      to = 'road_2',
+      path_id_base = 'lane_%d',
+      path_map_name = 'Muddy Lane',
+      room_blueprints = blueprint,
+    })
+    rooms.existing(g, 'square', { map = 1, room = 2140 }, { name = 'Town Square' })
+    LOFT_IDS = rooms.path(g, {
+      path = { rooms.U },
+      origin = 'square',
+      path_id_base = 'loft_%d',
+      path_map_name = 'A Loft',
+      room_blueprints = blueprint,
+    })
+    rooms.room(g, { id = 'shed', name = 'A Shed', desc = 'A tumbledown shed.',
+      exits = { south = 'track_2' } })
+    UNDEFINED = rooms.graph()
+    rooms.room(UNDEFINED, { id = 'nowhere', name = 'Nowhere', desc = 'Not built.' })
+    rooms.define(g, { pack = 'user', map = MAP })
     MAP_N = MAP
     START, ROAD_1, ROAD_2, ROAD_3 = sm.id.room('start', MAP), sm.id.room('road_1', MAP),
       sm.id.room('road_2', MAP), sm.id.room('road_3', MAP)
+    TRACK_1, TRACK_2, SHED = sm.id.room('track_1', MAP), sm.id.room('track_2', MAP),
+      sm.id.room('shed', MAP)
+    LANE_1, LANE_2 = sm.id.room('lane_1', MAP), sm.id.room('lane_2', MAP)
+    LOFT_1 = sm.id.room('loft_1', MAP)
     NE_BACK = rooms.BACK[rooms.NE]
     CROSSROADS = rooms.build_room_desc {
       room_desc = 'A square.', directions_out = { rooms.N, rooms.E, rooms.S },
@@ -45,26 +80,45 @@ const ROAD: &str = r#"
 "#;
 
 // exit slots, as the room record keeps them
+const NORTH: usize = 0;
 const SOUTH: usize = 1;
 const EAST: usize = 2;
 const WEST: usize = 3;
+const NORTHEAST: usize = 4;
 const NORTHWEST: usize = 5;
 const SOUTHEAST: usize = 6;
+const SOUTHWEST: usize = 7;
+const UP: usize = 8;
+const DOWN: usize = 9;
 
-fn world() -> World {
+/// A world with `script` as the user pack's file, or the defining error.
+fn try_world(script: &str) -> Result<World, String> {
     let mut w = crate::casting::world();
     let mut src = sources();
     src.push(("packs/user/pack.toml".to_string(), USER_PACK.to_string()));
-    src.push(("packs/user/user.lua".to_string(), ROAD.to_string()));
+    src.push(("packs/user/user.lua".to_string(), script.to_string()));
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: src,
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
         lock: IdLock::default(),
     }));
-    lua::define_into_world(&mut w).expect("the road is defined");
+    lua::define_into_world(&mut w)?;
     lua::start(&mut w).expect("the scripts start");
-    w
+    Ok(w)
+}
+
+fn world() -> World {
+    try_world(ROAD).expect("the road is defined")
+}
+
+/// The error defining `script` stops with.
+fn refused(script: &str) -> String {
+    let Err(err) = try_world(script) else {
+        panic!("refused");
+    };
+    lua::stop();
+    err
 }
 
 fn global(name: &str) -> i64 {
@@ -116,51 +170,197 @@ fn each_room_joins_the_one_before_and_the_one_after() {
         id("ROAD_2"),
         "back the way it came"
     );
-    let last = room(&w, "ROAD_3");
-    let open = last.exits.iter().filter(|e| e.target != RoomId(0)).count();
-    assert_eq!(open, 1, "the last room has only its way back");
     assert_eq!(exit(&w, "ROAD_3", SOUTH), 0);
     assert_eq!(room(&w, "ROAD_2").name, "Dusty Road");
+    let ids: Vec<String> = lua::host().unwrap().global("ROAD_IDS").unwrap();
+    assert_eq!(ids, ["road_1", "road_2", "road_3"], "path answers its ids");
     lua::stop();
 }
 
 #[test]
-fn descriptions_have_the_base_once_the_detail_and_the_exits() {
+fn a_branch_joins_its_origin_both_ways() {
+    let w = world();
+    assert_eq!(
+        exit(&w, "ROAD_2", NORTH),
+        id("TRACK_1"),
+        "the branch leaves the road"
+    );
+    assert_eq!(
+        exit(&w, "TRACK_1", SOUTH),
+        id("ROAD_2"),
+        "and leads back to it"
+    );
+    assert_eq!(exit(&w, "TRACK_1", WEST), id("TRACK_2"));
+    assert_eq!(room(&w, "TRACK_1").name, "Farm Track");
+    let junction = room(&w, "ROAD_2");
+    let open = junction
+        .exits
+        .iter()
+        .filter(|e| e.target != RoomId(0))
+        .count();
+    assert_eq!(
+        open, 4,
+        "the road's two ways, the branch and the lane's end"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_link_closes_a_loop_both_ways() {
+    let w = world();
+    assert_eq!(exit(&w, "TRACK_2", SOUTHWEST), id("ROAD_3"));
+    assert_eq!(
+        exit(&w, "ROAD_3", NORTHEAST),
+        id("TRACK_2"),
+        "the way back is made"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_path_with_an_end_joins_it_on_its_last_step() {
+    let w = world();
+    let ids: Vec<String> = lua::host().unwrap().global("LANE_IDS").unwrap();
+    assert_eq!(ids, ["lane_1", "lane_2"], "three steps, two new rooms");
+    assert_eq!(exit(&w, "ROAD_1", SOUTH), id("LANE_1"), "off the start");
+    assert_eq!(exit(&w, "LANE_1", NORTH), id("ROAD_1"));
+    assert_eq!(exit(&w, "LANE_1", WEST), id("LANE_2"));
+    assert_eq!(
+        exit(&w, "LANE_2", NORTH),
+        id("ROAD_2"),
+        "the last step leads into the end"
+    );
+    assert_eq!(
+        exit(&w, "ROAD_2", SOUTH),
+        id("LANE_2"),
+        "and the end leads back"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_stock_room_in_the_graph_is_changed_not_made() {
+    let before = crate::casting::world();
+    let stock = &before.rooms[&RoomKey::new(1, 2140)];
+    let w = world();
+    let square = &w.rooms[&RoomKey::new(1, 2140)];
+    let loft = room(&w, "LOFT_1");
+    assert_eq!(
+        square.exits[UP].target.0,
+        id("LOFT_1"),
+        "the path leaves it"
+    );
+    assert_eq!(
+        square.exits[UP].par1,
+        global("MAP_N") as u32,
+        "to the path's map"
+    );
+    assert_eq!(loft.exits[DOWN].target.0, 2140, "and leads back to it");
+    assert_eq!(loft.exits[DOWN].par1, 1, "on the stock room's map");
+    for (slot, exit) in stock.exits.iter().enumerate() {
+        if slot != UP {
+            assert_eq!(
+                square.exits[slot].target, exit.target,
+                "its own exits stay ({slot})"
+            );
+        }
+    }
+    assert_eq!(square.name, "Town Square", "fields change it");
+    let ids: Vec<String> = lua::host().unwrap().global("LOFT_IDS").unwrap();
+    assert_eq!(
+        ids,
+        ["loft_1"],
+        "the stock room isn't one of the path's rooms"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_stock_room_needs_its_map_and_number() {
+    let err = refused(&ROAD.replace("{ map = 1, room = 2140 }", "'1/2140'"));
+    assert!(
+        err.contains("room square: the room is { map = m, room = r }, by number"),
+        "{err}"
+    );
+    assert!(err.contains("user.lua"), "at the caller: {err}");
+}
+
+#[test]
+fn a_room_of_its_own_keeps_its_one_way_exits() {
+    let w = world();
+    assert_eq!(exit(&w, "SHED", SOUTH), id("TRACK_2"));
+    assert_eq!(
+        exit(&w, "TRACK_2", NORTH),
+        0,
+        "a room's own exits are one way"
+    );
+    assert_eq!(room(&w, "SHED").name, "A Shed");
+    lua::stop();
+}
+
+#[test]
+fn nothing_is_defined_until_define() {
+    let w = world();
+    assert!(
+        !w.rooms.values().any(|r| r.name == "Nowhere"),
+        "a graph never given to define makes no rooms"
+    );
+    lua::stop();
+}
+
+#[test]
+fn descriptions_name_the_exits_each_room_ends_up_with() {
     let w = world();
     assert_eq!(
         desc(&w, "ROAD_1"),
-        "A dusty road. The road runs to the east, and the west."
+        "A dusty road. The road spreads out to the east, the west, and the south."
     );
     assert_eq!(
         desc(&w, "ROAD_2"),
-        "A dusty road. Flies buzz. The road runs to the east, and the northwest."
+        "A dusty road. Flies buzz. The road spreads out to the east, the northwest, the north, and the south.",
+        "the junction names the branch too, with the crossroads verb"
     );
     assert_eq!(
         desc(&w, "ROAD_3"),
-        "A dusty road. The road runs to the southeast."
+        "A dusty road. The road runs to the southeast, and the northeast.",
+        "the loop's end names the link"
+    );
+    assert_eq!(
+        desc(&w, "TRACK_1"),
+        "A dusty road. The road runs to the south, and the west.",
+        "the way back first"
     );
     lua::stop();
 }
 
 #[test]
-fn a_road_with_no_pack_is_refused() {
-    let mut w = crate::casting::world();
-    let mut src = sources();
-    src.push(("packs/user/pack.toml".to_string(), USER_PACK.to_string()));
-    src.push((
-        "packs/user/user.lua".to_string(),
-        ROAD.replace("pack = 'user',", ""),
-    ));
-    w.script_setup = Some(Arc::new(ScriptSetup {
-        sources: src,
-        memory: 16 * 1024 * 1024,
-        budgets: Default::default(),
-        lock: IdLock::default(),
-    }));
-    let err = lua::define_into_world(&mut w).expect_err("no pack");
+fn define_needs_the_pack() {
+    let err = refused(&ROAD.replace("pack = 'user', ", ""));
     assert!(err.contains("pack is the calling pack's name"), "{err}");
     assert!(err.contains("user.lua"), "the user pack's error: {err}");
-    lua::stop();
+}
+
+#[test]
+fn two_rooms_through_one_exit_are_refused() {
+    let err = refused(&ROAD.replace(
+        "rooms.link(g, 'track_2', rooms.SW, 'road_3')",
+        "rooms.link(g, 'track_2', rooms.SW, 'road_3') rooms.link(g, 'track_2', rooms.SW, 'road_1')",
+    ));
+    assert!(
+        err.contains("room track_2 already has an exit southwest"),
+        "{err}"
+    );
+    assert!(err.contains("user.lua"), "at the caller: {err}");
+}
+
+#[test]
+fn a_room_id_twice_is_refused() {
+    let err = refused(&ROAD.replace(
+        "rooms.room(g, { id = 'shed'",
+        "rooms.room(g, { id = 'track_1', name = 'x', desc = 'x' }) rooms.room(g, { id = 'shed'",
+    ));
+    assert!(err.contains("there is already a room track_1"), "{err}");
+    assert!(err.contains("user.lua"), "at the caller: {err}");
 }
 
 #[test]

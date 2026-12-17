@@ -40,8 +40,13 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    A room that spawns from its own list of monsters (a few kinds, weighted, or one a player
    like an arena) uses commons' `spawns.room{ map, room, monsters, max, ... }` rather than a
    tick hook of its own; the pack lists `commons` in `depends`.
-   A road or corridor of rooms goes through `commons.rooms.build_rooms_from_path{ pack, path,
-   ... }`, and a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
+   A zone's roads and corridors go through a `commons.rooms` graph: `rooms.path` for each run
+   (a branch when its `origin` is a room already in the graph; a loop when its `to` is, the
+   last direction then being the step into it), `rooms.link` to join two rooms directly,
+   `rooms.room` for a room of its own, `rooms.existing(g, key, { map, room }, fields)` for a
+   stock room the zone joins (the gate; `define` changes it, adding only the graph's exits, so
+   never route a path through a direction it already uses), then one `rooms.define(g, { pack, map })`. Build the
+   whole graph before `define`, since descriptions name the exits each room has then. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
    `monsters/<id>.lua`, returning its number, loaded from the zone's file with
    `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`).

@@ -1,29 +1,29 @@
--- commons.rooms: a zone's rooms built from a list of directions, each joined to the next both
--- ways, with descriptions written from a shared base.
+-- commons.rooms: a zone's rooms as a graph. The builders only add rooms and exits to a
+-- graph (a plain table); `define` walks it and makes each room with sm.define.room. So paths
+-- can branch off each other, loop back and meet at junctions before anything is defined, and
+-- each description names the exits its room ends up with.
 --
 --   local rooms = sm.require('packs.commons.commons').rooms
 --
---   rooms.build_rooms_from_path { pack = 'old_trade_road',
---     path = { rooms.W, rooms.W, rooms.NW }, origin = M.GATE,
---     map = M.MAP, path_id_base = 'trade_road_%d', path_map_name = 'The Old Trade Road',
---     path_addendum_list = { [2] = 'Flies swarm ...' }, room_blueprints = { ... } }
+--   local g = rooms.graph()
+--   rooms.existing(g, 'gate', { map = 1, room = 47 })                     -- a stock room
+--   rooms.path(g, { path = { rooms.W, rooms.W, rooms.NW }, origin = 'gate',
+--     path_id_base = 'trade_road_%d', path_map_name = 'The Old Trade Road',
+--     path_addendum_list = { [2] = 'Flies swarm ...' }, room_blueprints = { ... } })
+--   rooms.path(g, { path = { rooms.N, rooms.N }, origin = 'trade_road_2',   -- a branch
+--     path_id_base = 'farm_track_%d', ... })
+--   rooms.path(g, { path = { rooms.N, rooms.W, rooms.SW }, origin = 'trade_road_1',
+--     to = 'trade_road_3', path_id_base = 'lane_%d', ... })      -- a loop: two rooms
+--   rooms.link(g, 'farm_track_2', rooms.W, 'trade_road_3')                  -- a link
+--   rooms.room(g, { id = 'orc_hole_1', name = 'A Sinkhole', desc = '...', maxlevel = 0 })
+--   rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
+--
 --   rooms.build_room_desc(opts)          -- one room's description, with its exits sentence
 --   rooms.room_blueprint_factory(base)   -- a fresh opts table for build_room_desc
 --
--- Everything here runs at load, as sm.define does. README.md beside this file has each
--- function's fields.
---
--- `pack` is the calling pack's name, and required. The server names a record by the pack of
--- the file that calls sm.define, which here is commons, so the builders write each name in
--- full (`old_trade_road:trade_road_1`) to make the rooms the calling pack's own.
+-- README.md beside this file has each function's fields.
 
 local M = {}
-
--- `name` in `pack`'s namespace; a name that already has one is left as it is.
-local function qualify(pack, name)
-  if type(name) ~= 'string' or name:find(':', 1, true) then return name end
-  return pack .. ':' .. name
-end
 
 M.N = 'north'
 M.NE = 'northeast'
@@ -42,6 +42,25 @@ M.BACK = {
   [M.NE] = M.SW, [M.SW] = M.NE, [M.NW] = M.SE, [M.SE] = M.NW,
   [M.U] = M.D, [M.D] = M.U,
 }
+
+-- The directions in a fixed order, for exits given together in one table.
+local DIRS = { M.N, M.NE, M.E, M.SE, M.S, M.SW, M.W, M.NW, M.U, M.D }
+
+-- The fields of a room spec the graph keeps itself; any other goes to sm.define.room.
+local SPEC_FIELDS = {
+  id = true, exits = true, room_blueprint = true, adder_detail = true,
+}
+
+-- `name` in `pack`'s namespace; a name that already has one is left as it is.
+local function qualify(pack, name)
+  if type(name) ~= 'string' or name:find(':', 1, true) then return name end
+  return pack .. ':' .. name
+end
+
+-- An error at the caller of the public function `fn` (`level` 4 from a helper it calls).
+local function bad(fn, what, level)
+  error(('commons.rooms.%s: %s'):format(fn, what), level or 3)
+end
 
 -- A room's description: `room_desc`, then `adder_detail` when given, then a sentence naming
 -- the exits in `directions_out`, in that order.
@@ -82,40 +101,209 @@ function M.room_blueprint_factory(base)
   }
 end
 
--- Defines one room a step of `opts.path`, each joined to the one before (the first to
--- `opts.origin`) and the one after.
-function M.build_rooms_from_path(opts)
-  local pack = opts.pack
-  if type(pack) ~= 'string' or pack == '' then
-    error("commons.rooms.build_rooms_from_path: pack is the calling pack's name, so the "
-      .. 'rooms are its own', 2)
+-- An empty graph: its rooms by id, and the order they were added in.
+function M.graph()
+  return { rooms = {}, order = {} }
+end
+
+local function is_graph(g)
+  return type(g) == 'table' and type(g.rooms) == 'table' and type(g.order) == 'table'
+end
+
+-- Sets room `from`'s exit `dir` to `to`. The same exit twice is fine; a different room
+-- through an exit already used is an error.
+local function set_exit(g, from, dir, to, fn)
+  local r = g.rooms[from]
+  local had = r.exits[dir]
+  if had ~= nil then
+    local same = had == to or (type(had) == 'table' and type(to) == 'table'
+      and had.map == to.map and had.room == to.room)
+    if not same then bad(fn, ('room %s already has an exit %s'):format(from, dir), 4) end
+    return
   end
-  local path = opts.path
-  local addenda = opts.path_addendum_list or {}
-  for i = 1, #path do
-    local back = M.BACK[path[i]]
-    local exits = {
-      [back] = qualify(pack, i == 1 and opts.origin or opts.path_id_base:format(i - 1)),
-    }
-    -- the description names the way back first, then the way on
-    local directions_out = { back }
-    local on = path[i + 1]
-    if on then
-      exits[on] = qualify(pack, opts.path_id_base:format(i + 1))
-      directions_out[2] = on
+  r.exits[dir] = to
+  r.exit_order[#r.exit_order + 1] = dir
+end
+
+-- Adds a room of the world (a stock room) to the graph, under the name `key`, so paths can
+-- start or end at it and links reach it both ways. `ref` is the room, { map = m, room = r }.
+-- define doesn't make it: it changes it with sm.define.room{ change = ref, ... }, adding the
+-- exits the graph gives it (its own exits in other directions stay) and `fields`, other
+-- sm.define.room fields to change (`name`, `desc`, `mongroup`, ...), when given. Returns key.
+function M.existing(g, key, ref, fields)
+  if not is_graph(g) then bad('existing', 'the first argument is a graph from rooms.graph()') end
+  if type(key) ~= 'string' or key == '' then
+    bad('existing', "existing(g, key, { map = m, room = r }): key is the room's name in the graph")
+  end
+  if g.rooms[key] then bad('existing', ('there is already a room %s'):format(key)) end
+  if type(ref) ~= 'table' or math.type(ref.map) ~= 'integer' or math.type(ref.room) ~= 'integer' then
+    bad('existing', ('room %s: the room is { map = m, room = r }, by number'):format(key))
+  end
+  if fields ~= nil and type(fields) ~= 'table' then
+    bad('existing', 'fields is a table of sm.define.room fields')
+  end
+  local copy = {}
+  for k, v in pairs(fields or {}) do
+    if k == 'id' or k == 'change' or k == 'exits' or k == 'map' then
+      bad('existing', ('room %s: fields can\'t give `%s`'):format(key, k))
     end
+    copy[k] = v
+  end
+  g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_order = {} }
+  g.order[#g.order + 1] = key
+  return key
+end
 
-    local blueprint = M.room_blueprint_factory(opts.room_blueprints)
-    blueprint.directions_out = directions_out
-    blueprint.adder_detail = addenda[i]
+-- Adds a room to the graph. `spec` holds sm.define.room's fields (`name`, `desc`, `map`,
+-- `mongroup`, ...), passed on as they are, and:
+--   id              its name (required), unique in the graph
+--   exits           exits of its own, { west = 'other_room' } or { east = { map, room } },
+--                   one way: link both ways with M.link
+--   room_blueprint  description fields for build_room_desc, in place of `desc`: the
+--                   description is written at define time, naming the room's exits then
+--   adder_detail    a sentence for the blueprint's description, after its base
+-- Returns the id.
+function M.room(g, spec)
+  if not is_graph(g) then bad('room', 'the first argument is a graph from rooms.graph()') end
+  if type(spec) ~= 'table' or type(spec.id) ~= 'string' or spec.id == '' then
+    bad('room', 'a room needs an `id`')
+  end
+  local id = spec.id
+  if g.rooms[id] then bad('room', ('there is already a room %s'):format(id)) end
+  local fields = {}
+  for k, v in pairs(spec) do
+    if not SPEC_FIELDS[k] then fields[k] = v end
+  end
+  g.rooms[id] = {
+    id = id, fields = fields, exits = {}, exit_order = {},
+    room_blueprint = spec.room_blueprint, adder_detail = spec.adder_detail,
+  }
+  g.order[#g.order + 1] = id
+  if spec.exits ~= nil then
+    if type(spec.exits) ~= 'table' then bad('room', 'exits is a table of direction = room') end
+    for _, dir in ipairs(DIRS) do
+      if spec.exits[dir] ~= nil then set_exit(g, id, dir, spec.exits[dir], 'room') end
+    end
+  end
+  return id
+end
 
-    sm.define.room {
-      id = qualify(pack, opts.path_id_base:format(i)),
-      map = opts.map,
-      name = opts.path_map_name,
-      desc = M.build_room_desc(blueprint),
-      exits = exits,
-    }
+-- An exit from room `from` (in the graph) through `dir` to `to`, and the way back from `to`
+-- through the opposite direction when `to` is a room of the graph. `to` may also be a room
+-- outside it, by name or `{ map = m, room = r }`: that room's own exit back is given in its
+-- own definition. `opts.one_way = true` leaves out the way back.
+function M.link(g, from, dir, to, opts)
+  if not is_graph(g) then bad('link', 'the first argument is a graph from rooms.graph()') end
+  if not g.rooms[from] then bad('link', ('no room %s in the graph'):format(tostring(from))) end
+  if not M.BACK[dir] then bad('link', ('%s is not a direction'):format(tostring(dir))) end
+  if to == nil then bad('link', 'link(g, from, direction, to)') end
+  set_exit(g, from, dir, to, 'link')
+  local inside = type(to) == 'string' and g.rooms[to] ~= nil
+  if inside and not (opts and opts.one_way) then
+    set_exit(g, to, M.BACK[dir], from, 'link')
+  end
+end
+
+-- Adds one room for each step of `opts.path`, each linked both ways to the one before (the
+-- first to `opts.origin`) and the one after. With `opts.to`, the last step leads into that
+-- room instead of a new one. Returns the new rooms' ids, in order.
+--   path                the direction each room is reached in from the one before
+--   origin              where the path starts: a room of the graph (a branch off it, linked
+--                       both ways), or one outside it, by name or { map, room } (only the
+--                       first room's way back is made)
+--   to                  where the path ends, or nil: the last direction is the step into it,
+--                       so the path adds one room fewer. A room of the graph is joined both
+--                       ways (a loop, or two paths meeting); one outside it gets only the
+--                       exit to it
+--   path_id_base        the rooms' ids, with one %d for the step: 'trade_road_%d'
+--   path_map_name       the name every room is shown by
+--   path_addendum_list  extra details by step, { [2] = '...' }, or nil
+--   room_blueprints     the description fields of build_room_desc
+--   fields              other sm.define.room fields for every room (mongroup, map, ...)
+function M.path(g, opts)
+  if not is_graph(g) then bad('path', 'the first argument is a graph from rooms.graph()') end
+  if type(opts) ~= 'table' or type(opts.path) ~= 'table' or #opts.path == 0 then
+    bad('path', 'path is a list of directions')
+  end
+  if type(opts.path_id_base) ~= 'string' or not opts.path_id_base:find('%d', 1, true) then
+    bad('path', "path_id_base is the rooms' ids with a %d for the step: 'trade_road_%d'")
+  end
+  for i, dir in ipairs(opts.path) do
+    if not M.BACK[dir] then bad('path', ('path[%d]: %s is not a direction'):format(i, tostring(dir))) end
+  end
+  local steps = #opts.path
+  if opts.to ~= nil then
+    steps = steps - 1
+    if steps == 0 and not (type(opts.origin) == 'string' and g.rooms[opts.origin]) then
+      bad('path', 'a one-step path with `to` joins origin to it: origin must be in the graph')
+    end
+  end
+  local addenda = opts.path_addendum_list or {}
+  local ids = {}
+  for i = 1, steps do
+    local dir = opts.path[i]
+    local spec = { id = opts.path_id_base:format(i), name = opts.path_map_name,
+      room_blueprint = opts.room_blueprints, adder_detail = addenda[i] }
+    for k, v in pairs(opts.fields or {}) do spec[k] = v end
+    local id = M.room(g, spec)
+    if i == 1 then
+      if opts.origin ~= nil then
+        if type(opts.origin) == 'string' and g.rooms[opts.origin] then
+          M.link(g, opts.origin, dir, id)
+        else
+          M.link(g, id, M.BACK[dir], opts.origin)
+        end
+      end
+    else
+      M.link(g, ids[i - 1], dir, id)
+    end
+    ids[i] = id
+  end
+  if opts.to ~= nil then
+    local last = ids[steps] or opts.origin
+    M.link(g, last, opts.path[#opts.path], opts.to)
+  end
+  return ids
+end
+
+-- Defines every room of the graph with sm.define.room, in the order they were added; a room
+-- from M.existing is changed instead, and exits to it name it by its map and number.
+--   pack  the calling pack's name (required): the server names a record by the pack of the
+--         file calling sm.define, here commons, so each name is written in full
+--         (`old_trade_road:trade_road_1`) to make the rooms the calling pack's own
+--   map   the map of every room that doesn't give its own
+function M.define(g, opts)
+  if not is_graph(g) then bad('define', 'the first argument is a graph from rooms.graph()') end
+  local pack = opts and opts.pack
+  if type(pack) ~= 'string' or pack == '' then
+    bad('define', "pack is the calling pack's name, so the rooms are its own")
+  end
+  -- where an exit to `to` leads: a stock room by number, any other by its full name
+  local function target(to)
+    local node = type(to) == 'string' and g.rooms[to]
+    if node and node.existing then return { map = node.existing.map, room = node.existing.room } end
+    return qualify(pack, to)
+  end
+  for _, id in ipairs(g.order) do
+    local r = g.rooms[id]
+    local def = {}
+    for k, v in pairs(r.fields) do def[k] = v end
+    def.exits = {}
+    for dir, to in pairs(r.exits) do def.exits[dir] = target(to) end
+    if r.existing then
+      def.change = { map = r.existing.map, room = r.existing.room }
+    else
+      def.id = qualify(pack, id)
+      def.map = def.map or opts.map
+      if def.map == nil then bad('define', ('room %s has no map: give define a map'):format(id)) end
+      if r.room_blueprint and def.desc == nil then
+        local bp = M.room_blueprint_factory(r.room_blueprint)
+        bp.directions_out = r.exit_order
+        bp.adder_detail = r.adder_detail
+        def.desc = M.build_room_desc(bp)
+      end
+    end
+    sm.define.room(def)
   end
 end
 
