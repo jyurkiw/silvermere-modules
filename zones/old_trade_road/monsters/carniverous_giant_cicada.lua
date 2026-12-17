@@ -2,6 +2,7 @@
 -- and pastures. Basic low-level monster.
 
 -- load sm if not the server for testing
+local sm = sm or require('tools.mock_sm.mock_sm')
 local monsters = sm.require('packs.commons.commons').at_least(1).monsters
 
 return monsters.build_monster {
