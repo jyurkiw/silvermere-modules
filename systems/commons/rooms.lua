@@ -28,6 +28,11 @@
 --   -- either one as `spawn` on a room, on rooms.existing, on rooms.side_room, or on a path
 --   -- (and by step, in its path_spawn_list)
 --
+--   -- a door or gate, the same door from both rooms: on a link, a path or a side room
+--   rooms.link(g, 'yard', rooms.N, 'shed', { exit = rooms.door{ lock = 'locked', bonus = -20 } })
+--   path_exit_list = { [5] = rooms.door{ gate = true, lock = 'locked' } }   -- into room 5
+--   rooms.side_room(g, 'yard', rooms.D, { id = 'cellar', ..., via = rooms.door{} })
+--
 --   -- a room's own commands, in its spec: JUMP EAST to one of two rooms, by weight
 --   commands = { jump = { usage = 'Jump which way?', ways = { east = {
 --     to = { { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } },
@@ -66,7 +71,7 @@ local DIRS = { M.N, M.NE, M.E, M.SE, M.S, M.SW, M.W, M.NW, M.U, M.D }
 -- The fields of a room spec the graph keeps itself; any other goes to sm.define.room.
 local SPEC_FIELDS = {
   id = true, exits = true, room_blueprint = true, adder_detail = true, spawn = true,
-  commands = true,
+  commands = true, via = true,
 }
 
 -- The room fields a spawn group or lair sets, which a room giving `spawn` can't also give.
@@ -432,16 +437,65 @@ end
 
 -- Sets room `from`'s exit `dir` to `to`. The same exit twice is fine; a different room
 -- through an exit already used is an error.
-local function set_exit(g, from, dir, to, fn)
+-- The exit builders' kinds, as `exit_kind` names them.
+local EXIT_KINDS = { door = true }
+
+-- A door or a gate, for an exit: `rooms.link(g, from, dir, to, { exit = rooms.door{...} })`,
+-- a path's `path_exit_list`, or a side room's `via`. One door seen from both rooms: the way
+-- back is the same door, as the server needs for opening, locking and picking to change both.
+--   gate        true: a Gate rather than a Door (they play alike)
+--   lock        'open', 'closed' (left out) or 'locked'
+--   bonus       added to the bash and pick-lock chances: -20 is harder, -250 near hopeless;
+--               above 0 it never locks
+--   open_steps  steps it stays open or unlocked once opened, 0 by default
+--   key         the item that unlocks it: a number, or an sm.id name; nil for none
+local DOOR_FIELDS = { gate = true, lock = true, bonus = true, open_steps = true, key = true }
+local LOCKS = { open = true, closed = true, locked = true }
+M.door = public(function(opts)
+  opts = opts or {}
+  if type(opts) ~= 'table' then fail('door', 'door{ lock = ..., bonus = ..., ... }') end
+  for k in pairs(opts) do
+    if not DOOR_FIELDS[k] then
+      fail('door', ('%s is not a field of a door (gate, lock, bonus, open_steps, key)')
+        :format(tostring(k)))
+    end
+  end
+  if opts.gate ~= nil and type(opts.gate) ~= 'boolean' then fail('door', 'gate is true or false') end
+  local lock = opts.lock or 'closed'
+  if not LOCKS[lock] then
+    fail('door', ("lock is 'open', 'closed' or 'locked': not %s"):format(tostring(lock)))
+  end
+  local bonus = opts.bonus or 0
+  if math.type(bonus) ~= 'integer' or bonus < -32768 or bonus > 32767 then
+    fail('door', ('bonus is a whole number: not %s'):format(tostring(bonus)))
+  end
+  if bonus > 0 and lock == 'locked' then
+    fail('door', 'a door with a bonus above 0 never locks: give lock or the bonus, not both')
+  end
+  local steps = opts.open_steps or 0
+  if math.type(steps) ~= 'integer' or steps < 0 then
+    fail('door', ('open_steps is a whole number, 0 or more: not %s'):format(tostring(steps)))
+  end
+  local key = opts.key
+  if key ~= nil and not ((math.type(key) == 'integer' and key > 0)
+      or (type(key) == 'string' and key ~= '')) then
+    fail('door', ('key is an item: a number, or an sm.id name: not %s'):format(tostring(key)))
+  end
+  return { exit_kind = 'door', both = true, type = opts.gate and 'gate' or 'door',
+    settings = { lock = lock, bonus = bonus, open_steps = steps, key = key } }
+end)
+
+local function set_exit(g, from, dir, to, fn, kind)
   local r = g.rooms[from]
   local had = r.exits[dir]
   if had ~= nil then
-    local same = had == to or (type(had) == 'table' and type(to) == 'table'
-      and had.map == to.map and had.room == to.room)
+    local same = (had == to or (type(had) == 'table' and type(to) == 'table'
+      and had.map == to.map and had.room == to.room)) and r.exit_kinds[dir] == kind
     if not same then fail(fn, ('room %s already has an exit %s'):format(from, dir)) end
     return
   end
   r.exits[dir] = to
+  r.exit_kinds[dir] = kind
   r.exit_order[#r.exit_order + 1] = dir
 end
 
@@ -473,7 +527,8 @@ M.existing = public(function(g, key, ref, fields)
   local spawn = fields and fields.spawn
   check_spawn('existing', key, spawn, copy)
   check_on('existing', key, copy.on)
-  g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_order = {},
+  g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_kinds = {},
+    exit_order = {},
     spawn = spawn, commands = check_commands('existing', key, fields and fields.commands) }
   g.order[#g.order + 1] = key
   return key
@@ -494,7 +549,7 @@ local function add_room(fn, g, spec)
   check_spawn(fn, id, spec.spawn, fields)
   check_on(fn, id, fields.on)
   g.rooms[id] = {
-    id = id, fields = fields, exits = {}, exit_order = {},
+    id = id, fields = fields, exits = {}, exit_kinds = {}, exit_order = {},
     room_blueprint = spec.room_blueprint, adder_detail = spec.adder_detail, spawn = spec.spawn,
     commands = check_commands(fn, id, spec.commands),
   }
@@ -527,10 +582,24 @@ local function add_link(fn, g, from, dir, to, opts)
   if not g.rooms[from] then fail(fn, ('no room %s in the graph'):format(tostring(from))) end
   if not M.BACK[dir] then fail(fn, ('%s is not a direction'):format(tostring(dir))) end
   if to == nil then fail(fn, 'link(g, from, direction, to)') end
-  set_exit(g, from, dir, to, fn)
+  if opts ~= nil and type(opts) ~= 'table' then fail(fn, 'opts is { one_way = true, exit = ... }') end
+  for k in pairs(opts or {}) do
+    if k ~= 'one_way' and k ~= 'exit' then
+      fail(fn, ('%s is not a link option (one_way, exit)'):format(tostring(k)))
+    end
+  end
+  local kind = opts and opts.exit
+  if kind ~= nil and not (type(kind) == 'table' and EXIT_KINDS[kind.exit_kind]) then
+    fail(fn, 'exit is an exit builder\'s: rooms.door{ ... }')
+  end
   local inside = type(to) == 'string' and g.rooms[to] ~= nil
+  if kind and kind.both and not (inside and not opts.one_way) then
+    fail(fn, ('a %s from %s %s is one door seen from both rooms: %s must be a room of the graph, '
+      .. 'and the link both ways'):format(kind.type, from, dir, tostring(to)))
+  end
+  set_exit(g, from, dir, to, fn, kind)
   if inside and not (opts and opts.one_way) then
-    set_exit(g, to, M.BACK[dir], from, fn)
+    set_exit(g, to, M.BACK[dir], from, fn, kind and kind.both and kind or nil)
   end
 end
 
@@ -559,7 +628,7 @@ M.side_room = public(function(g, from, dir, spec)
       tostring(spec.id), M.BACK[dir]))
   end
   local id = add_room('side_room', g, spec)
-  add_link('side_room', g, from, dir, id)
+  add_link('side_room', g, from, dir, id, spec.via ~= nil and { exit = spec.via } or nil)
   return id
 end)
 
@@ -630,6 +699,19 @@ M.path = public(function(g, opts)
   local addenda = by_number('path_addendum_list')
   local spawn_list = by_number('path_spawn_list')
   local handlers = by_number('path_handler_list')
+  -- the exit into each room by number, and into `to` (one past the last) when there is one
+  local exit_list = opts.path_exit_list or {}
+  if type(exit_list) ~= 'table' then fail('path', 'path_exit_list is a table by room number') end
+  local into_to = opts.to ~= nil and last + 1 or nil
+  for n in pairs(exit_list) do
+    if math.type(n) ~= 'integer' or n < first or (n > last and n ~= into_to) then
+      fail('path', ('path_exit_list[%s]: the path has no exit into room %s (its rooms are %d to %d%s)')
+        :format(tostring(n), tostring(n), first, last, into_to and (', and %d its `to`'):format(into_to) or ''))
+    end
+  end
+  local function exit_into(n)
+    return exit_list[n] ~= nil and { exit = exit_list[n] } or nil
+  end
   if next(handlers) and opts.fields and opts.fields.on ~= nil then
     fail('path', 'give path_handler_list or fields.on, not both')
   end
@@ -661,18 +743,25 @@ M.path = public(function(g, opts)
     if i == 1 then
       if opts.origin ~= nil then
         if type(opts.origin) == 'string' and g.rooms[opts.origin] then
-          add_link('path', g, opts.origin, dir, id)
+          add_link('path', g, opts.origin, dir, id, exit_into(n))
         else
+          if exit_list[n] ~= nil then
+            fail('path', ('path_exit_list[%d]: a door into the first room joins it to origin, '
+              .. 'so origin must be a room of the graph'):format(n))
+          end
           add_link('path', g, id, M.BACK[dir], opts.origin)
         end
+      elseif exit_list[n] ~= nil then
+        fail('path', ('path_exit_list[%d]: the first room has no way in without an origin'):format(n))
       end
     else
-      add_link('path', g, ids[i - 1], dir, id)
+      add_link('path', g, ids[i - 1], dir, id, exit_into(n))
     end
     ids[i] = id
   end
   if opts.to ~= nil then
-    add_link('path', g, ids[steps] or opts.origin, opts.path[#opts.path], opts.to)
+    add_link('path', g, ids[steps] or opts.origin, opts.path[#opts.path], opts.to,
+      into_to and exit_into(into_to))
   end
   return ids
 end)
@@ -701,7 +790,17 @@ M.define = public(function(g, opts)
     local def = {}
     for k, v in pairs(r.fields) do def[k] = v end
     def.exits = {}
-    for dir, to in pairs(r.exits) do def.exits[dir] = target(to) end
+    for dir, to in pairs(r.exits) do
+      local kind = r.exit_kinds[dir]
+      if kind == nil then
+        def.exits[dir] = target(to)
+      else
+        local e = { to = target(to), type = kind.type }
+        for k, v in pairs(kind.settings) do e[k] = v end
+        if type(e.key) == 'string' then e.key = sm.id.item(qualify(pack, e.key)) end
+        def.exits[dir] = e
+      end
+    end
     add_spawn(def, r.spawn)
     local map, number
     if r.existing then

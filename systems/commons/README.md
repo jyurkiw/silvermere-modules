@@ -147,6 +147,7 @@ rooms' names, in order.
 | `path_addendum_list` | Extra details by step, `{ [2] = 'Flies swarm ...' }`, or nil. Steps it leaves out get none. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room of the path, or nil (see below). |
 | `path_spawn_list` | A spawn group or lair by step, in place of `spawn` there: `{ [17] = rooms.lair{...} }`, or nil. Any lair type works, an arena-spawn included. |
+| `path_exit_list` | The exit into a room by number, an exit builder's (`rooms.door{...}`), or nil: `{ [5] = rooms.door{ lock = 'locked' } }` puts a locked door between rooms 4 and 5, both ways. With `to`, the number one past the last room is the exit into `to`. See [Doors and gates](#doors-and-gates-roomsdooropts). |
 | `path_handler_list` | A room's own hooks by step, like `path_addendum_list`: `{ [5] = { tick = function(ctx) ... end, after_enter = function(ctx, p) ... end } }`, or nil. Each becomes that room's `on` (see [A room's own hooks](#a-rooms-own-hooks-on)). Not with `fields.on`. |
 | `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc`, `room_exit_addt`, `room_exit_addt_final`. |
 | `fields` | Other `sm.define.room` fields every room of the path takes (`light`, a `map` of their own, ...), or nil. |
@@ -205,7 +206,8 @@ second path are keyed from 18.
 An exit from `from`, a room of the graph, through `dir` to `to`. When `to` is in the graph too,
 it also gets the way back, through `rooms.BACK[dir]`. That's how a loop closes, or two paths
 meet. `to` may also be a room outside the graph, which then needs its own exit back in its own
-definition. `{ one_way = true }` as `opts` leaves out the way back.
+definition. `{ one_way = true }` as `opts` leaves out the way back. `{ exit = rooms.door{...} }`
+makes the link a door, the same door both ways ([below](#doors-and-gates-roomsdooropts)).
 
 ### `rooms.room(g, spec)`
 
@@ -224,11 +226,44 @@ on as they are, and:
 
 Returns the name.
 
+### Doors and gates: `rooms.door(opts)`
+
+A door or gate you can open, close, lock, pick and bash, as the gate at Silvermere's town
+gates (1/1 east) is. It's an exit, not a room: give it where an exit is made.
+- **On a link:** `rooms.link(g, 'yard', rooms.N, 'shed', { exit = rooms.door{ lock = 'open' } })`.
+- **On a path:** `path_exit_list = { [5] = rooms.door{ gate = true, lock = 'locked' } }` is the
+  exit into room 5, from room 4 (or from `origin`, for the first room).
+- **Into a side room:** `rooms.side_room(g, 'yard', rooms.D, { id = 'cellar', ..., via = rooms.door{} })`.
+
+| Field | What it is |
+|---|---|
+| `gate` | `true` for a Gate rather than a Door. They play alike: the name is what changes. |
+| `lock` | `'open'`, `'closed'` (left out) or `'locked'`. |
+| `bonus` | Added to the bash and pick-lock chances, 0 when left out: `-20` is harder, `-250` near hopeless (the door at 9/724 east). Above 0, the door never locks. |
+| `open_steps` | Steps it stays open or unlocked once opened, 0 when left out. |
+| `key` | The item that unlocks it: a number, or an `sm.id` name (your pack's when it has no `:`), or nil. |
+
+```lua
+-- Silvermere's town gate at 1/1 east: a locked gate, no bonus, no key
+path_exit_list = { [1] = rb.door{ gate = true, lock = 'locked' } }
+-- the keep door at 9/724 east: locked, near hopeless to bash or pick, open a step
+rb.link(g, 'keep_yard', rb.E, 'keep_hall', { exit = rb.door{ lock = 'locked', bonus = -250, open_steps = 1 } })
+```
+
+- **One door, two rooms:** a door is the same door seen from both rooms. The server opens,
+  locks and picks both sides together only when the far room has the matching door back, so
+  commons always makes both. A door on a `one_way` link, or to a room outside the graph, is an
+  error. So is a door into a path's first room when `origin` isn't in the graph.
+- **In the description:** a door is a visible exit, named in the exits sentence like any other.
+- **Checked when called:** an unknown field, a `lock` that isn't one of the three, a bonus above
+  0 on a locked door, or a negative `open_steps` stops the load at your line.
+
 ### `rooms.side_room(g, from, dir, spec)`
 
 One room off another: a cave beside a road, a shed off a yard. `from` is a room already in the
 graph, a path's, your own or one from `rooms.existing`. It gets the exit `dir` into the new
-room, and the new room gets the way back, `rooms.BACK[dir]`. `spec` is `rooms.room`'s: `id`,
+room, and the new room gets the way back, `rooms.BACK[dir]`, and `spec.via` makes both a door
+(`via = rooms.door{...}`). The rest of `spec` is `rooms.room`'s: `id`,
 `name`, `desc` or `room_blueprint`, `spawn`, `on`, and any other `sm.define.room` field.
 
 ```lua

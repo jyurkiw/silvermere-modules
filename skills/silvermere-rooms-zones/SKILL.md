@@ -54,7 +54,8 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    from a list, one monster a player (an orc hole, an arena), is
    `rooms.lair{ type = 'arena-spawn', monsters, min, max, per_round }`, never a hand-written
    `sm.room.on('tick')` loop. One room in the middle of a path that's unlike the rest (a bridge) is `path_room_list = { [n] = spec }`
-   on the path; never key an addendum, spawn or handler to its number. One room off another is `rooms.side_room(g, from, dir, spec)`
+   on the path; never key an addendum, spawn or handler to its number. A door or gate is `rooms.door{ gate, lock, bonus, open_steps, key }`, given on a link (`{ exit = ... }`), a path's
+   `path_exit_list`, or a side room's `via`; commons makes both sides, as the server needs. One room off another is `rooms.side_room(g, from, dir, spec)`
    (it refuses an exit already in use). A word only one room answers (JUMP, CLIMB) is `commands = { word = { usage, ways = { way = { to, you, room, arrive } } } }`
    in its spec, with `to` a room or a weighted list; don't hand-write `sm.command` for it. A room's own hooks are `on = {...}` in its spec, or
    `path_handler_list = { [step] = {...} }` on a path. Check spawning with
