@@ -297,6 +297,50 @@ sm.define.room{ id = 'encampment_gate', map = M.MAP, name = 'Royal Military Enca
   specmon = SENTRY, exits = { south = 'trade_road_27' } }
 ```
 
+- **`mongroup` is a monster type,** by number: `1` for Wanderer, `8` for Group3, and so on. A
+  monster's `montype` says which type it is.
+- **`minlevel` and `maxlevel` are a band of `genindex`,** not of character levels: the room
+  spawns the type's monsters whose `genindex` falls in it.
+
+Written out by hand, a lair on the road is:
+
+```lua
+sm.define.room{ id = 'trade_road_17', map = M.MAP, name = 'The Western Bridge',
+  room_type = 'Lair', mongroup = 8, minlevel = 2, maxlevel = 5, maxmonsters = 3,
+  exits = { south = 'trade_road_16', north = 'trade_road_18' } }
+```
+
+**The same with commons.** In the graph of section 8, a room's spawning is one more field,
+`spawn`, with the type given by name and the fields checked as they're written:
+
+```lua
+rb.path(road, {
+    path = road_path,
+    origin = 'gate',
+    path_id_base = 'trade_road_%d',
+    path_map_name = 'The Old Trade Road',
+    room_blueprints = { ... },
+    spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 },
+    path_spawn_list = {
+        [17] = rb.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 },
+    },
+})
+```
+
+- **`spawn` on the path** gives every room on it the same group. The road's wanderers then
+  roam only the road, since a monster wanders only into rooms of its own type.
+- **`path_spawn_list`** gives one step its own, here a lair at step 17. It replaces the path's
+  group for that room.
+- **`rb.lair`** is the same fields with `room_type = 'Lair'`, and needs `maxmonsters`, the lair's
+  size.
+- **Elsewhere:** `spawn` also goes on `rb.room(road, { ..., spawn = ... })`, and in the fields of
+  `rb.existing`, to make a stock room a lair.
+- **Mistakes stop the load at your line:** an unknown type, a band upside down, a lair without a
+  size, or `spawn` given alongside the raw fields it sets.
+- **MudPlay:** `smt mudplay-set` reads these fields, so a stock lair shows on its map as a lair.
+
+The [commons README](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/commons/README.md#roomsspawn_groupopts-and-roomslairopts) has every field.
+
 - **From a hook:** for spawns the fields can't describe, such as "at least one engineer", use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how.
 - **Your own monsters:** `SENTRY` above is a monster number: a stock one, or one your pack makes with `sm.define.monster` (`sm.id.monster('sentry')`). [Monsters from scratch](monsters.md) shows how to make one, and how a room's `mongroup`, `minlevel` and `maxlevel` choose it.
 

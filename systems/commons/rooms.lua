@@ -18,6 +18,11 @@
 --   rooms.room(g, { id = 'orc_hole_1', name = 'A Sinkhole', desc = '...', maxlevel = 0 })
 --   rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 --
+--   rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 }   -- stock spawning
+--   rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 }  -- a stock lair
+--   -- either one as `spawn` on a room, on rooms.existing, or on a path (and by step, in its
+--   -- path_spawn_list)
+--
 --   rooms.build_room_desc(opts)          -- one room's description, with its exits sentence
 --   rooms.room_blueprint_factory(base)   -- a fresh opts table for build_room_desc
 --
@@ -48,8 +53,19 @@ local DIRS = { M.N, M.NE, M.E, M.SE, M.S, M.SW, M.W, M.NW, M.U, M.D }
 
 -- The fields of a room spec the graph keeps itself; any other goes to sm.define.room.
 local SPEC_FIELDS = {
-  id = true, exits = true, room_blueprint = true, adder_detail = true,
+  id = true, exits = true, room_blueprint = true, adder_detail = true, spawn = true,
 }
+
+-- The room fields a spawn group or lair sets, which a room giving `spawn` can't also give.
+local SPAWN_FIELDS = {
+  mongroup = true, minlevel = true, maxlevel = true, maxmonsters = true, regendelay = true,
+  genmonster = true, room_type = true,
+}
+
+-- Monster types by name, as a room's `mongroup` and a monster's `montype` number them.
+M.GROUPS = { Lair = 0, Wanderer = 1, NPC = 2, Living = 3, Random = 4, Guard = 5,
+  Arena = 36, Angel = 37, Quest = 38 }
+for n = 1, 30 do M.GROUPS['Group' .. n] = 5 + n end
 
 -- `name` in `pack`'s namespace; a name that already has one is left as it is.
 local function qualify(pack, name)
@@ -101,6 +117,84 @@ function M.room_blueprint_factory(base)
   }
 end
 
+-- The fields of a spawn group, checked, for rooms.spawn_group and rooms.lair (`fn`).
+local function spawn_fields(fn, opts)
+  if type(opts) ~= 'table' then bad(fn, ('%s{ group = ..., minlevel = ..., maxlevel = ... }'):format(fn)) end
+  for k in pairs(opts) do
+    if k ~= 'group' and k ~= 'minlevel' and k ~= 'maxlevel' and k ~= 'maxmonsters'
+      and k ~= 'regendelay' and k ~= 'genmonster' then
+      bad(fn, ('%s is not a field of a spawn group'):format(tostring(k)), 4)
+    end
+  end
+  local group = opts.group
+  if type(group) == 'string' then group = M.GROUPS[group] end
+  if math.type(group) ~= 'integer' or group < 0 or group > 38 then
+    bad(fn, ("group is a monster type, by name ('Wanderer', 'Group3') or number: not %s")
+      :format(tostring(opts.group)), 4)
+  end
+  local function int(name, lo, hi, need)
+    local v = opts[name]
+    if v == nil and not need then return nil end
+    if math.type(v) ~= 'integer' or v < lo or (hi and v > hi) then
+      bad(fn, ('%s is a whole number from %d%s: not %s'):format(name, lo,
+        hi and (' to ' .. hi) or '', tostring(v)), 5)
+    end
+    return v
+  end
+  local f = {
+    mongroup = group,
+    minlevel = int('minlevel', 0, nil, true),
+    maxlevel = int('maxlevel', 0, nil, true),
+    maxmonsters = int('maxmonsters', 1, 15, fn == 'lair'),
+    regendelay = int('regendelay', 0),
+    genmonster = int('genmonster', 1),
+  }
+  if f.minlevel > f.maxlevel then
+    bad(fn, ('minlevel %d is above maxlevel %d'):format(f.minlevel, f.maxlevel), 4)
+  end
+  return f
+end
+
+-- The room fields the stock spawner reads: monsters of type `group` (a name in M.GROUPS, or
+-- its number) whose genindex is from `minlevel` to `maxlevel`, or the room's `genmonster`, up
+-- to `maxmonsters`, `regendelay` minutes after a kill. For a room's `spawn`.
+function M.spawn_group(opts)
+  local f = spawn_fields('spawn_group', opts)
+  f.spawn = 'group'
+  return f
+end
+
+-- A stock lair: rooms.spawn_group's fields, `maxmonsters` required (the lair's size), and the
+-- room type Lair. It fills up to maxmonsters when a player walks in and no other player is
+-- there. For a room's `spawn`.
+function M.lair(opts)
+  local f = spawn_fields('lair', opts)
+  f.room_type = 'Lair'
+  f.spawn = 'lair'
+  return f
+end
+
+-- Checks `spawn`, a room's spawn group or lair, for `fn`; `fields` are the room's others.
+local function check_spawn(fn, key, spawn, fields)
+  if spawn == nil then return end
+  if type(spawn) ~= 'table' or (spawn.spawn ~= 'group' and spawn.spawn ~= 'lair') then
+    bad(fn, ('room %s: spawn is rooms.spawn_group{...} or rooms.lair{...}'):format(key), 4)
+  end
+  for k in pairs(fields or {}) do
+    if SPAWN_FIELDS[k] then
+      bad(fn, ('room %s: give spawn or %s, not both'):format(key, k), 4)
+    end
+  end
+end
+
+-- Adds a spawn group's fields to `def`, a room's sm.define.room fields.
+local function add_spawn(def, spawn)
+  if spawn == nil then return end
+  for k, v in pairs(spawn) do
+    if k ~= 'spawn' then def[k] = v end
+  end
+end
+
 -- An empty graph: its rooms by id, and the order they were added in.
 function M.graph()
   return { rooms = {}, order = {} }
@@ -129,7 +223,8 @@ end
 -- start or end at it and links reach it both ways. `ref` is the room, { map = m, room = r }.
 -- define doesn't make it: it changes it with sm.define.room{ change = ref, ... }, adding the
 -- exits the graph gives it (its own exits in other directions stay) and `fields`, other
--- sm.define.room fields to change (`name`, `desc`, `mongroup`, ...), when given. Returns key.
+-- sm.define.room fields to change (`name`, `desc`, ...), when given; `spawn` in them is a
+-- rooms.spawn_group or rooms.lair to give it. Returns key.
 function M.existing(g, key, ref, fields)
   if not is_graph(g) then bad('existing', 'the first argument is a graph from rooms.graph()') end
   if type(key) ~= 'string' or key == '' then
@@ -147,9 +242,12 @@ function M.existing(g, key, ref, fields)
     if k == 'id' or k == 'change' or k == 'exits' or k == 'map' then
       bad('existing', ('room %s: fields can\'t give `%s`'):format(key, k))
     end
-    copy[k] = v
+    if k ~= 'spawn' then copy[k] = v end
   end
-  g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_order = {} }
+  local spawn = fields and fields.spawn
+  check_spawn('existing', key, spawn, copy)
+  g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_order = {},
+    spawn = spawn }
   g.order[#g.order + 1] = key
   return key
 end
@@ -162,6 +260,7 @@ end
 --   room_blueprint  description fields for build_room_desc, in place of `desc`: the
 --                   description is written at define time, naming the room's exits then
 --   adder_detail    a sentence for the blueprint's description, after its base
+--   spawn           rooms.spawn_group{...} or rooms.lair{...}, in place of the spawn fields
 -- Returns the id.
 function M.room(g, spec)
   if not is_graph(g) then bad('room', 'the first argument is a graph from rooms.graph()') end
@@ -174,9 +273,10 @@ function M.room(g, spec)
   for k, v in pairs(spec) do
     if not SPEC_FIELDS[k] then fields[k] = v end
   end
+  check_spawn('room', id, spec.spawn, fields)
   g.rooms[id] = {
     id = id, fields = fields, exits = {}, exit_order = {},
-    room_blueprint = spec.room_blueprint, adder_detail = spec.adder_detail,
+    room_blueprint = spec.room_blueprint, adder_detail = spec.adder_detail, spawn = spec.spawn,
   }
   g.order[#g.order + 1] = id
   if spec.exits ~= nil then
@@ -219,7 +319,10 @@ end
 --   path_map_name       the name every room is shown by
 --   path_addendum_list  extra details by step, { [2] = '...' }, or nil
 --   room_blueprints     the description fields of build_room_desc
---   fields              other sm.define.room fields for every room (mongroup, map, ...)
+--   spawn               rooms.spawn_group{...} or rooms.lair{...} for every room, or nil
+--   path_spawn_list     a spawn group or lair by step, in place of `spawn` there:
+--                       { [17] = rooms.lair{...} }
+--   fields              other sm.define.room fields for every room (light, map, ...)
 function M.path(g, opts)
   if not is_graph(g) then bad('path', 'the first argument is a graph from rooms.graph()') end
   if type(opts) ~= 'table' or type(opts.path) ~= 'table' or #opts.path == 0 then
@@ -239,11 +342,21 @@ function M.path(g, opts)
     end
   end
   local addenda = opts.path_addendum_list or {}
+  local spawns = opts.path_spawn_list or {}
+  if type(spawns) ~= 'table' then bad('path', 'path_spawn_list is a table of spawn groups by step') end
+  for step, spawn in pairs(spawns) do
+    if math.type(step) ~= 'integer' or step < 1 or step > steps then
+      bad('path', ('path_spawn_list[%s]: the path has no room %s'):format(tostring(step), tostring(step)))
+    end
+    check_spawn('path', opts.path_id_base:format(step), spawn, opts.fields)
+  end
+  if opts.spawn ~= nil then check_spawn('path', opts.path_id_base:format(1), opts.spawn, opts.fields) end
   local ids = {}
   for i = 1, steps do
     local dir = opts.path[i]
     local spec = { id = opts.path_id_base:format(i), name = opts.path_map_name,
-      room_blueprint = opts.room_blueprints, adder_detail = addenda[i] }
+      room_blueprint = opts.room_blueprints, adder_detail = addenda[i],
+      spawn = spawns[i] or opts.spawn }
     for k, v in pairs(opts.fields or {}) do spec[k] = v end
     local id = M.room(g, spec)
     if i == 1 then
@@ -290,6 +403,7 @@ function M.define(g, opts)
     for k, v in pairs(r.fields) do def[k] = v end
     def.exits = {}
     for dir, to in pairs(r.exits) do def.exits[dir] = target(to) end
+    add_spawn(def, r.spawn)
     if r.existing then
       def.change = { map = r.existing.map, room = r.existing.room }
     else

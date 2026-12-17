@@ -7,6 +7,7 @@ use std::sync::Arc;
 use silvermere_engine::World;
 use silvermere_engine::lua::{self, ScriptSetup};
 use silvermere_script::IdLock;
+use silvermere_types::enums::RoomType;
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Room;
 
@@ -34,6 +35,9 @@ const ROAD: &str = r#"
       path_map_name = 'Dusty Road',
       path_addendum_list = { [2] = 'Flies buzz.' },
       room_blueprints = blueprint,
+      spawn = rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4, regendelay = 5 },
+      path_spawn_list = { [3] = rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6,
+        maxmonsters = 3, genmonster = 5 } },
     })
     rooms.path(g, {
       path = { rooms.N, rooms.W },
@@ -51,7 +55,8 @@ const ROAD: &str = r#"
       path_map_name = 'Muddy Lane',
       room_blueprints = blueprint,
     })
-    rooms.existing(g, 'square', { map = 1, room = 2140 }, { name = 'Town Square' })
+    rooms.existing(g, 'square', { map = 1, room = 2140 }, { name = 'Town Square',
+      spawn = rooms.lair{ group = 7, minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
     LOFT_IDS = rooms.path(g, {
       path = { rooms.U },
       origin = 'square',
@@ -60,7 +65,7 @@ const ROAD: &str = r#"
       room_blueprints = blueprint,
     })
     rooms.room(g, { id = 'shed', name = 'A Shed', desc = 'A tumbledown shed.',
-      exits = { south = 'track_2' } })
+      exits = { south = 'track_2' }, maxlevel = 0 })
     UNDEFINED = rooms.graph()
     rooms.room(UNDEFINED, { id = 'nowhere', name = 'Nowhere', desc = 'Not built.' })
     rooms.define(g, { pack = 'user', map = MAP })
@@ -280,6 +285,111 @@ fn a_stock_room_needs_its_map_and_number() {
     let err = refused(&ROAD.replace("{ map = 1, room = 2140 }", "'1/2140'"));
     assert!(
         err.contains("room square: the room is { map = m, room = r }, by number"),
+        "{err}"
+    );
+    assert!(err.contains("user.lua"), "at the caller: {err}");
+}
+
+#[test]
+fn a_paths_spawn_group_is_every_rooms() {
+    let w = world();
+    for name in ["ROAD_1", "ROAD_2"] {
+        let r = room(&w, name);
+        assert_eq!(
+            (r.mongroup, r.minlevel, r.maxlevel, r.regendelay),
+            (1, 1, 4, 5),
+            "{name} spawns wanderers of index 1 to 4"
+        );
+        assert_eq!(r.room_type, RoomType::Normal, "{name} isn't a lair");
+    }
+    let track = room(&w, "TRACK_1");
+    assert_eq!(track.mongroup, 0, "a path without a spawn group sets none");
+    lua::stop();
+}
+
+#[test]
+fn a_step_of_the_path_can_be_a_lair() {
+    let w = world();
+    let lair = room(&w, "ROAD_3");
+    assert_eq!(lair.room_type, RoomType::Lair);
+    assert_eq!(
+        (
+            lair.mongroup,
+            lair.minlevel,
+            lair.maxlevel,
+            lair.maxmonsters
+        ),
+        (8, 2, 6, 3),
+        "Group3 is monster type 8"
+    );
+    assert_eq!(lair.genmonster.0, 5, "the lair's own monster");
+    assert_eq!(lair.regendelay, 0, "the step's lair, not the path's group");
+    lua::stop();
+}
+
+#[test]
+fn a_stock_room_can_become_a_lair() {
+    let w = world();
+    let square = &w.rooms[&RoomKey::new(1, 2140)];
+    assert_eq!(square.room_type, RoomType::Lair);
+    assert_eq!(
+        (
+            square.mongroup,
+            square.minlevel,
+            square.maxlevel,
+            square.maxmonsters
+        ),
+        (7, 1, 2, 2)
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_spawn_group_is_checked() {
+    for (bad, says) in [
+        (
+            "rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6, genmonster = 5 }",
+            "commons.rooms.lair: maxmonsters is a whole number from 1 to 15: not nil",
+        ),
+        (
+            "rooms.lair{ group = 'Group31', minlevel = 2, maxlevel = 6, maxmonsters = 3 }",
+            "group is a monster type, by name ('Wanderer', 'Group3') or number: not Group31",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', minlevel = 7, maxlevel = 6, maxmonsters = 3 }",
+            "minlevel 7 is above maxlevel 6",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6, maxmonsters = 16 }",
+            "maxmonsters is a whole number from 1 to 15: not 16",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6, size = 3 }",
+            "size is not a field of a spawn group",
+        ),
+        (
+            "{ mongroup = 8 }",
+            "room road_3: spawn is rooms.spawn_group{...} or rooms.lair{...}",
+        ),
+    ] {
+        let script = ROAD.replace(
+            "rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6,\n        maxmonsters = 3, genmonster = 5 }",
+            bad,
+        );
+        let err = refused(&script);
+        assert!(err.contains(says), "{bad}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+}
+
+#[test]
+fn spawn_and_the_fields_it_sets_are_refused_together() {
+    let err = refused(&ROAD.replace(
+        "exits = { south = 'track_2' }, maxlevel = 0 })",
+        "exits = { south = 'track_2' }, maxlevel = 0,\n      spawn = rooms.spawn_group{ group = 1, minlevel = 1, maxlevel = 2 } })",
+    ));
+    assert!(
+        err.contains("room shed: give spawn or maxlevel, not both"),
         "{err}"
     );
     assert!(err.contains("user.lua"), "at the caller: {err}");

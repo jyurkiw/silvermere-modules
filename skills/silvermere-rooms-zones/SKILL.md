@@ -46,7 +46,11 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    `rooms.room` for a room of its own, `rooms.existing(g, key, { map, room }, fields)` for a
    stock room the zone joins (the gate; `define` changes it, adding only the graph's exits, so
    never route a path through a direction it already uses), then one `rooms.define(g, { pack, map })`. Build the
-   whole graph before `define`, since descriptions name the exits each room has then. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
+   whole graph before `define`, since descriptions name the exits each room has then.
+   Stock spawning and stock lairs go in the graph too: `spawn = rooms.spawn_group{ group =
+   'Wanderer', minlevel, maxlevel, ... }` or `spawn = rooms.lair{ group, minlevel, maxlevel,
+   maxmonsters }` on a room, an existing room, a path (every room), or one step through
+   `path_spawn_list`. Don't also give the raw `mongroup`/`minlevel`/... fields. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
    `monsters/<id>.lua`, returning its number, loaded from the zone's file with
    `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`).
