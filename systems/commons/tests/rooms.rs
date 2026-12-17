@@ -59,6 +59,22 @@ const ROAD: &str = r#"
       path_map_name = 'Muddy Lane',
       room_blueprints = blueprint,
     })
+    -- a single room in the middle of a path, by number
+    FORD_IDS = rooms.path(g, {
+      path = { rooms.N, rooms.N, rooms.N },
+      origin = 'road_3',
+      path_id_base = 'ford_%d',
+      path_map_name = 'A Ford',
+      room_blueprints = blueprint,
+      path_room_list = { [2] = { id = 'stones', name = 'Stepping Stones', desc = 'Wet stones.' } },
+      path_addendum_list = { [3] = 'Reeds sway.' },
+    })
+    -- the same by two paths meeting a room, the second carrying on the first's numbers
+    rooms.room(g, { id = 'weir', name = 'A Weir', desc = 'Water spills over a weir.' })
+    rooms.path(g, { path = { rooms.E, rooms.E }, origin = 'ford_3', to = 'weir',
+      path_id_base = 'brook_%d', path_map_name = 'A Brook', room_blueprints = blueprint })
+    BROOK_IDS = rooms.path(g, { path = { rooms.E }, origin = 'weir', path_id_start = 3,
+      path_id_base = 'brook_%d', path_map_name = 'A Brook', room_blueprints = blueprint })
     rooms.existing(g, 'square', { map = 1, room = 2140 }, { name = 'Town Square',
       spawn = rooms.lair{ group = 7, minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
     LOFT_IDS = rooms.path(g, {
@@ -86,6 +102,10 @@ const ROAD: &str = r#"
       sm.id.room('shed', MAP)
     LANE_1, LANE_2 = sm.id.room('lane_1', MAP), sm.id.room('lane_2', MAP)
     LOFT_1, NOOK = sm.id.room('loft_1', MAP), sm.id.room('nook', MAP)
+    FORD_1, STONES, FORD_3 = sm.id.room('ford_1', MAP), sm.id.room('stones', MAP),
+      sm.id.room('ford_3', MAP)
+    BROOK_1, WEIR, BROOK_3 = sm.id.room('brook_1', MAP), sm.id.room('weir', MAP),
+      sm.id.room('brook_3', MAP)
     NE_BACK = rooms.BACK[rooms.NE]
     CROSSROADS = rooms.build_room_desc {
       room_desc = 'A square.', directions_out = { rooms.N, rooms.E, rooms.S },
@@ -545,6 +565,106 @@ fn lair_types_and_handlers_are_checked() {
 }
 
 #[test]
+fn a_single_room_takes_its_place_in_the_middle_of_a_path() {
+    let w = world();
+    let ids: Vec<String> = lua::host().unwrap().global("FORD_IDS").unwrap();
+    assert_eq!(ids, ["ford_1", "stones", "ford_3"], "no ford_2");
+    assert_eq!(exit(&w, "ROAD_3", NORTH), id("FORD_1"));
+    assert_eq!(
+        exit(&w, "FORD_1", NORTH),
+        id("STONES"),
+        "the path runs into it"
+    );
+    assert_eq!(exit(&w, "STONES", SOUTH), id("FORD_1"));
+    assert_eq!(exit(&w, "STONES", NORTH), id("FORD_3"), "and on out of it");
+    assert_eq!(exit(&w, "FORD_3", SOUTH), id("STONES"));
+    let stones = room(&w, "STONES");
+    assert_eq!(
+        stones.name, "Stepping Stones",
+        "its own name, not the path's"
+    );
+    assert_eq!(desc(&w, "STONES"), "Wet stones.", "its own description");
+    assert_eq!(room(&w, "FORD_3").name, "A Ford");
+    assert!(
+        desc(&w, "FORD_3").contains("Reeds sway."),
+        "room 3's addendum"
+    );
+    lua::stop();
+}
+
+#[test]
+fn two_paths_meet_a_single_room_and_carry_on_its_numbers() {
+    let w = world();
+    assert_eq!(
+        exit(&w, "BROOK_1", EAST),
+        id("WEIR"),
+        "the first path ends in it"
+    );
+    assert_eq!(exit(&w, "WEIR", WEST), id("BROOK_1"));
+    assert_eq!(
+        exit(&w, "WEIR", EAST),
+        id("BROOK_3"),
+        "the second starts from it"
+    );
+    assert_eq!(exit(&w, "BROOK_3", WEST), id("WEIR"));
+    let ids: Vec<String> = lua::host().unwrap().global("BROOK_IDS").unwrap();
+    assert_eq!(ids, ["brook_3"], "path_id_start carries the numbering on");
+    assert_eq!(room(&w, "WEIR").name, "A Weir");
+    lua::stop();
+}
+
+#[test]
+fn a_list_naming_a_single_room_is_refused() {
+    for (list, says) in [
+        (
+            "path_addendum_list = { [2] = 'Splash.', [3] = 'Reeds sway.' },",
+            "path_addendum_list[2]: room 2 is the single room stones, which takes only its own spec",
+        ),
+        (
+            "path_addendum_list = { [3] = 'Reeds sway.' }, path_spawn_list = { [2] = rooms.spawn_group{ group = 1 } },",
+            "path_spawn_list[2]: room 2 is the single room stones",
+        ),
+        (
+            "path_addendum_list = { [3] = 'Reeds sway.' }, path_handler_list = { [2] = { tick = function() end } },",
+            "path_handler_list[2]: room 2 is the single room stones",
+        ),
+    ] {
+        let err = refused(&ROAD.replace("path_addendum_list = { [3] = 'Reeds sway.' },", list));
+        assert!(err.contains(says), "{list}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+}
+
+#[test]
+fn path_numbers_and_single_rooms_are_checked() {
+    for (from, to, says) in [
+        (
+            "path_room_list = { [2] = { id = 'stones',",
+            "path_room_list = { [2] = { ",
+            "path_room_list[2] is a room spec with its own id",
+        ),
+        (
+            "path_room_list = { [2] =",
+            "path_room_list = { [4] =",
+            "path_room_list[4]: the path has no room 4 (its rooms are 1 to 3)",
+        ),
+        (
+            "origin = 'weir', path_id_start = 3,",
+            "origin = 'weir', path_id_start = 0,",
+            "path_id_start is a whole number, 1 or more: not 0",
+        ),
+        (
+            "origin = 'weir', path_id_start = 3,",
+            "origin = 'weir', path_id_start = 3, path_addendum_list = { [1] = 'x' },",
+            "path_addendum_list[1]: the path has no room 1 (its rooms are 3 to 3)",
+        ),
+    ] {
+        let err = refused(&ROAD.replace(from, to));
+        assert!(err.contains(says), "{to}: {err}");
+    }
+}
+
+#[test]
 fn a_room_of_its_own_keeps_its_one_way_exits() {
     let w = world();
     assert_eq!(exit(&w, "SHED", SOUTH), id("TRACK_2"));
@@ -581,8 +701,8 @@ fn descriptions_name_the_exits_each_room_ends_up_with() {
     );
     assert_eq!(
         desc(&w, "ROAD_3"),
-        "A dusty road. The road runs to the southeast, and the northeast.",
-        "the loop's end names the link"
+        "A dusty road. The road spreads out to the southeast, the northeast, and the north.",
+        "the loop's end names the link, and the ford leaving it"
     );
     assert_eq!(
         desc(&w, "TRACK_1"),
