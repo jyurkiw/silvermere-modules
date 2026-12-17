@@ -28,6 +28,8 @@ const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
 const WEST: i16 = 3;
 const EAST: i16 = 2;
+const NORTH: i16 = 0;
+const SOUTH: i16 = 1;
 const NORTHWEST: i16 = 5;
 const SOUTHEAST: i16 = 6;
 
@@ -277,5 +279,27 @@ fn the_orc_hole_is_at_the_end_of_the_road() {
         RoomId(0),
         "nothing west of 13"
     );
+    lua::stop();
+}
+
+#[test]
+fn the_western_bridge_is_a_room_of_its_own_in_the_middle_of_the_road() {
+    let w = world();
+    let road_16 = w.room(RoomKey::new(18, 16)).unwrap();
+    let bridge_room = road_16.exits[NORTH as usize].target;
+    let bridge = w.room(RoomKey::new(18, bridge_room.0)).unwrap();
+    assert_eq!(bridge.name, "The Western Bridge", "its own name");
+    let desc = bridge.desc.join(" ");
+    assert!(desc.contains("sturdy wooden bridge"), "{desc}");
+    assert!(
+        !desc.contains("The road runs"),
+        "no road exits sentence: {desc}"
+    );
+    assert_eq!(bridge.exits[SOUTH as usize].target, RoomId(16));
+    let road_18 = bridge.exits[NORTH as usize].target;
+    let next = w.room(RoomKey::new(18, road_18.0)).unwrap();
+    assert_eq!(next.name, "The Old Trade Road");
+    assert_eq!(next.exits[SOUTH as usize].target, bridge_room, "and back");
+    assert_eq!(bridge.mongroup, 1, "a Wanderer room, as it says");
     lua::stop();
 }

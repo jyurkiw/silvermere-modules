@@ -341,6 +341,54 @@ rb.path(road, {
 
 The [commons README](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/commons/README.md#roomsspawn_groupopts-and-roomslairopts) has every field.
 
+### A room of its own in the middle of the road: the Western Bridge
+
+Room 17 of the road is the Western Bridge. It's on the road, between `trade_road_16` and
+`trade_road_18`, but it isn't a road room: it has its own name, and a description of its own
+instead of the road's. Written out by hand, it's one more `sm.define.room`, and the rooms on
+either side name it in their exits:
+
+```lua
+sm.define.room{ id = 'western_bridge', map = M.MAP, name = 'The Western Bridge',
+  desc = [[This sturdy wooden bridge has seen better days, but a squad of royal army
+    soldiers stand guard as a royal engineer studies the bridge, taking stock of what
+    repairs are necessary.]],
+  mongroup = 1,
+  exits = { south = 'trade_road_16', north = 'trade_road_18' } }
+-- and trade_road_16 needs north = 'western_bridge', trade_road_18 south = 'western_bridge'
+```
+
+**The same with commons.** The road's path takes the bridge in `path_room_list`, keyed by its
+number as `path_addendum_list` is:
+
+```lua
+rb.path(road, {
+    path = road_path,
+    origin = 'gate',
+    path_id_base = 'trade_road_%d',
+    path_map_name = 'The Old Trade Road',
+    room_blueprints = { ... },
+    path_room_list = {
+        [17] = {
+            id = 'western_bridge',
+            name = 'The Western Bridge',
+            desc = [[This sturdy wooden bridge has seen better days, ...]],
+            spawn = rb.spawn_group{ group = 'Wanderer' },
+        },
+    },
+})
+```
+
+- **The road runs through it:** step 17 of `road_path` leads into the bridge, and step 18 out of
+  it. There's no `trade_road_17`.
+- **It's a room spec of its own,** as `rb.room` takes. It gets nothing of the road's: not the
+  name, the blueprint, the exit sentence or the road's `spawn`. That's why it gives its own
+  Wanderer group.
+- **A list keyed to it is an error:** an addendum, spawn or handler at `[17]` stops the load,
+  since a single room carries its own.
+- **The other way:** add the bridge with `rb.room`, end a first path in it with `to`, and start
+  a second from it with `origin` and `path_id_start = 18`, so the road's numbers carry on.
+
 ### A room off the road that spawns like an arena: the orc hole
 
 At the end of the road, northwest of `trade_road_33`, a sinkhole leads down to an orc hole. It isn't a stock lair: it fills

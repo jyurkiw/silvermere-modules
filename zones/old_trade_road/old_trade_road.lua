@@ -79,6 +79,18 @@ rb.path(road, {
     -- every room is a Wanderer room; two of them are lairs: the wild dogs by the dead cow,
     -- and the goblin in the bushes
     spawn = rb.spawn_group{ group = 'Wanderer' },
+    -- room 17 is the Western Bridge, a room of its own in the middle of the road: it takes
+    -- nothing of the road's (name, description, spawning), only what it gives here
+    path_room_list = {
+        [17] = {
+            id = 'western_bridge',
+            name = 'The Western Bridge',
+            desc = [[This sturdy wooden bridge has seen better days, but a squad of royal army
+              soldiers stand guard as a royal engineer studies the bridge, taking stock of what
+              repairs are necessary.]],
+            spawn = rb.spawn_group{ group = 'Wanderer' },
+        },
+    },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
         [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1,

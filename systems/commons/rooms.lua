@@ -18,6 +18,8 @@
 --   rooms.link(g, 'farm_track_2', rooms.W, 'trade_road_3')                  -- a link
 --   rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', maxlevel = 0 })
 --   rooms.side_room(g, 'trade_road_3', rooms.W, { id = 'orc_hole_1', ... })  -- one room off
+--   -- one room in the middle of a path: path_room_list = { [17] = { id = 'bridge', ... } },
+--   -- or two paths meeting it (`to`, then `origin`, the second with path_id_start = 18)
 --   rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 --
 --   rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 }   -- stock spawning
@@ -430,15 +432,23 @@ end)
 --                       so the path adds one room fewer. A room of the graph is joined both
 --                       ways (a loop, or two paths meeting); one outside it gets only the
 --                       exit to it
---   path_id_base        the rooms' ids, with one %d for the step: 'trade_road_%d'
+--   path_id_base        the rooms' ids, with one %d for the room's number: 'trade_road_%d'
+--   path_id_start       the first room's number, 1 when left out: a path that carries on
+--                       another's numbering (after a single room between them) starts higher
 --   path_map_name       the name every room is shown by
---   path_addendum_list  extra details by step, { [2] = '...' }, or nil
+--   path_room_list      single rooms by number, in place of the path's own there:
+--                       { [17] = { id = 'western_bridge', name = ..., desc = ..., ... } },
+--                       M.room's spec; they take nothing of the path's (name, blueprint,
+--                       spawn, fields), so the lists below can't name them
+--   path_addendum_list  extra details by number, { [2] = '...' }, or nil
 --   room_blueprints     the description fields of build_room_desc
 --   spawn               rooms.spawn_group{...} or rooms.lair{...} for every room, or nil
---   path_spawn_list     a spawn group or lair by step, in place of `spawn` there:
+--   path_spawn_list     a spawn group or lair by number, in place of `spawn` there:
 --                       { [17] = rooms.lair{...} }
---   path_handler_list   a room's own hooks by step: { [5] = { tick = function(ctx) ... end } }
+--   path_handler_list   a room's own hooks by number: { [5] = { tick = function(ctx) ... end } }
 --   fields              other sm.define.room fields for every room (light, map, ...)
+-- The lists are keyed by the room's number, the %d of its id: the step, counted from
+-- path_id_start.
 M.path = public(function(g, opts)
   need_graph('path', g)
   if type(opts) ~= 'table' or type(opts.path) ~= 'table' or #opts.path == 0 then
@@ -457,31 +467,54 @@ M.path = public(function(g, opts)
       fail('path', 'a one-step path with `to` joins origin to it: origin must be in the graph')
     end
   end
-  -- the lists by step: each step one the path has
-  local function by_step(name)
+  local first = opts.path_id_start or 1
+  if math.type(first) ~= 'integer' or first < 1 then
+    fail('path', ('path_id_start is a whole number, 1 or more: not %s'):format(tostring(first)))
+  end
+  local last = first + steps - 1
+  -- the lists by number: each a number of a room the path makes
+  local function by_number(name)
     local list = opts[name] or {}
-    if type(list) ~= 'table' then fail('path', ('%s is a table by step'):format(name)) end
-    for step in pairs(list) do
-      if math.type(step) ~= 'integer' or step < 1 or step > steps then
-        fail('path', ('%s[%s]: the path has no room %s'):format(name, tostring(step), tostring(step)))
+    if type(list) ~= 'table' then fail('path', ('%s is a table by room number'):format(name)) end
+    for n in pairs(list) do
+      if math.type(n) ~= 'integer' or n < first or n > last then
+        fail('path', ('%s[%s]: the path has no room %s (its rooms are %d to %d)'):format(
+          name, tostring(n), tostring(n), first, last))
       end
     end
     return list
   end
-  local addenda = by_step('path_addendum_list')
-  local spawn_list = by_step('path_spawn_list')
-  local handlers = by_step('path_handler_list')
+  local singles = by_number('path_room_list')
+  local addenda = by_number('path_addendum_list')
+  local spawn_list = by_number('path_spawn_list')
+  local handlers = by_number('path_handler_list')
   if next(handlers) and opts.fields and opts.fields.on ~= nil then
     fail('path', 'give path_handler_list or fields.on, not both')
+  end
+  -- a single room takes only its own spec: a list naming its number is a mistake
+  for n, spec in pairs(singles) do
+    if type(spec) ~= 'table' or type(spec.id) ~= 'string' or spec.id == '' then
+      fail('path', ('path_room_list[%d] is a room spec with its own id'):format(n))
+    end
+    for _, name in ipairs({ 'path_addendum_list', 'path_spawn_list', 'path_handler_list' }) do
+      if opts[name] and opts[name][n] ~= nil then
+        fail('path', ('%s[%d]: room %d is the single room %s, which takes only its own spec')
+          :format(name, n, n, spec.id))
+      end
+    end
   end
   local ids = {}
   for i = 1, steps do
     local dir = opts.path[i]
-    local spec = { id = opts.path_id_base:format(i), name = opts.path_map_name,
-      room_blueprint = opts.room_blueprints, adder_detail = addenda[i],
-      spawn = spawn_list[i] or opts.spawn }
-    for k, v in pairs(opts.fields or {}) do spec[k] = v end
-    if handlers[i] ~= nil then spec.on = handlers[i] end
+    local n = first + i - 1
+    local spec = singles[n]
+    if spec == nil then
+      spec = { id = opts.path_id_base:format(n), name = opts.path_map_name,
+        room_blueprint = opts.room_blueprints, adder_detail = addenda[n],
+        spawn = spawn_list[n] or opts.spawn }
+      for k, v in pairs(opts.fields or {}) do spec[k] = v end
+      if handlers[n] ~= nil then spec.on = handlers[n] end
+    end
     local id = add_room('path', g, spec)
     if i == 1 then
       if opts.origin ~= nil then
@@ -497,8 +530,7 @@ M.path = public(function(g, opts)
     ids[i] = id
   end
   if opts.to ~= nil then
-    local last = ids[steps] or opts.origin
-    add_link('path', g, last, opts.path[#opts.path], opts.to)
+    add_link('path', g, ids[steps] or opts.origin, opts.path[#opts.path], opts.to)
   end
   return ids
 end)

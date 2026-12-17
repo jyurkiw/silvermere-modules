@@ -140,7 +140,9 @@ rooms' names, in order.
 | `path` | For each room, the direction you go to reach it from the one before: `{ rooms.W, rooms.W, rooms.NW, ... }`. |
 | `origin` | Where the path starts. A room already in the graph, yours or one from `rooms.existing`, makes the path a branch off it, joined both ways. A room outside the graph (a name, or `{ map = m, room = r }`) gets only the first room's way back: give that room's exit to the path in its own definition, or add it with `rooms.existing` instead. Leave it out for a path that starts nowhere. |
 | `to` | Where the path ends, or nil. The last direction in `path` is then the step into it, so the path adds one room fewer: `{ rooms.S, rooms.W, rooms.N }` makes two rooms, and the second's north exit is `to`. A room in the graph is joined both ways, which closes a loop or joins two paths; a room outside it gets only the exit to it. |
-| `path_id_base` | The rooms' names, with one `%d` for the step: `'trade_road_%d'` gives `trade_road_1`, `trade_road_2`, ... |
+| `path_id_base` | The rooms' names, with one `%d` for the room's number: `'trade_road_%d'` gives `trade_road_1`, `trade_road_2`, ... |
+| `path_id_start` | The first room's number, 1 when left out. A path that carries on another's numbering, past a single room between them, starts higher: see [A single room in the middle of a path](#a-single-room-in-the-middle-of-a-path). |
+| `path_room_list` | Single rooms by number, in place of the path's own room there: `{ [17] = { id = 'western_bridge', name = ..., desc = ... } }`, or nil. Each is a `rooms.room` spec. |
 | `path_map_name` | The name every room is shown by. |
 | `path_addendum_list` | Extra details by step, `{ [2] = 'Flies swarm ...' }`, or nil. Steps it leaves out get none. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room of the path, or nil (see below). |
@@ -149,7 +151,54 @@ rooms' names, in order.
 | `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc`, `room_exit_addt`, `room_exit_addt_final`. |
 | `fields` | Other `sm.define.room` fields every room of the path takes (`light`, a `map` of their own, ...), or nil. |
 
-Two paths can't share a `path_id_base`: the second's names are already in the graph.
+**The lists are keyed by the room's number,** the `%d` of its name: the step, counted from
+`path_id_start`. `[20]` is always `trade_road_20`, whichever path makes it.
+
+Two paths can't share a `path_id_base` unless their numbers don't overlap: the second's names
+would already be in the graph.
+
+#### A single room in the middle of a path
+
+A bridge, a ford, a toll house: one room on a path that isn't like the rest, with its own name
+and description. There are two ways to put it there, and both make the same rooms.
+
+**In the path's `path_room_list`,** by number:
+
+```lua
+rooms.path(g, {
+    path = road_path,
+    origin = 'gate',
+    path_id_base = 'trade_road_%d',
+    path_map_name = 'The Old Trade Road',
+    room_blueprints = road,
+    path_room_list = {
+        [17] = { id = 'western_bridge', name = 'The Western Bridge', desc = [[...]] },
+    },
+})
+```
+
+- **The path runs into it and on out of it:** `trade_road_16` north to `western_bridge`, then
+  north to `trade_road_18`. There's no `trade_road_17`.
+- **It takes nothing of the path's:** not its name, blueprint, `spawn`, `fields` or exit
+  sentence. It's a `rooms.room` spec, so it gives its own `name`, `desc` (or a
+  `room_blueprint`), `spawn`, `on` and other fields.
+- **A list naming its number is an error.** An addendum, spawn or handler keyed to a single room
+  is a mistake: it was meant for a room of the path, and would go nowhere. The load stops with
+  `path_addendum_list[17]: room 17 is the single room western_bridge, which takes only its own spec`.
+
+**As two paths meeting it:** add the room with `rooms.room`, end one path in it with `to`, and
+start the next from it as `origin`. `path_id_start` carries the numbering on past it:
+
+```lua
+rooms.room(g, { id = 'western_bridge', name = 'The Western Bridge', desc = [[...]] })
+rooms.path(g, { path = { rooms.W, ..., rooms.N }, origin = 'gate', to = 'western_bridge',
+    path_id_base = 'trade_road_%d', ... })                      -- trade_road_1 to 16
+rooms.path(g, { path = { rooms.N, ... }, origin = 'western_bridge', path_id_start = 18,
+    path_id_base = 'trade_road_%d', ... })                      -- trade_road_18 on
+```
+
+This suits a room that joins more than one path, or roads laid out apart. The lists of the
+second path are keyed from 18.
 
 ### `rooms.link(g, from, dir, to, opts)`
 
