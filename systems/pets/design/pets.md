@@ -135,8 +135,7 @@ A pet that leaves never turns back into a wild monster beside you.
 
 ## Saving
 
-The pet is kept in a store at the `character` load level (silvermere-lua's
-`design/mod-tables.md`): its rows load when you enter the game and are saved when you
+The pet is kept in a store at the `character` load level ([pack tables](../../pack_tables/design/pack_tables.md#load-levels)): its rows load when you enter the game and are saved when you
 leave. The row holds the monster's number, its name, its current hit points, its kill
 count, and the level you were when you got it. The bonus isn't saved; it's worked out
 again from your level and the pet's.
