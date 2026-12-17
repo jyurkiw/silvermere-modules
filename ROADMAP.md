@@ -33,23 +33,23 @@ Last updated: 2026-12-17.
 
 ## Waiting on silvermere-lua
 
-Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 are in
-[warmage_camp.md](zones/old_trade_road/design/warmage_camp.md), section 6, and **not filed yet**.
+Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 come from
+[warmage_camp.md](zones/old_trade_road/design/warmage_camp.md), section 6.
 
 | Issue | What it unblocks |
 |---|---|
-| E1: changing a pack-defined room | Old Forde's shop in the warmage camp |
-| E2: removing items from a shop | Old Forde as the warlock enchant vendor |
-| E3: loading packs in dependency order | Old Forde's pack putting the Arena Entrance back |
-| E4: `hitspell` on defined monsters | The giant cane toad's poison |
+| E1: changing a pack-defined room, [silvermere-lua#86](https://github.com/jyurkiw/silvermere-lua/issues/86) | Old Forde's shop in the warmage camp |
+| E2: removing items from a shop, [silvermere-lua#87](https://github.com/jyurkiw/silvermere-lua/issues/87) | Old Forde as the warlock enchant vendor |
+| E3: loading packs in dependency order, [silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88) | Old Forde's pack putting the Arena Entrance back |
+| E4: `hitspell` on defined monsters, [silvermere-lua#89](https://github.com/jyurkiw/silvermere-lua/issues/89) | The giant cane toad's poison |
 | Stale `active_monsters` rows (an issue comment) | Monsters saved under old names or counts |
 
 Then:
-- **Old Forde's pack** (`old_forde_weapon_enchant_vendor`), after E1 to E3: the warlock enchant
+- **Old Forde's pack** (`old_forde_weapon_enchant_vendor`), after E1 to E3 (silvermere-lua#86, #87, #88): the warlock enchant
   vendor in the warmage camp, who drops the silver athame (1%).
 - **Old Forde's quest:** helps warlocks, and war mages if installed, make or earn a silver athame
   without killing him.
-- **The toad's poison,** after E4.
+- **The toad's poison,** after E4 (silvermere-lua#89).
 
 ## Quests planned
 
