@@ -453,10 +453,199 @@ combat rounds with as many players as you say:
 lua54 tools/mock_sm/run.lua zones/old_trade_road/old_trade_road.lua 3 3
 ```
 
-- **From a hook:** for spawns the fields can't describe, such as "at least one engineer", use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how.
+- **From a hook:** for spawns the fields can't describe, use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how. "Always one engineer" has a field of its own, `always`: see the next section.
 - **Your own monsters:** `SENTRY` above is a monster number: a stock one, or one your pack makes with `sm.define.monster` (`sm.id.monster('sentry')`). [Monsters from scratch](monsters.md) shows how to make one, and how a room's `mongroup`, `minlevel` and `maxlevel` choose it.
 
-## 10. The tests
+## 10. Making friendly monsters: the bridge's squad
+
+The Western Bridge is guarded by a royal army squad: soldiers with longswords, archers with
+bows, and an engineer studying the repairs. They're friendly. They leave ordinary players
+alone, and they only fight outlaws and whoever attacks them.
+
+### What makes a monster friendly
+
+Nothing in a monster says "friendly" by name. Its **type** and its **alignment** decide whom it
+starts a fight with:
+
+| Monster | Starts a fight with |
+|---|---|
+| `montype = 'Guard'`, any alignment but Lawful Evil | outlaws only: players with 40 or more evil points |
+| `montype = 'Guard'`, Lawful Evil | anyone who isn't an outlaw |
+| Any other type, Lawful Good, Good or Neutral | nobody |
+| Any other type, Lawful Evil | anyone who isn't an outlaw, now and then |
+| Any other type, any other evil | anyone it sees, now and then |
+
+A Guard also fights back: it attacks first whoever is fighting it.
+
+- **The squad is `Guard`, Lawful Good:** it lets anyone cross the bridge, but an outlaw gets
+  attacked on sight, whatever their level. Evil is a choice a player makes.
+- **What keeps it fair** is the squad's strength. A Silvermere town guard would splatter a
+  level-3 outlaw. The soldiers and archers are an orc sentry's equal, and the engineer an orc
+  rogue's, so a low-level evil character can fight them and live.
+- **A Lawful Good monster of another type,** a `Wanderer` say, never starts a fight at all,
+  outlaws included. Make a friendly monster a Guard when it should stand up for itself.
+
+### Written out by hand
+
+A soldier is its attack lines, three messages for each attack, and the monster:
+
+```lua
+sm.define.message{ id = 'soldier_slash',
+  texts = { '%s slashes at you for %d damage!', '%s slashes at %s for %d damage!', '' } }
+sm.define.message{ id = 'soldier_slash_turned', texts = {
+  '%s slashes at you, but your armor turns the blow!',
+  '%s slashes at %s%s, but their armor turns the blow!',
+  '%s slashes at you, but you dodge!' } }
+sm.define.message{ id = 'soldier_slash_missed', texts = {
+  '%s slashes at %s%s, who dodges!', '%s slashes at you and misses!',
+  '%s slashes at %s%s, but they dodge!' } }
+-- ... and the same three for the cleave
+
+sm.define.monster{ id = 'royal_army_soldier', name = 'royal army soldier',
+  desc = 'A soldier of the royal army in leather and chainmail, a longsword at the ready.',
+  gender = 'He', alignment = 'Lawful Good',
+  montype = 'Guard', genindex = 0,   -- friendly, and in no stock Guard room's band
+  level = 1, exp = 35, maxhp = 46, hpregen = 4, ac = 15, dr = 1, magicres = 40,
+  attacks = {
+    { pct = 80, accuracy = 50, min = 2, max = 12, energy = 750,
+      hitmsg = sm.id.message('soldier_slash'), defmsg = sm.id.message('soldier_slash_turned'),
+      missmsg = sm.id.message('soldier_slash_missed') },
+    { pct = 20, accuracy = 40, min = 3, max = 18, energy = 1000,
+      hitmsg = sm.id.message('soldier_cleave'), ... },
+  } }
+```
+
+- **`montype = 'Guard'` and `alignment = 'Lawful Good'`** are what make it friendly.
+- **`genindex = 0`:** a room whose `mongroup` is Guard spawns the Guards whose `genindex` falls
+  in its band, and every stock Guard room's band starts at 1. At 0, the soldier never turns up
+  in Silvermere's streets, only where your pack spawns it.
+- **The numbers** are the stock orc sentry's: its hit points, armour and two attacks.
+
+**The archer** is the soldier with a bow. The numbers are the same, and only the words change:
+
+```lua
+sm.define.message{ id = 'archer_arrow', texts = {
+  '%s fires an arrow into you for %d damage!', '%s fires an arrow into %s for %d damage!', '' } }
+sm.define.message{ id = 'archer_arrow_missed', texts = {
+  '%s fires an arrow at %s%s, who dodges!', '%s fires an arrow at you and misses!',
+  '%s fires an arrow at %s%s, but they dodge!' } }
+```
+
+A monster's blows are all made in its room, so a bow is a matter of wording: the archer
+shoots from across the bridge with the same accuracy and damage a sword would have.
+
+**The engineer** is weaker, an orc rogue's equal (30 hit points, AC 10, a dagger and a mallet),
+and it talks. Its `talktext` answers ASK BRIDGE and ASK REPAIRS, as
+[the orc thief's does](monsters.md#talking).
+
+**Spawning the squad.** The bridge holds three: always one engineer, then soldiers and archers
+at random. A tick hook does it:
+
+```lua
+local SOLDIER, ARCHER = sm.id.monster('royal_army_soldier'), sm.id.monster('royal_army_archer')
+local ENGINEER = sm.id.monster('royal_army_engineer')
+sm.room.on('tick', { map = M.MAP, rooms = { M.BRIDGE }, who = 'player' }, function(ctx)
+  local map, room = ctx.room.map, ctx.room.room
+  local here = sm.room.monsters(map, room)
+  local has_engineer = false
+  for _, m in ipairs(here) do
+    if m.number == ENGINEER then has_engineer = true end
+  end
+  for i = 1, 3 - #here do
+    local kind = (i == 1 and not has_engineer) and ENGINEER
+      or ({ SOLDIER, ARCHER })[math.random(2)]
+    -- no no_delay: the room's regendelay holds the next spawn back after a kill
+    if not sm.room.spawn(map, room, { monster = kind }) then return end
+  end
+end)
+```
+
+- **The bridge** has `minlevel = 0, maxlevel = 0` (no stock spawns), `maxmonsters = 3` and
+  `regendelay = 5`.
+- **Leaving out `no_delay`** makes each spawn wait out the room's `regendelay` after a kill. A
+  squad that's been cut down stays down for 5 minutes, instead of coming back the next round.
+
+### The same with commons
+
+Each monster is one `build_monster` call in its own file under `monsters/`, as the goblin
+tribesman is. It writes the attack lines from a verb, as
+[the orc thief's commons version](monsters.md#13-the-same-thief-with-commons) shows:
+
+```lua
+-- monsters/royal_army_archer.lua
+return monsters.build_monster {
+    pack = 'old_trade_road',
+    id = 'royal_army_archer', name = 'royal army archer',
+    desc = [[A royal army archer in a leather jerkin, a longbow in hand and a quiver at the hip.]],
+    gender = 'she', alignment = 'lawful good',
+    montype = 'Guard', genindex = 0, followpct = 0,
+    level = 1, exp = 35, maxhp = 46, hpregen = 4, energy = 1000,
+    ac = 15, dr = 1, magicres = 40,
+    attacks = {
+        { name = 'arrow', verb = 'fires an arrow into', miss_verb = 'fires an arrow at',
+          pct = 80, accuracy = 50, min = 2, max = 12, energy = 750 },
+        { name = 'volley', verb = 'looses two arrows into', miss_verb = 'looses two arrows at',
+          pct = 20, accuracy = 40, min = 3, max = 18, energy = 1000 },
+    },
+    arrive = '%s strides in from %s, bow in hand.',
+    death = 'The royal army archer crumples, her bow falling from her hands.',
+    names = { before = { 'keen-eyed', 'young', 'steady' }, keep = true },
+    greeting = 'The archer glances up from her bowstring. "Mind the loose planks."',
+}
+```
+
+- **The bow is two verbs:** `verb` for a hit ("fires an arrow into you"), `miss_verb` for a
+  miss or a blow the armour turns ("fires an arrow at you, but your armor turns the blow!").
+  The soldier's file is the same with `slashes at` and `cleaves`.
+- **The engineer** adds `answers = { { 'BRIDGE', '...' }, { 'REPAIRS', '...' } }` to its
+  `greeting`, and `build_monster` writes the talk block.
+
+The road file requires all three, and the bridge's spec in `path_room_list` spawns them with
+an arena-spawn lair:
+
+```lua
+M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
+M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
+
+-- in path_room_list[17], the bridge:
+spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+    always = { M.ROYAL_ARMY_ENGINEER },
+    monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
+    min = 3, max = 3, per_round = 3, regendelay = 5 },
+```
+
+- **`always`** is the hook's "one engineer": the room keeps one of each monster it lists,
+  spawned before the list's random ones while there's room. A dead engineer comes back first.
+- **`min = 3, max = 3`** is three whatever the number of players, and `per_round = 3` brings
+  all three in the first round a player is on the bridge.
+- **`regendelay = 5`** sets the room's delay and turns on waiting it out after a kill.
+- **`group = 'Wanderer'`** keeps the road's wanderers free to walk over the bridge.
+
+Run the road under mock_sm to watch the squad form:
+
+```text
+-- room 18/17 (old_trade_road:western_bridge), 1 player(s), 2 round(s)
+-- round 1: 0 monster(s) in the room
+sm.room.spawn(18, 17, { monster = 9003, no_delay = false }) -> monster 1 (the room holds 1)
+sm.room.spawn(18, 17, { monster = 9002, no_delay = false }) -> monster 2 (the room holds 2)
+sm.room.spawn(18, 17, { monster = 9002, no_delay = false }) -> monster 3 (the room holds 3)
+-- round 2: 3 monster(s) in the room
+```
+
+9003 is the engineer's number under the mock and 9002 the archer's: the engineer comes
+first, then the squad to three.
+
+### Trying it
+
+- **An ordinary player** walks onto the bridge, and the squad forms around them and leaves them
+  be. GREET a soldier, or ASK the engineer about the bridge.
+- **An outlaw** (40 evil points or more) is attacked on sight, by archers and soldiers alike.
+- **Attack one** and it fights back. The others go on leaving you be until you're an outlaw,
+  but attacking the royal army earns evil points, so a long fight may make you one. Kill the
+  squad, and the bridge stays empty for 5 minutes.
+
+## 11. The tests
 
 The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/tests/road.rs). They build room 1/47 and its three neighbours as blank rooms, so they need none of the game's files. Then they check:
 - the gate's name and description, and that its stock exits are kept;
@@ -465,7 +654,7 @@ The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurk
 
 The tests run the definitions, and then start the scripts again, as the server does at every start.
 
-## 11. Trying it
+## 12. Trying it
 
 Install the pack and restart the server (see [Packs](../docs/packs.md)). Walk to the intersection of Westwall St. and Crown St., and go west.
 
