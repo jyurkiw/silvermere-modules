@@ -11,6 +11,10 @@ use silvermere_types::enums::RoomType;
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Room;
 
+use silvermere_engine::lua::rooms;
+use silvermere_engine::movement::move_user::move_user;
+
+use crate::casting::druid;
 use crate::commons::{USER_PACK, sources};
 
 // A road west from a gate, a farm track branching north off its middle room, and the track
@@ -63,6 +67,12 @@ const ROAD: &str = r#"
       path_id_base = 'loft_%d',
       path_map_name = 'A Loft',
       room_blueprints = blueprint,
+      path_handler_list = { [1] = { after_enter = function(ctx, p) LOFT_ENTERED = true end } },
+    })
+    NOOK_ID = rooms.side_room(g, 'loft_1', rooms.N, {
+      id = 'nook', name = 'A Nook', desc = 'A rat-gnawed nook.',
+      spawn = rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2 },
+      on = { after_enter = function(ctx, p) NOOK_ENTERED = (NOOK_ENTERED or 0) + 1 end },
     })
     rooms.room(g, { id = 'shed', name = 'A Shed', desc = 'A tumbledown shed.',
       exits = { south = 'track_2' }, maxlevel = 0 })
@@ -75,7 +85,7 @@ const ROAD: &str = r#"
     TRACK_1, TRACK_2, SHED = sm.id.room('track_1', MAP), sm.id.room('track_2', MAP),
       sm.id.room('shed', MAP)
     LANE_1, LANE_2 = sm.id.room('lane_1', MAP), sm.id.room('lane_2', MAP)
-    LOFT_1 = sm.id.room('loft_1', MAP)
+    LOFT_1, NOOK = sm.id.room('loft_1', MAP), sm.id.room('nook', MAP)
     NE_BACK = rooms.BACK[rooms.NE]
     CROSSROADS = rooms.build_room_desc {
       room_desc = 'A square.', directions_out = { rooms.N, rooms.E, rooms.S },
@@ -94,6 +104,7 @@ const NORTHWEST: usize = 5;
 const SOUTHEAST: usize = 6;
 const SOUTHWEST: usize = 7;
 const UP: usize = 8;
+// a player's walking directions, as move_user takes them, are the same numbers
 const DOWN: usize = 9;
 
 /// A world with `script` as the user pack's file, or the defining error.
@@ -142,6 +153,13 @@ fn exit(w: &World, name: &str, slot: usize) -> u32 {
 
 fn id(name: &str) -> u32 {
     global(name) as u32
+}
+
+/// A walk, and the hooks it set off, as the event's end runs them.
+fn walk(w: &mut World, who: silvermere_engine::SessionId, dir: usize) -> bool {
+    let moved = move_user(w, who, dir as i16, 0);
+    rooms::run_queued(w);
+    moved
 }
 
 /// The description's lines, joined as one paragraph.
@@ -397,6 +415,133 @@ fn spawn_and_the_fields_it_sets_are_refused_together() {
         "{err}"
     );
     assert!(err.contains("user.lua"), "at the caller: {err}");
+}
+
+#[test]
+fn a_side_room_joins_the_room_it_leads_off_both_ways() {
+    let w = world();
+    assert_eq!(exit(&w, "LOFT_1", NORTH), id("NOOK"), "the way in");
+    assert_eq!(exit(&w, "NOOK", SOUTH), id("LOFT_1"), "the way back");
+    let nook = room(&w, "NOOK");
+    assert_eq!(nook.name, "A Nook");
+    let open = nook.exits.iter().filter(|e| e.target != RoomId(0)).count();
+    assert_eq!(open, 1, "only its way back");
+    let name: String = lua::host().unwrap().global("NOOK_ID").unwrap();
+    assert_eq!(name, "nook", "side_room answers its id");
+    lua::stop();
+}
+
+#[test]
+fn an_arena_spawn_lair_fills_to_one_a_player_on_its_ticks() {
+    let mut w = world();
+    let nook = room(&w, "NOOK");
+    assert_eq!(
+        (nook.minlevel, nook.maxlevel, nook.maxmonsters),
+        (0, 0, 2),
+        "no stock spawns, room for max"
+    );
+    assert_eq!(nook.room_type, RoomType::Normal, "not a stock lair");
+    let key = RoomKey::new(global("MAP_N") as u32, id("NOOK"));
+    let who = druid(&mut w, "Ayla", 5);
+    assert!(move_user(&mut w, who, UP as i16, 0), "up into the loft");
+    assert!(
+        move_user(&mut w, who, NORTH as i16, 0),
+        "north into the nook"
+    );
+    assert_eq!(w.session(who).unwrap().room_key().unwrap(), key);
+    for _ in 0..3 {
+        rooms::tick(&mut w);
+    }
+    let wild: Vec<_> = w.room_state[&key]
+        .monsters
+        .iter()
+        .filter(|m| m.0 != 0)
+        .collect();
+    assert_eq!(wild.len(), 1, "one player: min 1");
+    lua::stop();
+}
+
+#[test]
+fn a_rooms_own_hooks_come_from_its_spec_or_its_paths_handler_list() {
+    let mut w = world();
+    let who = druid(&mut w, "Ayla", 5);
+    assert!(walk(&mut w, who, UP));
+    let host = lua::host().unwrap();
+    let loft: Option<bool> = host.global("LOFT_ENTERED").unwrap();
+    assert_eq!(
+        loft,
+        Some(true),
+        "path_handler_list[1] is loft_1's after_enter"
+    );
+    assert!(walk(&mut w, who, NORTH));
+    let nook: Option<i64> = host.global("NOOK_ENTERED").unwrap();
+    assert_eq!(nook, Some(1), "the side room's on.after_enter");
+    lua::stop();
+}
+
+#[test]
+fn a_side_room_through_an_exit_in_use_is_refused() {
+    let err = refused(&ROAD.replace(
+        "NOOK_ID = rooms.side_room(g, 'loft_1', rooms.N,",
+        "NOOK_ID = rooms.side_room(g, 'road_2', rooms.N,",
+    ));
+    assert!(
+        err.contains("commons.rooms.side_room: room road_2 already has an exit north"),
+        "{err}"
+    );
+    assert!(err.contains("user.lua"), "at the caller: {err}");
+    let err = refused(&ROAD.replace(
+        "id = 'nook', name = 'A Nook',",
+        "id = 'nook', exits = { south = 'road_1' }, name = 'A Nook',",
+    ));
+    assert!(
+        err.contains("room nook: its way back, south, is made for it"),
+        "{err}"
+    );
+}
+
+#[test]
+fn lair_types_and_handlers_are_checked() {
+    let arena = "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2 }";
+    for (bad, says) in [
+        (
+            "rooms.lair{ type = 'arena', monsters = { 1 }, min = 1, max = 2 }",
+            "commons.rooms.lair: type is 'basic' or 'arena-spawn': not arena",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', min = 1, max = 2 }",
+            "arena-spawn: monsters is a list of monster numbers",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2, maxmonsters = 2 }",
+            "maxmonsters is not a field of an arena-spawn lair",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 3, max = 2 }",
+            "arena-spawn: min is a whole number from 0 to max",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, max = 16 }",
+            "arena-spawn: max is at most 15: not 16",
+        ),
+    ] {
+        let err = refused(&ROAD.replace(arena, bad));
+        assert!(err.contains(says), "{bad}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    let err = refused(&ROAD.replace("path_handler_list = { [1] =", "path_handler_list = { [9] ="));
+    assert!(
+        err.contains("path_handler_list[9]: the path has no room 9"),
+        "{err}"
+    );
+    let err = refused(&ROAD.replace(
+        "on = { after_enter = function(ctx, p) NOOK_ENTERED",
+        "on = { after_enter = 'nope', x = function(ctx, p) NOOK_ENTERED",
+    ));
+    assert!(
+        err.contains("room nook: on.after_enter is a function"),
+        "{err}"
+    );
 }
 
 #[test]

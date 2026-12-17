@@ -341,6 +341,70 @@ rb.path(road, {
 
 The [commons README](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/commons/README.md#roomsspawn_groupopts-and-roomslairopts) has every field.
 
+### A room off the road that spawns like an arena: the orc hole
+
+West of `trade_road_13`, a sinkhole leads down to an orc hole. It isn't a stock lair: it fills
+from its own list of monsters, one a player, as [the Newhaven arena](newhaven-arena.md) does.
+Written out by hand, that's a room, an exit into it from the road, and a tick hook:
+
+```lua
+M.ORC_HOLE_MONSTERS = { 50, 6, 48, 18, 479, M.GOBLIN_TRIBESMAN }
+
+sm.define.room{ id = 'orc_hole_1', map = M.MAP, name = 'The Old Trade Road',
+  desc = [[A large sinkhole has opened up beside the road, ...]],
+  minlevel = 0, maxlevel = 0,  -- no stock spawns: the hook does them all
+  maxmonsters = 5, mongroup = 1,
+  exits = { east = 'trade_road_13' } }
+-- and trade_road_13 needs west = 'orc_hole_1' in its own definition
+
+M.ORC_HOLE = sm.id.room('orc_hole_1', M.MAP)
+sm.room.on('tick', { map = M.MAP, rooms = { M.ORC_HOLE }, who = 'player' }, function(ctx)
+  local map, room = ctx.room.map, ctx.room.room
+  local want = math.max(2, math.min(5, #sm.room.players(map, room)))
+  local need = want - #sm.room.monsters(map, room)
+  for _ = 1, math.min(need, 2) do
+    local kind = M.ORC_HOLE_MONSTERS[math.random(#M.ORC_HOLE_MONSTERS)]
+    sm.room.spawn(map, room, { monster = kind, no_delay = true })
+  end
+end)
+```
+
+- **The hook** runs each combat round while a player is in the room. It works out how many
+  monsters the room should hold, one a player from 2 to 5, and spawns up to 2 a round toward it.
+- **`maxlevel = 0`** keeps the game's own spawner out, and `maxmonsters = 5` leaves room for the
+  hook's monsters.
+
+**The same with commons.** A single room off another is `rb.side_room`, and a lair filled from
+a list is `rb.lair` of type `'arena-spawn'`:
+
+```lua
+rb.side_room(road, 'trade_road_13', rb.W, {
+    id = 'orc_hole_1',
+    name = 'The Old Trade Road',
+    desc = [[A large sinkhole has opened up beside the road, ...]],
+    spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = M.ORC_HOLE_MONSTERS,
+        min = 2, max = 5, per_round = 2 },
+})
+```
+
+- **`rb.side_room(road, from, dir, spec)`** adds the room and joins it to `trade_road_13` both
+  ways: west in, east back. If `trade_road_13` already had a west exit, the load would stop
+  with `room trade_road_13 already has an exit west`.
+- **`type = 'arena-spawn'`** is the hook above as data. `define` registers the tick hook for the
+  room with its number, and sets `minlevel`, `maxlevel` and `maxmonsters` to match.
+- **`min`, `max` and `per_round`** are the 2, 5 and 2 of the hand-written loop. `monsters` may
+  weight a kind, `{ 50, weight = 3 }`.
+- **On a path,** the same lair goes in `path_spawn_list` for one of its steps.
+- **The room's own hooks** go in the spec as `on = { after_enter = function(ctx, p) ... end }`.
+  A path's rooms take theirs from `path_handler_list = { [5] = { ... } }`, keyed by step.
+
+To see what it spawns without a server, run the file with mock_sm's `run.lua`, which plays a few
+combat rounds with as many players as you say:
+
+```powershell
+lua54 tools/mock_sm/run.lua zones/old_trade_road/old_trade_road.lua 3 3
+```
+
 - **From a hook:** for spawns the fields can't describe, such as "at least one engineer", use `sm.room.spawn(map, room, { monster = n })` from a room hook. [The Newhaven arena](newhaven-arena.md) shows how.
 - **Your own monsters:** `SENTRY` above is a monster number: a stock one, or one your pack makes with `sm.define.monster` (`sm.id.monster('sentry')`). [Monsters from scratch](monsters.md) shows how to make one, and how a room's `mongroup`, `minlevel` and `maxlevel` choose it.
 

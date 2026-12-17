@@ -93,6 +93,20 @@ rb.path(road, {
     }
 })
 
+-- The orc hole: a sinkhole west of trade_road_13, filled as an arena is. Each combat round
+-- while players are in it, it spawns up to 2 monsters from the list, until it holds one a
+-- player (at least 2, at most 5).
+M.ORC_HOLE_MONSTERS = { 50, 6, 48, 18, 479, M.GOBLIN_TRIBESMAN }  -- wild dog, orc rogue,
+                       -- dark goblin archer, orc sentry, half-orc sentry, goblin tribesman
+rb.side_room(road, 'trade_road_13', rb.W, {
+    id = 'orc_hole_1',
+    name = 'The Old Trade Road',
+    desc = [[A large sinkhole has opened up beside the road, and a small cave leads down. The
+      sound of war chants echoes from within. The road returns to the east.]],
+    spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = M.ORC_HOLE_MONSTERS,
+        min = 2, max = 5, per_round = 2 },
+})
+
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
 return M

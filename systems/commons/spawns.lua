@@ -12,6 +12,7 @@
 --     delay = false }                                -- true: wait out the room's regendelay
 --
 --   spawns.pick(list)   -- one monster number from a list like `monsters`, by weight
+--   spawns.check(t)     -- t's fields but map and room checked: the spec, or nil and why
 --
 -- Each combat round, while a player is in the room, it spawns from the list until the room
 -- holds `max` wild monsters (or one a player, from `min` to `max`, with `per_player`). It
@@ -92,6 +93,33 @@ local function fill(spec, map, room)
   end
 end
 
+-- The spawn list's fields but `map` and `room` (monsters, max, per_player, min, per_round,
+-- chance, delay) checked: the spec spawns.room keeps, or nil and what's wrong. For a builder
+-- that checks a list where it's written and registers it later (commons.rooms' lairs).
+function M.check(t)
+  if type(t) ~= 'table' then return nil, 'the fields are a table' end
+  local monsters, total = weighted(t.monsters)
+  if not monsters then return nil, total end
+  if not whole(t.max, 1) then return nil, 'max is a whole number, 1 or more' end
+  if t.per_player ~= nil and type(t.per_player) ~= 'boolean' then
+    return nil, 'per_player is true or false'
+  end
+  if t.min ~= nil and not t.per_player then return nil, 'min goes with per_player = true' end
+  local min = t.min or 1
+  if not whole(min, 0) or min > t.max then return nil, 'min is a whole number from 0 to max' end
+  local per_round = t.per_round or 1
+  if not whole(per_round, 1) then return nil, 'per_round is a whole number, 1 or more' end
+  local chance = t.chance or 100
+  if not whole(chance, 0) or chance > 100 then
+    return nil, 'chance is a whole number from 0 to 100'
+  end
+  if t.delay ~= nil and type(t.delay) ~= 'boolean' then return nil, 'delay is true or false' end
+  return {
+    monsters = monsters, total = total, max = t.max, per_player = t.per_player == true,
+    min = min, per_round = per_round, chance = chance, delay = t.delay == true,
+  }
+end
+
 -- Registers the room's spawn list (see the top of the file).
 function M.room(t)
   if type(t) ~= 'table' then error(usage, 2) end
@@ -105,22 +133,8 @@ function M.room(t)
   for i, r in ipairs(rooms) do
     if not whole(r, 1) then bad(('rooms[%d] is a room number'):format(i)) end
   end
-  local monsters, total = weighted(t.monsters)
-  if not monsters then bad(total) end
-  if not whole(t.max, 1) then bad('max is a whole number, 1 or more') end
-  if t.per_player ~= nil and type(t.per_player) ~= 'boolean' then bad('per_player is true or false') end
-  if t.min ~= nil and not t.per_player then bad('min goes with per_player = true') end
-  local min = t.min or 1
-  if not whole(min, 0) or min > t.max then bad('min is a whole number from 0 to max') end
-  local per_round = t.per_round or 1
-  if not whole(per_round, 1) then bad('per_round is a whole number, 1 or more') end
-  local chance = t.chance or 100
-  if not whole(chance, 0) or chance > 100 then bad('chance is a whole number from 0 to 100') end
-  if t.delay ~= nil and type(t.delay) ~= 'boolean' then bad('delay is true or false') end
-  local spec = {
-    monsters = monsters, total = total, max = t.max, per_player = t.per_player == true,
-    min = min, per_round = per_round, chance = chance, delay = t.delay == true,
-  }
+  local spec, why = M.check(t)
+  if not spec then bad(why) end
   sm.room.on('tick', { map = t.map, rooms = rooms, who = 'player' }, function(ctx)
     fill(spec, ctx.room.map, ctx.room.room)
   end)

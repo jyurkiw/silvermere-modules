@@ -50,7 +50,13 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    Stock spawning and stock lairs go in the graph too: `spawn = rooms.spawn_group{ group =
    'Wanderer', minlevel, maxlevel, ... }` or `spawn = rooms.lair{ group, minlevel, maxlevel,
    maxmonsters }` on a room, an existing room, a path (every room), or one step through
-   `path_spawn_list`. Don't also give the raw `mongroup`/`minlevel`/... fields. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
+   `path_spawn_list`. Don't also give the raw `mongroup`/`minlevel`/... fields. A room filled
+   from a list, one monster a player (an orc hole, an arena), is
+   `rooms.lair{ type = 'arena-spawn', monsters, min, max, per_round }`, never a hand-written
+   `sm.room.on('tick')` loop. One room off another is `rooms.side_room(g, from, dir, spec)`
+   (it refuses an exit already in use). A room's own hooks are `on = {...}` in its spec, or
+   `path_handler_list = { [step] = {...} }` on a path. Check spawning with
+   `lua54 tools/mock_sm/run.lua <file> [players] [rounds]`. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
    `monsters/<id>.lua`, returning its number, loaded from the zone's file with
    `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`).

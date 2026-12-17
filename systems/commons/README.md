@@ -42,9 +42,9 @@ local rooms = sm.require('packs.commons.commons').rooms
 
 ## `commons.rooms`
 
-Lays out a zone's rooms as a graph: paths of rooms, branches off them, loops back, rooms of
-their own, and stock rooms the zone joins onto. The builders only add rooms and exits to the graph, a plain table, and define
-nothing. `rooms.define` then walks it and defines each room once. By then every exit is known,
+Lays out a zone's rooms as a graph: paths of rooms, branches off them, loops back, single
+rooms off them, rooms of their own, and stock rooms the zone joins onto. The builders only add
+rooms and exits to the graph, a plain table, and define nothing. `rooms.define` then walks it and defines each room once. By then every exit is known,
 so each description names the exits its room ended up with, a junction's branch included.
 
 ```lua
@@ -58,8 +58,11 @@ rooms.path(g, { path = { rooms.S, rooms.W, rooms.N }, origin = 'trade_road_1',
     to = 'trade_road_2', ... })                                                  -- a loop
 rooms.link(g, 'farm_track_2', rooms.SW, 'trade_road_3')                          -- a link
 rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', exits = { south = 'farm_track_2' } })
+rooms.side_room(g, 'trade_road_13', rooms.W, { id = 'orc_hole_1', ... })        -- one room off
 rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 ```
+
+**Errors** name your file and line, however deep in commons the mistake was found.
 
 ### Directions
 
@@ -141,7 +144,8 @@ rooms' names, in order.
 | `path_map_name` | The name every room is shown by. |
 | `path_addendum_list` | Extra details by step, `{ [2] = 'Flies swarm ...' }`, or nil. Steps it leaves out get none. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room of the path, or nil (see below). |
-| `path_spawn_list` | A spawn group or lair by step, in place of `spawn` there: `{ [17] = rooms.lair{...} }`, or nil. |
+| `path_spawn_list` | A spawn group or lair by step, in place of `spawn` there: `{ [17] = rooms.lair{...} }`, or nil. Any lair type works, an arena-spawn included. |
+| `path_handler_list` | A room's own hooks by step, like `path_addendum_list`: `{ [5] = { tick = function(ctx) ... end, after_enter = function(ctx, p) ... end } }`, or nil. Each becomes that room's `on` (see [A room's own hooks](#a-rooms-own-hooks-on)). Not with `fields.on`. |
 | `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc`, `room_exit_addt`, `room_exit_addt_final`. |
 | `fields` | Other `sm.define.room` fields every room of the path takes (`light`, a `map` of their own, ...), or nil. |
 
@@ -166,19 +170,54 @@ on as they are, and:
 | `room_blueprint` | Description fields, in place of `desc`: the description is written by `define`, naming the room's exits then. |
 | `adder_detail` | A sentence for the blueprint's description, after its base. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}`, or nil (see below). |
+| `on` | The room's own hooks, `{ tick = function(ctx) ... end, ... }`, or nil (see [A room's own hooks](#a-rooms-own-hooks-on)). |
 
 Returns the name.
 
+### `rooms.side_room(g, from, dir, spec)`
+
+One room off another: a cave beside a road, a shed off a yard. `from` is a room already in the
+graph, a path's, your own or one from `rooms.existing`. It gets the exit `dir` into the new
+room, and the new room gets the way back, `rooms.BACK[dir]`. `spec` is `rooms.room`'s: `id`,
+`name`, `desc` or `room_blueprint`, `spawn`, `on`, and any other `sm.define.room` field.
+
+```lua
+rooms.side_room(g, 'trade_road_13', rooms.W, {
+    id = 'orc_hole_1',
+    name = 'The Old Trade Road',
+    desc = [[A large sinkhole has opened up beside the road, ...]],
+    spawn = rooms.lair { type = 'arena-spawn', monsters = { 50, 6, 48 }, min = 2, max = 5 },
+    on = { after_enter = function(ctx, p) p:tell('War chants echo up from below.') end },
+})
+```
+
+- **An exit already in use is an error.** If `from` already has an exit `dir` in the graph, the
+  load stops with `room trade_road_13 already has an exit west`. So does a path or link that
+  later tries to use that exit. The graph only knows the exits it made, so for a stock room,
+  check its own exits yourself.
+- **Its way back is made for it.** A `spec.exits` that gives that direction is an error. It may
+  give other exits of its own, one way.
+- **Its hooks** go straight in the spec as `on`. A path's rooms take theirs from
+  `path_handler_list` instead.
+- **Returns** the new room's name.
+
 ### `rooms.spawn_group(opts)` and `rooms.lair(opts)`
 
-What a room spawns, through the game's own spawner: a stock lair, or a room monsters appear in
-and wander through. Pass either one as `spawn`:
-- on `rooms.room`;
+What a room spawns: a stock lair, an arena-spawn lair, or a room monsters appear in and wander
+through. Pass either one as `spawn`:
+- on `rooms.room` or `rooms.side_room`;
 - in `rooms.existing`'s fields;
 - on `rooms.path`, for every room;
 - in `path_spawn_list`, for one step.
 
-Spawning from a list of monsters of your own is `commons.spawns` ([the book's packs page](../../book/src/docs/packs.md#library-packs-and-commons)), not this.
+`rooms.lair` takes a `type`, which says which kind of lair it is:
+
+| `type` | What it is |
+|---|---|
+| `'basic'` (left out) | A stock lair, filled by the game's own spawner from a monster type. The fields below. |
+| `'arena-spawn'` | A lair filled from a list of monsters, as an arena is: one monster a player. Its own fields, [below](#arena-spawn-lairs). |
+
+The fields of `rooms.spawn_group` and a basic `rooms.lair`:
 
 | Field | What it is |
 |---|---|
@@ -224,10 +263,77 @@ rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
     spawn = rooms.spawn_group { group = 'Wanderer', minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
 ```
 
+#### Arena-spawn lairs
+
+`rooms.lair { type = 'arena-spawn', ... }` fills the room from a list of monsters, as the orc
+hole and the Newhaven arena do. Each combat round while players are in it, it spawns up to
+`per_round` monsters, until the room holds one monster a player, at least `min` and at most
+`max`. Monsters already in the room count toward that, the list's or not.
+
+| Field | What it is |
+|---|---|
+| `type` | `'arena-spawn'` (required). |
+| `monsters` | The monsters it spawns (required): numbers, or `{ number, weight = n }` for one drawn more often. Stock numbers, or `sm.id.monster('...')` for your own. |
+| `max` | The most monsters it fills to (required), 1 to 15. |
+| `min` | The fewest it fills to, even with one player: 0 to `max`, 1 when left out. |
+| `per_round` | The most it spawns in one round, 1 when left out. |
+| `chance` | The percent of rounds that spawn at all, 100 when left out. |
+| `delay` | `true` waits out the room's `regendelay` after a kill. Left out, it doesn't. |
+| `group` | The room's monster type, by name or number, for wanderers, or nil. It spawns nothing from it. |
+
+- **The room:** it gets `minlevel = 0` and `maxlevel = 0`, so the game spawns nothing in it on
+  its own, and `maxmonsters = max`, so there's room for the list's monsters. It stays a
+  Normal room, not a stock Lair.
+- **The handler:** `define` registers the room's tick hook through
+  [`commons.spawns.room`](../../book/src/docs/packs.md#library-packs-and-commons), with the
+  room's number, so you never write the `sm.room.on` loop yourself.
+- **It goes through the game's generator,** so the room's `maxmonsters`, its area limit and
+  each monster's alive limit still hold.
+- **A room nobody is in doesn't tick,** so it fills when someone walks in, not before.
+- **Checked when called:** an empty or bad `monsters`, a `min` above `max`, a `max` over 15, or
+  a field it doesn't take stops the load at your line.
+- **MudPlay** doesn't show it as a lair, since its monsters come from a hook, not from the room's
+  fields. See the road design's pinned note.
+
+```lua
+rooms.side_room(g, 'trade_road_13', rooms.W, {
+    id = 'orc_hole_1', name = 'The Old Trade Road', desc = '...',
+    spawn = rooms.lair { type = 'arena-spawn', group = 'Wanderer',
+        monsters = { 50, 6, 48, 18, 479, M.GOBLIN_TRIBESMAN }, min = 2, max = 5, per_round = 2 },
+})
+```
+
+To check what it spawns without a server, run the pack's file with mock_sm's
+[`run.lua`](../../tools/mock_sm/README.md#playing-combat-rounds), which plays a few rounds
+and prints each spawn.
+
 > **Later: a room's own spawn line.** A spawning monster announces itself with its kind's
 > `arrivemsg`, the same in every room. Once silvermere-lua has a `before_spawn` hook that can
 > set the line ([jyurkiw/silvermere-lua#79](https://github.com/jyurkiw/silvermere-lua/issues/79)),
 > `rooms.spawn_group` and `rooms.lair` will take an `arrive` field for it.
+
+### A room's own hooks: `on`
+
+A room can carry its own [room hooks](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#room-hooks),
+for logic only it has: a line when someone walks in, a door that won't open, a trap. They're
+`sm.define.room`'s `on` field, `{ event = function, ... }`, with the events `before_enter`,
+`before_exit`, `after_enter`, `after_exit` and `tick`. Each is called as `fn(ctx, who)`.
+- **On a single room:** give `on` in the spec of `rooms.room` or `rooms.side_room`, or in
+  `rooms.existing`'s fields.
+- **On a path's rooms:** give `path_handler_list`, keyed by step, as `path_addendum_list` is:
+
+  ```lua
+  rooms.path(g, {
+      ...,
+      path_handler_list = {
+          [5] = { after_enter = function(ctx, p) p:tell('Crows watch you from the fence.') end },
+      },
+  })
+  ```
+
+- **Checked when called:** each value must be a function. A step the path doesn't have is an
+  error.
+- **With a lair:** an arena-spawn lair's tick and a room's own `tick` both run.
 
 ### `rooms.define(g, opts)`
 
@@ -244,6 +350,8 @@ from `rooms.existing` is changed rather than made (see above).
 - **Descriptions:** a room with a blueprint gets `build_room_desc` of it, naming its exits in
   the order they were made. On a path that's the way back first, then the way on, then any
   branch or link. Three exits or more take the blueprint's second verb.
+- **Arena-spawn lairs:** once such a room is defined, `define` registers its spawn list's tick
+  hook with the room's number.
 - **What it doesn't set:** the rooms come out plain, with no flags, and with no spawning unless
   they're given a `spawn`. Give other fields in a room's spec or a path's `fields`.
 

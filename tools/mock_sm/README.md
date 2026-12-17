@@ -70,11 +70,49 @@ sm.define.room {
 - **Names aren't given a pack.** On the server a pack's names are its own
   (`old_trade_road:trade_road_1`); the mock numbers each name as it's written, so a short
   name and a full one get different numbers.
-- **Anything else** (`sm.room.on`, `sm.stock.monster`, ...) prints its name and
+- **`sm.room.on(event, filter, fn)`** prints the hook and keeps it. **`sm.room.spawn(map,
+  room, opts)`** prints the spawn and puts a mock monster in the room, or answers nil when the
+  room already holds its `maxmonsters` (from its `sm.define.room`). **`sm.room.players`** and
+  **`sm.room.monsters`** answer from the same mock rooms. A room's own hooks, `on` in its
+  definition, are kept too. Nothing runs a hook until you play rounds (below).
+- **Anything else** (`sm.stock.monster`, `sm.room.move`, ...) prints its name and
   arguments with `(no mock)` and gives back a placeholder string such as
   `"<sm.stock.monster('orc rogue')>"`, so the file runs to the end. A placeholder shows where
   the real call's answer would go. It isn't a number, so code that does arithmetic on it
   fails.
+
+## Playing combat rounds
+
+A room that spawns on its tick, such as an arena-spawn lair or an arena, does nothing while the
+file loads: its hook only runs in play. `run.lua` loads the file, then plays a few combat rounds
+in every room a tick hook names, with mock players standing in it, and prints what spawns:
+
+```powershell
+lua54 tools/mock_sm/run.lua zones/old_trade_road/old_trade_road.lua 3 3
+```
+
+The two numbers are the players in each room (1 when left out) and the rounds to play (3).
+
+```text
+== combat rounds
+-- room 18/34 (old_trade_road:orc_hole_1), 3 player(s), 3 round(s)
+-- round 1: 0 monster(s) in the room
+sm.room.spawn(18, 34, { monster = 9000, no_delay = true }) -> monster 1 (the room holds 1)
+sm.room.spawn(18, 34, { monster = 6, no_delay = true }) -> monster 2 (the room holds 2)
+-- round 2: 2 monster(s) in the room
+sm.room.spawn(18, 34, { monster = 479, no_delay = true }) -> monster 3 (the room holds 3)
+-- round 3: 3 monster(s) in the room
+-- after 3 round(s): 3 monster(s)
+```
+
+- **What to look for:** the room fills to the count you expect for that many players, no
+  faster than its `per_round`, and only with monsters from its list.
+- **The same each run:** the rounds use a fixed random seed.
+- **What it runs:** each round calls the room's tick hooks with `ctx.room`, and the room's own
+  `on.tick`. A `who = 'player'` filter is met while the mock players are there. Enter and exit
+  hooks aren't played.
+- **From your own script:** `sm.mock.tick{ players = 3, rounds = 3 }` does the same after a
+  file has loaded. `map` and `room` play one room.
 
 ## What it doesn't check
 
@@ -91,5 +129,5 @@ typo in a function name.
 To add a mock, add a function to the table `mock_sm.lua` returns. Each area (`sm.id`,
 `sm.define`) is made with `area(path, fields)`; give the new function under its area, such as
 `item = numberer('item', 9000)` in `sm.id` or `item = definer('sm.define.item')` in
-`sm.define`. A new area, such as `sm.room`, is another `area('sm.room', { ... })`. `sm.mock.show(value)` gives the same readable text the
+`sm.define`. A new area is another `area('sm.<name>', { ... })`. `sm.mock.show(value)` gives the same readable text the
 mocks print, for your own debug prints.
