@@ -42,7 +42,9 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    tick hook of its own; the pack lists `commons` in `depends`.
    A road or corridor of rooms goes through `commons.rooms.build_rooms_from_path{ pack, path,
    ... }`, and a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
-   than one `sm.define` each (`systems/commons/README.md`).
+   than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
+   `monsters/<id>.lua`, returning its number, loaded from the zone's file with
+   `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`).
 8. **Behaviour** with room hooks, each filtered to a map (and rooms, and `who`):
    - `before_enter`: return a string to refuse the walk with that line. Ignored when
      `ctx.forced` (teleports, summons). Never move anyone from a `before_` hook.

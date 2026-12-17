@@ -46,6 +46,11 @@ Each skill's `description` says when it applies, so the agent picks it up from t
   through `commons.monsters` (`systems/commons/README.md`), each given the pack's name as
   `pack`. Where no builder fits, add one to commons. The book's monster tutorial writes a
   monster out in full only to teach the structure.
+- **One monster a file.** A pack's monsters each go in `monsters/<id>.lua`, which returns the
+  builder's answer (the monster's number). The pack's main file loads them with
+  `sm.require('packs.<pack>.monsters.<id>')`, never plain `require` (the server has none).
+  The loader runs every `.lua` in the pack anyway, and shares `sm.require`'s cache, so each
+  file still runs once.
 - **The stock database is read-only.** `E:/Repos/silvermere-lua/data/silvermere.db` is
   opened with `?mode=ro` for looking things up, and never committed.
 - **Small pull requests,** each tested, with a mutation check of the new tests.

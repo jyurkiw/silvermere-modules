@@ -13,6 +13,7 @@ use silvermere_engine::lua::{self, ScriptSetup};
 use silvermere_engine::movement::move_user::move_user;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
+use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{ExitType, MessageLevel};
@@ -21,6 +22,7 @@ use silvermere_types::records::Exit;
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
+pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
@@ -73,6 +75,10 @@ fn world() -> World {
             src.push((
                 "packs/old_trade_road/old_trade_road.lua".into(),
                 SCRIPT.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/goblin_tribesman.lua".into(),
+                GOBLIN.into(),
             ));
             src
         },
@@ -174,5 +180,25 @@ fn a_player_walks_out_of_the_gate_and_back() {
     );
     assert!(rows[first + 1].starts_with(|c: char| c != ' '), "{rows:#?}");
     assert!(rows.iter().all(|r| r.trim_end().len() <= 79), "{rows:#?}");
+    lua::stop();
+}
+
+#[test]
+fn the_goblin_tribesman_is_the_packs_own_monster() {
+    let w = world();
+    let goblin = w
+        .monsters
+        .values()
+        .find(|m| m.name == "goblin tribesman")
+        .expect("monsters/goblin_tribesman.lua defines it");
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    // the pack's own name for it
+    let id: Table = sm.get("id").unwrap();
+    let monster: Function = id.get("monster").unwrap();
+    let own: i64 = monster.call("old_trade_road:goblin_tribesman").unwrap();
+    assert_eq!(i64::from(goblin.number.0), own);
+    // old_trade_road.lua requires the file too: it still runs once, or the second
+    // definition would stop the load with "defined twice"
+    assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
     lua::stop();
 }

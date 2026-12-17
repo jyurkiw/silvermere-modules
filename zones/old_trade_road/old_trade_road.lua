@@ -18,6 +18,9 @@ local M = {}
 M.MAP = sm.id.map('old_trade_road')
 M.GATE = { map = 1, room = 47 }
 
+-- the road's monsters, a file each under monsters/; each answers its monster's number
+M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
+
 -- A description is one paragraph, written as a long string ([[...]]): its line breaks
 -- count as spaces, so the lines here needn't match the room's. The definition wraps it to
 -- the room's lines, and the game indents it when it shows it.
