@@ -66,13 +66,16 @@ fn world() -> World {
         w.room_state.insert(RoomKey::new(1, n), st);
     }
     w.script_setup = Some(Arc::new(ScriptSetup {
-        sources: vec![
-            ("packs/old_trade_road/pack.toml".into(), PACK.into()),
-            (
+        sources: {
+            // the road is built with commons.rooms
+            let mut src = crate::commons::sources();
+            src.push(("packs/old_trade_road/pack.toml".into(), PACK.into()));
+            src.push((
                 "packs/old_trade_road/old_trade_road.lua".into(),
                 SCRIPT.into(),
-            ),
-        ],
+            ));
+            src
+        },
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
         lock: IdLock::default(),

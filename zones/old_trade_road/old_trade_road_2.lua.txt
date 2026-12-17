@@ -7,10 +7,9 @@
 --
 -- Only the gate and the road's first room so far. The rest of the road comes later.
 
--- local f-str implementation
-local function f(str, vars)
-  return (str:gsub("{(.-)}", function(k) return vars[k] or "{"..k.."}" end))
-end
+-- load sm if not the server for testing
+local sm = sm or require('tools.mock_sm.mock_sm')
+local mb = sm.require('packs.commons.commons').at_least(1).monsters
 
 -- local M data table for this module, returned at the end
 local M = {}
@@ -20,95 +19,26 @@ M.MAP = sm.id.map('old_trade_road')
 M.GATE = { map = 1, room = 47 }
 
 -- New Monsters
--- Gobin Tribesman: a wandering monster on the Old Trade Road. It has a chance to spawn in the road's rooms.
--- Messages
-sm.define.message { id = 'goblin_tribesman_stab', texts = {
-  '%s stabs you for %d damage!',
-  '%s stabs %s for %d damage!',
-  ''
-}}
-sm.define.message { id = 'goblin_tribesman_turned', texts = {
-  '%s lunges at you, but your armor turns the blow!',
-  '%s lunges at %s%s, but their armor turns the blow!',
-  '%s lunges at you, but you dodge!'
-}}
-sm.define.message { id = 'goblin_tribesman_missed', texts = {
-  '%s lunges at %s%s, who dodges!',
-  '%s lunges at you and misses!',
-  '%s lunges at %s%s, but they dodge!'
-}}
-sm.define.message { id = 'goblin_tribesman_throw', texts = {
-  '%s throws offal at you for %d damage!',
-  '%s throws offal at %s for %d damage!',
-  ''
-}}
-sm.define.message { id = 'goblin_tribesman_throw_missed', texts = {
-  '%s throws offal at %s%s, who dodges!',
-  '%s throws offal at you and misses!',
-  '%s throws offal at %s%s, but they dodge!'
-}}
-sm.define.message { id = 'goblin_tribesman_throw_turned', texts = {
-  '%s throws offal at you, but your armor turns the blow!',
-  '%s throws offal at %s%s, but their armor turns the blow!',
-  '%s throws offal at you, but you dodge!'
-}}
-sm.define.message { id = 'goblin_tribesman_arrives', texts = {
-  '%s arrives from %s.',
-  '',
-  ''
-}}
-sm.define.message { id = 'goblin_tribesman_dies', texts = {
-  '',
-  '',
-  'The goblin tribesman collapses into a heap and expires!'
-}}
-sm.define.text { id = 'goblin_tribesman_names', text = 'B:small\nB:cowardly\nB:greasy\nN:' }
-sm.define.text { id = 'goblin_tribesman_greeting', text = 'The goblin tribesman grins at you and says, "I\'ll take your coin, and your life!"' }
-sm.define.text { id = 'goblin_tribesman_talk', link= sm.id.text('goblin_tribesman_greeting'), text = '' }
-
--- Goblin Tribesman Definition
-sm.define.monster { id = 'goblin_tribesman', name = 'goblin tribesman',
-  desc = [[A wiry goblin in patchwork hide armor, armed with a crude spear.]],
-  gender = 'it',
-  alignment = 'chaotic evil',
-  level = 3,
-  exp = 25,
-  maxhp = 45,
-  hpregen = 3,
-  energy = 1000,
-  ac = 14,
-  dr = 1,
-  bsdefense = 0,
-  montype = 'Wanderer',
-  genindex = 4,
-  followpct = 40,
-  attacks = {
-    {
-      pct = 80,
-      accuracy = 35,
-      min = 2,
-      max = 9,
-      energy = 350,
-      hitmsg = sm.id.message('goblin_tribesman_stab'),
-      missmsg = sm.id.message('goblin_tribesman_missed'),
-      defmsg = sm.id.message('goblin_tribesman_turned')
+-- Goblin Tribesman: a wandering monster on the Old Trade Road. It has a chance to spawn in the road's rooms.
+mb.build_monster {
+    pack = 'old_trade_road',
+    id = 'goblin_tribesman', name = 'goblin tribesman',
+    desc = [[A wiry goblin in patchwork hide armor, armed with a crude spear.]],
+    gender = 'it', alignment = 'chaotic evil',
+    level = 3, exp = 25, maxhp = 45, hpregen = 3, energy = 1000,
+    ac = 14, dr = 1, bsdefense = 0,
+    montype = 'Wanderer', genindex = 4, followpct = 40,
+    attacks = {
+        { name = 'stab', verb = 'stabs', miss_verb = 'lunges at',
+          pct = 80, accuracy = 35, min = 2, max = 9, energy = 350 },
+        { name = 'throw', verb = 'throws offal at',
+          pct = 20, accuracy = 25, min = 1, max = 5, energy = 200 },
     },
-    {
-      pct = 20,
-      accuracy = 25,
-      min = 1,
-      max = 5,
-      energy = 200,
-      hitmsg = sm.id.message('goblin_tribesman_throw'),
-      missmsg = sm.id.message('goblin_tribesman_throw_missed'),
-      defmsg = sm.id.message('goblin_tribesman_throw_turned')
-    }
-  },
-  cash = { copper = 25, silver = 3 },
-  arrivemsg = sm.id.message('goblin_tribesman_arrives'),
-  deathmsg = sm.id.message('goblin_tribesman_dies'),
-  talktext = sm.id.text('goblin_tribesman_talk'),
-  namelist = sm.id.text('goblin_tribesman_names')
+    cash = { copper = 25, silver = 3 },
+    arrive = '%s arrives from %s.',
+    death = 'The goblin tribesman collapses into a heap and expires!',
+    names = { before = { 'small', 'cowardly', 'greasy' }, keep = true },
+    greeting = 'The goblin tribesman grins at you and says, "I\'ll take your coin, and your life!"',
 }
 
 -- A description is one paragraph, written as a long string ([[...]]): its line breaks
