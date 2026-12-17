@@ -103,6 +103,7 @@ local commons = sm.require('packs.commons.commons').at_least(1)
   - `rooms.link(g, from, dir, to)` joins two rooms both ways, and `rooms.room(g, { id, ... })` adds a room of its own.
   - A single room in the middle of a path is `path_room_list = { [12] = { id, name, desc, ... } }` on the path: it takes nothing of the path's, and an addendum, spawn or handler keyed to its number stops the load. Or end one path in the room with `to` and start the next from it, with `path_id_start = 13` to carry the numbering on.
   - `rooms.door{ gate, lock, bonus, open_steps, key }` is a door or gate, the same door from both rooms: on a link (`{ exit = rooms.door{...} }`), into a path's room (`path_exit_list = { [5] = rooms.door{...} }`) or into a side room (`via`).
+  - `rooms.command_exit{ words, you, leave, arrive, back }` is an exit taken by its words, never listed, like the Darkwood's GO PATH: a Text exit, given wherever a door is. Its way back is plain unless `back` is another command exit.
   - `rooms.side_room(g, from, dir, { id, ... })` adds one room off a room in the graph, which gets the exit into it while the new room gets the way back. An exit `from` already has stops the load.
   - A room's own hooks are `on = { tick = fn, after_enter = fn, ... }` in a room's spec, and `path_handler_list = { [5] = { ... } }` by step on a path.
   - A room's own commands are `commands = { jump = { usage, ways = { east = { to, you, room, arrive } } } }` in its spec: a word only that room answers, taking the player to one room or one of several by `weight`.
