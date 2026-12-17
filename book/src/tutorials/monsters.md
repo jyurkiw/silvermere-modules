@@ -15,6 +15,8 @@ You'll use:
 - `sm.define.text` for its names and its ASK answers
 - `sm.room.spawn`, and the room fields that spawn monsters on their own
 
+> **This tutorial writes everything out in full, on purpose.** Every message, text block and field is defined by hand, so you can see the base structure a monster is made of and what each piece does. Real packs don't build monsters this way: [section 13](#13-the-same-thief-with-commons) builds the same orc thief in one call with commons' `monsters.build_monster`, which writes the messages and text blocks for you. Read this far to understand them; use section 13 to make monsters.
+
 The finished pack is in [section 12](#12-the-whole-pack). It needs silvermere-lua's monster definitions (its `scripts/define-monster` stack, PRs 69 to 73). The field-by-field reference is silvermere-lua's [`docs/scripting.md`](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#new-monsters). This chapter explains what each field does in play.
 
 ## 1. The smallest monster
@@ -495,3 +497,80 @@ return M
 ```
 
 Item 1 stands in for a dagger: use your world's dagger, or one your pack defines with `sm.define.item`.
+
+## 13. The same thief, with commons
+
+Sections 1 to 12 spell everything out to show the structure. A pack does the same with commons' monster builder: one call defines the monster, and writes and defines each message and text block it names. Only what's particular to this monster is written by hand.
+
+`thieves/pack.toml` lists commons:
+
+```toml
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+]
+```
+
+`thieves/thieves.lua`:
+
+```lua
+-- thieves.lua: the orc thief, built with commons.monsters
+
+local M = {}
+local monsters = sm.require('packs.commons.commons').at_least(1).monsters
+
+-- the kick's hit line says where it lands, so it keeps a message of its own
+sm.define.message{ id = 'thief_kick',
+  texts = { '%s kicks you in the shin for %d damage!', '%s kicks %s for %s damage!', '' } }
+
+M.THIEF = monsters.build_monster {
+  pack = 'thieves',
+  id = 'orc_thief', name = 'orc thief',
+  desc = [[A wiry orc in a patched leather jerkin. Its eyes never leave your purse,
+    and its hand never leaves its dagger.]],
+  gender = 'it', alignment = 'chaotic evil',
+  level = 4, exp = 30, maxhp = 38, hpregen = 2,
+  energy = 1000, ac = 12, dr = 2, bsdefense = 10,
+  montype = 'Wanderer', genindex = 4, followpct = 40,
+  attacks = {
+    { name = 'stab', verb = 'stabs', miss_verb = 'lunges at',
+      pct = 80, accuracy = 25, min = 2, max = 6, energy = 300 },
+    { name = 'kick', verb = 'kicks', miss_verb = 'lunges at', hitmsg = sm.id.message('thief_kick'),
+      pct = 20, accuracy = 15, min = 1, max = 3, energy = 200 },
+  },
+  items = { { item = 1, pct = 50, uses = 0 } },
+  cash = { copper = 40, silver = 6 },
+  arrive = '%s slinks in from %s, one hand on a dagger.',
+  death = 'The orc thief crumples, and coins spill from its purse.',
+  names = { before = { 'sly', 'scarred' }, keep = true },
+  greeting = 'The orc thief grins. "Lost, are we?"',
+  answers = {
+    { 'PURSE', '"Mine. All of it. Earned honest."' },
+    { 'GATE', '"The guards sleep after the second bell."' },
+  },
+}
+
+function M.spawn(map, room)
+  local m = sm.room.spawn(map, room, { monster = M.THIEF })
+  return m and m.id or false
+end
+sm.on('spawn_thief', M.spawn)
+
+return M
+```
+
+What the builder does with each part:
+
+- **`pack`** is your pack's name, and required. The server names a record after the pack whose file calls `sm.define`, and here that file is commons, so the builder writes each name in full (`thieves:orc_thief`) to keep the records yours. `sm.id.monster('orc_thief')` in your own files still finds it.
+- **Fields it doesn't know** (`level`, `ac`, `items`, `cash` and the rest of sections 2 to 8) go to `sm.define.monster` as they are.
+- **`attacks`:** an attack with a `verb` gets its hit, turned and missed messages written from it, laid out as section 3 describes: "Orc thief *stabs* you for 3 damage!", "Orc thief *lunges at* you and misses!". `miss_verb` is the action for the blows that don't hurt; without it, `verb` is used. Any of `hitmsg`, `defmsg` and `missmsg` the attack gives itself is kept, as the kick's hit line is here, and the builder writes only the others.
+- **`arrive`** goes in an arrival message's first text, and **`death`** in a death message's third (section 7). You write only the line.
+- **`names`:** `before`, `after` and `replace` lists become the `B:`, `A:` and `F:` lines, and `keep = true` ends the list with `N:` (section 7, "Random names").
+- **`greeting`** and **`answers`** become the talk block: the greeting is its `link`, and each answer a text block with a `KEYWORD:textnumber` line, in the order given (section 7, "Talking").
+- **It returns** the monster's number, here kept in `M.THIEF`.
+
+Two things come out differently from section 12:
+
+- **The wording of the blows that don't hurt** is the builder's own ("..., but your armor turns the blow!", "..., who dodges!"). For lines of your own, give the attack its `defmsg` and `missmsg`, as the kick gives its `hitmsg`.
+- **Each attack has its own messages**, named after it (`thieves:orc_thief_stab`, `thieves:orc_thief_stab_turned`, ...), where section 12's two attacks share `thief_turned` and `thief_missed`.
+
+The builder's fields are listed in the [commons README](https://github.com/jyurkiw/silvermere-modules/tree/main/systems/commons#commonsmonsters). Under a plain Lua, the [mock_sm](https://github.com/jyurkiw/silvermere-modules/tree/main/tools/mock_sm) stand-in prints what the call defines, for checking it without a server.

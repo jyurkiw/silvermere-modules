@@ -14,6 +14,9 @@
 --   commons.combat   lucky crits and sure blows, on the roll hooks (combat.lua)
 --   commons.walk     walks with 'random', on_done and the blow's hand-over; way_back (walk.lua)
 --   commons.powers   the spellbook listed as the stock list, under a pack's name (powers.lua)
+--   commons.spawns   a room's own list of monsters, spawned on its tick (spawns.lua)
+--   commons.rooms    a zone's rooms laid out from a list of directions (rooms.lua)
+--   commons.monsters a basic monster and its messages and texts in one call (monsters.lua)
 --
 -- A helper only does something when a pack calls it: commons registers no hook of its own
 -- at load, so installing it changes nothing in the game.
@@ -27,6 +30,9 @@ M.VERSION = 1
 M.combat = sm.require('packs.commons.combat')
 M.walk = sm.require('packs.commons.walk')
 M.powers = sm.require('packs.commons.powers')
+M.spawns = sm.require('packs.commons.spawns')
+M.rooms = sm.require('packs.commons.rooms')
+M.monsters = sm.require('packs.commons.monsters')
 
 -- An error, at the caller, unless this commons is at least `version`.
 function M.at_least(version)

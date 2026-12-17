@@ -168,6 +168,8 @@ The pack needs four things the engine doesn't have yet. Each is a small PR of it
 
 Room hooks (`sm.room.on`), `sm.room.spawn`, `sm.room.move` and script commands are already in silvermere-lua (#31 and #32).
 
+**Pinned: the orc hole as a lair in MudPlay.** The orc hole's monsters come from its `tick` hook, not from lair fields on the room, so a MudPlay set built by `smt mudplay-set` shows the road's lairs but not the orc hole. The plan is for the pack to write its spawn rooms to a table of its own at server start, once mods have tables, for tools to read. See [room data that tools can read](https://github.com/jyurkiw/silvermere-lua/blob/main/design/mod-tables.md#pinned-room-data-that-tools-can-read) in silvermere-lua's mod tables design.
+
 ## Build order
 
 1. **This design note,** and the map.

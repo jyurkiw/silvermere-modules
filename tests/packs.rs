@@ -22,8 +22,14 @@ mod armsman_weapons_definitions;
 mod commons;
 #[path = "../systems/commons/tests/combat.rs"]
 mod commons_combat;
+#[path = "../systems/commons/tests/monsters.rs"]
+mod commons_monsters;
 #[path = "../systems/commons/tests/powers.rs"]
 mod commons_powers;
+#[path = "../systems/commons/tests/rooms.rs"]
+mod commons_rooms;
+#[path = "../systems/commons/tests/spawns.rs"]
+mod commons_spawns;
 #[path = "../systems/commons/tests/walk.rs"]
 mod commons_walk;
 #[path = "../tools/debugger/tests/commands.rs"]
