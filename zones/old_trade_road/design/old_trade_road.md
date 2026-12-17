@@ -170,6 +170,8 @@ Room hooks (`sm.room.on`), `sm.room.spawn`, `sm.room.move` and script commands a
 
 **Pinned: the orc hole as a lair in MudPlay.** The orc hole's monsters come from its `tick` hook, not from lair fields on the room, so a MudPlay set built by `smt mudplay-set` shows the road's lairs but not the orc hole. The plan is for the pack to write its spawn rooms to a table of its own at server start, once mods have tables, for tools to read. See [room data that tools can read](https://github.com/jyurkiw/silvermere-lua/blob/main/design/mod-tables.md#pinned-room-data-that-tools-can-read) in silvermere-lua's mod tables design.
 
+**Pinned: spawn lines for the road's lairs.** The wild dogs (stock monster 50) spawn in room 2, beside the cow carcass, and the goblin tribesman in room 4, hiding in the bushes. Each should arrive with a line that says so: the dogs eating the carcass, the goblin bursting out of the bushes. A spawn line is the monster kind's own today, and the stock wild dog's can't be changed, so this waits on a `before_spawn` hook in silvermere-lua ([jyurkiw/silvermere-lua#79](https://github.com/jyurkiw/silvermere-lua/issues/79)) and then an `arrive` field on commons' `rooms.lair`. Until then they arrive with their kinds' lines.
+
 ## Build order
 
 1. **This design note,** and the map.

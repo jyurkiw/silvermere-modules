@@ -141,23 +141,27 @@ local function spawn_fields(fn, opts)
     end
     return v
   end
+  if (opts.minlevel == nil) ~= (opts.maxlevel == nil) then
+    bad(fn, 'give minlevel and maxlevel together, or neither', 4)
+  end
   local f = {
     mongroup = group,
-    minlevel = int('minlevel', 0, nil, true),
-    maxlevel = int('maxlevel', 0, nil, true),
+    minlevel = int('minlevel', 0),
+    maxlevel = int('maxlevel', 0),
     maxmonsters = int('maxmonsters', 1, 15, fn == 'lair'),
     regendelay = int('regendelay', 0),
     genmonster = int('genmonster', 1),
   }
-  if f.minlevel > f.maxlevel then
+  if f.minlevel and f.minlevel > f.maxlevel then
     bad(fn, ('minlevel %d is above maxlevel %d'):format(f.minlevel, f.maxlevel), 4)
   end
   return f
 end
 
 -- The room fields the stock spawner reads: monsters of type `group` (a name in M.GROUPS, or
--- its number) whose genindex is from `minlevel` to `maxlevel`, or the room's `genmonster`, up
--- to `maxmonsters`, `regendelay` minutes after a kill. For a room's `spawn`.
+-- its number) whose genindex is from `minlevel` to `maxlevel` (both or neither), or the
+-- room's `genmonster`, up to `maxmonsters`, `regendelay` minutes after a kill. For a room's
+-- `spawn`. With only `group`, it's the type whose monsters may wander in.
 function M.spawn_group(opts)
   local f = spawn_fields('spawn_group', opts)
   f.spawn = 'group'

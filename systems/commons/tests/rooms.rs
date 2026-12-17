@@ -356,6 +356,10 @@ fn a_spawn_group_is_checked() {
             "group is a monster type, by name ('Wanderer', 'Group3') or number: not Group31",
         ),
         (
+            "rooms.lair{ group = 'Group3', minlevel = 2, maxmonsters = 3 }",
+            "give minlevel and maxlevel together, or neither",
+        ),
+        (
             "rooms.lair{ group = 'Group3', minlevel = 7, maxlevel = 6, maxmonsters = 3 }",
             "minlevel 7 is above maxlevel 6",
         ),

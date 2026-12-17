@@ -183,7 +183,7 @@ Spawning from a list of monsters of your own is `commons.spawns` ([the book's pa
 | Field | What it is |
 |---|---|
 | `group` | The monster type the room spawns (required): a name, `'Wanderer'`, `'Group3'`, `'Lair'`, ..., or its number. `rooms.GROUPS` lists the names: `Lair` 0, `Wanderer` 1, `NPC` 2, `Living` 3, `Random` 4, `Guard` 5, `Group1` to `Group30` 6 to 35, `Arena` 36, `Angel` 37, `Quest` 38. A monster belongs to the type its `montype` names. |
-| `minlevel`, `maxlevel` | The band of `genindex` the room spawns from (required): only monsters of the type whose `genindex` is in it. Not character levels, despite the names. |
+| `minlevel`, `maxlevel` | The band of `genindex` the room spawns from: only monsters of the type whose `genindex` is in it. Not character levels, despite the names. Give both or neither: leave them out for a lair of its `genmonster`, or a room that only sets its group. |
 | `maxmonsters` | The most monsters the room holds, 1 to 15. Required for a lair, where it's the lair's size. |
 | `regendelay` | Minutes after a kill before the room spawns again, or nil. |
 | `genmonster` | One monster number the room may spawn as well as the band, or nil. A stock one, or `sm.id.monster('...')` for one your pack makes. |
@@ -197,8 +197,10 @@ They become the room's `mongroup`, `minlevel`, `maxlevel`, `maxmonsters`, `regen
   wanderers on it.
 - **A lair:** when a player walks in and no other player is there, it fills up to `maxmonsters`
   from the band. `smt mudplay-set` shows it as a lair in MudPlay.
-- **Checked when called:** an unknown type, a band whose `minlevel` is above its `maxlevel`, a
-  lair with no `maxmonsters`, a size over 15 or an unknown field stops the load at your line.
+- **Only a group:** `rooms.spawn_group{ group = 'Wanderer' }` sets just the room's type, so that
+  type's monsters may wander in. The Old Trade Road's rooms do this.
+- **Checked when called:** an unknown type, half a band or one whose `minlevel` is above its
+  `maxlevel`, a lair with no `maxmonsters`, a size over 15 or an unknown field stops the load at your line.
 - **One or the other:** a room given `spawn` can't also give `mongroup`, `minlevel`,
   `maxlevel`, `maxmonsters`, `regendelay`, `genmonster` or `room_type` itself. Neither can a
   path's `fields` alongside its `spawn`.
@@ -221,6 +223,11 @@ rooms.path(g, {
 rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
     spawn = rooms.spawn_group { group = 'Wanderer', minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
 ```
+
+> **Later: a room's own spawn line.** A spawning monster announces itself with its kind's
+> `arrivemsg`, the same in every room. Once silvermere-lua has a `before_spawn` hook that can
+> set the line ([jyurkiw/silvermere-lua#79](https://github.com/jyurkiw/silvermere-lua/issues/79)),
+> `rooms.spawn_group` and `rooms.lair` will take an `arrive` field for it.
 
 ### `rooms.define(g, opts)`
 

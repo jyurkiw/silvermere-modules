@@ -16,7 +16,7 @@ use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{ExitType, MessageLevel};
+use silvermere_types::enums::{ExitType, MessageLevel, RoomType};
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Exit;
 
@@ -204,5 +204,43 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     let kept: i64 = road.get("GOBLIN_TRIBESMAN").unwrap();
     assert_eq!(kept, own, "the road file keeps the goblin's number");
     assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
+    lua::stop();
+}
+
+#[test]
+fn the_wild_dogs_and_the_goblin_have_their_lairs() {
+    let w = world();
+    let goblin = w
+        .monsters
+        .values()
+        .find(|m| m.name == "goblin tribesman")
+        .expect("monsters/goblin_tribesman.lua defines it")
+        .number;
+    let room = |n: u32| w.room(RoomKey::new(18, n)).unwrap();
+    // step 2, by the dead cow: two wild dogs (stock monster 50)
+    let dogs = room(2);
+    assert_eq!(dogs.room_type, RoomType::Lair);
+    assert_eq!(
+        (
+            dogs.genmonster.0,
+            dogs.maxmonsters,
+            dogs.regendelay,
+            dogs.mongroup
+        ),
+        (50, 2, 3, 1)
+    );
+    // step 4, the bushes: one goblin tribesman
+    let bushes = room(4);
+    assert_eq!(bushes.room_type, RoomType::Lair);
+    assert_eq!(bushes.genmonster, goblin);
+    assert_eq!(
+        (bushes.maxmonsters, bushes.regendelay, bushes.mongroup),
+        (1, 1, 1)
+    );
+    // the rest of the road, and the gate, are Wanderer rooms
+    let plain = room(3);
+    assert_eq!(plain.room_type, RoomType::Normal);
+    assert_eq!(plain.mongroup, 1);
+    assert_eq!(w.room(GATE).unwrap().mongroup, 1);
     lua::stop();
 }
