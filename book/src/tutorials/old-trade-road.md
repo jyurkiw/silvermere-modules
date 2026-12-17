@@ -17,7 +17,7 @@ You'll use:
 - commons' room graph: `rooms.graph`, `rooms.existing`, `rooms.path`, `rooms.link` and `rooms.define`
 - the room fields that spawn monsters, and `sm.room.spawn`
 
-The script is [`zones/old_trade_road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/old_trade_road.lua), and the plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
+The main script is [`zones/old_trade_road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/old_trade_road.lua): the road, its bridge and the orc hole. The gate and the hidden camp have files of their own beside it (section 8, [One file a place](#one-file-a-place)). The plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
 
 ## 1. Draw the map first
 
@@ -274,6 +274,38 @@ rb.define(road, { pack = 'old_trade_road', map = M.MAP })
   `old_trade_road:trade_road_1`.
 - **`map`** is the map of every new room that doesn't give its own. The gate keeps map 1.
 - **Order:** rooms are defined in the order they were added, the gate's change among them.
+
+### One file a place
+
+A zone grows, and one long file gets hard to find your way around. The road's pack keeps the
+road in its main file, and gives each place off it a short file of its own, which returns a
+function adding its rooms to the graph:
+
+```lua
+-- western_gate.lua
+local rb = sm.require('packs.commons.commons').at_least(2).rooms
+local SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+
+return function(road)
+    rb.existing(road, 'gate', { map = 1, room = 47 }, { name = 'Western Gate', ... })
+end
+```
+
+The main file makes the graph, calls each in order, and defines it all at once:
+
+```lua
+local road = rb.graph()
+sm.require('packs.old_trade_road.western_gate')(road)   -- first: the road starts from it
+rb.path(road, { origin = 'gate', ... })                  -- the road, its bridge, the orc hole
+sm.require('packs.old_trade_road.warmage_camp')(road)   -- after: its trail starts from room 6
+rb.define(road, { pack = 'old_trade_road', map = M.MAP })
+```
+
+- **Order matters:** a place joins rooms already in the graph, so it comes after them.
+- **Each file requires its own monsters.** `sm.require` runs a file once, so two files requiring
+  the same monster share it.
+- **One graph, one `define`:** the rooms all still go into one graph, so exits between files
+  are checked like any other, and the room numbers stay as they were.
 
 To check a zone before installing it, run its file under a plain Lua with
 [mock_sm](https://github.com/jyurkiw/silvermere-modules/blob/main/tools/mock_sm/README.md),
@@ -725,7 +757,144 @@ first, then the squad to three.
   but attacking the royal army earns evil points, so a long fight may make you one. Kill the
   squad, and the bridge stays empty for 5 minutes.
 
-## 11. The tests
+## 11. A way off the road: GO TRAIL and the hidden camp
+
+Off room 6 a narrow game trail leads to a hidden camp of royal army mages. Nothing in the
+room's exits says so: you find it by reading the room, and take it by typing GO TRAIL. This is a
+**command exit**, a Text exit in MajorMUD's terms, like the Darkwood's GO PATH (1/1398).
+
+### The hint
+
+An addendum on room 6, as the dogs and the goblin have:
+
+```lua
+['game_trail'] = 'A narrow game trail, almost lost in the weeds, leads off to the southwest.'
+```
+
+The exits sentence still reads "The road runs into the distance to the southeast, and the
+north": a command exit isn't listed.
+
+### Written out by hand
+
+A Text exit names two messages: the words that take it (up to 3), and the three lines on the
+way through (yours, the room left's and the room reached's, `%s` the player):
+
+```lua
+sm.define.message{ id = 'trail_words', texts = { 'go trail', 'enter trail', 'walk trail' } }
+sm.define.message{ id = 'trail_way', texts = {
+    'You slip off the road and onto a narrow game trail, pushing through the weeds.',
+    '%s slips off the road into the weeds, and is gone.',
+    '%s pushes through the weeds onto the trail.' } }
+sm.define.room{ id = 'trade_road_6', ..., exits = {
+    north = 'trade_road_7', southeast = 'trade_road_5',
+    -- a free slot of the room: the Text exit sits in it, unlisted
+    southwest = { to = 'hidden_trail_1', type = 'text',
+                  words = sm.id.message('trail_words'), message = sm.id.message('trail_way') } } }
+sm.define.room{ id = 'hidden_trail_1', ..., exits = { northeast = 'trade_road_6', ... } }
+```
+
+- **Typing `southwest`** in room 6 does nothing: only the words take the exit.
+- **The way back** is a plain northeast exit, listed in the trail room.
+
+### The same with commons
+
+`rb.command_exit` goes wherever a door does. Here it's the exit into the trail's first room, in
+the trail path's `path_exit_list`, and the trail ends in the camp with `to`:
+
+```lua
+rb.path(road, {
+    path = { rb.SW, rb.SW, rb.W, rb.W },
+    origin = 'trade_road_6',
+    to = 'warmage_camp',
+    path_id_base = 'hidden_trail_%d',
+    path_map_name = 'Hidden Game Trail',
+    path_exit_list = {
+        [1] = rb.command_exit{
+            words = { 'go trail', 'enter trail', 'walk trail' },
+            you = 'You slip off the road and onto a narrow game trail, pushing through the weeds.',
+            leave = '%s slips off the road into the weeds, and is gone.',
+            arrive = '%s pushes through the weeds onto the trail.',
+        },
+    },
+    room_blueprints = { room_desc = '... You can feel the wards crackling in the air as you walk.', ... },
+})
+```
+
+- **`define` writes the two messages** for you, named for the room and the direction.
+- **The camp is added first** (`rb.room`, and its tents with `rb.side_room`), so the path can
+  end in it.
+- **No `spawn`** on the trail or the camp: nothing wanders in or spawns there but the NPCs.
+
+### READ MAP: a command that only tells
+
+The command tent has a map. READ MAP is a room command, like the bridge's JUMP, whose way has
+no `to`: it tells the player, and the room, and nobody moves. A list of lines is told a line at
+a time:
+
+```lua
+commands = {
+    read = {
+        usage = 'Read what? The map is spread out on the rock.',
+        ways = {
+            map = {
+                you = {
+                    'The map shows the Old Trade Road winding west from Silvermere. Neat',
+                    'marks in the corner show a detachment of the royal army encamped to the',
+                    ...
+                },
+                room = '%s studies the map spread out on the rock.',
+            },
+        },
+    },
+},
+```
+
+Anywhere else, READ goes on to the game's own command.
+
+### The camp's NPCs
+
+Captain Janus (the command tent) and the tired priest (the medical tent) are friendly like the
+bridge's squad (section 10), with one difference: they're `montype = 'NPC'`, not Guards, so
+they never attack anyone, outlaws included. Each tent spawns its NPC with an arena-spawn of
+one:
+
+```lua
+local function camp_npc(npc)
+    return rb.lair{ type = 'arena-spawn', group = 'NPC', always = { npc }, monsters = { npc },
+        min = 1, max = 1, regendelay = 10 }
+end
+```
+
+Their talk is `build_monster`'s `greeting` and `answers`. An answer's capitalized words are the
+next questions to ask, so the talk leads on:
+
+```lua
+greeting = 'Captain Janus looks up from the map and nods curtly. "... ENEMIES, if you\'ve any sense."',
+answers = {
+    { 'ENEMIES', '"Orcs and goblins. ... under a banner with a black HORSE."' },
+    { 'HORSE', '"We don\'t know what the black horse signifies," ... "far greater DANGER ..."' },
+    { 'DANGER', 'Janus\'s jaw tightens. "An orc leader. Rides a manticore." ...' },
+},
+```
+
+ASK finds a keyword anywhere in the question, so `ask janus about the black horse` answers
+HORSE.
+
+### Now and then, anywhere on the road
+
+The road's rooms spawn a monster of genindex 4 now and then, one at a time: the goblin
+tribesman or the giant cane toad, both `montype = 'Wanderer', genindex = 4`. No stock room is
+a Wanderer room, so they spawn only on the road:
+
+```lua
+spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 4, maxmonsters = 1,
+    regendelay = 10 },
+```
+
+The bridge's rooms give their own spawning (the ends no band, so nothing spawns there), and the
+lairs keep to their own monster: room 12's is the toad.
+
+## 12. The tests
 
 The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/tests/road.rs). They build room 1/47 and its three neighbours as blank rooms, so they need none of the game's files. Then they check:
 - the gate's name and description, and that its stock exits are kept;
@@ -734,7 +903,7 @@ The tests are in [`zones/old_trade_road/tests/road.rs`](https://github.com/jyurk
 
 The tests run the definitions, and then start the scripts again, as the server does at every start.
 
-## 12. Trying it
+## 13. Trying it
 
 Install the pack and restart the server (see [Packs](../docs/packs.md)). Walk to the intersection of Westwall St. and Crown St., and go west.
 

@@ -23,12 +23,17 @@ use silvermere_types::records::Exit;
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
+pub const WESTERN_GATE: &str = include_str!("../western_gate.lua");
+pub const WARMAGE_CAMP: &str = include_str!("../warmage_camp.lua");
 pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
 pub const SOLDIER: &str = include_str!("../monsters/royal_army_soldier.lua");
 pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
 pub const ENGINEER: &str = include_str!("../monsters/royal_army_engineer.lua");
 pub const WITCHUNTER: &str = include_str!("../monsters/royal_army_witchunter.lua");
 pub const CICADA: &str = include_str!("../monsters/carniverous_giant_cicada.lua");
+pub const JANUS: &str = include_str!("../monsters/captain_janus.lua");
+pub const PRIEST: &str = include_str!("../monsters/tired_priest.lua");
+pub const TOAD: &str = include_str!("../monsters/giant_cane_toad.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -40,6 +45,8 @@ const NORTH: i16 = 0;
 const SOUTH: i16 = 1;
 const NORTHWEST: i16 = 5;
 const SOUTHEAST: i16 = 6;
+const NORTHEAST: i16 = 4;
+const SOUTHWEST: i16 = 7;
 
 const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smaller than the \
     Main gates across the city, they stand over ten feet high, and are made of three foot \
@@ -113,6 +120,22 @@ fn world() -> World {
                 "packs/old_trade_road/monsters/carniverous_giant_cicada.lua".into(),
                 CICADA.into(),
             ));
+            for (file, text) in [
+                ("western_gate", WESTERN_GATE),
+                ("warmage_camp", WARMAGE_CAMP),
+            ] {
+                src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
+            }
+            for (file, text) in [
+                ("captain_janus", JANUS),
+                ("tired_priest", PRIEST),
+                ("giant_cane_toad", TOAD),
+            ] {
+                src.push((
+                    format!("packs/old_trade_road/monsters/{file}.lua"),
+                    text.into(),
+                ));
+            }
             src
         },
         memory: 16 * 1024 * 1024,
@@ -511,5 +534,223 @@ fn the_bridge_sees_a_jump_and_the_river_a_landing() {
         "{seen}"
     );
     assert_ne!(at(&w, jumper), bridge);
+    lua::stop();
+}
+
+/// A room of the road's map by its name in the pack: `warmage_camp`, `hidden_trail_1`.
+fn named(name: &str) -> RoomKey {
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    let id: Table = sm.get("id").unwrap();
+    let room: Function = id.get("room").unwrap();
+    let n: i64 = room.call((format!("old_trade_road:{name}"), 18)).unwrap();
+    RoomKey::new(18, n as u32)
+}
+
+#[test]
+fn go_trail_leads_off_room_6_down_a_warded_trail_to_the_hidden_camp() {
+    let mut w = world();
+    let room_6 = RoomKey::new(18, 6);
+    let desc = w.room(room_6).unwrap().desc.join(" ");
+    assert!(
+        desc.contains("A narrow game trail, almost lost in the weeds"),
+        "the addendum hints at it: {desc}"
+    );
+    assert!(
+        desc.contains("The road runs into the distance to the southeast, and the north."),
+        "the exits sentence leaves the trail out: {desc}"
+    );
+    let id = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    set_user_location(&mut w, id, room_6, true);
+    lines(&mut w, id);
+    assert!(
+        !move_user(&mut w, id, SOUTHWEST, 0),
+        "southwest isn't a way"
+    );
+    execute_input(&mut w, id, "go trail", false);
+    assert_eq!(at(&w, id), named("hidden_trail_1"));
+    let seen = lines(&mut w, id).join(" ");
+    assert!(
+        seen.contains("You slip off the road and onto a narrow game trail"),
+        "{seen}"
+    );
+    let trail = w.room(named("hidden_trail_1")).unwrap();
+    assert_eq!(trail.name, "Hidden Game Trail");
+    assert!(
+        trail
+            .desc
+            .join(" ")
+            .contains("feel the wards crackling in the air"),
+        "{:?}",
+        trail.desc
+    );
+    // SW, W, then W into the camp
+    for (dir, to) in [
+        (SOUTHWEST, "hidden_trail_2"),
+        (WEST, "hidden_trail_3"),
+        (WEST, "warmage_camp"),
+    ] {
+        assert!(move_user(&mut w, id, dir, 0), "on to {to}");
+        assert_eq!(at(&w, id), named(to));
+    }
+    assert_eq!(
+        w.room(named("warmage_camp")).unwrap().name,
+        "Hidden Warmage Camp"
+    );
+    for (dir, back, tent, name) in [
+        (SOUTH, NORTH, "medical_tent", "Medical Tent"),
+        (WEST, EAST, "command_tent", "Command Tent"),
+    ] {
+        assert!(move_user(&mut w, id, dir, 0));
+        assert_eq!(at(&w, id), named(tent));
+        assert_eq!(w.room(named(tent)).unwrap().name, name);
+        assert!(move_user(&mut w, id, back, 0));
+    }
+    // and the way back to the road is plain
+    set_user_location(&mut w, id, named("hidden_trail_1"), true);
+    assert!(move_user(&mut w, id, NORTHEAST, 0));
+    assert_eq!(at(&w, id), room_6);
+    lua::stop();
+}
+
+#[test]
+fn read_map_in_the_command_tent_tells_of_the_army_and_the_bridge() {
+    let mut w = world();
+    let tent = named("command_tent");
+    let id = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    set_user_location(&mut w, id, tent, true);
+    lines(&mut w, id);
+    execute_input(&mut w, id, "read map", false);
+    assert_eq!(at(&w, id), tent, "nobody moves");
+    let seen = lines(&mut w, id).join(" ");
+    assert!(
+        seen.contains("detachment of the royal army encamped"),
+        "{seen}"
+    );
+    assert!(seen.contains("a big red X"), "{seen}");
+    lua::stop();
+}
+
+#[test]
+fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
+    let mut w = world();
+    let npc = |w: &World, name: &str| {
+        w.monsters
+            .values()
+            .find(|m| m.name == name)
+            .unwrap_or_else(|| panic!("{name} is defined"))
+            .clone()
+    };
+    for name in ["Captain Janus", "tired priest"] {
+        let m = npc(&w, name);
+        assert_eq!(m.alignment, Alignment::LawfulGood, "{name}");
+        assert_eq!(m.montype, MonsterType::Npc, "{name}: an NPC, not a Guard");
+        assert_eq!(m.genindex, 0, "{name}: in no stock room's band");
+        assert_ne!(m.talktext.0, 0, "{name} answers ASK");
+    }
+    for (who, tent, name, greet, ask, answer) in [
+        (
+            "Ayla",
+            "command_tent",
+            "Captain Janus",
+            "greet janus",
+            "ask janus about the black horse",
+            "far greater DANGER",
+        ),
+        (
+            "Bryn",
+            "medical_tent",
+            "tired priest",
+            "greet priest",
+            "ask priest poison",
+            "WRANGLING giant poisonous toads",
+        ),
+    ] {
+        let key = named(tent);
+        let id = enter(&mut w, who, GATE.room.0, MessageLevel::Low);
+        set_user_location(&mut w, id, key, true);
+        rooms::tick(&mut w);
+        let kinds: Vec<_> = w.room_state[&key]
+            .monsters
+            .iter()
+            .filter(|m| m.0 != 0)
+            .map(|m| w.active_monsters.peek(*m).unwrap().knownnum)
+            .collect();
+        assert_eq!(kinds, [npc(&w, name).number], "{tent} holds {name}, alone");
+        lines(&mut w, id);
+        execute_input(&mut w, id, greet, false);
+        let seen = lines(&mut w, id).join(" ");
+        assert!(
+            seen.contains("ENEMIES") || seen.contains("POISON"),
+            "{greet}: {seen}"
+        );
+        execute_input(&mut w, id, ask, false);
+        let seen = lines(&mut w, id).join(" ");
+        assert!(seen.contains(answer), "{ask}: {seen}");
+    }
+    lua::stop();
+}
+
+#[test]
+fn the_cane_toad_has_a_lair_and_spawns_now_and_then_on_the_road() {
+    let w = world();
+    let toad = w
+        .monsters
+        .values()
+        .find(|m| m.name == "giant cane toad")
+        .expect("monsters/giant_cane_toad.lua defines it")
+        .clone();
+    // an orc sentry's equal, with one heavy bite a round
+    assert_eq!(
+        (toad.level, toad.maxhp, toad.ac, toad.dr, toad.exp),
+        (1, 46, 15, 1, 35)
+    );
+    assert_eq!((toad.attacks[0].min, toad.attacks[0].max), (6, 16));
+    assert_eq!(toad.attacks[0].energy, 1000);
+    let room = |k: RoomKey| w.room(k).unwrap().clone();
+    let lair = room(RoomKey::new(18, 12));
+    assert_eq!(
+        (lair.room_type, lair.genmonster),
+        (RoomType::Lair, toad.number)
+    );
+    // the road spawns genindex 4, the toad's and the goblin's, one at a time
+    let goblin = w
+        .monsters
+        .values()
+        .find(|m| m.name == "goblin tribesman")
+        .unwrap();
+    assert_eq!((toad.montype, toad.genindex), (MonsterType::Wanderer, 4));
+    assert_eq!(
+        (goblin.montype, goblin.genindex),
+        (MonsterType::Wanderer, 4)
+    );
+    let band = |r: &silvermere_types::records::Room| {
+        (
+            r.mongroup,
+            r.minlevel,
+            r.maxlevel,
+            r.maxmonsters,
+            r.regendelay,
+        )
+    };
+    for n in [3, 5, 6, 13, 17, 30] {
+        assert_eq!(
+            band(&room(RoomKey::new(18, n))),
+            (1, 4, 4, 1, 10),
+            "road room {n}"
+        );
+    }
+    // but not on the bridge, on the trail or in the camp
+    let [south, _, north] = bridge_rooms(&w);
+    for k in [south, north] {
+        assert_eq!(
+            (room(k).minlevel, room(k).maxlevel),
+            (0, 0),
+            "bridge end {k:?}"
+        );
+    }
+    for name in ["hidden_trail_1", "hidden_trail_3", "warmage_camp"] {
+        let r = room(named(name));
+        assert_eq!((r.mongroup, r.maxlevel), (0, 0), "{name} spawns nothing");
+    }
     lua::stop();
 }
