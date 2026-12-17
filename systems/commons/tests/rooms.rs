@@ -7,13 +7,13 @@ use std::sync::Arc;
 use silvermere_engine::World;
 use silvermere_engine::lua::{self, ScriptSetup};
 use silvermere_script::IdLock;
-use silvermere_types::enums::RoomType;
+use silvermere_types::enums::{ExitType, RoomType};
 use silvermere_types::ids::{RoomId, RoomKey};
-use silvermere_types::records::Room;
+use silvermere_types::records::{ExitParams, Lock, Room};
 
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::rooms;
-use silvermere_engine::movement::move_user::move_user;
+use silvermere_engine::movement::move_user::{move_user, set_user_location};
 
 use crate::casting::druid;
 use crate::commons::{USER_PACK, sources};
@@ -879,4 +879,165 @@ fn three_exits_take_the_crossroads_verb_and_back_is_the_opposite() {
     let ne_back: String = host.global("NE_BACK").unwrap();
     assert_eq!(ne_back, "southwest");
     lua::stop();
+}
+
+/// A keep of doors: a locked gate and a hard door along a path, a door down to a cellar off
+/// the yard, and an open door north to a shed.
+const KEEP: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('keep')
+    local g = rooms.graph()
+    rooms.room(g, { id = 'yard', name = 'Yard', desc = 'A yard.' })
+    rooms.path(g, {
+      path = { rooms.E, rooms.E },
+      origin = 'yard',
+      path_id_base = 'hall_%d',
+      path_map_name = 'Hall',
+      room_blueprints = { room_desc = 'A hall.', verb_list = { 'leads' },
+        room_exit_desc = ' It %s %s.', room_exit_addt = ', %s', room_exit_addt_final = ' and %s' },
+      path_exit_list = {
+        [1] = rooms.door{ gate = true, lock = 'locked' },
+        [2] = rooms.door{ lock = 'locked', bonus = -250, open_steps = 1 },
+      },
+    })
+    rooms.side_room(g, 'yard', rooms.D, { id = 'cellar', name = 'Cellar', desc = 'A cellar.',
+      via = rooms.door{} })
+    rooms.room(g, { id = 'shed', name = 'Shed', desc = 'A shed.' })
+    rooms.link(g, 'yard', rooms.N, 'shed', { exit = rooms.door{ lock = 'open' } })
+    rooms.define(g, { pack = 'user', map = MAP })
+    KEEP_MAP = MAP
+    YARD, SHED = sm.id.room('yard', MAP), sm.id.room('shed', MAP)
+    HALL_1, HALL_2 = sm.id.room('hall_1', MAP), sm.id.room('hall_2', MAP)
+    CELLAR = sm.id.room('cellar', MAP)
+"#;
+
+/// A room of the keep, by the global its number is in.
+fn keep_room(w: &World, name: &str) -> Room {
+    let host = lua::host().unwrap();
+    let map = host.global::<i64>("KEEP_MAP").unwrap() as u32;
+    let n = host.global::<i64>(name).unwrap() as u32;
+    w.room(RoomKey::new(map, n)).unwrap().clone()
+}
+
+/// A door's type and settings, as the room's record has them.
+fn door(r: &Room, slot: usize) -> (ExitType, Lock, i16, i32) {
+    let e = &r.exits[slot];
+    match e.params() {
+        ExitParams::Door(d) | ExitParams::Gate(d) => (e.kind, d.lock, d.bonus, d.open_steps),
+        other => panic!("{} exit {slot} is no door: {other:?}", r.name),
+    }
+}
+
+#[test]
+fn a_door_is_the_same_door_from_both_rooms() {
+    let w = try_world(KEEP).expect("the keep is defined");
+    let (yard, hall_1, hall_2) = (
+        keep_room(&w, "YARD"),
+        keep_room(&w, "HALL_1"),
+        keep_room(&w, "HALL_2"),
+    );
+    // the gate at 1/1 east: a Gate, locked, no bonus, no key; from both sides
+    let gate = (ExitType::Gate, Lock::Locked, 0, 0);
+    assert_eq!(door(&yard, EAST), gate);
+    assert_eq!(door(&hall_1, WEST), gate, "the way back is the same gate");
+    // the door at 9/724 east: locked, a bonus of -250, open a step
+    let hard = (ExitType::Door, Lock::Locked, -250, 1);
+    assert_eq!(door(&hall_1, EAST), hard);
+    assert_eq!(door(&hall_2, WEST), hard);
+    // a side room's `via`, and a link's `exit`
+    let cellar = keep_room(&w, "CELLAR");
+    assert_eq!(
+        door(&yard, DOWN),
+        (ExitType::Door, Lock::Closed, 0, 0),
+        "closed when left out"
+    );
+    assert_eq!(door(&cellar, UP), (ExitType::Door, Lock::Closed, 0, 0));
+    let shed = keep_room(&w, "SHED");
+    assert_eq!(door(&yard, NORTH), (ExitType::Door, Lock::Open, 0, 0));
+    assert_eq!(door(&shed, SOUTH), (ExitType::Door, Lock::Open, 0, 0));
+    lua::stop();
+}
+
+#[test]
+fn closing_a_door_closes_it_on_both_sides() {
+    let mut w = try_world(KEEP).expect("the keep is defined");
+    let map = lua::host().unwrap().global::<i64>("KEEP_MAP").unwrap() as u32;
+    let yard = RoomKey::new(
+        map,
+        lua::host().unwrap().global::<i64>("YARD").unwrap() as u32,
+    );
+    let shed = RoomKey::new(
+        map,
+        lua::host().unwrap().global::<i64>("SHED").unwrap() as u32,
+    );
+    let ayla = druid(&mut w, "Ayla", 5);
+    set_user_location(&mut w, ayla, yard, true);
+    let bryn = druid(&mut w, "Bryn", 5);
+    set_user_location(&mut w, bryn, shed, true);
+    execute_input(&mut w, ayla, "close north", false);
+    assert!(
+        !move_user(&mut w, bryn, SOUTH as i16, 0),
+        "shut from the shed's side too"
+    );
+    assert!(
+        !move_user(&mut w, ayla, NORTH as i16, 0),
+        "and from the yard's"
+    );
+    lua::stop();
+}
+
+#[test]
+fn doors_are_checked() {
+    for (from, to, says) in [
+        (
+            "rooms.door{ lock = 'open' }",
+            "rooms.door{ lock = 'ajar' }",
+            "commons.rooms.door: lock is 'open', 'closed' or 'locked': not ajar",
+        ),
+        (
+            "rooms.door{ lock = 'open' }",
+            "rooms.door{ lock = 'open', hinges = 2 }",
+            "hinges is not a field of a door (gate, lock, bonus, open_steps, key)",
+        ),
+        (
+            "rooms.door{ lock = 'open' }",
+            "rooms.door{ lock = 'locked', bonus = 10 }",
+            "a door with a bonus above 0 never locks",
+        ),
+        (
+            "rooms.door{ lock = 'open' }",
+            "rooms.door{ open_steps = -1 }",
+            "open_steps is a whole number, 0 or more: not -1",
+        ),
+        (
+            "{ exit = rooms.door{ lock = 'open' } }",
+            "{ exit = rooms.door{ lock = 'open' }, one_way = true }",
+            "a door from yard north is one door seen from both rooms",
+        ),
+        (
+            "{ exit = rooms.door{ lock = 'open' } }",
+            "{ exit = 'door' }",
+            "exit is an exit builder's: rooms.door{ ... }",
+        ),
+        (
+            "[2] = rooms.door{ lock = 'locked', bonus = -250, open_steps = 1 },",
+            "[3] = rooms.door{},",
+            "path_exit_list[3]: the path has no exit into room 3 (its rooms are 1 to 2)",
+        ),
+        (
+            "origin = 'yard',",
+            "origin = { map = 1, room = 1 },",
+            "path_exit_list[1]: a door into the first room joins it to origin, so origin must be a room of the graph",
+        ),
+    ] {
+        let err = refused(&KEEP.replace(from, to));
+        assert!(err.contains(says), "{to}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    // a link to a room outside the graph can't be a door: the far side isn't the graph's
+    let err = refused(&KEEP.replace(
+        "rooms.link(g, 'yard', rooms.N, 'shed',",
+        "rooms.link(g, 'yard', rooms.N, { map = 1, room = 1 },",
+    ));
+    assert!(err.contains("is one door seen from both rooms"), "{err}");
 }
