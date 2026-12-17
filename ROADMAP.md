@@ -45,7 +45,7 @@ Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 co
 | Stale `active_monsters` rows (an issue comment) | Monsters saved under old names or counts |
 
 Then:
-- **Old Forde's pack** (`old_forde_weapon_enchant_vendor`), after E1 to E3 (silvermere-lua#86, #87, #88): the warlock enchant
+- **Old Forde's pack** (`old_forde_weapon_enchant_vendor`), after E1 to E3 (silvermere-lua#86, silvermere-lua#87, silvermere-lua#88): the warlock enchant
   vendor in the warmage camp, who drops the silver athame (1%).
 - **Old Forde's quest:** helps warlocks, and war mages if installed, make or earn a silver athame
   without killing him.
