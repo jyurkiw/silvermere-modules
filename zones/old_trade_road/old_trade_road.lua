@@ -72,6 +72,44 @@ local base_room_exit_desc =
 local base_room_exit_addt = ', the %s'
 local base_room_exit_addt_final = ', and the %s'
 
+-- JUMP EAST or JUMP WEST, from anywhere on the bridge: over the railing into the Silver
+-- River, which carries the jumper to one of two stretches of it, by weight
+local function jump_into_the_river()
+    return {
+        jump = {
+            usage = 'Jump which way? East or west, over the railing into the river.',
+            ways = {
+                east = {
+                    to = { { map = 1, room = 2377, weight = 40 },
+                           { map = 1, room = 2378, weight = 60 } },
+                    you = 'You climb the east railing and leap into the Silver River!',
+                    room = '%s climbs the east railing and leaps into the river!',
+                    arrive = '%s plunges into the river from the bridge above!',
+                },
+                west = {
+                    to = { { map = 1, room = 2381, weight = 60 },
+                           { map = 1, room = 2370, weight = 40 } },
+                    you = 'You climb the west railing and leap into the Silver River!',
+                    room = '%s climbs the west railing and leaps into the river!',
+                    arrive = '%s plunges into the river from the bridge above!',
+                },
+            },
+        },
+    }
+end
+
+-- A room of the Western Bridge: its name, its own description, JUMP, and a spawn: the
+-- road's wanderers unless it's given one
+local function bridge_room(id, desc, spawn)
+    return {
+        id = id,
+        name = 'The Western Bridge',
+        desc = desc,
+        spawn = spawn or rb.spawn_group{ group = 'Wanderer' },
+        commands = jump_into_the_river(),
+    }
+end
+
 -- the road leaves the gate westward, joined to it both ways
 rb.path(road, {
     path = road_path,
@@ -82,46 +120,29 @@ rb.path(road, {
     -- every room is a Wanderer room; two of them are lairs: the wild dogs by the dead cow,
     -- and the goblin in the bushes
     spawn = rb.spawn_group{ group = 'Wanderer' },
-    -- room 17 is the Western Bridge, a room of its own in the middle of the road: it takes
-    -- nothing of the road's (name, description, spawning), only what it gives here
+    -- rooms 12 to 14 are the Western Bridge, rooms of their own in the middle of the road:
+    -- they take nothing of the road's (name, description, spawning), only what they give here
     path_room_list = {
-        [17] = {
-            id = 'western_bridge',
-            name = 'The Western Bridge',
-            desc = [[This sturdy wooden bridge has seen better days, but a squad of royal army
+        [12] = bridge_room('western_bridge_south',
+            [[The old trade road gives way to a sturdy wooden bridge over the Silver River. Its
+              planks have seen better days, and the railings sag in places. Further out on the
+              bridge, royal army soldiers stand guard.]]),
+        -- the middle of the bridge, where the squad keeps watch over the engineer
+        [13] = bridge_room('western_bridge',
+            [[This sturdy wooden bridge has seen better days, but a squad of royal army
               soldiers stand guard as a royal engineer studies the bridge, taking stock of what
               repairs are necessary.]],
-            -- three while a player is on the bridge: always the engineer, and soldiers and
-            -- archers guarding him; a kill holds the next spawn back 5 minutes, so a squad cut
-            -- down stays down a while
-            spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+            -- three while a player is here: always the engineer, and soldiers and archers
+            -- guarding him; a kill holds the next spawn back 5 minutes, so a squad cut down
+            -- stays down a while
+            rb.lair{ type = 'arena-spawn', group = 'Wanderer',
                 always = { M.ROYAL_ARMY_ENGINEER },
                 monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
-                min = 3, max = 3, per_round = 3, regendelay = 5 },
-            -- JUMP EAST or JUMP WEST: over the railing into the Silver River, which carries the
-            -- jumper to one of two stretches of it, by weight
-            commands = {
-                jump = {
-                    usage = 'Jump which way? East or west, over the railing into the river.',
-                    ways = {
-                        east = {
-                            to = { { map = 1, room = 2377, weight = 40 },
-                                   { map = 1, room = 2378, weight = 60 } },
-                            you = 'You climb the east railing and leap into the Silver River!',
-                            room = '%s climbs the east railing and leaps into the river!',
-                            arrive = '%s plunges into the river from the bridge above!',
-                        },
-                        west = {
-                            to = { { map = 1, room = 2381, weight = 60 },
-                                   { map = 1, room = 2370, weight = 40 } },
-                            you = 'You climb the west railing and leap into the Silver River!',
-                            room = '%s climbs the west railing and leaps into the river!',
-                            arrive = '%s plunges into the river from the bridge above!',
-                        },
-                    },
-                },
-            },
-        },
+                min = 3, max = 3, per_round = 3, regendelay = 5 }),
+        [14] = bridge_room('western_bridge_north',
+            [[The sturdy wooden bridge ends here, its last planks resting on a stone footing
+              set into the riverbank. Behind you, royal army soldiers stand guard over the
+              bridge.]]),
     },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },

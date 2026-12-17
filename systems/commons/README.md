@@ -142,7 +142,7 @@ rooms' names, in order.
 | `to` | Where the path ends, or nil. The last direction in `path` is then the step into it, so the path adds one room fewer: `{ rooms.S, rooms.W, rooms.N }` makes two rooms, and the second's north exit is `to`. A room in the graph is joined both ways, which closes a loop or joins two paths; a room outside it gets only the exit to it. |
 | `path_id_base` | The rooms' names, with one `%d` for the room's number: `'trade_road_%d'` gives `trade_road_1`, `trade_road_2`, ... |
 | `path_id_start` | The first room's number, 1 when left out. A path that carries on another's numbering, past a single room between them, starts higher: see [A single room in the middle of a path](#a-single-room-in-the-middle-of-a-path). |
-| `path_room_list` | Single rooms by number, in place of the path's own room there: `{ [17] = { id = 'western_bridge', name = ..., desc = ... } }`, or nil. Each is a `rooms.room` spec. |
+| `path_room_list` | Single rooms by number, in place of the path's own room there: `{ [12] = { id = 'western_bridge', name = ..., desc = ... } }`, or nil. Each is a `rooms.room` spec. |
 | `path_map_name` | The name every room is shown by. |
 | `path_addendum_list` | Extra details by step, `{ [2] = 'Flies swarm ...' }`, or nil. Steps it leaves out get none. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room of the path, or nil (see below). |
@@ -173,19 +173,19 @@ rooms.path(g, {
     path_map_name = 'The Old Trade Road',
     room_blueprints = road,
     path_room_list = {
-        [17] = { id = 'western_bridge', name = 'The Western Bridge', desc = [[...]] },
+        [12] = { id = 'western_bridge', name = 'The Western Bridge', desc = [[...]] },
     },
 })
 ```
 
-- **The path runs into it and on out of it:** `trade_road_16` north to `western_bridge`, then
-  north to `trade_road_18`. There's no `trade_road_17`.
+- **The path runs into it and on out of it:** `trade_road_11` north to `western_bridge`, then
+  north to `trade_road_13`. There's no `trade_road_12`.
 - **It takes nothing of the path's:** not its name, blueprint, `spawn`, `fields` or exit
   sentence. It's a `rooms.room` spec, so it gives its own `name`, `desc` (or a
   `room_blueprint`), `spawn`, `on` and other fields.
 - **A list naming its number is an error.** An addendum, spawn or handler keyed to a single room
   is a mistake: it was meant for a room of the path, and would go nowhere. The load stops with
-  `path_addendum_list[17]: room 17 is the single room western_bridge, which takes only its own spec`.
+  `path_addendum_list[12]: room 12 is the single room western_bridge, which takes only its own spec`.
 
 **As two paths meeting it:** add the room with `rooms.room`, end one path in it with `to`, and
 start the next from it as `origin`. `path_id_start` carries the numbering on past it:
@@ -193,13 +193,13 @@ start the next from it as `origin`. `path_id_start` carries the numbering on pas
 ```lua
 rooms.room(g, { id = 'western_bridge', name = 'The Western Bridge', desc = [[...]] })
 rooms.path(g, { path = { rooms.W, ..., rooms.N }, origin = 'gate', to = 'western_bridge',
-    path_id_base = 'trade_road_%d', ... })                      -- trade_road_1 to 16
-rooms.path(g, { path = { rooms.N, ... }, origin = 'western_bridge', path_id_start = 18,
-    path_id_base = 'trade_road_%d', ... })                      -- trade_road_18 on
+    path_id_base = 'trade_road_%d', ... })                      -- trade_road_1 to 11
+rooms.path(g, { path = { rooms.N, ... }, origin = 'western_bridge', path_id_start = 13,
+    path_id_base = 'trade_road_%d', ... })                      -- trade_road_13 on
 ```
 
 This suits a room that joins more than one path, or roads laid out apart. The lists of the
-second path are keyed from 18.
+second path are keyed from 13.
 
 ### `rooms.link(g, from, dir, to, opts)`
 
@@ -409,7 +409,7 @@ a room's spec (`rooms.room`, `rooms.side_room`, a path's `path_room_list`) or in
 
 ```lua
 path_room_list = {
-    [17] = {
+    [12] = {
         id = 'western_bridge', ...,
         commands = {
             jump = {

@@ -92,12 +92,12 @@ The new map is **map 18**. The rooms are numbered from 1 in the order you walk t
 
 Ordinary road rooms. Room 18/1 is "The Old Trade Road", and its east exit goes back through the Western Gate.
 
-### The Western Bridge (18/17)
+### The Western Bridge (18/12 to 18/14)
 
 > This sturdy wooden bridge has seen better days, but a squad of royal army soldiers stand guard as a royal engineer studies the bridge, taking stock of what repairs are necessary.
 
-- **JUMP EAST** lands the player in the Silver River at 1/2377 (40%) or 1/2378 (60%), and **JUMP WEST** at 1/2381 (60%) or 1/2370 (40%). It's the bridge's own command (`commands` in its spec), so it only works on the bridge. The player, the bridge and the river room each get a line, and the player is moved as a teleport does (`sm.room.move`). Built.
-- **Built so far:** the bridge is a single room in the road's path (`path_room_list[17]`), with a squad of three: an arena-spawn lair, `always = { engineer }`, soldiers and archers at random, `min = 3`, `max = 3`, `per_round = 3`, `regendelay = 5`. It fills on the first round a player is on the bridge, the engineer first, and a kill holds the next spawn back 5 minutes. A dead engineer comes back first once there's room.
+- **JUMP EAST** lands the player in the Silver River at 1/2377 (40%) or 1/2378 (60%), and **JUMP WEST** at 1/2381 (60%) or 1/2370 (40%). It's the bridge's own command (`commands` in each of its rooms' specs), so it works anywhere on the bridge and nowhere else. The player, the bridge and the river room each get a line, and the player is moved as a teleport does (`sm.room.move`). Built.
+- **Built so far:** the bridge is three rooms in the road's path (`path_room_list[12]` to `[14]`), between `trade_road_11` and `trade_road_15`: its south end, its middle and its north end. The ends are Wanderer rooms. The middle (18/13) has the squad of three: an arena-spawn lair, `always = { engineer }`, soldiers and archers at random, `min = 3`, `max = 3`, `per_round = 3`, `regendelay = 5`. It fills on the first round a player is in the middle of the bridge, the engineer first, and a kill holds the next spawn back 5 minutes. A dead engineer comes back first once there's room.
 - **A lair of 3:** the room holds three monsters from the Royal Army Soldier, Royal Army Archer and Royal Army Engineer. One of the three is always an engineer.
   - **When it fills:** like a stock lair, the room fills when a player walks into it with no other player there.
   - **How:** an `after_enter` hook spawns an engineer if none is alive in the room, then soldiers and archers at random until there are 3.
