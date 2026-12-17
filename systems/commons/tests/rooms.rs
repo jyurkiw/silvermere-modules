@@ -15,7 +15,7 @@ use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::rooms;
 use silvermere_engine::movement::move_user::{move_user, set_user_location};
 
-use crate::casting::druid;
+use crate::casting::{druid, lines};
 use crate::commons::{USER_PACK, sources};
 
 // A road west from a gate, a farm track branching north off its middle room, and the track
@@ -1040,4 +1040,151 @@ fn doors_are_checked() {
         "rooms.link(g, 'yard', rooms.N, { map = 1, room = 1 },",
     ));
     assert!(err.contains("is one door seen from both rooms"), "{err}");
+}
+
+/// A wood with the Darkwood's GO PATH (1/1398): a command exit from the clearing southwest to a
+/// camp, a plain way back; and a hollow off the clearing with words both ways.
+const WOOD: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('wood')
+    local g = rooms.graph()
+    rooms.path(g, {
+      path = { rooms.N, rooms.N },
+      path_id_base = 'clearing_%d',
+      path_map_name = 'Clearing',
+      room_blueprints = { room_desc = 'Trees all around.', verb_list = { 'leads' },
+        room_exit_desc = ' A trail %s %s.', room_exit_addt = ', %s', room_exit_addt_final = ' and %s' },
+    })
+    rooms.room(g, { id = 'camp', name = 'Camp', desc = 'A camp.' })
+    rooms.link(g, 'clearing_1', rooms.SW, 'camp', { exit = rooms.command_exit{
+      words = { 'go path', 'enter path', 'walk path' },
+      you = 'You push through the dense foliage, and walk onto a small path.',
+      leave = '%s shoves aside the foliage, and disappears among the trees.',
+      arrive = 'You hear a loud crashing sound, and %s appears through the trees!' } })
+    rooms.side_room(g, 'clearing_2', rooms.E, { id = 'hollow', name = 'Hollow', desc = 'A hollow.',
+      via = rooms.command_exit{ words = 'crawl in', you = 'You crawl in.', leave = '%s crawls in.',
+        arrive = '%s crawls in.',
+        back = rooms.command_exit{ words = 'crawl out', you = 'You crawl out.',
+          leave = '%s crawls out.', arrive = '%s crawls out.' } } })
+    rooms.define(g, { pack = 'user', map = MAP })
+    WOOD_MAP = MAP
+    CLEARING_1, CLEARING_2 = sm.id.room('clearing_1', MAP), sm.id.room('clearing_2', MAP)
+    CAMP, HOLLOW = sm.id.room('camp', MAP), sm.id.room('hollow', MAP)
+"#;
+
+fn wood_key(name: &str) -> RoomKey {
+    let host = lua::host().unwrap();
+    let map = host.global::<i64>("WOOD_MAP").unwrap() as u32;
+    RoomKey::new(map, host.global::<i64>(name).unwrap() as u32)
+}
+
+/// A Text exit's words and its way-through lines, as the room's record has them.
+fn text_exit(w: &World, key: RoomKey, slot: usize) -> ([String; 3], [String; 3]) {
+    let e = &w.room(key).unwrap().exits[slot];
+    assert_eq!(e.kind, ExitType::Text, "exit {slot} of {key:?}");
+    let ExitParams::Text(t) = e.params() else {
+        panic!("no text exit")
+    };
+    let texts = |n| w.messages[&n].msgs.clone();
+    (texts(t.words), texts(t.message))
+}
+
+#[test]
+fn a_command_exit_is_a_text_exit_with_its_words_and_lines() {
+    let w = try_world(WOOD).expect("the wood is defined");
+    let (words, way) = text_exit(&w, wood_key("CLEARING_1"), SOUTHWEST);
+    assert_eq!(words, ["go path", "enter path", "walk path"]);
+    assert_eq!(
+        way[1],
+        "%s shoves aside the foliage, and disappears among the trees."
+    );
+    // the way back is plain, and listed
+    let camp = w.room(wood_key("CAMP")).unwrap();
+    assert_eq!(camp.exits[NORTHEAST].kind, ExitType::Normal);
+    // the clearing's exits sentence leaves the path out
+    let desc = w.room(wood_key("CLEARING_1")).unwrap().desc.join(" ");
+    assert!(desc.contains("A trail leads north."), "{desc}");
+    assert!(!desc.contains("southwest"), "{desc}");
+    // a side room's `via`, with words of its own both ways: one word is enough
+    let (words, _) = text_exit(&w, wood_key("CLEARING_2"), EAST);
+    assert_eq!(words, ["crawl in", "", ""]);
+    let (words, _) = text_exit(&w, wood_key("HOLLOW"), WEST);
+    assert_eq!(words, ["crawl out", "", ""]);
+    lua::stop();
+}
+
+#[test]
+fn its_words_take_the_player_through_and_its_direction_does_not() {
+    let mut w = try_world(WOOD).expect("the wood is defined");
+    let (clearing, camp) = (wood_key("CLEARING_1"), wood_key("CAMP"));
+    let ayla = druid(&mut w, "Ayla", 5);
+    set_user_location(&mut w, ayla, clearing, true);
+    let bryn = druid(&mut w, "Bryn", 5);
+    set_user_location(&mut w, bryn, clearing, true);
+    let cara = druid(&mut w, "Cara", 5);
+    set_user_location(&mut w, cara, camp, true);
+    for id in [ayla, bryn, cara] {
+        lines(&mut w, id);
+    }
+    assert!(
+        !move_user(&mut w, ayla, SOUTHWEST as i16, 0),
+        "southwest isn't a way"
+    );
+    execute_input(&mut w, ayla, "enter path", false);
+    assert_eq!(w.session(ayla).unwrap().room_key().unwrap(), camp);
+    let seen = lines(&mut w, ayla).join(" ");
+    assert!(
+        seen.contains("You push through the dense foliage"),
+        "{seen}"
+    );
+    let seen = lines(&mut w, bryn).join(" ");
+    assert!(seen.contains("Ayla shoves aside the foliage"), "{seen}");
+    let seen = lines(&mut w, cara).join(" ");
+    assert!(seen.contains("Ayla appears through the trees"), "{seen}");
+    // and back by the plain way
+    assert!(move_user(&mut w, ayla, NORTHEAST as i16, 0));
+    assert_eq!(w.session(ayla).unwrap().room_key().unwrap(), clearing);
+    lua::stop();
+}
+
+#[test]
+fn command_exits_are_checked() {
+    let ok = "words = 'crawl in', you = 'You crawl in.'";
+    for (to, says) in [
+        (
+            "words = {}, you = 'You crawl in.'",
+            "words is 1 to 3 lines that take the exit",
+        ),
+        (
+            "words = { 'a', 'b', 'c', 'd' }, you = 'You crawl in.'",
+            "words is 1 to 3 lines that take the exit",
+        ),
+        (
+            "words = { '  ' }, you = 'You crawl in.'",
+            "words[1] is a line to type",
+        ),
+        (
+            "words = 'crawl in', you = 'You crawl in.', smell = 'damp'",
+            "smell is not a field of a command exit (words, you, leave, arrive, back)",
+        ),
+        (
+            "words = 'crawl in'",
+            "you is a line of text: what the player sees going through",
+        ),
+    ] {
+        let err = refused(&WOOD.replace(ok, to));
+        assert!(err.contains(says), "{to}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    // `back` is another command exit, and needs the far room in the graph, both ways
+    let err = refused(&WOOD.replace(
+        "back = rooms.command_exit{",
+        "back = rooms.door{}, x = rooms.command_exit{",
+    ));
+    assert!(err.contains("x is not a field of a command exit"), "{err}");
+    let err = refused(&WOOD.replace("back = rooms.command_exit{", "back = {"));
+    assert!(
+        err.contains("back is left out (a plain way back) or rooms.command_exit"),
+        "{err}"
+    );
 }

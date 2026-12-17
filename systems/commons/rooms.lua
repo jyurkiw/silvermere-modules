@@ -32,6 +32,9 @@
 --   rooms.link(g, 'yard', rooms.N, 'shed', { exit = rooms.door{ lock = 'locked', bonus = -20 } })
 --   path_exit_list = { [5] = rooms.door{ gate = true, lock = 'locked' } }   -- into room 5
 --   rooms.side_room(g, 'yard', rooms.D, { id = 'cellar', ..., via = rooms.door{} })
+--   -- a command exit, never listed, taken by its words: the Darkwood's GO PATH
+--   rooms.link(g, 'clearing', rooms.SW, 'camp', { exit = rooms.command_exit{
+--     words = { 'go path', 'enter path' }, you = '...', leave = '%s ...', arrive = '%s ...' } })
 --
 --   -- a room's own commands, in its spec: JUMP EAST to one of two rooms, by weight
 --   commands = { jump = { usage = 'Jump which way?', ways = { east = {
@@ -438,7 +441,7 @@ end
 -- Sets room `from`'s exit `dir` to `to`. The same exit twice is fine; a different room
 -- through an exit already used is an error.
 -- The exit builders' kinds, as `exit_kind` names them.
-local EXIT_KINDS = { door = true }
+local EXIT_KINDS = { door = true, command = true }
 
 -- A door or a gate, for an exit: `rooms.link(g, from, dir, to, { exit = rooms.door{...} })`,
 -- a path's `path_exit_list`, or a side room's `via`. One door seen from both rooms: the way
@@ -483,6 +486,58 @@ M.door = public(function(opts)
   end
   return { exit_kind = 'door', both = true, type = opts.gate and 'gate' or 'door',
     settings = { lock = lock, bonus = bonus, open_steps = steps, key = key } }
+end)
+
+-- A command exit, a Text exit: one never listed among the room's exits, taken by typing its
+-- words rather than its direction, as the Darkwood's GO PATH (1/1398) is. It takes a direction
+-- slot of the room all the same. Give it where the graph makes an exit, as rooms.door is.
+--   words   1 to 3 lines that take it: { 'go path', 'enter path', 'walk path' }
+--   you     what the player sees going through
+--   leave   what the room left sees, %s the player
+--   arrive  what the room reached sees, %s the player
+--   back    the way back: a plain exit when left out (listed, taken by its direction), or
+--           rooms.command_exit{...} for words of its own
+-- define writes the words and the three lines as the pack's messages, named for the room and
+-- the direction: '<room>_<dir>_words' and '<room>_<dir>_way'.
+local COMMAND_FIELDS = { words = true, you = true, leave = true, arrive = true, back = true }
+M.command_exit = public(function(opts)
+  if type(opts) ~= 'table' then
+    fail('command_exit', "command_exit{ words = { 'go path' }, you = ..., leave = ..., arrive = ... }")
+  end
+  for k in pairs(opts) do
+    if not COMMAND_FIELDS[k] then
+      fail('command_exit', ('%s is not a field of a command exit (words, you, leave, arrive, back)')
+        :format(tostring(k)))
+    end
+  end
+  local words = opts.words
+  if type(words) == 'string' then words = { words } end
+  if type(words) ~= 'table' or #words < 1 or #words > 3 then
+    fail('command_exit', "words is 1 to 3 lines that take the exit: { 'go path', 'enter path' }")
+  end
+  for k, w in pairs(words) do
+    if math.type(k) ~= 'integer' or type(w) ~= 'string' or not w:find('%S') then
+      fail('command_exit', ('words[%s] is a line to type: not %s'):format(tostring(k), tostring(w)))
+    end
+  end
+  for _, k in ipairs({ 'you', 'leave', 'arrive' }) do
+    if type(opts[k]) ~= 'string' or opts[k] == '' then
+      fail('command_exit', ('%s is a line of text: what %s'):format(k, ({
+        you = 'the player sees going through', leave = 'the room left sees, %s the player',
+        arrive = 'the room reached sees, %s the player' })[k]))
+    end
+  end
+  local back = opts.back
+  if back ~= nil and not (type(back) == 'table' and back.exit_kind == 'command') then
+    fail('command_exit', 'back is left out (a plain way back) or rooms.command_exit{...}')
+  end
+  if back and back.back then
+    fail('command_exit', "back's own `back` is this exit: leave it out")
+  end
+  local list = {}
+  for i, w in ipairs(words) do list[i] = w end
+  return { exit_kind = 'command', type = 'text', unlisted = true, back = back,
+    words = list, lines = { opts.you, opts.leave, opts.arrive } }
 end)
 
 local function set_exit(g, from, dir, to, fn, kind)
@@ -590,16 +645,20 @@ local function add_link(fn, g, from, dir, to, opts)
   end
   local kind = opts and opts.exit
   if kind ~= nil and not (type(kind) == 'table' and EXIT_KINDS[kind.exit_kind]) then
-    fail(fn, 'exit is an exit builder\'s: rooms.door{ ... }')
+    fail(fn, 'exit is an exit builder\'s: rooms.door{ ... } or rooms.command_exit{ ... }')
   end
   local inside = type(to) == 'string' and g.rooms[to] ~= nil
   if kind and kind.both and not (inside and not opts.one_way) then
     fail(fn, ('a %s from %s %s is one door seen from both rooms: %s must be a room of the graph, '
       .. 'and the link both ways'):format(kind.type, from, dir, tostring(to)))
   end
+  if kind and kind.back and not (inside and not opts.one_way) then
+    fail(fn, ('a command exit from %s %s has a `back`: %s must be a room of the graph, and the link '
+      .. 'both ways'):format(from, dir, tostring(to)))
+  end
   set_exit(g, from, dir, to, fn, kind)
   if inside and not (opts and opts.one_way) then
-    set_exit(g, to, M.BACK[dir], from, fn, kind and kind.both and kind or nil)
+    set_exit(g, to, M.BACK[dir], from, fn, kind and (kind.both and kind or kind.back) or nil)
   end
 end
 
@@ -796,8 +855,14 @@ M.define = public(function(g, opts)
         def.exits[dir] = target(to)
       else
         local e = { to = target(to), type = kind.type }
-        for k, v in pairs(kind.settings) do e[k] = v end
+        for k, v in pairs(kind.settings or {}) do e[k] = v end
         if type(e.key) == 'string' then e.key = sm.id.item(qualify(pack, e.key)) end
+        if kind.exit_kind == 'command' then
+          local base = qualify(pack, ('%s_%s'):format(id, dir))
+          sm.define.message { id = base .. '_words', texts = kind.words }
+          sm.define.message { id = base .. '_way', texts = kind.lines }
+          e.words, e.message = sm.id.message(base .. '_words'), sm.id.message(base .. '_way')
+        end
         def.exits[dir] = e
       end
     end
@@ -812,7 +877,13 @@ M.define = public(function(g, opts)
       if def.map == nil then fail('define', ('room %s has no map: give define a map'):format(id)) end
       if r.room_blueprint and def.desc == nil then
         local bp = M.room_blueprint_factory(r.room_blueprint)
-        bp.directions_out = r.exit_order
+        -- the exits sentence names the listed exits only: a command exit is found by its words
+        local listed = {}
+        for _, dir in ipairs(r.exit_order) do
+          local kind = r.exit_kinds[dir]
+          if not (kind and kind.unlisted) then listed[#listed + 1] = dir end
+        end
+        bp.directions_out = listed
         bp.adder_detail = r.adder_detail
         def.desc = M.build_room_desc(bp)
       end
