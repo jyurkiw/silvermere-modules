@@ -40,6 +40,9 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    A room that spawns from its own list of monsters (a few kinds, weighted, or one a player
    like an arena) uses commons' `spawns.room{ map, room, monsters, max, ... }` rather than a
    tick hook of its own; the pack lists `commons` in `depends`.
+   A road or corridor of rooms goes through `commons.rooms.build_rooms_from_path{ pack, path,
+   ... }`, and a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
+   than one `sm.define` each (`systems/commons/README.md`).
 8. **Behaviour** with room hooks, each filtered to a map (and rooms, and `who`):
    - `before_enter`: return a string to refuse the walk with that line. Ignored when
      `ctx.forced` (teleports, summons). Never move anyone from a `before_` hook.

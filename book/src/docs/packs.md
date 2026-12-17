@@ -62,6 +62,8 @@ A library pack has no game of its own: other packs `sm.require` its files and li
 
 A helper more than one pack could use goes in commons, not in the pack that first needs it, and that pack depends on commons. That keeps the server small, since a new behaviour is Lua over the hooks the engine already has.
 
+**Build modules with commons' builders, not longhand.** A run of rooms goes through `commons.rooms`, a monster through `commons.monsters`. Where no builder fits, add one to commons rather than writing every definition out in the pack. The builders' full fields are in the [commons README](https://github.com/jyurkiw/silvermere-modules/tree/main/systems/commons).
+
 ```toml
 depends = [
   { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
@@ -93,6 +95,13 @@ local commons = sm.require('packs.commons.commons').at_least(1)
   - Every wild monster in the room counts toward `max`, the list's or not. A room nobody is in doesn't tick, so it fills when a player walks in.
   - It spawns through the game's generator, so the room's `maxmonsters`, its area limit and each kind's alive limit still hold. A room that spawns only from its list sets `maxlevel = 0` (no stock spawns) and `maxmonsters` to at least `max`.
   - `spawns.pick(list)` is one number from a list like `monsters`, by weight.
+- **`commons.rooms`**: a run of rooms laid out from a list of directions.
+  - `rooms.build_rooms_from_path{ pack, path = { rooms.W, rooms.NW, ... }, origin, map, path_id_base = 'trade_road_%d', path_map_name, path_addendum_list, room_blueprints }` defines one room a step, each joined both ways to the one before (the first to `origin`) and the one after, with a description from the shared base, the step's addendum and a sentence naming its exits.
+  - `rooms.build_room_desc(opts)` writes one such description, and `rooms.room_blueprint_factory(base)` copies a base's description fields for it. `rooms.N` ... `rooms.D` are the directions and `rooms.BACK[dir]` the opposite of each.
+- **`commons.monsters`**: a basic monster in one call.
+  - `monsters.build_monster{ pack, id, name, ..., attacks = { { name, verb, miss_verb, pct, ... } }, arrive, death, names, greeting, answers }` defines the monster and writes and defines each message and text block it names: each attack's hit, turned and missed lines from its verbs, the arrival and death lines, the name list and the talk block. Other fields go to `sm.define.monster` as they are. Returns the monster's number.
+  - `monsters.attack_texts(verb, miss_verb)` and `monsters.name_list(names)` are the pieces it builds with. The [monster tutorial](../tutorials/monsters.md#13-the-same-thief-with-commons) builds its orc thief both ways.
+- **`pack`** is required by both builders: the server names a record after the pack whose file calls `sm.define`, which for a builder is commons, so the builder writes each name in full (`old_trade_road:trade_road_1`) to make the records the calling pack's own.
 - It registers no hook of its own: installed alone, it changes nothing in the game. A helper does something only when a pack calls it.
 
 ## Installing a pack

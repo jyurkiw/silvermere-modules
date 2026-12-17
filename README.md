@@ -65,7 +65,7 @@ None yet.
 
 | Pack | What it adds |
 |---|---|
-| [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it; `commons.spawns` gives a room its own list of monsters, spawned each round while a player is there. Installed alone it changes nothing. |
+| [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it; `commons.spawns` gives a room its own list of monsters, spawned each round while a player is there; `commons.rooms` lays out a run of rooms from a list of directions and `commons.monsters` builds a monster and its messages in one call ([README](systems/commons/README.md)). Installed alone it changes nothing. |
 | [pets](systems/pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13). |
 | [rng_guard](systems/rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
 
@@ -84,7 +84,7 @@ None yet.
 | Pack | What it adds |
 |---|---|
 | [newhaven_arena](zones/newhaven_arena) | The Newhaven arena rebuilt from room hooks: the level caps (3 and 1) and the spawns while players outnumber the monsters, with no Arena room type. Needs silvermere-lua's PRs #31-#32. |
-| [old_trade_road](zones/old_trade_road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18). Needs silvermere-lua's new rooms and maps. |
+| [old_trade_road](zones/old_trade_road) | A new zone west of the city, started: room 1/47 becomes the Western Gate, and the Old Trade Road begins on a new map (18), its rooms laid out with `commons.rooms`. Needs `commons`, and silvermere-lua's new rooms and maps. |
 
 ## Installing
 
@@ -133,7 +133,7 @@ Zones:
 
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:zones/newhaven_arena
-silvermere scripts install jyurkiw/silvermere-modules:zones/old_trade_road
+silvermere scripts install jyurkiw/silvermere-modules:zones/old_trade_road   # with commons
 ```
 
 Add `@<tag or branch>` to install a particular version: `jyurkiw/silvermere-modules:classes/armsman@main`. Scripts are off until `scripts.enabled = true` in `silvermere.toml`. `silvermere scripts list`, `update <pack>` and `remove <pack>` manage what's installed, and `silvermere scripts check` checks a server's scripts without starting it.

@@ -42,6 +42,10 @@ Each skill's `description` says when it applies, so the agent picks it up from t
   walk, a list layout) goes in `systems/commons` as `commons.<area>`, with its own tests, and
   the pack that first needs it lists `commons` in `depends`. Packs then call it rather than
   each writing their own. Raise `commons.VERSION` only for a change that breaks callers.
+- **Build modules with the builders, not longhand.** Rooms go through `commons.rooms`, monsters
+  through `commons.monsters` (`systems/commons/README.md`), each given the pack's name as
+  `pack`. Where no builder fits, add one to commons. The book's monster tutorial writes a
+  monster out in full only to teach the structure.
 - **The stock database is read-only.** `E:/Repos/silvermere-lua/data/silvermere.db` is
   opened with `?mode=ro` for looking things up, and never committed.
 - **Small pull requests,** each tested, with a mutation check of the new tests.
