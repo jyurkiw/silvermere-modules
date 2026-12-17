@@ -232,16 +232,16 @@ sm.define.item{
 - **Without the pack:** the camp entrance is a plain room with no Forde. The grizzled warlock and
   the other shops stay as they are.
 
-## 6. Server work: silvermere-lua issues to file
+## 6. Server work: silvermere-lua issues
 
-- **E1. Change a room a pack defines.** Let `sm.define.room{ change = { map, room } }` name a room
+- **E1. Change a room a pack defines.** Filed as [silvermere-lua#86](https://github.com/jyurkiw/silvermere-lua/issues/86). Let `sm.define.room{ change = { map, room } }` name a room
   defined by a pack this one depends on, as it names a stock room, with changes applied in load
   order. Forde's shop room needs it.
-- **E2. Remove items from a shop.** `sm.define.shop{ change = n, remove = { items } }`, applied in
+- **E2. Remove items from a shop.** Filed as [silvermere-lua#87](https://github.com/jyurkiw/silvermere-lua/issues/87). `sm.define.shop{ change = n, remove = { items } }`, applied in
   load order. Moving the enchants to Forde needs it.
-- **E3. Load packs in dependency order.** A pack's `depends` load before it (by name among the
+- **E3. Load packs in dependency order.** Filed as [silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88). A pack's `depends` load before it (by name among the
   rest), so its changes go over theirs. E1, E2 and the 1/203 revert all need it.
-- **E4. Hit spells on defined monsters.** Accept `hitspell` on an attack in `sm.define.monster`
+- **E4. Hit spells on defined monsters.** Filed as [silvermere-lua#89](https://github.com/jyurkiw/silvermere-lua/issues/89). Accept `hitspell` on an attack in `sm.define.monster`
   (a spell number or `sm.id` name). Confirm that stock poison deals its damage a round at a
   time, and that a hit spell's chance can be 20% (if not, add a chance field). The toad's
   poison needs it.
