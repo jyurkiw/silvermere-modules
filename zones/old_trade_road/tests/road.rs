@@ -301,35 +301,56 @@ fn the_orc_hole_is_at_the_end_of_the_road() {
     lua::stop();
 }
 
+/// The Western Bridge's three rooms, south to north: walking on north from trade_road_11.
+fn bridge_rooms(w: &World) -> [RoomKey; 3] {
+    let mut at = RoomKey::new(18, 11);
+    [(); 3].map(|_| {
+        at = RoomKey::new(18, w.room(at).unwrap().exits[NORTH as usize].target.0);
+        at
+    })
+}
+
 #[test]
-fn the_western_bridge_is_a_room_of_its_own_in_the_middle_of_the_road() {
+fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
     let w = world();
-    let road_16 = w.room(RoomKey::new(18, 16)).unwrap();
-    let bridge_room = road_16.exits[NORTH as usize].target;
-    let bridge = w.room(RoomKey::new(18, bridge_room.0)).unwrap();
-    assert_eq!(bridge.name, "The Western Bridge", "its own name");
-    let desc = bridge.desc.join(" ");
-    assert!(desc.contains("sturdy wooden bridge"), "{desc}");
-    assert!(
-        !desc.contains("The road runs"),
-        "no road exits sentence: {desc}"
-    );
-    assert_eq!(bridge.exits[SOUTH as usize].target, RoomId(16));
-    let road_18 = bridge.exits[NORTH as usize].target;
-    let next = w.room(RoomKey::new(18, road_18.0)).unwrap();
-    assert_eq!(next.name, "The Old Trade Road");
-    assert_eq!(next.exits[SOUTH as usize].target, bridge_room, "and back");
-    assert_eq!(bridge.mongroup, 1, "a Wanderer room, as it says");
-    // the royal army squad: three, a kill holding the next back 5 minutes
+    let [south, middle, north] = bridge_rooms(&w);
+    for key in [south, middle, north] {
+        let bridge = w.room(key).unwrap();
+        assert_eq!(bridge.name, "The Western Bridge", "its own name");
+        let desc = bridge.desc.join(" ");
+        assert!(desc.contains("sturdy wooden bridge"), "{desc}");
+        assert!(
+            !desc.contains("The road runs"),
+            "no road exits sentence: {desc}"
+        );
+        assert_eq!(bridge.mongroup, 1, "a Wanderer room, as it says");
+    }
+    // the road runs into it at 11, across it, and on out at 15, both ways
+    let room = |k: RoomKey| w.room(k).unwrap();
+    assert_eq!(room(south).exits[SOUTH as usize].target, RoomId(11));
     assert_eq!(
-        (
-            bridge.minlevel,
-            bridge.maxlevel,
-            bridge.maxmonsters,
-            bridge.regendelay
-        ),
-        (0, 0, 3, 5)
+        room(middle).exits[SOUTH as usize].target,
+        RoomId(south.room.0)
     );
+    assert_eq!(
+        room(north).exits[SOUTH as usize].target,
+        RoomId(middle.room.0)
+    );
+    let road_15 = RoomKey::new(18, room(north).exits[NORTH as usize].target.0);
+    assert_eq!(room(road_15).name, "The Old Trade Road");
+    assert_eq!(
+        room(road_15).exits[SOUTH as usize].target,
+        RoomId(north.room.0),
+        "and back"
+    );
+    // the royal army squad is the middle room's: three, a kill holding the next back 5 minutes
+    let squad = |k: RoomKey| {
+        let r = room(k);
+        (r.minlevel, r.maxlevel, r.maxmonsters, r.regendelay)
+    };
+    assert_eq!(squad(middle), (0, 0, 3, 5));
+    assert_ne!(squad(south).2, 3, "no squad at the ends");
+    assert_ne!(squad(north).2, 3, "no squad at the ends");
     lua::stop();
 }
 
@@ -365,8 +386,7 @@ fn the_royal_army_guards_the_bridge() {
     let hit = &w.messages[&archer.attacks[0].hitmsg];
     assert_eq!(hit.msgs[0], "%s fires an arrow into you for %d damage!");
     // a player on the bridge: the squad of three comes on the next round
-    let bridge = w.room(RoomKey::new(18, 16)).unwrap().exits[NORTH as usize].target;
-    let key = RoomKey::new(18, bridge.0);
+    let key = bridge_rooms(&w)[1];
     let ayla = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
     set_user_location(&mut w, ayla, key, true);
     rooms::tick(&mut w);
@@ -397,10 +417,9 @@ fn the_royal_army_guards_the_bridge() {
     lua::stop();
 }
 
-/// A player standing on the Western Bridge, and the bridge's key.
+/// A player standing in the middle of the Western Bridge, and its key.
 fn on_the_bridge(w: &mut World, name: &str) -> (SessionId, RoomKey) {
-    let bridge = w.room(RoomKey::new(18, 16)).unwrap().exits[NORTH as usize].target;
-    let key = RoomKey::new(18, bridge.0);
+    let key = bridge_rooms(w)[1];
     let id = enter(w, name, GATE.room.0, MessageLevel::Low);
     set_user_location(w, id, key, true);
     lines(w, id);
@@ -447,6 +466,17 @@ fn jump_only_works_on_the_bridge() {
     execute_input(&mut w, id, "jump north", false);
     assert!(lines(&mut w, id).join(" ").contains("Jump which way?"));
     assert_eq!(at(&w, id), bridge);
+    // from either end of the bridge too, into the river
+    for end in [bridge_rooms(&w)[0], bridge_rooms(&w)[2]] {
+        set_user_location(&mut w, id, end, true);
+        lines(&mut w, id);
+        execute_input(&mut w, id, "jump east", false);
+        let landed = at(&w, id);
+        assert!(
+            landed.map.0 == 1 && [2377, 2378].contains(&landed.room.0),
+            "{landed:?}"
+        );
+    }
     // off the bridge, the line isn't the bridge's: the player stays where they are
     let other = enter(&mut w, "Bryn", GATE.room.0, MessageLevel::Low);
     lines(&mut w, other);

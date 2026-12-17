@@ -305,9 +305,9 @@ sm.define.room{ id = 'encampment_gate', map = M.MAP, name = 'Royal Military Enca
 Written out by hand, a lair on the road is:
 
 ```lua
-sm.define.room{ id = 'trade_road_17', map = M.MAP, name = 'The Western Bridge',
+sm.define.room{ id = 'trade_road_12', map = M.MAP, name = 'The Western Bridge',
   room_type = 'Lair', mongroup = 8, minlevel = 2, maxlevel = 5, maxmonsters = 3,
-  exits = { south = 'trade_road_16', north = 'trade_road_18' } }
+  exits = { south = 'trade_road_11', north = 'trade_road_13' } }
 ```
 
 **The same with commons.** In the graph of section 8, a room's spawning is one more field,
@@ -322,14 +322,14 @@ rb.path(road, {
     room_blueprints = { ... },
     spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 },
     path_spawn_list = {
-        [17] = rb.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 },
+        [12] = rb.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 },
     },
 })
 ```
 
 - **`spawn` on the path** gives every room on it the same group. The road's wanderers then
   roam only the road, since a monster wanders only into rooms of its own type.
-- **`path_spawn_list`** gives one step its own, here a lair at step 17. It replaces the path's
+- **`path_spawn_list`** gives one step its own, here a lair at step 12. It replaces the path's
   group for that room.
 - **`rb.lair`** is the same fields with `room_type = 'Lair'`, and needs `maxmonsters`, the lair's
   size.
@@ -341,27 +341,48 @@ rb.path(road, {
 
 The [commons README](https://github.com/jyurkiw/silvermere-modules/blob/main/systems/commons/README.md#roomsspawn_groupopts-and-roomslairopts) has every field.
 
-### A room of its own in the middle of the road: the Western Bridge
+### Rooms of their own in the middle of the road: the Western Bridge
 
-Room 17 of the road is the Western Bridge. It's on the road, between `trade_road_16` and
-`trade_road_18`, but it isn't a road room: it has its own name, and a description of its own
-instead of the road's. Written out by hand, it's one more `sm.define.room`, and the rooms on
-either side name it in their exits:
+Rooms 12 to 14 of the road are the Western Bridge: its south end, its middle, where the royal
+army squad stands, and its north end. They're on the road, between `trade_road_11` and
+`trade_road_15`, but they aren't road rooms: they have their own name, and descriptions of
+their own instead of the road's. Written out by hand, they're three more `sm.define.room`s,
+each naming the next, and the road rooms on either side name the ends in their exits:
 
 ```lua
+sm.define.room{ id = 'western_bridge_south', map = M.MAP, name = 'The Western Bridge',
+  desc = [[The old trade road gives way to a sturdy wooden bridge over the Silver River. ...]],
+  mongroup = 1,
+  exits = { south = 'trade_road_11', north = 'western_bridge' } }
 sm.define.room{ id = 'western_bridge', map = M.MAP, name = 'The Western Bridge',
   desc = [[This sturdy wooden bridge has seen better days, but a squad of royal army
     soldiers stand guard as a royal engineer studies the bridge, taking stock of what
     repairs are necessary.]],
   mongroup = 1,
-  exits = { south = 'trade_road_16', north = 'trade_road_18' } }
--- and trade_road_16 needs north = 'western_bridge', trade_road_18 south = 'western_bridge'
+  exits = { south = 'western_bridge_south', north = 'western_bridge_north' } }
+sm.define.room{ id = 'western_bridge_north', map = M.MAP, name = 'The Western Bridge',
+  desc = [[The sturdy wooden bridge ends here, ...]],
+  mongroup = 1,
+  exits = { south = 'western_bridge', north = 'trade_road_15' } }
+-- and trade_road_11 needs north = 'western_bridge_south', trade_road_15 south = 'western_bridge_north'
 ```
 
-**The same with commons.** The road's path takes the bridge in `path_room_list`, keyed by its
-number as `path_addendum_list` is:
+**The same with commons.** The road's path takes the bridge's rooms in `path_room_list`, keyed
+by number as `path_addendum_list` is. The three share most of their spec, so a small function
+makes each:
 
 ```lua
+-- A room of the Western Bridge: its name, its own description, and a spawn: the road's
+-- wanderers unless it's given one
+local function bridge_room(id, desc, spawn)
+    return {
+        id = id,
+        name = 'The Western Bridge',
+        desc = desc,
+        spawn = spawn or rb.spawn_group{ group = 'Wanderer' },
+    }
+end
+
 rb.path(road, {
     path = road_path,
     origin = 'gate',
@@ -369,34 +390,36 @@ rb.path(road, {
     path_map_name = 'The Old Trade Road',
     room_blueprints = { ... },
     path_room_list = {
-        [17] = {
-            id = 'western_bridge',
-            name = 'The Western Bridge',
-            desc = [[This sturdy wooden bridge has seen better days, ...]],
-            spawn = rb.spawn_group{ group = 'Wanderer' },
-        },
+        [12] = bridge_room('western_bridge_south', [[The old trade road gives way to ...]]),
+        [13] = bridge_room('western_bridge', [[This sturdy wooden bridge has seen ...]]),
+        [14] = bridge_room('western_bridge_north', [[The sturdy wooden bridge ends here, ...]]),
     },
 })
 ```
 
-- **The road runs through it:** step 17 of `road_path` leads into the bridge, and step 18 out of
-  it. There's no `trade_road_17`.
-- **It's a room spec of its own,** as `rb.room` takes. It gets nothing of the road's: not the
-  name, the blueprint, the exit sentence or the road's `spawn`. That's why it gives its own
+- **The road runs through them:** step 12 of `road_path` leads onto the bridge, steps 13 and 14
+  cross it, and step 15 leads off it. There's no `trade_road_12`, `13` or `14`.
+- **Each is a room spec of its own,** as `rb.room` takes. It gets nothing of the road's: not the
+  name, the blueprint, the exit sentence or the road's `spawn`. That's why each gives its own
   Wanderer group.
-- **A list keyed to it is an error:** an addendum, spawn or handler at `[17]` stops the load,
-  since a single room carries its own.
-- **The other way:** add the bridge with `rb.room`, end a first path in it with `to`, and start
-  a second from it with `origin` and `path_id_start = 18`, so the road's numbers carry on.
+- **A list keyed to them is an error:** an addendum, spawn or handler at `[12]`, `[13]` or
+  `[14]` stops the load, since a single room carries its own.
+- **The other way:** add the bridge's rooms with `rb.room` and join them with `rb.link`, end a
+  first path in the south end with `to`, and start a second from the north end with `origin`
+  and `path_id_start = 15`, so the road's numbers carry on.
 
 **JUMP into the river.** The bridge has a command of its own: JUMP EAST or JUMP WEST, over the
 railing into the Silver River, which carries the jumper to one of two stretches of it. Written
-out by hand, it's a script command that only takes the line on the bridge:
+out by hand, it's a script command that only takes the line on the bridge's rooms:
 
 ```lua
-local BRIDGE = sm.id.room('western_bridge', M.MAP)
+local BRIDGE = {
+  [sm.id.room('western_bridge_south', M.MAP)] = true,
+  [sm.id.room('western_bridge', M.MAP)] = true,
+  [sm.id.room('western_bridge_north', M.MAP)] = true,
+}
 sm.command{ word = 'jump', min = 4, run = function(p, words)
-  if p.map ~= M.MAP or p.room ~= BRIDGE then return false end  -- not here: not ours
+  if p.map ~= M.MAP or not BRIDGE[p.room] then return false end  -- not here: not ours
   local way = (words[1] or ''):lower()
   local to
   if way == 'east' or way == 'e' then
@@ -417,8 +440,9 @@ end }
   another room's).
 - **`sm.room.move`** moves the player as a teleport does, and shows them the room.
 
-**The same with commons.** The bridge's spec takes `commands`, keyed by the word, with each
-way's rooms and weights:
+**The same with commons.** A room's spec takes `commands`, keyed by the word, with each
+way's rooms and weights. `bridge_room` adds them to all three of the bridge's rooms, as
+`commands = jump_into_the_river()`:
 
 ```lua
 commands = {
@@ -664,7 +688,7 @@ M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_sold
 M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
 M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
 
--- in path_room_list[17], the bridge:
+-- in path_room_list[13], the middle of the bridge, as bridge_room's spawn:
 spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
     always = { M.ROYAL_ARMY_ENGINEER },
     monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
@@ -674,18 +698,18 @@ spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
 - **`always`** is the hook's "one engineer": the room keeps one of each monster it lists,
   spawned before the list's random ones while there's room. A dead engineer comes back first.
 - **`min = 3, max = 3`** is three whatever the number of players, and `per_round = 3` brings
-  all three in the first round a player is on the bridge.
+  all three in the first round a player is in the middle of the bridge.
 - **`regendelay = 5`** sets the room's delay and turns on waiting it out after a kill.
 - **`group = 'Wanderer'`** keeps the road's wanderers free to walk over the bridge.
 
 Run the road under mock_sm to watch the squad form:
 
 ```text
--- room 18/17 (old_trade_road:western_bridge), 1 player(s), 2 round(s)
+-- room 18/13 (old_trade_road:western_bridge), 1 player(s), 2 round(s)
 -- round 1: 0 monster(s) in the room
-sm.room.spawn(18, 17, { monster = 9003, no_delay = false }) -> monster 1 (the room holds 1)
-sm.room.spawn(18, 17, { monster = 9002, no_delay = false }) -> monster 2 (the room holds 2)
-sm.room.spawn(18, 17, { monster = 9002, no_delay = false }) -> monster 3 (the room holds 3)
+sm.room.spawn(18, 13, { monster = 9003, no_delay = false }) -> monster 1 (the room holds 1)
+sm.room.spawn(18, 13, { monster = 9002, no_delay = false }) -> monster 2 (the room holds 2)
+sm.room.spawn(18, 13, { monster = 9002, no_delay = false }) -> monster 3 (the room holds 3)
 -- round 2: 3 monster(s) in the room
 ```
 
