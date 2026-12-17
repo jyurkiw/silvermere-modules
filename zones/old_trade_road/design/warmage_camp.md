@@ -16,13 +16,22 @@ road, so it gets the tutorial section (8).
 - **Built:** the trail and camp, GO TRAIL, room 6's hint, READ MAP (with commons' tell-only
   commands), Captain Janus and the tired priest, the giant cane toad (no poison), room 12's
   lair, the road's random spawns, and the tutorial section.
-- **Later:** the toad's poison (E4), and Old Forde's pack (E1 to E3).
+- **Later:** the toad's poison (E4); Old Forde's pack (E1 to E3), with the silver athame he
+  drops; and his quest to help warlocks and war mages get an athame without killing him.
 - **Where it is:** `warmage_camp.lua`, a file of its own that `old_trade_road.lua` calls after the
   road. The toad and the road's random spawns are in the road's main file.
-- **The open questions** below were built with the first answer suggested for each: GO TRAIL is
-  the first SW (3 trail rooms); the camp isn't a safe room; the NPCs are level 10; one random
-  spawn per room with a 10-minute delay, without the dogs; "Silver River". Each is a small
-  change if you'd rather have another.
+- **The open questions** below are answered:
+  - **The trail:** GO TRAIL is the first SW, then 3 trail rooms.
+  - **Not a safe room.** An evil character may kill Janus, the priest and, later, Old Forde.
+    They're no great prize: each drops modest treasure.
+  - **Level 10 difficulty:** Janus is the stock guard captain's fight and experience (700), the
+    priest a little past the stock priest's (400).
+  - **Spawning:** one random spawn a room, 10 minutes apart, without the dogs.
+  - **The river** is the Silver River.
+- **Treasure:** Janus carries up to 10 silver and 5 gold, and a 1% chance of the stock fine
+  broadsword (#295), as the guard captain has; the priest up to 3 silver and 4 gold, and a 20%
+  chance of a minor healing potion (#223). Old Forde, when he comes, gets a purse too, and
+  something a little more special: a chance of the silver athame (section 5).
 
 ## 1. The map
 
@@ -176,11 +185,47 @@ gate.
 | It does | How | Works today? |
 |---|---|---|
 | Defines Old Forde (monster, talk) | `build_monster` | yes |
+| Defines the silver athame, and Forde carries it | `sm.define.item{ like = 64, ... }`, his `items` | yes |
 | A shop selling all six enchant scrolls | `sm.define.shop{ id = 'old_forde', like = Aiken, items = { ...six scrolls } }`, as `grizzled_warlock.lua` does | yes |
 | Makes the camp entrance his shop, and spawns him there | `sm.define.room{ change = camp_entrance, room_type = 'Shop', shopnum = ..., desc = ... }` | **no: E1** (a change may only name a stock room) |
 | Takes the scrolls out of the Blue Tower (174) and the aged titan (75) | a shop change that removes items | **no: E2** (a shop change only adds) |
 | Puts the Arena Entrance (1/203) back to stock: Normal, no shop, its stock text and flags | `sm.define.room{ change = { map = 1, room = 203 }, ... }` after the enchant pack's own change | **no: E3** (packs load by name, so `old_forde...` loads before `warlock_weapon_enchants` and its change is overwritten) |
 | Keeps Newhaven's flametongue | nothing to do | yes |
+
+### The silver athame: Old Forde's drop
+
+A warlock's ritual blade, drawn out to a sword's length: the longsword is to the athame what the
+broadsword is to the fine broadsword. It's a new item, defined in Old Forde's pack
+(`sm.define.item` takes all of it today):
+
+| | longsword (#64) | silver athame | broadsword (#65) | fine broadsword (#295) |
+|---|---|---|---|---|
+| Damage | 3–12 | **3–13** | 3–13 | 3–14 |
+| Speed | 1350 | 1350 | 1500 | 1500 |
+| Weight | 90 | **80** | 100 | 90 |
+| Strength | 45 | 45 | 50 | 50 |
+| Level | 1 | **20** | 2 | 20 |
+| Cost | 12 silver | **240 silver** | 13 silver | 250 silver |
+| Abilities | BackstabAv -10 | BackstabAv -10, **HitMagical 1, Spellcasting +2** | BackstabAv -15 | BackstabAv -15, Quality 1 |
+
+```lua
+sm.define.item{
+    id = 'silver_athame', like = 64, name = 'silver athame',
+    desc = [[A long, double-edged blade of bright silver, its hilt wound with black cord and
+      its fuller etched with tiny warding runes. It hums faintly in your hand.]],
+    level = 20, mindmg = 3, maxdmg = 13, weight = 80, cost = 240,
+    abilities = { { name = 'BackstabAv', value = -10 }, { name = 'HitMagical', value = 1 },
+                  { name = 'Spellcasting', value = 2 } },
+}
+```
+
+- **Forde carries it** at a 1% chance, the guard captain's for the fine broadsword: he isn't
+  tough enough to earn a better drop. He has a purse like Janus's too.
+- **Not in a shop.** For now, killing Forde is the only way to get one.
+- **Later, a quest** (not built yet): Old Forde helps warlocks, and war mages if that pack is
+  installed, make or earn a silver athame of their own. That way they don't have to kill him
+  and turn evil for it. It'll be designed with his pack, and may want the athame `limit`ed or
+  given a quest-only twin.
 
 - **Who sells what, after:** Newhaven has flametongue, and Forde has all six. Shining Strike and
   Shock Strike, sold only by the grizzled warlock now, are then sold only by Forde.
@@ -230,7 +275,8 @@ A new section of the Old Trade Road tutorial: **"A way off the road: GO TRAIL"**
 
 Later:
 - **The toad's poison,** after E4.
-- **Old Forde's pack,** after E1 to E3.
+- **Old Forde's pack,** after E1 to E3, with the silver athame.
+- **Old Forde's quest** for the athame, for warlocks and war mages, after his pack.
 
 The first four are on top of #87, since its room numbers are the ones used here.
 
