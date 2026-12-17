@@ -81,6 +81,12 @@ fn world() -> World {
     let mut dog = w.monsters.values().next().unwrap().clone();
     dog.number = silvermere_types::ids::MonsterNo(50);
     w.monsters.insert(dog.number, dog);
+    // the items the camp's NPCs carry (the fine broadsword, the minor healing potion): blank
+    // items under their stock numbers
+    for n in [295, 223] {
+        let number = silvermere_types::ids::ItemNo(n);
+        w.items.insert(number, blank::clear_item(number));
+    }
     for n in [47, 46, 48, 449].into_iter().chain(RIVER) {
         let mut st = state.clone();
         st.monsters = Default::default();
@@ -646,6 +652,26 @@ fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
         assert_eq!(m.montype, MonsterType::Npc, "{name}: an NPC, not a Guard");
         assert_eq!(m.genindex, 0, "{name}: in no stock room's band");
         assert_ne!(m.talktext.0, 0, "{name} answers ASK");
+    }
+    // killable, for modest treasure: a purse and one small chance at an item each
+    for (name, exp, silver, gold, item, pct) in [
+        ("Captain Janus", 700, 10, 5, 295, 1),
+        ("tired priest", 400, 3, 4, 223, 20),
+    ] {
+        let m = npc(&w, name);
+        assert_eq!(m.exp, exp, "{name}");
+        assert_eq!(
+            (m.cash.silver, m.cash.gold, m.cash.platinum),
+            (silver, gold, 0),
+            "{name}"
+        );
+        let carried: Vec<_> = m
+            .items
+            .iter()
+            .filter(|i| i.item.0 != 0)
+            .map(|i| (i.item.0, i.pct))
+            .collect();
+        assert_eq!(carried, [(item, pct)], "{name}");
     }
     for (who, tent, name, greet, ask, answer) in [
         (

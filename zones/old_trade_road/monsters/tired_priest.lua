@@ -13,8 +13,12 @@ return monsters.build_monster {
     desc = [[A priest in a bloodstained robe, his sleeves rolled to the elbow and dark circles
         under his eyes.]],
     gender = 'he', alignment = 'lawful good',
-    level = 10, exp = 10, maxhp = 140, hpregen = 10, energy = 1000,
+    -- a fight for a level 10 player, a little past the stock priest's, and as much experience
+    level = 10, exp = 400, maxhp = 140, hpregen = 10, energy = 1000,
     ac = 30, dr = 4, magicres = 90, bsdefense = 30,
+    -- a few coins, and now and then a minor healing potion (#223) from his satchel
+    cash = { silver = 3, gold = 4 },
+    items = { { item = 223, pct = 20 } },
     -- an NPC of genindex 0: no stock room's band reaches him; the medical tent spawns him
     montype = 'NPC', genindex = 0, followpct = 0,
     attacks = {

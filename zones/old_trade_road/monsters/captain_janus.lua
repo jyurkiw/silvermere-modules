@@ -13,8 +13,13 @@ return monsters.build_monster {
     desc = [[A lean, grey-eyed officer in a battered royal army breastplate, a longsword at his
         hip and ink on his fingers.]],
     gender = 'he', alignment = 'lawful good',
-    level = 10, exp = 10, maxhp = 180, hpregen = 8, energy = 1000,
+    -- a fight for a level 10 player, like the stock guard captain's, and as much experience
+    level = 10, exp = 700, maxhp = 180, hpregen = 8, energy = 1000,
     ac = 40, dr = 6, magicres = 80, bsdefense = 50,
+    -- a field officer's purse, and a small chance at the stock fine broadsword (#295), as the
+    -- guard captain has
+    cash = { silver = 10, gold = 5 },
+    items = { { item = 295, pct = 1 } },
     -- an NPC of genindex 0: no stock room's band reaches him; the command tent spawns him
     montype = 'NPC', genindex = 0, followpct = 0,
     attacks = {
