@@ -220,6 +220,7 @@ on as they are, and:
 | `adder_detail` | A sentence for the blueprint's description, after its base. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}`, or nil (see below). |
 | `on` | The room's own hooks, `{ tick = function(ctx) ... end, ... }`, or nil (see [A room's own hooks](#a-rooms-own-hooks-on)). |
+| `commands` | Commands only this room answers, such as JUMP EAST, or nil (see [A room's own commands](#a-rooms-own-commands-commands)). |
 
 Returns the name.
 
@@ -362,6 +363,65 @@ and prints each spawn.
 > `arrivemsg`, the same in every room. Once silvermere-lua has a `before_spawn` hook that can
 > set the line ([jyurkiw/silvermere-lua#79](https://github.com/jyurkiw/silvermere-lua/issues/79)),
 > `rooms.spawn_group` and `rooms.lair` will take an `arrive` field for it.
+
+### A room's own commands: `commands`
+
+A word that does something only in one room: JUMP off a bridge, CLIMB a tree, SWIM a river.
+Each way the command can be given takes the player somewhere, to one room or one of several
+by weight, with a line for them and for the rooms they leave and land in. Give `commands` in
+a room's spec (`rooms.room`, `rooms.side_room`, a path's `path_room_list`) or in
+`rooms.existing`'s fields:
+
+```lua
+path_room_list = {
+    [17] = {
+        id = 'western_bridge', ...,
+        commands = {
+            jump = {
+                usage = 'Jump which way? East or west, over the railing into the river.',
+                ways = {
+                    east = {
+                        to = { { map = 1, room = 2377, weight = 40 },
+                               { map = 1, room = 2378, weight = 60 } },
+                        you = 'You climb the east railing and leap into the Silver River!',
+                        room = '%s climbs the east railing and leaps into the river!',
+                        arrive = '%s plunges into the river from the bridge above!',
+                    },
+                    west = { ... },
+                },
+            },
+        },
+    },
+},
+```
+
+| Field | What it is |
+|---|---|
+| the key | The command word: `jump`. Letters, digits and `_`, starting with a letter. |
+| `ways` | The words that may follow it (required), each a way: `east`, `west`, `rope`, .... A way named after a direction also answers to its short name, so `jump e` works. |
+| `usage` | The line for the word alone or with a way it doesn't know, or nil. Without it, such a line goes on to the game's own commands. |
+| `min` | The fewest letters of the word a player may type, 1 to its length. The whole word when left out, so `j` doesn't take over other commands. |
+
+Each way:
+
+| Field | What it is |
+|---|---|
+| `to` | Where it leads (required): one room, or a list of them each with `weight` (1 when left out). A room is a name in the graph or `{ map = m, room = r }`. `{ { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } }` lands in 2377 40% of the time. |
+| `you` | The player's line (required). |
+| `room` | The line the others in the room see, `%s` the player's name, or nil. |
+| `arrive` | The line the room they land in sees, `%s` the player's name, or nil. |
+
+- **Only in its room:** each command is a script command (`sm.command`) that takes the line
+  only from a player standing in its room. Anywhere else, the line goes on to the next script
+  and then the game, so two rooms may each have their own JUMP.
+- **The move** is a teleport's (`sm.room.move`): the player sees the room they land in, and
+  their followers stay behind.
+- **Checked when called:** an unknown field, a way with no `you`, an empty `to`, a bad weight or
+  a `min` out of range stops the load at your line. A `to` naming a room the graph doesn't have
+  stops it at `define`.
+- **Testing it:** a command needs a server to type into, so mock_sm only prints its
+  registration. The road's tests (`zones/old_trade_road/tests/road.rs`) type JUMP and count the
+  landings.
 
 ### A room's own hooks: `on`
 

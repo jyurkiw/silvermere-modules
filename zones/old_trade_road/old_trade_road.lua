@@ -98,6 +98,29 @@ rb.path(road, {
                 always = { M.ROYAL_ARMY_ENGINEER },
                 monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
                 min = 3, max = 3, per_round = 3, regendelay = 5 },
+            -- JUMP EAST or JUMP WEST: over the railing into the Silver River, which carries the
+            -- jumper to one of two stretches of it, by weight
+            commands = {
+                jump = {
+                    usage = 'Jump which way? East or west, over the railing into the river.',
+                    ways = {
+                        east = {
+                            to = { { map = 1, room = 2377, weight = 40 },
+                                   { map = 1, room = 2378, weight = 60 } },
+                            you = 'You climb the east railing and leap into the Silver River!',
+                            room = '%s climbs the east railing and leaps into the river!',
+                            arrive = '%s plunges into the river from the bridge above!',
+                        },
+                        west = {
+                            to = { { map = 1, room = 2381, weight = 60 },
+                                   { map = 1, room = 2370, weight = 40 } },
+                            you = 'You climb the west railing and leap into the Silver River!',
+                            room = '%s climbs the west railing and leaps into the river!',
+                            arrive = '%s plunges into the river from the bridge above!',
+                        },
+                    },
+                },
+            },
         },
     },
     path_spawn_list = {

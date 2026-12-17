@@ -55,7 +55,8 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    `rooms.lair{ type = 'arena-spawn', monsters, min, max, per_round }`, never a hand-written
    `sm.room.on('tick')` loop. One room in the middle of a path that's unlike the rest (a bridge) is `path_room_list = { [n] = spec }`
    on the path; never key an addendum, spawn or handler to its number. One room off another is `rooms.side_room(g, from, dir, spec)`
-   (it refuses an exit already in use). A room's own hooks are `on = {...}` in its spec, or
+   (it refuses an exit already in use). A word only one room answers (JUMP, CLIMB) is `commands = { word = { usage, ways = { way = { to, you, room, arrive } } } }`
+   in its spec, with `to` a room or a weighted list; don't hand-write `sm.command` for it. A room's own hooks are `on = {...}` in its spec, or
    `path_handler_list = { [step] = {...} }` on a path. Check spawning with
    `lua54 tools/mock_sm/run.lua <file> [players] [rounds]`. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
