@@ -27,6 +27,8 @@ pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
 pub const SOLDIER: &str = include_str!("../monsters/royal_army_soldier.lua");
 pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
 pub const ENGINEER: &str = include_str!("../monsters/royal_army_engineer.lua");
+pub const WITCHUNTER: &str = include_str!("../monsters/royal_army_witchunter.lua");
+pub const CICADA: &str = include_str!("../monsters/carniverous_giant_cicada.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -102,6 +104,14 @@ fn world() -> World {
             src.push((
                 "packs/old_trade_road/monsters/royal_army_engineer.lua".into(),
                 ENGINEER.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/royal_army_witchunter.lua".into(),
+                WITCHUNTER.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/carniverous_giant_cicada.lua".into(),
+                CICADA.into(),
             ));
             src
         },
@@ -301,9 +311,9 @@ fn the_orc_hole_is_at_the_end_of_the_road() {
     lua::stop();
 }
 
-/// The Western Bridge's three rooms, south to north: walking on north from trade_road_11.
+/// The Western Bridge's three rooms, south to north: walking on north from trade_road_13.
 fn bridge_rooms(w: &World) -> [RoomKey; 3] {
-    let mut at = RoomKey::new(18, 11);
+    let mut at = RoomKey::new(18, 13);
     [(); 3].map(|_| {
         at = RoomKey::new(18, w.room(at).unwrap().exits[NORTH as usize].target.0);
         at
@@ -325,9 +335,9 @@ fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
         );
         assert_eq!(bridge.mongroup, 1, "a Wanderer room, as it says");
     }
-    // the road runs into it at 11, across it, and on out at 15, both ways
+    // the road runs into it at 13, across it, and on out at 17, both ways
     let room = |k: RoomKey| w.room(k).unwrap();
-    assert_eq!(room(south).exits[SOUTH as usize].target, RoomId(11));
+    assert_eq!(room(south).exits[SOUTH as usize].target, RoomId(13));
     assert_eq!(
         room(middle).exits[SOUTH as usize].target,
         RoomId(south.room.0)
@@ -336,10 +346,10 @@ fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
         room(north).exits[SOUTH as usize].target,
         RoomId(middle.room.0)
     );
-    let road_15 = RoomKey::new(18, room(north).exits[NORTH as usize].target.0);
-    assert_eq!(room(road_15).name, "The Old Trade Road");
+    let road_17 = RoomKey::new(18, room(north).exits[NORTH as usize].target.0);
+    assert_eq!(room(road_17).name, "The Old Trade Road");
     assert_eq!(
-        room(road_15).exits[SOUTH as usize].target,
+        room(road_17).exits[SOUTH as usize].target,
         RoomId(north.room.0),
         "and back"
     );
@@ -394,6 +404,7 @@ fn the_royal_army_guards_the_bridge() {
     let kinds = [
         guard(&w, "royal army soldier").number,
         guard(&w, "royal army archer").number,
+        guard(&w, "royal army witchunter").number,
     ];
     let squad: Vec<_> = w.room_state[&key]
         .monsters
@@ -412,7 +423,7 @@ fn the_royal_army_guards_the_bridge() {
             .iter()
             .filter(|k| **k != engineer)
             .all(|k| kinds.contains(k)),
-        "the rest soldiers and archers: {squad:?}"
+        "the rest soldiers, archers and witchunters: {squad:?}"
     );
     lua::stop();
 }

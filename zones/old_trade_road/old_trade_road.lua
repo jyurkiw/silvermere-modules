@@ -135,7 +135,7 @@ rb.path(road, {
     -- every room is a Wanderer room; two of them are lairs: the wild dogs by the dead cow,
     -- and the goblin in the bushes
     spawn = rb.spawn_group{ group = 'Wanderer' },
-    -- rooms 12 to 14 are the Western Bridge, rooms of their own in the middle of the road:
+    -- rooms 14 to 16 are the Western Bridge, rooms of their own in the middle of the road:
     -- they take nothing of the road's (name, description, spawning), only what they give here
     path_room_list = {
         [14] = bridge_room('western_bridge_south',
