@@ -4,6 +4,8 @@ Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the M
 
 **Documentation and tutorials:** <https://jyurkiw.github.io/silvermere-modules/> (built from `book/`). They cover the packs, the Lua environment, every hook, how packs are tested, and how each pack here was built.
 
+What's built and what's planned: [ROADMAP.md](ROADMAP.md).
+
 ## Layout
 
 Every pack lives in one of nine folders, by what it's mainly *for*:
