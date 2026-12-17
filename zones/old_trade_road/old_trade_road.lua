@@ -20,6 +20,8 @@ M.GATE = { map = 1, room = 47 }
 
 -- the road's monsters, a file each under monsters/; each answers its monster's number
 M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
+M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
 
 -- the road's rooms as a graph: the gate and the road are added to it, then defined
 local road = rb.graph()
@@ -88,7 +90,11 @@ rb.path(road, {
             desc = [[This sturdy wooden bridge has seen better days, but a squad of royal army
               soldiers stand guard as a royal engineer studies the bridge, taking stock of what
               repairs are necessary.]],
-            spawn = rb.spawn_group{ group = 'Wanderer' },
+            -- a squad of three soldiers and archers while a player is on the bridge; a kill
+            -- holds the next spawn back 5 minutes, so a squad cut down stays down a while
+            spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+                monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
+                min = 3, max = 3, per_round = 3, regendelay = 5 },
         },
     },
     path_spawn_list = {

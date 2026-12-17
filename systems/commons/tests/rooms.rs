@@ -482,6 +482,39 @@ fn an_arena_spawn_lair_fills_to_one_a_player_on_its_ticks() {
 }
 
 #[test]
+fn an_arena_spawn_lairs_regendelay_is_the_rooms_and_holds_its_spawns() {
+    let arena = "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2 }";
+    let mut w = try_world(&ROAD.replace(
+        arena,
+        "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2, regendelay = 5 }",
+    ))
+    .expect("the pack loads");
+    assert_eq!(room(&w, "NOOK").regendelay, 5, "the room's own delay");
+    let key = RoomKey::new(global("MAP_N") as u32, id("NOOK"));
+    // a kill at minute 100: the room waits its 5 minutes before it spawns again
+    (w.boot_minute, w.minute) = (0, 102);
+    w.room_state.get_mut(&key).unwrap().lastkill = 100;
+    let who = druid(&mut w, "Ayla", 5);
+    assert!(walk(&mut w, who, UP));
+    assert!(walk(&mut w, who, NORTH));
+    let wild = |w: &World| {
+        w.room_state[&key]
+            .monsters
+            .iter()
+            .filter(|m| m.0 != 0)
+            .count()
+    };
+    for _ in 0..3 {
+        rooms::tick(&mut w);
+    }
+    assert_eq!(wild(&w), 0, "held back by the delay");
+    w.minute = 106;
+    rooms::tick(&mut w);
+    assert_eq!(wild(&w), 1, "and spawns once it's waited out");
+    lua::stop();
+}
+
+#[test]
 fn a_rooms_own_hooks_come_from_its_spec_or_its_paths_handler_list() {
     let mut w = world();
     let who = druid(&mut w, "Ayla", 5);
@@ -543,6 +576,14 @@ fn lair_types_and_handlers_are_checked() {
         (
             "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, max = 16 }",
             "arena-spawn: max is at most 15: not 16",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2, regendelay = 0 }",
+            "arena-spawn: regendelay is a whole number of minutes, 1 or more: not 0",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2, regendelay = 5, delay = false }",
+            "arena-spawn: regendelay waits after a kill, so it needs delay",
         ),
     ] {
         let err = refused(&ROAD.replace(arena, bad));

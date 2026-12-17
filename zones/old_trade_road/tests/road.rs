@@ -9,20 +9,22 @@ use crate::combat_flow::world as combat_world;
 
 use std::sync::Arc;
 
-use silvermere_engine::lua::{self, ScriptSetup};
-use silvermere_engine::movement::move_user::move_user;
+use silvermere_engine::lua::{self, ScriptSetup, rooms};
+use silvermere_engine::movement::move_user::{move_user, set_user_location};
 use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{ExitType, MessageLevel, RoomType};
+use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType};
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Exit;
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
 pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
+pub const SOLDIER: &str = include_str!("../monsters/royal_army_soldier.lua");
+pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
@@ -83,6 +85,14 @@ fn world() -> World {
             src.push((
                 "packs/old_trade_road/monsters/goblin_tribesman.lua".into(),
                 GOBLIN.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/royal_army_soldier.lua".into(),
+                SOLDIER.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/royal_army_archer.lua".into(),
+                ARCHER.into(),
             ));
             src
         },
@@ -301,5 +311,61 @@ fn the_western_bridge_is_a_room_of_its_own_in_the_middle_of_the_road() {
     assert_eq!(next.name, "The Old Trade Road");
     assert_eq!(next.exits[SOUTH as usize].target, bridge_room, "and back");
     assert_eq!(bridge.mongroup, 1, "a Wanderer room, as it says");
+    // the royal army squad: three, a kill holding the next back 5 minutes
+    assert_eq!(
+        (
+            bridge.minlevel,
+            bridge.maxlevel,
+            bridge.maxmonsters,
+            bridge.regendelay
+        ),
+        (0, 0, 3, 5)
+    );
+    lua::stop();
+}
+
+#[test]
+fn the_royal_army_guards_the_bridge() {
+    let mut w = world();
+    let guard = |w: &World, name: &str| {
+        w.monsters
+            .values()
+            .find(|m| m.name == name)
+            .unwrap_or_else(|| panic!("{name} is defined"))
+            .clone()
+    };
+    for name in ["royal army soldier", "royal army archer"] {
+        let m = guard(&w, name);
+        assert_eq!(m.montype, MonsterType::Guard, "{name}: a stock Guard");
+        assert_eq!(m.alignment, Alignment::LawfulGood, "{name}");
+        assert_eq!(m.genindex, 0, "{name}: in no stock Guard room's band");
+        assert_eq!(
+            (m.maxhp, m.ac, m.dr, m.exp),
+            (46, 15, 1, 35),
+            "{name}: an orc sentry's"
+        );
+    }
+    // the archer's lines are a bow's
+    let archer = guard(&w, "royal army archer");
+    let hit = &w.messages[&archer.attacks[0].hitmsg];
+    assert_eq!(hit.msgs[0], "%s fires an arrow into you for %d damage!");
+    // a player on the bridge: the squad of three comes on the next round
+    let bridge = w.room(RoomKey::new(18, 16)).unwrap().exits[NORTH as usize].target;
+    let key = RoomKey::new(18, bridge.0);
+    let ayla = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    set_user_location(&mut w, ayla, key, true);
+    rooms::tick(&mut w);
+    let kinds = [
+        guard(&w, "royal army soldier").number,
+        guard(&w, "royal army archer").number,
+    ];
+    let squad: Vec<_> = w.room_state[&key]
+        .monsters
+        .iter()
+        .filter(|m| m.0 != 0)
+        .map(|m| w.active_monsters.peek(*m).unwrap().knownnum)
+        .collect();
+    assert_eq!(squad.len(), 3, "{squad:?}");
+    assert!(squad.iter().all(|k| kinds.contains(k)), "{squad:?}");
     lua::stop();
 }
