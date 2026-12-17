@@ -11,6 +11,7 @@ use silvermere_types::enums::RoomType;
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Room;
 
+use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::rooms;
 use silvermere_engine::movement::move_user::move_user;
 
@@ -511,6 +512,89 @@ fn an_arena_spawn_lairs_regendelay_is_the_rooms_and_holds_its_spawns() {
     w.minute = 106;
     rooms::tick(&mut w);
     assert_eq!(wild(&w), 1, "and spawns once it's waited out");
+    lua::stop();
+}
+
+#[test]
+fn a_rooms_commands_are_checked() {
+    let nook = "id = 'nook', name = 'A Nook',";
+    let ok = "ways = { east = { to = { map = 1, room = 1 }, you = 'You go.' } }";
+    for (commands, says) in [
+        ("commands = 'jump'", "room nook: commands is a table"),
+        ("commands = { ['2up'] = { ", "2up is not a command word"),
+        ("commands = { jump = {} }", "commands.jump needs ways"),
+        (
+            "commands = { jump = { WAYS, sound = 'x' } }",
+            "commands.jump.sound is not a field of a command (ways, usage, min)",
+        ),
+        (
+            "commands = { jump = { WAYS, min = 5 } }",
+            "commands.jump.min is a whole number from 1 to 4",
+        ),
+        (
+            "commands = { jump = { ways = { east = { to = { map = 1, room = 1 } } } } }",
+            "commands.jump.ways.east.you is the player's line",
+        ),
+        (
+            "commands = { jump = { ways = { east = { to = {}, you = 'x' } } } }",
+            "commands.jump.ways.east.to is a room, or a list of rooms with weights",
+        ),
+        (
+            "commands = { jump = { ways = { east = { to = { { map = 1, room = 1, weight = 0 } }, you = 'x' } } } }",
+            "commands.jump.ways.east.to[1]: weight is a whole number, 1 or more",
+        ),
+        (
+            "commands = { jump = { ways = { east = { to = { map = 1, room = 1 }, you = 'x', smell = 'y' } } } }",
+            "commands.jump.ways.east.smell is not a field of a way (to, you, room, arrive)",
+        ),
+    ] {
+        let commands = commands.replace("WAYS", ok);
+        // a table cut short above is closed here, so only the checked mistake is wrong
+        let commands = if commands.ends_with("{ ") {
+            format!("{commands}{ok} }} }}")
+        } else {
+            commands
+        };
+        let err = refused(&ROAD.replace(nook, &format!("{nook} {commands},")));
+        assert!(err.contains(says), "{commands}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    let err = refused(&ROAD.replace(
+        nook,
+        &format!("{nook} commands = {{ jump = {{ ways = {{ east = {{ to = 'nowhere', you = 'x' }} }} }} }},"),
+    ));
+    assert!(
+        err.contains("room nook: a command leads to nowhere, which is not in the graph"),
+        "{err}"
+    );
+}
+
+#[test]
+fn a_command_takes_the_player_to_a_room_of_the_graph_by_name() {
+    let nook = "id = 'nook', name = 'A Nook',";
+    let mut w = try_world(&ROAD.replace(
+        nook,
+        &format!(
+            "{nook} commands = {{ squeeze = {{ usage = 'Squeeze where?', ways = {{ down = {{ to = 'loft_1', you = 'You squeeze down.', room = '%s squeezes away.' }} }} }} }},"
+        ),
+    ))
+    .expect("the pack loads");
+    let who = druid(&mut w, "Ayla", 5);
+    assert!(walk(&mut w, who, UP));
+    assert!(walk(&mut w, who, NORTH));
+    let nook_key = w.session(who).unwrap().room_key().unwrap();
+    execute_input(&mut w, who, "squeeze", false);
+    assert_eq!(
+        w.session(who).unwrap().room_key().unwrap(),
+        nook_key,
+        "no way given"
+    );
+    execute_input(&mut w, who, "squeeze d", false);
+    assert_eq!(
+        w.session(who).unwrap().room_key().unwrap(),
+        RoomKey::new(global("MAP_N") as u32, id("LOFT_1")),
+        "the short name of a direction way works too"
+    );
     lua::stop();
 }
 

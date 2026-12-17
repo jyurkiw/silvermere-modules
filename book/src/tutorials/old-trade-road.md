@@ -389,6 +389,62 @@ rb.path(road, {
 - **The other way:** add the bridge with `rb.room`, end a first path in it with `to`, and start
   a second from it with `origin` and `path_id_start = 18`, so the road's numbers carry on.
 
+**JUMP into the river.** The bridge has a command of its own: JUMP EAST or JUMP WEST, over the
+railing into the Silver River, which carries the jumper to one of two stretches of it. Written
+out by hand, it's a script command that only takes the line on the bridge:
+
+```lua
+local BRIDGE = sm.id.room('western_bridge', M.MAP)
+sm.command{ word = 'jump', min = 4, run = function(p, words)
+  if p.map ~= M.MAP or p.room ~= BRIDGE then return false end  -- not here: not ours
+  local way = (words[1] or ''):lower()
+  local to
+  if way == 'east' or way == 'e' then
+    to = math.random(100) <= 40 and 2377 or 2378
+  elseif way == 'west' or way == 'w' then
+    to = math.random(100) <= 60 and 2381 or 2370
+  else
+    p:tell('Jump which way? East or west, over the railing into the river.')
+    return
+  end
+  p:tell('You climb the railing and leap into the Silver River!')
+  p:say_room(p.name .. ' climbs the railing and leaps into the river!')
+  sm.room.move(1, to, p)
+end }
+```
+
+- **`return false`** hands the line on: anywhere but the bridge, JUMP is the game's own (or
+  another room's).
+- **`sm.room.move`** moves the player as a teleport does, and shows them the room.
+
+**The same with commons.** The bridge's spec takes `commands`, keyed by the word, with each
+way's rooms and weights:
+
+```lua
+commands = {
+    jump = {
+        usage = 'Jump which way? East or west, over the railing into the river.',
+        ways = {
+            east = {
+                to = { { map = 1, room = 2377, weight = 40 },
+                       { map = 1, room = 2378, weight = 60 } },
+                you = 'You climb the east railing and leap into the Silver River!',
+                room = '%s climbs the east railing and leaps into the river!',
+                arrive = '%s plunges into the river from the bridge above!',
+            },
+            west = { to = { { map = 1, room = 2381, weight = 60 },
+                            { map = 1, room = 2370, weight = 40 } }, ... },
+        },
+    },
+},
+```
+
+- **`ways`** are the words after JUMP. `east` and `west` also answer to `e` and `w`.
+- **`to`** is one room or a weighted list. A room may also be a name in the graph.
+- **`room` and `arrive`** are the lines the bridge and the river see.
+- **`define` registers it** with the bridge's number, so the check for "on the bridge" is
+  written for you.
+
 ### A room off the road that spawns like an arena: the orc hole
 
 At the end of the road, northwest of `trade_road_33`, a sinkhole leads down to an orc hole. It isn't a stock lair: it fills

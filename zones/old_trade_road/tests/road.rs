@@ -9,6 +9,7 @@ use crate::combat_flow::world as combat_world;
 
 use std::sync::Arc;
 
+use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, ScriptSetup, rooms};
 use silvermere_engine::movement::move_user::{move_user, set_user_location};
 use silvermere_engine::world::blank;
@@ -28,6 +29,8 @@ pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
 pub const ENGINEER: &str = include_str!("../monsters/royal_army_engineer.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
+/// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
+const RIVER: [u32; 4] = [2377, 2378, 2381, 2370];
 const ROAD: RoomKey = RoomKey::new(18, 1);
 const WEST: i16 = 3;
 const EAST: i16 = 2;
@@ -59,7 +62,8 @@ fn world() -> World {
     gate.exits[1] = exit(48);
     gate.exits[2] = exit(449);
     w.rooms.insert(GATE, gate);
-    for n in [46, 48, 449] {
+    // the gate's neighbours, and the Silver River below the bridge (JUMP's landings)
+    for n in [46, 48, 449].into_iter().chain(RIVER) {
         w.rooms
             .insert(RoomKey::new(1, n), blank::clear_room(RoomKey::new(1, n)));
     }
@@ -68,7 +72,7 @@ fn world() -> World {
     let mut dog = w.monsters.values().next().unwrap().clone();
     dog.number = silvermere_types::ids::MonsterNo(50);
     w.monsters.insert(dog.number, dog);
-    for n in [47, 46, 48, 449] {
+    for n in [47, 46, 48, 449].into_iter().chain(RIVER) {
         let mut st = state.clone();
         st.monsters = Default::default();
         st.nummonsters = 0;
@@ -390,5 +394,81 @@ fn the_royal_army_guards_the_bridge() {
             .all(|k| kinds.contains(k)),
         "the rest soldiers and archers: {squad:?}"
     );
+    lua::stop();
+}
+
+/// A player standing on the Western Bridge, and the bridge's key.
+fn on_the_bridge(w: &mut World, name: &str) -> (SessionId, RoomKey) {
+    let bridge = w.room(RoomKey::new(18, 16)).unwrap().exits[NORTH as usize].target;
+    let key = RoomKey::new(18, bridge.0);
+    let id = enter(w, name, GATE.room.0, MessageLevel::Low);
+    set_user_location(w, id, key, true);
+    lines(w, id);
+    (id, key)
+}
+
+#[test]
+fn jump_east_or_west_lands_in_the_silver_river_by_weight() {
+    let mut w = world();
+    let mut landed = std::collections::BTreeMap::<u32, u32>::new();
+    let (id, bridge) = on_the_bridge(&mut w, "Ayla");
+    for i in 0..200 {
+        set_user_location(&mut w, id, bridge, true);
+        lines(&mut w, id);
+        let way = if i % 2 == 0 { "jump east" } else { "jump w" };
+        execute_input(&mut w, id, way, false);
+        let seen = lines(&mut w, id).join(" ");
+        assert!(seen.contains("leap into the Silver River"), "{way}: {seen}");
+        let at = at(&w, id);
+        assert_eq!(at.map.0, 1, "{way}: into the river on map 1");
+        let east = [2377, 2378].contains(&at.room.0);
+        let west = [2381, 2370].contains(&at.room.0);
+        assert!(if i % 2 == 0 { east } else { west }, "{way}: {at:?}");
+        *landed.entry(at.room.0).or_default() += 1;
+    }
+    // 100 jumps each way: every landing is reached, the heavier one more often
+    for room in RIVER {
+        assert!(landed.get(&room).copied().unwrap_or(0) > 15, "{landed:?}");
+    }
+    assert!(landed[&2378] > landed[&2377], "east: 60 to 40 {landed:?}");
+    assert!(landed[&2381] > landed[&2370], "west: 60 to 40 {landed:?}");
+    lua::stop();
+}
+
+#[test]
+fn jump_only_works_on_the_bridge() {
+    let mut w = world();
+    let (id, bridge) = on_the_bridge(&mut w, "Ayla");
+    // no way given: the command says which ways there are, and nobody moves
+    execute_input(&mut w, id, "jump", false);
+    let seen = lines(&mut w, id).join(" ");
+    assert!(seen.contains("Jump which way? East or west"), "{seen}");
+    assert_eq!(at(&w, id), bridge);
+    execute_input(&mut w, id, "jump north", false);
+    assert!(lines(&mut w, id).join(" ").contains("Jump which way?"));
+    assert_eq!(at(&w, id), bridge);
+    // off the bridge, the line isn't the bridge's: the player stays where they are
+    let other = enter(&mut w, "Bryn", GATE.room.0, MessageLevel::Low);
+    lines(&mut w, other);
+    execute_input(&mut w, other, "jump east", false);
+    let seen = lines(&mut w, other).join(" ");
+    assert!(!seen.contains("Silver River"), "{seen}");
+    assert_eq!(at(&w, other), GATE);
+    lua::stop();
+}
+
+#[test]
+fn the_bridge_sees_a_jump_and_the_river_a_landing() {
+    let mut w = world();
+    let (jumper, bridge) = on_the_bridge(&mut w, "Ayla");
+    let (watcher, _) = on_the_bridge(&mut w, "Bryn");
+    lines(&mut w, jumper);
+    execute_input(&mut w, jumper, "jump west", false);
+    let seen = lines(&mut w, watcher).join(" ");
+    assert!(
+        seen.contains("Ayla climbs the west railing and leaps into the river!"),
+        "{seen}"
+    );
+    assert_ne!(at(&w, jumper), bridge);
     lua::stop();
 }

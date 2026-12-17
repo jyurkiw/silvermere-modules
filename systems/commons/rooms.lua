@@ -28,6 +28,11 @@
 --   -- either one as `spawn` on a room, on rooms.existing, on rooms.side_room, or on a path
 --   -- (and by step, in its path_spawn_list)
 --
+--   -- a room's own commands, in its spec: JUMP EAST to one of two rooms, by weight
+--   commands = { jump = { usage = 'Jump which way?', ways = { east = {
+--     to = { { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } },
+--     you = 'You leap!', room = '%s leaps!', arrive = '%s splashes down!' } } } }
+--
 --   rooms.build_room_desc(opts)          -- one room's description, with its exits sentence
 --   rooms.room_blueprint_factory(base)   -- a fresh opts table for build_room_desc
 --
@@ -61,6 +66,7 @@ local DIRS = { M.N, M.NE, M.E, M.SE, M.S, M.SW, M.W, M.NW, M.U, M.D }
 -- The fields of a room spec the graph keeps itself; any other goes to sm.define.room.
 local SPEC_FIELDS = {
   id = true, exits = true, room_blueprint = true, adder_detail = true, spawn = true,
+  commands = true,
 }
 
 -- The room fields a spawn group or lair sets, which a room giving `spawn` can't also give.
@@ -281,6 +287,128 @@ local function check_on(fn, key, on)
   end
 end
 
+-- The short names of the directions, for a command's ways named after them ('jump e').
+local SHORT_DIRS = { north = 'n', south = 's', east = 'e', west = 'w', northeast = 'ne',
+  northwest = 'nw', southeast = 'se', southwest = 'sw', up = 'u', down = 'd' }
+
+-- Checks `commands`, a room's own commands, and returns them checked:
+--   { word = { usage = '...', min = n, ways = { way = { to, you, room, arrive } } } }
+-- `to` is a room (a name in the graph, or { map = m, room = r }) or a list of them, each
+-- with `weight` (1); `you` the player's line; `room` and `arrive` the lines the room left and
+-- the room arrived in see, `%s` the player's name.
+local function check_commands(fn, key, commands)
+  if commands == nil then return nil end
+  local function bad(what) fail(fn, ('room %s: %s'):format(key, what)) end
+  if type(commands) ~= 'table' then bad('commands is a table, { word = { ways = { ... } } }') end
+  local out = {}
+  for word, c in pairs(commands) do
+    if type(word) ~= 'string' or not word:match('^%a[%w_]*$') then
+      bad(('commands: %s is not a command word (letters, digits and _)'):format(tostring(word)))
+    end
+    local at = 'commands.' .. word
+    if type(c) ~= 'table' or type(c.ways) ~= 'table' or next(c.ways) == nil then
+      bad(at .. ' needs ways = { way = { to = ..., you = ... } }')
+    end
+    for k in pairs(c) do
+      if k ~= 'ways' and k ~= 'usage' and k ~= 'min' then
+        bad(('%s.%s is not a field of a command (ways, usage, min)'):format(at, tostring(k)))
+      end
+    end
+    if c.usage ~= nil and type(c.usage) ~= 'string' then bad(at .. '.usage is a line') end
+    local min = c.min or #word
+    if math.type(min) ~= 'integer' or min < 1 or min > #word then
+      bad(('%s.min is a whole number from 1 to %d'):format(at, #word))
+    end
+    local ways = {}
+    for way, w in pairs(c.ways) do
+      local wat = ('%s.ways.%s'):format(at, tostring(way))
+      if type(way) ~= 'string' or not way:match('^%a[%w_]*$') then
+        bad(wat .. ' is not a word')
+      end
+      if type(w) ~= 'table' then bad(wat .. ' is { to = ..., you = ... }') end
+      for k in pairs(w) do
+        if k ~= 'to' and k ~= 'you' and k ~= 'room' and k ~= 'arrive' then
+          bad(('%s.%s is not a field of a way (to, you, room, arrive)'):format(wat, tostring(k)))
+        end
+      end
+      if type(w.you) ~= 'string' then bad(wat .. ".you is the player's line") end
+      for _, k in ipairs({ 'room', 'arrive' }) do
+        if w[k] ~= nil and type(w[k]) ~= 'string' then bad(('%s.%s is a line'):format(wat, k)) end
+      end
+      -- one room, or a list by weight
+      local list = w.to
+      if type(list) == 'string' or (type(list) == 'table' and list.map ~= nil) then
+        list = { list }
+      end
+      if type(list) ~= 'table' or #list == 0 then
+        bad(wat .. '.to is a room, or a list of rooms with weights')
+      end
+      local to = {}
+      for i, dest in ipairs(list) do
+        local weight = type(dest) == 'table' and dest.weight or 1
+        if math.type(weight) ~= 'integer' or weight < 1 then
+          bad(('%s.to[%d]: weight is a whole number, 1 or more'):format(wat, i))
+        end
+        if type(dest) == 'table' then
+          if math.type(dest.map) ~= 'integer' or math.type(dest.room) ~= 'integer' then
+            bad(('%s.to[%d] is a room: its name, or { map = m, room = r }'):format(wat, i))
+          end
+          to[i] = { map = dest.map, room = dest.room, weight = weight }
+        elseif type(dest) == 'string' and dest ~= '' then
+          to[i] = { name = dest, weight = weight }
+        else
+          bad(('%s.to[%d] is a room: its name, or { map = m, room = r }'):format(wat, i))
+        end
+      end
+      ways[way:lower()] = { to = to, you = w.you, room = w.room, arrive = w.arrive }
+    end
+    out[word:lower()] = { usage = c.usage, min = min, ways = ways }
+  end
+  return out
+end
+
+-- Registers a room's commands, once its number is known: each is a script command that takes
+-- the line only in that room. `where(name)` gives a graph room's { map, room }.
+local function register_commands(map, number, commands, where)
+  for word, c in pairs(commands) do
+    -- the ways by every word they answer to: their own, and a direction's short name
+    local by = {}
+    for way, w in pairs(c.ways) do
+      local to, total = {}, 0
+      for i, dest in ipairs(w.to) do
+        local at = dest.name and where(dest.name) or dest
+        to[i] = { map = at.map, room = at.room, weight = dest.weight }
+        total = total + dest.weight
+      end
+      local entry = { to = to, total = total, you = w.you, room = w.room, arrive = w.arrive }
+      by[way] = entry
+      if SHORT_DIRS[way] then by[SHORT_DIRS[way]] = entry end
+    end
+    sm.command {
+      word = word, min = c.min,
+      run = function(p, words)
+        if p.map ~= map or p.room ~= number then return false end
+        local w = by[(words[1] or ''):lower()]
+        if w == nil then
+          if c.usage then p:tell(c.usage) return end
+          return false
+        end
+        local r = math.random(w.total)
+        local dest = w.to[#w.to]
+        for _, d in ipairs(w.to) do
+          r = r - d.weight
+          if r <= 0 then dest = d break end
+        end
+        p:tell(w.you)
+        if w.room then p:say_room(w.room:format(p.name)) end
+        if sm.room.move(dest.map, dest.room, p) and w.arrive then
+          sm.room.tell(dest.map, dest.room, w.arrive:format(p.name), nil, { except = p })
+        end
+      end,
+    }
+  end
+end
+
 -- Adds a spawn group's room fields to `def`, a room's sm.define.room fields.
 local function add_spawn(def, spawn)
   if spawn == nil then return end
@@ -340,13 +468,13 @@ M.existing = public(function(g, key, ref, fields)
     if k == 'id' or k == 'change' or k == 'exits' or k == 'map' then
       fail('existing', ('room %s: fields can\'t give `%s`'):format(key, k))
     end
-    if k ~= 'spawn' then copy[k] = v end
+    if k ~= 'spawn' and k ~= 'commands' then copy[k] = v end
   end
   local spawn = fields and fields.spawn
   check_spawn('existing', key, spawn, copy)
   check_on('existing', key, copy.on)
   g.rooms[key] = { id = key, existing = ref, fields = copy, exits = {}, exit_order = {},
-    spawn = spawn }
+    spawn = spawn, commands = check_commands('existing', key, fields and fields.commands) }
   g.order[#g.order + 1] = key
   return key
 end)
@@ -368,6 +496,7 @@ local function add_room(fn, g, spec)
   g.rooms[id] = {
     id = id, fields = fields, exits = {}, exit_order = {},
     room_blueprint = spec.room_blueprint, adder_detail = spec.adder_detail, spawn = spec.spawn,
+    commands = check_commands(fn, id, spec.commands),
   }
   g.order[#g.order + 1] = id
   if spec.exits ~= nil then
@@ -590,8 +719,21 @@ M.define = public(function(g, opts)
       end
     end
     sm.define.room(def)
+    if number == nil and ((r.spawn and r.spawn.arena) or r.commands) then
+      map, number = def.map, sm.id.room(def.id, def.map)
+    end
+    if r.commands then
+      register_commands(map, number, r.commands, function(name)
+        local node = g.rooms[name]
+        if node == nil then
+          fail('define', ('room %s: a command leads to %s, which is not in the graph'):format(id, name))
+        end
+        if node.existing then return node.existing end
+        local m = node.fields.map or opts.map
+        return { map = m, room = sm.id.room(qualify(pack, name), m) }
+      end)
+    end
     if r.spawn and r.spawn.arena then
-      if number == nil then map, number = def.map, sm.id.room(def.id, def.map) end
       local a = r.spawn.arena
       spawns.room { map = map, room = number, monsters = a.monsters, max = a.max,
         per_player = true, min = a.min, per_round = a.per_round, chance = a.chance,
