@@ -339,9 +339,26 @@ local function check_commands(fn, key, commands)
           bad(('%s.%s is not a field of a way (to, you, room, arrive)'):format(wat, tostring(k)))
         end
       end
-      if type(w.you) ~= 'string' then bad(wat .. ".you is the player's line") end
+      -- the player's line, or lines: a list is told a line at a time
+      local you = w.you
+      if type(you) == 'table' then
+        if #you == 0 then bad(wat .. ".you is the player's line, or a list of lines") end
+        for i, l in pairs(you) do
+          if math.type(i) ~= 'integer' or type(l) ~= 'string' then
+            bad(wat .. ".you is the player's line, or a list of lines")
+          end
+        end
+      elseif type(you) ~= 'string' then
+        bad(wat .. ".you is the player's line, or a list of lines")
+      end
       for _, k in ipairs({ 'room', 'arrive' }) do
         if w[k] ~= nil and type(w[k]) ~= 'string' then bad(('%s.%s is a line'):format(wat, k)) end
+      end
+      -- a way with no `to` only tells: READ MAP, LOOK UNDER BED
+      if w.to == nil then
+        if w.arrive ~= nil then bad(wat .. ".arrive is the room reached's line: give `to`") end
+        ways[way:lower()] = { you = w.you, room = w.room }
+        goto next_way
       end
       -- one room, or a list by weight
       local list = w.to
@@ -369,6 +386,7 @@ local function check_commands(fn, key, commands)
         end
       end
       ways[way:lower()] = { to = to, you = w.you, room = w.room, arrive = w.arrive }
+      ::next_way::
     end
     out[word:lower()] = { usage = c.usage, min = min, ways = ways }
   end
@@ -377,13 +395,23 @@ end
 
 -- Registers a room's commands, once its number is known: each is a script command that takes
 -- the line only in that room. `where(name)` gives a graph room's { map, room }.
+-- A way's `you`: one line, or a list told a line at a time.
+local function tell_lines(p, you)
+  if type(you) == 'table' then
+    for _, l in ipairs(you) do p:tell(l) end
+  else
+    p:tell(you)
+  end
+end
+
 local function register_commands(map, number, commands, where)
   for word, c in pairs(commands) do
     -- the ways by every word they answer to: their own, and a direction's short name
     local by = {}
     for way, w in pairs(c.ways) do
-      local to, total = {}, 0
-      for i, dest in ipairs(w.to) do
+      local to, total = nil, 0
+      for i, dest in ipairs(w.to or {}) do
+        to = to or {}
         local at = dest.name and where(dest.name) or dest
         to[i] = { map = at.map, room = at.room, weight = dest.weight }
         total = total + dest.weight
@@ -401,13 +429,19 @@ local function register_commands(map, number, commands, where)
           if c.usage then p:tell(c.usage) return end
           return false
         end
+        if w.to == nil then
+          -- only told: nobody moves
+          tell_lines(p, w.you)
+          if w.room then p:say_room(w.room:format(p.name)) end
+          return
+        end
         local r = math.random(w.total)
         local dest = w.to[#w.to]
         for _, d in ipairs(w.to) do
           r = r - d.weight
           if r <= 0 then dest = d break end
         end
-        p:tell(w.you)
+        tell_lines(p, w.you)
         if w.room then p:say_room(w.room:format(p.name)) end
         if sm.room.move(dest.map, dest.room, p) and w.arrive then
           sm.room.tell(dest.map, dest.room, w.arrive:format(p.name), nil, { except = p })

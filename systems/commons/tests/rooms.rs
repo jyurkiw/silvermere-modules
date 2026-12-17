@@ -533,7 +533,7 @@ fn a_rooms_commands_are_checked() {
         ),
         (
             "commands = { jump = { ways = { east = { to = { map = 1, room = 1 } } } } }",
-            "commands.jump.ways.east.you is the player's line",
+            "commands.jump.ways.east.you is the player's line, or a list of lines",
         ),
         (
             "commands = { jump = { ways = { east = { to = {}, you = 'x' } } } }",
@@ -542,6 +542,14 @@ fn a_rooms_commands_are_checked() {
         (
             "commands = { jump = { ways = { east = { to = { { map = 1, room = 1, weight = 0 } }, you = 'x' } } } }",
             "commands.jump.ways.east.to[1]: weight is a whole number, 1 or more",
+        ),
+        (
+            "commands = { peer = { ways = { crack = { you = 'x', arrive = 'y' } } } }",
+            "commands.peer.ways.crack.arrive is the room reached's line: give `to`",
+        ),
+        (
+            "commands = { peer = { ways = { crack = { you = {} } } } }",
+            "commands.peer.ways.crack.you is the player's line, or a list of lines",
         ),
         (
             "commands = { jump = { ways = { east = { to = { map = 1, room = 1 }, you = 'x', smell = 'y' } } } }",
@@ -595,6 +603,44 @@ fn a_command_takes_the_player_to_a_room_of_the_graph_by_name() {
         RoomKey::new(global("MAP_N") as u32, id("LOFT_1")),
         "the short name of a direction way works too"
     );
+    lua::stop();
+}
+
+#[test]
+fn a_way_with_no_room_only_tells() {
+    let nook = "id = 'nook', name = 'A Nook',";
+    let mut w = try_world(&ROAD.replace(
+        nook,
+        &format!(
+            "{nook} commands = {{ peer = {{ ways = {{ crack = {{ you = {{ 'Through the crack you see', 'a dusty lane.' }}, room = '%s peers through a crack.' }} }} }} }},"
+        ),
+    ))
+    .expect("the pack loads");
+    let ayla = druid(&mut w, "Ayla", 5);
+    assert!(walk(&mut w, ayla, UP));
+    assert!(walk(&mut w, ayla, NORTH));
+    let nook_key = w.session(ayla).unwrap().room_key().unwrap();
+    let bryn = druid(&mut w, "Bryn", 5);
+    set_user_location(&mut w, bryn, nook_key, true);
+    lines(&mut w, ayla);
+    lines(&mut w, bryn);
+    execute_input(&mut w, ayla, "peer crack", false);
+    assert_eq!(
+        w.session(ayla).unwrap().room_key().unwrap(),
+        nook_key,
+        "nobody moves"
+    );
+    let seen = lines(&mut w, ayla);
+    let at = seen
+        .iter()
+        .position(|l| l.contains("Through the crack you see"))
+        .unwrap_or_else(|| panic!("{seen:?}"));
+    assert!(
+        seen[at + 1].contains("a dusty lane."),
+        "a line at a time: {seen:?}"
+    );
+    let seen = lines(&mut w, bryn).join(" ");
+    assert!(seen.contains("Ayla peers through a crack."), "{seen}");
     lua::stop();
 }
 
