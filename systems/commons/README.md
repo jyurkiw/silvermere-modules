@@ -326,6 +326,7 @@ hole and the Newhaven arena do. Each combat round while players are in it, it sp
 | `max` | The most monsters it fills to (required), 1 to 15. |
 | `min` | The fewest it fills to, even with one player: 0 to `max`, 1 when left out. |
 | `per_round` | The most it spawns in one round, 1 when left out. |
+| `always` | Monsters the room keeps one of each, or nil: `{ ENGINEER }`. While the room has room for more, each it has none of is spawned before the list's random ones, so a squad always has its engineer. At most `max` of them. |
 | `chance` | The percent of rounds that spawn at all, 100 when left out. |
 | `delay` | `true` waits out the room's `regendelay` after a kill. Left out, it doesn't. |
 | `regendelay` | The minutes after a kill before it spawns again, 1 or more, or nil. It becomes the room's `regendelay` and turns `delay` on, so a squad cut down stays down a while. Not with `delay = false`. |

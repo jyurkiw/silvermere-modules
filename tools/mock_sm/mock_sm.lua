@@ -181,7 +181,9 @@ local function room_spawn(map, room, opts)
     return nil
   end
   spawned = spawned + 1
-  local m = { id = spawned, kind = opts and (opts.monster or opts.group), map = map, room = room }
+  -- `number` is its kind's number, as a real monster handle's is (nil for a group's spawn)
+  local m = { id = spawned, kind = opts and (opts.monster or opts.group),
+    number = opts and opts.monster, map = map, room = room }
   r.monsters[#r.monsters + 1] = m
   print(('%s -> monster %d (the room holds %d)'):format(call, spawned, #r.monsters))
   return m

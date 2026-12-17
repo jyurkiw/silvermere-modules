@@ -180,6 +180,38 @@ fn a_chance_of_0_never_spawns() {
 }
 
 #[test]
+fn an_always_kind_comes_first_and_comes_back_while_there_is_room() {
+    let mut w = world(&format!(
+        "spawns.room{{ map = 1, room = {ROOM}, always = {{ {SLIME} }}, monsters = {{ {RAT} }},
+                       max = 3, per_round = 3 }}",
+        SLIME = SLIME.0,
+        RAT = RAT.0
+    ));
+    druid(&mut w, "Ayla", 5);
+    ticks(&mut w, 1);
+    let mut got = kinds(&w);
+    got.sort_by_key(|k| k.0);
+    let mut want = vec![RAT, RAT, SLIME];
+    want.sort_by_key(|k| k.0);
+    assert_eq!(got, want, "one slime, the rest from the list");
+    // the slime gone: the room spawns it again, ahead of the list, once there's room
+    let slime = wild(&w)
+        .into_iter()
+        .find(|m| w.active_monsters.peek(*m).unwrap().knownnum == SLIME)
+        .unwrap();
+    let slot = w.room_state[&HERE]
+        .monsters
+        .iter()
+        .position(|m| *m == slime)
+        .unwrap();
+    w.room_state.get_mut(&HERE).unwrap().monsters[slot] = ActiveMonsterId(0);
+    ticks(&mut w, 1);
+    assert_eq!(kinds(&w).iter().filter(|k| **k == SLIME).count(), 1);
+    assert_eq!(wild(&w).len(), 3);
+    lua::stop();
+}
+
+#[test]
 fn a_wrong_spec_is_refused_at_the_calling_pack() {
     for (spec, what) in [
         (
@@ -217,6 +249,14 @@ fn a_wrong_spec_is_refused_at_the_calling_pack() {
         (
             "{ map = 1, room = 2, monsters = { 1 }, max = 2, chance = 101 }",
             "chance is a whole number",
+        ),
+        (
+            "{ map = 1, room = 2, monsters = { 1 }, max = 2, always = { 'rat' } }",
+            "always[1]: a monster number",
+        ),
+        (
+            "{ map = 1, room = 2, monsters = { 1 }, max = 1, always = { 1, 5 } }",
+            "always names more monsters than max",
         ),
     ] {
         let err = refused(&format!("spawns.room{spec}"));

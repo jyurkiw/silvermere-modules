@@ -5,6 +5,7 @@
 --
 --   spawns.room{ map = M.MAP, room = M.ORC_HOLE,     -- or rooms = { ... }
 --     monsters = { 50, 6, 48, { 18, weight = 3 } },  -- a number, or { number, weight = n }
+--     always = { 30 },                               -- each kept in the room: spawned first
 --     max = 5,                                       -- the most wild monsters it fills to
 --     per_player = true, min = 2,                    -- or fill to one a player, min to max
 --     per_round = 2,                                 -- the most it spawns in a round
@@ -17,6 +18,9 @@
 -- Each combat round, while a player is in the room, it spawns from the list until the room
 -- holds `max` wild monsters (or one a player, from `min` to `max`, with `per_player`). It
 -- counts every wild monster in the room, the list's or not, as the room's own limit does.
+-- `always` (optional) names monsters the room keeps one of each: while the room has room for
+-- more, each kind of `always` with none in it is spawned first, then the list's at random. An
+-- engineer among soldiers: `always = { ENGINEER }, monsters = { SOLDIER, ARCHER }`.
 -- A room nobody is in doesn't tick, so it fills when someone walks in, not before.
 --
 -- It spawns through the game's generator, so the room's `maxmonsters`, its area limit and a
@@ -29,7 +33,7 @@
 
 local M = {}
 
-local usage = 'commons.spawns.room{ map, room or rooms, monsters, max, per_player, min, '
+local usage = 'commons.spawns.room{ map, room or rooms, monsters, always, max, per_player, min, '
   .. 'per_round, chance, delay }'
 
 local function whole(v, low)
@@ -85,22 +89,38 @@ end
 -- Spawns `room` up to what it should hold, at most `per_round` monsters.
 local function fill(spec, map, room)
   if spec.chance < 100 and math.random(100) > spec.chance then return end
-  local need = wanted(spec, #sm.room.players(map, room)) - #sm.room.monsters(map, room)
-  for _ = 1, math.min(need, spec.per_round) do
-    local kind = roll(spec.monsters, spec.total)
+  local here = sm.room.monsters(map, room)
+  local need = math.min(wanted(spec, #sm.room.players(map, room)) - #here, spec.per_round)
+  -- the kinds the room keeps one of, each it has none of first
+  local first = {}
+  for _, kind in ipairs(spec.always) do
+    local has = false
+    for _, m in ipairs(here) do
+      if m.number == kind then has = true break end
+    end
+    if not has then first[#first + 1] = kind end
+  end
+  for i = 1, need do
+    local kind = first[i] or roll(spec.monsters, spec.total)
     -- nil when the generator refuses (a limit is full): try again next round
     if not sm.room.spawn(map, room, { monster = kind, no_delay = not spec.delay }) then return end
   end
 end
 
--- The spawn list's fields but `map` and `room` (monsters, max, per_player, min, per_round,
--- chance, delay) checked: the spec spawns.room keeps, or nil and what's wrong. For a builder
+-- The spawn list's fields but `map` and `room` (monsters, always, max, per_player, min,
+-- per_round, chance, delay) checked: the spec spawns.room keeps, or nil and what's wrong. For a builder
 -- that checks a list where it's written and registers it later (commons.rooms' lairs).
 function M.check(t)
   if type(t) ~= 'table' then return nil, 'the fields are a table' end
   local monsters, total = weighted(t.monsters)
   if not monsters then return nil, total end
   if not whole(t.max, 1) then return nil, 'max is a whole number, 1 or more' end
+  local always = t.always or {}
+  if type(always) ~= 'table' then return nil, 'always is a list of monster numbers' end
+  for i, n in ipairs(always) do
+    if not whole(n, 1) then return nil, ('always[%d]: a monster number'):format(i) end
+  end
+  if #always > t.max then return nil, 'always names more monsters than max' end
   if t.per_player ~= nil and type(t.per_player) ~= 'boolean' then
     return nil, 'per_player is true or false'
   end
@@ -115,7 +135,8 @@ function M.check(t)
   end
   if t.delay ~= nil and type(t.delay) ~= 'boolean' then return nil, 'delay is true or false' end
   return {
-    monsters = monsters, total = total, max = t.max, per_player = t.per_player == true,
+    monsters = monsters, total = total, always = always, max = t.max,
+    per_player = t.per_player == true,
     min = min, per_round = per_round, chance = chance, delay = t.delay == true,
   }
 end
