@@ -328,6 +328,7 @@ hole and the Newhaven arena do. Each combat round while players are in it, it sp
 | `per_round` | The most it spawns in one round, 1 when left out. |
 | `chance` | The percent of rounds that spawn at all, 100 when left out. |
 | `delay` | `true` waits out the room's `regendelay` after a kill. Left out, it doesn't. |
+| `regendelay` | The minutes after a kill before it spawns again, 1 or more, or nil. It becomes the room's `regendelay` and turns `delay` on, so a squad cut down stays down a while. Not with `delay = false`. |
 | `group` | The room's monster type, by name or number, for wanderers, or nil. It spawns nothing from it. |
 
 - **The room:** it gets `minlevel = 0` and `maxlevel = 0`, so the game spawns nothing in it on

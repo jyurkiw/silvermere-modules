@@ -199,7 +199,7 @@ end)
 
 -- The fields of an arena-spawn lair.
 local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, max = true,
-  per_round = true, chance = true, delay = true }
+  per_round = true, chance = true, delay = true, regendelay = true }
 
 -- A lair. `type` says which kind:
 --   'basic' (left out): a stock lair, rooms.spawn_group's fields, `maxmonsters` required (the
@@ -209,7 +209,8 @@ local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, m
 --     players are in it, up to `per_round` (1) monsters, until it holds one a player, at
 --     least `min` (1) and at most `max` (required, up to 15). `monsters` is a list of numbers,
 --     or { number, weight = n }; `chance` (100) the percent a round spawns, `delay` (false)
---     waits out regendelay. `group` (optional) is the room's type for wanderers. The room
+--     waits out the room's regendelay; `regendelay` sets it, in minutes after a kill, and
+--     turns `delay` on. `group` (optional) is the room's type for wanderers. The room
 --     spawns nothing on its own (no level band) and holds `max`; commons.spawns does the rest.
 -- For a room's `spawn`.
 M.lair = public(function(opts)
@@ -230,15 +231,26 @@ M.lair = public(function(opts)
       fail('lair', ('%s is not a field of an arena-spawn lair'):format(tostring(k)))
     end
   end
+  local regendelay = opts.regendelay
+  if regendelay ~= nil then
+    if math.type(regendelay) ~= 'integer' or regendelay < 1 then
+      fail('lair', ('arena-spawn: regendelay is a whole number of minutes, 1 or more: not %s')
+        :format(tostring(regendelay)))
+    end
+    if opts.delay == false then
+      fail('lair', 'arena-spawn: regendelay waits after a kill, so it needs delay: leave delay out')
+    end
+  end
   local arena = { monsters = opts.monsters, max = opts.max, per_player = true, min = opts.min,
-    per_round = opts.per_round, chance = opts.chance, delay = opts.delay }
+    per_round = opts.per_round, chance = opts.chance,
+    delay = opts.delay or (regendelay ~= nil or nil) }
   local ok, why = spawns.check(arena)
   if not ok then fail('lair', 'arena-spawn: ' .. why) end
   if opts.max > 15 then fail('lair', ('arena-spawn: max is at most 15: not %d'):format(opts.max)) end
   return {
     spawn = 'lair', lair_type = 'arena-spawn', arena = arena,
     mongroup = opts.group ~= nil and group_number('lair', opts.group) or nil,
-    minlevel = 0, maxlevel = 0, maxmonsters = opts.max,
+    minlevel = 0, maxlevel = 0, maxmonsters = opts.max, regendelay = regendelay,
   }
 end)
 

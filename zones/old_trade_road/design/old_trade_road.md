@@ -97,6 +97,7 @@ Ordinary road rooms. Room 18/1 is "The Old Trade Road", and its east exit goes b
 > This sturdy wooden bridge has seen better days, but a squad of royal army soldiers stand guard as a royal engineer studies the bridge, taking stock of what repairs are necessary.
 
 - **JUMP EAST** puts the player in the Silver River at 1/2379, and **JUMP WEST** at 1/2370. It's a script command that only works on the bridge. The player and the room each get a line, and then the player is moved as a teleport does (`sm.room.move`).
+- **Built so far:** the bridge is a single room in the road's path (`path_room_list[17]`), with a squad of three soldiers and archers: an arena-spawn lair, `min = 3`, `max = 3`, `per_round = 3`, `regendelay = 5`. It fills on the first round a player is on the bridge, and a kill holds the next spawn back 5 minutes. The engineer and JUMP come next.
 - **A lair of 3:** the room holds three monsters from the Royal Army Soldier, Royal Army Archer and Royal Army Engineer. One of the three is always an engineer.
   - **When it fills:** like a stock lair, the room fills when a player walks into it with no other player there.
   - **How:** an `after_enter` hook spawns an engineer if none is alive in the room, then soldiers and archers at random until there are 3.
@@ -119,7 +120,7 @@ Every monster is defined in the pack (`sm.define.monster`, below). None of them 
 | Monster | On par with | Hit points | AC / DR | Exp | Notes |
 |---|---|---|---|---|---|
 | Royal Army Soldier | orc sentry | 46 | 15 / 1 | 35 | longsword; leather and chainmail |
-| Royal Army Archer | orc sentry | 46 | 15 / 1 | 35 | longsword (see question 4) |
+| Royal Army Archer | orc sentry | 46 | 15 / 1 | 35 | longbow: arrow lines, the soldier's numbers |
 | Royal Army Engineer | orc rogue | 30 | 10 / 1 | 22 | a dagger (see question 5) |
 | Royal Sentry | orc lieutenant | 55 | 20 / 2 | 55 | longsword; chainmail |
 | Goblin Bandit | orc rogue | 30 | 10 / 1 | 22 | short blade |
@@ -129,6 +130,8 @@ Every monster is defined in the pack (`sm.define.monster`, below). None of them 
 
 - **Attacks:** each monster gets two weapon attacks with the reference monster's accuracy, damage and energy. The hit and miss lines are written for its weapon ("slashes at you with a longsword").
 - **The royal army** (soldiers, archers, engineers and the sentry) are monster type Guard, with a Lawful Good alignment. The game's monster AI has a Guard with any alignment but Lawful Evil attack only outlaws: players with enough evil points. So they leave anyone who isn't evil alone, and fight back when attacked.
+  - **They go after any outlaw, whatever their level:** evil in MajorMUD is a choice. What keeps them from splattering a low-level evil character is their strength: an orc sentry's, not a Silvermere town guard's.
+  - **Genindex 0:** no stock Guard room's band starts below 1, so they spawn only where the road puts them.
 - **The bandits** are Chaotic Evil and attack anyone, as the slum orcs do.
 - **Cash:** each bandit carries a slum orc's coins. The Bandit Boss carries a bandit's, and the `monster_loot` hook drops 1 gold more half the time.
 - **Lasso:** when the Bandit Lasso picks its first target, it throws its lasso.
@@ -138,7 +141,7 @@ Every monster is defined in the pack (`sm.define.monster`, below). None of them 
 
 ### Open questions on the monsters
 
-4. **The archer's weapon:** the request says all the soldiers and archers attack with longswords. Should the archer have a bow attack instead (the same numbers, and "fires an arrow at you" lines)?
+4. **The archer's weapon:** answered: a bow, with the soldier's numbers and "fires an arrow into you" lines.
 5. **The engineer:** the request gives no numbers for it. The table makes it as weak as an orc rogue, with a dagger. Should it be a soldier's equal, or not fight at all (its own type, and it runs)?
 6. **Killing the royal army:** should killing a Guard give evil points, the way an outlaw's killing does? The stock rule for Guards applies unless we change it.
 7. **Drops:** should anything drop besides cash? For example the soldiers' longswords now and then, or a Bandit Lasso's lasso as an item.
