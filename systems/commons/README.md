@@ -58,7 +58,7 @@ rooms.path(g, { path = { rooms.S, rooms.W, rooms.N }, origin = 'trade_road_1',
     to = 'trade_road_2', ... })                                                  -- a loop
 rooms.link(g, 'farm_track_2', rooms.SW, 'trade_road_3')                          -- a link
 rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', exits = { south = 'farm_track_2' } })
-rooms.side_room(g, 'trade_road_13', rooms.W, { id = 'orc_hole_1', ... })        -- one room off
+rooms.side_room(g, 'trade_road_33', rooms.NW, { id = 'orc_hole_1', ... })        -- one room off
 rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 ```
 
@@ -182,7 +182,7 @@ room, and the new room gets the way back, `rooms.BACK[dir]`. `spec` is `rooms.ro
 `name`, `desc` or `room_blueprint`, `spawn`, `on`, and any other `sm.define.room` field.
 
 ```lua
-rooms.side_room(g, 'trade_road_13', rooms.W, {
+rooms.side_room(g, 'trade_road_33', rooms.NW, {
     id = 'orc_hole_1',
     name = 'The Old Trade Road',
     desc = [[A large sinkhole has opened up beside the road, ...]],
@@ -192,7 +192,7 @@ rooms.side_room(g, 'trade_road_13', rooms.W, {
 ```
 
 - **An exit already in use is an error.** If `from` already has an exit `dir` in the graph, the
-  load stops with `room trade_road_13 already has an exit west`. So does a path or link that
+  load stops with `room trade_road_33 already has an exit northwest`. So does a path or link that
   later tries to use that exit. The graph only knows the exits it made, so for a stock room,
   check its own exits yourself.
 - **Its way back is made for it.** A `spec.exits` that gives that direction is an error. It may
@@ -296,7 +296,7 @@ hole and the Newhaven arena do. Each combat round while players are in it, it sp
   fields. See the road design's pinned note.
 
 ```lua
-rooms.side_room(g, 'trade_road_13', rooms.W, {
+rooms.side_room(g, 'trade_road_33', rooms.NW, {
     id = 'orc_hole_1', name = 'The Old Trade Road', desc = '...',
     spawn = rooms.lair { type = 'arena-spawn', group = 'Wanderer',
         monsters = { 50, 6, 48, 18, 479, M.GOBLIN_TRIBESMAN }, min = 2, max = 5, per_round = 2 },

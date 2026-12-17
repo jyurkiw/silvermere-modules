@@ -343,7 +343,7 @@ The [commons README](https://github.com/jyurkiw/silvermere-modules/blob/main/sys
 
 ### A room off the road that spawns like an arena: the orc hole
 
-West of `trade_road_13`, a sinkhole leads down to an orc hole. It isn't a stock lair: it fills
+At the end of the road, northwest of `trade_road_33`, a sinkhole leads down to an orc hole. It isn't a stock lair: it fills
 from its own list of monsters, one a player, as [the Newhaven arena](newhaven-arena.md) does.
 Written out by hand, that's a room, an exit into it from the road, and a tick hook:
 
@@ -354,8 +354,8 @@ sm.define.room{ id = 'orc_hole_1', map = M.MAP, name = 'The Old Trade Road',
   desc = [[A large sinkhole has opened up beside the road, ...]],
   minlevel = 0, maxlevel = 0,  -- no stock spawns: the hook does them all
   maxmonsters = 5, mongroup = 1,
-  exits = { east = 'trade_road_13' } }
--- and trade_road_13 needs west = 'orc_hole_1' in its own definition
+  exits = { southeast = 'trade_road_33' } }
+-- and trade_road_33 needs northwest = 'orc_hole_1' in its own definition
 
 M.ORC_HOLE = sm.id.room('orc_hole_1', M.MAP)
 sm.room.on('tick', { map = M.MAP, rooms = { M.ORC_HOLE }, who = 'player' }, function(ctx)
@@ -378,7 +378,7 @@ end)
 a list is `rb.lair` of type `'arena-spawn'`:
 
 ```lua
-rb.side_room(road, 'trade_road_13', rb.W, {
+rb.side_room(road, 'trade_road_33', rb.NW, {
     id = 'orc_hole_1',
     name = 'The Old Trade Road',
     desc = [[A large sinkhole has opened up beside the road, ...]],
@@ -387,9 +387,9 @@ rb.side_room(road, 'trade_road_13', rb.W, {
 })
 ```
 
-- **`rb.side_room(road, from, dir, spec)`** adds the room and joins it to `trade_road_13` both
-  ways: west in, east back. If `trade_road_13` already had a west exit, the load would stop
-  with `room trade_road_13 already has an exit west`.
+- **`rb.side_room(road, from, dir, spec)`** adds the room and joins it to `trade_road_33` both
+  ways: northwest in, southeast back. If `trade_road_33` already had a northwest exit, the load would stop
+  with `room trade_road_33 already has an exit northwest`.
 - **`type = 'arena-spawn'`** is the hook above as data. `define` registers the tick hook for the
   room with its number, and sets `minlevel`, `maxlevel` and `maxmonsters` to match.
 - **`min`, `max` and `per_round`** are the 2, 5 and 2 of the hand-written loop. `monsters` may

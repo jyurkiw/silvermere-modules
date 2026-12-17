@@ -28,6 +28,8 @@ const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
 const WEST: i16 = 3;
 const EAST: i16 = 2;
+const NORTHWEST: i16 = 5;
+const SOUTHEAST: i16 = 6;
 
 const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smaller than the \
     Main gates across the city, they stand over ten feet high, and are made of three foot \
@@ -246,14 +248,18 @@ fn the_wild_dogs_and_the_goblin_have_their_lairs() {
 }
 
 #[test]
-fn the_orc_hole_is_west_of_trade_road_13() {
+fn the_orc_hole_is_at_the_end_of_the_road() {
     let w = world();
-    let road_13 = w.room(RoomKey::new(18, 13)).unwrap();
-    let hole_room = road_13.exits[WEST as usize].target;
-    assert_ne!(hole_room, RoomId(0), "trade_road_13 leads west");
+    let last = w.room(RoomKey::new(18, 33)).unwrap();
+    let hole_room = last.exits[NORTHWEST as usize].target;
+    assert_ne!(hole_room, RoomId(0), "trade_road_33 leads on northwest");
     let hole = w.room(RoomKey::new(18, hole_room.0)).unwrap();
     assert!(hole.desc.join(" ").contains("sinkhole"), "{:?}", hole.desc);
-    assert_eq!(hole.exits[EAST as usize].target, RoomId(13), "back east");
+    assert_eq!(
+        hole.exits[SOUTHEAST as usize].target,
+        RoomId(33),
+        "back southeast"
+    );
     // an arena-spawn lair: nothing spawns on its own, its tick hook fills it to five
     assert_eq!(
         (
@@ -265,5 +271,11 @@ fn the_orc_hole_is_west_of_trade_road_13() {
         (0, 0, 5, 1)
     );
     assert_eq!(hole.room_type, RoomType::Normal);
+    let road_13 = w.room(RoomKey::new(18, 13)).unwrap();
+    assert_eq!(
+        road_13.exits[WEST as usize].target,
+        RoomId(0),
+        "nothing west of 13"
+    );
     lua::stop();
 }
