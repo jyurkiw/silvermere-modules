@@ -25,6 +25,7 @@ pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
 pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
 pub const SOLDIER: &str = include_str!("../monsters/royal_army_soldier.lua");
 pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
+pub const ENGINEER: &str = include_str!("../monsters/royal_army_engineer.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
@@ -93,6 +94,10 @@ fn world() -> World {
             src.push((
                 "packs/old_trade_road/monsters/royal_army_archer.lua".into(),
                 ARCHER.into(),
+            ));
+            src.push((
+                "packs/old_trade_road/monsters/royal_army_engineer.lua".into(),
+                ENGINEER.into(),
             ));
             src
         },
@@ -334,17 +339,23 @@ fn the_royal_army_guards_the_bridge() {
             .unwrap_or_else(|| panic!("{name} is defined"))
             .clone()
     };
-    for name in ["royal army soldier", "royal army archer"] {
+    for (name, stats) in [
+        ("royal army soldier", (46, 15, 1, 35)),
+        ("royal army archer", (46, 15, 1, 35)),
+        ("royal army engineer", (30, 10, 1, 22)),
+    ] {
         let m = guard(&w, name);
         assert_eq!(m.montype, MonsterType::Guard, "{name}: a stock Guard");
         assert_eq!(m.alignment, Alignment::LawfulGood, "{name}");
         assert_eq!(m.genindex, 0, "{name}: in no stock Guard room's band");
-        assert_eq!(
-            (m.maxhp, m.ac, m.dr, m.exp),
-            (46, 15, 1, 35),
-            "{name}: an orc sentry's"
-        );
+        // a soldier and an archer are an orc sentry's equal, the engineer an orc rogue's
+        assert_eq!((m.maxhp, m.ac, m.dr, m.exp), stats, "{name}");
     }
+    assert_ne!(
+        guard(&w, "royal army engineer").talktext.0,
+        0,
+        "the engineer answers ASK"
+    );
     // the archer's lines are a bow's
     let archer = guard(&w, "royal army archer");
     let hit = &w.messages[&archer.attacks[0].hitmsg];
@@ -355,6 +366,7 @@ fn the_royal_army_guards_the_bridge() {
     let ayla = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
     set_user_location(&mut w, ayla, key, true);
     rooms::tick(&mut w);
+    let engineer = guard(&w, "royal army engineer").number;
     let kinds = [
         guard(&w, "royal army soldier").number,
         guard(&w, "royal army archer").number,
@@ -366,6 +378,17 @@ fn the_royal_army_guards_the_bridge() {
         .map(|m| w.active_monsters.peek(*m).unwrap().knownnum)
         .collect();
     assert_eq!(squad.len(), 3, "{squad:?}");
-    assert!(squad.iter().all(|k| kinds.contains(k)), "{squad:?}");
+    assert_eq!(
+        squad.iter().filter(|k| **k == engineer).count(),
+        1,
+        "always one engineer: {squad:?}"
+    );
+    assert!(
+        squad
+            .iter()
+            .filter(|k| **k != engineer)
+            .all(|k| kinds.contains(k)),
+        "the rest soldiers and archers: {squad:?}"
+    );
     lua::stop();
 }

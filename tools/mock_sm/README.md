@@ -71,7 +71,8 @@ sm.define.room {
   (`old_trade_road:trade_road_1`); the mock numbers each name as it's written, so a short
   name and a full one get different numbers.
 - **`sm.room.on(event, filter, fn)`** prints the hook and keeps it. **`sm.room.spawn(map,
-  room, opts)`** prints the spawn and puts a mock monster in the room, or answers nil when the
+  room, opts)`** prints the spawn and puts a mock monster in the room (its `number` the
+  kind spawned, as a real handle's), or answers nil when the
   room already holds its `maxmonsters` (from its `sm.define.room`). **`sm.room.players`** and
   **`sm.room.monsters`** answer from the same mock rooms. A room's own hooks, `on` in its
   definition, are kept too. Nothing runs a hook until you play rounds (below).

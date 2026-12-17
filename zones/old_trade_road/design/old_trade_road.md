@@ -97,7 +97,7 @@ Ordinary road rooms. Room 18/1 is "The Old Trade Road", and its east exit goes b
 > This sturdy wooden bridge has seen better days, but a squad of royal army soldiers stand guard as a royal engineer studies the bridge, taking stock of what repairs are necessary.
 
 - **JUMP EAST** puts the player in the Silver River at 1/2379, and **JUMP WEST** at 1/2370. It's a script command that only works on the bridge. The player and the room each get a line, and then the player is moved as a teleport does (`sm.room.move`).
-- **Built so far:** the bridge is a single room in the road's path (`path_room_list[17]`), with a squad of three soldiers and archers: an arena-spawn lair, `min = 3`, `max = 3`, `per_round = 3`, `regendelay = 5`. It fills on the first round a player is on the bridge, and a kill holds the next spawn back 5 minutes. The engineer and JUMP come next.
+- **Built so far:** the bridge is a single room in the road's path (`path_room_list[17]`), with a squad of three: an arena-spawn lair, `always = { engineer }`, soldiers and archers at random, `min = 3`, `max = 3`, `per_round = 3`, `regendelay = 5`. It fills on the first round a player is on the bridge, the engineer first, and a kill holds the next spawn back 5 minutes. A dead engineer comes back first once there's room. JUMP comes next.
 - **A lair of 3:** the room holds three monsters from the Royal Army Soldier, Royal Army Archer and Royal Army Engineer. One of the three is always an engineer.
   - **When it fills:** like a stock lair, the room fills when a player walks into it with no other player there.
   - **How:** an `after_enter` hook spawns an engineer if none is alive in the room, then soldiers and archers at random until there are 3.
@@ -121,7 +121,7 @@ Every monster is defined in the pack (`sm.define.monster`, below). None of them 
 |---|---|---|---|---|---|
 | Royal Army Soldier | orc sentry | 46 | 15 / 1 | 35 | longsword; leather and chainmail |
 | Royal Army Archer | orc sentry | 46 | 15 / 1 | 35 | longbow: arrow lines, the soldier's numbers |
-| Royal Army Engineer | orc rogue | 30 | 10 / 1 | 22 | a dagger (see question 5) |
+| Royal Army Engineer | orc rogue | 30 | 10 / 1 | 22 | a dagger and a mallet; answers ASK BRIDGE and REPAIRS |
 | Royal Sentry | orc lieutenant | 55 | 20 / 2 | 55 | longsword; chainmail |
 | Goblin Bandit | orc rogue | 30 | 10 / 1 | 22 | short blade |
 | Orc Bandit | thug | 28 | 14 / 1 | 20 | club |
@@ -142,7 +142,7 @@ Every monster is defined in the pack (`sm.define.monster`, below). None of them 
 ### Open questions on the monsters
 
 4. **The archer's weapon:** answered: a bow, with the soldier's numbers and "fires an arrow into you" lines.
-5. **The engineer:** the request gives no numbers for it. The table makes it as weak as an orc rogue, with a dagger. Should it be a soldier's equal, or not fight at all (its own type, and it runs)?
+5. **The engineer:** built as the table has it: a Guard like the squad, as weak as an orc rogue, with a dagger and a mallet. It fights back when attacked.
 6. **Killing the royal army:** should killing a Guard give evil points, the way an outlaw's killing does? The stock rule for Guards applies unless we change it.
 7. **Drops:** should anything drop besides cash? For example the soldiers' longswords now and then, or a Bandit Lasso's lasso as an item.
 

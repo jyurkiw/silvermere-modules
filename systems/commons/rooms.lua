@@ -199,7 +199,7 @@ end)
 
 -- The fields of an arena-spawn lair.
 local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, max = true,
-  per_round = true, chance = true, delay = true, regendelay = true }
+  per_round = true, chance = true, delay = true, regendelay = true, always = true }
 
 -- A lair. `type` says which kind:
 --   'basic' (left out): a stock lair, rooms.spawn_group's fields, `maxmonsters` required (the
@@ -210,7 +210,8 @@ local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, m
 --     least `min` (1) and at most `max` (required, up to 15). `monsters` is a list of numbers,
 --     or { number, weight = n }; `chance` (100) the percent a round spawns, `delay` (false)
 --     waits out the room's regendelay; `regendelay` sets it, in minutes after a kill, and
---     turns `delay` on. `group` (optional) is the room's type for wanderers. The room
+--     turns `delay` on. `always` (optional) lists monsters the room keeps one of each,
+--     spawned before the list's. `group` (optional) is the room's type for wanderers. The room
 --     spawns nothing on its own (no level band) and holds `max`; commons.spawns does the rest.
 -- For a room's `spawn`.
 M.lair = public(function(opts)
@@ -242,7 +243,7 @@ M.lair = public(function(opts)
     end
   end
   local arena = { monsters = opts.monsters, max = opts.max, per_player = true, min = opts.min,
-    per_round = opts.per_round, chance = opts.chance,
+    per_round = opts.per_round, chance = opts.chance, always = opts.always,
     delay = opts.delay or (regendelay ~= nil or nil) }
   local ok, why = spawns.check(arena)
   if not ok then fail('lair', 'arena-spawn: ' .. why) end
@@ -594,7 +595,7 @@ M.define = public(function(g, opts)
       local a = r.spawn.arena
       spawns.room { map = map, room = number, monsters = a.monsters, max = a.max,
         per_player = true, min = a.min, per_round = a.per_round, chance = a.chance,
-        delay = a.delay }
+        delay = a.delay, always = a.always }
     end
   end
 end)
