@@ -197,8 +197,12 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     let monster: Function = id.get("monster").unwrap();
     let own: i64 = monster.call("old_trade_road:goblin_tribesman").unwrap();
     assert_eq!(i64::from(goblin.number.0), own);
-    // old_trade_road.lua requires the file too: it still runs once, or the second
-    // definition would stop the load with "defined twice"
+    // old_trade_road.lua requires the file too: it still runs once (a second definition
+    // would stop the load with "defined twice"), and the road keeps the goblin's number
+    let require: Function = sm.get("require").unwrap();
+    let road: Table = require.call("packs.old_trade_road.old_trade_road").unwrap();
+    let kept: i64 = road.get("GOBLIN_TRIBESMAN").unwrap();
+    assert_eq!(kept, own, "the road file keeps the goblin's number");
     assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
     lua::stop();
 }

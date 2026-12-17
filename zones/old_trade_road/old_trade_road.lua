@@ -80,3 +80,5 @@ rb.build_rooms_from_path {
         room_exit_addt_final = base_room_exit_addt_final
     }
 }
+
+return M
