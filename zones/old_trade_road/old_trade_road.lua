@@ -1,11 +1,11 @@
--- The Old Trade Road (design/old_trade_road.md): a new map west of Silvermere.
+-- The Old Trade Road (design/old_trade_road.md): a new map west of Silvermere, and the pack's
+-- main file. The road itself is here, with the Western Bridge and the orc hole, which are part
+-- of it; places off it have files of their own, each adding its rooms to the road's graph:
 --
---   * room 1/47, the intersection of Westwall St. and Crown St., becomes the Western Gate,
---     with a new exit west
---   * west of the gate the Old Trade Road starts, on a map of its own (18, the first map
---     the game doesn't use)
+--   * western_gate.lua: room 1/47 becomes the Western Gate, where the road starts
+--   * warmage_camp.lua: GO TRAIL from room 6 to the hidden warmage camp
 --
--- Only the gate and the road's first room so far. The rest of the road comes later.
+-- The road is on a map of its own (18, the first map the game doesn't use).
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -21,31 +21,23 @@ M.GATE = { map = 1, room = 47 }
 -- the road's monsters, a file each under monsters/; each answers its monster's number
 M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
 M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+M.ROYAL_ARMY_WITCHUNTER = sm.require('packs.old_trade_road.monsters.royal_army_witchunter')
 M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
 M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
+M.CARNIVEROUS_GIANT_CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
+M.GIANT_CANE_TOAD = sm.require('packs.old_trade_road.monsters.giant_cane_toad')
 
--- the road's rooms as a graph: the gate and the road are added to it, then defined
+-- the road's rooms as a graph: the gate, the road and the places off it are added to it, then
+-- defined
 local road = rb.graph()
 
--- The gate is a stock room, so it joins the graph by its map and number, and define changes
--- it (its name, its description, its new exit west) rather than making it. Its stock exits
--- north, south and east stay.
---
--- A description is one paragraph, written as a long string ([[...]]): its line breaks
--- count as spaces, so the lines here needn't match the room's. The definition wraps it to
--- the room's lines, and the game indents it when it shows it.
-rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
-  desc = [[Before you stands the Western Gates of Silvermere. Smaller than the Main gates
-    across the city, they stand over ten feet high, and are made of three foot thick,
-    steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
-    sentry. Westwall St. continues to the north and south, while Crown street angles
-    off to the east.]],
-  spawn = rb.spawn_group{ group = 'Wanderer' } })
+-- the gate first: the road starts from it
+sm.require('packs.old_trade_road.western_gate')(road)
 
 local road_path = {
-    rb.W, rb.W, rb.W, rb.W,
+    rb.W, rb.W, rb.W, rb.W, rb.W,
     rb.NW, rb.N, rb.N, rb.NW, rb.NW, rb.W, rb.NW,
-    rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N,
+    rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N, rb.N,
     rb.NW, rb.W, rb.W, rb.W, rb.NW,
     rb.N, rb.N, rb.N,
     rb.W, rb.W, rb.W,
@@ -54,12 +46,20 @@ local road_path = {
 
 local addendum_text = {
     ['dogs'] = 'Flies swarm the rotting carcas of a farmer\'s cow that lies nearby; food for wild dogs.',
-    ['goblin_bushes'] = 'Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.'
+    ['goblin_bushes'] = 'Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.',
+    ['cicada_singing'] = 'You can hear the soft sound of a low stringed instrument in the distance.',
+    ['game_trail'] = 'A narrow game trail, almost lost in the weeds, leads off to the southwest.'
 }
 
 local road_adendiums = {
     [2] = addendum_text['dogs'],
-    [4] = addendum_text['goblin_bushes']
+    [4] = addendum_text['goblin_bushes'],
+    [6] = addendum_text['game_trail'],
+    [7] = addendum_text['cicada_singing'],
+    [9] = addendum_text['cicada_singing'],
+    [19] = addendum_text['cicada_singing'],
+    [21] = addendum_text['cicada_singing'],
+    [23] = addendum_text['cicada_singing'],
 }
 
 local base_room_desc = 
@@ -117,18 +117,20 @@ rb.path(road, {
     path_id_base = 'trade_road_%d',
     path_map_name = 'The Old Trade Road',
     path_addendum_list = road_adendiums,
-    -- every room is a Wanderer room; two of them are lairs: the wild dogs by the dead cow,
-    -- and the goblin in the bushes
-    spawn = rb.spawn_group{ group = 'Wanderer' },
-    -- rooms 12 to 14 are the Western Bridge, rooms of their own in the middle of the road:
+    -- every room is a Wanderer room, and now and then spawns one of genindex 4 (the goblin
+    -- tribesman or the giant cane toad); no stock room is a Wanderer room, so they spawn only
+    -- here. The bridge's rooms and the lairs below give their own spawning.
+    spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 4, maxmonsters = 1,
+        regendelay = 10 },
+    -- rooms 14 to 16 are the Western Bridge, rooms of their own in the middle of the road:
     -- they take nothing of the road's (name, description, spawning), only what they give here
     path_room_list = {
-        [12] = bridge_room('western_bridge_south',
+        [14] = bridge_room('western_bridge_south',
             [[The old trade road gives way to a sturdy wooden bridge over the Silver River. Its
               planks have seen better days, and the railings sag in places. Further out on the
               bridge, royal army soldiers stand guard.]]),
         -- the middle of the bridge, where the squad keeps watch over the engineer
-        [13] = bridge_room('western_bridge',
+        [15] = bridge_room('western_bridge',
             [[This sturdy wooden bridge has seen better days, but a squad of royal army
               soldiers stand guard as a royal engineer studies the bridge, taking stock of what
               repairs are necessary.]],
@@ -137,17 +139,22 @@ rb.path(road, {
             -- stays down a while
             rb.lair{ type = 'arena-spawn', group = 'Wanderer',
                 always = { M.ROYAL_ARMY_ENGINEER },
-                monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_ARCHER },
+                monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_WITCHUNTER, M.ROYAL_ARMY_ARCHER },
                 min = 3, max = 3, per_round = 3, regendelay = 5 }),
-        [14] = bridge_room('western_bridge_north',
+        [16] = bridge_room('western_bridge_north',
             [[The sturdy wooden bridge ends here, its last planks resting on a stone footing
               set into the riverbank. Behind you, royal army soldiers stand guard over the
               bridge.]]),
     },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
-        [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1,
-            regendelay = 1 },
+        [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1, regendelay = 1 },
+        [8] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 1, regendelay = 1 },
+        [10] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 1, regendelay = 2 },
+        [12] = rb.lair{ group = 'Wanderer', genmonster = M.GIANT_CANE_TOAD, maxmonsters = 1,
+            regendelay = 2 },
+        [20] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 },
+        [22] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 }
     },
     room_blueprints = {
         room_desc = base_room_desc,
@@ -172,6 +179,9 @@ rb.side_room(road, 'trade_road_33', rb.NW, {
     spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = M.ORC_HOLE_MONSTERS,
         min = 2, max = 5, per_round = 2 },
 })
+
+-- places off the road, after it: they start from its rooms
+sm.require('packs.old_trade_road.warmage_camp')(road)
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 

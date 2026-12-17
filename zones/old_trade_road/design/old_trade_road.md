@@ -193,3 +193,17 @@ The pack's rooms, monsters and the Western Gate change all come from its definit
 - **Players on map 18:** players who logged off there wake in their alignment's respawn room, as the room plan says for every pack's rooms.
 - **Items** on the pack's floors are deleted.
 - **Uninstall at your own risk.**
+
+## The hidden warmage camp
+
+GO TRAIL from room 6, down a warded game trail, to a hidden camp of royal army mages, with
+Captain Janus and a tired priest; the giant cane toad; and random spawns along the road. See
+[warmage_camp.md](warmage_camp.md).
+
+## Files
+
+`old_trade_road.lua` is the main file: the road, the Western Bridge and the orc hole, which are
+part of the road. Places off the road have short files of their own, each returning a function
+that adds its rooms to the road's graph, called in order by the main file:
+`western_gate.lua` (before the road) and `warmage_camp.lua` (after it). Monsters are a file
+each under `monsters/`.

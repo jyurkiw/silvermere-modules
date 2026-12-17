@@ -482,10 +482,10 @@ Each way:
 
 | Field | What it is |
 |---|---|
-| `to` | Where it leads (required): one room, or a list of them each with `weight` (1 when left out). A room is a name in the graph or `{ map = m, room = r }`. `{ { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } }` lands in 2377 40% of the time. |
-| `you` | The player's line (required). |
+| `to` | Where it leads: one room, or a list of them each with `weight` (1 when left out). A room is a name in the graph or `{ map = m, room = r }`. `{ { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } }` lands in 2377 40% of the time. Left out, the way only tells: READ MAP, LOOK UNDER BED. |
+| `you` | The player's line (required), or a list of lines told one at a time. |
 | `room` | The line the others in the room see, `%s` the player's name, or nil. |
-| `arrive` | The line the room they land in sees, `%s` the player's name, or nil. |
+| `arrive` | The line the room they land in sees, `%s` the player's name, or nil. Only with `to`. |
 
 - **Only in its room:** each command is a script command (`sm.command`) that takes the line
   only from a player standing in its room. Anywhere else, the line goes on to the next script
