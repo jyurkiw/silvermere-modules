@@ -16,7 +16,7 @@ use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{ExitType, MessageLevel};
+use silvermere_types::enums::{ExitType, MessageLevel, RoomType};
 use silvermere_types::ids::{RoomId, RoomKey};
 use silvermere_types::records::Exit;
 
@@ -28,6 +28,8 @@ const GATE: RoomKey = RoomKey::new(1, 47);
 const ROAD: RoomKey = RoomKey::new(18, 1);
 const WEST: i16 = 3;
 const EAST: i16 = 2;
+const NORTHWEST: i16 = 5;
+const SOUTHEAST: i16 = 6;
 
 const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smaller than the \
     Main gates across the city, they stand over ten feet high, and are made of three foot \
@@ -204,5 +206,76 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     let kept: i64 = road.get("GOBLIN_TRIBESMAN").unwrap();
     assert_eq!(kept, own, "the road file keeps the goblin's number");
     assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
+    lua::stop();
+}
+
+#[test]
+fn the_wild_dogs_and_the_goblin_have_their_lairs() {
+    let w = world();
+    let goblin = w
+        .monsters
+        .values()
+        .find(|m| m.name == "goblin tribesman")
+        .expect("monsters/goblin_tribesman.lua defines it")
+        .number;
+    let room = |n: u32| w.room(RoomKey::new(18, n)).unwrap();
+    // step 2, by the dead cow: two wild dogs (stock monster 50)
+    let dogs = room(2);
+    assert_eq!(dogs.room_type, RoomType::Lair);
+    assert_eq!(
+        (
+            dogs.genmonster.0,
+            dogs.maxmonsters,
+            dogs.regendelay,
+            dogs.mongroup
+        ),
+        (50, 2, 3, 1)
+    );
+    // step 4, the bushes: one goblin tribesman
+    let bushes = room(4);
+    assert_eq!(bushes.room_type, RoomType::Lair);
+    assert_eq!(bushes.genmonster, goblin);
+    assert_eq!(
+        (bushes.maxmonsters, bushes.regendelay, bushes.mongroup),
+        (1, 1, 1)
+    );
+    // the rest of the road, and the gate, are Wanderer rooms
+    let plain = room(3);
+    assert_eq!(plain.room_type, RoomType::Normal);
+    assert_eq!(plain.mongroup, 1);
+    assert_eq!(w.room(GATE).unwrap().mongroup, 1);
+    lua::stop();
+}
+
+#[test]
+fn the_orc_hole_is_at_the_end_of_the_road() {
+    let w = world();
+    let last = w.room(RoomKey::new(18, 33)).unwrap();
+    let hole_room = last.exits[NORTHWEST as usize].target;
+    assert_ne!(hole_room, RoomId(0), "trade_road_33 leads on northwest");
+    let hole = w.room(RoomKey::new(18, hole_room.0)).unwrap();
+    assert!(hole.desc.join(" ").contains("sinkhole"), "{:?}", hole.desc);
+    assert_eq!(
+        hole.exits[SOUTHEAST as usize].target,
+        RoomId(33),
+        "back southeast"
+    );
+    // an arena-spawn lair: nothing spawns on its own, its tick hook fills it to five
+    assert_eq!(
+        (
+            hole.minlevel,
+            hole.maxlevel,
+            hole.maxmonsters,
+            hole.mongroup
+        ),
+        (0, 0, 5, 1)
+    );
+    assert_eq!(hole.room_type, RoomType::Normal);
+    let road_13 = w.room(RoomKey::new(18, 13)).unwrap();
+    assert_eq!(
+        road_13.exits[WEST as usize].target,
+        RoomId(0),
+        "nothing west of 13"
+    );
     lua::stop();
 }

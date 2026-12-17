@@ -37,7 +37,7 @@ rb.existing(road, 'gate', M.GATE, { name = 'Western Gate',
     steel-banded hardwood. A guard tower stands north of the gate, manned by a lone
     sentry. Westwall St. continues to the north and south, while Crown street angles
     off to the east.]],
-  mongroup = 1 })
+  spawn = rb.spawn_group{ group = 'Wanderer' } })
 
 local road_path = {
     rb.W, rb.W, rb.W, rb.W,
@@ -76,6 +76,14 @@ rb.path(road, {
     path_id_base = 'trade_road_%d',
     path_map_name = 'The Old Trade Road',
     path_addendum_list = road_adendiums,
+    -- every room is a Wanderer room; two of them are lairs: the wild dogs by the dead cow,
+    -- and the goblin in the bushes
+    spawn = rb.spawn_group{ group = 'Wanderer' },
+    path_spawn_list = {
+        [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
+        [4] = rb.lair{ group = 'Wanderer', genmonster = M.GOBLIN_TRIBESMAN, maxmonsters = 1,
+            regendelay = 1 },
+    },
     room_blueprints = {
         room_desc = base_room_desc,
         verb_list = verb_list,
@@ -83,6 +91,21 @@ rb.path(road, {
         room_exit_addt = base_room_exit_addt,
         room_exit_addt_final = base_room_exit_addt_final
     }
+})
+
+-- The orc hole: a sinkhole at the end of the road, northwest of trade_road_33, filled as an
+-- arena is. Each combat round
+-- while players are in it, it spawns up to 2 monsters from the list, until it holds one a
+-- player (at least 2, at most 5).
+M.ORC_HOLE_MONSTERS = { 50, 6, 48, 18, 479, M.GOBLIN_TRIBESMAN }  -- wild dog, orc rogue,
+                       -- dark goblin archer, orc sentry, half-orc sentry, goblin tribesman
+rb.side_room(road, 'trade_road_33', rb.NW, {
+    id = 'orc_hole_1',
+    name = 'The Old Trade Road',
+    desc = [[A large sinkhole has opened up beside the road, and a small cave leads down. The
+      sound of war chants echoes from within. The road returns to the southeast.]],
+    spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = M.ORC_HOLE_MONSTERS,
+        min = 2, max = 5, per_round = 2 },
 })
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })

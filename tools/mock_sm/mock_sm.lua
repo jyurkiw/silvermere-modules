@@ -14,7 +14,8 @@
 --
 -- Mocked: sm.id.map, .room, .monster, .message and .text, each giving a number and printing
 -- it the first time; sm.define.room, .monster, .message and .text, each printing what it was
--- given.
+-- given. sm.room.on keeps the hook; sm.room.spawn, .players and .monsters work on a mock
+-- room; sm.mock.tick plays combat rounds through the tick hooks (tools/mock_sm/run.lua).
 -- sm.require('packs.<pack>.<file>') runs the pack's file from the repository, so a pack can
 -- load commons under the mock. Any other sm call prints its name and arguments, marked
 -- "(no mock)", and gives back a placeholder string, so a file runs to the end.
@@ -107,11 +108,12 @@ end
 -- starts that kind. Printed the first time a name gets its number.
 local function numberer(kind, first)
   local given, next_n = {}, first
-  return function(name)
+  -- quiet: the mock's own lookups, which print nothing
+  return function(name, quiet)
     if given[name] == nil then
       given[name] = next_n
       next_n = next_n + 1
-      print(('sm.id.%s(%s) -> %d'):format(kind, show(name), given[name]))
+      if not quiet then print(('sm.id.%s(%s) -> %d'):format(kind, show(name), given[name])) end
     end
     return given[name]
   end
@@ -119,15 +121,129 @@ end
 
 -- sm.id.room(name, map): a room number on `map`, from 1 on each map.
 local rooms_on = {}
-local function id_room(name, map)
+local function id_room(name, map, quiet)
   local key = tostring(map)
   rooms_on[key] = rooms_on[key] or numberer('room', 1)
-  return rooms_on[key](name)
+  return rooms_on[key](name, quiet)
 end
 
-local function definer(what)
+local function definer(what, after)
   return function(t)
     print(what .. ' ' .. show(t))
+    print('')
+    if after then after(t) end
+  end
+end
+
+-- The mock rooms, by 'map/room': their fields from sm.define.room, the players and monsters
+-- in them, and their own hooks (`on`).
+local rooms = {}
+local function mock_room(map, room)
+  local key = ('%s/%s'):format(tostring(map), tostring(room))
+  rooms[key] = rooms[key] or { map = map, room = room, fields = {}, players = {}, monsters = {} }
+  return rooms[key]
+end
+
+-- A defined room's fields kept, so spawns see its maxmonsters and ticks its own hooks.
+local function keep_room(t)
+  local map, room
+  if type(t.change) == 'table' then
+    map, room = t.change.map, t.change.room
+  elseif t.id ~= nil and t.map ~= nil then
+    map, room = t.map, id_room(t.id, t.map, true)
+  end
+  if map == nil then return end
+  local r = mock_room(map, room)
+  r.name = t.id or r.name
+  for k, v in pairs(t) do r.fields[k] = v end
+end
+
+-- sm.room.on(event, filter, fn): kept for sm.mock.tick.
+local hooks = {}
+local function room_on(event, filter, fn)
+  print(('sm.room.on(%s, %s, %s)'):format(show(event), show(filter), tostring(fn)))
+  print('')
+  hooks[#hooks + 1] = { event = event, filter = filter, fn = fn }
+end
+
+local function room_players(map, room) return mock_room(map, room).players end
+local function room_monsters(map, room) return mock_room(map, room).monsters end
+
+-- sm.room.spawn(map, room, opts): a mock monster in the mock room, or nil when the room's
+-- maxmonsters is full.
+local spawned = 0
+local function room_spawn(map, room, opts)
+  local r = mock_room(map, room)
+  local call = ('sm.room.spawn(%s, %s, %s)'):format(show(map), show(room), show(opts))
+  local cap = r.fields.maxmonsters
+  if cap and #r.monsters >= cap then
+    print(call .. ' -> nil (the room holds its maxmonsters, ' .. cap .. ')')
+    return nil
+  end
+  spawned = spawned + 1
+  local m = { id = spawned, kind = opts and (opts.monster or opts.group), map = map, room = room }
+  r.monsters[#r.monsters + 1] = m
+  print(('%s -> monster %d (the room holds %d)'):format(call, spawned, #r.monsters))
+  return m
+end
+
+-- Whether a room hook's filter takes the room.
+local function takes(filter, r)
+  if type(filter) ~= 'table' then return false end
+  if filter.map ~= nil and filter.map ~= r.map then return false end
+  if filter.maps ~= nil then
+    local ok = false
+    for _, m in ipairs(filter.maps) do ok = ok or m == r.map end
+    if not ok then return false end
+  end
+  if filter.rooms ~= nil then
+    local ok = false
+    for _, n in ipairs(filter.rooms) do ok = ok or n == r.room end
+    if not ok then return false end
+  end
+  if filter.who == 'player' and #r.players == 0 then return false end
+  return true
+end
+
+-- sm.mock.tick{ players = n, rounds = n, map = m, room = r }: plays combat rounds in every
+-- room a tick hook takes (or the one room given), with n mock players in it, running the
+-- room hooks' and the room's own tick handlers, which print what they spawn.
+function M.tick(opts)
+  opts = opts or {}
+  local players, rounds = opts.players or 1, opts.rounds or 3
+  -- the rooms to play: those a tick hook names, and those with their own
+  local list, seen = {}, {}
+  local function add(map, room)
+    local key = ('%s/%s'):format(tostring(map), tostring(room))
+    if seen[key] then return end
+    if opts.map and (opts.map ~= map or opts.room ~= room) then return end
+    seen[key] = true
+    list[#list + 1] = mock_room(map, room)
+  end
+  for _, h in ipairs(hooks) do
+    if h.event == 'tick' and type(h.filter) == 'table' and h.filter.rooms then
+      for _, n in ipairs(h.filter.rooms) do add(h.filter.map, n) end
+    end
+  end
+  for _, r in pairs(rooms) do
+    if type(r.fields.on) == 'table' and r.fields.on.tick then add(r.map, r.room) end
+  end
+  if opts.map then add(opts.map, opts.room) end
+  if #list == 0 then print('sm.mock.tick: no room has a tick hook') return end
+  for _, r in ipairs(list) do
+    r.players = {}
+    for i = 1, players do r.players[i] = { name = 'player ' .. i } end
+    print(('-- room %s/%s%s, %d player(s), %d round(s)'):format(tostring(r.map), tostring(r.room),
+      r.name and (' (' .. tostring(r.name) .. ')') or '', players, rounds))
+    for round = 1, rounds do
+      print(('-- round %d: %d monster(s) in the room'):format(round, #r.monsters))
+      local ctx = { room = { map = r.map, room = r.room } }
+      for _, h in ipairs(hooks) do
+        if h.event == 'tick' and takes(h.filter, r) then h.fn(ctx) end
+      end
+      if type(r.fields.on) == 'table' and r.fields.on.tick then r.fields.on.tick(ctx) end
+    end
+    print(('-- after %d round(s): %d monster(s)'):format(rounds, #r.monsters))
     print('')
   end
 end
@@ -193,13 +309,19 @@ local mock = area('sm', {
   require = sm_require,
   id = area('sm.id', {
     map = numberer('map', 18),
-    room = id_room,
+    room = function(name, map) return id_room(name, map) end,
     monster = numberer('monster', 9000),
     message = numberer('message', 20000),
     text = numberer('text', 20000),
   }),
+  room = area('sm.room', {
+    on = room_on,
+    spawn = room_spawn,
+    players = room_players,
+    monsters = room_monsters,
+  }),
   define = area('sm.define', {
-    room = definer('sm.define.room'),
+    room = definer('sm.define.room', keep_room),
     monster = definer('sm.define.monster'),
     message = definer('sm.define.message'),
     text = definer('sm.define.text'),
