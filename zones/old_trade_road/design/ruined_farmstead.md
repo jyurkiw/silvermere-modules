@@ -7,11 +7,13 @@ tutorial on monster spells is written from it.
 ## Status
 
 - **Proposed.** Nothing is built. The open questions are at the end.
-- **Engine:** everything this design uses is in silvermere-lua `main` (#121, monster spells and
-  the Monster school; #115, `p:give`, `p:take`, `p:add_exp`). Modules pins it from
-  silvermere-modules#104.
-- **Left out on purpose,** so it waits on nothing: hit spells on attacks (E4, #89), scripted
-  damage (E7, #117), monsters casting from scripts (E8, #118) and the cast hooks (E9, #119).
+- **Engine:** everything this design uses is in silvermere-lua, merged or in review:
+  - monster spells and the Monster school (#121, merged);
+  - `p:give`, `p:take`, `p:add_exp` (#115, merged);
+  - hit spells, monster groups (leaders and followers), spell `element` (#122);
+  - the `monster_cast` and `monster_cast_done` hooks, `p:damage`, `p:resist`, `p:end_spell`,
+    `m:ability` (#123, stacked on #122).
+- **Before content work starts:** #122 and #123 merged, and modules' `Cargo.lock` bumped to them.
 
 ## 1. Why: the tutorial gap
 
@@ -28,11 +30,12 @@ monster tutorial:
    Monster school keeps it out of the player schools.
 2. A monster's `spells` list: each `pct` its own chance, at most 100 together, at most 5, and the
    cast `level`.
-3. `createspell` and `deathspell`. They're cast at level 1 with no target, so they need a spell
-   that works without one: a room spell or a self buff.
-4. Through `commons.monsters.build_monster`, which passes the spell fields through as they are.
-5. Testing a cast: spawn the monster, call `cast_random` until the player's hit points drop, and
-   check that no player can learn the spell.
+3. A hit spell on a bite, decided in Lua: the `monster_cast` hook rolls the 10% and cancels
+   the rest; `round_tick` and `p:damage` do the poison's damage; `p:end_spell` ends it early.
+4. The Monster school keeping the venom out of every player's spellbook, and the stock cure
+   poison and racial immunity working on it as on any poison.
+5. Leaders and followers: the warden and his frogs as a group.
+6. Testing: a bite's venom cancelled and let through, the ticks, the cure, a kang.
 
 `monsters.md` section 8 then points to the new tutorial instead of saying spells are refused.
 
@@ -64,17 +67,45 @@ A farm burned out by the goblins, its well choked with frogspawn. Five rooms, on
 Levels sit between the road (level 1 to 3) and the camp's level-10 NPCs: 3 to 6. All through
 `commons.monsters.build_monster`, one file each in `zones/old_trade_road/monsters/`.
 
-| Monster | Level | Casts | Notes |
+| Monster | Level | Group | Notes |
 |---|---|---|---|
-| **tame marsh frog** | 3 | **frog spit** (Mon-0), 25%, level 5: small acid damage | Several in the yard and lane. Weak; the area's numbers. |
-| **goblin toad warden** | 5 | **croak of command** (Mon-0) as `createspell`: a room buff for the monsters (question 4) | Melee goblin with a goad. One in the barn. |
-| **bull frog** | 6 | **frog spit** 20%; **numbing slime** (Mon-0), 10%: a short slow or paralysis copied from a stock one | The pond's lair of one. |
-| | | **bursting gland** (Mon-0) as `deathspell`: a poison cloud on the room as it dies | Teaches the death spell. |
+| **goblin toad warden** | 5 | leader | Melee goblin with a goad. Wanders the farmstead with his frogs behind him. |
+| **tame frog** | 3 | follower | Weak; the area's numbers. Its bite carries the toad venom (below). |
+| **bull frog** | 6 | solo | The pond's lair of one. Its bite carries the venom too. |
 
-- **The spells** are each `like` a stock spell (acid spit 535, poison cloud 142, a stock slow),
-  with name, value and duration changed. None is a player spell.
-- **The giant cane toad** stays on the road, unchanged; its poison still waits on E4.
+- **Leaders and followers, no TAME command.** The stock group rules do it: the warden is
+  `grouprole = 'Leader'`, the frogs `grouprole = 'Follower'`, one `group` number for both
+  (100 or above: stock groups use 0 to 27).
+  - Give the frogs the warden's `maxfollow` (4). The original reads the limit from the first
+    follower's own `maxfollow` after it moves, so followers with 0 let only one follow.
+  - Followers only follow from their leader's room: the barn spawns the warden and his frogs
+    together (a `commons.rooms` lair with a list).
+- **The giant cane toad** on the road gets the venom bite too.
 - **No stock text** is copied: every name, description and line is new.
+
+### The toad venom
+
+The one new spell. A **Monster school** spell (`magic = 'Mon-0'`) the frogs' and toad's bite
+carries as its `hitspell`, so it's tried on every bite that does damage. Lua decides the rest:
+
+| | |
+|---|---|
+| **Spell** | `toad_venom`, Mon-0, `element = 'poison'`, lasting 7 rounds (35 seconds). Its one ability is `Poison` at 0: it marks the player poisoned without the stock 30-second poison level. |
+| **Chance** | A `monster_cast` hook: for `toad_venom` with `c.kind == 'hit'`, `math.random(100) > 10` returns `false` (cancelled, nothing said). 10% of damaging bites poison. |
+| **Damage** | A `round_tick` hook (every 5-second round): each player with the venom (`p:has_spell`) takes 1 or 2, weighted to 1, through `p:damage{ amount, element = 'poison' }`, and is told. |
+| **Resisting** | After each tick, a roll to shake it off early: `p:end_spell(VENOM)`. |
+| **Average** | 7 over the spell's 7 rounds with the numbers below; at most 14. |
+| **Cure** | Cure poison from any priest or druid ends it: the stock Cure Poison ends a lasting spell whose element is Poison. |
+| **Kang** | Racial Poison Immunity: the stock `Poison` ability skips the immune, so a kang never gets the spell; and `p:damage` with `element = 'poison'` deals them 0 (`p:resist('poison')` is 100). |
+
+The numbers (question 8), each giving an average of 7 over the 7 rounds:
+
+| 2 damage | Per round | Resist a round | Rounds on average | Runs all 7 rounds |
+|---|---|---|---|---|
+| 10% | 1.10 | 3.2% | 6.4 | 82% |
+| 20% | 1.20 | 6.1% | 5.8 | 68% |
+| **25%** (proposed) | 1.25 | 7.5% | 5.6 | 62% |
+| 30% | 1.30 | 8.9% | 5.4 | 57% |
 
 ## 4. Quests
 
@@ -84,36 +115,40 @@ Through `quest_tracker`, given by the camp's NPCs, so the farmstead feeds the ro
 - **The tired priest, "Frog venom":** bring him 5 venom glands for an antidote. The bull frog
   and the toad warden drop a gland (a defined item, like the black horse emblem); "give glands"
   or a hand-in at the priest takes them with `p:take` and pays with `p:give` and `p:add_exp`.
-  Repeatable or once (question 5).
+  Repeatable or once (question 4).
 - **Captain Janus, "The toad wardens":** kill the goblin toad warden (a `kill_named`
-  objective), once, after the black horse emblems have started (question 6).
+  objective), once, after the black horse emblems have started (question 5).
 
 ## 5. Tests
 
 As the road's (`zones/old_trade_road/tests/road.rs`):
 - the branch's exits both ways and the walk from the road;
-- each monster's spells loaded where they should be (the record's slots, cumulative pct);
-- a frog casting frog spit at a player in a fight, and no player able to learn a Mon-0 spell;
-- the bull frog's death spell going off;
+- the warden and frogs in one group: when the warden walks, his frogs come along;
+- a bite's venom: cancelled by the 10% roll, let through, ticking 1 or 2 a round, ended early
+  by the resist roll, ended by cure poison, never on a kang; no player able to learn it;
 - the quests: the glands dropping, the hand-in and its pay, Janus's kill credit.
 
 ## 6. Build order
 
-1. **Support (a strong model):** the monster-spell tutorial's text and `monsters.md` section 8;
+1. **Support (a strong model):** after #122 and #123 merge and the lock bump, the
+   tutorial's text and `monsters.md` section 8;
    the skills brought up to date (section 7). Before anything below.
-2. **Content (Sonnet can do it):** the rooms, the monsters and their spells, the drops, tests.
+2. **Content (Sonnet can do it):** the rooms, the monsters, the venom, the drops, tests.
 3. **Content:** the quests.
 4. Review before each merge.
 
 ## 7. Before Sonnet takes the content
 
-The engine is done for this design. The guidance Sonnet reads isn't:
+The engine is done for this design (#122 and #123 to merge). The guidance Sonnet reads isn't:
 - **`skills/silvermere-rooms-zones`** says "monsters defined in Lua" aren't covered yet: wrong
   since monster definitions landed, and it would steer Sonnet away from them.
 - **No monster skill.** Monsters are spread over the rooms skill (one line) and the commons
   README. A short `silvermere-monsters` skill: `build_monster`, attacks, drops (`monster_loot`
-  with a map and `spawn_room` check), spells and the Monster school, and the traps
-  (`createspell` at level 1 with no target; cast level 0-127).
+  with a map and `spawn_room` check), groups (and the `maxfollow` trap), hit spells, spells
+  and the Monster school, the `monster_cast` hooks and `p:damage`, and the traps (a
+  single-target list spell is cast at level 0; `createspell` at level 1 with no target).
+- **`skills/silvermere-combat-scripting`** should point at the monster cast hooks for monster
+  behaviour (interrupts, mute, boss phases).
 - **`monsters.md` section 8** (above).
 - **`skills/silvermere-quests`** should name `p:take`, `p:give{gold=}`, `p:add_exp` and
   `p:group()` as the reward and hand-in tools, with Janus's emblems as the example.
@@ -123,10 +158,10 @@ The engine is done for this design. The guidance Sonnet reads isn't:
 1. **Which road room** does the lane leave from? A low-numbered room (3 to 6, near the city)
    suits level 3 to 6 monsters. The direction must be one the room doesn't use.
 2. **Plain exit or hidden** (GO LANE, like GO TRAIL)?
-3. **Frogs or toads?** The camp's priest talks of goblins wrangling cane toads. Are the tamed
-   frogs a second kind (marsh frogs, a bull frog), or more toads?
-4. **The toad warden's create spell:** a buff for the monsters in the room, or something on
-   himself? A room buff from a monster may need checking: it's cast with no target.
-5. **The priest's venom quest:** once, or repeatable like the emblems? And the pay?
-6. **Janus's toad warden quest:** wanted, and gated on the emblems?
-7. **The name in game:** "the ruined farmstead" for the rooms, or a farm with a name?
+3. **Frogs and toads:** tame frogs and a bull frog at the farmstead, and the venom on the road's
+   cane toad too?
+4. **The priest's venom quest:** once, or repeatable like the emblems? And the pay?
+5. **Janus's toad warden quest:** wanted, and gated on the emblems?
+6. **The name in game:** "the ruined farmstead" for the rooms, or a farm with a name?
+7. **The resist roll:** a flat chance a round, or one that grows with the player's health?
+8. **The numbers:** 25% for 2 damage with a 7.5% resist a round, or another row?
