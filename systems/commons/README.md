@@ -624,7 +624,7 @@ all of `sm.define.monster`'s fields, passed on as they are, plus these:
 | `death` | The death line, `<id>_dies` | `deathmsg` |
 | `names` | A name list, `<id>_names` (see `monsters.name_list`) | `namelist` |
 | `greeting` | What it says to GREET, `<id>_greeting`, the talk block's link | `talktext` (with `answers`) |
-| `answers` | Its ASK answers, `{ { 'KEYWORD', 'answer' }, ... }`: each `<id>_answer_<n>`, listed in the talk block `<id>_talk` in that order | `talktext` |
+| `answers` | Its ASK answers, `{ { 'KEYWORD', 'answer' }, ... }`: each `<id>_answer_<n>`, listed in the talk block `<id>_talk` in that order. An answer with `clause = 'name'` runs that [`sm.clause`](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#the-lua-clause-in-text-scripts) after its text, through a script block `<id>_answer_<n>_lua` the answer links to | `talktext` |
 
 An attack takes the game's fields (`pct`, `accuracy`, `min`, `max`, `energy`) and:
 
@@ -639,6 +639,18 @@ An attack takes the game's fields (`pct`, `accuracy`, `min`, `max`, `energy`) an
 
 ASK matches the keywords in the order given, and the first match answers, so put long
 keywords before short ones they contain.
+
+An answer that must do something, or say something that depends on the player, names a
+clause: the game shows the answer's text, then runs the clause with the player who asked.
+Clause names are shared by every pack, so start yours with your pack's name.
+
+```lua
+sm.clause('old_trade_road_forde_dogs', function(p)
+    p:tell('"Why are we still talking?"')
+end)
+-- in build_monster's answers:
+{ 'DOGS', 'Old Forde scratches his beard.', clause = 'old_trade_road_forde_dogs' },
+```
 
 ```lua
 monsters.build_monster {
