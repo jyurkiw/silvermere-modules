@@ -42,13 +42,15 @@ Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 co
 | E2: removing items from a shop, [silvermere-lua#87](https://github.com/jyurkiw/silvermere-lua/issues/87) | Old Forde as the warlock enchant vendor |
 | E3: loading packs in dependency order, [silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88) | Old Forde's pack putting the Arena Entrance back |
 | E4: `hitspell` on defined monsters, [silvermere-lua#89](https://github.com/jyurkiw/silvermere-lua/issues/89) | The giant cane toad's poison |
+| E5: `sm.define.trainer`, [silvermere-lua#93](https://github.com/jyurkiw/silvermere-lua/issues/93) | Pack trainers; pack classes reaching level 11; Janus's series reward |
+| E6: a player's group from Lua, [silvermere-lua#94](https://github.com/jyurkiw/silvermere-lua/issues/94) | Group kill credit in the quest tracker |
 | Stale `active_monsters` rows (an issue comment) | Monsters saved under old names or counts |
 
 Then:
 - **Old Forde's pack** (`old_forde_weapon_enchant_vendor`), after E1 to E3 (silvermere-lua#86, silvermere-lua#87, silvermere-lua#88): the warlock enchant
   vendor in the warmage camp, who drops the silver athame (1%).
-- **Old Forde's quest:** helps warlocks, and war mages if installed, make or earn a silver athame
-  without killing him.
+- **Old Forde's quest:** parts from monster drops, which he forges into a silver athame, so
+  nobody has to kill him for one ([Quests](#quests)).
 - **The toad's poison,** after E4 (silvermere-lua#89).
 
 ## Pack tables
@@ -80,11 +82,27 @@ those.
 | 9 | Tools show `arena-spawn` lairs (orc hole, bridge, arena): their lists reach smt (needs no spaces; can go first) | this repo, silvermere-tools |
 | 10 | Docs: `docs/pack-tables.md`, a book chapter, the skills | all three |
 
-## Quests planned
+## Quests
 
-- **Captain Janus** (the warmage camp): a quest giver, an alternative to the graveyard trainer
-  for going from level 10 to 11.
-- **Old Forde's athame quest** (above).
+Designed in [quests.md](systems/quests/design/quests.md): an API for quest packs, with
+**support work** (the engine, `commons`, system packs) kept apart from **pack work** (the
+quests). Support work ships with a book page, a skill and copyable tests, so pack work can
+be done by cheaper models.
+
+Support work, in order:
+1. **`quest_tracker`**, a system pack: kill objectives, progress lines, `QUESTS`, kept in
+   `sm.saved` (a pack tables store later).
+2. **`commons.quests.hand_in`**, for the classic check-take-give quest.
+3. **E5** (`sm.define.trainer`), then `trainer =` in `commons.rooms`.
+4. **E6** (a player's group), then group credit in the tracker.
+5. **`carry` and `visit` objectives.**
+
+Quests planned (pack work, [warmage_camp.md](zones/old_trade_road/design/warmage_camp.md#10-quests)):
+- **Captain Janus's series** (the warmage camp): level 11 for finishing it, the road's
+  alternative to the graveyard. Leg 1, a kill count at the orc hole, after the tracker.
+- **Old Forde's athame quest:** parts from monster drops, forged by Forde. After his pack.
+
+Events have notes, not a design yet: [events.md](systems/events/design/events.md).
 
 ## Classes in design
 
