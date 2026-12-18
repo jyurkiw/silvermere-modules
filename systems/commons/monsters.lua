@@ -88,7 +88,8 @@ end
 --   names     a name list for M.name_list: `<id>_names`
 --   greeting  what it says to GREET: `<id>_greeting`, the link of its talk block `<id>_talk`
 --   answers   its ASK answers, { { 'KEYWORD', 'answer' }, ... }, matched in that order:
---             `<id>_answer_<n>`, listed in `<id>_talk`
+--             `<id>_answer_<n>`, listed in `<id>_talk`. An answer with `clause = 'name'`
+--             runs that sm.clause after its text (`<id>_answer_<n>_lua`)
 -- Returns the monster's number.
 function M.build_monster(opts)
   local pack = opts.pack
@@ -148,7 +149,18 @@ function M.build_monster(opts)
         error(("commons.monsters.build_monster: answers[%d] is { 'KEYWORD', 'answer' }"):format(i), 2)
       end
       local answer_id = ('%s_answer_%d'):format(id, i)
-      sm.define.text { id = answer_id, text = text }
+      local answer_text = { id = answer_id, text = text }
+      if answer.clause ~= nil then
+        -- the answer's text links to a script block of one line, `lua <clause>`: ASK shows
+        -- the text, then runs the block
+        if type(answer.clause) ~= 'string' or not answer.clause:match('^[%w_]+$') then
+          error(("commons.monsters.build_monster: answers[%d].clause is the name sm.clause gave "
+            .. "a function (letters, digits and _)"):format(i), 2)
+        end
+        sm.define.text { id = answer_id .. '_lua', text = 'lua ' .. answer.clause }
+        answer_text.link = sm.id.text(answer_id .. '_lua')
+      end
+      sm.define.text(answer_text)
       lines[i] = keyword:upper() .. ':' .. sm.id.text(answer_id)
     end
     local talk = { id = id .. '_talk', text = table.concat(lines, '\n') }

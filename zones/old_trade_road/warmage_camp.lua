@@ -1,6 +1,7 @@
 -- The hidden warmage camp (design/warmage_camp.md): GO TRAIL from room 6 of the road, down a
 -- warded game trail, to a hidden camp of royal army mages: the camp, its medical tent (the
--- tired priest) and its command tent (Captain Janus, and the map to READ).
+-- tired priest) and its command tent (Captain Janus, and the map to READ). Old Forde sits at
+-- the camp's edge.
 --
 -- Returns add(road): adds the camp and the trail to the road's graph. old_trade_road.lua calls
 -- it after the road, since the trail starts from trade_road_6.
@@ -11,6 +12,7 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local CAPTAIN_JANUS = sm.require('packs.old_trade_road.monsters.captain_janus')
 local TIRED_PRIEST = sm.require('packs.old_trade_road.monsters.tired_priest')
+local OLD_FORDE = sm.require('packs.old_trade_road.monsters.old_forde')
 
 -- One friendly NPC in a tent: there while a player is, back 10 minutes after a kill. Nothing
 -- else spawns in the camp.
@@ -28,6 +30,8 @@ local function add_camp(road)
           trees. A handful of patched canvas tents huddle around a smouldering cookfire, and robed
           figures move quietly between them. A large tent marked with a red cross stands to the
           south, while a smaller, ramshackle tent leans to the west.]],
+        -- Old Forde, on his crate at the camp's edge (the test quest's giver for now)
+        spawn = camp_npc(OLD_FORDE),
     })
     rb.side_room(road, 'warmage_camp', rb.S, {
         id = 'medical_tent',
