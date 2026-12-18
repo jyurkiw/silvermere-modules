@@ -34,7 +34,8 @@ Last updated: 2026-12-17.
 ## Waiting on silvermere-lua
 
 Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 come from
-[warmage_camp.md](zones/old_trade_road/design/warmage_camp.md), section 6.
+[warmage_camp.md](zones/old_trade_road/design/warmage_camp.md), section 6. E7 to E10 are
+the gaps in monster spells and scripted spell effects.
 
 | Issue | What it unblocks |
 |---|---|
@@ -44,6 +45,10 @@ Engine changes are made in silvermere-lua and filed there as issues. E1 to E4 co
 | E4: `hitspell` on defined monsters, [silvermere-lua#89](https://github.com/jyurkiw/silvermere-lua/issues/89) | The giant cane toad's poison |
 | E5: `sm.define.trainer`, [silvermere-lua#93](https://github.com/jyurkiw/silvermere-lua/issues/93) | Pack trainers; pack classes reaching level 11; Janus's series reward |
 | E6: a player's group from Lua, [silvermere-lua#94](https://github.com/jyurkiw/silvermere-lua/issues/94) | Group kill credit in the quest tracker |
+| E7: `p:damage{}`, scripts damaging a player, [silvermere-lua#117](https://github.com/jyurkiw/silvermere-lua/issues/117) | Scripted damage to players: damage over time, traps, backlash, exploding corpses |
+| E8: `m:cast(spell, target)`, a monster casting on purpose, [silvermere-lua#118](https://github.com/jyurkiw/silvermere-lua/issues/118) | Scripted fights: boss phases, monsters reacting to players |
+| E9: `monster_cast` and `monster_cast_done` hooks, [silvermere-lua#119](https://github.com/jyurkiw/silvermere-lua/issues/119) | Spell reflection, interrupts, counterspells; bosses changing spells by phase |
+| E10: monster spells on defined monsters, and the Monster school (`Mon-0`), [silvermere-lua#120](https://github.com/jyurkiw/silvermere-lua/issues/120) | Pack monsters that cast, with spells of their own kept out of the player schools |
 | Stale `active_monsters` rows (an issue comment) | Monsters saved under old names or counts |
 
 Then:
