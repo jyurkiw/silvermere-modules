@@ -5,8 +5,8 @@ with a poisoned bite; random spawns along the road; and Old Forde, a warlock who
 warlock weapon enchants from a pack of his own. Room numbers are the road's as of #87 (the
 bridge at 14 to 16).
 
-Later, the camp's NPCs give the quests that make the road an alternative to the graveyard
-trainer for level 10 to 11. That's out of scope here: this design only puts them in place.
+The camp's NPCs give the quests that make the road an alternative to the graveyard
+trainer for level 10 to 11: see [section 10](#10-quests).
 
 There's no command exit tutorial yet. The camp's GO TRAIL is the first command exit in the
 road, so it gets the tutorial section (8).
@@ -279,6 +279,51 @@ Later:
 - **Old Forde's quest** for the athame, for warlocks and war mages, after his pack.
 
 The first four are on top of #87, since its room numbers are the ones used here.
+
+## 10. Quests
+
+Pack work: these use only what [quest support](../../../systems/quests/design/quests.md)
+gives (the `quest_tracker` pack, `commons.quests`, and E5 for the trainer).
+
+### Captain Janus: the road to level 11
+
+- **A series.** Janus sends the player on several legs; the reward for the whole series is
+  **level 11**, the road's alternative to the graveyard's tomb quests. After 11 the player
+  trains at the stock trainers (the High Level Trainer for 12-20) or at a trainer in the
+  royal army's camp across the river (not built yet).
+- **Only leg 1 is designed now.** The other legs and the series' end come later.
+
+**Leg 1: the orc hole.**
+
+- **Given by** Janus, on a keyword that follows from his talk (proposed: `ask janus orcs`,
+  or a new `DUTY` / `WORK` answer after DANGER). His lua clause starts the tracker quest.
+- **The objective:** a kill count at the orc hole, through the tracker: `kind = 'kill'`,
+  `where` = the orc hole, counted as "Orcs slain at the orc hole: n/N".
+- **Hand in:** back to Janus; when the tracker says done, he marks the leg finished and
+  sends the player on to leg 2 (when it exists).
+
+**How level 11 is granted** (for the series' end, to design with it): a level-11 trainer
+for every class (`sm.define.trainer`, E5, `trainclass` every class, levels 11-11),
+somewhere in the camp, gated so only a player who finished the series can use it: an
+Ability exit, `before_enter`, or TRAIN refusing with "You haven't progressed far enough to
+use this trainer." This is also what gives pack classes a way to 11 at all.
+
+### Old Forde: the silver athame
+
+- **Gather parts** from enemies, mostly monster drops, and bring them to Forde, who forges a
+  silver athame. The classic shape: `commons.quests.hand_in` checks and takes the parts, and
+  gives the athame.
+- **Built after his pack** (section 5), which waits on E1 to E3.
+- **To design with his pack:** which parts, from which monsters, and at what drop chance;
+  whether the tracker counts parts (`carry` objectives) so the player sees progress.
+
+### Open questions (quests)
+
+1. **Leg 1's target:** any monster killed in the orc hole, or only some kinds from its list
+   (wild dog, orc rogue, dark goblin archer, orc sentry, half-orc sentry, goblin tribesman)?
+2. **Leg 1's count:** how many? (10 proposed.)
+3. **Leg 1's own reward,** if any, beyond moving the series on (experience, coin, an item)?
+4. **Old Forde's quest:** for warlocks and war mages only, or anyone?
 
 ## Open questions
 
