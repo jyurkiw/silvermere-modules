@@ -132,8 +132,9 @@ tracker.finish(p, 'janus_orc_hole')    -- marks it finished; the pack gives the 
 - **Rewards are the pack's.** `finish` only records the quest as finished. The pack's
   hand-in line gives the reward with stock clauses or `p:give`.
 - **Storage:** one interface inside the tracker. Today it's `sm.saved(p)` under the tracker's
-  own key; with pack tables it's a store of the tracker's (a quest log, queryable). Quest
-  packs only call the tracker, so they don't change.
+  own key; with pack tables it's the tracker's own tables, designed in
+  [quest_tracker/design/tables.md](../../quest_tracker/design/tables.md). Quest packs only
+  call the tracker, so they don't change.
 - **Repeatable quests and resets** (`repeat = true`, or a reset after so many hours): in the
   first version or later, see [open questions](#open-questions).
 
