@@ -385,6 +385,35 @@ fn a_bad_definition_stops_the_pack_and_says_what_to_fix() {
 }
 
 #[test]
+fn quests_lists_the_quests_in_progress_with_their_counts() {
+    let mut w = with_tracker();
+    let p = player(&mut w, "Devin");
+    let quests = |w: &mut World| {
+        lines(w, p);
+        silvermere_engine::commands::input::execute_input(w, p, "quests", false);
+        lines(w, p).join("\n")
+    };
+    assert!(quests(&mut w).contains("You have no quests in progress."));
+    call(&mut w, "start", p, "rats", "");
+    call(&mut w, "start", p, "kobold", "");
+    kill(&mut w, RAT, 1, p);
+    let seen = quests(&mut w);
+    assert!(seen.contains("Your quests:"), "{seen}");
+    assert!(seen.contains("Rat catcher"), "{seen}");
+    assert!(seen.contains("Rats killed in the arena: 1/2"), "{seen}");
+    assert!(
+        !seen.contains("kobold"),
+        "the kobold quest opts out of the display: {seen}"
+    );
+    kill(&mut w, RAT, 2, p);
+    assert!(quests(&mut w).contains("Rats killed in the arena: 2/2"));
+    call(&mut w, "finish", p, "rats", "");
+    let seen = quests(&mut w);
+    assert!(seen.contains("You have no quests in progress."), "{seen}");
+    lua::stop();
+}
+
+#[test]
 fn the_tracker_is_called_by_account_and_kills_without_a_player_count_for_no_one() {
     let mut w = with_tracker();
     let p = player(&mut w, "Devin");

@@ -77,7 +77,7 @@ More kinds (`carry`, `visit`) are planned.
 
 - **`series`** (at most 24 characters) and **`step`** (0 or more) put quests in order, as parts of a longer story. The tracker keeps them; moving a player from one step to the next is your pack's, with `start` on the next quest when the last one finishes.
 - **`general`** is a table of your own data about the quest, the same for every player. It's kept in the tracker's tables, for tools to read.
-- **`ui_tracking = { opt_out = true }`** leaves the quest out of the tracker's display (the `quests` command, coming). Use it for a quest you show yourself: its progress is still kept, and you write your own display.
+- **`ui_tracking = { opt_out = true }`** leaves the quest out of the tracker's display (the `quests` command). Use it for a quest you show yourself: its progress is still kept, and you write your own display.
 - **`credit`**: see [step 5](#5-who-a-kill-counts-for).
 </details>
 
@@ -97,6 +97,14 @@ quests.state(p, 'orchole1')     -- nil (never started), 'active' or 'complete'
 quests.done(p, 'orchole1')      -- active, with every objective met?
 quests.progress(p, 'orchole1', 'orcs')   -- 4, 10
 quests.finish(p, 'orchole1')    -- marks it complete: true, or false when p isn't on it
+```
+
+Players see their quests with the tracker's **QUESTS** command: each quest they're on and haven't finished, with its objectives' counts. A finished quest leaves the list.
+
+```text
+Your quests:
+  The orc hole
+    Orcs slain at the orc hole: 4/10
 ```
 
 Once a quest is started, every kill that fits an objective adds one and tells the player:

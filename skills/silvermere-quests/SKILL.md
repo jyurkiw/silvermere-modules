@@ -43,8 +43,7 @@ Read first: `book/src/tutorials/quests.md`. The tracker's API is the top of
 
 ## Opting out of the display
 
-`ui_tracking = { opt_out = true }` keeps a quest out of the tracker's display (the `quests`
-command). The tracker still keeps its progress; the pack shows it itself.
+`ui_tracking = { opt_out = true }` keeps a quest out of the tracker's display (the `QUESTS` command). The tracker still keeps its progress; the pack shows it itself.
 
 ## Testing
 

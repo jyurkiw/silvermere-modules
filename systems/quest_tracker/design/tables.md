@@ -79,8 +79,7 @@ Notes:
   (`{"objectives": {"orcs": 4}}`). The rest of `status_json`, and every flag, is the pack's.
   The tracker's `set_data` refuses an `objectives` field and `data` leaves it out.
 - **`ui_opt_out`** is a quest's `ui_tracking = { opt_out = true }`, written by the sync. An
-  opted-out quest is left out of the tracker's display (the `quests` command, designed
-  later). It still keeps its progress here, through the same API, and its pack shows it
+  opted-out quest is left out of the tracker's display (the `quests` command). It still keeps its progress here, through the same API, and its pack shows it
   however it likes. **Proposed:** set per quest in its definition, not in the pack's
   `pack.toml`, since the tracker reads definitions, not other packs' manifests.
 - **`JSONB` for both documents.** Scripts never query the database (rows load into memory

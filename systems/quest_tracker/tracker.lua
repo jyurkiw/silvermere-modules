@@ -302,6 +302,45 @@ sm.on('monster_loot', function(m, killer, pet)
   end
 end)
 
+-- ---------------------------------------------------------------- the quests command
+
+-- The lines QUESTS shows `p`: each quest they're on and haven't finished, by name, with its
+-- objectives' counts. Quests that opt out of the display (`ui_tracking`), and quests no pack
+-- defines any more, aren't shown.
+function M.lines(p)
+  sync()
+  local names = {}
+  for name, id in pairs(pack_ids) do names[id] = name end
+  local shown = {}
+  for k, row in progress:rows(p) do
+    local pack = names[k[1]]
+    local def = pack and defs[pack] and defs[pack][k[2]]
+    if def and not def.opt_out and not row.complete then
+      shown[#shown + 1] = { def = def, got = objectives_of(row) }
+    end
+  end
+  if #shown == 0 then return { 'You have no quests in progress.' } end
+  table.sort(shown, function(a, b)
+    if a.def.name ~= b.def.name then return a.def.name < b.def.name end
+    return a.def.pack .. ':' .. a.def.key < b.def.pack .. ':' .. b.def.key
+  end)
+  local out = { 'Your quests:' }
+  for _, s in ipairs(shown) do
+    out[#out + 1] = '  ' .. s.def.name
+    for _, obj in ipairs(s.def.objectives) do
+      out[#out + 1] = ('    %s: %d/%d'):format(obj.text, math.min(s.got[obj.id] or 0, obj.count), obj.count)
+    end
+  end
+  return out
+end
+
+sm.command{ word = 'quests', min = 5,
+  run = function(p)
+    for i, line in ipairs(M.lines(p)) do
+      if i == 1 then p:tell(line, 'cyan') else p:tell(line) end
+    end
+  end }
+
 -- ---------------------------------------------------------------- a pack's handle
 
 -- The calls a quest pack makes, for its own quests.
