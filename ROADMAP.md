@@ -58,7 +58,16 @@ Then:
 A database space of its own for each pack that asks for one: a PostgreSQL schema, or a
 SQLite file. It's big: it splits by database, by layer, and across three repos. The design,
 the plan and its decisions are in [pack_tables.md](systems/pack_tables/design/pack_tables.md).
-Nothing is built.
+
+**Built on PostgreSQL** (silvermere-lua #97 to #107, merged 2026-12-18): parts 0, 1, 2 and 4.
+- **A pack's space:** its own schema and role, made with `--admin-url` or `--print-sql`.
+- **What can block it:** a role or schema already taken stops the install. `scripts db init` makes the space once that's fixed.
+- **Tables:** migrations with checksums, and the echo of silvermere's content tables.
+- **Install checks:** a pack's reference into silvermere's tables that would block silvermere's own deletes stops the install.
+- **Backups:** a restored backup is handed back to the pack.
+- **Security:** a pack's SQL runs logged in as its own role.
+
+Next is part 5, then 6: the stores the quest tracker keeps its data in. SQLite (part 3) waits.
 
 **Terminology:** this feature is **pack tables**, never "mod tables" or "module DB".
 Silvermere already uses "mod" for Nightmare Redux `.mdb` mods (`/v1/mods`). The book will
@@ -91,7 +100,9 @@ be done by cheaper models.
 
 Support work, in order:
 1. **`quest_tracker`**, a system pack: kill objectives, progress lines, `QUESTS`, kept in
-   `sm.saved` (a pack tables store later).
+   its own pack tables from the start
+   ([tables.md](systems/quest_tracker/design/tables.md), agreed). After pack tables parts
+   5 and 6; PostgreSQL only until SQLite spaces (part 3).
 2. **`commons.quests.hand_in`**, for the classic check-take-give quest.
 3. **E5** (`sm.define.trainer`), then `trainer =` in `commons.rooms`.
 4. **E6** (a player's group), then group credit in the tracker.
