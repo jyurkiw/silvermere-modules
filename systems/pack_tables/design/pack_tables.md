@@ -194,7 +194,9 @@ data/packs/armsman/          its data: never touched by either
 ```
 
 `scripts update` swaps pack folders and `scripts remove` deletes them; neither reaches the
-data folder, so a pack's data survives both. 
+data folder, so a pack's data survives both. It's the same folder silvermere-lua's planned
+pack files (`sm.file`, phase 7 of its implementation plan) use: a pack's text files and its
+SQLite file sit side by side.
 
 ### The echo of silvermere's schema
 
@@ -471,7 +473,9 @@ SQLite half.
 ## The parts
 
 Each part is a run of small stacked PRs with its own tests. With `[scripts.tables]` off,
-nothing changes for a server.
+nothing changes for a server. The PRs are listed as steps T0 to T12 (and T-L1, T-L2 for
+part 9) in phase 9 of silvermere-lua's implementation plan,
+[debug-plan.md](https://github.com/jyurkiw/silvermere-lua/blob/main/design/debug-plan.md#phase-9-pack-tables).
 
 ### 0. Groundwork
 
@@ -526,8 +530,8 @@ silvermere-lua. Rows loaded when a character enters, written and dropped when th
 
 ### 7. Sharing between packs
 
-silvermere-lua. Waits on packs loading in dependency order (E3,
-[silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88)).
+silvermere-lua. Waits on packs loading in dependency order
+([silvermere-lua#88](https://github.com/jyurkiw/silvermere-lua/issues/88)).
 
 ### 8. Hooks instead of writes
 
