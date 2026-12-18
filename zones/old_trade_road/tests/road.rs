@@ -819,13 +819,21 @@ fn old_fordes_test_quest_is_taken_tracked_and_handed_in() {
     assert!(seen.contains("Kill two wild dogs: done"), "{seen}");
     set_user_location(&mut w, id, camp, true);
     assert!(say(&mut w, "quests").contains("Kill two wild dogs: 2/2"));
-    // complete: handed in, and off the list
+    // complete: handed in, paid 5 gold and 250 experience, and off the list
+    let purse = |w: &World| {
+        let p = w.session(id).unwrap().player().unwrap();
+        (p.coins.gold, p.exp)
+    };
+    let (gold, exp) = purse(&w);
     let seen = say(&mut w, "ask forde dogs");
     assert!(seen.contains("Well damn! Ya did it!"), "{seen}");
     assert!(
         seen.contains("Quest complete: Old Forde's test quest"),
         "{seen}"
     );
+    assert!(seen.contains("Old Forde presses 5 gold on you."), "{seen}");
+    assert!(seen.contains("You gain 250 experience"), "{seen}");
+    assert_eq!(purse(&w), (gold + 5, exp + 250));
     let seen = say(&mut w, "quests");
     assert!(seen.contains("You have no quests in progress."), "{seen}");
     assert!(!seen.contains("wild dogs"), "{seen}");
