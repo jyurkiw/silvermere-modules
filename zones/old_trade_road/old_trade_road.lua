@@ -26,6 +26,11 @@ M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_arche
 M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
 M.CARNIVEROUS_GIANT_CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
 M.GIANT_CANE_TOAD = sm.require('packs.old_trade_road.monsters.giant_cane_toad')
+-- the room before the bridge: the road's first monsters with spells (the toad's venom is a
+-- file of its own)
+M.TOAD_VENOM = sm.require('packs.old_trade_road.toad_venom').VENOM
+M.GIANT_POISON_TOAD = sm.require('packs.old_trade_road.monsters.giant_poison_toad')
+M.GOBLIN_HEXER = sm.require('packs.old_trade_road.monsters.goblin_hexer')
 
 -- the road's rooms as a graph: the gate, the road and the places off it are added to it, then
 -- defined
@@ -153,6 +158,12 @@ rb.path(road, {
         [10] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 1, regendelay = 2 },
         [12] = rb.lair{ group = 'Wanderer', genmonster = M.GIANT_CANE_TOAD, maxmonsters = 1,
             regendelay = 2 },
+        -- the room before the bridge: a giant poison toad and a goblin hexer, one of each;
+        -- one killed comes back 4 minutes later
+        [13] = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+            always = { M.GIANT_POISON_TOAD, M.GOBLIN_HEXER },
+            monsters = { M.GIANT_POISON_TOAD, M.GOBLIN_HEXER },
+            min = 2, max = 2, per_round = 2, regendelay = 4 },
         [20] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 },
         [22] = rb.lair{ group = 'Wanderer', genmonster = M.CARNIVEROUS_GIANT_CICADA, maxmonsters = 2, regendelay = 1 }
     },

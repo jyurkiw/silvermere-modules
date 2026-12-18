@@ -38,6 +38,9 @@ pub const TOAD: &str = include_str!("../monsters/giant_cane_toad.lua");
 pub const FORDE: &str = include_str!("../monsters/old_forde.lua");
 pub const FORDE_QUEST: &str = include_str!("../forde_test_quest.lua");
 pub const JANUS_EMBLEMS: &str = include_str!("../janus_emblems.lua");
+pub const TOAD_VENOM: &str = include_str!("../toad_venom.lua");
+pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
+pub const HEXER: &str = include_str!("../monsters/goblin_hexer.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -91,6 +94,29 @@ fn world() -> World {
     for n in [295, 223, 68, 486] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
+    }
+    // the spells the pack names: magic missile (stock 1), the hexer's, and what the toad
+    // venom is made like: a damage spell at one target
+    {
+        use silvermere_types::enums::{Ability, Magery, SpellTarget, SpellType};
+        let mm = silvermere_testkit::fixtures::casting::spell(
+            1,
+            "magic missile",
+            "mmis",
+            SpellType::Autocombat,
+            SpellTarget::MonsterOrSingle,
+            Magery::Mage,
+            1,
+            1000,
+            1,
+            (4, 12),
+            (0, 0, 0, 0),
+            0,
+            0,
+            0,
+            &[(Ability::DamageArmour, 0)],
+        );
+        w.spells.insert(mm.number, mm);
     }
     for n in [47, 46, 48, 449].into_iter().chain(RIVER) {
         let mut st = state.clone();
@@ -154,6 +180,7 @@ fn world() -> World {
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
                 ("janus_emblems", JANUS_EMBLEMS),
+                ("toad_venom", TOAD_VENOM),
             ] {
                 src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
             }
@@ -162,6 +189,8 @@ fn world() -> World {
                 ("tired_priest", PRIEST),
                 ("giant_cane_toad", TOAD),
                 ("old_forde", FORDE),
+                ("giant_poison_toad", POISON_TOAD),
+                ("goblin_hexer", HEXER),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),
@@ -975,7 +1004,8 @@ fn the_cane_toad_has_a_lair_and_spawns_now_and_then_on_the_road() {
             r.regendelay,
         )
     };
-    for n in [3, 5, 6, 13, 17, 30] {
+    // (13, before the bridge, is a lair of its own: the poison toad and the hexer)
+    for n in [3, 5, 6, 17, 30] {
         assert_eq!(
             band(&room(RoomKey::new(18, n))),
             (1, 4, 4, 1, 10),
@@ -1149,5 +1179,135 @@ fn turn_in_emblems_pays_janus_bounty_all_at_once() {
     );
     assert_eq!(gold(&w), before + 4);
     assert!(say(&mut w, "quests").contains("Captain Janus's black horse emblems"));
+    lua::stop();
+}
+
+/// The room before the bridge (18/13), where the road's first casting monsters keep.
+const BEFORE_BRIDGE: RoomKey = RoomKey::new(18, 13);
+
+fn known(w: &World, name: &str) -> silvermere_types::records::KnownMonster {
+    w.monsters
+        .values()
+        .find(|m| m.name == name)
+        .unwrap_or_else(|| panic!("{name} is defined"))
+        .clone()
+}
+
+/// The active monster of `name` in `key`.
+fn monster_in(w: &World, key: RoomKey, name: &str) -> silvermere_types::ids::ActiveMonsterId {
+    let k = known(w, name).number;
+    *w.room_state[&key]
+        .monsters
+        .iter()
+        .find(|m| m.0 != 0 && w.active_monsters.peek(**m).is_some_and(|a| a.knownnum == k))
+        .unwrap_or_else(|| panic!("no {name} in {key:?}"))
+}
+
+#[test]
+fn a_giant_poison_toad_and_a_goblin_hexer_keep_the_room_before_the_bridge() {
+    let mut w = world();
+    // the venom: a Monster school spell of the Poison element, 7 rounds
+    let venom = w
+        .spells
+        .values()
+        .find(|s| s.name == "toad venom")
+        .expect("the toad venom is defined")
+        .clone();
+    assert_eq!(
+        (venom.magery, venom.magelvl),
+        (silvermere_types::enums::Magery::Monster, 0)
+    );
+    assert_eq!(venom.element, silvermere_types::enums::Element::Poison);
+    assert_eq!(venom.duration, 7);
+    // the toad's bite carries it; the hexer casts magic missile a quarter of the time
+    let toad = known(&w, "giant poison toad");
+    assert_eq!(toad.attacks[0].hitspell, venom.number);
+    let hexer = known(&w, "goblin hexer");
+    assert_eq!(
+        (hexer.spells[0].spell.0, hexer.spells[0].pct),
+        (1, 25),
+        "magic missile, 25%"
+    );
+    // a player before the bridge: one of each, and a kill holds the next back 4 minutes
+    assert_eq!(w.room(BEFORE_BRIDGE).unwrap().regendelay, 4);
+    let ayla = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    set_user_location(&mut w, ayla, BEFORE_BRIDGE, true);
+    rooms::tick(&mut w);
+    monster_in(&w, BEFORE_BRIDGE, "giant poison toad");
+    monster_in(&w, BEFORE_BRIDGE, "goblin hexer");
+    lua::stop();
+}
+
+#[test]
+fn the_toad_venom_poisons_a_tenth_of_bites_ticks_and_wears_off() {
+    use silvermere_engine::combat::monster_cast;
+    use silvermere_script::Tier;
+    use silvermere_script::mlua::IntoLuaMulti;
+
+    let mut w = world();
+    let venom = w
+        .spells
+        .values()
+        .find(|s| s.name == "toad venom")
+        .unwrap()
+        .number;
+    let ayla = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    set_user_location(&mut w, ayla, BEFORE_BRIDGE, true);
+    rooms::tick(&mut w);
+    let toad = monster_in(&w, BEFORE_BRIDGE, "giant poison toad");
+    let me = |w: &World| w.session(ayla).unwrap().player().unwrap().clone();
+    let poisoned = |w: &World| me(w).spells.contains(&venom);
+    let bite = |w: &mut World| {
+        let p = w.session_mut(ayla).unwrap().character.as_mut().unwrap();
+        (p.hp, p.maxhp, p.mr) = (500, 500, 0);
+        if let Some(m) = w.active_monsters.peek_mut(toad) {
+            m.energy = 1000;
+        }
+        monster_cast(w, toad, None, ayla, i32::from(venom.0));
+    };
+    // the bite's venom: most bites don't poison; one in ten or so does
+    let mut tries = 0;
+    while !poisoned(&w) {
+        tries += 1;
+        assert!(tries < 300, "300 bites and no venom");
+        bite(&mut w);
+    }
+    lines(&mut w, ayla);
+
+    // each round: 1 or 2 damage, until it's shaken off
+    let round = |w: &mut World| {
+        lua::fire(w, "round_tick", Tier::Event, |_, lua| {
+            ().into_lua_multi(lua)
+        });
+    };
+    let mut rounds = 0;
+    let mut dealt = Vec::new();
+    while poisoned(&w) {
+        rounds += 1;
+        assert!(rounds < 300, "never shaken off");
+        let before = me(&w).hp;
+        round(&mut w);
+        dealt.push(before - me(&w).hp);
+    }
+    assert!(dealt.iter().all(|d| [1, 2].contains(d)), "{dealt:?}");
+    let seen = lines(&mut w, ayla);
+    assert!(
+        seen.iter()
+            .any(|l| l.starts_with("The toad venom burns in your veins for")),
+        "{seen:?}"
+    );
+    assert!(
+        seen.iter().any(|l| l == "You shake off the toad venom."),
+        "{seen:?}"
+    );
+
+    // a kang: racial Poison Immunity keeps the venom off
+    let race = me(&w).race;
+    w.races.get_mut(&race).unwrap().abilities[0] =
+        (silvermere_types::enums::Ability::PoisonImmune, 100);
+    for _ in 0..300 {
+        bite(&mut w);
+    }
+    assert!(!poisoned(&w), "a poison-immune player took the venom");
     lua::stop();
 }
