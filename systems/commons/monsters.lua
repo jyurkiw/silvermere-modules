@@ -83,7 +83,9 @@ end
 --             `<id>_<name>`, `<id>_<name>_turned` and `<id>_<name>_missed`, except any of
 --             `hitmsg`, `defmsg` and `missmsg` it gives itself. An attack with no `verb`
 --             keeps its own, or the game's lines.
---   arrive    the arrival line, two %s: `<id>_arrives`
+--   arrive    the arrival line, two %s: `<id>_arrives`. With `names` the name comes first,
+--             then where it came from; without, the game gives where it came from first
+--             ('From %s, %s shuffles in.')
 --   death     the death line: `<id>_dies`
 --   names     a name list for M.name_list: `<id>_names`
 --   greeting  what it says to GREET: `<id>_greeting`, the link of its talk block `<id>_talk`

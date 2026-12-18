@@ -25,7 +25,8 @@ return monsters.build_monster {
         { name = 'mace', verb = 'strikes', miss_verb = 'swings a mace at',
           pct = 100, accuracy = 60, min = 5, max = 18, energy = 1000 },
     },
-    arrive = '%s shuffles in from %s, wiping his hands on his robe.',
+    -- no name list, so the game gives the direction first, then his name
+    arrive = 'From %s, %s shuffles in, wiping his hands on his robe.',
     death = 'The tired priest sinks to the floor between the cots, finally at rest.',
     greeting = 'The tired priest looks up tiredly, as if you just woke him up. "Hm? If you\'re '
         .. 'not bleeding, keep out of the way. And if you\'ve a cut that burns, it may be POISON."',

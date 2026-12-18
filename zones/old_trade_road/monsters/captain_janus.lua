@@ -26,7 +26,8 @@ return monsters.build_monster {
         { name = 'slash', verb = 'slashes', miss_verb = 'slashes at',
           pct = 100, accuracy = 80, min = 8, max = 24, energy = 750 },
     },
-    arrive = '%s strides in from %s, a sheaf of dispatches under his arm.',
+    -- no name list, so the game gives the direction first, then his name
+    arrive = 'From %s, %s strides in, a sheaf of dispatches under his arm.',
     death = 'Captain Janus falls across the map, his last order unspoken.',
     greeting = 'Captain Janus looks up from the map and nods curtly. "Citizen. If you found us, '
         .. 'the wards need work. Ask what you came to ask. ENEMIES, if you\'ve any sense."',
