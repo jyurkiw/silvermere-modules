@@ -717,6 +717,7 @@ fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
         let key = named(tent);
         let id = enter(&mut w, who, GATE.room.0, MessageLevel::Low);
         set_user_location(&mut w, id, key, true);
+        lines(&mut w, id);
         rooms::tick(&mut w);
         let kinds: Vec<_> = w.room_state[&key]
             .monsters
@@ -725,6 +726,14 @@ fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
             .map(|m| w.active_monsters.peek(*m).unwrap().knownnum)
             .collect();
         assert_eq!(kinds, [npc(&w, name).number], "{tent} holds {name}, alone");
+        // the arrival line: with no name list the game gives where they came from first
+        let seen = lines(&mut w, id).join("\n");
+        let arrives = if name == "Captain Janus" {
+            ", Captain Janus strides in, a sheaf of dispatches under his arm."
+        } else {
+            ", tired priest shuffles in, wiping his hands on his robe."
+        };
+        assert!(seen.contains(arrives), "{name}: {seen}");
         lines(&mut w, id);
         execute_input(&mut w, id, greet, false);
         let seen = lines(&mut w, id).join(" ");
@@ -768,7 +777,14 @@ fn old_fordes_test_quest_is_taken_tracked_and_handed_in() {
     let account = w.session(id).unwrap().account.as_ref().unwrap().id;
     w.pack_stores.load_character(account, Vec::new());
     set_user_location(&mut w, id, camp, true);
+    lines(&mut w, id);
     rooms::tick(&mut w);
+    // his arrival line: with no name list the game gives where he came from first
+    let seen = lines(&mut w, id).join("\n");
+    assert!(
+        seen.contains(", Old Forde hobbles in and settles onto an upturned crate."),
+        "{seen}"
+    );
     let kinds: Vec<_> = w.room_state[&camp]
         .monsters
         .iter()

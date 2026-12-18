@@ -27,7 +27,8 @@ return monsters.build_monster {
         { name = 'staff', verb = 'cracks', miss_verb = 'swings his staff at',
           pct = 100, accuracy = 70, min = 6, max = 20, energy = 1000 },
     },
-    arrive = '%s hobbles in from %s and settles onto an upturned crate.',
+    -- no name list, so the game gives the direction first, then his name
+    arrive = 'From %s, %s hobbles in and settles onto an upturned crate.',
     death = 'Old Forde topples off his crate, and the wards around the camp flicker.',
     greeting = 'Old Forde squints up at you from an upturned crate. "Felt my wards on the way in, '
         .. 'did you? Put \'em up myself. Best ENCHANTER around, I am, whatever they tell you. '

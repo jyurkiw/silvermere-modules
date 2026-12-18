@@ -620,7 +620,7 @@ all of `sm.define.monster`'s fields, passed on as they are, plus these:
 |---|---|---|
 | `pack` | (required) your pack's name: every record below is in its namespace | |
 | `attacks` | For each attack with a `verb`: its hit, turned and missed messages, `<id>_<name>`, `<id>_<name>_turned`, `<id>_<name>_missed` | the attack's `hitmsg`, `defmsg`, `missmsg` |
-| `arrive` | The arrival line, `<id>_arrives`: two `%s`, its name then where it came from | `arrivemsg` |
+| `arrive` | The arrival line, `<id>_arrives`, with two `%s`. **Their order depends on `names`:** with a name list the name comes first, then where it came from (`'%s arrives from %s.'`); without one the game gives where it came from first (`'From %s, %s shuffles in.'`), as the stock game does. A monster that only spawns (no direction) gets `nowhere` | `arrivemsg` |
 | `death` | The death line, `<id>_dies` | `deathmsg` |
 | `names` | A name list, `<id>_names` (see `monsters.name_list`) | `namelist` |
 | `greeting` | What it says to GREET, `<id>_greeting`, the talk block's link | `talktext` (with `answers`) |
