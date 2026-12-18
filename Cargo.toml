@@ -17,6 +17,8 @@ silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", branch =
 silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
 silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
 silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", branch = "main" }
+# comparing the JSON in pack store rows (quest_tracker)
+serde_json = "1"
 
 [lib]
 path = "tests/lib.rs"

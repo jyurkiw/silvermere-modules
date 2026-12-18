@@ -69,6 +69,7 @@ None yet.
 |---|---|
 | [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it; `commons.spawns` gives a room its own list of monsters, spawned each round while a player is there; `commons.rooms` lays out a run of rooms from a list of directions and `commons.monsters` builds a monster and its messages in one call ([README](systems/commons/README.md)). Installed alone it changes nothing. |
 | [pets](systems/pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13). |
+| [quest_tracker](systems/quest_tracker) | Quests for quest packs: a pack defines its quests and kill objectives, the tracker counts kills for the players a quest credits and tells them their progress (`Orcs slain at the orc hole: 4/10`), and the pack starts, checks and finishes them and gives the rewards ([tutorial](book/src/tutorials/quests.md)). Keeps everything in its own pack tables, so it needs `[scripts.tables]` on PostgreSQL, and silvermere-lua's pack tables (its PRs #98-#112). |
 | [rng_guard](systems/rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
 
 ### Tools
@@ -120,6 +121,7 @@ Systems:
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:systems/commons
 silvermere scripts install jyurkiw/silvermere-modules:systems/pets
+silvermere scripts install jyurkiw/silvermere-modules:systems/quest_tracker   # pack tables on PostgreSQL
 silvermere scripts install jyurkiw/silvermere-modules:systems/rng_guard
 ```
 

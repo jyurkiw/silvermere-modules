@@ -41,6 +41,7 @@ CREATE TABLE quest_tracker.quests (
   quest_series       VARCHAR(24),           -- the series it belongs to, if any
   quest_step         INTEGER NOT NULL DEFAULT 0,  -- its order within the series
   general            JSONB,                 -- the pack's data about the quest, not per character
+  ui_opt_out         BOOLEAN NOT NULL DEFAULT false,  -- left out of the tracker's display
   retired            BOOLEAN NOT NULL DEFAULT false,  -- its pack no longer defines it
   PRIMARY KEY (pack_id, quest_key)
 );
@@ -52,7 +53,7 @@ CREATE TABLE quest_tracker.quest_character_data (
   character_id  BIGINT NOT NULL REFERENCES public.characters (id) ON DELETE CASCADE,
   complete      BOOLEAN NOT NULL DEFAULT false,  -- the character has finished the quest
   status_flags  BIGINT NOT NULL DEFAULT 0,  -- 64 true/false flags; the quest maps them
-  status_json   JSONB,                      -- the quest's own per-character data
+  status_json   JSONB,                      -- the quest's per-character data; `objectives` is the tracker's
   PRIMARY KEY (pack_id, quest_key, character_id),
   FOREIGN KEY (pack_id, quest_key) REFERENCES quest_tracker.quests (pack_id, quest_key)
     ON UPDATE CASCADE ON DELETE RESTRICT
@@ -73,7 +74,15 @@ Notes:
 - **`quest_series` and `quest_step`** order a series' quests. Entering a quest or series,
   and moving through it, is up to the pack that defines it.
 - **`complete`** is set by the tracker's `finish`, so packs don't have to give up one of the
-  64 flags to mean "done"; the flags and `status_json` are entirely the pack's.
+  64 flags to mean "done".
+- **`status_json.objectives` is the tracker's**: each objective's count, by its id
+  (`{"objectives": {"orcs": 4}}`). The rest of `status_json`, and every flag, is the pack's.
+  The tracker's `set_data` refuses an `objectives` field and `data` leaves it out.
+- **`ui_opt_out`** is a quest's `ui_tracking = { opt_out = true }`, written by the sync. An
+  opted-out quest is left out of the tracker's display (the `quests` command, designed
+  later). It still keeps its progress here, through the same API, and its pack shows it
+  however it likes. **Proposed:** set per quest in its definition, not in the pack's
+  `pack.toml`, since the tracker reads definitions, not other packs' manifests.
 - **`JSONB` for both documents.** Scripts never query the database (rows load into memory
   and are written back behind), so neither read nor write speed is on a hot path; `JSONB`
   lets tools query inside the documents.
@@ -90,6 +99,10 @@ Notes:
 - **Changing a quest's key is destructive.** The old key retires and the new one starts with
   no progress, unless the definition says `renamed_from = "oldkey"`: the sync then updates
   the key in place and `ON UPDATE CASCADE` carries every progress row with it.
+  **Not built yet:** a store only puts and deletes rows by key, and offline characters'
+  progress isn't in memory to move, so `renamed_from` needs a store operation that changes a
+  key in place (an `UPDATE`). Until then the tracker refuses `renamed_from` with a line
+  saying so.
 - **The docs and the tutorial say so explicitly**, in the quest tracker's book page and its
   skill.
 
@@ -129,10 +142,13 @@ For silvermere-lua's phase 9:
 
    ```toml
    [data.stores]
-   packs    = { key = ["pack_id"] }
-   quests   = { key = ["pack_id", "quest_key"] }
-   progress = { key = ["pack_id", "quest_key", "character_id"], load = "character", character = "character_id" }
+   packs = { key = "pack_id" }
+   quests = { key = ["pack_id", "quest_key"] }
+   quest_character_data = { key = ["pack_id", "quest_key"], load = "character", character = "character_id" }
    ```
+
+   As built: a store is the table of its name, and a character-level store's character
+   column isn't part of `key` (silvermere fills it in and adds it to the upsert's key).
 
 2. **Character-level stores name their character column (T7/T9):** `character =
    "character_id"`, the column that ties a row to a character, so its rows load when that
@@ -163,3 +179,9 @@ Made in discussion (2026-12-17):
 9. **`complete`** on a character's progress row, default false, set when the quest is
    finished; the flags stay the pack's.
 10. **Purging is `silvermere scripts remove --purge`.**
+11. **Objective counts live in `status_json.objectives`**, kept by the tracker beside the
+    pack's own data (2026-12-18).
+12. **A quest may opt out of the tracker's display** (`ui_tracking = { opt_out = true }`,
+    `ui_opt_out` on `quests`). Opted in, it plays by the tracker's rules and API; opted out, it
+    may still keep its data here through `status_json`, and shows its own status
+    (2026-12-18).

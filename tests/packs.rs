@@ -64,6 +64,8 @@ mod pets_commands;
 mod pets_core;
 #[path = "../systems/pets/tests/fighting.rs"]
 mod pets_fighting;
+#[path = "../systems/quest_tracker/tests/tracker.rs"]
+mod quest_tracker;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]

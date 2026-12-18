@@ -17,7 +17,8 @@
 -- given. sm.room.on keeps the hook; sm.room.spawn, .players and .monsters work on a mock
 -- room; sm.mock.tick plays combat rounds through the tick hooks (tools/mock_sm/run.lua).
 -- sm.require('packs.<pack>.<file>') runs the pack's file from the repository, so a pack can
--- load commons under the mock. Any other sm call prints its name and arguments, marked
+-- load commons under the mock. sm.store keeps a pack's store rows in memory (keys from the
+-- pack's pack.toml), and sm.tier answers 'action'. Any other sm call prints its name and arguments, marked
 -- "(no mock)", and gives back a placeholder string, so a file runs to the end.
 
 local M = {}
@@ -262,6 +263,119 @@ local function unmocked(path)
   })
 end
 
+-- sm.store(name): a pack's store, in memory. Its key columns come from the pack's pack.toml
+-- ([data.stores], read when sm.require loads the pack) or from sm.mock.stores.<name> =
+-- { key = { 'a', 'b' }, character = true }. Rows are copies, as on the server; put and delete
+-- print. Nothing checks the columns: the server's tests do.
+M.stores = {}     -- a store's spec, by name
+local store_rows = {}  -- a store's rows: store_rows[name][who][key text] = row
+
+local function copy(v)
+  if type(v) ~= 'table' then return v end
+  local out = {}
+  for k, x in pairs(v) do out[k] = copy(x) end
+  return out
+end
+
+-- The [data.stores] entries of a pack.toml's text, as specs.
+local function read_stores(text)
+  local section = text:match('%[data%.stores%]\n(.-)\n%[') or text:match('%[data%.stores%]\n(.*)$')
+  if not section then return end
+  for line in section:gmatch('[^\n]+') do
+    local name, body = line:match('^%s*([%w_]+)%s*=%s*(%b{})')
+    if name then
+      local key = {}
+      local list = body:match('key%s*=%s*(%b[])')
+      if list then
+        for k in list:gmatch('"([^"]+)"') do key[#key + 1] = k end
+      else
+        key[1] = body:match('key%s*=%s*"([^"]+)"')
+      end
+      M.stores[name] = M.stores[name] or { key = key, character = body:find('character%s*=') ~= nil }
+    end
+  end
+end
+
+local function store_handle(name)
+  local function spec()
+    local s = M.stores[name]
+    if not s or not s.key or #s.key == 0 then
+      error(("sm.store('%s'): the mock doesn't know its key; it reads [data.stores] from a pack "
+        .. "sm.require loads, or set sm.mock.stores.%s = { key = { ... } }"):format(name, name), 3)
+    end
+    return s
+  end
+  local function who_and_rest(s, ...)
+    if not s.character then return 'world', { ... } end
+    local p = ...
+    if type(p) ~= 'table' then
+      error(("sm.store('%s'): it's kept by character, so a player comes first"):format(name), 3)
+    end
+    return tostring(p.id or p.name), { select(2, ...) }
+  end
+  local function key_text(values)
+    local parts = {}
+    for i, v in ipairs(values) do parts[i] = tostring(v) end
+    return table.concat(parts, '\0')
+  end
+  local function rows_of(who)
+    store_rows[name] = store_rows[name] or {}
+    store_rows[name][who] = store_rows[name][who] or {}
+    return store_rows[name][who]
+  end
+  local h = {}
+  function h:get(...)
+    local s = spec()
+    local who, key = who_and_rest(s, ...)
+    return copy(rows_of(who)[key_text(key)])
+  end
+  function h:put(...)
+    local s = spec()
+    local who, rest = who_and_rest(s, ...)
+    local row = rest[1]
+    local key = {}
+    for i, col in ipairs(s.key) do
+      if row[col] == nil then
+        error(("sm.store('%s'):put: key column %s has no value"):format(name, col), 2)
+      end
+      key[i] = row[col]
+    end
+    rows_of(who)[key_text(key)] = copy(row)
+    print(('sm.store(%s):put %s'):format(quote(name), show(row)))
+  end
+  function h:delete(...)
+    local s = spec()
+    local who, key = who_and_rest(s, ...)
+    local t = rows_of(who)
+    local k = key_text(key)
+    local had = t[k] ~= nil
+    t[k] = nil
+    print(('sm.store(%s):delete(%s) -> %s'):format(quote(name), args_text(table.unpack(key)), tostring(had)))
+    return had
+  end
+  function h:rows(...)
+    local s = spec()
+    local who = who_and_rest(s, ...)
+    local list = {}
+    for _, row in pairs(rows_of(who)) do list[#list + 1] = row end
+    local function k(row)
+      local out = {}
+      for i, col in ipairs(s.key) do out[i] = row[col] end
+      return out
+    end
+    table.sort(list, function(a, b) return key_text(k(a)) < key_text(k(b)) end)
+    local i = 0
+    return function()
+      i = i + 1
+      local row = list[i]
+      if row == nil then return nil end
+      local key = k(row)
+      return (#key == 1 and key[1] or key), copy(row)
+    end
+  end
+  return h
+end
+
 -- sm.require('packs.<pack>.<file>'): the pack's file, found under the repository's category
 -- folders by its pack.toml, run once and its answer kept, as the server's sm.require does.
 local CATEGORIES = { 'systems', 'tools', 'zones', 'classes', 'items', 'monsters', 'quests',
@@ -294,6 +408,11 @@ local function sm_require(name)
   end
   local path = dir .. '/' .. file:gsub('%.', '/') .. '.lua'
   if required[path] == nil then
+    local toml = io.open(dir .. '/pack.toml')
+    if toml then
+      read_stores(toml:read('a'))
+      toml:close()
+    end
     local value = dofile(path)
     if value == nil then value = true end
     required[path] = value
@@ -309,6 +428,8 @@ end
 
 local mock = area('sm', {
   require = sm_require,
+  store = store_handle,
+  tier = function() return 'action' end,
   id = area('sm.id', {
     map = numberer('map', 18),
     room = function(name, map) return id_room(name, map) end,
