@@ -131,7 +131,6 @@ For silvermere-lua's phase 9:
    [data.stores]
    packs    = { key = ["pack_id"] }
    quests   = { key = ["pack_id", "quest_key"] }
-
    progress = { key = ["pack_id", "quest_key", "character_id"], load = "character", character = "character_id" }
    ```
 
