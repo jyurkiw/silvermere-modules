@@ -131,10 +131,12 @@ tracker.finish(p, 'janus_orc_hole')    -- marks it finished; the pack gives the 
   players it returns. The default is the killer alone.
 - **Rewards are the pack's.** `finish` only records the quest as finished. The pack's
   hand-in line gives the reward with stock clauses or `p:give`.
-- **Storage:** one interface inside the tracker. Today it's `sm.saved(p)` under the tracker's
-  own key; with pack tables it's the tracker's own tables, designed in
+- **Storage:** the tracker's own pack tables from the start, designed in
   [quest_tracker/design/tables.md](../../quest_tracker/design/tables.md). Quest packs only
-  call the tracker, so they don't change.
+  call the tracker.
+- **As built:** a pack calls through `tracker.for_pack('<pack>').define{ key = ... }` (a
+  quest's key is 1-8 characters, per tables.md), not `tracker.quest{ id = ... }` as sketched
+  above. The book's [quest tutorial](../../../book/src/tutorials/quests.md) has the API.
 - **Repeatable quests and resets** (`repeat = true`, or a reset after so many hours): in the
   first version or later, see [open questions](#open-questions).
 

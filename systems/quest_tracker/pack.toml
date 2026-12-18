@@ -1,0 +1,16 @@
+name = "quest_tracker"
+version = "0.1.0"
+description = "Quest tracking for quest packs: quests, objectives, progress lines, kept in the tracker's tables"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+
+# The tracker keeps its quests and every character's progress in its own pack tables
+# (design/tables.md). PostgreSQL only until pack tables reach SQLite.
+[data]
+db_support = true
+database = "postgres"
+
+[data.stores]
+packs = { key = "pack_id" }
+quests = { key = ["pack_id", "quest_key"] }
+quest_character_data = { key = ["pack_id", "quest_key"], load = "character", character = "character_id" }

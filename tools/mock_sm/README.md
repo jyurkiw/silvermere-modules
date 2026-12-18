@@ -82,6 +82,25 @@ sm.define.room {
   the real call's answer would go. It isn't a number, so code that does arithmetic on it
   fails.
 
+## Stores
+
+**`sm.store(name)`** keeps a pack's store rows in memory: `get`, `put`, `delete` and `rows`,
+with a character-level store's player first, as on the server. `put` and `delete` print the
+row, so you can watch a pack's data change:
+
+```text
+sm.store('quest_character_data'):put { pack_id = 1, quest_key = 'rats', status_json = { objectives = { rats = 1 } } }
+```
+
+- **Its key columns** come from the pack's `pack.toml` `[data.stores]`, read when
+  `sm.require` loads the pack. For a store of a file run directly, set them first:
+  `sm.mock.stores.cargo = { key = { 'id' } }` (`character = true` for a character-level
+  store).
+- **Nothing checks the columns**, the types or the sizes, and column defaults aren't filled
+  in. The server checks them against the table; the pack's `cargo test` runs the real store.
+- **`sm.tier()`** answers `'action'`, so code that refuses to run while packs load (the quest
+  tracker's sync) runs under the mock.
+
 ## Playing combat rounds
 
 A room that spawns on its tick, such as an arena-spawn lair or an arena, does nothing while the

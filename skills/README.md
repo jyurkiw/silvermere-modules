@@ -12,6 +12,7 @@ repeating it.
 | [silvermere-items-shops](silvermere-items-shops/SKILL.md) | New items, tags on stock items, shops, limited items, treasure text blocks |
 | [silvermere-rooms-zones](silvermere-rooms-zones/SKILL.md) | New rooms and maps, changes to stock rooms, exits, spawns, room hooks |
 | [silvermere-combat-scripting](silvermere-combat-scripting/SKILL.md) | Tactics, maneuvers, cooldowns, changing blows and casts, who monsters pick, pets |
+| [silvermere-quests](silvermere-quests/SKILL.md) | A quest pack: quests and objectives on the quest tracker, a giver's start and hand-in, kill credit |
 | [silvermere-pack-testing](silvermere-pack-testing/SKILL.md) | Writing a pack's tests and the mutation checks, and running the checks CI runs |
 | [silvermere-engine-hook](silvermere-engine-hook/SKILL.md) | A pack needs something the Lua API doesn't have: a hook or field in silvermere-lua |
 | [silvermere-pack-pr](silvermere-pack-pr/SKILL.md) | Shipping a change: branch, version, README, book, commit and pull request |

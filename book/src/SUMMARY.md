@@ -23,3 +23,4 @@
 - [Changing who monsters pick: Invisibility](tutorials/invisibility.md)
 - [Rooms that run on hooks: the Newhaven arena](tutorials/newhaven-arena.md)
 - [New rooms and a new map: the Old Trade Road](tutorials/old-trade-road.md)
+- [Tracking a quest: the quest tracker](tutorials/quests.md)
