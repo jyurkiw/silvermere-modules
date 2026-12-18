@@ -308,6 +308,32 @@ somewhere in the camp, gated so only a player who finished the series can use it
 Ability exit, `before_enter`, or TRAIN refusing with "You haven't progressed far enough to
 use this trainer." This is also what gives pack classes a way to 11 at all.
 
+### Captain Janus: the black horse emblem bounty (built)
+
+A standing bounty beside the series, in `janus_emblems.lua`. Every orc and goblin raider wears
+the black horse the tribes march under (Janus's HORSE answer) on an iron emblem.
+
+- **The drop:** 10% of kills of a monster the orc hole spawned, wherever it dies. The hole
+  spawns stock monsters, the slums' orcs among them, so the drop goes by `m.spawn_room` (the
+  room a monster was generated in), not by kind: a slum orc killed in the slums never drops
+  one.
+- **The quest:** ASK JANUS EMBLEMS takes it (a tracker quest with no objectives, never
+  finished, so QUESTS keeps listing it). Its data counts the emblems turned in.
+- **The turn-in:** TURN IN EMBLEMS in the command tent, with Janus there, takes every emblem
+  the player carries and pays 10 silver (a gold crown) each, in one go. Turning in takes the
+  bounty too, for a player who never asked.
+- **Engine calls it uses:** `p:take`, `p:give{ gold = n }` and `m.spawn_room` (silvermere-lua#115).
+
+### Old Forde: the test quests (built)
+
+`forde_test_quest.lua`, for trying the quest tracker on a server:
+
+1. **The dogs:** ASK FORDE TEST, kill two wild dogs, ASK FORDE DOGS. Pays 5 gold, the stock
+   dagger (#68) and 250 experience.
+2. **The goblin**, offered only once the dogs are done: ASK FORDE GOBLIN, kill a goblin
+   tribesman (the road's or the orc hole's), ASK FORDE GOBLIN again. Pays 50 gold and 2500
+   experience.
+
 ### Old Forde: the silver athame
 
 - **Gather parts** from enemies, mostly monster drops, and bring them to Forde, who forges a

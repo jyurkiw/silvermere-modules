@@ -1,7 +1,8 @@
 -- Captain Janus: commands the hidden warmage camp (design/warmage_camp.md), in its command
 -- tent. Friendly: Lawful Good and not a Guard, so he never starts a fight, and attacking him
 -- costs evil points. Well above the road (level 10), so a low-level evil character can't farm
--- him. A quest giver later; for now he answers ENEMIES, HORSE and DANGER.
+-- him. He answers ENEMIES, HORSE and DANGER, and pays a bounty on black horse emblems
+-- (janus_emblems.lua): EMBLEMS takes it, TURN IN EMBLEMS in his tent hands them in.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -35,8 +36,14 @@ return monsters.build_monster {
         { 'ENEMIES', '"Orcs and goblins. Several tribes, united. They\'ve taken up arms against '
             .. 'the capital and its outlying cities, under a banner with a black HORSE."' },
         { 'HORSE', '"We don\'t know what the black horse signifies," Janus says flatly. "We do '
-            .. 'know we\'ve met far greater DANGER out here than we were sent to expect."' },
+            .. 'know we\'ve met far greater DANGER out here than we were sent to expect. Every one of them '
+            .. 'wears the horse on an EMBLEM."' },
         { 'DANGER', 'Janus\'s jaw tightens. "An orc leader. Rides a manticore." He shakes his '
             .. 'head. "Don\'t ask me how. Manticores eat anyone brave enough to try to ride them."' },
+        -- the emblem bounty (janus_emblems.lua): the clause says the lines
+        { 'EMBLEMS', 'Janus taps a pile of iron discs on the corner of the map.',
+          clause = 'old_trade_road_janus_emblems' },
+        { 'EMBLEM', 'Janus taps a pile of iron discs on the corner of the map.',
+          clause = 'old_trade_road_janus_emblems' },
     },
 }
