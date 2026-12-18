@@ -37,6 +37,7 @@ pub const PRIEST: &str = include_str!("../monsters/tired_priest.lua");
 pub const TOAD: &str = include_str!("../monsters/giant_cane_toad.lua");
 pub const FORDE: &str = include_str!("../monsters/old_forde.lua");
 pub const FORDE_QUEST: &str = include_str!("../forde_test_quest.lua");
+pub const JANUS_EMBLEMS: &str = include_str!("../janus_emblems.lua");
 
 const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -84,9 +85,10 @@ fn world() -> World {
     let mut dog = w.monsters.values().next().unwrap().clone();
     dog.number = silvermere_types::ids::MonsterNo(50);
     w.monsters.insert(dog.number, dog);
-    // the items the camp's NPCs carry (the fine broadsword, the minor healing potion): blank
-    // items under their stock numbers
-    for n in [295, 223] {
+    // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
+    // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
+    // hellhound hide): blank items under their stock numbers
+    for n in [295, 223, 68, 486] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
     }
@@ -151,6 +153,7 @@ fn world() -> World {
             for (file, text) in [
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
+                ("janus_emblems", JANUS_EMBLEMS),
             ] {
                 src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
             }
@@ -741,13 +744,29 @@ fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
 
 /// Kills a wild dog (stock monster 50) at the gate, with `by` as its killer.
 fn kill_a_dog(w: &mut World, by: SessionId, n: u16) {
-    let dog = combat_flow::spawn(w, silvermere_types::ids::MonsterNo(50), GATE.room.0, n);
-    for m in w.active_monsters.values_mut() {
-        if m.number == dog {
-            m.hp = 0;
-        }
+    kill_one(w, by, silvermere_types::ids::MonsterNo(50), n);
+}
+
+/// Spawns a `kind` at the gate as active monster `n` and kills it, with `by` as its killer.
+fn kill_one(w: &mut World, by: SessionId, kind: silvermere_types::ids::MonsterNo, n: u16) {
+    let mon = combat_flow::spawn(w, kind, GATE.room.0, n);
+    kill(w, by, mon);
+}
+
+fn kill(w: &mut World, by: SessionId, mon: silvermere_types::ids::ActiveMonsterId) {
+    if let Some(m) = w.active_monsters.peek_mut(mon) {
+        m.hp = 0;
     }
-    silvermere_engine::combat::kill_monster::check_kill_monster(w, dog, Some(by));
+    silvermere_engine::combat::kill_monster::check_kill_monster(w, mon, Some(by));
+}
+
+/// The goblin tribesman's monster number.
+fn goblin(w: &World) -> silvermere_types::ids::MonsterNo {
+    w.monsters
+        .values()
+        .find(|m| m.name == "goblin tribesman")
+        .unwrap()
+        .number
 }
 
 #[test]
@@ -834,11 +853,67 @@ fn old_fordes_test_quest_is_taken_tracked_and_handed_in() {
     assert!(seen.contains("Old Forde presses 5 gold on you."), "{seen}");
     assert!(seen.contains("You gain 250 experience"), "{seen}");
     assert_eq!(purse(&w), (gold + 5, exp + 250));
+    assert!(seen.contains("Old Forde hands you a "), "{seen}");
+    let carries = |w: &World, n: i32| {
+        let p = w.session(id).unwrap().player().unwrap();
+        p.items.iter().filter(|i| i.0 == n).count()
+    };
+    assert_eq!(carries(&w, 68), 1, "the stock dagger");
+    assert!(seen.contains("Ask me about the GOBLIN"), "{seen}");
     let seen = say(&mut w, "quests");
     assert!(seen.contains("You have no quests in progress."), "{seen}");
     assert!(!seen.contains("wild dogs"), "{seen}");
     let seen = say(&mut w, "ask forde dogs");
     assert!(seen.contains("Ya already did it"), "{seen}");
+    // the follow-up: the goblin
+    let seen = say(&mut w, "ask forde goblin");
+    assert!(seen.contains("Kill me one of them tribesmen"), "{seen}");
+    assert!(seen.contains("Quest started: Old Forde's goblin"), "{seen}");
+    assert!(say(&mut w, "quests").contains("Kill a goblin tribesman: 0/1"));
+    let seen = say(&mut w, "ask forde goblin");
+    assert!(
+        !seen.contains("Quest complete"),
+        "not before the kill: {seen}"
+    );
+    set_user_location(&mut w, id, GATE, true);
+    lines(&mut w, id);
+    let kind = goblin(&w);
+    kill_one(&mut w, id, kind, 9003);
+    set_user_location(&mut w, id, camp, true);
+    let (gold, exp) = purse(&w);
+    let seen = say(&mut w, "ask forde goblin");
+    assert!(
+        seen.contains("Quest complete: Old Forde's goblin."),
+        "{seen}"
+    );
+    assert!(seen.contains("Old Forde presses 50 gold on you."), "{seen}");
+    assert!(seen.contains("You gain 2500 experience"), "{seen}");
+    assert_eq!(purse(&w), (gold + 50, exp + 2500));
+    assert!(say(&mut w, "ask forde goblin").contains("Ya already did it"));
+    assert!(say(&mut w, "quests").contains("You have no quests in progress."));
+    lua::stop();
+}
+
+/// The follow-up isn't offered before the test quest is done.
+#[test]
+fn old_fordes_goblin_waits_for_the_dogs() {
+    let mut w = world();
+    let camp = named("warmage_camp");
+    let id = combat_flow::kang(&mut w, "Ayla", MessageLevel::Low);
+    let account = w.session(id).unwrap().account.as_ref().unwrap().id;
+    w.pack_stores.load_character(account, Vec::new());
+    set_user_location(&mut w, id, camp, true);
+    rooms::tick(&mut w);
+    lines(&mut w, id);
+    execute_input(&mut w, id, "ask forde goblin", false);
+    let seen = lines(&mut w, id).join("\n");
+    assert!(
+        seen.contains("One thing at a time. Ask me about the TEST first."),
+        "{seen}"
+    );
+    execute_input(&mut w, id, "quests", false);
+    let seen = lines(&mut w, id).join("\n");
+    assert!(seen.contains("You have no quests in progress."), "{seen}");
     lua::stop();
 }
 
@@ -907,5 +982,156 @@ fn the_cane_toad_has_a_lair_and_spawns_now_and_then_on_the_road() {
     }
     let camp = room(named("warmage_camp"));
     assert_eq!(camp.maxlevel, 0, "no random spawns in the camp");
+    lua::stop();
+}
+
+/// An item of the pack by its name: `black_horse_emblem`.
+fn item_named(name: &str) -> i32 {
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    let id: Table = sm.get("id").unwrap();
+    let item: Function = id.get("item").unwrap();
+    let n: i64 = item.call(format!("old_trade_road:{name}")).unwrap();
+    n as i32
+}
+
+/// Sets janus_emblems.lua's drop chance, in percent.
+fn emblem_drop_pct(pct: i64) {
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    let require: Function = sm.get("require").unwrap();
+    let m: Table = require.call("packs.old_trade_road.janus_emblems").unwrap();
+    m.set("DROP_PCT", pct).unwrap();
+}
+
+/// A wild dog as active monster `n`, generated in `from` and standing in `at` now.
+fn dog_from(
+    w: &mut World,
+    n: u16,
+    from: RoomKey,
+    at: RoomKey,
+) -> silvermere_types::ids::ActiveMonsterId {
+    let dog = combat_flow::spawn(w, silvermere_types::ids::MonsterNo(50), GATE.room.0, n);
+    // the fixture places it at the gate: it isn't there
+    for slot in w.room_state.get_mut(&GATE).unwrap().monsters.iter_mut() {
+        if *slot == dog {
+            *slot = silvermere_types::ids::ActiveMonsterId(0);
+        }
+    }
+    let m = w.active_monsters.peek_mut(dog).unwrap();
+    m.map = at.map;
+    m.room = at.room;
+    m.genroom = from.room;
+    assert_eq!(
+        from.map, at.map,
+        "a monster stays on the map it was generated on"
+    );
+    dog
+}
+
+fn floor_count(w: &World, room: RoomKey, item: i32) -> usize {
+    w.room_state[&room]
+        .items
+        .iter()
+        .filter(|i| i.item.0 == item)
+        .count()
+}
+
+#[test]
+fn black_horse_emblems_drop_only_from_the_orc_holes_own_monsters() {
+    let mut w = world();
+    let emblem = item_named("black_horse_emblem");
+    assert_eq!(
+        w.items[&silvermere_types::ids::ItemNo(emblem)].name,
+        "black horse emblem"
+    );
+    let id = combat_flow::kang(&mut w, "Ayla", MessageLevel::Low);
+    let hole = named("orc_hole_1");
+    let road = named("trade_road_33");
+    emblem_drop_pct(100);
+    // generated in the hole, killed after it wandered out onto the road: it drops one
+    let dog = dog_from(&mut w, 9101, hole, road);
+    kill(&mut w, id, dog);
+    assert_eq!(floor_count(&w, road, emblem), 1);
+    // generated on the road, killed in the hole: nothing, as a slum orc in the slums
+    let dog = dog_from(&mut w, 9102, road, hole);
+    kill(&mut w, id, dog);
+    assert_eq!(floor_count(&w, hole, emblem), 0);
+    // at the stock 10%, not every kill (all 20 dropping is a 1 in 10^20 chance)
+    emblem_drop_pct(10);
+    for n in 0..20 {
+        let dog = dog_from(&mut w, 9200 + n, hole, hole);
+        kill(&mut w, id, dog);
+    }
+    assert!(floor_count(&w, hole, emblem) < 20);
+    lua::stop();
+}
+
+#[test]
+fn turn_in_emblems_pays_janus_bounty_all_at_once() {
+    let mut w = world();
+    let emblem = silvermere_types::ids::ItemNo(item_named("black_horse_emblem"));
+    let tent = named("command_tent");
+    let id = combat_flow::kang(&mut w, "Ayla", MessageLevel::Low);
+    let account = w.session(id).unwrap().account.as_ref().unwrap().id;
+    w.pack_stores.load_character(account, Vec::new());
+    set_user_location(&mut w, id, tent, true);
+    rooms::tick(&mut w);
+    let say = |w: &mut World, line: &str| {
+        lines(w, id);
+        execute_input(w, id, line, false);
+        lines(w, id).join("\n")
+    };
+    let seen = say(&mut w, "ask janus horse");
+    assert!(seen.contains("EMBLEM"), "{seen}");
+    let seen = say(&mut w, "turn in emblems");
+    assert!(seen.contains("You've no emblems on you"), "{seen}");
+    let seen = say(&mut w, "ask janus emblems");
+    assert!(seen.contains("ten silver apiece"), "{seen}");
+    assert!(
+        seen.contains("Quest started: Captain Janus's black horse emblems"),
+        "{seen}"
+    );
+    assert!(say(&mut w, "quests").contains("Captain Janus's black horse emblems"));
+    let count = |w: &World| {
+        let p = w.session(id).unwrap().player().unwrap();
+        p.items.iter().filter(|i| **i == emblem).count()
+    };
+    let gold = |w: &World| w.session(id).unwrap().player().unwrap().coins.gold;
+    // the fixture's character has no carrying capacity worked out: give them some
+    w.session_mut(id)
+        .unwrap()
+        .character
+        .as_mut()
+        .unwrap()
+        .maxwgt = 2000;
+    for _ in 0..3 {
+        assert!(silvermere_engine::items::inventory::add_item_to_inventory(
+            &mut w, id, emblem, -2
+        ));
+    }
+    // not outside the tent: the line isn't Janus's there
+    set_user_location(&mut w, id, named("warmage_camp"), true);
+    say(&mut w, "turn in emblems");
+    assert_eq!(count(&w), 3);
+    set_user_location(&mut w, id, tent, true);
+    let before = gold(&w);
+    let seen = say(&mut w, "turn in emblems");
+    assert!(
+        seen.contains("You hand Captain Janus 3 black horse emblems."),
+        "{seen}"
+    );
+    assert!(seen.contains("Janus counts out 3 gold"), "{seen}");
+    assert_eq!(count(&w), 0);
+    assert_eq!(gold(&w), before + 3, "10 silver, a gold crown, each");
+    // again and again: the bounty stands
+    assert!(silvermere_engine::items::inventory::add_item_to_inventory(
+        &mut w, id, emblem, -2
+    ));
+    let seen = say(&mut w, "turn in emblem");
+    assert!(
+        seen.contains("You hand Captain Janus 1 black horse emblem."),
+        "{seen}"
+    );
+    assert_eq!(gold(&w), before + 4);
+    assert!(say(&mut w, "quests").contains("Captain Janus's black horse emblems"));
     lua::stop();
 }

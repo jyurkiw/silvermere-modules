@@ -2,8 +2,8 @@
 -- "Old Forde"). Friendly: Lawful Good and not a Guard, as the camp's other NPCs are, so he
 -- never starts a fight and attacking him costs evil points.
 --
--- For now he gives the quest tracker's test quest (forde_test_quest.lua): TEST (or QUEST)
--- takes it, DOGS hands it in. His shop and the silver athame wait on his own pack (the
+-- For now he gives the quest tracker's test quests (forde_test_quest.lua): TEST (or QUEST)
+-- takes the first, DOGS hands it in; GOBLIN then takes the follow-up and hands it in. His shop and the silver athame wait on his own pack (the
 -- design's section 5, engine work E1 to E3).
 
 -- load sm if not the server for testing
@@ -42,5 +42,7 @@ return monsters.build_monster {
         { 'TEST', 'Old Forde leans forward on his crate.', clause = 'old_trade_road_forde_test' },
         { 'QUEST', 'Old Forde leans forward on his crate.', clause = 'old_trade_road_forde_test' },
         { 'DOGS', 'Old Forde looks you up and down.', clause = 'old_trade_road_forde_dogs' },
+        -- the follow-up, once the test quest is done
+        { 'GOBLIN', 'Old Forde scratches his beard.', clause = 'old_trade_road_forde_goblin' },
     },
 }
