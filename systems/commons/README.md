@@ -151,7 +151,7 @@ rooms' names, in order.
 | `path_spawn_list` | A spawn group or lair by step, in place of `spawn` there: `{ [17] = rooms.lair{...} }`, or nil. Any lair type works, an arena-spawn included. |
 | `path_exit_list` | The exit into a room by number, an exit builder's (`rooms.door{...}`, `rooms.command_exit{...}`), or nil: `{ [5] = rooms.door{ lock = 'locked' } }` puts a locked door between rooms 4 and 5, both ways. With `to`, the number one past the last room is the exit into `to`. See [Doors and gates](#doors-and-gates-roomsdooropts). |
 | `path_handler_list` | A room's own hooks by step, like `path_addendum_list`: `{ [5] = { tick = function(ctx) ... end, after_enter = function(ctx, p) ... end } }`, or nil. Each becomes that room's `on` (see [A room's own hooks](#a-rooms-own-hooks-on)). Not with `fields.on`. |
-| `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc`, `room_exit_addt`, `room_exit_addt_final`. |
+| `room_blueprints` | The description fields of `build_room_desc` below: `room_desc`, `verb_list`, `room_exit_desc` or `room_exit_noun`, `room_exit_addt`, `room_exit_addt_final`. |
 | `fields` | Other `sm.define.room` fields every room of the path takes (`light`, a `map` of their own, ...), or nil. |
 
 **The lists are keyed by the room's number,** the `%d` of its name: the step, counted from
@@ -662,10 +662,11 @@ exits. Returns the text.
 |---|---|
 | `room_desc` | The base paragraph. |
 | `directions_out` | The exits, a list of direction names, in the order the sentence names them. With none, there is no exits sentence. |
-| `verb_list` | Two verbs: the first for one or two exits, the second for three or more (a crossroads). |
-| `room_exit_desc` | The exits sentence, with two `%s`: the verb, then the directions. |
-| `room_exit_addt` | Each middle direction, with one `%s`: `', the %s'`. |
-| `room_exit_addt_final` | The last direction, with one `%s`: `', and the %s'`. |
+| `verb_list` | Two verbs: the first for one or two exits, the second for three or more (a crossroads). `{ 'runs', 'spreads out' }` when left out. |
+| `room_exit_desc` | The exits sentence, with two `%s`: the verb, then the directions. Give this or `room_exit_noun`. |
+| `room_exit_noun` | A word to write that sentence from, in place of `room_exit_desc`: `'road'` gives `' The road %s to the %s.'`. A `room_exit_desc` given as well wins. |
+| `room_exit_addt` | Each middle direction, with one `%s`: `', the %s'` when left out. |
+| `room_exit_addt_final` | The last direction, with one `%s`: `', and the %s'` when left out. |
 | `adder_detail` | A sentence between the base and the exits, or nil. |
 
 ```lua
@@ -679,7 +680,7 @@ rooms.build_room_desc {
 
 ### `rooms.room_blueprint_factory(base)`
 
-A fresh `opts` table for `build_room_desc`, with the description fields copied from `base`.
+A fresh `opts` table for `build_room_desc`, with the description fields (`room_exit_noun` among them) copied from `base`.
 `directions_out` and `adder_detail` start as nil: set them for each room. One `base` then
 serves every room on a road.
 

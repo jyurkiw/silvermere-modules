@@ -117,28 +117,48 @@ local function public(f)
 end
 
 -- A room's description: `room_desc`, then `adder_detail` when given, then a sentence naming
--- the exits in `directions_out`, in that order.
+-- the exits in `directions_out`, in that order. The sentence is `room_exit_desc` (two %s: the
+-- verb, then the exits), or, when that is left out, ' The <room_exit_noun> %s to the %s.'
+-- ('road' gives ' The road runs to the east.'). `verb_list` defaults to { 'runs', 'spreads
+-- out' }, `room_exit_addt` to ', the %s' and `room_exit_addt_final` to ', and the %s'. The
+-- opts table is never changed.
 function M.build_room_desc(opts)
   local adder_detail = opts.adder_detail and (' ' .. opts.adder_detail) or ''
   local dirs = opts.directions_out
   -- no obvious exits: no exits sentence
   if #dirs == 0 then return opts.room_desc .. adder_detail end
 
-  local verb = opts.verb_list[1]
+  local sentence = opts.room_exit_desc
+  if sentence == nil and opts.room_exit_noun ~= nil then
+    if type(opts.room_exit_noun) ~= 'string' or opts.room_exit_noun == '' then
+      error('commons.rooms.build_room_desc: room_exit_noun is a word, as "road"', 2)
+    end
+    -- a % in the noun is text, not a format slot
+    sentence = (' The %s %%s to the %%s.'):format((opts.room_exit_noun:gsub('%%', '%%%%')))
+  end
+  if sentence == nil then
+    error('commons.rooms.build_room_desc: give room_exit_desc (the exits sentence, with two '
+      .. '%s: the verb, then the exits) or room_exit_noun (the word, as "road")', 2)
+  end
+  local verb_list = opts.verb_list or { 'runs', 'spreads out' }
+  local addt = opts.room_exit_addt or ', the %s'
+  local addt_final = opts.room_exit_addt_final or ', and the %s'
+
+  local verb = verb_list[1]
   local exits
   if #dirs == 1 then
     exits = dirs[1]
   else
     -- three or more exits: the crossroads verb
-    if #dirs > 2 then verb = opts.verb_list[2] end
+    if #dirs > 2 then verb = verb_list[2] end
     exits = dirs[1]
     -- the middle exits, then the last with its 'and'
     for i = 2, #dirs - 1 do
-      exits = exits .. opts.room_exit_addt:format(dirs[i])
+      exits = exits .. addt:format(dirs[i])
     end
-    exits = exits .. opts.room_exit_addt_final:format(dirs[#dirs])
+    exits = exits .. addt_final:format(dirs[#dirs])
   end
-  return opts.room_desc .. adder_detail .. opts.room_exit_desc:format(verb, exits)
+  return opts.room_desc .. adder_detail .. sentence:format(verb, exits)
 end
 
 -- A fresh opts table for build_room_desc with base's description fields. Set
@@ -149,6 +169,7 @@ function M.room_blueprint_factory(base)
     room_desc = base.room_desc,
     verb_list = base.verb_list,
     room_exit_desc = base.room_exit_desc,
+    room_exit_noun = base.room_exit_noun,
     room_exit_addt = base.room_exit_addt,
     room_exit_addt_final = base.room_exit_addt_final,
     adder_detail = nil,
