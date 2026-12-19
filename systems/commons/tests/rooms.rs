@@ -1560,3 +1560,93 @@ fn a_grid_on_its_own_has_no_way_in() {
     assert_eq!(open_exits(&w, "F10"), [NORTH, EAST, WEST]);
     lua::stop();
 }
+
+// A blueprint that gives `room_exit_noun` in place of `room_exit_desc`, `verb_list` and the
+// joins: through define (and so the blueprint factory), and by build_room_desc directly.
+const NOUN: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('noun')
+    local g = rooms.graph()
+    rooms.room(g, { id = 'hub', name = 'Hub',
+      room_blueprint = { room_desc = 'A hub.', room_exit_noun = 'road' } })
+    rooms.side_room(g, 'hub', rooms.E, { id = 'spur', name = 'Spur', adder_detail = 'Flies buzz.',
+      room_blueprint = { room_desc = 'A spur.', room_exit_noun = 'lane' } })
+    rooms.define(g, { pack = 'user', map = MAP })
+    MAP_N = MAP
+    HUB, SPUR = sm.id.room('hub', MAP), sm.id.room('spur', MAP)
+    local base = { room_desc = 'A road.', room_exit_noun = 'road' }
+    local fresh = rooms.room_blueprint_factory(base)
+    fresh.directions_out = { rooms.W }
+    ONE = rooms.build_room_desc(fresh)
+    fresh.directions_out = { rooms.N, rooms.E, rooms.S }
+    THREE = rooms.build_room_desc(fresh)
+    UNCHANGED = fresh.room_exit_desc == nil and fresh.verb_list == nil
+    EXPLICIT = rooms.build_room_desc { room_desc = 'A.', directions_out = { rooms.W },
+      room_exit_noun = 'lane', room_exit_desc = ' A lane %s to the %s.' }
+    PERCENT = rooms.build_room_desc { room_desc = 'A.', directions_out = { rooms.W },
+      room_exit_noun = '50% road' }
+    NONE = rooms.build_room_desc { room_desc = 'A.', directions_out = {}, room_exit_noun = 'road' }
+"#;
+
+#[test]
+fn an_exit_noun_writes_the_exits_sentence_with_the_usual_verbs_and_joins() {
+    let w = try_world(NOUN).expect("the noun blueprints define");
+    assert_eq!(
+        desc(&w, "HUB"),
+        "A hub. The road runs to the east.",
+        "through define and the blueprint factory"
+    );
+    assert_eq!(
+        desc(&w, "SPUR"),
+        "A spur. Flies buzz. The lane runs to the west.",
+        "after the adder detail"
+    );
+    let host = lua::host().unwrap();
+    let text = |name: &str| -> String { host.global(name).unwrap() };
+    assert_eq!(text("ONE"), "A road. The road runs to the west.");
+    assert_eq!(
+        text("THREE"),
+        "A road. The road spreads out to the north, the east, and the south.",
+        "three exits: the crossroads verb, the usual joins"
+    );
+    let unchanged: bool = host.global("UNCHANGED").unwrap();
+    assert!(
+        unchanged,
+        "build_room_desc leaves the table it was given as it was"
+    );
+    assert_eq!(
+        text("EXPLICIT"),
+        "A. A lane runs to the west.",
+        "a room_exit_desc given wins over the noun"
+    );
+    assert_eq!(
+        text("PERCENT"),
+        "A. The 50% road runs to the west.",
+        "a % is text"
+    );
+    assert_eq!(text("NONE"), "A.", "no exits, no sentence");
+    lua::stop();
+}
+
+#[test]
+fn a_description_needs_an_exits_sentence_or_a_noun() {
+    for (opts, says) in [
+        (
+            "{ room_desc = 'A.', directions_out = { rooms.W } }",
+            "give room_exit_desc (the exits sentence, with two %s: the verb, then the exits) or room_exit_noun",
+        ),
+        (
+            "{ room_desc = 'A.', directions_out = { rooms.W }, room_exit_noun = '' }",
+            "room_exit_noun is a word",
+        ),
+        (
+            "{ room_desc = 'A.', directions_out = { rooms.W }, room_exit_noun = 4 }",
+            "room_exit_noun is a word",
+        ),
+    ] {
+        let err = refused(&format!(
+            "local rooms = sm.require('packs.commons.commons').rooms\nrooms.build_room_desc({opts})"
+        ));
+        assert!(err.contains(says), "{opts}: {err}");
+    }
+}
