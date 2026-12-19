@@ -47,6 +47,16 @@ rooms off them, grids of rooms, rooms of their own, and stock rooms the zone joi
 rooms and exits to the graph, a plain table, and define nothing. `rooms.define` then walks it and defines each room once. By then every exit is known,
 so each description names the exits its room ended up with, a junction's branch included.
 
+**The order you add rooms in doesn't matter.** A builder may name a room that's added after it:
+a path's `origin` or `to`, a link's `from` or `to`, a side room's `from`, a grid's `origin`, a
+door's other side. What it can't finish yet, `define` finishes once every room is in, both ways
+as usual. A name that's never added by then is a room outside the graph, as before. Two things
+still follow the order:
+- **Errors from a link `define` finishes** are raised at `define`'s line, and say which link:
+  `room hall already has an exit south: the link from lane_1 north, made once both rooms were added`.
+- **A description names its exits in the order they were joined,** so a way back that waited for
+  its room comes last.
+
 ```lua
 local rooms = sm.require('packs.commons.commons').at_least(2).rooms
 
@@ -140,8 +150,8 @@ rooms' names, in order.
 | Field | What it is |
 |---|---|
 | `path` | For each room, the direction you go to reach it from the one before: `{ rooms.W, rooms.W, rooms.NW, ... }`. |
-| `origin` | Where the path starts. A room already in the graph, yours or one from `rooms.existing`, makes the path a branch off it, joined both ways. A room outside the graph (a name, or `{ map = m, room = r }`) gets only the first room's way back: give that room's exit to the path in its own definition, or add it with `rooms.existing` instead. Leave it out for a path that starts nowhere. |
-| `to` | Where the path ends, or nil. The last direction in `path` is then the step into it, so the path adds one room fewer: `{ rooms.S, rooms.W, rooms.N }` makes two rooms, and the second's north exit is `to`. A room in the graph is joined both ways, which closes a loop or joins two paths; a room outside it gets only the exit to it. |
+| `origin` | Where the path starts. A room of the graph, yours or one from `rooms.existing`, added before or after the path, makes the path a branch off it, joined both ways. A room never added to the graph (a name, or `{ map = m, room = r }`) is outside it, and gets only the first room's way back: give that room's exit to the path in its own definition, or add it with `rooms.existing` instead. Leave it out for a path that starts nowhere. |
+| `to` | Where the path ends, or nil. The last direction in `path` is then the step into it, so the path adds one room fewer: `{ rooms.S, rooms.W, rooms.N }` makes two rooms, and the second's north exit is `to`. A room of the graph, added before or after the path, is joined both ways, which closes a loop or joins two paths; a room never added (outside the graph) gets only the exit to it. |
 | `path_id_base` | The rooms' names, with one `%d` for the room's number: `'trade_road_%d'` gives `trade_road_1`, `trade_road_2`, ... |
 | `path_id_start` | The first room's number, 1 when left out. A path that carries on another's numbering, past a single room between them, starts higher: see [A single room in the middle of a path](#a-single-room-in-the-middle-of-a-path). |
 | `path_room_list` | Single rooms by number, in place of the path's own room there: `{ [12] = { id = 'western_bridge', name = ..., desc = ... } }`, or nil. Each is a `rooms.room` spec. |
@@ -205,7 +215,8 @@ second path are keyed from 13.
 
 ### `rooms.link(g, from, dir, to, opts)`
 
-An exit from `from`, a room of the graph, through `dir` to `to`. When `to` is in the graph too,
+An exit from `from`, a room of the graph, through `dir` to `to`. Either room may be added before
+or after the link. When `to` is in the graph too,
 it also gets the way back, through `rooms.BACK[dir]`. That's how a loop closes, or two paths
 meet. `to` may also be a room outside the graph, which then needs its own exit back in its own
 definition. `{ one_way = true }` as `opts` leaves out the way back. `{ exit = rooms.door{...} }`
@@ -303,8 +314,8 @@ rb.side_room(g, 'clearing', rb.E, { id = 'hollow', name = 'Hollow', desc = [[...
 
 ### `rooms.side_room(g, from, dir, spec)`
 
-One room off another: a cave beside a road, a shed off a yard. `from` is a room already in the
-graph, a path's, your own or one from `rooms.existing`. It gets the exit `dir` into the new
+One room off another: a cave beside a road, a shed off a yard. `from` is a room of the graph,
+added before or after: a path's, your own or one from `rooms.existing`. It gets the exit `dir` into the new
 room, and the new room gets the way back, `rooms.BACK[dir]`. `spec.via` makes the way in a door
 (`via = rooms.door{...}`, both sides) or a command exit (`via = rooms.command_exit{...}`). The rest of `spec` is `rooms.room`'s: `id`,
 `name`, `desc` or `room_blueprint`, `spawn`, `on`, and any other `sm.define.room` field.
@@ -320,7 +331,8 @@ rooms.side_room(g, 'trade_road_33', rooms.NW, {
 ```
 
 - **An exit already in use is an error.** If `from` already has an exit `dir` in the graph, the
-  load stops with `room trade_road_33 already has an exit northwest`. So does a path or link that
+  load stops with `room trade_road_33 already has an exit northwest` (at `define`, when `from` is
+  added after the side room). So does a path or link that
   later tries to use that exit. The graph only knows the exits it made, so for a stock room,
   check its own exits yourself.
 - **Its way back is made for it.** A `spec.exits` that gives that direction is an error. It may
@@ -361,7 +373,7 @@ local field = rooms.grid(g, {
 | Field | What it is |
 |---|---|
 | `width`, `height` | The grid's size in rooms, 1 or more each. |
-| `origin` | The room the grid joins, as a path's `origin`: a room already in the graph is joined both ways; one outside it (a name not yet in the graph, or `{ map = m, room = r }`) gets only the way back. Leave it out, with `direction` and `entry`, for a grid on its own, and join it later with `rooms.link`. |
+| `origin` | The room the grid joins, as a path's `origin`: a room of the graph, added before or after the grid, is joined both ways; one never added (a name, or `{ map = m, room = r }`) gets only the way back. Leave it out, with `direction` and `entry`, for a grid on its own, and join it later with `rooms.link`. |
 | `direction` | The way from `origin` into the grid: `rooms.N`, ... `rooms.U` or `rooms.D`. |
 | `entry` | The cell `origin` leads into, `{ x = 1, y = 0 }`. It must be on the edge facing `origin` (below). |
 | `grid_id_base` | The rooms' names, with two `%d`, for x then y: `'olgam_field_%d_%d'` gives `olgam_field_0_0`, `olgam_field_1_0`, ... |
@@ -603,7 +615,8 @@ for logic only it has: a line when someone walks in, a door that won't open, a t
 ### `rooms.define(g, opts)`
 
 Defines every room of the graph, in the order they were added, with `sm.define.room`. A room
-from `rooms.existing` is changed rather than made (see above).
+from `rooms.existing` is changed rather than made (see above). First it finishes the links that
+named a room added after them, in the order they were made.
 
 | Field | What it is |
 |---|---|

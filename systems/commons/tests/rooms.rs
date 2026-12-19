@@ -1650,3 +1650,135 @@ fn a_description_needs_an_exits_sentence_or_a_noun() {
         assert!(err.contains(says), "{opts}: {err}");
     }
 }
+
+// The same rooms built twice on one map: `a_` with every room in the graph before a builder
+// names it, `b_` with every builder first and the rooms it names added after. A gate room, a
+// lane from it ending in a hall, a kitchen off the hall, a door from the kitchen to a pantry,
+// a 2 by 1 grid north of the pantry, and a link from the hall to a stock room.
+const ORDER: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('order')
+    local g = rooms.graph()
+    local function build(p, rooms_first)
+      local function the_rooms()
+        rooms.room(g, { id = p .. 'gate', name = 'Gate', desc = 'A gate.' })
+        rooms.room(g, { id = p .. 'hall', name = 'Hall', desc = 'A hall.' })
+        rooms.room(g, { id = p .. 'pantry', name = 'Pantry', desc = 'A pantry.' })
+      end
+      if rooms_first then the_rooms() end
+      rooms.path(g, { path = { rooms.N, rooms.N }, origin = p .. 'gate', to = p .. 'hall',
+        path_exit_list = { [2] = rooms.door{ gate = true } },
+        path_id_base = p .. 'lane_%d', path_map_name = 'Lane', room_blueprints = { room_desc = 'A lane.', room_exit_noun = 'lane' } })
+      rooms.link(g, p .. 'kitchen', rooms.N, p .. 'pantry', { exit = rooms.door{} })
+      rooms.grid(g, { width = 2, height = 1, origin = p .. 'pantry', direction = rooms.N,
+        entry = { x = 0, y = 0 }, grid_id_base = p .. 'field_%d_%d', grid_map_name = 'Field',
+        room_blueprints = { room_desc = 'A field.', room_exit_noun = 'field' } })
+      rooms.side_room(g, p .. 'hall', rooms.E, { id = p .. 'kitchen', name = 'Kitchen', desc = 'A kitchen.' })
+      if not rooms_first then the_rooms() end
+    end
+    build('a_', true)
+    build('b_', false)
+    rooms.define(g, { pack = 'user', map = MAP })
+    MAP_N = MAP
+    A, B = {}, {}
+    for _, name in ipairs({ 'gate', 'lane_1', 'hall', 'kitchen', 'pantry', 'field_0_0', 'field_1_0' }) do
+      A[name], B[name] = sm.id.room('a_' .. name, MAP), sm.id.room('b_' .. name, MAP)
+    end
+"#;
+
+#[test]
+fn the_order_rooms_are_added_in_makes_no_difference() {
+    use std::collections::HashMap;
+    let w = try_world(ORDER).expect("both orders define");
+    let host = lua::host().unwrap();
+    let a: HashMap<String, i64> = host.global("A").unwrap();
+    let b: HashMap<String, i64> = host.global("B").unwrap();
+    let names = |side: &HashMap<String, i64>| -> HashMap<u32, String> {
+        side.iter().map(|(n, &r)| (r as u32, n.clone())).collect()
+    };
+    let (a_names, b_names) = (names(&a), names(&b));
+    let map = global("MAP_N") as u32;
+    // each room's exits, slot by slot, as the names they lead to
+    let exits = |side: &HashMap<String, i64>, back: &HashMap<u32, String>, name: &str| {
+        let r = &w.rooms[&RoomKey::new(map, side[name] as u32)];
+        r.exits
+            .iter()
+            .map(|e| back.get(&e.target.0).cloned().unwrap_or_default())
+            .collect::<Vec<_>>()
+    };
+    for name in a.keys() {
+        assert_eq!(
+            exits(&a, &a_names, name),
+            exits(&b, &b_names, name),
+            "{name}'s exits"
+        );
+    }
+    // and they are the right ones, both ways
+    let at = |name: &str, slot: usize| exits(&b, &b_names, name)[slot].clone();
+    assert_eq!(
+        at("gate", NORTH),
+        "lane_1",
+        "an origin added after the path"
+    );
+    assert_eq!(at("lane_1", SOUTH), "gate");
+    assert_eq!(at("lane_1", NORTH), "hall");
+    assert_eq!(at("hall", SOUTH), "lane_1", "a `to` added after the path");
+    assert_eq!(
+        at("hall", EAST),
+        "kitchen",
+        "a side room off a room added after it"
+    );
+    assert_eq!(at("kitchen", WEST), "hall");
+    assert_eq!(
+        at("kitchen", NORTH),
+        "pantry",
+        "a link between rooms added after it"
+    );
+    assert_eq!(at("pantry", SOUTH), "kitchen");
+    assert_eq!(
+        at("pantry", NORTH),
+        "field_0_0",
+        "a grid's origin added after it"
+    );
+    assert_eq!(at("field_0_0", SOUTH), "pantry");
+    // the door is one door from both sides
+    let kind = |name: &str, slot: usize| door(&w.rooms[&RoomKey::new(map, b[name] as u32)], slot).0;
+    assert_eq!(kind("kitchen", NORTH), ExitType::Door);
+    assert_eq!(kind("pantry", SOUTH), ExitType::Door);
+    // the gate into a `to` added after the path: one gate from both sides
+    assert_eq!(kind("lane_1", NORTH), ExitType::Gate);
+    assert_eq!(kind("hall", SOUTH), ExitType::Gate);
+    lua::stop();
+}
+
+#[test]
+fn a_link_waiting_for_a_room_is_checked_when_define_finishes_it() {
+    for (from, to, says) in [
+        (
+            "rooms.side_room(g, p .. 'hall', rooms.E,",
+            "rooms.side_room(g, p .. 'hal', rooms.E,",
+            "commons.rooms.side_room: no room a_hal in the graph",
+        ),
+        (
+            "rooms.link(g, p .. 'kitchen', rooms.N, p .. 'pantry', { exit = rooms.door{} })",
+            "rooms.link(g, p .. 'kitchen', rooms.N, p .. 'pantri', { exit = rooms.door{} })",
+            "a door from a_kitchen north is one door seen from both rooms: a_pantri must be a room of the graph",
+        ),
+        (
+            "rooms.room(g, { id = p .. 'hall', name = 'Hall', desc = 'A hall.' })",
+            "rooms.room(g, { id = p .. 'hall', name = 'Hall', desc = 'A hall.', exits = p == 'b_' and { south = p .. 'gate' } or nil })",
+            "room b_hall already has an exit south: the link from b_lane_1 north, made once both rooms were added",
+        ),
+        (
+            "rooms.room(g, { id = p .. 'pantry', name = 'Pantry', desc = 'A pantry.' })",
+            "rooms.room(g, { id = p .. 'pantry', name = 'Pantry', desc = 'A pantry.', exits = p == 'b_' and { north = p .. 'gate' } or nil })",
+            "room b_pantry already has an exit north: it would be the way back to b_field_0_0, which leads into it",
+        ),
+    ] {
+        let script = ORDER.replace(from, to);
+        assert_ne!(script, ORDER, "{from} is in the fixture");
+        let err = refused(&script);
+        assert!(err.contains(says), "{to}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+}

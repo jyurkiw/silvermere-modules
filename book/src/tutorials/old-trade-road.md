@@ -255,7 +255,7 @@ rb.room(road, { id = 'shed', name = 'A Shed', desc = '...',
     exits = { south = 'farm_track_2' } })                         -- a room of its own
 ```
 
-- **A branch** is a path whose `origin` is a room already in the graph.
+- **A branch** is a path whose `origin` is a room of the graph.
 - **A loop** is a path with a `to`: its last direction is the step into that room, so
   `{ S, W, N }` makes two rooms and joins the second to `trade_road_4`.
 - **A junction** names all its exits. Here `trade_road_6`'s description would name the farm
@@ -301,7 +301,9 @@ sm.require('packs.old_trade_road.warmage_camp')(road)   -- after: its trail star
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 ```
 
-- **Order matters:** a place joins rooms already in the graph, so it comes after them.
+- **Order doesn't matter:** a place may join rooms another file adds later, and `define` joins
+  them both ways once every room is in. Requiring each place after the rooms it joins still
+  reads best.
 - **Each file requires its own monsters.** `sm.require` runs a file once, so two files requiring
   the same monster share it.
 - **One graph, one `define`:** the rooms all still go into one graph, so exits between files

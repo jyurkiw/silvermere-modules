@@ -597,13 +597,13 @@ M.command_exit = public(function(opts)
     words = list, lines = { opts.you, opts.leave, opts.arrive } }
 end)
 
-local function set_exit(g, from, dir, to, fn, kind)
+local function set_exit(g, from, dir, to, fn, kind, why)
   local r = g.rooms[from]
   local had = r.exits[dir]
   if had ~= nil then
     local same = (had == to or (type(had) == 'table' and type(to) == 'table'
       and had.map == to.map and had.room == to.room)) and r.exit_kinds[dir] == kind
-    if not same then fail(fn, ('room %s already has an exit %s'):format(from, dir)) end
+    if not same then fail(fn, ('room %s already has an exit %s%s'):format(from, dir, why or '')) end
     return
   end
   r.exits[dir] = to
@@ -688,10 +688,22 @@ end
 -- Returns the id.
 M.room = public(function(g, spec) return add_room('room', g, spec) end)
 
--- The exit and its way back (see M.link); `fn` names the public function for errors.
-local function add_link(fn, g, from, dir, to, opts)
+-- Links that name a room not yet in the graph, finished by define (finish_links) once every
+-- room is in: so the order a pack adds its rooms and paths in doesn't matter.
+local function later(g, link)
+  g.pending = g.pending or {}
+  g.pending[#g.pending + 1] = link
+end
+
+-- The exit and its way back (see M.link); `fn` names the public function for errors. A link
+-- naming a room not yet in the graph waits for define, unless `final` (define finishing it):
+-- `from` not there waits whole; `to` not there gets its way back then, if it has come by then
+-- (a name still missing is a room outside the graph, which gives its own way back).
+local function add_link(fn, g, from, dir, to, opts, final)
   need_graph(fn, g)
-  if not g.rooms[from] then fail(fn, ('no room %s in the graph'):format(tostring(from))) end
+  if type(from) ~= 'string' or (final and not g.rooms[from]) then
+    fail(fn, ('no room %s in the graph'):format(tostring(from)))
+  end
   if not M.BACK[dir] then fail(fn, ('%s is not a direction'):format(tostring(dir))) end
   if to == nil then fail(fn, 'link(g, from, direction, to)') end
   if opts ~= nil and type(opts) ~= 'table' then fail(fn, 'opts is { one_way = true, exit = ... }') end
@@ -704,7 +716,19 @@ local function add_link(fn, g, from, dir, to, opts)
   if kind ~= nil and not (type(kind) == 'table' and EXIT_KINDS[kind.exit_kind]) then
     fail(fn, 'exit is an exit builder\'s: rooms.door{ ... } or rooms.command_exit{ ... }')
   end
+  if not g.rooms[from] then
+    later(g, { fn = fn, from = from, dir = dir, to = to, opts = opts })
+    return
+  end
+  local one_way = opts and opts.one_way
   local inside = type(to) == 'string' and g.rooms[to] ~= nil
+  -- `to` named, but not added yet: it may come before define
+  local coming = not final and not inside and not one_way and type(to) == 'string'
+  if kind and (kind.both or kind.back) and coming then
+    -- one door, or words both ways: made whole once `to` is in
+    later(g, { fn = fn, from = from, dir = dir, to = to, opts = opts })
+    return
+  end
   if kind and kind.both and not (inside and not opts.one_way) then
     fail(fn, ('a %s from %s %s is one door seen from both rooms: %s must be a room of the graph, '
       .. 'and the link both ways'):format(kind.type, from, dir, tostring(to)))
@@ -713,30 +737,52 @@ local function add_link(fn, g, from, dir, to, opts)
     fail(fn, ('a command exit from %s %s has a `back`: %s must be a room of the graph, and the link '
       .. 'both ways'):format(from, dir, tostring(to)))
   end
-  set_exit(g, from, dir, to, fn, kind)
-  if inside and not (opts and opts.one_way) then
-    set_exit(g, to, M.BACK[dir], from, fn, kind and (kind.both and kind or kind.back) or nil)
+  -- a link define finishes says so, since the error is raised at define's line
+  local why = final and (': the link from %s %s, made once both rooms were added'):format(from, dir)
+    or nil
+  set_exit(g, from, dir, to, fn, kind, why)
+  if inside and not one_way then
+    set_exit(g, to, M.BACK[dir], from, fn, kind and (kind.both and kind or kind.back) or nil, why)
+  elseif coming then
+    later(g, { fn = fn, back = true, room = to, dir = M.BACK[dir], target = from })
   end
 end
 
--- An exit from room `from` (in the graph) through `dir` to `to`, and the way back from `to`
--- through the opposite direction when `to` is a room of the graph. `to` may also be a room
--- outside it, by name or `{ map = m, room = r }`: that room's own exit back is given in its
--- own definition. `opts.one_way = true` leaves out the way back.
+-- Finishes the links that waited for a room (see `later`), in the order they were made.
+local function finish_links(g)
+  local list = g.pending or {}
+  g.pending = {}
+  for _, l in ipairs(list) do
+    if l.back then
+      if g.rooms[l.room] then
+        set_exit(g, l.room, l.dir, l.target, l.fn, nil,
+          (': it would be the way back to %s, which leads into it'):format(l.target))
+      end
+    else
+      add_link(l.fn, g, l.from, l.dir, l.to, l.opts, true)
+    end
+  end
+end
+
+-- An exit from room `from` through `dir` to `to`, and the way back from `to` through the
+-- opposite direction when `to` is a room of the graph. Either room may be added before or
+-- after the link: define finishes it. `to` may also be a room outside the graph, by name or
+-- `{ map = m, room = r }`: that room's own exit back is given in its own definition.
+-- `opts.one_way = true` leaves out the way back.
 M.link = public(function(g, from, dir, to, opts) add_link('link', g, from, dir, to, opts) end)
 
--- One room off room `from`, a room of the graph: `from` gets the exit `dir` into it, and it
--- gets the way back. `spec` is M.room's (`id`, `name`, `desc` or `room_blueprint`, `spawn`,
+-- One room off room `from`, a room of the graph (added before or after): `from` gets the exit
+-- `dir` into it, and it gets the way back. `spec` is M.room's (`id`, `name`, `desc` or `room_blueprint`, `spawn`,
 -- `on`, ...). `from` already having an exit `dir` is an error, as is `spec.exits` giving
 -- the way back. Returns the id.
 M.side_room = public(function(g, from, dir, spec)
   need_graph('side_room', g)
-  if type(from) ~= 'string' or not g.rooms[from] then
-    fail('side_room', ('side_room(g, from, direction, spec): no room %s in the graph')
+  if type(from) ~= 'string' or from == '' then
+    fail('side_room', ('side_room(g, from, direction, spec): from is a room\'s name, not %s')
       :format(tostring(from)))
   end
   if not M.BACK[dir] then fail('side_room', ('%s is not a direction'):format(tostring(dir))) end
-  if g.rooms[from].exits[dir] ~= nil then
+  if g.rooms[from] and g.rooms[from].exits[dir] ~= nil then
     fail('side_room', ('room %s already has an exit %s'):format(from, dir))
   end
   if type(spec) == 'table' and type(spec.exits) == 'table' and spec.exits[M.BACK[dir]] ~= nil then
@@ -752,13 +798,13 @@ end)
 -- first to `opts.origin`) and the one after. With `opts.to`, the last step leads into that
 -- room instead of a new one. Returns the new rooms' ids, in order.
 --   path                the direction each room is reached in from the one before
---   origin              where the path starts: a room of the graph (a branch off it, linked
---                       both ways), or one outside it, by name or { map, room } (only the
---                       first room's way back is made)
+--   origin              where the path starts: a room of the graph, added before or after (a
+--                       branch off it, linked both ways), or one outside it, by name or
+--                       { map, room } (only the first room's way back is made)
 --   to                  where the path ends, or nil: the last direction is the step into it,
---                       so the path adds one room fewer. A room of the graph is joined both
---                       ways (a loop, or two paths meeting); one outside it gets only the
---                       exit to it
+--                       so the path adds one room fewer. A room of the graph, added before or
+--                       after, is joined both ways (a loop, or two paths meeting); one outside
+--                       it gets only the exit to it
 --   path_id_base        the rooms' ids, with one %d for the room's number: 'trade_road_%d'
 --   path_id_start       the first room's number, 1 when left out: a path that carries on
 --                       another's numbering (after a single room between them) starts higher
@@ -790,8 +836,8 @@ M.path = public(function(g, opts)
   local steps = #opts.path
   if opts.to ~= nil then
     steps = steps - 1
-    if steps == 0 and not (type(opts.origin) == 'string' and g.rooms[opts.origin]) then
-      fail('path', 'a one-step path with `to` joins origin to it: origin must be in the graph')
+    if steps == 0 and type(opts.origin) ~= 'string' then
+      fail('path', 'a one-step path with `to` joins origin to it: origin must be a room of the graph')
     end
   end
   local first = opts.path_id_start or 1
@@ -860,11 +906,15 @@ M.path = public(function(g, opts)
       if opts.origin ~= nil then
         if type(opts.origin) == 'string' and g.rooms[opts.origin] then
           add_link('path', g, opts.origin, dir, id, exit_into(n))
-        else
-          if exit_list[n] ~= nil then
+        elseif exit_list[n] ~= nil then
+          if type(opts.origin) ~= 'string' then
             fail('path', ('path_exit_list[%d]: a door into the first room joins it to origin, '
               .. 'so origin must be a room of the graph'):format(n))
           end
+          -- an origin not added yet: define makes the door once it is
+          add_link('path', g, opts.origin, dir, id, exit_into(n))
+        else
+          -- the way back; an origin added later gets its exit into the path then
           add_link('path', g, id, M.BACK[dir], opts.origin)
         end
       elseif exit_list[n] ~= nil then
@@ -1071,6 +1121,8 @@ end)
 --   map   the map of every room that doesn't give its own
 M.define = public(function(g, opts)
   need_graph('define', g)
+  -- the links that waited for a room added after them
+  finish_links(g)
   local pack = opts and opts.pack
   if type(pack) ~= 'string' or pack == '' then
     fail('define', "pack is the calling pack's name, so the rooms are its own")
