@@ -48,11 +48,19 @@ The "Used by" column names the packs that use each hook, so their scripts show i
 |---|---|---|---|---|
 | `cast` | player, target or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | war_mage, warden, warlock_weapon_enchants |
 | `cast_done` | player, target or nil, spell number, `r` | — (after the cast went off) | Action | warlock_weapon_enchants |
+| `monster_cast` | monster, target player or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | old_trade_road |
+| `monster_cast_done` | monster, target player or nil, spell number, `r` | — (after a monster's cast) | Action | — |
 
 - **`cast`'s `c`:**
   - `chance_add`, `energy`, `energy_if_failed` and `then_melee` to change.
   - `auto`, `at`, `blow_energy` and `fast_bonus` to read.
 - **`cast_done`'s `r`:** `outcome` (`"success"` or `"failed"`), `damage`, `killed`, `auto` and `rolled` (the strength rolled, before resistance).
+- **`monster_cast`** runs before every monster cast, before its cast roll. `c.kind` says where it comes from: `"attack"` (a spell attack), `"hit"` (an attack's hit spell), `"spells"` (its spell list), `"create"` or `"death"`.
+  - `chance_add` (0) is added to the cast roll's chance for a cast at a player; every hook's adds up.
+  - `spell` and `level` may be changed, except for a spell attack's.
+  - `false` cancels it: nothing is cast or said. A cancelled spell attack is a normal blow instead.
+  - The toad's venom uses it to poison one bite in ten: [Monsters that cast](../tutorials/monster-spells.md#4-deciding-in-lua-monster_cast).
+- **`monster_cast_done`'s `r`:** `kind`, `outcome` (`"applied"`, `"resisted"`, `"failed"`, `"tired"` or `"nothing"`), `damage` (the target player's lost hit points) and `killed`.
 
 ## Pets
 

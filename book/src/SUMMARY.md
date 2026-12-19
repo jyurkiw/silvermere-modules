@@ -19,6 +19,7 @@
 - [Settings and another pack: the Warden](tutorials/warden.md)
 - [A monster of your own: pets](tutorials/pets.md)
 - [Monsters from scratch: the orc thief](tutorials/monsters.md)
+- [Monsters that cast: the goblin hexer and the poison toad](tutorials/monster-spells.md)
 - [Spells with scripted effects: weapon enchants](tutorials/weapon-enchants.md)
 - [Changing who monsters pick: Invisibility](tutorials/invisibility.md)
 - [Rooms that run on hooks: the Newhaven arena](tutorials/newhaven-arena.md)

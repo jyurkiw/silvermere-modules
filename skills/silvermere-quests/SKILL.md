@@ -18,7 +18,15 @@ Read first: `book/src/tutorials/quests.md`. The tracker's API is the top of
 - `quests.start(p, key)`, `state`, `done`, `progress(p, key, id)`, `finish` from talk and hooks.
 - `credit = function(m, killer, pet) return { ... } end` for kill credit other than the killer.
 - `quests.flags` / `set_flags` and `quests.data` / `set_data` for your own per-character notes.
-- Rewards with what a pack already has: `p:give`, stock clauses on a talk line.
+- **Rewards:** `p:give(item)` or `p:give{ gold = n, silver = n, copper = n }` (what the purse
+  can't carry goes on the floor), `p:add_exp(n)`, and stock clauses on a talk line.
+- **Hand-ins:** `p:take(item, n)` takes up to `n` and says how many it took: Janus's "turn in
+  emblems" (`zones/old_trade_road/janus_emblems.lua`) takes them all and pays once.
+- **A group's members:** `p:group()` (the leader first), for credit or rewards shared by a
+  party.
+- **Drops for a quest:** a `monster_loot` hook with `m:drop`, checking `m.map` and, for one
+  room's monsters only, `m.spawn_room` (Janus's emblems drop only from the orc hole's own
+  spawns, not the slum monsters it borrows).
 
 ## Never
 
