@@ -63,7 +63,10 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    `lua54 tools/mock_sm/run.lua <file> [players] [rounds]`. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
    `monsters/<id>.lua`, returning its number, loaded from the zone's file with
-   `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`).
+   `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`). How to
+   write the monsters themselves (attacks, drops, spells, groups): `skills/silvermere-monsters`.
+   A room that keeps a fixed set of monsters (one of each) is an arena-spawn lair with
+   `always`, `min = max` and a `regendelay` (room 13 of the road, before the bridge).
 8. **Behaviour** with room hooks, each filtered to a map (and rooms, and `who`):
    - `before_enter`: return a string to refuse the walk with that line. Ignored when
      `ctx.forced` (teleports, summons). Never move anyone from a `before_` hook.
@@ -79,9 +82,9 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
 - **Exits to names** are checked after every script has loaded. A typo stops the start with
   the name, so a test that loads the pack catches it.
 - **Across maps** an exit becomes a Map Change exit automatically.
-- **Not covered yet:** locked doors, keys, tolls and other exit types; monsters defined in
-  Lua. Check `docs/scripting.md#not-covered-yet` before planning on them, and list the gap in
-  the design doc.
+- **Not covered yet:** tolls and some other exit types. Check
+  `docs/scripting.md#not-covered-yet` before planning on one, and list the gap in the design
+  doc. Monsters are covered: `skills/silvermere-monsters`.
 - **Removing the pack** removes its rooms. Their floor items and monsters aren't saved.
 
 ## Tests

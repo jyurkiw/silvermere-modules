@@ -1,6 +1,6 @@
 ---
 name: silvermere-combat-scripting
-description: Script Silvermere combat rules in a Lua pack — stances and tactics, maneuvers with cooldowns and charges, powers that last rounds or minutes, changing a blow's numbers (fighter) or result (blow), extra blows and counters, ending a round (swing), changing casts (cast, cast_done), who monsters attack (monster_choice), and pets. Use when writing or debugging any class ability that touches a fight.
+description: Script Silvermere combat rules in a Lua pack — stances and tactics, maneuvers with cooldowns and charges, powers that last rounds or minutes, changing a blow's numbers (fighter) or result (blow), extra blows and counters, ending a round (swing), changing casts (cast, cast_done), monster casts (monster_cast, monster_cast_done), damaging players (p:damage), who monsters attack (monster_choice), and pets. Use when writing or debugging any class ability that touches a fight.
 ---
 
 # Combat scripting
@@ -8,7 +8,8 @@ description: Script Silvermere combat rules in a Lua pack — stances and tactic
 Read first: `book/src/docs/hooks.md` (every hook, its tier and which pack uses it),
 `book/src/tutorials/armsman.md` (tactics, maneuvers, cooldowns, extra blows),
 `book/src/tutorials/war-mage.md` (cast in the round), `book/src/tutorials/invisibility.md`
-(monster choice) and `book/src/tutorials/pets.md`.
+(monster choice), `book/src/tutorials/monster-spells.md` (monster casts, scripted poison) and
+`book/src/tutorials/pets.md`.
 
 ## Pick the hook
 
@@ -20,6 +21,8 @@ Read first: `book/src/docs/hooks.md` (every hook, its tier and which pack uses i
 | the auto-combat round itself | `swing(p, m, n)` | `false` ends the round before blow `n` |
 | a cast's chance, cost, or melee after | `cast(p, target, spell, c)` | `false` cancels; in auto-combat it becomes a melee round |
 | after a cast | `cast_done(p, target, spell, r)` | `r.outcome`, `r.damage`, `r.killed` |
+| a monster's cast: its chance, its spell, or none at all | `monster_cast(m, p, spell, c)` | before the cast roll; `c.kind` (`attack`, `hit`, `spells`, `create`, `death`), `c.chance_add`; `false` cancels |
+| after a monster's cast | `monster_cast_done(m, p, spell, r)` | `r.outcome`, `r.damage`, `r.killed` |
 | who a monster attacks | `monster_choice(m, p)` | a number added to the 50 roll; positives are rolled first |
 | counting down, ending effects | `round_tick()` | walk `sm.players()` |
 
@@ -50,7 +53,16 @@ Read first: `book/src/docs/hooks.md` (every hook, its tier and which pack uses i
   `def:counter{ target, hit_pct, crit_add }` queues a counter after the monster's attack, and
   the `counter` hook reports it.
 - **Monsters:** `m:damage{ amount, element, by, armour }`, `m:stun(rounds)`,
-  `m:add_spell(n, rounds)`, `m:anger(p)`.
+  `m:add_spell(n, rounds)`, `m:anger(p)`, `m:ability(name)` (with the spells on it: a
+  player's Mute shows here).
+- **Hurting players from a script:** `p:damage{ amount, element }` (cut by `p:resist(element)`;
+  the engine's knock-out and death; nothing said, so tell them). Damage over time is a
+  lasting spell the player holds (`p:has_spell`) plus `round_tick` doing the damage, ended
+  early with `p:end_spell(n)`: the toad venom (`zones/old_trade_road/toad_venom.lua`).
+- **A spell effect only sometimes** (a poisoned bite, a 10% proc): a `monster_cast` hook that
+  returns `false` for the rest, checking `c.kind` so other casts of the spell are left alone.
+- **Monster behaviour the original lacks** (muted monsters failing casts, silenced bosses,
+  phases that change spells) goes in `monster_cast`, never in the engine.
 - **Taunts:** `monster_choice` returning a big positive number (Stomp's draw of 50) makes a
   monster all but sure to pick that player.
 

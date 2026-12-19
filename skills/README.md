@@ -11,7 +11,8 @@ repeating it.
 | [silvermere-class-pack](silvermere-class-pack/SKILL.md) | Building a class pack: the class record, help topic, gear rules, commands and powers |
 | [silvermere-items-shops](silvermere-items-shops/SKILL.md) | New items, tags on stock items, shops, limited items, treasure text blocks |
 | [silvermere-rooms-zones](silvermere-rooms-zones/SKILL.md) | New rooms and maps, changes to stock rooms, exits, spawns, room hooks |
-| [silvermere-combat-scripting](silvermere-combat-scripting/SKILL.md) | Tactics, maneuvers, cooldowns, changing blows and casts, who monsters pick, pets |
+| [silvermere-monsters](silvermere-monsters/SKILL.md) | Monsters: stats, attacks, drops, groups, spells, hit spells and Lua-decided effects (poison) |
+| [silvermere-combat-scripting](silvermere-combat-scripting/SKILL.md) | Tactics, maneuvers, cooldowns, changing blows and casts (players' and monsters'), damaging players, who monsters pick, pets |
 | [silvermere-quests](silvermere-quests/SKILL.md) | A quest pack: quests and objectives on the quest tracker, a giver's start and hand-in, kill credit |
 | [silvermere-pack-testing](silvermere-pack-testing/SKILL.md) | Writing a pack's tests and the mutation checks, and running the checks CI runs |
 | [silvermere-engine-hook](silvermere-engine-hook/SKILL.md) | A pack needs something the Lua API doesn't have: a hook or field in silvermere-lua |

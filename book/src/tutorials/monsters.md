@@ -372,7 +372,39 @@ orc thief has nothing to tell you!
 - **`abilities`:** up to 10, written as for classes: `{ { name = 'Dodge', value = 10 } }`.
 - **`tags`:** `tags = { 'thief' }` is accepted and kept, as for items, but hooks have no `has_tag` for monsters yet. Until they do, keep a list of your monster numbers in the pack (`M.THIEF`).
 
-**Not supported yet.** A definition that gives one of these is refused with an error naming the field, so nothing is silently dropped: spells (`spells`, `createspell`, `deathspell`), random-event text (`randtext`), groups (`group`, `grouprole`, `maxfollow`), and `change` (changing a stock monster). Monster spells and groups come with later work.
+**Spells.** A monster casts from a list after its combat rounds (`spells`), on a hit
+(`hitspell` on an attack), as it spawns (`createspell`) and as it dies (`deathspell`). Spells
+only monsters use belong to the Monster school, `magic = 'Mon-0'`. All of it, with a pack's own
+poison, is in [Monsters that cast](monster-spells.md).
+
+**Groups.** Monsters of one group move together behind a leader, as stock ones do:
+
+```lua
+sm.define.monster{ id = 'orc_boss', ..., group = 100, grouprole = 'Leader', maxfollow = 4 }
+sm.define.monster{ id = 'orc_thief', ..., group = 100, grouprole = 'Follower', maxfollow = 4 }
+```
+
+- **`grouprole`:** `Solo` (the default), `Leader`, `Follower` or `Stationary` (never wanders).
+  A leader or follower needs a `group`.
+- **`group`** is the number a leader and its followers share. Stock monsters use 0 to 27, so
+  give yours 100 and up, or stock monsters of that group join your leader.
+- **In play:** a follower waits where it is while a leader of its group is in the room; a
+  leader that wanders takes followers of its group in its room along, up to `maxfollow`.
+- **Followers only follow from the leader's room,** so spawn them together: a lair that spawns
+  both, or an `arena-spawn` lair's list.
+
+<details><summary>Why the follower has a <code>maxfollow</code> too</summary>
+
+As in the original game, once the first follower has moved, the limit is read from **that
+follower's** `maxfollow`, not the leader's. Most stock followers have 0, so a stock leader
+mostly takes one follower along. Give your followers the leader's `maxfollow` and the whole
+group moves together.
+
+</details>
+
+**Not supported yet.** A definition that gives one of these is refused with an error naming the
+field, so nothing is silently dropped: random-event text (`randtext`) and `change` (changing a
+stock monster).
 
 ## 9. When a definition is wrong
 
