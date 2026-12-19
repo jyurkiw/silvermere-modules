@@ -41,7 +41,7 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    like an arena) uses commons' `spawns.room{ map, room, monsters, max, ... }` rather than a
    tick hook of its own; the pack lists `commons` in `depends`.
    A zone's roads and corridors go through a `commons.rooms` graph: `rooms.path` for each run
-   (a branch when its `origin` is a room already in the graph; a loop when its `to` is, the
+   (a branch when its `origin` is a room of the graph, added before or after; a loop when its `to` is, the
    last direction then being the step into it), `rooms.link` to join two rooms directly,
    `rooms.room` for a room of its own, `rooms.grid` for an open area (a field, a square, a
    hall: width by height rooms joined north, south, east and west, cells from `'0,0'` at the
