@@ -13,9 +13,14 @@ Everything is defined in Lua, the monsters included. The pack is `old_trade_road
 The new map is **map 18**. The rooms are numbered from 1 in the order you walk them. G is the Western Gate (1/47).
 
 **Map key:**
-- `{17}` is the Western Bridge.
+- `{14-16}` is the Western Bridge.
+- `<19>` is the path towards the Ruined Farmstead.
 - `<28>` is the Royal Military Encampment Gate.
 - `(33)` is the bandit hole.
+- `C` means a cicada lair
+- `D` means a wild dog lair
+- `F` means a frog lair
+- `G` means a goblin lair (two kinds of goblins: tribesman and hexer)
 
 ```
 (33)
@@ -30,23 +35,23 @@ The new map is **map 18**. The rooms are numbered from 1 in the order you walk t
                                |
                               [25]
                                    \
-                                    [24]--[23]--[22]--[21]
+                                    [24]--[23]--[22C]--[21]
                                                            \
-                                                            [20]
+                                                            [20C]
                                                              |
-                                                            [19]
+                                                            <19>
                                                              |
                                                             [18]
                                                              |
-                                                            {17}
+                                                            [17]
                                                              |
-                                                            [16]
+                                                            {16}
                                                              |
-                                                            [15]
+                                                            {15}
                                                              |
-                                                            [14]
+                                                            {14}
                                                              |
-                                                            [13]
+                                                            [13FG]
                                                              |
                                                             [12]
                                                                  \
@@ -54,13 +59,13 @@ The new map is **map 18**. The rooms are numbered from 1 in the order you walk t
                                                                              \
                                                                               [09]
                                                                                    \
-                                                                                    [08]
+                                                                                    [08C]
                                                                                      |
                                                                                     [07]
                                                                                      |
                                                                                     [06]
                                                                                          \
-                                                                                          [05]--[04]--[03]--[02]--[01]--[G]  >> Silvermere
+                                                                                          [05]--[04D]--[03]--[02G]--[01]--[G]  >> Silvermere
 ```
 
 **How the map was drawn:**

@@ -49,13 +49,12 @@ A farm burned out by the goblins, its well choked with frogspawn. Five rooms, on
                    |
 [barn]--[yard]--[ruined farmhouse]
           |
-       [lane]
-          |
-        road room (which one: question 1)
+       [lane*]
+        /
+    road room (old road room #19)
 ```
 
-- **The lane** joins the road by a plain exit, or by a command exit (GO LANE) if it should be
-  hidden like the camp's trail (question 2).
+- **The lane** joins the road by a plain exit. It is several rooms away from the road.
 - **The yard and lane:** the frogs, a few at a time.
 - **The barn:** the toad wardens' pen, a lair of one goblin toad warden and his frogs.
 - **The pond:** the bull frog, the area's hardest monster, in a lair of one.
@@ -69,7 +68,7 @@ Levels sit between the road (level 1 to 3) and the camp's level-10 NPCs: 3 to 6.
 
 | Monster | Level | Group | Notes |
 |---|---|---|---|
-| **goblin toad warden** | 5 | leader | Melee goblin with a goad. Wanders the farmstead with his frogs behind him. |
+| **goblin toad-warden** | 5 | leader | Melee goblin with a goad. Wanders the farmstead with his frogs behind him. |
 | **tame frog** | 3 | follower | Weak; the area's numbers. Its bite carries the toad venom (below). |
 | **bull frog** | 6 | solo | The pond's lair of one. Its bite carries the venom too. |
 
