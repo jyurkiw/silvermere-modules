@@ -18,6 +18,8 @@
 --   rooms.link(g, 'farm_track_2', rooms.W, 'trade_road_3')                  -- a link
 --   rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', maxlevel = 0 })
 --   rooms.side_room(g, 'trade_road_3', rooms.W, { id = 'orc_hole_1', ... })  -- one room off
+--   rooms.grid(g, { width = 3, height = 2, origin = 'farm_track_2', direction = rooms.N,
+--     entry = { x = 1, y = 0 }, grid_id_base = 'field_%d_%d', ... })   -- a field of rooms
 --   -- one room in the middle of a path: path_room_list = { [17] = { id = 'bridge', ... } },
 --   -- or two paths meeting it (`to`, then `origin`, the second with path_id_start = 18)
 --   rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
@@ -855,6 +857,186 @@ M.path = public(function(g, opts)
   if opts.to ~= nil then
     add_link('path', g, ids[steps] or opts.origin, opts.path[#opts.path], opts.to,
       into_to and exit_into(into_to))
+  end
+  return ids
+end)
+
+-- The edges of a grid that a way in going `dir` may reach, and how an error names them.
+local GRID_EDGES = {
+  [M.N] = { 'bottom' }, [M.S] = { 'top' }, [M.E] = { 'left' }, [M.W] = { 'right' },
+  [M.NE] = { 'bottom', 'left' }, [M.NW] = { 'bottom', 'right' },
+  [M.SE] = { 'top', 'left' }, [M.SW] = { 'top', 'right' },
+}
+
+local function on_edge(edge, x, y, width, height)
+  if edge == 'bottom' then return y == 0 end
+  if edge == 'top' then return y == height - 1 end
+  if edge == 'left' then return x == 0 end
+  return x == width - 1
+end
+
+local function edge_text(edge, width, height)
+  if edge == 'bottom' then return 'the bottom row (y = 0)' end
+  if edge == 'top' then return ('the top row (y = %d)'):format(height - 1) end
+  if edge == 'left' then return 'the left column (x = 0)' end
+  return ('the right column (x = %d)'):format(width - 1)
+end
+
+-- The fields of rooms.grid, so a path's field name given by habit is caught.
+local GRID_FIELDS = {
+  width = true, height = true, origin = true, direction = true, entry = true,
+  grid_id_base = true, grid_map_name = true, grid_room_list = true, grid_addendum_list = true,
+  grid_spawn_list = true, grid_handler_list = true, spawn = true, room_blueprints = true,
+  fields = true,
+}
+
+-- Adds a grid of `width` by `height` rooms, each joined both ways to its neighbours north,
+-- south, east and west (never diagonally), and the entry room to `origin`. Cells count from
+-- 0,0 at the lower left: x grows east, y grows north. Returns the ids by cell, '2,3' = id.
+--   width, height       the grid's size in rooms, 1 or more each
+--   origin              the room the grid joins, as a path's origin: a room of the graph is
+--                       joined both ways, one outside it gets only the way back; or nil for
+--                       a grid on its own (join it later with rooms.link)
+--   direction           the way from origin into the grid
+--   entry               the cell origin leads into, { x = 0, y = 0 }. It must be on the edge
+--                       facing origin: going north, the bottom row; south, the top row; east,
+--                       the left column; west, the right column; a diagonal, either of its
+--                       two edges (northeast: the bottom row or the left column). Up and down
+--                       reach any cell
+--   grid_id_base        the rooms' ids, with two %d for x and y: 'farm_field_%d_%d'
+--   grid_map_name       the name every room is shown by
+--   grid_room_list      single rooms by cell, { ['2,3'] = { id = 'well', ... } }: M.room's
+--                       spec, in place of the grid's own room there. It keeps the grid's
+--                       exits, but takes nothing else of the grid's
+--   grid_addendum_list  extra details by cell, { ['0,1'] = '...' }, or nil
+--   room_blueprints     the description fields of build_room_desc
+--   spawn               rooms.spawn_group{...} or rooms.lair{...} for every room, or nil
+--   grid_spawn_list     a spawn group or lair by cell, in place of `spawn` there
+--   grid_handler_list   a room's own hooks by cell: { ['1,1'] = { tick = function(ctx) end } }
+--   fields              other sm.define.room fields for every room (light, map, ...)
+-- The lists are keyed 'x,y', each a cell of the grid.
+M.grid = public(function(g, opts)
+  need_graph('grid', g)
+  if type(opts) ~= 'table' then
+    fail('grid', "grid(g, { width = w, height = h, grid_id_base = 'field_%d_%d', ... })")
+  end
+  for k in pairs(opts) do
+    if not GRID_FIELDS[k] then
+      local hint = type(k) == 'string' and k:match('^path_(.+)$')
+      fail('grid', ('%s is not a field of a grid%s'):format(tostring(k),
+        hint and GRID_FIELDS['grid_' .. hint] and (' (a grid has grid_%s)'):format(hint) or ''))
+    end
+  end
+  local width, height = opts.width, opts.height
+  for _, f in ipairs({ { 'width', width }, { 'height', height } }) do
+    if math.type(f[2]) ~= 'integer' or f[2] < 1 then
+      fail('grid', ('%s is a whole number of rooms, 1 or more: not %s'):format(f[1], tostring(f[2])))
+    end
+  end
+  local base = opts.grid_id_base
+  if type(base) ~= 'string' or select(2, base:gsub('%%d', '')) ~= 2 then
+    fail('grid', "grid_id_base is the rooms' ids with two %d, for x and y: 'farm_field_%d_%d'")
+  end
+  local function key(x, y) return ('%d,%d'):format(x, y) end
+  local span = ('x is 0 to %d, y is 0 to %d'):format(width - 1, height - 1)
+  -- the lists by cell, each key turned to its 'x,y'
+  local function by_cell(name)
+    local list = opts[name] or {}
+    if type(list) ~= 'table' then fail('grid', ("%s is a table by cell, { ['2,3'] = ... }"):format(name)) end
+    local out = {}
+    for k, v in pairs(list) do
+      local x, y
+      if type(k) == 'string' then x, y = k:match('^%s*(%d+)%s*,%s*(%d+)%s*$') end
+      if not x then
+        fail('grid', ("%s[%s]: a cell is written 'x,y', as '2,3'"):format(name, tostring(k)))
+      end
+      x, y = tonumber(x), tonumber(y)
+      if x >= width or y >= height then
+        fail('grid', ('%s[%s]: the grid has no cell %s (%s)'):format(name, k, key(x, y), span))
+      end
+      if out[key(x, y)] ~= nil then
+        fail('grid', ('%s names cell %s twice'):format(name, key(x, y)))
+      end
+      out[key(x, y)] = v
+    end
+    return out
+  end
+  local singles = by_cell('grid_room_list')
+  local addenda = by_cell('grid_addendum_list')
+  local spawn_list = by_cell('grid_spawn_list')
+  local handlers = by_cell('grid_handler_list')
+  if next(handlers) and opts.fields and opts.fields.on ~= nil then
+    fail('grid', 'give grid_handler_list or fields.on, not both')
+  end
+  for k, spec in pairs(singles) do
+    if type(spec) ~= 'table' or type(spec.id) ~= 'string' or spec.id == '' then
+      fail('grid', ("grid_room_list['%s'] is a room spec with its own id"):format(k))
+    end
+    for _, name in ipairs({ { 'grid_addendum_list', addenda }, { 'grid_spawn_list', spawn_list },
+        { 'grid_handler_list', handlers } }) do
+      if name[2][k] ~= nil then
+        fail('grid', ("%s['%s']: cell %s is the single room %s, which takes only its own spec")
+          :format(name[1], k, k, spec.id))
+      end
+    end
+  end
+  -- the way in
+  local origin, dir, entry = opts.origin, opts.direction, opts.entry
+  if origin == nil then
+    if dir ~= nil or entry ~= nil then
+      fail('grid', 'direction and entry join the grid to its origin: give origin too')
+    end
+  else
+    if not M.BACK[dir] then
+      fail('grid', ('direction is the way from origin into the grid: not %s'):format(tostring(dir)))
+    end
+    if type(entry) ~= 'table' or math.type(entry.x) ~= 'integer' or math.type(entry.y) ~= 'integer' then
+      fail('grid', 'entry is the cell origin leads into, { x = 0, y = 0 }')
+    end
+    if entry.x < 0 or entry.y < 0 or entry.x >= width or entry.y >= height then
+      fail('grid', ('entry: the grid has no cell %s (%s)'):format(key(entry.x, entry.y), span))
+    end
+    local edges = GRID_EDGES[dir]
+    if edges then
+      local ok = false
+      for _, e in ipairs(edges) do ok = ok or on_edge(e, entry.x, entry.y, width, height) end
+      if not ok then
+        local names = {}
+        for i, e in ipairs(edges) do names[i] = edge_text(e, width, height) end
+        fail('grid', ('entry %s: going %s into the grid, the entry is on %s'):format(
+          key(entry.x, entry.y), dir, table.concat(names, ' or ')))
+      end
+    end
+  end
+  -- the rooms, row by row from the bottom
+  local ids = {}
+  for y = 0, height - 1 do
+    for x = 0, width - 1 do
+      local k = key(x, y)
+      local spec = singles[k]
+      if spec == nil then
+        spec = { id = base:format(x, y), name = opts.grid_map_name,
+          room_blueprint = opts.room_blueprints, adder_detail = addenda[k],
+          spawn = spawn_list[k] or opts.spawn }
+        for f, v in pairs(opts.fields or {}) do spec[f] = v end
+        if handlers[k] ~= nil then spec.on = handlers[k] end
+      end
+      ids[k] = add_room('grid', g, spec)
+    end
+  end
+  if origin ~= nil then
+    local into = ids[key(entry.x, entry.y)]
+    if type(origin) == 'string' and g.rooms[origin] then
+      add_link('grid', g, origin, dir, into)
+    else
+      add_link('grid', g, into, M.BACK[dir], origin)
+    end
+  end
+  for y = 0, height - 1 do
+    for x = 0, width - 1 do
+      if x + 1 < width then add_link('grid', g, ids[key(x, y)], M.E, ids[key(x + 1, y)]) end
+      if y + 1 < height then add_link('grid', g, ids[key(x, y)], M.N, ids[key(x, y + 1)]) end
+    end
   end
   return ids
 end)

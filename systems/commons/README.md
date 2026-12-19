@@ -43,7 +43,7 @@ local rooms = sm.require('packs.commons.commons').rooms
 ## `commons.rooms`
 
 Lays out a zone's rooms as a graph: paths of rooms, branches off them, loops back, single
-rooms off them, rooms of their own, and stock rooms the zone joins onto. The builders only add
+rooms off them, grids of rooms, rooms of their own, and stock rooms the zone joins onto. The builders only add
 rooms and exits to the graph, a plain table, and define nothing. `rooms.define` then walks it and defines each room once. By then every exit is known,
 so each description names the exits its room ended up with, a junction's branch included.
 
@@ -59,6 +59,8 @@ rooms.path(g, { path = { rooms.S, rooms.W, rooms.N }, origin = 'trade_road_1',
 rooms.link(g, 'farm_track_2', rooms.SW, 'trade_road_3')                          -- a link
 rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', exits = { south = 'farm_track_2' } })
 rooms.side_room(g, 'trade_road_33', rooms.NW, { id = 'orc_hole_1', ... })        -- one room off
+rooms.grid(g, { width = 3, height = 2, origin = 'farm_track_2', direction = rooms.N,
+    entry = { x = 1, y = 0 }, grid_id_base = 'field_%d_%d', ... })                -- a field of rooms
 rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
 ```
 
@@ -326,6 +328,82 @@ rooms.side_room(g, 'trade_road_33', rooms.NW, {
 - **Its hooks** go straight in the spec as `on`. A path's rooms take theirs from
   `path_handler_list` instead.
 - **Returns** the new room's name.
+
+### `rooms.grid(g, opts)`
+
+A field, a market square, a hall of pillars: rooms in rows and columns, each joined both ways to
+its neighbours north, south, east and west. One cell, the entry, is joined to `origin`.
+
+Cells are numbered from `0,0` in the **lower left**: x grows to the east and y to the north. A
+3 by 2 grid entered from a lane to its south:
+
+```text
+y 1   field_0_1  field_1_1  well
+y 0   field_0_0  field_1_0  field_2_0
+                    ^ lane (north into 1,0)
+```
+
+```lua
+local field = rooms.grid(g, {
+    width = 3, height = 2,
+    origin = 'farm_lane_3', direction = rooms.N, entry = { x = 1, y = 0 },
+    grid_id_base = 'olgam_field_%d_%d',
+    grid_map_name = 'A Trampled Field',
+    room_blueprints = field_blueprint,
+    grid_addendum_list = { ['0,1'] = 'A scarecrow leans against a broken post.' },
+    grid_room_list = { ['2,1'] = { id = 'olgam_well', name = 'An Old Well', desc = [[...]] } },
+    spawn = rooms.spawn_group { group = 'Wanderer', minlevel = 2, maxlevel = 3 },
+    grid_spawn_list = { ['0,0'] = rooms.lair { group = 'Wanderer', genmonster = M.TAME_FROG, maxmonsters = 2 } },
+})
+-- field['1,0'] is 'olgam_field_1_0', field['2,1'] is 'olgam_well'
+```
+
+| Field | What it is |
+|---|---|
+| `width`, `height` | The grid's size in rooms, 1 or more each. |
+| `origin` | The room the grid joins, as a path's `origin`: a room already in the graph is joined both ways; one outside it (a name not yet in the graph, or `{ map = m, room = r }`) gets only the way back. Leave it out, with `direction` and `entry`, for a grid on its own, and join it later with `rooms.link`. |
+| `direction` | The way from `origin` into the grid: `rooms.N`, ... `rooms.U` or `rooms.D`. |
+| `entry` | The cell `origin` leads into, `{ x = 1, y = 0 }`. It must be on the edge facing `origin` (below). |
+| `grid_id_base` | The rooms' names, with two `%d`, for x then y: `'olgam_field_%d_%d'` gives `olgam_field_0_0`, `olgam_field_1_0`, ... |
+| `grid_map_name` | The name every room is shown by. |
+| `grid_room_list` | Single rooms by cell, in place of the grid's own room there: `{ ['2,1'] = { id = 'olgam_well', ... } }`, each a `rooms.room` spec. It keeps its exits to its neighbours, but takes nothing else of the grid's (name, blueprint, spawn, `fields`), so the lists below can't name its cell. |
+| `grid_addendum_list` | Extra details by cell, `{ ['0,1'] = '...' }`, or nil. |
+| `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room, or nil. |
+| `grid_spawn_list` | A spawn group or lair by cell, in place of `spawn` there. |
+| `grid_handler_list` | A room's own hooks by cell: `{ ['1,1'] = { after_enter = function(ctx, p) ... end } }`. Not with `fields.on`. |
+| `room_blueprints` | The description fields of `build_room_desc`, as a path's. |
+| `fields` | Other `sm.define.room` fields every room takes, or nil. |
+
+**The lists are keyed `'x,y'`,** a string: `['2,1']`. Spaces are allowed (`['2, 1']`), but a
+cell named twice, a key that isn't `x,y`, or a cell outside the grid stops the load:
+`grid_addendum_list[3,1]: the grid has no cell 3,1 (x is 0 to 2, y is 0 to 1)`. To build the keys
+in a loop, write `('%d,%d'):format(x, y)`.
+
+**The entry is on the edge facing `origin`:**
+
+| Going `direction` into the grid | The entry is on |
+|---|---|
+| north | the bottom row, y = 0 |
+| south | the top row, y = height − 1 |
+| east | the left column, x = 0 |
+| west | the right column, x = width − 1 |
+| northeast | the bottom row or the left column |
+| northwest | the bottom row or the right column |
+| southeast | the top row or the left column |
+| southwest | the top row or the right column |
+| up, down | any cell |
+
+Anything else stops the load:
+`entry 1,1: going north into the grid, the entry is on the bottom row (y = 0)`.
+
+- **Only north, south, east and west inside.** No grid room has a diagonal, up or down exit to
+  another grid room, so each one has those free: the entry takes one for its way back to
+  `origin`, and a `rooms.link` or `rooms.side_room` can use the rest (a cellar under one cell, a
+  path leaving a corner).
+- **Field names are a grid's own.** A path's name given by habit is caught:
+  `path_map_name is not a field of a grid (a grid has grid_map_name)`.
+- **Returns** the rooms' names by cell, `'x,y'` = name.
+- **More than one way in:** add them with `rooms.link` from the cells, after the grid.
 
 ### `rooms.spawn_group(opts)` and `rooms.lair(opts)`
 

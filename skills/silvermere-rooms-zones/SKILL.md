@@ -43,7 +43,10 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    A zone's roads and corridors go through a `commons.rooms` graph: `rooms.path` for each run
    (a branch when its `origin` is a room already in the graph; a loop when its `to` is, the
    last direction then being the step into it), `rooms.link` to join two rooms directly,
-   `rooms.room` for a room of its own, `rooms.existing(g, key, { map, room }, fields)` for a
+   `rooms.room` for a room of its own, `rooms.grid` for an open area (a field, a square, a
+   hall: width by height rooms joined north, south, east and west, cells from `'0,0'` at the
+   lower left, its lists keyed `['x,y']`, its `entry` on the edge facing `origin`),
+   `rooms.existing(g, key, { map, room }, fields)` for a
    stock room the zone joins (the gate; `define` changes it, adding only the graph's exits, so
    never route a path through a direction it already uses), then one `rooms.define(g, { pack, map })`. Build the
    whole graph before `define`, since descriptions name the exits each room has then.

@@ -1234,3 +1234,329 @@ fn command_exits_are_checked() {
         "{err}"
     );
 }
+
+// A field of 3 by 2 rooms north of a lane, entered in the middle of its bottom row: a well
+// in its top right corner, a scarecrow's addendum and a lair in two cells. A loft of 2 by 2
+// reached up from a barn into its top right cell, and an orchard reached northeast from a
+// stock room outside the graph.
+//
+//   y 1   field_0_1  field_1_1  well
+//   y 0   field_0_0  field_1_0  field_2_0
+//                       ^ lane
+const GRID: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('farm')
+    local blueprint = {
+      room_desc = 'A muddy field.',
+      verb_list = { 'runs', 'spreads out' },
+      room_exit_desc = ' The field %s to the %s.',
+      room_exit_addt = ', the %s',
+      room_exit_addt_final = ', and the %s',
+    }
+    local g = rooms.graph()
+    rooms.room(g, { id = 'lane', name = 'A Lane', desc = 'A lane.' })
+    FIELD_IDS = rooms.grid(g, {
+      width = 3, height = 2,
+      origin = 'lane', direction = rooms.N, entry = { x = 1, y = 0 },
+      grid_id_base = 'field_%d_%d',
+      grid_map_name = 'A Field',
+      room_blueprints = blueprint,
+      grid_addendum_list = { ['0,1'] = 'A scarecrow leans.' },
+      grid_room_list = { ['2,1'] = { id = 'well', name = 'A Well', desc = 'An old well.' } },
+      spawn = rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4, regendelay = 5 },
+      grid_spawn_list = { ['0,0'] = rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 6,
+        maxmonsters = 3, genmonster = 5 } },
+      grid_handler_list = { ['1,1'] = { after_enter = function(ctx, p) MIDDLE_ENTERED = true end } },
+    })
+    rooms.room(g, { id = 'barn', name = 'A Barn', desc = 'A barn.' })
+    rooms.grid(g, { width = 2, height = 2, origin = 'barn', direction = rooms.U,
+      entry = { x = 1, y = 1 }, grid_id_base = 'loft_%d_%d', grid_map_name = 'A Loft',
+      room_blueprints = blueprint })
+    rooms.grid(g, { width = 2, height = 2, origin = { map = 1, room = 2140 },
+      direction = rooms.NE, entry = { x = 0, y = 1 }, grid_id_base = 'orchard_%d_%d',
+      grid_map_name = 'An Orchard', room_blueprints = blueprint })
+    rooms.define(g, { pack = 'user', map = MAP })
+    MAP_N = MAP
+    LANE, BARN, WELL = sm.id.room('lane', MAP), sm.id.room('barn', MAP), sm.id.room('well', MAP)
+    F00, F10, F20 = sm.id.room('field_0_0', MAP), sm.id.room('field_1_0', MAP),
+      sm.id.room('field_2_0', MAP)
+    F01, F11 = sm.id.room('field_0_1', MAP), sm.id.room('field_1_1', MAP)
+    LOFT11, LOFT00 = sm.id.room('loft_1_1', MAP), sm.id.room('loft_0_0', MAP)
+    ORCHARD01 = sm.id.room('orchard_0_1', MAP)
+    WELL_ID = FIELD_IDS['2,1']
+"#;
+
+fn grid_world() -> World {
+    try_world(GRID).expect("the field is defined")
+}
+
+/// Every open exit of a room, by slot.
+fn open_exits(w: &World, name: &str) -> Vec<usize> {
+    (0..10).filter(|&s| exit(w, name, s) != 0).collect()
+}
+
+#[test]
+fn a_grids_rooms_join_their_neighbours_north_south_east_and_west() {
+    let w = grid_world();
+    assert_eq!(exit(&w, "F00", EAST), id("F10"));
+    assert_eq!(exit(&w, "F10", WEST), id("F00"));
+    assert_eq!(exit(&w, "F00", NORTH), id("F01"), "0,1 is north of 0,0");
+    assert_eq!(exit(&w, "F01", SOUTH), id("F00"));
+    assert_eq!(
+        exit(&w, "F11", EAST),
+        id("WELL"),
+        "the single room keeps the grid's exits"
+    );
+    assert_eq!(exit(&w, "WELL", SOUTH), id("F20"));
+    assert_eq!(
+        open_exits(&w, "F00"),
+        [NORTH, EAST],
+        "a corner has two neighbours and nothing diagonal"
+    );
+    assert_eq!(
+        open_exits(&w, "F11"),
+        [SOUTH, EAST, WEST],
+        "the top middle: south, east and west"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_grid_joins_its_origin_at_its_entry() {
+    let w = grid_world();
+    assert_eq!(
+        exit(&w, "LANE", NORTH),
+        id("F10"),
+        "north from the lane into 1,0"
+    );
+    assert_eq!(exit(&w, "F10", SOUTH), id("LANE"), "and back");
+    assert_eq!(
+        exit(&w, "BARN", UP),
+        id("LOFT11"),
+        "up reaches any cell, 1,1 here"
+    );
+    assert_eq!(exit(&w, "LOFT11", DOWN), id("BARN"));
+    let back = room(&w, "ORCHARD01").exits[SOUTHWEST].target;
+    assert_eq!(
+        back.0, 2140,
+        "outside the graph: only the way back, to 1/2140"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_grids_cells_take_its_name_lists_and_single_rooms() {
+    let mut w = grid_world();
+    let ids: std::collections::HashMap<String, String> =
+        lua::host().unwrap().global("FIELD_IDS").unwrap();
+    assert_eq!(ids.len(), 6);
+    assert_eq!(ids["0,0"], "field_0_0");
+    assert_eq!(ids["2,1"], "well", "the single room's own id");
+    assert_eq!(room(&w, "F20").name, "A Field");
+    assert_eq!(
+        room(&w, "WELL").name,
+        "A Well",
+        "its own name, not the grid's"
+    );
+    assert_eq!(desc(&w, "WELL"), "An old well.");
+    assert!(
+        desc(&w, "F01").contains("A scarecrow leans."),
+        "0,1's addendum"
+    );
+    assert!(!desc(&w, "F00").contains("scarecrow"));
+    let lair = room(&w, "F00");
+    assert_eq!(lair.room_type, RoomType::Lair, "0,0's lair");
+    assert_eq!(lair.genmonster.0, 5);
+    let plain = room(&w, "F20");
+    assert_eq!(
+        (
+            plain.mongroup,
+            plain.minlevel,
+            plain.maxlevel,
+            plain.regendelay
+        ),
+        (1, 1, 4, 5),
+        "the grid's spawn group everywhere else"
+    );
+    assert_eq!(
+        room(&w, "LOFT00").mongroup,
+        0,
+        "a grid without one sets none"
+    );
+    // 1,1's handler: walk in from the lane, north into 1,0, north again into 1,1
+    let who = druid(&mut w, "Ayla", 5);
+    let lane = RoomKey::new(global("MAP_N") as u32, id("LANE"));
+    set_user_location(&mut w, who, lane, true);
+    assert!(walk(&mut w, who, NORTH));
+    assert!(walk(&mut w, who, NORTH));
+    let entered: Option<bool> = lua::host().unwrap().global("MIDDLE_ENTERED").unwrap();
+    assert_eq!(
+        entered,
+        Some(true),
+        "grid_handler_list['1,1'] is its after_enter"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_grid_room_names_its_exits() {
+    let w = grid_world();
+    assert_eq!(
+        desc(&w, "F10"),
+        "A muddy field. The field spreads out to the south, the west, the east, and the north.",
+        "the way back to the lane first"
+    );
+    lua::stop();
+}
+
+#[test]
+fn a_grids_entry_is_on_the_edge_facing_its_origin() {
+    let entry = "direction = rooms.N, entry = { x = 1, y = 0 },";
+    for (to, says) in [
+        (
+            "direction = rooms.N, entry = { x = 1, y = 1 },",
+            "entry 1,1: going north into the grid, the entry is on the bottom row (y = 0)",
+        ),
+        (
+            "direction = rooms.S, entry = { x = 1, y = 0 },",
+            "entry 1,0: going south into the grid, the entry is on the top row (y = 1)",
+        ),
+        (
+            "direction = rooms.E, entry = { x = 1, y = 0 },",
+            "going east into the grid, the entry is on the left column (x = 0)",
+        ),
+        (
+            "direction = rooms.W, entry = { x = 1, y = 0 },",
+            "going west into the grid, the entry is on the right column (x = 2)",
+        ),
+        (
+            "direction = rooms.NE, entry = { x = 1, y = 1 },",
+            "going northeast into the grid, the entry is on the bottom row (y = 0) or the left column (x = 0)",
+        ),
+        (
+            "direction = rooms.SW, entry = { x = 0, y = 0 },",
+            "going southwest into the grid, the entry is on the top row (y = 1) or the right column (x = 2)",
+        ),
+        (
+            "direction = rooms.N, entry = { x = 3, y = 0 },",
+            "entry: the grid has no cell 3,0 (x is 0 to 2, y is 0 to 1)",
+        ),
+        (
+            "direction = 'sideways', entry = { x = 1, y = 0 },",
+            "direction is the way from origin into the grid: not sideways",
+        ),
+        (
+            "direction = rooms.N, entry = { 1, 0 },",
+            "entry is the cell origin leads into, { x = 0, y = 0 }",
+        ),
+        (
+            "direction = rooms.N,",
+            "entry is the cell origin leads into",
+        ),
+    ] {
+        let err = refused(&GRID.replace(entry, to));
+        assert!(err.contains(says), "{to}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    // the diagonals' other edge, and a corner, are fine
+    for ok in [
+        "direction = rooms.NE, entry = { x = 2, y = 0 },",
+        "direction = rooms.NE, entry = { x = 0, y = 1 },",
+        "direction = rooms.SE, entry = { x = 0, y = 0 },",
+        "direction = rooms.D, entry = { x = 1, y = 1 },",
+    ] {
+        try_world(&GRID.replace(entry, ok)).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        lua::stop();
+    }
+}
+
+#[test]
+fn a_grids_size_names_and_cells_are_checked() {
+    for (from, to, says) in [
+        (
+            "width = 3,",
+            "width = 0,",
+            "width is a whole number of rooms, 1 or more: not 0",
+        ),
+        (
+            "height = 2,",
+            "height = 1.5,",
+            "height is a whole number of rooms, 1 or more: not 1.5",
+        ),
+        (
+            "grid_id_base = 'field_%d_%d',",
+            "grid_id_base = 'field_%d',",
+            "grid_id_base is the rooms' ids with two %d, for x and y",
+        ),
+        (
+            "grid_addendum_list = { ['0,1'] =",
+            "grid_addendum_list = { ['3,1'] =",
+            "grid_addendum_list[3,1]: the grid has no cell 3,1 (x is 0 to 2, y is 0 to 1)",
+        ),
+        (
+            "grid_addendum_list = { ['0,1'] =",
+            "grid_addendum_list = { [1] =",
+            "grid_addendum_list[1]: a cell is written 'x,y', as '2,3'",
+        ),
+        (
+            "grid_addendum_list = { ['0,1'] = 'A scarecrow leans.' },",
+            "grid_addendum_list = { ['0,1'] = 'A scarecrow leans.', [' 0, 1'] = 'Again.' },",
+            "grid_addendum_list names cell 0,1 twice",
+        ),
+        (
+            "grid_addendum_list = { ['0,1'] =",
+            "grid_addendum_list = { ['2,1'] =",
+            "grid_addendum_list['2,1']: cell 2,1 is the single room well, which takes only its own spec",
+        ),
+        (
+            "grid_room_list = { ['2,1'] = { id = 'well',",
+            "grid_room_list = { ['2,1'] = {",
+            "grid_room_list['2,1'] is a room spec with its own id",
+        ),
+        (
+            "grid_map_name = 'A Field',",
+            "path_map_name = 'A Field',",
+            "path_map_name is not a field of a grid (a grid has grid_map_name)",
+        ),
+        (
+            "origin = 'lane', direction = rooms.N, entry = { x = 1, y = 0 },",
+            "direction = rooms.N, entry = { x = 1, y = 0 },",
+            "direction and entry join the grid to its origin: give origin too",
+        ),
+    ] {
+        let script = GRID.replace(from, to);
+        assert_ne!(script, GRID, "{from} is in the fixture");
+        let Err(err) = try_world(&script) else {
+            panic!("{to}: accepted");
+        };
+        lua::stop();
+        assert!(err.contains(says), "{to}: {err}");
+    }
+}
+
+#[test]
+fn a_grid_through_an_origins_exit_in_use_is_refused() {
+    let script = GRID
+        .replace(
+            "origin = 'barn', direction = rooms.U,",
+            "origin = 'lane', direction = rooms.N,",
+        )
+        .replace(
+            "entry = { x = 1, y = 1 }, grid_id_base = 'loft",
+            "entry = { x = 1, y = 0 }, grid_id_base = 'loft",
+        );
+    let err = refused(&script);
+    assert!(err.contains("room lane already has an exit north"), "{err}");
+}
+
+#[test]
+fn a_grid_on_its_own_has_no_way_in() {
+    let w = try_world(&GRID.replace(
+        "origin = 'lane', direction = rooms.N, entry = { x = 1, y = 0 },",
+        "",
+    ))
+    .expect("a grid without an origin");
+    assert!(open_exits(&w, "LANE").is_empty(), "the lane leads nowhere");
+    assert_eq!(open_exits(&w, "F10"), [NORTH, EAST, WEST]);
+    lua::stop();
+}
