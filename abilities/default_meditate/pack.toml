@@ -1,0 +1,5 @@
+name = "default_meditate"
+version = "0.1.0"
+description = "Mana regeneration while resting, scaled by spellcasting power"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"   # optional
