@@ -15,6 +15,7 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local grow = sm.require('packs.old_trade_road.maze.grow')
 local goblins = sm.require('packs.old_trade_road.maze.goblins')
 local secrets = sm.require('packs.old_trade_road.maze.secrets')
+local heart = sm.require('packs.old_trade_road.maze.heart')
 
 local S = sm.settings()
 if type(S) ~= 'table' then S = { maze_rebuild_starts = 6 } end  -- mock_sm has no settings
@@ -175,6 +176,16 @@ local function inside_exits(r)
   return exits, order
 end
 
+-- The way from room `r` into the heart, if it has one: { [direction] = room }.
+local function ways_to_heart(r)
+  local out = {}
+  for way in r.exits:gmatch('%a') do
+    local x, y = r.x + grow.STEP[way][1], r.y + grow.STEP[way][2]
+    if M.at[grow.cell(x, y)].kind == 'heart' then out[LONG[way]] = M.id(x, y) end
+  end
+  return out
+end
+
 -- [cell] = { [direction] = { to, secret } }: both sides of each secret path.
 local secret_ways = {}
 for _, s in ipairs(M.maze.secrets) do
@@ -202,10 +213,16 @@ local function room_def(x, y)
     def.desc = describe(dealt(LANE, x, y), nil, WAYS.lane, order)
   else
     def.exits, order = inside_exits(r)
-    def.desc = describe(dealt(FIELD, x, y), r.camp > 0 and CAMP or nil, WAYS.inside, order)
+    local text, detail = dealt(FIELD, x, y), r.camp > 0 and CAMP or nil
+    if r.kind == 'heart' then text = heart.TEXT end
+    for dir, to in pairs(ways_to_heart(r)) do
+      def.exits[dir], detail = heart.door(to), heart.DOOR_TEXT
+    end
+    def.desc = describe(text, detail, WAYS.inside, order)
   end
   for k, v in pairs(goblins.spawn) do def[k] = v end
   if r and r.camp > 0 then goblins.camp_def(def) end
+  if r and r.kind == 'heart' then heart.room_def(def) end
   for dir, way in pairs(secret_ways[grow.cell(x, y)] or {}) do
     -- the description says nothing of them
     def.exits[dir] = { to = way.to, type = 'hidden', search = true, on = secrets.hooks(way.secret) }
@@ -220,6 +237,7 @@ function M.define()
       local c = grow.cell(x, y)
       M.number[c] = sm.id.room(M.id(x, y), M.MAP)
       M.cell_of[M.number[c]] = c
+      if M.at[c] and M.at[c].kind == 'heart' then heart.settle(M.number[c]) end
       if M.at[c] and M.at[c].camp > 0 then goblins.settle(M.number[c], M.at[c].camp == 2) end
     end
   end
@@ -285,12 +303,15 @@ local function begin_growing()
   log('growing the next maze from seed %d', seed)
 end
 
--- What stood in the old maze where the new one has only corn. The Bull is his own file's concern.
+-- What stood in the old maze where the new one has only corn, and in its heart. The Bull is his own
+-- file's concern.
 local function clear_the_corn()
   for cell, room in pairs(M.number) do
     local x, y = cell % grow.SIZE, cell // grow.SIZE
     local lane = x == 0 or y == 0 or x == grow.SIZE - 1 or y == grow.SIZE - 1
-    if not M.at[cell] and not lane then
+    -- a centre too: the old maze may have had its heart there, with the war-shaman in it
+    local r = M.at[cell]
+    if (not r and not lane) or (r and r.kind == 'centre') then
       for _, m in ipairs(sm.room.monsters(M.MAP, room)) do m:despawn('the maze has grown over it') end
     end
   end

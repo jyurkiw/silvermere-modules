@@ -4,7 +4,7 @@ The cornfield east of Olgam's farm becomes a real maze, grown again every so man
 drunken bull stumbles about in it with a goblin athame stuck in his hindquarters. That athame is
 the only way into the room at the heart of the maze, where a goblin war-shaman keeps the chest.
 
-**Status: being built**, in the order of section 11. The settled choices are in section 12. The maze numbers come from a prototype of section 4 run on 1,500 mazes. The
+**Status: built**, but for the book's chapters (section 11). The settled choices are in section 12. The maze numbers come from a prototype of section 4 run on 1,500 mazes. The
 fights are balanced on a simulation, described in section 11. Both, with what they taught, are in
 [corn_maze/](corn_maze/notes.md).
 
@@ -21,7 +21,7 @@ fights are balanced on a simulation, described in section 11. Both, with what th
    and is used up.
 6. Inside is a goblin war-shaman. Kill him and he drops the chest.
 
-## 2. Today
+## 2. Before it was built
 
 `ruined_farmstead.lua` builds the maze as an open 20 by 20 grid, every room joined to all its
 neighbours, with the bull in a lair at 10,10 on a 2-minute wait. The room names
@@ -354,6 +354,7 @@ changes is whether it can be found.
 - **It's used up** in the opening. The door stays open for 5 minutes, for the whole party, then
   locks again.
 - It can't be picked or bashed.
+- As with any key, using one on a door that's already unlocked uses it up for nothing.
 - Going out is always possible, locked or not.
 
 ### The goblin war-shaman
@@ -373,7 +374,8 @@ The orc war-shaman's fight without the chain lightning.
 - His poison bolt goes at one player at random, however many there are.
 - As with the orc, the first blow or spell brings his reinforcements, and he doesn't leave his room.
 - **He's there each time the door is opened with an athame,** once an opening, so an athame is never
-  wasted on an empty room.
+  wasted on an empty room. If the last one is still alive and nobody is in there, he and his go
+  first. If somebody is in there fighting him, no second one comes.
 - He pays more than the orc, who is back every hour: this one takes the Bull first, every 8 hours.
 - The Kensei's Finishing Stroke works on him.
 
@@ -491,6 +493,7 @@ Nothing spawns in the heart but the war-shaman and those he calls.
 | a secret path | `before_search` | nothing to find until the bull has been through |
 | a secret path | `before_pass` | lets the bull through a hidden exit; no other monster |
 | a secret path | `after_pass` | the bull went through: active for 30 minutes |
+| the heart's door | `before_open` | no picking and no bashing |
 | the heart's door | `unlocked` | the goblin war-shaman is there |
 
 **Reading at load:** a pack's rows as they were when the server started, read only. Scripts load
@@ -504,11 +507,11 @@ twice at a start and again on a world reload, and each time must see the same ma
 | `maze/maze.lua` | the rooms, laying a maze out, storing it, `sys otr`, characters logged off inside |
 | `maze/bull.lua` | section 7 |
 | `maze/secrets.lua` | section 8 |
-| `maze/heart.lua` | section 9: the door, the athame, the chest |
+| `maze/heart.lua` | section 9: the door, the room and his fight |
 | `monsters/maze_goblins.lua` | the maze's tribesman, huntsman, rustler and warlock |
 | `monsters/scarecrow.lua`, `maze/scarecrows.lua` | it, and how it joins fights |
-| `monsters/goblin_war_shaman.lua` | him |
-| `war_shaman_fight.lua` | the call for help and the poison bolt, shared by both shamans |
+| `monsters/goblin_war_shaman.lua` | him, the athame and the chest |
+| `shaman_fights.lua` | the call for help, the wait between casts and the poison bolt, shared by both shamans |
 | `goblin_feud.lua` | camps and who fights whom, taken out of `bull_yard.lua` so both fields share it |
 
 ### In what order

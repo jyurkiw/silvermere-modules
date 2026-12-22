@@ -23,7 +23,7 @@ use silvermere_script::Tier;
 use silvermere_script::mlua::IntoLuaMulti;
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Ability, MessageLevel, MonsterType};
-use silvermere_types::ids::{AccountId, ActiveMonsterId, RoomKey};
+use silvermere_types::ids::{AccountId, ActiveMonsterId, ItemNo, RoomKey};
 use silvermere_types::records::KnownMonster;
 
 pub const SIZE: i32 = 20;
@@ -171,7 +171,11 @@ fn joins(w: &World) -> BTreeMap<(i32, i32), Vec<(i32, i32)>> {
             let to = r
                 .exits
                 .iter()
-                .filter(|e| e.kind == silvermere_types::enums::ExitType::Normal)
+                .filter(|e| {
+                    // the heart's door is a way like another, once it's open
+                    use silvermere_types::enums::ExitType::{Door, Normal};
+                    matches!(e.kind, Normal | Door)
+                })
                 .filter_map(|e| by_room.get(&silvermere_types::ids::RoomId(e.target.0)))
                 .copied()
                 .collect();
@@ -605,7 +609,10 @@ pub fn maze() -> World {
 pub fn kind(w: &World, name: &str) -> KnownMonster {
     w.monsters
         .values()
-        .find(|m| m.name == name && m.montype == MonsterType::Group30)
+        .find(|m| {
+            let his = m.name == "goblin war-shaman";
+            m.name == name && (his || m.montype == MonsterType::Group30)
+        })
         .unwrap_or_else(|| panic!("{name} is the maze's"))
         .clone()
 }
@@ -1576,4 +1583,307 @@ fn move_there(w: &mut World, id: SessionId, dir: &str, to: RoomKey) -> bool {
     move_user(w, id, n as i16, 0);
     rooms::run_queued(w);
     at(w, id) == to
+}
+
+// ---- the heart ----
+
+/// The heart, the room before its door, and the way in.
+fn heart(w: &World) -> (RoomKey, RoomKey, &'static str) {
+    let (_, rooms) = maze_in(w, "now").unwrap();
+    let r = rooms.iter().find(|r| r["kind"] == "heart").unwrap();
+    let (x, y) = xy(r);
+    let (before, way) = match r["exits"].as_str() {
+        "n" => ((x, y + 1), "south"),
+        "s" => ((x, y - 1), "north"),
+        "e" => ((x + 1, y), "west"),
+        "w" => ((x - 1, y), "east"),
+        other => panic!("one way out: {other}"),
+    };
+    (cell(x, y), cell(before.0, before.1), way)
+}
+
+fn back(way: &str) -> &'static str {
+    match way {
+        "south" => "north",
+        "north" => "south",
+        "west" => "east",
+        _ => "west",
+    }
+}
+
+fn item(w: &World, name: &str) -> ItemNo {
+    w.items.values().find(|i| i.name == name).unwrap().number
+}
+
+/// The athame in her hand, on a key ring with room for it.
+fn give(w: &mut World, id: SessionId, name: &str) {
+    let n = item(w, name);
+    let p = crate::casting::plr(w, id);
+    (p.maxwgt, p.nkeyslots) = (20_000, 5);
+    assert!(silvermere_engine::items::inventory::add_item_to_inventory(
+        w, id, n, -2
+    ));
+    assert!(has(w, id, name) > 0);
+}
+
+fn has(w: &World, id: SessionId, name: &str) -> usize {
+    let n = item(w, name);
+    let p = w.session(id).unwrap().player().unwrap();
+    p.keys.iter().filter(|i| **i == n).count()
+}
+
+fn on_the_floor(w: &World, key: RoomKey, name: &str) -> usize {
+    let n = item(w, name);
+    w.room_state[&key]
+        .items
+        .iter()
+        .filter(|i| i.item == n)
+        .count()
+}
+
+/// Ayla before the door, with nobody else there.
+fn at_the_door() -> (World, SessionId, RoomKey, RoomKey, &'static str) {
+    let mut w = maze();
+    let (heart, before, way) = heart(&w);
+    let id = player(&mut w, "Ayla", before);
+    clear(&mut w, before);
+    (w, id, heart, before, way)
+}
+
+#[test]
+fn only_the_athame_opens_the_heart_and_it_is_used_up() {
+    let (mut w, id, heart, before, way) = at_the_door();
+    let look = w.room(before).unwrap().desc.join(" ");
+    assert!(look.contains("door of living thorns"), "{look}");
+    assert_eq!(w.room(heart).unwrap().name, NAME);
+    assert!(!move_there(&mut w, id, way, heart));
+    let said = say(&mut w, id, &format!("picklock {way}"));
+    assert!(said.contains("only thorns"), "{said}");
+    let said = say(&mut w, id, &format!("bash {way}"));
+    assert!(said.contains("they throw you back"), "{said}");
+    say(&mut w, id, &format!("open {way}"));
+    assert!(!move_there(&mut w, id, way, heart));
+
+    give(&mut w, id, "goblin athame");
+    let said = say(&mut w, id, &format!("use athame {way}"));
+    rooms::run_queued(&mut w);
+    assert_eq!(has(&w, id, "goblin athame"), 0, "{said}");
+    say(&mut w, id, &format!("open {way}"));
+    assert!(move_there(&mut w, id, way, heart));
+    let there: Vec<_> = monsters(&w, heart)
+        .iter()
+        .map(|&m| name_of(&w, m))
+        .collect();
+    assert_eq!(there, ["goblin war-shaman"]);
+    // out, and a friend goes in: it's open for the party
+    assert!(move_there(&mut w, id, back(way), before));
+    let bern = player(&mut w, "Bern", before);
+    assert!(move_there(&mut w, bern, way, heart));
+    // and after its time it's locked again, but never from the inside
+    let i = ["north", "south", "east", "west"]
+        .iter()
+        .position(|d| *d == way)
+        .unwrap();
+    silvermere_engine::movement::timed_exits::revert_exit(&mut w, before, i as u8);
+    assert!(!move_there(&mut w, id, way, heart));
+    say(&mut w, id, &format!("open {way}"));
+    assert!(!move_there(&mut w, id, way, heart));
+    assert!(move_there(&mut w, bern, back(way), before));
+    lua::stop();
+}
+
+#[test]
+fn the_door_locks_itself_after_about_five_minutes() {
+    let (mut w, id, _, before, way) = at_the_door();
+    give(&mut w, id, "goblin athame");
+    say(&mut w, id, &format!("use athame {way}"));
+    let timed = w.scheduler.exits.iter().any(|c| c.room == before);
+    assert!(timed, "queued to lock again");
+    let i = ["north", "south", "east", "west"]
+        .iter()
+        .position(|d| *d == way)
+        .unwrap();
+    let steps = match w.room(before).unwrap().exits[i].params() {
+        silvermere_types::records::ExitParams::Door(d) => d.open_steps,
+        other => panic!("{other:?}"),
+    };
+    // a step is 300 fast ticks of a second
+    assert_eq!(steps, 1);
+    lua::stop();
+}
+
+/// The door opened by Ayla and she inside with him, both with hit points to spare.
+fn with_the_shaman() -> (World, SessionId, RoomKey, ActiveMonsterId) {
+    let (mut w, id, heart, _, way) = at_the_door();
+    give(&mut w, id, "goblin athame");
+    say(&mut w, id, &format!("use athame {way}"));
+    rooms::run_queued(&mut w);
+    say(&mut w, id, &format!("open {way}"));
+    assert!(move_there(&mut w, id, way, heart));
+    let m = monsters(&w, heart)[0];
+    (w, id, heart, m)
+}
+
+#[test]
+fn the_goblin_war_shaman_calls_three_once_and_throws_poison_every_five_rounds() {
+    let (mut w, id, heart, m) = with_the_shaman();
+    let k = w.monsters[&w.active_monsters.peek(m).unwrap().knownnum].clone();
+    assert_eq!((k.maxhp, k.ac, k.dr), (240, 30, 2));
+    assert_eq!(i64::from(k.exp) * k.level as i64, 3000);
+    let bern = player(&mut w, "Bern", heart);
+    let mut bolts = Vec::new();
+    for n in 0..60 {
+        for p in [id, bern] {
+            session_hp(&mut w, p, 20_000);
+            lines(&mut w, p);
+        }
+        let all = monsters(&w, heart);
+        heal_all(&mut w, &all);
+        round(&mut w, &[m]);
+        for p in [id, bern] {
+            if lines(&mut w, p).join(" ").contains("poison bolt on you") {
+                bolts.push((n, p));
+            }
+        }
+    }
+    assert_eq!(
+        names(&w, heart),
+        [
+            "goblin huntsman",
+            "goblin huntsman",
+            "goblin rustler",
+            "goblin war-shaman"
+        ]
+    );
+    // resisted now and then, with nothing said to the one it was for
+    assert!((7..=13).contains(&bolts.len()), "{bolts:?}");
+    assert!(
+        bolts.windows(2).all(|b| (b[1].0 - b[0].0) % 5 == 0),
+        "{bolts:?}"
+    );
+    let who: BTreeSet<_> = bolts.iter().map(|b| b.1).collect();
+    assert_eq!(who.len(), 2, "either of them");
+    lua::stop();
+}
+
+#[test]
+fn he_always_leaves_the_chest_and_each_athame_brings_another() {
+    let (mut w, id, heart, m) = with_the_shaman();
+    let (_, before, way) = self::heart(&w);
+    let key = |w: &mut World| {
+        give(w, id, "goblin athame");
+        let i = ["north", "south", "east", "west"]
+            .iter()
+            .position(|d| *d == way)
+            .unwrap();
+        silvermere_engine::movement::timed_exits::revert_exit(w, before, i as u8);
+        say(w, id, &format!("use athame {way}"));
+        rooms::run_queued(w);
+        say(w, id, &format!("open {way}"));
+    };
+    kill(&mut w, m, id);
+    assert_eq!(on_the_floor(&w, heart, "thorn-bound chest"), 1);
+    assert!(monsters(&w, heart).is_empty());
+    assert!(move_there(&mut w, id, back(way), before));
+    clear(&mut w, before);
+    for chests in 2..=8 {
+        key(&mut w);
+        assert!(move_there(&mut w, id, way, heart));
+        assert_eq!(monsters(&w, heart).len(), 1);
+        let m = monsters(&w, heart)[0];
+        kill(&mut w, m, id);
+        assert_eq!(on_the_floor(&w, heart, "thorn-bound chest"), chests);
+        assert!(move_there(&mut w, id, back(way), before));
+    }
+    // with somebody still in there he comes again too, but never a second one beside him
+    let bern = player(&mut w, "Bern", heart);
+    key(&mut w);
+    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    key(&mut w);
+    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    assert!(move_there(&mut w, bern, back(way), before));
+    // one that nobody finished is gone when the door opens again, with his guards
+    key(&mut w);
+    assert!(move_there(&mut w, id, way, heart));
+    let old = monsters(&w, heart)[0];
+    end_round(&mut w);
+    round(&mut w, &[old]);
+    assert_eq!(monsters(&w, heart).len(), 4);
+    assert!(move_there(&mut w, id, back(way), before));
+    key(&mut w);
+    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    lua::stop();
+}
+
+#[test]
+fn the_bull_drops_the_athame_whoever_kills_him() {
+    for by_goblin in [false, true] {
+        let (mut w, id, m) = bullring();
+        let key = bull(&w).1;
+        if by_goblin {
+            let g = put_monster(&mut w, key, "goblin rustler");
+            for _ in 0..500 {
+                heal_all(&mut w, &[g]);
+                session_hp(&mut w, id, 20_000);
+                let Some(a) = w.active_monsters.peek_mut(m) else {
+                    break;
+                };
+                a.hp = 1;
+                round(&mut w, &[g]);
+            }
+        } else {
+            kill(&mut w, m, id);
+        }
+        assert!(find_bull(&w).is_none());
+        assert_eq!(on_the_floor(&w, key, "goblin athame"), 1, "{by_goblin}");
+        lua::stop();
+    }
+}
+
+#[test]
+fn nothing_spawns_in_the_heart_or_wanders_in() {
+    let (mut w, _, heart, ..) = at_the_door();
+    let r = w.room(heart).unwrap();
+    assert_eq!((r.minlevel, r.maxlevel, r.mongroup), (0, 0, 0));
+    player(&mut w, "Bern", heart);
+    for _ in 0..50 {
+        silvermere_engine::monsters::spawn_pass::generate_monsters_near_users(&mut w);
+    }
+    assert!(monsters(&w, heart).is_empty());
+    lua::stop();
+}
+
+#[test]
+fn a_new_maze_leaves_no_war_shaman_where_the_old_heart_was() {
+    let mut w = maze();
+    let id = sysop(&mut w);
+    say(&mut w, id, "sys otr rebuild corn-maze");
+    grow(&mut w);
+    // the next start, before its first tick: monsters are kept over it, wherever they were
+    lua::stop();
+    let mut w = world_after(Some(&w.pack_stores));
+    let heart = heart_after(&w);
+    let old: Vec<_> = [(9, 9), (10, 9), (9, 10), (10, 10)]
+        .map(|(x, y)| cell(x, y))
+        .into_iter()
+        .filter(|&k| k != heart)
+        .collect();
+    assert_eq!(old.len(), 3);
+    for &k in &old {
+        put_monster(&mut w, k, "goblin war-shaman");
+    }
+    tick(&mut w);
+    for k in old {
+        assert!(!names(&w, k).contains(&"goblin war-shaman".to_owned()));
+    }
+    lua::stop();
+}
+
+/// The heart of the maze that's laid out, before its rows say it's the present one.
+fn heart_after(w: &World) -> RoomKey {
+    [(9, 9), (10, 9), (9, 10), (10, 10)]
+        .map(|(x, y)| cell(x, y))
+        .into_iter()
+        .find(|&k| w.room(k).unwrap().desc.join(" ").contains("beaten earth"))
+        .unwrap()
 }

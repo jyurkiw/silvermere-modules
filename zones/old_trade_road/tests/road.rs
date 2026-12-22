@@ -47,18 +47,21 @@ pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
 pub const FEUD: &str = include_str!("../goblin_feud.lua");
 pub const MAZE_GOBLINS: &str = include_str!("../monsters/maze_goblins.lua");
 pub const SCARECROW: &str = include_str!("../monsters/scarecrow.lua");
+pub const GOBLIN_SHAMAN: &str = include_str!("../monsters/goblin_war_shaman.lua");
 pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
 pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
 pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
 pub const SHRINE: &str = include_str!("../orc_shrine.lua");
 pub const SHAMAN_FIGHT: &str = include_str!("../war_shaman_fight.lua");
+pub const SHAMAN_FIGHTS: &str = include_str!("../shaman_fights.lua");
 pub const JANUS_HEAD: &str = include_str!("../janus_head.lua");
 pub const WAR_SHAMAN: &str = include_str!("../monsters/orc_war_shaman.lua");
 pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 6] = [
+const MAZE: [(&str, &str); 7] = [
+    ("heart", include_str!("../maze/heart.lua")),
     ("bull", include_str!("../maze/bull.lua")),
     ("secrets", include_str!("../maze/secrets.lua")),
     ("grow", include_str!("../maze/grow.lua")),
@@ -66,6 +69,10 @@ const MAZE: [(&str, &str); 6] = [
     ("maze", include_str!("../maze/maze.lua")),
     ("scarecrows", include_str!("../maze/scarecrows.lua")),
 ];
+
+/// What the maze's athame and its chest are made like: the stock iron key and alder chest.
+const KEY_ITEM: i32 = 338;
+const CHEST_ITEM: i32 = 974;
 
 pub const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -122,9 +129,16 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
     // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
     // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
     // hellhound hide): blank items under their stock numbers
-    for n in [295, 223, 68, 486] {
+    for n in [295, 223, 68, 486, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
+    }
+    for (n, kind) in [
+        (KEY_ITEM, silvermere_types::enums::ItemType::Key),
+        (CHEST_ITEM, silvermere_types::enums::ItemType::Container),
+    ] {
+        let item = w.items.get_mut(&silvermere_types::ids::ItemNo(n)).unwrap();
+        (item.item_type, item.charges) = (kind, 1);
     }
     // the spells the pack names: magic missile (stock 1), the hexer's, and what the toad
     // venom is made like: a damage spell at one target
@@ -240,6 +254,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("toad_venom", TOAD_VENOM),
                 ("orc_shrine", SHRINE),
                 ("war_shaman_fight", SHAMAN_FIGHT),
+                ("shaman_fights", SHAMAN_FIGHTS),
                 ("janus_head", JANUS_HEAD),
             ] {
                 src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
@@ -255,6 +270,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("goblin_huntsman", HUNTSMAN),
                 ("maze_goblins", MAZE_GOBLINS),
                 ("scarecrow", SCARECROW),
+                ("goblin_war_shaman", GOBLIN_SHAMAN),
                 ("goblin_rustler", RUSTLER),
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),

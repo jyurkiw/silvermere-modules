@@ -118,7 +118,7 @@ They stay when he dies.
 
 ## 4. The lines
 
-They are in `war_shaman_fight.lua`. "Looking for a way out", on the charged player's skin, is the
+They are in `war_shaman_fight.lua` and `shaman_fights.lua`. "Looking for a way out", on the charged player's skin, is the
 hint to run.
 
 ## 5. The head
