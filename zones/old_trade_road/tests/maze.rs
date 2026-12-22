@@ -3,7 +3,9 @@
 
 use crate::casting::lines;
 use crate::old_trade_road::{GATE, NORTH, at, known, named, world, world_after};
-use crate::old_trade_road_bull_yard::{clear, hp, monsters, name_of, place, player, put, round};
+use crate::old_trade_road_bull_yard::{
+    clear, end_round, hp, monsters, name_of, place, player, put, round,
+};
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -12,6 +14,8 @@ use silvermere_engine::combat::AutoTarget;
 use silvermere_engine::combat::kill_monster::check_kill_monster_with;
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, rooms};
+use silvermere_engine::monsters::combat_ai::do_monster_combat;
+use silvermere_engine::monsters::owned::{is_owned, target_of};
 use silvermere_engine::movement::move_user::{move_user, set_user_location};
 use silvermere_engine::pack_store::{Cell, RowOp};
 use silvermere_engine::player_session::AccountRef;
@@ -19,7 +23,7 @@ use silvermere_engine::{EngineOutput, PersistRequest, SessionId, World};
 use silvermere_script::Tier;
 use silvermere_script::mlua::IntoLuaMulti;
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{MessageLevel, MonsterType};
+use silvermere_types::enums::{Ability, MessageLevel, MonsterType};
 use silvermere_types::ids::{AccountId, ActiveMonsterId, RoomKey};
 use silvermere_types::records::KnownMonster;
 
@@ -648,7 +652,11 @@ fn the_mazes_goblins_are_their_own_and_pay_in_gold() {
         .values()
         .filter(|m| m.montype == MonsterType::Group30)
     {
-        assert!(m.name.starts_with("goblin "), "{}", m.name);
+        assert!(
+            m.name.starts_with("goblin ") || m.name == "scarecrow",
+            "{}",
+            m.name
+        );
     }
     lua::stop();
 }
@@ -773,7 +781,7 @@ fn session_hp(w: &mut World, id: SessionId, hp: i16) {
 }
 
 #[test]
-fn the_rest_of_the_maze_spawns_huntsmen_and_rustlers_two_at_most() {
+fn the_rest_of_the_maze_spawns_its_own_monsters_two_at_most() {
     let mut w = maze();
     let mut seen = BTreeSet::new();
     let id = player(&mut w, "Ayla", GATE);
@@ -792,9 +800,249 @@ fn the_rest_of_the_maze_spawns_huntsmen_and_rustlers_two_at_most() {
     }
     assert_eq!(
         seen,
-        ["goblin huntsman", "goblin rustler"]
+        ["goblin huntsman", "goblin rustler", "scarecrow"]
             .map(String::from)
             .into()
     );
+    lua::stop();
+}
+
+// ---- the scarecrow ----
+
+fn heal_all(w: &mut World, all: &[ActiveMonsterId]) {
+    for &m in all {
+        if let Some(a) = w.active_monsters.peek_mut(m) {
+            (a.hp, a.maxhp) = (20_000, 20_000);
+        }
+    }
+}
+
+fn scarecrows(w: &World, key: RoomKey) -> Vec<ActiveMonsterId> {
+    let mut v = monsters(w, key);
+    v.retain(|&m| name_of(w, m) == "scarecrow");
+    v
+}
+
+fn remove(w: &mut World, key: RoomKey, m: ActiveMonsterId) {
+    for slot in w.room_state.get_mut(&key).unwrap().monsters.iter_mut() {
+        if *slot == m {
+            *slot = ActiveMonsterId(0);
+        }
+    }
+    silvermere_engine::monsters::active::delete_active_record(w, m);
+}
+
+#[test]
+fn a_scarecrow_is_a_pile_of_hit_points_that_drops_nothing() {
+    let w = maze();
+    let k = kind(&w, "scarecrow");
+    assert_eq!((k.maxhp, k.ac, k.dr), (200, 10, 0));
+    assert_eq!(i64::from(k.exp) * k.level as i64, 450);
+    assert_eq!((k.cash, k.undead), (Default::default(), 0));
+    assert!(k.items.iter().all(|i| i.item.0 == 0));
+    assert!(k.abilities.iter().any(|a| a.0 == Ability::NonLiving));
+    lua::stop();
+}
+
+#[test]
+fn a_quarter_of_its_hits_are_criticals_and_no_other_monsters_are() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let scarecrow = put_monster(&mut w, here, "scarecrow");
+    let rustler = put_monster(&mut w, here, "goblin rustler");
+    let mut hits: BTreeMap<&str, (u32, u32, i32)> = BTreeMap::new();
+    for (who, m, max) in [("scarecrow", scarecrow, 10), ("rustler", rustler, 20)] {
+        for _ in 0..800 {
+            session_hp(&mut w, id, 20_000);
+            lines(&mut w, id);
+            // only the monsters' blows: the scripts' round isn't run
+            w.active_monsters.peek_mut(scarecrow).unwrap().energy = 0;
+            w.active_monsters.peek_mut(rustler).unwrap().energy = 0;
+            w.active_monsters.peek_mut(m).unwrap().energy = 1000;
+            do_monster_combat(&mut w);
+            for line in lines(&mut w, id) {
+                let Some(n) = line
+                    .split(" for ")
+                    .nth(1)
+                    .and_then(|t| t.split(' ').next()?.parse::<i32>().ok())
+                else {
+                    continue;
+                };
+                let e = hits.entry(who).or_default();
+                e.0 += 1;
+                e.1 += u32::from(n > max);
+                e.2 = e.2.max(n);
+            }
+        }
+    }
+    let (n, crits, most) = hits["scarecrow"];
+    let share = f64::from(crits) / f64::from(n);
+    assert!((0.19..0.31).contains(&share), "{hits:?}");
+    assert!((35..=40).contains(&most), "{hits:?}");
+    assert_eq!(hits["rustler"].1, 0, "{hits:?}");
+    lua::stop();
+}
+
+#[test]
+fn a_fight_draws_one_scarecrow_about_five_rounds_in_a_hundred() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let foes = [
+        put_monster(&mut w, here, "goblin rustler"),
+        put_monster(&mut w, here, "goblin huntsman"),
+    ];
+    let mut came = 0;
+    for _ in 0..2_000 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &foes);
+        lines(&mut w, id);
+        round(&mut w, &foes);
+        let s = scarecrows(&w, here);
+        assert!(s.len() <= 1);
+        if let Some(&s) = s.first() {
+            came += 1;
+            let said = lines(&mut w, id).join(" ");
+            assert!(
+                said.contains("The corn rustles, and a")
+                    && said.contains("scarecrow lurches out of it!"),
+                "{said}"
+            );
+            assert!(!is_owned(&w, s), "it's nobody's");
+            // while it's here no other comes
+            for _ in 0..40 {
+                session_hp(&mut w, id, 20_000);
+                heal_all(&mut w, &[foes[0], foes[1], s]);
+                round(&mut w, &foes);
+            }
+            assert_eq!(scarecrows(&w, here), [s]);
+            remove(&mut w, here, s);
+        }
+    }
+    assert!((70..=130).contains(&came), "{came} in 2000 rounds");
+    lua::stop();
+}
+
+#[test]
+fn it_pays_and_fights_as_any_wild_monster() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let foe = put_monster(&mut w, here, "goblin rustler");
+    let mut s = Vec::new();
+    while s.is_empty() {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[foe]);
+        round(&mut w, &[foe]);
+        s = scarecrows(&w, here);
+    }
+    remove(&mut w, here, foe);
+    session_hp(&mut w, id, 20_000);
+    for _ in 0..10 {
+        round(&mut w, &s);
+    }
+    assert!(hp(&w, id) < 20_000, "it goes for her");
+    let natural = put_monster(&mut w, here, "scarecrow");
+    let pays = |w: &World, m| w.active_monsters.peek(m).unwrap().exp;
+    assert_eq!(pays(&w, s[0]), pays(&w, natural));
+    assert!(pays(&w, natural) > 0);
+    lua::stop();
+}
+
+#[test]
+fn one_from_the_next_room_walks_in() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let next = joins(&w);
+    let (x, y) = (0..SIZE)
+        .flat_map(|x| (0..SIZE).map(move |y| (x, y)))
+        .find(|&(x, y)| cell(x, y) == here)
+        .unwrap();
+    let (nx, ny) = next[&(x, y)][0];
+    let id = player(&mut w, "Ayla", here);
+    let foe = put_monster(&mut w, here, "goblin rustler");
+    let there = put_monster(&mut w, cell(nx, ny), "scarecrow");
+    for _ in 0..500 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[foe]);
+        round(&mut w, &[foe]);
+        if !scarecrows(&w, here).is_empty() {
+            break;
+        }
+    }
+    assert_eq!(scarecrows(&w, here), [there]);
+    assert!(scarecrows(&w, cell(nx, ny)).is_empty());
+    lua::stop();
+}
+
+#[test]
+fn none_joins_a_fight_in_the_lane() {
+    let mut w = maze();
+    let here = cell(7, 0);
+    let id = player(&mut w, "Ayla", here);
+    let foe = put_monster(&mut w, here, "goblin rustler");
+    for _ in 0..400 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[foe]);
+        round(&mut w, &[foe]);
+        assert!(scarecrows(&w, here).is_empty());
+    }
+    lua::stop();
+}
+
+#[test]
+fn it_goes_for_a_goblin_a_quarter_of_the_rounds_and_nobody_is_paid() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let foe = put_monster(&mut w, here, "goblin rustler");
+    let s = put_monster(&mut w, here, "scarecrow");
+    let (mut at_goblin, mut back) = (0, 0);
+    for _ in 0..1_000 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[foe, s]);
+        end_round(&mut w);
+        if let Some(t) = target_of(&w, s) {
+            assert_eq!(t, foe);
+            at_goblin += 1;
+        }
+        if let Some(t) = target_of(&w, foe) {
+            assert_eq!(t, s);
+            assert_eq!(target_of(&w, s), Some(foe), "only the one it's hitting");
+            back += 1;
+        }
+    }
+    assert!((200..=300).contains(&at_goblin), "{at_goblin}");
+    assert!((85..=165).contains(&back), "{back}");
+    // to the death, either way, with her watching: she gets nothing
+    let exp = w.session(id).unwrap().player().unwrap().exp;
+    for _ in 0..4_000 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[s]);
+        if let Some(a) = w.active_monsters.peek_mut(foe) {
+            a.hp = a.hp.min(1);
+        }
+        round(&mut w, &[s]);
+        if !monsters(&w, here).contains(&foe) {
+            break;
+        }
+    }
+    assert!(!monsters(&w, here).contains(&foe), "it did for the goblin");
+    assert_eq!(w.session(id).unwrap().player().unwrap().exp, exp);
+    let foe = put_monster(&mut w, here, "goblin rustler");
+    for _ in 0..4_000 {
+        session_hp(&mut w, id, 20_000);
+        heal_all(&mut w, &[foe]);
+        if let Some(a) = w.active_monsters.peek_mut(s) {
+            a.hp = a.hp.min(1);
+        }
+        round(&mut w, &[foe, s]);
+        if !monsters(&w, here).contains(&s) {
+            break;
+        }
+    }
+    assert!(!monsters(&w, here).contains(&s), "the goblin did for it");
+    assert_eq!(w.session(id).unwrap().player().unwrap().exp, exp);
     lua::stop();
 }

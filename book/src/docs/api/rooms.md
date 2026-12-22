@@ -34,6 +34,7 @@ Makes a wild monster. Name a kind, or let the room's own generator pick from a b
 | `group` | In place of `monster`: the monster type to pick from, by number. Any when left out. |
 | `minlevel`, `maxlevel` | With `group`: the band to pick from. `maxlevel` must be above 0. They are the kinds' `genindex`, not levels, despite the names. |
 | `no_delay` | `true` skips the room's wait after a kill (`regendelay`). |
+| `crowd` | `true` lets it into a room that has its `maxmonsters` already, for one that joins a fight. |
 
 - **Returns** its handle, or `nil` when nothing was made: the room's `maxmonsters`, its area's limit or the kind's own limit is full.
 - **Tier:** Action.
