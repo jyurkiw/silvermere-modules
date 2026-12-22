@@ -149,8 +149,8 @@ Hooks on one exit. Register them with [`sm.exit.on`](api/rooms.md#smexitonevent-
 | `found` | a hidden exit or a trap was found | — | — |
 | `before_pass` | someone is about to go through | `false` refuses; a string refuses a player with that line; `true` lets a monster through a hidden, item, toll or spell exit | old_trade_road |
 | `after_pass` | they went through | — | old_trade_road |
-| `before_open` | a player tries to open it. `ctx.how` is `"open"`, `"pick"`, `"bash"` or `"key"` | `false` refuses as a failed try; a string refuses with that line | — |
-| `unlocked`, `opened`, `closed`, `locked`, `hidden` | it changed, whoever or whatever did it | — | — |
+| `before_open` | a player tries to open it. `ctx.how` is `"open"`, `"pick"`, `"bash"` or `"key"` | `false` refuses as a failed try; a string refuses with that line | old_trade_road |
+| `unlocked`, `opened`, `closed`, `locked`, `hidden` | it changed, whoever or whatever did it | — | old_trade_road (`unlocked`) |
 
 `ctx` has `event`, `room` and `to` (each `{ map, room }`), `dir`, `kind` (the exit's type) and, for the lock events, `how`.
 

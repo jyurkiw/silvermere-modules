@@ -12,36 +12,32 @@
 --     5 rounds, which cure poison ends.
 --   * One wait covers both: 5 rounds from the last cast, whatever became of it.
 --
+-- What he shares with the goblin war-shaman of the corn maze (maze/heart.lua), the start, the wait and
+-- the poison bolt, is shaman_fights.lua.
+--
 -- The chain is kept here, in Lua. The spell on the charged player only shows them they have it.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+
+local shamans = sm.require('packs.old_trade_road.shaman_fights')
 
 local M = {}
 
 M.MAP = sm.id.map('old_trade_road')
 M.SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
 M.BODYGUARD = sm.require('packs.old_trade_road.monsters.orc_bodyguard')
-M.BODYGUARDS = 3
 
--- the rounds between casts, and the rounds a chain lasts: the cast and 4 leaps
-M.WAIT = 5
+-- the rounds a chain lasts: the cast and 4 leaps
 M.ROUNDS = 5
 -- the lightning: stock frost jet's damage before its caster's level counts
 M.MIN, M.MAX = 8, 14
 -- what each leap adds to the most it can do
 M.GROWS = 2
--- the poison bolt's hit, then its poison: so much a round, for so many rounds
-M.BOLT_MIN, M.BOLT_MAX = 10, 16
-M.VENOM_DAMAGE, M.VENOM_ROUNDS = 3, 5
 
--- The stock spells the ones here are made like. Elemental chaos (30) is a damage spell at one
--- target with no magic resistance roll; magic missile (1) is one with it.
-local UNRESISTED, RESISTED = 30, 1
-
--- Longer than either effect lasts, so a server that forgets the fight leaves nothing behind
--- for long; the scripts below end them on time.
-local FAILSAFE = 12
+-- The stock spell the ones here are made like: elemental chaos, a damage spell at one target with no
+-- magic resistance roll.
+local UNRESISTED = 30
 
 sm.define.message { id = 'chain_lightning_cast', texts = {
     '',
@@ -57,8 +53,8 @@ sm.define.spell {
     abilities = { { name = 'DamageNoArmour', value = 0 } },
 }
 
--- The two that last are the usual do-nothing effect, with their lines: as it ends, nothing,
--- and as it starts.
+-- The charge is the usual do-nothing effect, with its lines: as it ends, nothing, and as it
+-- starts.
 sm.define.message { id = 'lightning_quiet', texts = { '', '', '' } }
 sm.define.message { id = 'lightning_charge_lines', texts = {
     'Your skin stops crackling.', '',
@@ -67,52 +63,23 @@ sm.define.message { id = 'lightning_charge_lines', texts = {
 sm.define.spell {
     id = 'lightning_charge', like = UNRESISTED, name = 'lightning charge', short = 'wchg',
     magic = 'Mon-0', element = 'lightning', msgnum = sm.id.message('lightning_quiet'),
-    duration = FAILSAFE, minval = 0, maxval = 0, mana = 0,
+    duration = shamans.FAILSAFE, minval = 0, maxval = 0, mana = 0,
     abilities = {
         { name = 'Dodge', value = 0 },
         { name = 'DescMsg', value = sm.id.message('lightning_charge_lines') },
     },
 }
 
-sm.define.spell {
-    id = 'shaman_poison_bolt', like = RESISTED, name = 'poison bolt', short = 'wpbl',
-    magic = 'Mon-0', element = 'poison',
-    minval = M.BOLT_MIN, maxval = M.BOLT_MAX, mana = 0,
-    abilities = { { name = 'DamageNoArmour', value = 0 } },
-}
--- as the toad venom (toad_venom.lua): poison that cure poison ends and a kang never takes
-sm.define.spell {
-    id = 'bolt_venom', like = UNRESISTED, name = 'bolt venom', short = 'wbvn',
-    magic = 'Mon-0', element = 'poison', msgnum = sm.id.message('lightning_quiet'),
-    duration = FAILSAFE, minval = 0, maxval = 0, mana = 0,
-    abilities = { { name = 'Poison', value = 0 } },
-}
-
 M.CHAIN = sm.id.spell('chain_lightning')
 M.CHARGE = sm.id.spell('lightning_charge')
-M.BOLT = sm.id.spell('shaman_poison_bolt')
-M.VENOM = sm.id.spell('bolt_venom')
 
--- the fight, or nil: { id = the war-shaman's, wait = rounds until he may cast, chain = nil or
--- the chain }. A chain is { holder = the charged player's id, room = where they were last
--- seen, fell = they died there, hits = how many so far }.
+-- the fight (shaman_fights.lua), and in it `chain`: nil, or { holder = the charged player's id,
+-- room = where they were last seen, fell = they died there, hits = how many so far }
 local fight
--- rounds of poison left, by player id
-local venom = {}
 
 local function shrine() return sm.id.room('shadowy_shrine', M.MAP) end
 
--- the players in a room of the road's map who are on their feet, but for the one with id `but`
-local function targets(room, but)
-    local out = {}
-    for _, p in ipairs(sm.room.players(M.MAP, room)) do
-        if p.id ~= but and p.hp > 0 then out[#out + 1] = p end
-    end
-    return out
-end
-
--- one of a list, or nil from an empty one
-local function pick(list) return #list > 0 and list[math.random(#list)] or nil end
+local targets, pick = shamans.targets, shamans.pick
 
 -- ---------------------------------------------------------------- the chain
 
@@ -176,118 +143,38 @@ end
 -- a charged player who dies: the chain stays where they fell, and doesn't follow them to
 -- where they wake
 sm.room.on('after_exit', { map = M.MAP, who = 'player' }, function(ctx, p)
-    local chain = fight and fight.chain
+    local chain = fight.now and fight.now.chain
     if chain and ctx.how == 'death' and p.id == chain.holder then
         chain.room, chain.fell = ctx.room.room, true
     end
 end)
 
--- ---------------------------------------------------------------- the poison bolt
-
-local function poison_bolt(m, p)
-    local room = p.room
-    local _, how = m:cast(M.BOLT, p)
-    if how ~= 'applied' then return end
-    sm.room.cast(M.MAP, room, M.VENOM, p)
-    if p:has_spell(M.VENOM) then
-        venom[p.id] = M.VENOM_ROUNDS
-        p:tell('The poison seeps into your blood.', 'green')
-    end
-end
-
-local function poison_round()
-    -- the ids first: the table changes on the way
-    local ids = {}
-    for id in pairs(venom) do ids[#ids + 1] = id end
-    table.sort(ids)
-    for _, id in ipairs(ids) do
-        local p = sm.player(id)
-        -- gone, cured or dead since
-        if p == nil or p.name == nil or not p:has_spell(M.VENOM) then
-            venom[id] = nil
-        else
-            local dealt, died = p:damage { amount = M.VENOM_DAMAGE, element = 'poison' }
-            venom[id] = venom[id] - 1
-            if died then
-                venom[id] = nil
-            else
-                if dealt > 0 then
-                    p:tell(('The poison burns in your veins for %d damage!'):format(dealt), 'red')
-                end
-                if venom[id] == 0 then
-                    venom[id] = nil
-                    p:end_spell(M.VENOM)
-                    p:tell('The poison runs its course.', 'green')
-                end
-            end
-        end
-    end
-end
-
 -- ---------------------------------------------------------------- the fight
 
-local function call_bodyguards(m)
-    sm.room.tell(m.map, m.room, 'The orc war-shaman bellows for his guards!', 'yellow')
-    for _ = 1, M.BODYGUARDS do
-        sm.room.spawn(m.map, m.room, { monster = M.BODYGUARD, no_delay = true })
-    end
-end
-
--- The fight starts, once in his life.
-local function start(m)
-    if m.hp == nil or m.hp <= 0 or (fight and fight.id == m.id) then return end
-    if fight and fight.chain then uncharge(fight.chain) end
-    fight = { id = m.id, wait = 0 }
-    call_bodyguards(m)
-end
-
-sm.on('hit_roll', function(attacker, defender)
-    local m = attacker.number == M.SHAMAN and attacker
-        or defender.number == M.SHAMAN and defender
-    if m and not (fight and fight.id == m.id) then
-        sm.after_blow(function() start(m) end)
-    end
-end)
-sm.on('cast_done', function(_, target)
-    if target and target.number == M.SHAMAN then start(target) end
-end)
-
-local function stop()
-    if fight and fight.chain then
-        uncharge(fight.chain)
-        sm.room.tell(M.MAP, fight.chain.room, 'The lightning gutters out.', 'cyan')
-    end
-    fight = nil
-end
-
-sm.on('monster_loot', function(m)
-    if m.number == M.SHAMAN and fight and fight.id == m.id then stop() end
-end)
-
-local function cast(m)
-    local here = targets(shrine())
-    if #here == 0 or m.room ~= shrine() or m.down then return end
-    fight.wait = M.WAIT
-    local p = pick(here)
-    if #here == 1 then return poison_bolt(m, p) end
-    local room = p.room
-    local _, how = m:cast(M.CHAIN, p)
-    if how == 'applied' then
-        fight.chain = { hits = 1 }
-        charge(fight.chain, p)
-    elseif how == 'killed' then
-        fight.chain = { holder = p.id, room = room, fell = true, hits = 1 }
-    end
-end
-
-sm.on('round_tick', function()
-    poison_round()
-    if fight == nil then return end
-    local m = sm.monster(fight.id)
-    if m == nil or m.number ~= M.SHAMAN then return stop() end
-    if fight.wait > 0 then fight.wait = fight.wait - 1 end
-    if fight.chain and not leap(fight.chain) then fight.chain = nil end
-    if fight.wait == 0 then cast(m) end
-end)
+fight = shamans.new {
+    shaman = M.SHAMAN, room = shrine,
+    guards = { M.BODYGUARD, M.BODYGUARD, M.BODYGUARD },
+    call = 'The orc war-shaman bellows for his guards!',
+    each_round = function(now)
+        if now.chain and not leap(now.chain) then now.chain = nil end
+    end,
+    cast = function(now, m, here)
+        local p = pick(here)
+        if #here == 1 then return shamans.poison_bolt(m, p) end
+        local room = p.room
+        local _, how = m:cast(M.CHAIN, p)
+        if how == 'applied' then
+            now.chain = { hits = 1 }
+            charge(now.chain, p)
+        elseif how == 'killed' then
+            now.chain = { holder = p.id, room = room, fell = true, hits = 1 }
+        end
+    end,
+    over = function(now, by_another)
+        if not now.chain then return end
+        uncharge(now.chain)
+        if not by_another then sm.room.tell(M.MAP, now.chain.room, 'The lightning gutters out.', 'cyan') end
+    end,
+}
 
 return M

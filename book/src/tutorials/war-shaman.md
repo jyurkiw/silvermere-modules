@@ -20,7 +20,8 @@ You'll use:
 - a room's own monster (`specmon`), a command exit and darkness
 
 Read [Monsters from scratch](monsters.md) and [Monsters that cast](monster-spells.md) first. The
-files are in `zones/old_trade_road/`: `war_shaman_fight.lua` (nearly all of this chapter),
+files are in `zones/old_trade_road/`: `war_shaman_fight.lua` (the chain), `shaman_fights.lua` (the
+start, the clock and the poison bolt, which the corn maze's goblin war-shaman uses too),
 `orc_shrine.lua`, `janus_head.lua`, `monsters/orc_war_shaman.lua` and
 `monsters/orc_bodyguard.lua`. The plan they were built from is
 [`design/orc_shrine.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/orc_shrine.md).
@@ -75,17 +76,18 @@ As soon as you decide from what a player happens to have on them, every spell in
 touches effects is part of your boss.
 
 ```lua
--- the fight, or nil: { id = the war-shaman's, wait = rounds until he may cast, chain = nil or
--- the chain }. A chain is { holder = the charged player's id, room = where they were last
--- seen, fell = they died there, hits = how many so far }.
+-- in shaman_fights.lua: fight.now is the fight going on, or nil: { id = the war-shaman's,
+-- wait = rounds until he may cast }, and whatever the functions keep in it.
+
+-- in war_shaman_fight.lua: the fight, and in it `chain`: nil, or { holder = the charged
+-- player's id, room = where they were last seen, fell = they died there, hits = how many so far }
 local fight
--- rounds of poison left, by player id
 ```
 
-- **`fight`** is `nil` until somebody starts it. There's one war-shaman (`maxalive = 1`), so one
-  table is enough. For a monster there may be several of, keep `fights[m.id]` instead.
-- **`fight.wait`** counts the rounds until he may cast.
-- **`fight.chain`** is `nil`, or the bolt.
+- **`fight.now`** is `nil` until somebody starts it. There's one war-shaman (`maxalive = 1`), so one
+  table is enough. For a monster there may be several of, keep a table by `m.id` instead.
+- **`fight.now.wait`** counts the rounds until he may cast.
+- **`fight.now.chain`** is `nil`, or the bolt.
 - **`chain.holder`** is a player's **id**, not their handle. A handle is good for the hook it
   came to. An id can be kept, and `sm.player(id)` makes a fresh handle each round.
 - **`chain.room`** and **`chain.fell`** are for a holder who isn't there any more (section 7).
@@ -93,8 +95,8 @@ local fight
 <details><summary>What happens to it when the server restarts?</summary>
 
 It's lost, and that's right. Lua variables last as long as the scripts run. After a restart the
-war-shaman is made afresh, nobody has hit him yet, and `fight` is `nil`, which is what it should
-be. The one thing that could be left behind is the lasting spell saved on a player, and
+war-shaman is made afresh, nobody has hit him yet, and `fight.now` is `nil`, which is what it
+should be. The one thing that could be left behind is the lasting spell saved on a player, and
 `FAILSAFE` ends that after 12 rounds.
 
 Something that must survive (a kill count, a quest) goes in `sm.saved` or a pack table instead.
@@ -184,20 +186,48 @@ hits him, or somebody casts at him. Two hooks cover them.
 
 ```lua
 sm.on('hit_roll', function(attacker, defender)
-    local m = attacker.number == M.SHAMAN and attacker
-        or defender.number == M.SHAMAN and defender
-    if m and not (fight and fight.id == m.id) then
+    local m = attacker.number == t.shaman and attacker
+        or defender.number == t.shaman and defender
+    if m and not (F.now and F.now.id == m.id) then
         sm.after_blow(function() start(m) end)
     end
 end)
 sm.on('cast_done', function(_, target)
-    if target and target.number == M.SHAMAN then start(target) end
+    if target and target.number == t.shaman then start(target) end
 end)
 ```
 
+This is in `shaman_fights.lua`, inside a function `M.new(t)` that both war-shamans call. `t` is
+what a shaman tells it about himself, **`t.shaman`** being his monster number. **`F.now`** is the
+fight going on, or `nil`.
+
+<details><summary>What does the orc pass as <code>t</code>?</summary>
+
+```lua
+fight = shamans.new {
+    shaman = M.SHAMAN, room = shrine,
+    guards = { M.BODYGUARD, M.BODYGUARD, M.BODYGUARD },
+    call = 'The orc war-shaman bellows for his guards!',
+    each_round = function(now) ... end,       -- the leap (section 5)
+    cast = function(now, m, here) ... end,    -- section 6
+    over = function(now, by_another) ... end, -- section 8
+}
+```
+
+- **`shaman`** and **`room`** say who he is and where he fights. `room` is a function because room
+  numbers aren't known until the pack's rooms are made.
+- **`guards`** has one entry for each guard he calls, and **`call`** is the line as he does.
+- **`each_round`**, **`cast`** and **`over`** are the parts only he has. The shared file calls them
+  at the right moment and hands them `now`, the fight, to keep their own notes in.
+
+With one boss you don't need any of this: write the hooks straight into his file. This was split
+in two when the second shaman came along.
+
+</details>
+
 - **`hit_roll`** fires for every blow in the game, monsters' too, hit or miss. The attacker and
   the defender may each be a player or a monster. A player has no `number`, so
-  `attacker.number == M.SHAMAN` is only true of him.
+  `attacker.number == t.shaman` is only true of him.
 - **`cast_done`** is a player's spell that went off. It fires for spells at nobody too, so
   `target` may be `nil`.
 
@@ -215,24 +245,22 @@ when it may do all that. Calling `sm.room.spawn` straight from the hook is an er
 Then, once in his life:
 
 ```lua
-local function call_bodyguards(m)
-    sm.room.tell(m.map, m.room, 'The orc war-shaman bellows for his guards!', 'yellow')
-    for _ = 1, M.BODYGUARDS do
-        sm.room.spawn(m.map, m.room, { monster = M.BODYGUARD, no_delay = true })
-    end
-end
-
 -- The fight starts, once in his life.
 local function start(m)
-    if m.hp == nil or m.hp <= 0 or (fight and fight.id == m.id) then return end
-    if fight and fight.chain then uncharge(fight.chain) end
-    fight = { id = m.id, wait = 0 }
-    call_bodyguards(m)
+    if m.hp == nil or m.hp <= 0 or (F.now and F.now.id == m.id) then return end
+    stop(true)
+    F.now = { id = m.id, wait = 0 }
+    sm.room.tell(m.map, m.room, t.call, 'yellow')
+    for _, guard in ipairs(t.guards) do
+        sm.room.spawn(m.map, m.room, { monster = guard, no_delay = true })
+    end
 end
 ```
 
-- **`fight.id == m.id`** is the "once". He swings twice a round, so two blows may each have handed
+- **`F.now.id == m.id`** is the "once". He swings twice a round, so two blows may each have handed
   over a `start` before the first one runs. The second finds the fight already there.
+- **`stop(true)`** ends the fight of another shaman, if one was left over. `true` says that it
+  isn't this one's death, so no line about the lightning going out.
 - **`wait = 0`** means he may cast at the end of this very round: turn one.
 - **`no_delay = true`** skips the room's wait after a kill. **`maxalive = 3`** on the bodyguard is
   a second lock: whatever goes wrong, there are never more than three.
@@ -244,20 +272,36 @@ end
 Everything that happens over time happens here, once a round, after all the blows are done:
 
 ```lua
+sm.on('round_tick', poison_round)
+
+-- and in M.new(t):
 sm.on('round_tick', function()
-    poison_round()
-    if fight == nil then return end
-    local m = sm.monster(fight.id)
-    if m == nil or m.number ~= M.SHAMAN then return stop() end
-    if fight.wait > 0 then fight.wait = fight.wait - 1 end
-    if fight.chain and not leap(fight.chain) then fight.chain = nil end
-    if fight.wait == 0 then cast(m) end
+    local now = F.now
+    if now == nil then return end
+    local m = sm.monster(now.id)
+    if m == nil or m.number ~= t.shaman then return stop() end
+    if now.wait > 0 then now.wait = now.wait - 1 end
+    if t.each_round then t.each_round(now) end
+    if now.wait > 0 or m.room ~= t.room() or m.down then return end
+    local here = M.targets(t.room())
+    if #here == 0 then return end
+    now.wait = M.WAIT
+    t.cast(now, m, here)
 end)
+```
+
+The orc's `each_round` is the leap:
+
+```lua
+each_round = function(now)
+    if now.chain and not leap(now.chain) then now.chain = nil end
+end,
 ```
 
 The order matters:
 
-1. **The poison first,** so a bolt cast this round starts to hurt next round.
+1. **The poison first,** so a bolt cast this round starts to hurt next round. Functions on the same
+   event run in the order they were added, and this one is added as the file loads.
 2. **Is he still there?** Dead is handled at once by `monster_loot` (section 8). This catches
    everything else: a sysop removing him, say. `m.number` is checked because monster ids are
    used again. The id we kept might belong to a rat by now.
@@ -276,27 +320,25 @@ round wherever anybody is.
 ## 6. The cast
 
 ```lua
-local function cast(m)
-    local here = targets(shrine())
-    if #here == 0 or m.room ~= shrine() or m.down then return end
-    fight.wait = M.WAIT
+cast = function(now, m, here)
     local p = pick(here)
-    if #here == 1 then return poison_bolt(m, p) end
+    if #here == 1 then return shamans.poison_bolt(m, p) end
     local room = p.room
     local _, how = m:cast(M.CHAIN, p)
     if how == 'applied' then
-        fight.chain = { hits = 1 }
-        charge(fight.chain, p)
+        now.chain = { hits = 1 }
+        charge(now.chain, p)
     elseif how == 'killed' then
-        fight.chain = { holder = p.id, room = room, fell = true, hits = 1 }
+        now.chain = { holder = p.id, room = room, fell = true, hits = 1 }
     end
-end
+end,
 ```
 
-- **`targets(shrine())`** is every player in the shrine still on their feet.
-- **`m.down`** is `true` while he's knocked down. A shaman on his back doesn't cast, and since
-  the wait hasn't been set yet, he casts as soon as he's up.
-- **`fight.wait = M.WAIT` comes before the cast**, so it's spent whatever becomes of the cast.
+- **`here`** is the list the clock made with `M.targets(t.room())`: every player in the shrine still
+  on their feet. There's always one at least, or the clock wouldn't have got this far.
+- **`m.down`**, in the clock, is `true` while he's knocked down. A shaman on his back doesn't cast,
+  and since the wait hasn't been set yet, he casts as soon as he's up.
+- **`now.wait = M.WAIT` comes before the cast**, so it's spent whatever becomes of the cast.
   That's rule 7. It also means another pack can answer him: a `monster_cast` hook that returns
   `false` interrupts the spell, and he has still used it up.
 - **`m:cast(spell, target)`** is a real cast: hooks, resistance, messages and damage. It costs no
@@ -434,7 +476,7 @@ rules want the opposite: one who runs takes the bolt along, one who dies leaves 
 -- a charged player who dies: the chain stays where they fell, and doesn't follow them to
 -- where they wake
 sm.room.on('after_exit', { map = M.MAP, who = 'player' }, function(ctx, p)
-    local chain = fight and fight.chain
+    local chain = fight.now and fight.now.chain
     if chain and ctx.how == 'death' and p.id == chain.holder then
         chain.room, chain.fell = ctx.room.room, true
     end
@@ -451,21 +493,27 @@ A player who leaves the game needs nothing extra. `sm.player(id)` gives no name 
 ## 8. His death
 
 ```lua
-local function stop()
-    if fight and fight.chain then
-        uncharge(fight.chain)
-        sm.room.tell(M.MAP, fight.chain.room, 'The lightning gutters out.', 'cyan')
-    end
-    fight = nil
+-- in shaman_fights.lua
+local function stop(by_another)
+    local now = F.now
+    F.now = nil
+    if now and t.over then t.over(now, by_another) end
 end
 
 sm.on('monster_loot', function(m)
-    if m.number == M.SHAMAN and fight and fight.id == m.id then stop() end
+    if m.number == t.shaman and F.now and F.now.id == m.id then stop() end
 end)
+
+-- the orc's own part
+over = function(now, by_another)
+    if not now.chain then return end
+    uncharge(now.chain)
+    if not by_another then sm.room.tell(M.MAP, now.chain.room, 'The lightning gutters out.', 'cyan') end
+end,
 ```
 
 `monster_loot` runs as a monster dies, while its number and id can still be read. The check on
-`fight.id` matters if a sysop has made a second one: the death of the wrong shaman shouldn't end
+`F.now.id` matters if a sysop has made a second one: the death of the wrong shaman shouldn't end
 the fight.
 
 He's back after an hour (`regenhrs = 1`), as the shrine's own monster:
@@ -484,11 +532,11 @@ Chain lightning needs two players. Against one, rule 3 would end every chain aft
 hit, and he'd be easier alone than in company. So he does something else:
 
 ```lua
-local function poison_bolt(m, p)
+function M.poison_bolt(m, p)
     local room = p.room
     local _, how = m:cast(M.BOLT, p)
     if how ~= 'applied' then return end
-    sm.room.cast(M.MAP, room, M.VENOM, p)
+    sm.room.cast(p.map, room, M.VENOM, p)
     if p:has_spell(M.VENOM) then
         venom[p.id] = M.VENOM_ROUNDS
         p:tell('The poison seeps into your blood.', 'green')

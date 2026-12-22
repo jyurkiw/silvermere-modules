@@ -4,6 +4,7 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local monsters = sm.require('packs.commons.commons').at_least(1).monsters
+local ATHAME = sm.require('packs.old_trade_road.monsters.goblin_war_shaman').ATHAME
 
 local M = {}
 
@@ -36,9 +37,9 @@ M.bull = monsters.build_monster {
 M.drunk_bull = monsters.build_monster {
     pack = 'old_trade_road',
     id = 'young_bull', name = 'Bull',
-    desc = [[A hulking mass of muscle and rage, its hide matted with mud, blood, and the reminants of fermented corn. Its eyes burn
-        bloodshot, and the air thrums with the low growl of a beast deeply angered. The ground trembles faintly as it stumbles about,
-        imppervious to pain.]],
+    desc = [[A hulk of muscle and rage, his hide matted with mud, blood and fermented corn. The ground
+        trembles as he stumbles about, bloodshot and bellowing. The hilt of a goblin athame juts from his
+        hindquarters, and every step makes him madder.]],
     gender = 'it', alignment = 'chaotic evil',
     level = 1, exp = 10000, maxhp = 800, hpregen = 10, energy = 1000,
     ac = 20, dr = 1, magicres = 40, bsdefense = 0,
@@ -55,6 +56,8 @@ M.drunk_bull = monsters.build_monster {
           pct = 30, accuracy = 110, min = 5, max = 20, energy = 250,
         },
     },
+    -- whoever kills him: it opens the heart of the maze (maze/heart.lua)
+    items = { { item = ATHAME, pct = 100, uses = 1 } },
     arrive = '%s drunkenly stomps in from %s.',
     death = '',
     names = { before = { 'pissed', 'belligerant', 'riled', 'fuming' }, keep = true },
