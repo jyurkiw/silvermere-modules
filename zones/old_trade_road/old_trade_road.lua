@@ -62,7 +62,6 @@ local road_adendiums = {
     [6] = addendum_text['game_trail'],
     [7] = addendum_text['cicada_singing'],
     [9] = addendum_text['cicada_singing'],
-    [19] = addendum_text['cicada_singing'],
     [21] = addendum_text['cicada_singing'],
     [23] = addendum_text['cicada_singing'],
 }
@@ -115,6 +114,30 @@ local function bridge_room(id, desc, spawn)
     }
 end
 
+-- The forking path at the lane to the ruined farmstead
+local function farmstead_room(id, desc, spawn)
+    return {
+        id = id,
+        name = 'The Farmstead Fork',
+        desc = desc or [[You stand on the Old Trade Road, where paving stones are worn smooth by
+            wagon wheels. To the east lies the road back to Silvermere and open fields. A
+            farmstead lane runs northeast, while smoke rises ominously in the distance. You can
+            hear the soft sound of a low stringed instrument in the distance.]],
+        spawn = spawn or rb.spawn_group{ group = 'Wanderer' },
+        commands = {
+            read = {
+                usage = 'Read what? There is a sign here with directions on it.',
+                ways = {
+                    sign = {
+                        you = [[The sign bears a message in broken common, "The Olgam Farm - Beef for sale!"]],
+                        room = '%s reads the old signpost.'
+                    }
+                }
+            }
+        }
+    }
+end
+
 -- the road leaves the gate westward, joined to it both ways
 rb.path(road, {
     path = road_path,
@@ -150,6 +173,7 @@ rb.path(road, {
             [[The sturdy wooden bridge ends here, its last planks resting on a stone footing
               set into the riverbank. Behind you, royal army soldiers stand guard over the
               bridge.]]),
+        [19] = farmstead_room('olgam_farmstead_fork'),
     },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
@@ -191,8 +215,52 @@ rb.side_room(road, 'trade_road_33', rb.NW, {
         min = 2, max = 5, per_round = 2 },
 })
 
+-- The Ogram Farmstead lane (farmstead defined in ruined_farmstead.lua)
+rb.path(road, {
+    path = {
+        rb.NE, rb.NE, rb.N, rb.N, rb.N, rb.NE,
+        rb.N, rb.N, rb.NE, rb.N, rb.NW, rb.N,
+        rb.N, rb.N, rb.NE, rb.N, rb.NE, rb.NW, rb.N,
+        rb.N, rb.NW, rb.N
+    },
+    origin = 'olgam_farmstead_fork',
+    to = 'olgam_farmstead_farmhouse_entrance',
+    path_id_base = 'olgam_farmstead_lane_%d',
+    path_map_name = 'The Old Trade Road',
+    path_addendum_list = {
+        [4] = [[The body of a farmer lies here, picked half clean and now a meal for maggots.
+            A broken pitchfork rests next to the corpse, for all the good it did.]],
+        [6] = [[A cow carcas blocks the middle of the lane, forcing you briefly into the corn as you walk past.]],
+        [8] = [[A shallow hole is dug behind a nearby boulder, obviously used by goblins to waylay anyone
+            approaching from the road.]]
+    },
+    spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+    path_room_list = {},
+    path_spawn_list = {
+        [4] = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+            monsters = {M.GIANT_CANE_TOAD, 50, M.CARNIVEROUS_GIANT_CICADA},
+             min = 2, max = 2, per_round = 2, regendelay = 2 },
+        [6] = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+            monsters = {M.GIANT_CANE_TOAD, 50, M.CARNIVEROUS_GIANT_CICADA},
+             min = 2, max = 2, per_round = 2, regendelay = 3},
+        [8] = rb.lair{ type = 'arena-spawn', group = 'Wanderer',
+            monsters = {M.GIANT_CANE_TOAD, M.GOBLIN_TRIBESMAN, M.GOBLIN_HEXER},
+             min = 2, max = 2, per_round = 2, regendelay = 4
+        }
+    },
+    room_blueprints = {
+        room_desc = [[Crows screech from broken fences as you walk the lane approaching the farmstead. The air
+        smells of decay and old corn. Once bustling, now silent except for wind through skeletal stalks.]],
+        verb_list = verb_list,
+        room_exit_desc = base_room_exit_desc,
+        room_exit_addt = base_room_exit_addt,
+        room_exit_addt_final = base_room_exit_addt_final
+    }
+})
+
 -- places off the road, after it: they start from its rooms
 sm.require('packs.old_trade_road.warmage_camp')(road)
+sm.require('packs.old_trade_road.ruined_farmstead')(road)
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
