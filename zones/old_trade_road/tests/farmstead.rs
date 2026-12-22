@@ -74,7 +74,7 @@ fn kinds(w: &World, key: RoomKey) -> Vec<MonsterNo> {
 /// Group, level band, most monsters and minutes after a kill.
 fn band(r: &Room) -> (i16, i32, i32, i32, i32) {
     (
-        r.mongroup as i16,
+        r.mongroup,
         r.minlevel as i32,
         r.maxlevel as i32,
         r.maxmonsters as i32,
