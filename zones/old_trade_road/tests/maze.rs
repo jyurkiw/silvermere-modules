@@ -2,10 +2,14 @@
 //! grown again; `sys otr`; and characters who logged off inside.
 
 use crate::casting::lines;
-use crate::old_trade_road::{GATE, NORTH, at, named, world, world_after};
+use crate::old_trade_road::{GATE, NORTH, at, known, named, world, world_after};
+use crate::old_trade_road_bull_yard::{clear, hp, monsters, name_of, place, player, put, round};
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use crate::combat_flow;
+use silvermere_engine::combat::AutoTarget;
+use silvermere_engine::combat::kill_monster::check_kill_monster_with;
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::{move_user, set_user_location};
@@ -15,8 +19,9 @@ use silvermere_engine::{EngineOutput, PersistRequest, SessionId, World};
 use silvermere_script::Tier;
 use silvermere_script::mlua::IntoLuaMulti;
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::MessageLevel;
-use silvermere_types::ids::{AccountId, RoomKey};
+use silvermere_types::enums::{MessageLevel, MonsterType};
+use silvermere_types::ids::{AccountId, ActiveMonsterId, RoomKey};
+use silvermere_types::records::KnownMonster;
 
 pub const SIZE: i32 = 20;
 const SECTIONS: [&str; 4] = ["SW", "SE", "NW", "NE"];
@@ -546,5 +551,250 @@ fn whoever_logged_off_inside_is_outside_after_a_start() {
     let id = ayla(&mut w, GATE);
     hook(&mut w, "login", id);
     assert_eq!(at(&w, id), GATE);
+    lua::stop();
+}
+
+// ---- the goblins ----
+
+/// The world once the maze is in its tables, and nobody following a player out of a room.
+pub fn maze() -> World {
+    let mut w = world();
+    for m in w.monsters.values_mut() {
+        m.followpct = 0;
+    }
+    tick(&mut w);
+    w
+}
+
+/// The maze's own monster of a name.
+pub fn kind(w: &World, name: &str) -> KnownMonster {
+    w.monsters
+        .values()
+        .find(|m| m.name == name && m.montype == MonsterType::Group30)
+        .unwrap_or_else(|| panic!("{name} is the maze's"))
+        .clone()
+}
+
+/// The maze's camps, warlocks' (true) or not.
+pub fn camps(w: &World, warlock: bool) -> Vec<RoomKey> {
+    let (_, rooms) = maze_in(w, "now").unwrap();
+    rooms
+        .iter()
+        .filter(|r| r["camp"] == if warlock { "2" } else { "1" })
+        .map(|r| cell(int(r, "x"), int(r, "y")))
+        .collect()
+}
+
+/// A room of the maze that's neither a camp nor in the lane, by how many from the start.
+pub fn plain_room(w: &World, nth: usize) -> RoomKey {
+    let (_, rooms) = maze_in(w, "now").unwrap();
+    let r = rooms
+        .iter()
+        .filter(|r| r["kind"] == "main")
+        .nth(nth)
+        .unwrap();
+    cell(int(r, "x"), int(r, "y"))
+}
+
+/// One of the maze's monsters made in a room, whatever the room's own rules.
+pub fn put_monster(w: &mut World, key: RoomKey, name: &str) -> ActiveMonsterId {
+    let number = kind(w, name).number;
+    let n = (700..)
+        .find(|&n| w.active_monsters.peek(ActiveMonsterId(n.into())).is_none())
+        .unwrap();
+    let m = combat_flow::spawn(w, number, combat_flow::ARENA, n);
+    place(w, m, key);
+    m
+}
+
+fn kill(w: &mut World, m: ActiveMonsterId, by: SessionId) {
+    w.active_monsters.peek_mut(m).unwrap().hp = 0;
+    assert!(check_kill_monster_with(w, m, Some(by), None));
+}
+
+fn names(w: &World, key: RoomKey) -> Vec<String> {
+    let mut v: Vec<_> = monsters(w, key)
+        .into_iter()
+        .map(|m| name_of(w, m))
+        .collect();
+    v.sort();
+    v
+}
+
+#[test]
+fn the_mazes_goblins_are_their_own_and_pay_in_gold() {
+    let w = world();
+    for (name, hp, ac, exp) in [
+        ("goblin tribesman", 45, 14, 75),
+        ("goblin huntsman", 65, 25, 150),
+        ("goblin rustler", 90, 32, 225),
+        ("goblin warlock", 60, 20, 175),
+    ] {
+        let k = kind(&w, name);
+        assert_eq!((k.maxhp, k.ac), (hp, ac), "{name}");
+        assert_eq!(i64::from(k.exp) * k.level as i64, exp, "{name}");
+        assert_eq!(
+            (k.cash.gold, k.cash.silver, k.cash.copper),
+            (3, 0, 0),
+            "{name}"
+        );
+    }
+    // the farm's keep their strength and their coins
+    let farm = known(&w, "goblin huntsman");
+    assert_eq!((farm.maxhp, farm.cash.gold), (58, 0));
+    // nothing else is in their group, and no room but the maze's
+    for m in w
+        .monsters
+        .values()
+        .filter(|m| m.montype == MonsterType::Group30)
+    {
+        assert!(m.name.starts_with("goblin "), "{}", m.name);
+    }
+    lua::stop();
+}
+
+#[test]
+fn a_camp_fills_with_two_to_four_and_a_warlock_is_never_alone() {
+    let mut sizes = BTreeSet::new();
+    let mut seen = BTreeSet::new();
+    let mut w = maze();
+    let id = player(&mut w, "Ayla", GATE);
+    for warlock in [false, true] {
+        for camp in camps(&w, warlock) {
+            assert!(w.room(camp).unwrap().desc.join(" ").contains("cookfire"));
+            for _ in 0..12 {
+                put(&mut w, id, camp);
+                let here = names(&w, camp);
+                sizes.insert(here.len());
+                let of = |n: &str| here.iter().filter(|h| *h == n).count();
+                assert_eq!(of("goblin warlock"), usize::from(warlock), "{here:?}");
+                assert!(!warlock || of("goblin tribesman") >= 1, "{here:?}");
+                // they're the maze's, not the farm's
+                for m in monsters(&w, camp) {
+                    let n = w.active_monsters.peek(m).unwrap().knownnum;
+                    assert_eq!(w.monsters[&n].montype, MonsterType::Group30);
+                }
+                seen.extend(here);
+                // more don't come while any stands
+                put(&mut w, id, GATE);
+                let left = monsters(&w, camp);
+                put(&mut w, id, camp);
+                assert_eq!(monsters(&w, camp), left);
+                put(&mut w, id, GATE);
+                clear(&mut w, camp);
+            }
+        }
+    }
+    assert_eq!(sizes, BTreeSet::from([2, 3, 4]));
+    assert_eq!(seen.len(), 4, "{seen:?}");
+    lua::stop();
+}
+
+#[test]
+fn a_tribesman_steps_in_for_the_warlock() {
+    let mut w = maze();
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let warlock = put_monster(&mut w, here, "goblin warlock");
+    let huntsman = put_monster(&mut w, here, "goblin huntsman");
+    let target = |w: &World| w.autocombat.entry(id).target;
+    say(&mut w, id, "attack warlock");
+    assert_eq!(
+        target(&w),
+        Some(AutoTarget::Monster(warlock)),
+        "a huntsman doesn't care"
+    );
+    say(&mut w, id, "break");
+    let first = put_monster(&mut w, here, "goblin tribesman");
+    let second = put_monster(&mut w, here, "goblin tribesman");
+    let mut guards = vec![first, second];
+    while !guards.is_empty() {
+        say(&mut w, id, "attack warlock");
+        let Some(AutoTarget::Monster(m)) = target(&w) else {
+            panic!("no fight")
+        };
+        assert!(guards.contains(&m), "either tribesman");
+        guards.retain(|&g| g != m);
+        kill(&mut w, m, id);
+    }
+    say(&mut w, id, "attack warlock");
+    assert_eq!(target(&w), Some(AutoTarget::Monster(warlock)));
+    let _ = huntsman;
+    lua::stop();
+}
+
+#[test]
+fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
+    let mut w = maze();
+    let k = kind(&w, "goblin warlock");
+    let bolt = w
+        .spells
+        .values()
+        .find(|s| s.name == "lightning bolt" && s.minval == 16)
+        .unwrap();
+    assert_eq!(
+        (bolt.maxval, k.spells[0].spell, k.spells[0].pct),
+        (32, bolt.number, 10)
+    );
+    let here = plain_room(&w, 3);
+    let id = player(&mut w, "Ayla", here);
+    let warlock = put_monster(&mut w, here, "goblin warlock");
+    let mut bolts = Vec::new();
+    for _ in 0..600 {
+        session_hp(&mut w, id, 20_000);
+        // the magic resistance that changes nothing; the round works it out anew
+        w.session_mut(id).unwrap().character.as_mut().unwrap().mr = 50;
+        lines(&mut w, id);
+        round(&mut w, &[warlock]);
+        let said = lines(&mut w, id).join("\n");
+        if said.contains("lightning bolt on you") {
+            // what the staff did comes off
+            let staff: i16 = said
+                .split("cracks you for ")
+                .skip(1)
+                .map(|s| s.split(' ').next().unwrap().parse::<i16>().unwrap())
+                .sum();
+            bolts.push(20_000 - hp(&w, id) - staff);
+        }
+    }
+    assert!(
+        (30..=100).contains(&bolts.len()),
+        "{} in 600 rounds",
+        bolts.len()
+    );
+    assert!(bolts.iter().all(|d| (16..=32).contains(d)), "{bolts:?}");
+    let mean = f64::from(bolts.iter().sum::<i16>()) / bolts.len() as f64;
+    assert!((21.0..27.0).contains(&mean), "{mean}");
+    lua::stop();
+}
+
+fn session_hp(w: &mut World, id: SessionId, hp: i16) {
+    w.session_mut(id).unwrap().character.as_mut().unwrap().hp = hp;
+}
+
+#[test]
+fn the_rest_of_the_maze_spawns_huntsmen_and_rustlers_two_at_most() {
+    let mut w = maze();
+    let mut seen = BTreeSet::new();
+    let id = player(&mut w, "Ayla", GATE);
+    for nth in 0..40 {
+        let key = plain_room(&w, nth);
+        put(&mut w, id, key);
+        for _ in 0..30 {
+            silvermere_engine::monsters::spawn_pass::generate_monsters_near_users(&mut w);
+        }
+        let here: Vec<_> = monsters(&w, key)
+            .into_iter()
+            .map(|m| name_of(&w, m))
+            .collect();
+        assert!(here.len() <= 2, "{here:?}");
+        seen.extend(here);
+    }
+    assert_eq!(
+        seen,
+        ["goblin huntsman", "goblin rustler"]
+            .map(String::from)
+            .into()
+    );
     lua::stop();
 }

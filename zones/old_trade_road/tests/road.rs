@@ -44,6 +44,8 @@ pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
 pub const HEXER: &str = include_str!("../monsters/goblin_hexer.lua");
 pub const FARMSTEAD: &str = include_str!("../ruined_farmstead.lua");
 pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
+pub const FEUD: &str = include_str!("../goblin_feud.lua");
+pub const MAZE_GOBLINS: &str = include_str!("../monsters/maze_goblins.lua");
 pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
 pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
 pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
@@ -55,8 +57,9 @@ pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 2] = [
+const MAZE: [(&str, &str); 3] = [
     ("grow", include_str!("../maze/grow.lua")),
+    ("goblins", include_str!("../maze/goblins.lua")),
     ("maze", include_str!("../maze/maze.lua")),
 ];
 
@@ -228,6 +231,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("warmage_camp", WARMAGE_CAMP),
                 ("ruined_farmstead", FARMSTEAD),
                 ("bull_yard", BULL_YARD),
+                ("goblin_feud", FEUD),
                 ("janus_emblems", JANUS_EMBLEMS),
                 ("toad_venom", TOAD_VENOM),
                 ("orc_shrine", SHRINE),
@@ -245,6 +249,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("goblin_hexer", HEXER),
                 ("olgam_bulls", BULLS),
                 ("goblin_huntsman", HUNTSMAN),
+                ("maze_goblins", MAZE_GOBLINS),
                 ("goblin_rustler", RUSTLER),
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
@@ -363,7 +368,7 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     let goblin = w
         .monsters
         .values()
-        .find(|m| m.name == "goblin tribesman")
+        .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
         .expect("monsters/goblin_tribesman.lua defines it");
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     // the pack's own name for it
@@ -387,7 +392,7 @@ fn the_wild_dogs_and_the_goblin_have_their_lairs() {
     let goblin = w
         .monsters
         .values()
-        .find(|m| m.name == "goblin tribesman")
+        .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
         .expect("monsters/goblin_tribesman.lua defines it")
         .number;
     let room = |n: u32| w.room(RoomKey::new(18, n)).unwrap();
@@ -859,7 +864,7 @@ fn kill(w: &mut World, by: SessionId, mon: silvermere_types::ids::ActiveMonsterI
 fn goblin(w: &World) -> silvermere_types::ids::MonsterNo {
     w.monsters
         .values()
-        .find(|m| m.name == "goblin tribesman")
+        .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
         .unwrap()
         .number
 }
@@ -1045,7 +1050,7 @@ fn the_cane_toad_has_a_lair_and_spawns_now_and_then_on_the_road() {
     let goblin = w
         .monsters
         .values()
-        .find(|m| m.name == "goblin tribesman")
+        .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
         .unwrap();
     assert_eq!((toad.montype, toad.genindex), (MonsterType::Wanderer, 4));
     assert_eq!(
@@ -1242,10 +1247,12 @@ fn turn_in_emblems_pays_janus_bounty_all_at_once() {
 /// The room before the bridge (18/13), where the road's first casting monsters keep.
 const BEFORE_BRIDGE: RoomKey = RoomKey::new(18, 13);
 
+/// The road's and the farm's monster of a name. The corn maze has goblins of its own by the same
+/// names, in its own group: maze.rs finds those.
 pub fn known(w: &World, name: &str) -> silvermere_types::records::KnownMonster {
     w.monsters
         .values()
-        .find(|m| m.name == name)
+        .find(|m| m.name == name && m.montype != MonsterType::Group30)
         .unwrap_or_else(|| panic!("{name} is defined"))
         .clone()
 }

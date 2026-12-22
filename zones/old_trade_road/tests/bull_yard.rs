@@ -28,13 +28,15 @@ const CAMPS: [(i32, i32); 8] = [
     (10, 7),
 ];
 const GOBLINS: [&str; 3] = ["goblin tribesman", "goblin huntsman", "goblin rustler"];
+/// Only in the corn maze (maze.rs).
+const WARLOCK: &str = "goblin warlock";
 
 fn cell(x: i32, y: i32) -> RoomKey {
     named(&format!("olgam_bull_yard_{x}_{y}"))
 }
 
 /// A player with hit points to spare, standing in `key`.
-fn player(w: &mut World, name: &str, key: RoomKey) -> SessionId {
+pub fn player(w: &mut World, name: &str, key: RoomKey) -> SessionId {
     let id = enter(w, name, GATE.room.0, MessageLevel::Low);
     put(w, id, key);
     let p = w.session_mut(id).unwrap().character.as_mut().unwrap();
@@ -42,32 +44,35 @@ fn player(w: &mut World, name: &str, key: RoomKey) -> SessionId {
     id
 }
 
-fn put(w: &mut World, id: SessionId, key: RoomKey) {
+pub fn put(w: &mut World, id: SessionId, key: RoomKey) {
     set_user_location(w, id, key, true);
     rooms::run_queued(w);
 }
 
-fn hp(w: &World, id: SessionId) -> i16 {
+pub fn hp(w: &World, id: SessionId) -> i16 {
     w.session(id).unwrap().player().unwrap().hp
 }
 
-fn monsters(w: &World, key: RoomKey) -> Vec<ActiveMonsterId> {
+pub fn monsters(w: &World, key: RoomKey) -> Vec<ActiveMonsterId> {
     let all = w.room_state[&key].monsters;
     all.into_iter().filter(|m| m.0 != 0).collect()
 }
 
-fn name_of(w: &World, m: ActiveMonsterId) -> String {
+pub fn name_of(w: &World, m: ActiveMonsterId) -> String {
     let kind = w.active_monsters.peek(m).unwrap().knownnum;
     w.monsters[&kind].name.clone()
 }
 
-fn goblins(w: &World, key: RoomKey) -> Vec<ActiveMonsterId> {
+pub fn goblins(w: &World, key: RoomKey) -> Vec<ActiveMonsterId> {
     let mut v = monsters(w, key);
-    v.retain(|&m| GOBLINS.contains(&name_of(w, m).as_str()));
+    v.retain(|&m| {
+        let n = name_of(w, m);
+        GOBLINS.contains(&n.as_str()) || n == WARLOCK
+    });
     v
 }
 
-fn room_of(w: &World, m: ActiveMonsterId) -> RoomKey {
+pub fn room_of(w: &World, m: ActiveMonsterId) -> RoomKey {
     let a = w.active_monsters.peek(m).unwrap();
     RoomKey {
         map: a.map,
@@ -76,7 +81,7 @@ fn room_of(w: &World, m: ActiveMonsterId) -> RoomKey {
 }
 
 /// Moves a monster without a step: the game's own walk isn't what's tested.
-fn place(w: &mut World, m: ActiveMonsterId, key: RoomKey) {
+pub fn place(w: &mut World, m: ActiveMonsterId, key: RoomKey) {
     let from = room_of(w, m);
     for slot in w.room_state.get_mut(&from).unwrap().monsters.iter_mut() {
         if *slot == m {
@@ -107,7 +112,7 @@ fn tick(w: &mut World) {
 }
 
 /// One combat round of the monsters, then the scripts' end of round.
-fn round(w: &mut World, all: &[ActiveMonsterId]) {
+pub fn round(w: &mut World, all: &[ActiveMonsterId]) {
     for &m in all {
         if let Some(a) = w.active_monsters.peek_mut(m) {
             a.energy = a.maxenergy as _;
@@ -117,15 +122,15 @@ fn round(w: &mut World, all: &[ActiveMonsterId]) {
     end_round(w);
 }
 
-fn end_round(w: &mut World) {
+pub fn end_round(w: &mut World) {
     lua::fire(w, "round_tick", Tier::Event, |_, lua| {
         ().into_lua_multi(lua)
     });
     rooms::run_queued(w);
 }
 
-/// Takes monsters out of the world with no kill (no wait for the camp).
-fn clear(w: &mut World, key: RoomKey) {
+/// Takes the goblins of a room out of the world with no kill (no wait for the camp).
+pub fn clear(w: &mut World, key: RoomKey) {
     for m in goblins(w, key) {
         for slot in w.room_state.get_mut(&key).unwrap().monsters.iter_mut() {
             if *slot == m {
@@ -263,6 +268,10 @@ fn a_player_walking_into_a_camp_finds_two_to_four_goblins() {
 #[test]
 fn a_camp_with_goblins_in_it_isnt_filled_again_and_a_cleared_one_waits() {
     let mut w = world();
+    // none of them follows her out
+    for m in w.monsters.values_mut() {
+        m.followpct = 0;
+    }
     let id = player(&mut w, "Ayla", cell(1, 1));
     let first = goblins(&w, cell(1, 1));
     assert!(first.len() >= 2);
