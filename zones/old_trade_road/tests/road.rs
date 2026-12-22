@@ -42,6 +42,9 @@ pub const TOAD_VENOM: &str = include_str!("../toad_venom.lua");
 pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
 pub const HEXER: &str = include_str!("../monsters/goblin_hexer.lua");
 pub const FARMSTEAD: &str = include_str!("../ruined_farmstead.lua");
+pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
+pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
+pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
 pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
 
 pub const GATE: RoomKey = RoomKey::new(1, 47);
@@ -182,6 +185,7 @@ pub fn world() -> World {
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
                 ("ruined_farmstead", FARMSTEAD),
+                ("bull_yard", BULL_YARD),
                 ("janus_emblems", JANUS_EMBLEMS),
                 ("toad_venom", TOAD_VENOM),
             ] {
@@ -195,6 +199,8 @@ pub fn world() -> World {
                 ("giant_poison_toad", POISON_TOAD),
                 ("goblin_hexer", HEXER),
                 ("olgam_bulls", BULLS),
+                ("goblin_huntsman", HUNTSMAN),
+                ("goblin_rustler", RUSTLER),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),

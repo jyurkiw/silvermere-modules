@@ -24,7 +24,7 @@ Every `*.lua` file under `scripts.dir` runs, in path order, **twice**:
   |---|---|---|
   | Blow | 10,000 | `fighter`, `blow`, `monster_choice`: hooks inside one blow |
   | Action | 100,000 | commands, `can_use`, `cast`, `cast_done`, `swing`, `struck`, `counter`, the pet hooks that set a target |
-  | Event | 1,000,000 | `round_tick`, `login`, `logout`, `equip_changed`, `monster_loot`, `rested`, `level_changed`, and the other pet events |
+  | Event | 1,000,000 | `round_tick`, `medium_tick`, `login`, `logout`, `equip_changed`, `monster_loot`, `rested`, `level_changed`, and the other pet events |
   | Load | 10,000,000 | loading a file |
 
   Some calls need at least a given tier. Reading fields and telling players work anywhere. Dealing damage, giving items, writing saved values, spawning or owning monsters need Action. A sysop can change the budgets in `[scripts.budgets]`.
@@ -53,6 +53,9 @@ The objects scripts get and use:
 
 - **Players:** `sm.player(id)`, `sm.players()`, and the handles hooks are given. They have read-only fields (`name`, `level`, `class`, `hp`, `mana`, `map`, `room`, `weapon`, ...) and methods: `p:tell(text, colour)`, `p:say_room(text)`, `p:give(item)`, `p:has_spell(n)`, `p:end_spell(n)`, `p:damage{ amount, element }`, `p:resist(element)`, `p:heal(n)`, `p:add_mana(n)`, `p:extra_blow{...}`, `p:pets()`, `p:group()`, ...
 - **Monsters:** `sm.monster(id)` and the handles hooks are given. They have fields (`name`, `hp`, `maxhp`, `ac`, `dr`, `level`, ...) and methods: `m:damage{ amount, element, by, armour }`, `m:heal(n)`, `m:stun(rounds)`, `m:add_spell(n, rounds)`, `m:anger(p)`, `m:attack(other)`, `m:set_owner(p)`, `m:set_bonus{...}`, `m:set_display_name(name)`, `m:ability(name)`, `m:resist(element)`, ...
+  - **Two wild monsters** fight only when a script names both: `m:attack(other, { wild = true })`. A plain `m:attack` between them returns false, so no monster is ever drawn into a fight by accident. Set each on the other for a feud, and `m:stop()` to end it. They fight only while a player is in the room.
+  - **`m:walk(dir, { any_area = true })`** takes a monster into rooms of another monster group, which it otherwise refuses. For a monster that only its script moves: give it the type `Lair`, so the game doesn't wander it too.
+  - `zones/old_trade_road/bull_yard.lua` uses both.
 - **Records:** `sm.item(n)` and `sm.spell(n)`, read-only.
 - **State:**
   - `sm.saved(p)`: values kept with a character across logoffs.

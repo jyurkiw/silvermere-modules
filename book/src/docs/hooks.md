@@ -23,6 +23,7 @@ A dash under "Return" means the game ignores what your function returns. "Change
 | `login` | player | — | Event | armsman, pets |
 | `logout` | player, still in the game | — | Event | pets |
 | `round_tick` | none: walk `sm.players()` | — | Event | armsman, war_mage, warden, warlock_weapon_enchants |
+| `medium_tick` | none: every 3 seconds, the beat wild monsters wander on | — | Event | old_trade_road (the Old Bull's wandering) |
 | `equip_changed` | player | — | Event | armsman |
 | `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war_mage, warden |
 | `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | default_meditate, warden |

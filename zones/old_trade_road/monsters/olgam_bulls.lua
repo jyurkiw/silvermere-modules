@@ -1,4 +1,5 @@
--- Olgam Bull: the Olgam's old bull, still in the pasture (the other one wanders around the corn maze)
+-- Olgam Bull: the Olgam's old bull, in the fenced field (the other one wanders around the corn
+-- maze). bull_yard.lua moves him, so his type is Lair, which never wanders by itself.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -15,7 +16,7 @@ M.bull = monsters.build_monster {
     gender = 'it', alignment = 'chaotic evil',
     level = 1, exp = 1200, maxhp = 240, hpregen = 30, energy = 1000,
     ac = 45, dr = 2, magicres = 60, bsdefense = 0,
-    montype = 'Wanderer',
+    montype = 'Lair', followpct = 0,
     attacks = {
         { name = 'gore', verb = 'gores', miss_verb = 'lunges at',
           pct = 40, accuracy = 140, min = 4, max = 16, energy = 350,

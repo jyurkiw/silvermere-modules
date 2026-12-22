@@ -9,6 +9,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local BULLS = sm.require('packs.old_trade_road.monsters.olgam_bulls')
+local build_bull_yard = sm.require('packs.old_trade_road.bull_yard').build
 
 local function build_farm_house(road)
     -- Farmhouse Entrance
@@ -194,33 +195,6 @@ local function build_farm_yard(road)
     })
 end
 
-local function build_bull_yard(road)
-    rb.grid(road, {
-        width = 12, height = 8,
-        origin = 'olgam_farmstead_farm_path_junction_1', direction = rb.N,
-        entry = { x = 5, y = 0},
-        grid_id_base = 'olgam_bull_yard_%d_%d',
-        grid_map_name = 'Ruined Farmstead, Fenced Field',
-        grid_addendum_list = {
-
-        },
-        grid_room_list = {
-
-        },
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 8, maxmonsters = 2, regendelay = 3 },
-        grid_spawn_list = {
-            ['6,4'] = rb.lair{ group = 'Wanderer', genmonster = BULLS.bull, maxmonsters = 1, regendelay = 2 },
-        },
-        room_blueprints = {
-            room_desc = [[A sturdy wooden fence of dark, weathered oak, its planks reinforced with iron, once a
-                symbol of the farm's resilience. The air reeks of trampled grass and fresh blood, the latter
-                pooling in earth tramled to bloody mud. Flies buzz around the remains of goblins.]],
-            verb_list = { 'turns', 'spreads out' },
-            room_exit_noun = 'yard'
-        }
-    })
-end
-
 local function build_cornfield_maze(road)
     rb.grid(road, {
         width = 20, height = 20,
@@ -251,6 +225,6 @@ end
 return function(road)
     build_farm_house(road)
     build_farm_yard(road)
-    build_bull_yard(road)
+    build_bull_yard(road)  -- bull_yard.lua
     build_cornfield_maze(road)
 end
