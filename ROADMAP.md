@@ -26,9 +26,7 @@ Last updated: 2026-12-17.
    (words reveal it, then you walk it). `rb.door` and `rb.command_exit` are done. One stacked PR
    each.
 2. **Spawn arrival lines:** a monster's line when it spawns, through the `before_spawn` hook.
-3. **A clearer `rb.lair` error** when `genmonster` is given several monsters (it takes one;
-   an arena-spawn takes `monsters`).
-4. **One room graph for every pack:** all packs' rooms in one graph, defined once after every
+3. **One room graph for every pack:** all packs' rooms in one graph, defined once after every
    pack loads, so a pack can join another's rooms both ways. Open: the server has no hook that
    runs after all packs load. See the commons README, "Later: one graph for every pack".
 
