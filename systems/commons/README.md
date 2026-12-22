@@ -441,7 +441,7 @@ The fields of `rooms.spawn_group` and a basic `rooms.lair`:
 | `minlevel`, `maxlevel` | The band of `genindex` the room spawns from: only monsters of the type whose `genindex` is in it. Not character levels, despite the names. Give both or neither: leave them out for a lair of its `genmonster`, or a room that only sets its group. |
 | `maxmonsters` | The most monsters the room holds, 1 to 15. Required for a lair, where it's the lair's size. |
 | `regendelay` | Minutes after a kill before the room spawns again, or nil. |
-| `genmonster` | One monster number the room may spawn as well as the band, or nil. A stock one, or `sm.id.monster('...')` for one your pack makes. |
+| `genmonster` | One monster number the room may spawn as well as the band, or nil. A stock one, or `sm.id.monster('...')` for one your pack makes. Only one: for several, use an [arena-spawn lair](#arena-spawn-lairs) and its `monsters` list. |
 
 They become the room's `mongroup`, `minlevel`, `maxlevel`, `maxmonsters`, `regendelay` and
 `genmonster`. `rooms.lair` also sets `room_type = 'Lair'`.
@@ -455,7 +455,8 @@ They become the room's `mongroup`, `minlevel`, `maxlevel`, `maxmonsters`, `regen
 - **Only a group:** `rooms.spawn_group{ group = 'Wanderer' }` sets just the room's type, so that
   type's monsters may wander in. The Old Trade Road's rooms do this.
 - **Checked when called:** an unknown type, half a band or one whose `minlevel` is above its
-  `maxlevel`, a lair with no `maxmonsters`, a size over 15 or an unknown field stops the load at your line.
+  `maxlevel`, a lair with no `maxmonsters`, a size over 15, several
+  monsters where `genmonster` takes one, or an unknown field stops the load at your line.
 - **One or the other:** a room given `spawn` can't also give `mongroup`, `minlevel`,
   `maxlevel`, `maxmonsters`, `regendelay`, `genmonster` or `room_type` itself. Neither can a
   path's `fields` alongside its `spawn`.

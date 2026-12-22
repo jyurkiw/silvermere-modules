@@ -187,8 +187,20 @@ local function group_number(fn, group)
   return n
 end
 
+-- Several monsters given to a spawn group or a basic lair, which take one: a list as
+-- `genmonster`, the arena-spawn lair's `monsters`, or numbers loose in the table (as when
+-- the braces around a list are left out). Says what to write instead.
+local function one_genmonster(fn, opts)
+  if type(opts.genmonster) == 'table' or opts.monsters ~= nil or opts[1] ~= nil then
+    fail(fn, "genmonster is one monster; for several, use "
+      .. (fn == 'lair' and "type = 'arena-spawn'" or "rooms.lair{ type = 'arena-spawn', ... }")
+      .. " with monsters = { ... } and max = n")
+  end
+end
+
 -- The fields of a spawn group, checked, for rooms.spawn_group and a basic rooms.lair (`fn`).
 local function spawn_fields(fn, opts)
+  one_genmonster(fn, opts)
   for k in pairs(opts) do
     if k ~= 'group' and k ~= 'minlevel' and k ~= 'maxlevel' and k ~= 'maxmonsters'
       and k ~= 'regendelay' and k ~= 'genmonster' and k ~= 'type' then
@@ -263,6 +275,9 @@ M.lair = public(function(opts)
     f.spawn = 'lair'
     f.lair_type = 'basic'
     return f
+  end
+  if opts.genmonster ~= nil or opts[1] ~= nil then
+    fail('lair', 'an arena-spawn lair takes its monsters as a list: monsters = { ... }')
   end
   for k in pairs(opts) do
     if not ARENA_FIELDS[k] then

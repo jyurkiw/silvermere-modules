@@ -411,6 +411,26 @@ fn a_spawn_group_is_checked() {
             "size is not a field of a spawn group",
         ),
         (
+            "rooms.lair{ group = 'Group3', maxmonsters = 2, genmonster = 5, 6 }",
+            "commons.rooms.lair: genmonster is one monster; for several, use type = 'arena-spawn' with monsters = { ... } and max = n",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', maxmonsters = 2, 5, 6 }",
+            "commons.rooms.lair: genmonster is one monster; for several, use type = 'arena-spawn' with monsters = { ... } and max = n",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', maxmonsters = 2, genmonster = { 5, 6 } }",
+            "commons.rooms.lair: genmonster is one monster; for several, use type = 'arena-spawn' with monsters = { ... } and max = n",
+        ),
+        (
+            "rooms.lair{ group = 'Group3', maxmonsters = 2, monsters = { 5, 6 } }",
+            "commons.rooms.lair: genmonster is one monster; for several, use type = 'arena-spawn' with monsters = { ... } and max = n",
+        ),
+        (
+            "rooms.spawn_group{ group = 'Group3', genmonster = { 5, 6 } }",
+            "commons.rooms.spawn_group: genmonster is one monster; for several, use rooms.lair{ type = 'arena-spawn', ... } with monsters = { ... } and max = n",
+        ),
+        (
             "{ mongroup = 8 }",
             "room road_3: spawn is rooms.spawn_group{...} or rooms.lair{...}",
         ),
@@ -690,6 +710,14 @@ fn lair_types_and_handlers_are_checked() {
         (
             "rooms.lair{ type = 'arena', monsters = { 1 }, min = 1, max = 2 }",
             "commons.rooms.lair: type is 'basic' or 'arena-spawn': not arena",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', 1, 2, max = 2 }",
+            "commons.rooms.lair: an arena-spawn lair takes its monsters as a list: monsters = { ... }",
+        ),
+        (
+            "rooms.lair{ type = 'arena-spawn', genmonster = 1, max = 2 }",
+            "commons.rooms.lair: an arena-spawn lair takes its monsters as a list: monsters = { ... }",
         ),
         (
             "rooms.lair{ type = 'arena-spawn', min = 1, max = 2 }",
