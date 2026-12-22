@@ -765,7 +765,26 @@ fn a_tribesman_steps_in_for_the_warlock() {
     }
     say(&mut w, id, "attack warlock");
     assert_eq!(target(&w), Some(AutoTarget::Monster(warlock)));
+    say(&mut w, id, "break");
     let _ = huntsman;
+    // and for a spell
+    {
+        use silvermere_types::enums::Magery;
+        let mmis = silvermere_types::ids::SpellNo(1);
+        w.spells.get_mut(&mmis).unwrap().magery = Magery::Mage;
+        let class = crate::casting::plr(&mut w, id).class;
+        let class = w.classes.get_mut(&class).unwrap();
+        (class.magery, class.magelvl) = (Magery::Mage, 3);
+        let p = crate::casting::plr(&mut w, id);
+        p.level = 12;
+        p.settings |= silvermere_types::flags::PlayerSettings::CANCAST;
+        (p.mana, p.maxmana, p.spellcast, p.nspellslots) = (50, 50, 200, 100);
+        p.spellbook = vec![silvermere_types::ids::SpellNo(0); 100];
+        p.spellbook[0] = mmis;
+    }
+    let guard = put_monster(&mut w, here, "goblin tribesman");
+    let said = say(&mut w, id, "mmis warlock");
+    assert_eq!(target(&w), Some(AutoTarget::Monster(guard)), "{said}");
     lua::stop();
 }
 

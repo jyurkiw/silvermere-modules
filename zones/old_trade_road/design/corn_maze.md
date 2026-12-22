@@ -4,7 +4,9 @@ The cornfield east of Olgam's farm becomes a real maze, grown again every so man
 drunken bull stumbles about in it with a goblin athame stuck in his hindquarters. That athame is
 the only way into the room at the heart of the maze, where a goblin war-shaman keeps the chest.
 
-**Status: built**, but for the book's chapters (section 11). The settled choices are in section 12. The maze numbers come from a prototype of section 4 run on 1,500 mazes. The
+**Status: built**, and not yet played: the fights' numbers are still a simulation's. The book has a
+chapter on [how it works](../../../book/src/tutorials/corn-maze.md) and one on
+[monsters that guard each other](../../../book/src/tutorials/guards.md). The settled choices are in section 12. The maze numbers come from a prototype of section 4 run on 1,500 mazes. The
 fights are balanced on a simulation, described in section 11. Both, with what they taught, are in
 [corn_maze/](corn_maze/notes.md).
 
