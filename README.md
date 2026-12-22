@@ -2,7 +2,7 @@
 
 Lua script packs for [silvermere](https://github.com/jnfisher/silvermere), the MajorMUD server: new classes, abilities, items, zones and the rules that go with them. They need silvermere's Lua scripting, from [jyurkiw/silvermere-lua](https://github.com/jyurkiw/silvermere-lua): its `main` or later, which has the `cast` and `swing` hooks the packs use.
 
-**Documentation and tutorials:** <https://jyurkiw.github.io/silvermere-modules/> (built from `book/`). They cover the packs, the Lua environment, every hook, how packs are tested, and how each pack here was built.
+**Documentation and tutorials:** <https://jyurkiw.github.io/silvermere-modules/> (built from `book/`). They cover the packs, the Lua environment, every hook, every function a pack can call, how packs are tested, and how each pack here was built.
 
 What's built and what's planned: [ROADMAP.md](ROADMAP.md).
 

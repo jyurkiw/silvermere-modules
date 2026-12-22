@@ -1,6 +1,6 @@
 # The Lua environment
 
-Scripts are Lua 5.4. Everything a script does to the game goes through the `sm` table. This page is an overview; the full reference is silvermere-lua's [scripting.md](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md).
+Scripts are Lua 5.4. Everything a script does to the game goes through the `sm` table. This page is an overview. The [function reference](api/index.md) has every function, with what it takes and returns.
 
 ## How scripts run
 
@@ -45,7 +45,7 @@ sm.define.message{ id = 'mercy_lines', texts = { 'The divine mercy leaves you.',
 - `sm.stock.item('long sword')` looks up a stock record by name. `sm.id.item('throwing_axe')` gives the number of one of your own.
 - `tags = { 'thrown' }` puts labels on a record that scripts read with `sm.item(n):has_tag('thrown')`.
 
-The fields each kind takes are in [Definitions](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md#definitions).
+The fields each kind takes are in [Definitions](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#definitions).
 
 ## The game API
 
@@ -63,4 +63,4 @@ The objects scripts get and use:
 - **Settings:** `sm.settings()` reads the pack's `[settings]`.
 - **Commands and clauses:** `sm.command{ word, min, allow, run }` adds a command (tried before the stock ones). `sm.clause(name, fn)` is called by a text script's `lua` clause.
 
-The full list of fields and methods is in [The game API](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md#the-game-api). [Owned monsters](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md#owned-monsters) explains how a pet differs from a wild monster.
+Every field and method has an entry in the [function reference](api/index.md): [players](api/players.md), [monsters and pets](api/monsters.md), [rooms](api/rooms.md), [items, spells, loot and saved data](api/data.md) and [definitions](api/definitions.md).

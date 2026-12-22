@@ -1,0 +1,134 @@
+# Rooms
+
+These work on any room, by its map and room numbers, whether or not a player is there. To *make* or change a room, see [Definitions](definitions.md#smdefineroom--) and the [room builders](commons-builders.md#commonsrooms).
+
+Your own rooms' numbers come from `sm.id.map('old_trade_road')` and `sm.id.room('trade_road_1', MAP)`. In a room hook, `ctx.room.map` and `ctx.room.room` are the room it's running for. A room that doesn't exist is not an error: nobody is in it, and nothing spawns there.
+
+## Who is there
+
+### `sm.room.players(map, room)`
+
+A list of the players in the room. **Tier:** any.
+
+### `sm.room.monsters(map, room)`
+
+A list of the *wild* monsters in the room. Pets are left out. **Tier:** any.
+
+```lua
+if #sm.room.monsters(MAP, HALL) == 0 then
+  for _, p in ipairs(sm.room.players(MAP, HALL)) do p:tell('The hall falls silent.') end
+end
+```
+
+`#` is a list's length, so `== 0` means no wild monsters are left.
+
+## Making things happen
+
+### `sm.room.spawn(map, room, spec)`
+
+Makes a wild monster. Name a kind, or let the room's own generator pick from a band.
+
+| Field of `spec` | What it is |
+|---|---|
+| `monster` | The kind's number. |
+| `group` | In place of `monster`: the monster type to pick from, by number. Any when left out. |
+| `minlevel`, `maxlevel` | With `group`: the band to pick from. `maxlevel` must be above 0. They are the kinds' `genindex`, not levels, despite the names. |
+| `no_delay` | `true` skips the room's wait after a kill (`regendelay`). |
+
+- **Returns** its handle, or `nil` when nothing was made: the room's `maxmonsters`, its area's limit or the kind's own limit is full.
+- **Tier:** Action.
+- To keep a room stocked from a list, use [`commons.spawns.room`](commons.md#spawnsroom--) rather than writing the loop.
+
+```lua
+local orc = sm.room.spawn(MAP, HALL, { monster = sm.id.monster('orc_thief'), no_delay = true })
+if orc then sm.room.tell(MAP, HALL, 'An orc drops from the rafters!', 'yellow') end
+```
+
+### `sm.room.cast(map, room, spell, target)`
+
+The room itself casts a spell on a player or monster in it, as a stock room's spell does, resistance and all. Use it for traps, shrines and hazards.
+
+- **`target`** is a player or monster handle.
+- **Returns** `false` when they aren't in that room, or there's no such spell.
+- **Tier:** Action.
+
+### `sm.room.tell(map, room, text, colour, opts)`
+
+One line to everyone in the room.
+
+- **`colour`** is as [`p:tell`](players.md#ptelltext-colour)'s, or `nil`.
+- **`opts`** is `{ except = p }` to leave out a player, or `{ except = { p, q } }` for two.
+- **Tier:** any.
+
+```lua
+sm.room.tell(p.map, p.room, p.name .. ' pulls the lever.', nil, { except = p })
+p:tell('You pull the lever.')
+```
+
+`nil` holds the colour's place, since `opts` is the fifth argument.
+
+### `sm.room.move(map, room, p)`
+
+Puts a player in the room, as a teleport does. They see it, and their followers stay behind.
+
+- **Returns** `false` when the room isn't there or something stopped the move.
+- **Tier:** Action. It's an error in `before_enter` and `before_exit`: refuse the move there, or move them from `after_enter`.
+
+## What the room is like
+
+### `sm.room.exits(map, room)`
+
+The exits as they are now, by direction: `exits.north`, `exits.up`. Each is:
+
+| Field | What it is |
+|---|---|
+| `map`, `room` | Where it leads |
+| `kind` | The exit's type: `'normal'`, `'door'`, `'gate'`, `'map_change'`, `'hidden'`, ... |
+| `open` | `false` for a shut door or gate |
+| `locked` | `true` for a locked one |
+
+A direction with no exit is `nil`. **Tier:** any.
+
+```lua
+local exits = sm.room.exits(p.map, p.room)
+if exits.north and not exits.north.open then p:tell('The way north is shut.') end
+```
+
+`exits.north and` comes first because indexing `nil`, when there's no north exit, would be an error.
+
+### `sm.room.directions`
+
+Not a function: the list of direction names, `north` to `down`. `pairs(exits)` comes in no fixed order, so walk this list when the order matters:
+
+```lua
+for _, dir in ipairs(sm.room.directions) do
+  if exits[dir] then p:tell(dir) end
+end
+```
+
+### `sm.room.flags(map, room)`
+
+The room's flags, each `true` or `false`: `protected` (no fighting), `patrol`, `owned`, `specalive` (its own special monster is alive), `cleanup`, `entryspell` and `ganghouse`. Empty for a room that doesn't exist. **Tier:** any.
+
+## Hooks on rooms
+
+### `sm.room.on(event, filter, fn)`
+
+Calls `fn(ctx, who)` when something happens in the rooms `filter` picks. Only at load. [Room hooks](../hooks.md#rooms) lists the events and what's in `ctx`.
+
+| Field of `filter` | What it is |
+|---|---|
+| `map` or `maps` | The map, or a list of maps (required). |
+| `rooms` | A list of room numbers. Every room of the map when left out. |
+| `room_type` | Only rooms of this type: `'Lair'`, `'Shop'`, ... |
+| `who` | `'player'` or `'monster'`: only for them. |
+
+```lua
+sm.room.on('before_enter', { map = 1, rooms = { 2150 } }, function(ctx, p)
+  if p.level > 3 and not ctx.forced then return 'The arena master waves you away.' end
+end)
+```
+
+A string from `before_enter` refuses the move and is the line the player sees. `ctx.forced` is `true` for a teleport or a respawn, which can't be refused.
+
+A room your pack makes can carry its hooks in its own definition instead, as `on = { before_enter = fn }`.

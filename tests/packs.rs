@@ -18,6 +18,8 @@ mod armsman_engine;
 mod armsman_help;
 #[path = "../items/armsman_weapons/tests/definitions.rs"]
 mod armsman_weapons_definitions;
+#[path = "../book/tests/reference.rs"]
+mod book_reference;
 #[path = "../systems/commons/tests/commons.rs"]
 mod commons;
 #[path = "../systems/commons/tests/combat.rs"]
