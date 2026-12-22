@@ -39,7 +39,7 @@ A dash under "Return" means the game ignores what your function returns. "Change
 | `fighter` | attacker, defender, `a`, `d`, move | change the numbers in `a` and `d` that the blow is rolled from | Blow | armsman, war_mage, warlock_weapon_enchants |
 | `blow` | attacker, defender, `b`, move | set `b.damage` to change a hit's damage | Blow | armsman |
 | `struck` | player, monster, `b`, move | — (a player's blow landed and left the monster alive) | Action | warlock_weapon_enchants |
-| `before_attack` | player, monster, `"attack"` or `"cast"` | a monster in the room takes the attack in its place; `false` refuses it, and a string refuses it with that line | Action | — |
+| `before_attack` | player, monster, `"attack"` or `"cast"` | a monster in the room takes the attack in its place; `false` refuses it, and a string refuses it with that line | Action | [the guard tutorial](../tutorials/guards.md) |
 | `swing` | player, monster, blow number | `false` ends the auto-combat round before this blow | Action | armsman, warden, warlock_weapon_enchants |
 | `counter` | player, monster, outcome, damage, killed | — (a counter queued with `p:counter{}` was made) | Action | armsman |
 | `round_order` | player in auto-combat, before each round | a number above 0 gives them their round before the monsters and everyone else, highest first | Action | kensei |

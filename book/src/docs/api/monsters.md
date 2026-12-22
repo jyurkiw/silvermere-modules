@@ -145,6 +145,7 @@ Walks it through an exit, by the rules it would follow on its own.
 |---|---|
 | `direction` | `'north'`, `'ne'`, `'up'`, ..., or a list tried in order until one works. |
 | `opts.forced` | `true` pushes it: held, slowed or knocked down, it goes anyway. Closed doors and full rooms still stop it, and a stationary monster never moves. |
+| `opts.any_area` | `true` lets it into a room of another monster group, which it otherwise refuses. For a monster only your script moves. |
 | `opts.quiet` | `true` leaves out the game's lines, for a script that writes its own. |
 | `opts.followers` | Whether a group leader's group follows. Left out, they follow a walk but not a push. |
 
