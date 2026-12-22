@@ -22,8 +22,8 @@ Last updated: 2026-12-22.
 
 ## Next, in this repo
 
-0. **The corn maze** ([corn_maze.md](zones/old_trade_road/design/corn_maze.md)), one pull request a step: the paths and
-   the goblins are built; next the scarecrow, the Bull and his secret paths, the heart, and the book.
+0. **The corn maze** ([corn_maze.md](zones/old_trade_road/design/corn_maze.md)), one pull request a step: the paths,
+   the goblins and the scarecrow are built; next the Bull and his secret paths, the heart, and the book.
 1. **Exit builders, the rest:** `rb.hidden_exit` (found by searching) and `rb.concealed_exit`
    (words reveal it, then you walk it). `rb.door` and `rb.command_exit` are done. One stacked PR
    each.

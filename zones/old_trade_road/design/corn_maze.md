@@ -443,13 +443,14 @@ abilities = { { name = 'Guarded', value = sm.id.monster('maze_goblin_tribesman')
   two to four times its most, 18 to 40. Monsters in this game never land criticals by themselves, so
   a `fighter` hook gives it the chance.
 - **It joins fights.** Each round there's fighting in a maze room, a 5% chance that one turns up: a
-  scarecrow in the next room walks in, or else a new one comes out of the corn. That's 19% over 4
+  scarecrow in the next room walks in, if no player is there with it, or else a new one comes out of
+  the corn, even into a room with two monsters already. That's 19% over 4
   rounds, 40% over 10. It's one roll a room, however many are fighting, and none if there's a
   scarecrow there already. Not in the heart or the lane.
 - **It wanders** by itself as well, and never lives in a camp.
 - **It attacks players and goblins,** but isn't mad about goblins as the Bull is: each round with
   goblins there it goes for one of them 25% of the time, and otherwise for a player. A goblin it's
-  hitting may hit back.
+  hitting hits back, half the time.
 - **It and the Bull ignore each other.**
 - **Neither living nor undead:** it has the game's "Non Living" ability, as golems do, and isn't
   marked undead. Spells against the undead don't work on it, nor do those that need a living target.

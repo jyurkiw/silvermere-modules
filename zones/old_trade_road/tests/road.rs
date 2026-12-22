@@ -46,6 +46,7 @@ pub const FARMSTEAD: &str = include_str!("../ruined_farmstead.lua");
 pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
 pub const FEUD: &str = include_str!("../goblin_feud.lua");
 pub const MAZE_GOBLINS: &str = include_str!("../monsters/maze_goblins.lua");
+pub const SCARECROW: &str = include_str!("../monsters/scarecrow.lua");
 pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
 pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
 pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
@@ -57,10 +58,11 @@ pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 3] = [
+const MAZE: [(&str, &str); 4] = [
     ("grow", include_str!("../maze/grow.lua")),
     ("goblins", include_str!("../maze/goblins.lua")),
     ("maze", include_str!("../maze/maze.lua")),
+    ("scarecrows", include_str!("../maze/scarecrows.lua")),
 ];
 
 pub const GATE: RoomKey = RoomKey::new(1, 47);
@@ -250,6 +252,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("olgam_bulls", BULLS),
                 ("goblin_huntsman", HUNTSMAN),
                 ("maze_goblins", MAZE_GOBLINS),
+                ("scarecrow", SCARECROW),
                 ("goblin_rustler", RUSTLER),
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
