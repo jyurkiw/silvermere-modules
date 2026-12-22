@@ -16,6 +16,7 @@ Last updated: 2026-12-17.
 | `pets` | What a pet does once it's yours | [pets.md](systems/pets/design/pets.md) |
 | `warlock_weapon_enchants` | Weapon enchant spells with scripted effects | [enchants.md](abilities/spells/warlock_weapon_enchants/design/enchants.md) |
 | `invisibility` | Changing who monsters pick | [invisibility.md](abilities/spells/invisibility/design/invisibility.md) |
+| `default_meditate` | Mana while resting | [default_meditate.md](abilities/default_meditate/design/default_meditate.md) |
 | Classes | Armsman (and its weapons), Kensei, Sohei, War Mage, Warden | `classes/*/design/` |
 | `rng_guard` | Each pack's scripts draw from a random stream of their own, so seeded runs match the stock game | [rng_guard.lua](systems/rng_guard/rng_guard.lua) |
 

@@ -1,49 +1,51 @@
--- Default Meditation (design/default_meditation.md): Adds enhanced MP regenhrs
--- to the rest command.
+-- Default Meditate (design/default_meditate.md): a caster who rests gets mana back as well
+-- as hit points.
+--
+--   * the stock game gives every caster a tick of mana every 30 seconds, resting or not:
+--     casting stat * (level + 20) * (magic level + 2) / 1650, rounded down
+--   * resting adds a smaller tick every 21 seconds: settings.rest_pct percent of that, and
+--     at least 1
+--   * classes without magic, and the Kai classes, rest as they always have
 
--- load sm if not the server for testing
+-- under a plain Lua, mock_sm stands in for the server
 local sm = sm or require('tools.mock_sm.mock_sm')
 
-local class_mageries = {
-    ["Mage"] = 3,
-    ["Priest"] = 3,
-    ["Druid"] = 3,
-    ["Warlock"] = 2,
-    ["Cleric"] = 2,
-    ["Bard"] = 2,
-    ["Missionary"] = 2,
-    ["Gypsy"] = 2,
-    ["War Mage"] = 1,
-    ["Paladin"] = 1,
-    ["Ranger"] = 1,
-}
-
-local class_casting_stats = {
-    ["Mage"] = "int",
-    ["Warlock"] = "int",
-    ["Gypsy"] = "int",
-    ["War Mage"] = "int",
-    ["Priest"] = "wil",
-    ["Cleric"] = "wil",
-    ["Missionary"] = "wil",
-    ["Paladin"] = "wil",
-    ["Bard"] = "cha",
-}
-
-local function casting_stat(p)
-    local which = class_casting_stats[p.class_name]
-    if which == 'int' then return p.int end
-    if which == 'wil' then return p.wil end
-    if which == 'cha' then return p.cha end
-    return (p.wil + p.int) // 2         -- Druid and anything unlisted
+local S = sm.settings()
+if type(S) ~= 'table' then S = { rest_pct = 50 } end  -- mock_sm has no settings
+if math.type(S.rest_pct) ~= 'integer' or S.rest_pct < 1 or S.rest_pct > 100 then
+  error('default_meditate: settings.rest_pct must be a whole number from 1 to 100', 0)
 end
 
+-- the stat each school of magic casts with, as the engine has it (class_stat in
+-- silvermere-rules/src/regen.rs)
+local casting_stat = {
+  Mage = function(p) return p.int end,
+  Priest = function(p) return p.wil end,
+  Druid = function(p) return (p.wil + p.int) // 2 end,
+  Bard = function(p) return p.cha end,
+}
+
+-- each casting class's school and magic level. A script can't read them from the class, so
+-- a new casting class needs a line here.
+local classes = {
+  Mage = { 'Mage', 3 },
+  Warlock = { 'Mage', 2 },
+  Gypsy = { 'Mage', 2 },
+  ['War Mage'] = { 'Mage', 1 },  -- the war_mage pack's
+  Priest = { 'Priest', 3 },
+  Cleric = { 'Priest', 2 },
+  Missionary = { 'Priest', 2 },
+  Paladin = { 'Priest', 1 },
+  Druid = { 'Druid', 3 },
+  Ranger = { 'Druid', 1 },
+  Bard = { 'Bard', 2 },
+}
+
 sm.on('rested', function(p)
-    sm.debug_write(p.class_name)
-    if p.maxmana <= 0 or p.mana >= p.maxmana then return end
-    local lvl = class_mageries[p.class_name]
-    if not lvl then return end          -- not a caster
-    local n = casting_stat(p) * (p.level + 20) * (lvl + 2) // 1650
-    if n <= 0 then return end
-    p:add_mana(n)                       -- clamps at maxmana
+  local class = classes[p.class_name]
+  if not class then return end
+  local school, magic_level = class[1], class[2]
+  local usual = casting_stat[school](p) * (p.level + 20) * (magic_level + 2) // 1650
+  -- add_mana stops at the player's maximum
+  p:add_mana(math.max(usual * S.rest_pct // 100, 1))
 end)

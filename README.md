@@ -40,6 +40,7 @@ Each pack's design notes are in its `design/` folder. A pack lists the packs it 
 |---|---|
 | [warlock_weapon_enchants](abilities/spells/warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
 | [invisibility](abilities/spells/invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
+| [default_meditate](abilities/default_meditate) | Resting gives casters mana as well as hit points: on top of the usual tick every 30 seconds, a smaller one every 21 seconds while they rest, half the usual tick unless `rest_pct` says otherwise. Every stock casting class and the War Mage; Kai classes rest as before. |
 
 ### Classes
 
@@ -96,6 +97,7 @@ Install a pack by its folder in this repository. Its dependencies come with it. 
 Abilities:
 
 ```bash
+silvermere scripts install jyurkiw/silvermere-modules:abilities/default_meditate
 silvermere scripts install jyurkiw/silvermere-modules:abilities/spells/invisibility
 silvermere scripts install jyurkiw/silvermere-modules:abilities/spells/warlock_weapon_enchants
 ```

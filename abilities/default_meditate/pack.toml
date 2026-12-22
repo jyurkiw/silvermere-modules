@@ -1,5 +1,11 @@
 name = "default_meditate"
 version = "0.1.0"
-description = "Mana regeneration while resting, scaled by spellcasting power"
+description = "Resting gives casters mana back as well as hit points, a share of their usual tick every 21 seconds"
 requires = ">=1"
-origin = "github.com/jyurkiw/silvermere-modules"   # optional
+origin = "github.com/jyurkiw/silvermere-modules"
+
+# design/default_meditate.md
+[settings]
+# what a rest tick (every 21 seconds) gives, as a percentage of the mana the caster gets
+# every 30 seconds anyway
+rest_pct = 50

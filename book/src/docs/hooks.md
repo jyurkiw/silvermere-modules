@@ -23,7 +23,7 @@ The "Used by" column names the packs that use each hook, so their scripts show i
 | `round_tick` | none: walk `sm.players()` | — | Event | armsman, war_mage, warden, warlock_weapon_enchants |
 | `equip_changed` | player | — | Event | armsman |
 | `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war_mage, warden |
-| `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | warden |
+| `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | default_meditate, warden |
 | `level_changed` | player, old level, new level | — | Event | pets |
 
 ## Combat
