@@ -353,6 +353,8 @@ local function store_handle(name)
     print(('sm.store(%s):delete(%s) -> %s'):format(quote(name), args_text(table.unpack(key)), tostring(had)))
     return had
   end
+  -- the rows at the server's start: a mock starts with an empty table
+  function h:at_start() return {} end
   function h:rows(...)
     local s = spec()
     local who = who_and_rest(s, ...)

@@ -265,6 +265,9 @@ sm.require('packs.old_trade_road.orc_shrine')(road)
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
+-- the corn maze, from its own tables
+sm.require('packs.old_trade_road.maze.maze').define()
+
 -- the rooms have their numbers now
 sm.require('packs.old_trade_road.bull_yard').ready()
 

@@ -8,7 +8,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local BULLS = sm.require('packs.old_trade_road.monsters.olgam_bulls')
 local build_bull_yard = sm.require('packs.old_trade_road.bull_yard').build
 
 local function build_farm_house(road)
@@ -195,36 +194,10 @@ local function build_farm_yard(road)
     })
 end
 
-local function build_cornfield_maze(road)
-    rb.grid(road, {
-        width = 20, height = 20,
-        origin = 'olgam_farmstead_cornfield_entrance', direction = rb.E,
-        entry = { x = 0, y = 0 },
-        grid_id_base = 'olgam_cornfield_maze_%d_%d',
-        grid_map_name = 'Ruined Farmstead, Corn Maze',
-        grid_addendum_list = {
-
-        },
-        grid_room_list = {
-
-        },
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 8, maxmonsters = 2, regendelay = 3 },
-        grid_spawn_list = {
-            ['10,10'] = rb.lair{ group = 'Wanderer', genmonster = BULLS.drunk_bull, maxmonsters = 1, regendelay = 2 },
-        },
-        room_blueprints = {
-            room_desc = [[A cornfied spreads out in all directions. The tall stalks of corn blot out the sun and make it difficult to navigate, turning a field
-                of grass into a veritable maze that closes in around you. The smell of fermenting and rotting corn fills your nostrils, and the steps of something
-                heavy can be heard in the distance.]],
-            verb_list = { 'turns', 'spreads out' },
-            room_exit_noun = 'yard'
-        }
-    })
-end
-
 return function(road)
     build_farm_house(road)
     build_farm_yard(road)
     build_bull_yard(road)  -- bull_yard.lua
-    build_cornfield_maze(road)
+    -- the corn maze is maze/maze.lua's, defined after the road
+    rb.link(road, 'olgam_farmstead_cornfield_entrance', rb.E, 'olgam_cornfield_maze_0_0', { one_way = true })
 end

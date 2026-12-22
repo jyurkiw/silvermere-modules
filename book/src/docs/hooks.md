@@ -39,6 +39,7 @@ A dash under "Return" means the game ignores what your function returns. "Change
 | `fighter` | attacker, defender, `a`, `d`, move | change the numbers in `a` and `d` that the blow is rolled from | Blow | armsman, war_mage, warlock_weapon_enchants |
 | `blow` | attacker, defender, `b`, move | set `b.damage` to change a hit's damage | Blow | armsman |
 | `struck` | player, monster, `b`, move | — (a player's blow landed and left the monster alive) | Action | warlock_weapon_enchants |
+| `before_attack` | player, monster, `"attack"` or `"cast"` | a monster in the room takes the attack in its place; `false` refuses it, and a string refuses it with that line | Action | — |
 | `swing` | player, monster, blow number | `false` ends the auto-combat round before this blow | Action | armsman, warden, warlock_weapon_enchants |
 | `counter` | player, monster, outcome, damage, killed | — (a counter queued with `p:counter{}` was made) | Action | armsman |
 | `round_order` | player in auto-combat, before each round | a number above 0 gives them their round before the monsters and everyone else, highest first | Action | kensei |
@@ -136,6 +137,22 @@ These aren't `sm.on` hooks: register them with [`sm.room.on`](api/rooms.md#smroo
 | `arrive` | In `before_spawn`, set this to the line the room sees, `%s` the monster's name |
 
 Only players set off the four enter and exit events for now. Monsters are counted in `tick`.
+
+
+## Exits
+
+Hooks on one exit. Register them with [`sm.exit.on`](api/rooms.md#smexitonevent-exit-fn), or as `on = { ... }` in an exit's own definition. Each is called as `fn(ctx, who)`; `who` is a player or monster, or nil when nobody did it. All are Action tier.
+
+| Hook | When | Return | Used by |
+|---|---|---|---|
+| `before_search` | a player searches that way | `false`: nothing is found; `true`: found with no roll | — |
+| `found` | a hidden exit or a trap was found | — | — |
+| `before_pass` | someone is about to go through | `false` refuses; a string refuses a player with that line; `true` lets a monster through a hidden, item, toll or spell exit | — |
+| `after_pass` | they went through | — | — |
+| `before_open` | a player tries to open it. `ctx.how` is `"open"`, `"pick"`, `"bash"` or `"key"` | `false` refuses as a failed try; a string refuses with that line | — |
+| `unlocked`, `opened`, `closed`, `locked`, `hidden` | it changed, whoever or whatever did it | — | — |
+
+`ctx` has `event`, `room` and `to` (each `{ map, room }`), `dir`, `kind` (the exit's type) and, for the lock events, `how`.
 
 ## Other packs' events
 

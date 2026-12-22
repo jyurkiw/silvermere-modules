@@ -119,6 +119,7 @@ A row is a table by column name, and its key is one or more of the columns.
 | `store:put(row)` | Adds the row, or replaces the one with the same key. A column the table doesn't have, or a value of the wrong type, is an error. **Tier:** Action |
 | `store:delete(key, ...)` | Removes it. **Returns** whether there was one. **Tier:** Action |
 | `store:rows()` | For a `for` loop: every key and row, in key order. **Tier:** any |
+| `store:at_start()` | A list of the rows as they were when the server started. The only one that works while scripts load, so a pack can make rooms from its table. **Tier:** any |
 
 A store whose rows are kept by character (`load = "character"`) takes the player first: `store:get(p, key)`, `store:put(p, row)`, `store:delete(p, key)`, `store:rows(p)`.
 
