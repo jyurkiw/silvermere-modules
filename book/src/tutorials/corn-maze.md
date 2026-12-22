@@ -12,7 +12,8 @@ This chapter shows how each of those works:
 - **scripts on exits**: a hidden path that can't be found yet, and a door that brings a boss
 - a monster your script **moves** itself
 
-Read [New rooms and a new map](old-trade-road.md) first. The files are in `zones/old_trade_road/maze/`:
+Read [New rooms and a new map](old-trade-road.md) first. If you want to make a random area of your own, start with
+[the cave](random-area.md): it's small, and its code is complete. The files are in `zones/old_trade_road/maze/`:
 
 | File | What's in it |
 |---|---|

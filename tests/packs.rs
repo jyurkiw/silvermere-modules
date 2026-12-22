@@ -20,6 +20,8 @@ mod armsman_help;
 mod armsman_weapons_definitions;
 #[path = "../book/tests/guards.rs"]
 mod book_guards;
+#[path = "../book/tests/random_area.rs"]
+mod book_random_area;
 #[path = "../book/tests/reference.rs"]
 mod book_reference;
 #[path = "../systems/commons/tests/commons.rs"]

@@ -35,5 +35,6 @@
 - [Changing who monsters pick: Invisibility](tutorials/invisibility.md)
 - [Rooms that run on hooks: the Newhaven arena](tutorials/newhaven-arena.md)
 - [New rooms and a new map: the Old Trade Road](tutorials/old-trade-road.md)
+- [A randomly generated area: a cave that's never the same](tutorials/random-area.md)
 - [Rooms that change: the corn maze](tutorials/corn-maze.md)
 - [Tracking a quest: the quest tracker](tutorials/quests.md)

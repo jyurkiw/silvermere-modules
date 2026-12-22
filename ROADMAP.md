@@ -23,7 +23,7 @@ Last updated: 2026-12-22.
 ## Next, in this repo
 
 0. **The corn maze** ([corn_maze.md](zones/old_trade_road/design/corn_maze.md)) is built, with its two chapters in the
-   book. Left: play it, and change the fights' numbers where they're wrong. They come from a simulation.
+   book, and a third on building a small random area from nothing. Left: play it, and change the fights' numbers where they're wrong. They come from a simulation.
 1. **Exit builders, the rest:** `rb.hidden_exit` (found by searching) and `rb.concealed_exit`
    (words reveal it, then you walk it). `rb.door` and `rb.command_exit` are done. One stacked PR
    each.
