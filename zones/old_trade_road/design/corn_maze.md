@@ -415,7 +415,8 @@ perhaps the southern slums. That's work of its own, and none of the maze's numbe
 
 ### The goblin warlock
 
-- **Lightning bolt,** a 10% chance each round: 16 to 32 damage, less magic resistance. That's the
+- **Lightning bolt,** a 10% chance each round: 16 to 32 damage, changed by magic resistance as the
+  stock spells are (50 changes nothing, and in the stock game anyone under 50 takes half). That's the
   mage's own bolt at about level 10. A monster's listed spell is cast at level 0, which would make
   the stock one much weaker, so the pack has its own copy under the same name.
 - **The tribesmen guard it.** Attack the warlock, or cast at it, with a tribesman in the room, and

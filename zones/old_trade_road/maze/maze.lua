@@ -13,6 +13,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local grow = sm.require('packs.old_trade_road.maze.grow')
+local goblins = sm.require('packs.old_trade_road.maze.goblins')
 local BULLS = sm.require('packs.old_trade_road.monsters.olgam_bulls')
 
 local S = sm.settings()
@@ -192,8 +193,8 @@ local function room_def(x, y)
     def.exits, order = inside_exits(r)
     def.desc = describe(dealt(FIELD, x, y), r.camp > 0 and CAMP or nil, WAYS.inside, order)
   end
-  def.mongroup, def.minlevel, def.maxlevel = rb.GROUPS.Wanderer, 4, 8
-  def.maxmonsters, def.regendelay = 2, 3
+  for k, v in pairs(goblins.spawn) do def[k] = v end
+  if r and r.camp > 0 then goblins.camp_def(def) end
   if x == 10 and y == 10 then
     -- the bull's lair
     def.room_type, def.genmonster = 'Lair', BULLS.drunk_bull
@@ -209,6 +210,7 @@ function M.define()
       local c = grow.cell(x, y)
       M.number[c] = sm.id.room(M.id(x, y), M.MAP)
       M.cell_of[M.number[c]] = c
+      if M.at[c] and M.at[c].camp > 0 then goblins.settle(M.number[c], M.at[c].camp == 2) end
     end
   end
 end
