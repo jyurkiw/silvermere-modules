@@ -63,7 +63,7 @@ local function build_farm_house(road)
         spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
         room_blueprints = {
             room_desc = [[The hallway lies in ruins: splintered floorboards, shattered lanterns, and dried blood crusted on the walls. Several doors lead to bedrooms.]],
-            verb_list = { 'continues' },
+            verb_list = { 'continues', 'continues' },
             room_exit_noun = 'hallway'
         },
     })
@@ -134,7 +134,7 @@ local function build_farm_yard(road)
             wind. Crows caw from unseen perches, their calls echoing unnaturally. Empty
             scarecrow posts stand bare and twisted, their arms reaching out in
             silent desperation.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 5, maxlevel = 8, maxmonsters = 2, regendelay = 3 },,
+        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 5, maxlevel = 8, maxmonsters = 2, regendelay = 3 },
     })
 
     rb.path(road, {
@@ -178,7 +178,7 @@ local function build_farm_yard(road)
             ['5,1'] = {
                 id = 'olgam_farmstead_barn_entrance',
                 name = 'The Ruined Barn Entrance',
-                desc = [[The barn’s interior is dark and smells of a mix of maneuer, horses, and blood. This barn once housed stalls for eight horses, and now houses nothing 
+                desc = [[The barn's interior is dark and smells of a mix of maneuer, horses, and blood. This barn once housed stalls for eight horses, and now houses nothing 
                     but rotting meat.]],
                 spawn = nil,
             }
@@ -212,8 +212,8 @@ local function build_bull_yard(road)
             ['6,4'] = rb.lair{ group = 'Wanderer', genmonster = BULLS.bull, maxmonsters = 1, regendelay = 2 },
         },
         room_blueprints = {
-            room_desc = [[A sturdy wooden fence of dark, weathered oak, its planks reinforced with iron—once a
-                symbol of the farm’s resilience. The air reeks of trampled grass and fresh blood, the latter
+            room_desc = [[A sturdy wooden fence of dark, weathered oak, its planks reinforced with iron, once a
+                symbol of the farm's resilience. The air reeks of trampled grass and fresh blood, the latter
                 pooling in earth tramled to bloody mud. Flies buzz around the remains of goblins.]],
             verb_list = { 'turns', 'spreads out' },
             room_exit_noun = 'yard'
