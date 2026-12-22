@@ -58,7 +58,9 @@ pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 4] = [
+const MAZE: [(&str, &str); 6] = [
+    ("bull", include_str!("../maze/bull.lua")),
+    ("secrets", include_str!("../maze/secrets.lua")),
     ("grow", include_str!("../maze/grow.lua")),
     ("goblins", include_str!("../maze/goblins.lua")),
     ("maze", include_str!("../maze/maze.lua")),

@@ -1,5 +1,5 @@
--- Olgam Bull: the Olgam's old bull, in the fenced field (the other one wanders around the corn
--- maze). bull_yard.lua moves him, so his type is Lair, which never wanders by itself.
+-- Olgam's two bulls: the Old Bull in the fenced field, and the Bull in the corn maze. bull_yard.lua
+-- moves the first and maze/bull.lua the second, so their type is Lair, which never wanders by itself.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -40,18 +40,19 @@ M.drunk_bull = monsters.build_monster {
         bloodshot, and the air thrums with the low growl of a beast deeply angered. The ground trembles faintly as it stumbles about,
         imppervious to pain.]],
     gender = 'it', alignment = 'chaotic evil',
-    level = 1, exp = 1500, maxhp = 275, hpregen = 30, energy = 1000,
-    ac = 35, dr = 6, magicres = 40, bsdefense = 0,
-    montype = 'Wanderer',
+    level = 1, exp = 10000, maxhp = 800, hpregen = 10, energy = 1000,
+    ac = 20, dr = 1, magicres = 40, bsdefense = 0,
+    -- one of him: maze/bull.lua makes him, moves him and brings him back about 8 hours after he dies
+    montype = 'Lair', maxalive = 1, regenhrs = 8, followpct = 0,
     attacks = {
         { name = 'gore', verb = 'gores', miss_verb = 'lunges at',
-          pct = 20, accuracy = 110, min = 4, max = 22, energy = 350,
+          pct = 30, accuracy = 120, min = 6, max = 26, energy = 350,
         },
         { name = 'charge', verb = 'tramples', miss_verb = 'charges at',
-          pct = 50, accuracy = 60, min = 40, max = 120, energy = 800,
+          pct = 40, accuracy = 130, min = 25, max = 85, energy = 800,
         },
         { name = 'kick', verb = 'kicks', miss_verb = 'kicks out at',
-          pct = 30, accuracy = 90, min = 4, max = 18, energy = 200,
+          pct = 30, accuracy = 110, min = 5, max = 20, energy = 250,
         },
     },
     arrive = '%s drunkenly stomps in from %s.',

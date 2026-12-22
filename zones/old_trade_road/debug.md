@@ -14,3 +14,5 @@ The corn maze's comings and goings, a few lines a server start:
 | `maze 3 is waiting for the next start: seed 5521, 214 rooms` | it's grown and stored |
 | `no maze from seed 5521 in 60 tries: the present one stays` | the generator gave up, which no seed tried so far has made it do |
 | `maze 3 (next) not used: some of its rows are missing` | a stored maze that can't be laid out, and why. The server went down while it was being written, or someone changed the tables by hand |
+| `the Bull is in the maze, at 7,12` | he was made there, column 7 and row 12 counted from the southwest corner |
+| `the Bull is dead, back in 471 minutes` | somebody or something killed him |
