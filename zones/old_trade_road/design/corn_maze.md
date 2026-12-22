@@ -268,6 +268,12 @@ every step makes him madder."*
    and it always includes a secret path.
 5. There he stops, and a new fight draws a new number.
 
+- **The count is kept** when the fight breaks off, until he staggers or moves house. Walking out and
+  in again doesn't win anybody more rounds.
+- **Where he stops he's dazed:** he loses his first round with a player there. It counts as one of
+  the fight's.
+- A spell that hurts him counts as a blow.
+
 **In the prototype that walk is usually 25 rooms, about 75 seconds.** One in twenty is over 45
 rooms, more than 2 minutes.
 
@@ -312,7 +318,7 @@ intended, and each gets a test so that no later change takes it away by accident
   experience, however long they fought him.
 - He's back 8 hours later in a random room of a random section.
 - The stock wait for a one-of-a-kind monster varies by up to an eighth: 7 to 9 hours. That's kept,
-  so nobody can set a clock by him.
+  so nobody can set a clock by him. The time is kept over a restart.
 - 8 hours also puts him past the Kensei's Finishing Stroke, which spares anything that takes 2
   hours or more.
 
@@ -334,6 +340,8 @@ changes is whether it can be found.
 - Searching is otherwise the stock SEARCH, with its usual chance. A found exit hides itself again
   after a while, as any hidden exit does, and can be searched for again while it's active.
 - Each side is found separately.
+- One that was found and hasn't hidden itself again when it goes inactive still shows among the exits
+  for a while, but nobody gets through.
 - Someone on the far side when it goes inactive isn't stuck. Every section has its own way out.
 - The room sees which way he goes, as it does for any monster. That's the clue where to search.
 

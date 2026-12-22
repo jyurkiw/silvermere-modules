@@ -14,7 +14,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local grow = sm.require('packs.old_trade_road.maze.grow')
 local goblins = sm.require('packs.old_trade_road.maze.goblins')
-local BULLS = sm.require('packs.old_trade_road.monsters.olgam_bulls')
+local secrets = sm.require('packs.old_trade_road.maze.secrets')
 
 local S = sm.settings()
 if type(S) ~= 'table' then S = { maze_rebuild_starts = 6 } end  -- mock_sm has no settings
@@ -175,6 +175,17 @@ local function inside_exits(r)
   return exits, order
 end
 
+-- [cell] = { [direction] = { to, secret } }: both sides of each secret path.
+local secret_ways = {}
+for _, s in ipairs(M.maze.secrets) do
+  local step = grow.STEP[s.direction]
+  local x, y = s.x + step[1], s.y + step[2]
+  local a, b = grow.cell(s.x, s.y), grow.cell(x, y)
+  secret_ways[a], secret_ways[b] = secret_ways[a] or {}, secret_ways[b] or {}
+  secret_ways[a][LONG[s.direction]] = { to = M.id(x, y), secret = s }
+  secret_ways[b][LONG[grow.BACK[s.direction]]] = { to = M.id(s.x, s.y), secret = s }
+end
+
 -- One cell's room. A cell the maze doesn't use is a room all the same, so the rooms' numbers
 -- never change: nothing leads to it, and nothing spawns in it.
 local function room_def(x, y)
@@ -195,10 +206,9 @@ local function room_def(x, y)
   end
   for k, v in pairs(goblins.spawn) do def[k] = v end
   if r and r.camp > 0 then goblins.camp_def(def) end
-  if x == 10 and y == 10 then
-    -- the bull's lair
-    def.room_type, def.genmonster = 'Lair', BULLS.drunk_bull
-    def.minlevel, def.maxlevel, def.maxmonsters, def.regendelay = nil, nil, 1, 2
+  for dir, way in pairs(secret_ways[grow.cell(x, y)] or {}) do
+    -- the description says nothing of them
+    def.exits[dir] = { to = way.to, type = 'hidden', search = true, on = secrets.hooks(way.secret) }
   end
   return def
 end
@@ -275,6 +285,17 @@ local function begin_growing()
   log('growing the next maze from seed %d', seed)
 end
 
+-- What stood in the old maze where the new one has only corn. The Bull is his own file's concern.
+local function clear_the_corn()
+  for cell, room in pairs(M.number) do
+    local x, y = cell % grow.SIZE, cell // grow.SIZE
+    local lane = x == 0 or y == 0 or x == grow.SIZE - 1 or y == grow.SIZE - 1
+    if not M.at[cell] and not lane then
+      for _, m in ipairs(sm.room.monsters(M.MAP, room)) do m:despawn('the maze has grown over it') end
+    end
+  end
+end
+
 -- Once a start, and again after a script reload, when it finds its work done.
 local function begin_run()
   for _, line in ipairs(trouble) do log('%s', line) end
@@ -292,6 +313,7 @@ local function begin_run()
     mine.state = 'now'
     mazes:put(mine)
   end
+  if came == 'next' then clear_the_corn() end
   M.maze.grown_at = mazes:get(M.maze.id).grown_at
   -- what was there at the start and isn't this maze has had its day; one grown since stays
   local keep, old = { [M.maze.id] = true }, {}
@@ -351,7 +373,7 @@ local function show(p, maze)
   end
   for _, line in ipairs(grow.draw(maze, marks, active)) do p:tell(line) end
   p:tell('+ lane  E way in  # main path  . false branch  o centre  H heart')
-  p:tell('C camp  W camp with a warlock  ~ secret path  = active secret path')
+  p:tell('C camp  W camp with a warlock  ~ secret path  = active secret path  B the Bull')
   p:tell(('Maze %d, seed %d, grown %d days ago: %d rooms, %d secret paths, the heart is %s.'):format(
     maze.id, maze.seed, (sm.now() - maze.grown_at) // 86400, #maze.rooms, #maze.secrets, maze.heart))
 end

@@ -1,7 +1,6 @@
 //! The corn maze (old_trade_road/maze): how it's grown, laid out from the pack's tables, and
 //! grown again; `sys otr`; and characters who logged off inside.
 
-use crate::casting::lines;
 use crate::old_trade_road::{GATE, NORTH, at, known, named, world, world_after};
 use crate::old_trade_road_bull_yard::{
     clear, end_round, hp, monsters, name_of, place, player, put, round,
@@ -28,6 +27,36 @@ use silvermere_types::ids::{AccountId, ActiveMonsterId, RoomKey};
 use silvermere_types::records::KnownMonster;
 
 pub const SIZE: i32 = 20;
+
+/// What a player has read since the last time, a line each, without colours or prompts.
+fn lines(w: &mut World, id: SessionId) -> Vec<String> {
+    let palette = silvermere_engine::tell::palette_of(w, id);
+    let out = &mut w.session_mut(id).unwrap().output;
+    let raw = String::from_utf8_lossy(&out.render(palette, b"")).into_owned();
+    out.clear();
+    let mut parts = raw.split('\u{1b}');
+    let mut text = parts.next().unwrap_or("").to_owned();
+    for part in parts {
+        // an escape ends at its first letter
+        text.push_str(
+            part.trim_start_matches(|c: char| !c.is_ascii_alphabetic())
+                .get(1..)
+                .unwrap_or(""),
+        );
+    }
+    // the game writes a direction as "n", a backspace and "north"
+    let text = text.chars().fold(String::new(), |mut out, c| {
+        match c {
+            '\u{8}' => drop(out.pop()),
+            c => out.push(c),
+        }
+        out
+    });
+    text.split("\r\n")
+        .map(|l| l.trim().to_owned())
+        .filter(|l| !l.is_empty())
+        .collect()
+}
 const SECTIONS: [&str; 4] = ["SW", "SE", "NW", "NE"];
 const NAME: &str = "The Cornfield Maze";
 
@@ -177,6 +206,8 @@ fn sysop(w: &mut World) -> SessionId {
 /// Types a line and gives what's read back.
 pub fn say(w: &mut World, id: SessionId, line: &str) -> String {
     lines(w, id);
+    // SEARCH and others make her wait
+    crate::casting::plr(w, id).delay = 0;
     execute_input(w, id, line, false);
     lines(w, id).join("\n")
 }
@@ -603,9 +634,9 @@ pub fn plain_room(w: &World, nth: usize) -> RoomKey {
 /// One of the maze's monsters made in a room, whatever the room's own rules.
 pub fn put_monster(w: &mut World, key: RoomKey, name: &str) -> ActiveMonsterId {
     let number = kind(w, name).number;
-    let n = (700..)
-        .find(|&n| w.active_monsters.peek(ActiveMonsterId(n.into())).is_none())
-        .unwrap();
+    // never a number again: a dead one's goes back to the game, which may give it to another
+    thread_local!(static NEXT: std::cell::Cell<u16> = const { std::cell::Cell::new(700) });
+    let n = NEXT.replace(NEXT.get() + 1);
     let m = combat_flow::spawn(w, number, combat_flow::ARENA, n);
     place(w, m, key);
     m
@@ -1045,4 +1076,504 @@ fn it_goes_for_a_goblin_a_quarter_of_the_rounds_and_nobody_is_paid() {
     assert!(!monsters(&w, here).contains(&s), "the goblin did for it");
     assert_eq!(w.session(id).unwrap().player().unwrap().exp, exp);
     lua::stop();
+}
+
+// ---- the Bull ----
+
+/// A medium tick three seconds after the last.
+fn later(w: &mut World) {
+    w.wall += 3;
+    tick(w);
+}
+
+/// The Bull and the room he's in.
+fn bull(w: &World) -> (ActiveMonsterId, RoomKey) {
+    find_bull(w).expect("the Bull is in the maze")
+}
+
+fn find_bull(w: &World) -> Option<(ActiveMonsterId, RoomKey)> {
+    let mut found = Vec::new();
+    for x in 0..SIZE {
+        for y in 0..SIZE {
+            for m in monsters(w, cell(x, y)) {
+                if name_of(w, m) == "Bull" {
+                    found.push((m, cell(x, y)));
+                }
+            }
+        }
+    }
+    assert!(found.len() <= 1, "there's one of him");
+    found.pop()
+}
+
+/// The section of each room of the maze, but the heart's.
+fn sections(w: &World) -> BTreeMap<RoomKey, String> {
+    let (_, rooms) = maze_in(w, "now").unwrap();
+    rooms
+        .iter()
+        .filter(|r| r["kind"] != "heart")
+        .map(|r| (cell(int(r, "x"), int(r, "y")), r["section"].clone()))
+        .collect()
+}
+
+fn neighbours(a: &str, b: &str) -> bool {
+    a != b
+        && !matches!(
+            (a, b),
+            ("NW", "SE") | ("SE", "NW") | ("NE", "SW") | ("SW", "NE")
+        )
+}
+
+/// A maze with the Bull in it, and Ayla standing beside him.
+fn bullring() -> (World, SessionId, ActiveMonsterId) {
+    let mut w = maze();
+    later(&mut w);
+    let (m, key) = bull(&w);
+    let id = player(&mut w, "Ayla", key);
+    // a camp he happens to stand in
+    clear(&mut w, key);
+    (w, id, m)
+}
+
+/// Rounds of him and her until he staggers off, she and he both kept alive. How many it took.
+fn fight(w: &mut World, id: SessionId, m: ActiveMonsterId) -> u32 {
+    lines(w, id);
+    for n in 1..100 {
+        session_hp(w, id, 20_000);
+        round(w, &[m]);
+        clear(w, at(w, id));
+        for s in scarecrows(w, at(w, id)) {
+            remove(w, at(w, id), s);
+        }
+        if lines(w, id)
+            .join(" ")
+            .contains("staggers off through the corn")
+        {
+            return n;
+        }
+    }
+    panic!("he never staggered off");
+}
+
+#[test]
+fn he_wanders_one_section_and_never_the_heart_or_the_lane() {
+    let mut w = maze();
+    later(&mut w);
+    let sections = sections(&w);
+    let (m, start) = bull(&w);
+    let (mut last, mut steps) = (start, 0);
+    let mut seen = BTreeSet::new();
+    // under five minutes, so he doesn't move house
+    for _ in 0..95 {
+        later(&mut w);
+        let (again, now) = bull(&w);
+        assert_eq!(again, m);
+        assert_eq!(sections.get(&now), sections.get(&start), "his own section");
+        steps += u32::from(now != last);
+        seen.insert(now);
+        last = now;
+    }
+    assert!((30..=65).contains(&steps), "{steps} steps in 95 ticks");
+    assert!(seen.len() > 3);
+    lua::stop();
+}
+
+#[test]
+fn every_five_to_ten_minutes_he_moves_to_a_section_beside_his() {
+    let mut w = maze();
+    later(&mut w);
+    let sections = sections(&w);
+    let mut here = sections[&bull(&w).1].clone();
+    let mut since = w.wall;
+    let mut moves = 0;
+    let mut visited = BTreeSet::new();
+    // three hours
+    for _ in 0..3_600 {
+        later(&mut w);
+        let (_, key) = bull(&w);
+        let now = sections.get(&key).expect("never the heart or the lane");
+        if *now != here {
+            assert!(neighbours(now, &here), "{here} to {now}");
+            assert!(w.wall - since >= 5 * 60 - 200, "{} seconds", w.wall - since);
+            since = w.wall;
+            here = now.clone();
+            visited.insert(here.clone());
+            moves += 1;
+        }
+    }
+    // each stay is 5 to 10 minutes and then the walk
+    assert!((14..=36).contains(&moves), "{moves} moves in three hours");
+    assert_eq!(visited.len(), 4);
+    lua::stop();
+}
+
+/// Whether he's staggering off, as a sysop is told.
+fn staggering(w: &mut World, ops: SessionId) -> bool {
+    let map = say(w, ops, "sys otr corn-maze");
+    assert!(map.contains("B the Bull is at"), "{map}");
+    map.contains(", staggering to ")
+}
+
+/// Ticks until he's where he was going, with nobody near him. How many.
+fn let_him_go(w: &mut World, id: SessionId, ops: SessionId) -> u32 {
+    put(w, id, GATE);
+    let mut ticks = 0;
+    while staggering(w, ops) {
+        later(w);
+        ticks += 1;
+        assert!(ticks < 200, "he never arrives");
+    }
+    ticks
+}
+
+#[test]
+fn he_stands_five_to_nine_rounds_and_staggers_to_a_section_beside_his() {
+    let (mut w, id, m) = bullring();
+    let ops = sysop(&mut w);
+    let sections = sections(&w);
+    let mut took = BTreeMap::new();
+    let mut walks = Vec::new();
+    for _ in 0..80 {
+        let from = bull(&w).1;
+        put(&mut w, id, from);
+        clear(&mut w, from);
+        *took.entry(fight(&mut w, id, m)).or_insert(0) += 1;
+        assert_eq!(bull(&w).1, from, "he stands while he fights");
+        walks.push(let_him_go(&mut w, id, ops));
+        let to = bull(&w).1;
+        assert!(neighbours(&sections[&to], &sections[&from]));
+        let map = say(&mut w, ops, "sys otr corn-maze");
+        assert!(map.contains("is active for"), "his way opens one: {map}");
+    }
+    assert_eq!(
+        took.keys().copied().collect::<Vec<_>>(),
+        [5, 6, 7, 8, 9],
+        "{took:?}"
+    );
+    walks.sort_unstable();
+    eprintln!("walks: {} in the middle, {} at most", walks[40], walks[79]);
+    lua::stop();
+}
+
+#[test]
+fn staggering_he_hits_nobody_and_nothing_stops_him() {
+    let (mut w, id, m) = bullring();
+    let ops = sysop(&mut w);
+    fight(&mut w, id, m);
+    let mut last = bull(&w).1;
+    while staggering(&mut w, ops) {
+        later(&mut w);
+        let key = bull(&w).1;
+        assert_ne!(key, last, "a step every tick, hit or not");
+        last = key;
+        if !staggering(&mut w, ops) {
+            break;
+        }
+        // she's there before him with a goblin, who does hit him
+        put(&mut w, id, key);
+        clear(&mut w, key);
+        let g = put_monster(&mut w, key, "goblin rustler");
+        let whole = w.active_monsters.peek(g).unwrap().hp;
+        for _ in 0..3 {
+            heal_all(&mut w, &[m]);
+            session_hp(&mut w, id, 20_000);
+            lines(&mut w, id);
+            round(&mut w, &[m, g]);
+            assert_eq!(target_of(&w, m), None);
+            let said = lines(&mut w, id).join(" ");
+            assert!(
+                !said.contains("Bull gores") && !said.contains("Bull tramples"),
+                "{said}"
+            );
+        }
+        assert_eq!(w.active_monsters.peek(g).unwrap().hp, whole);
+        clear(&mut w, key);
+    }
+    lua::stop();
+}
+
+#[test]
+fn walking_out_and_in_again_doesnt_start_his_count_over() {
+    let (mut w, id, m) = bullring();
+    let from = bull(&w).1;
+    let mut rounds = 0;
+    'fight: loop {
+        // two rounds, and out for longer than he stands waiting
+        for _ in 0..2 {
+            session_hp(&mut w, id, 20_000);
+            lines(&mut w, id);
+            round(&mut w, &[m]);
+            clear(&mut w, from);
+            rounds += 1;
+            assert!(rounds <= 9, "nine at most, in and out or not");
+            if lines(&mut w, id).join(" ").contains("staggers off") {
+                break 'fight;
+            }
+        }
+        put(&mut w, id, GATE);
+        for _ in 0..4 {
+            round(&mut w, &[m]);
+        }
+        let key = bull(&w).1;
+        put(&mut w, id, key);
+    }
+    assert!(rounds >= 5);
+    lua::stop();
+}
+
+#[test]
+fn the_rounds_he_stands_are_the_packs_setting() {
+    let (mut w, ..) = bullring();
+    lua::stop();
+    let setup = w.script_setup.take().unwrap();
+    let mut setup = std::sync::Arc::try_unwrap(setup).unwrap_or_else(|s| (*s).clone());
+    for (file, text) in &mut setup.sources {
+        if file == "packs/old_trade_road/pack.toml" {
+            *text = text
+                .replace("bull_rounds_min = 5", "bull_rounds_min = 2")
+                .replace("bull_rounds_max = 9", "bull_rounds_max = 2");
+        }
+    }
+    w.script_setup = Some(std::sync::Arc::new(setup));
+    lua::start(&mut w).expect("loads with other settings");
+    later(&mut w);
+    let (m, key) = bull(&w);
+    let id = w.session_ids().into_iter().next().unwrap();
+    put(&mut w, id, key);
+    clear(&mut w, key);
+    assert_eq!(fight(&mut w, id, m), 2);
+    lua::stop();
+}
+
+// Tricks worth knowing (design/corn_maze.md, section 7): lead goblins to him.
+#[test]
+fn he_goes_for_goblins_first_and_they_wear_him_down() {
+    let (mut w, id, m) = bullring();
+    let key = bull(&w).1;
+    let g = put_monster(&mut w, key, "goblin huntsman");
+    end_round(&mut w);
+    for _ in 0..4 {
+        heal_all(&mut w, &[g]);
+        session_hp(&mut w, id, 20_000);
+        assert_eq!(target_of(&w, m), Some(g));
+        round(&mut w, &[m]);
+        let said = lines(&mut w, id).join(" ");
+        assert!(
+            !said.contains("Bull gores you") && !said.contains("Bull tramples you"),
+            "{said}"
+        );
+    }
+    lua::stop();
+}
+
+#[test]
+fn a_goblin_that_kills_him_costs_everyone_his_experience_and_he_is_back_in_eight_hours() {
+    let (mut w, id, m) = bullring();
+    let key = bull(&w).1;
+    let g = put_monster(&mut w, key, "goblin rustler");
+    say(&mut w, id, "attack bull");
+    let exp = w.session(id).unwrap().player().unwrap().exp;
+    let died = w.wall;
+    for _ in 0..500 {
+        heal_all(&mut w, &[g]);
+        session_hp(&mut w, id, 20_000);
+        let Some(a) = w.active_monsters.peek_mut(m) else {
+            break;
+        };
+        a.hp = 1;
+        round(&mut w, &[g]);
+    }
+    assert!(find_bull(&w).is_none(), "the goblin did for him");
+    assert_eq!(w.session(id).unwrap().player().unwrap().exp, exp);
+    // not a minute before seven hours, a restart or not
+    let mut back = None;
+    for minute in 1..=9 * 60 + 5 {
+        w.wall = died + minute * 60;
+        tick(&mut w);
+        if minute == 200 {
+            lua::stop();
+            lua::start(&mut w).expect("the scripts load again");
+        }
+        if find_bull(&w).is_some() {
+            back = Some(minute);
+            break;
+        }
+    }
+    let back = back.expect("back by nine hours");
+    assert!((7 * 60..=9 * 60 + 1).contains(&back), "{back} minutes");
+    lua::stop();
+}
+
+#[test]
+fn a_restart_finds_him_where_he_was_and_a_new_maze_puts_him_on_a_path() {
+    let mut w = maze();
+    later(&mut w);
+    let (m, key) = bull(&w);
+    // the scripts again: he's known
+    lua::stop();
+    lua::start(&mut w).expect("the scripts load again");
+    tick(&mut w);
+    assert_eq!(bull(&w).0, m);
+    // and in what's now a wall of corn he's taken out, and there's one on a path again
+    let wall = (1..SIZE - 1)
+        .flat_map(|x| (1..SIZE - 1).map(move |y| cell(x, y)))
+        .find(|&k| w.room(k).unwrap().maxmonsters == 0)
+        .unwrap();
+    let now = bull(&w).1;
+    place(&mut w, m, wall);
+    assert_ne!(now, wall);
+    lua::stop();
+    lua::start(&mut w).expect("the scripts load again");
+    tick(&mut w);
+    later(&mut w);
+    assert!(sections(&w).contains_key(&bull(&w).1));
+    assert!(monsters(&w, wall).is_empty());
+    let _ = key;
+    lua::stop();
+}
+
+// ---- the secret paths ----
+
+/// Both sides of each secret path: the room, and the direction as SEARCH takes it.
+fn secret_sides(w: &World) -> Vec<[(RoomKey, &'static str); 2]> {
+    rows(w, "maze_secrets")
+        .iter()
+        .map(|r| {
+            let (x, y) = xy(r);
+            if r["direction"] == "n" {
+                [(cell(x, y), "north"), (cell(x, y + 1), "south")]
+            } else {
+                [(cell(x, y), "east"), (cell(x + 1, y), "west")]
+            }
+        })
+        .collect()
+}
+
+#[test]
+fn nobody_finds_a_path_the_bull_hasnt_opened() {
+    let mut w = maze();
+    let id = player(&mut w, "Ayla", GATE);
+    let (key, dir) = secret_sides(&w)[0][0];
+    put(&mut w, id, key);
+    clear(&mut w, key);
+    // what a wall of corn tells her
+    let wall = ["north", "south", "east", "west"]
+        .into_iter()
+        .find(|d| {
+            let r = w.room(key).unwrap();
+            let i = ["north", "south", "east", "west"]
+                .iter()
+                .position(|x| x == d)
+                .unwrap();
+            r.exits[i].target.0 == 0
+        })
+        .expect("a room with a wall");
+    let nothing = say(&mut w, id, &format!("search {wall}"));
+    let no_way = say(&mut w, id, wall);
+    assert!(
+        !nothing.is_empty() && !no_way.is_empty(),
+        "{nothing:?} {no_way:?} {wall}"
+    );
+    for _ in 0..1_000 {
+        assert_eq!(
+            say(&mut w, id, &format!("search {dir}")),
+            nothing.replace(wall, dir)
+        );
+    }
+    assert_eq!(say(&mut w, id, dir), no_way);
+    assert_eq!(at(&w, id), key);
+    let look = say(&mut w, id, "look");
+    assert!(!look.contains("secret"), "{look}");
+    lua::stop();
+}
+
+#[test]
+fn a_path_he_took_can_be_found_for_half_an_hour_on_each_side() {
+    let (mut w, id, m) = bullring();
+    let ops = sysop(&mut w);
+    let sides = secret_sides(&w);
+    fight(&mut w, id, m);
+    // the one he goes through: from one of its rooms to the other in one tick
+    let mut taken = None;
+    let mut last = bull(&w).1;
+    put(&mut w, id, GATE);
+    while staggering(&mut w, ops) {
+        later(&mut w);
+        let key = bull(&w).1;
+        if let Some(s) = sides
+            .iter()
+            .find(|s| [(s[0].0, s[1].0), (s[1].0, s[0].0)].contains(&(last, key)))
+        {
+            taken = Some((*s, w.wall));
+        }
+        last = key;
+    }
+    let ([(a, there), (b, back)], opened) = taken.expect("a secret path is on his way");
+    assert!(say(&mut w, ops, "sys otr corn-maze").contains("is active for"));
+    // out of the Bull's way
+    w.wall = opened + 60;
+    put(&mut w, id, a);
+    clear(&mut w, a);
+    let mut searches = 0;
+    while !move_there(&mut w, id, there, b) {
+        clear(&mut w, a);
+        say(&mut w, id, &format!("search {there}"));
+        searches += 1;
+        assert!(
+            searches < 500,
+            "{there} {back} {:?}",
+            [
+                say(&mut w, id, "look"),
+                say(&mut w, id, &format!("search {there}")),
+                say(&mut w, id, there)
+            ]
+        );
+    }
+    // the other side is still hidden from her
+    assert!(!move_there(&mut w, id, back, a));
+    let mut searches = 0;
+    while !move_there(&mut w, id, back, a) {
+        clear(&mut w, b);
+        say(&mut w, id, &format!("search {back}"));
+        searches += 1;
+        assert!(
+            searches < 500,
+            "{there} {back} {:?}",
+            [
+                say(&mut w, id, "look"),
+                say(&mut w, id, &format!("search {there}")),
+                say(&mut w, id, there)
+            ]
+        );
+    }
+    // no goblin goes through, found or not
+    let g = put_monster(&mut w, a, "goblin rustler");
+    let dir = match there {
+        "north" => silvermere_types::enums::Direction::North,
+        _ => silvermere_types::enums::Direction::East,
+    };
+    for _ in 0..20 {
+        silvermere_engine::monsters::move_monster::move_monster(&mut w, g, dir, None, false);
+        rooms::run_queued(&mut w);
+        assert!(monsters(&w, a).contains(&g));
+    }
+    remove(&mut w, a, g);
+    // and half an hour after he used it, it's gone, though it was found
+    w.wall = opened + 30 * 60 - 1;
+    assert!(move_there(&mut w, id, there, b));
+    assert!(move_there(&mut w, id, back, a));
+    w.wall = opened + 30 * 60;
+    assert!(!move_there(&mut w, id, there, b));
+    lua::stop();
+}
+
+/// Walks a way, and whether that took her to `to`.
+fn move_there(w: &mut World, id: SessionId, dir: &str, to: RoomKey) -> bool {
+    let n = ["north", "south", "east", "west"]
+        .iter()
+        .position(|d| *d == dir)
+        .unwrap();
+    move_user(w, id, n as i16, 0);
+    rooms::run_queued(w);
+    at(w, id) == to
 }

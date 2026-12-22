@@ -5,11 +5,12 @@
 --     map = MAP, goblins = { TRIBESMAN, HUNTSMAN },   -- the kinds that hunt the bull, and he them
 --     exp = false }                                   -- their kills of each other pay nobody
 --   feud.bull = function() return handle or nil end    -- where he is, when there's a bull
+--   feud.meek = function() return bool end             -- he's hitting nobody just now
 --
 --   feud.camp(room, roster)    -- a camp in room `room`. roster(n, here) lists n kinds to spawn,
 --                              -- with the goblins in `here` still standing in it
 --   feud.camp_hooks()          -- the room hooks a camp's room needs, for its `on`
---   feud.take_sides(b, meek)   -- once a round in the bull's room; meek: he hits nobody
+--   feud.take_sides(b)         -- once a round in the bull's room
 --   feud.bull_enters(b)        -- he has walked into a room
 --
 -- A player walking into a camp finds 2 to 4 goblins, unless the bull is there: then each has only
@@ -27,7 +28,7 @@ M.CAMP_WAIT = 3              -- minutes before a camp fills again
 local SCARED_TICKS = M.CAMP_WAIT * 60 // 3  -- the same wait, in medium ticks
 
 function M.new(t)
-  local F = { map = t.map, bull = function() return nil end }
+  local F = { map = t.map, bull = function() return nil end, meek = function() return false end }
   local kinds = {}
   for _, n in ipairs(t.goblins) do kinds[n] = true end
   local at_war = { wild = true, exp = t.exp }
@@ -44,8 +45,8 @@ function M.new(t)
 
   -- Who fights whom next round, in the bull's room: he takes a goblin, the same one until it's
   -- dead, and only without one a player. Each goblin takes him or one of the players, evenly.
-  function F.take_sides(b, meek)
-    local foes = F.goblins(b.room)
+  function F.take_sides(b)
+    local foes, meek = F.goblins(b.room), F.meek()
     local target = b:target()
     if target and (meek or #foes == 0) then b:stop() end
     if #foes == 0 then return end
@@ -81,13 +82,13 @@ function M.new(t)
     end
   end
 
-  -- The bull has walked into a room. `meek`: he's only passing through.
-  function F.bull_enters(b, meek)
+  -- The bull has walked into a room.
+  function F.bull_enters(b)
     local room = b.room
-    if camps[room] and not meek and #sm.room.players(F.map, room) > 0 then
+    if camps[room] and not F.meek() and #sm.room.players(F.map, room) > 0 then
       turn_out(room, math.random(M.MIN, M.MAX) - #F.goblins(room), 100, true)
     end
-    F.take_sides(b, meek)
+    F.take_sides(b)
   end
 
   function F.camp(room, roster) camps[room] = { roster = roster, wait = 0 } end
