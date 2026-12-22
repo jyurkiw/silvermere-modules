@@ -62,7 +62,7 @@ A library pack has no game of its own: other packs `sm.require` its files and li
 
 A helper more than one pack could use goes in commons, not in the pack that first needs it, and that pack depends on commons. That keeps the server small, since a new behaviour is Lua over the hooks the engine already has.
 
-**Build modules with commons' builders, not longhand.** A run of rooms goes through `commons.rooms`, a monster through `commons.monsters`. Where no builder fits, add one to commons rather than writing every definition out in the pack. The builders' full fields are in the [commons README](https://github.com/jyurkiw/silvermere-modules/tree/main/systems/commons).
+**Build modules with commons' builders, not longhand.** A run of rooms goes through `commons.rooms`, a monster through `commons.monsters`. Where no builder fits, add one to commons rather than writing every definition out in the pack. The [function reference](api/commons.md) has an entry for each helper, and [every field of the builders](api/commons-builders.md).
 
 ```toml
 depends = [
@@ -133,4 +133,4 @@ Scripts are off until `scripts.enabled = true` in `silvermere.toml`. Check a ser
 silvermere scripts check --dir scripts
 ```
 
-More: silvermere-lua's [Packs](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md#packs) and [Installing packs](https://github.com/jyurkiw/silvermere-lua/blob/scripts/cast-rolled/docs/scripting.md#installing-packs).
+More: silvermere-lua's [Packs](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#packs) and [Installing packs](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#installing-packs).

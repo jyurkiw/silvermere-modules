@@ -19,6 +19,8 @@ local commons = sm.require('packs.commons.commons').at_least(1)
 local rooms, monsters = commons.rooms, commons.monsters
 ```
 
+<!-- The book's builders page includes everything from here to the end marker: links out of it are full URLs. -->
+<!-- ANCHOR: builders -->
 ## Your pack's name: `pack`
 
 The builders take `pack`, your pack's name, and it's required. The server names a record after
@@ -32,7 +34,7 @@ under commons by mistake.
 
 ## Checking a file without a server
 
-Under a plain Lua, [mock_sm](../../tools/mock_sm/README.md) stands in for `sm`, and its
+Under a plain Lua, [mock_sm](https://github.com/jyurkiw/silvermere-modules/blob/main/tools/mock_sm/README.md) stands in for `sm`, and its
 `sm.require` finds commons in this repository. Each builder's definitions are printed:
 
 ```lua
@@ -504,7 +506,7 @@ hole and the Newhaven arena do. Each combat round while players are in it, it sp
   its own, and `maxmonsters = max`, so there's room for the list's monsters. It stays a
   Normal room, not a stock Lair.
 - **The handler:** `define` registers the room's tick hook through
-  [`commons.spawns.room`](../../book/src/docs/packs.md#library-packs-and-commons), with the
+  [`commons.spawns.room`](https://github.com/jyurkiw/silvermere-modules/blob/main/book/src/docs/packs.md#library-packs-and-commons), with the
   room's number, so you never write the `sm.room.on` loop yourself.
 - **It goes through the game's generator,** so the room's `maxmonsters`, its area limit and
   each monster's alive limit still hold.
@@ -523,7 +525,7 @@ rooms.side_room(g, 'trade_road_33', rooms.NW, {
 ```
 
 To check what it spawns without a server, run the pack's file with mock_sm's
-[`run.lua`](../../tools/mock_sm/README.md#playing-combat-rounds), which plays a few rounds
+[`run.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/tools/mock_sm/README.md#playing-combat-rounds), which plays a few rounds
 and prints each spawn.
 
 > **Later: a room's own spawn line.** A spawning monster announces itself with its kind's
@@ -768,7 +770,7 @@ monsters.build_monster {
 }
 ```
 
-The book's [monster tutorial](../../book/src/tutorials/monsters.md#13-the-same-thief-with-commons)
+The book's [monster tutorial](https://github.com/jyurkiw/silvermere-modules/blob/main/book/src/tutorials/monsters.md#13-the-same-thief-with-commons)
 builds its orc thief both ways.
 
 ### `monsters.attack_texts(verb, miss_verb)`
@@ -798,3 +800,4 @@ The text of a name list, a line each:
 The lines go in that order, with `N:` last. The game walks the list and stops at each line
 with a 1-in-10 chance, so the last line is the likeliest: with `keep = true`, most spawns keep
 their own name.
+<!-- ANCHOR_END: builders -->

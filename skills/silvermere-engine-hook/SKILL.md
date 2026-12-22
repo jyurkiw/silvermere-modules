@@ -49,7 +49,9 @@ for blow numbers, `swing` to end a round, `sm.room.on` for rooms, `can_use` for 
    others) to move the lock.
 2. Use the hook in the pack, with tests (`silvermere-pack-testing`).
 3. The README row says "Needs silvermere-lua's PR #N". Add the hook to
-   `book/src/docs/hooks.md` with the pack under "Used by".
+   `book/src/docs/hooks.md` with the pack under "Used by". A new `sm` function or a `p:`/`m:`
+   method gets an entry in `book/src/docs/api/` (`book/tests/reference.rs` fails on a missing
+   `sm` or commons function).
 4. **Merge order:** the silvermere-lua PR first. Then switch the pin back to `main`, update the
    lock, and merge the pack's PR.
 

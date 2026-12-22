@@ -1,0 +1,168 @@
+# commons: combat, walks, spawns, powers
+
+`commons` is the pack of shared helpers. Put it in your `depends`, and require it once at the top of the file:
+
+```toml
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+]
+```
+
+```lua
+local commons = sm.require('packs.commons.commons').at_least(2)
+```
+
+It does nothing by itself: a helper acts only when a pack calls it. Its room and monster builders have [a page of their own](commons-builders.md).
+
+### `commons.at_least(version)`
+
+Returns commons, or stops your pack loading with a clear error when the server's commons is older than `version`. `commons.VERSION` is the number it checks. It goes up only when a helper changes in a way that breaks its callers.
+
+## `commons.combat`
+
+Lucky criticals and sure blows. The two registering functions are called at load.
+
+### `combat.lucky_crits(fn)`
+
+Rolls a critical's damage more than once and keeps the best.
+
+- **`fn(attacker, defender, r)`** returns how many times to roll, 1 to 5, or `nil` to leave the blow alone. `r.move` is the blow's kind, and `r.extra` is `true` for a script's extra blow.
+- **It's asked for every critical in the game,** monsters' too, so check who is striking.
+- **When several packs answer,** the highest counts.
+
+```lua
+commons.combat.lucky_crits(function(attacker, defender, r)
+  if attacker.class_name == 'Armsman' and r.move == 'attack' then return 2 end
+end)
+```
+
+### `combat.sure_blows(fn)`
+
+Gives a blow a flat chance to land, whatever the armour, and no dodge.
+
+- **`fn(attacker, defender, r)`** returns the chance, 0 to 100, or `nil` to leave the blow alone. The highest answer counts.
+
+### `combat.extra_blow(p, opts)`
+
+[`p:extra_blow`](players.md#pextra_blow--) with two more fields, for this blow only. It returns the same.
+
+| Field | What it is |
+|---|---|
+| `hit_chance` | 0 to 100: a sure blow at this chance. |
+| `crit_rolls` | 1 to 5: how many times a critical's damage is rolled. |
+
+Your pack must call `combat.use()` at load (or register an answer), or these fields are an error.
+
+```lua
+commons.combat.use()
+
+sm.command{ word = 'lunge', run = function(p)
+  local m = p.target and sm.monster(p.target)
+  if not m then p:tell('You are not fighting anyone.') return end
+  local r = commons.combat.extra_blow(p, { target = m, hit_chance = 95, dealt_pct = 50 })
+  if r.killed then p:tell('Your lunge finishes it!') end
+end }
+```
+
+`p.target` is the monster's id, not a handle, so `sm.monster` turns it into one. The lunge lands 95 times in 100 and does half damage.
+
+### `combat.use()`
+
+Puts the hooks `extra_blow` needs in place. Call it at load. **Returns** `commons.combat`.
+
+## `commons.walk`
+
+Walks that work from any hook. The engine's own [`m:walk`](monsters.md#mwalkdirection-opts) and [`p:walk`](players.md#pwalkdirection) can't run inside a blow, so these wait until the blow is over.
+
+### `walk.monster(m, dir, opts)`
+
+| Argument | What it is |
+|---|---|
+| `dir` | A direction, a list tried in order, or `'random'`: every exit of its room, in a random order. |
+| `opts.forced`, `opts.quiet`, `opts.followers` | As [`m:walk`](monsters.md#mwalkdirection-opts)'s. |
+| `opts.on_done` | `function(ok, why)`, called once the walk is made: `true` and the way it went, or `false` and why not. |
+
+- **Returns** what `on_done` gets. In a blow's hook it returns `nil`, as the walk hasn't happened yet, so use `on_done` there.
+- **Tier:** any, but in a Blow hook the walk itself comes after the blow.
+
+```lua
+-- a critical hit throws the monster out of the room
+sm.on('blow', function(attacker, defender, b, move)
+  if attacker.class_name ~= 'Kensei' or not b.critical then return end
+  commons.walk.monster(defender, 'random', { forced = true, quiet = true,
+    on_done = function(ok, way)
+      if ok then attacker:tell('You hurl it ' .. way .. '!') end
+    end })
+end)
+```
+
+`quiet` leaves out "the orc leaves to the north", so the pack's own line is the only one. `on_done` tells the player only when it really went.
+
+### `walk.player(p, dir, opts)`
+
+The same for a player: one direction, and only `on_done` in `opts`.
+
+### `walk.way_back(from, to)`
+
+The direction that leads out of room `to` back to room `from`, each `{ map = n, room = n }`, or `nil`: not every exit goes both ways. **Tier:** any.
+
+### `walk.shuffled_exits(map, room)`
+
+A list of a room's exit directions, in a random order. **Tier:** any.
+
+## `commons.spawns`
+
+### `spawns.room{ ... }`
+
+Keeps a room stocked from a list, as an arena is. Each combat round, while a player is there, it spawns until the room holds enough. Called at load.
+
+| Field | What it is |
+|---|---|
+| `map`, `room` | The room (required), or `rooms`, a list, each filled on its own. |
+| `monsters` | What to spawn (required): kinds' numbers, or `{ number, weight = n }` for one that comes up more often. |
+| `max` | The most wild monsters it fills to (required). |
+| `per_player`, `min` | `per_player = true` fills to one a player, from `min` (1) up to `max`. |
+| `always` | Kinds the room keeps one of each, spawned before the list's random ones. |
+| `per_round` | The most it spawns in one round, 1 when left out. |
+| `chance` | The percent of rounds that spawn at all, 100 when left out. |
+| `delay` | `true` waits out the room's `regendelay` after a kill. |
+
+```lua
+commons.spawns.room{ map = MAP, room = BRIDGE,
+  monsters = { { SOLDIER, weight = 3 }, ARCHER }, always = { ENGINEER },
+  max = 5, per_round = 2, delay = true }
+```
+
+The bridge holds five: one engineer always, and the rest three soldiers to each archer, two arriving a round. The names are kinds' numbers the pack looked up.
+
+- **Every wild monster counts** toward `max`, the list's or not.
+- **The room's own limits still hold.** Give it `maxmonsters` of at least `max`, and `maxlevel = 0` to stop the game's own spawns.
+- **For a room you make,** [`rooms.lair { type = 'arena-spawn' }`](commons-builders.md#arena-spawn-lairs) does all of this for you.
+
+### `spawns.pick(list)`
+
+One number from a list like `monsters`, by weight. **Tier:** any.
+
+### `spawns.check(t)`
+
+Checks the fields of a `spawns.room` table, but for its map and room. **Returns** the checked spec, or `nil` and what's wrong. It's for a builder that wants the error where the list is written.
+
+## `commons.powers`
+
+### `powers.show(p, what)`
+
+Sends the player their spellbook as the stock SPELLS and POWERS lists show it, under your own name for it.
+
+- **`what`** is that name, up to 20 characters. `powers` or `spells` when left out, by the class.
+- **It doesn't check the class:** your command's `allow` does.
+
+```lua
+sm.command{ word = 'jutsu', min = 3,
+  allow = function(p) return p.class == sm.id.class('ninja') end,
+  run = function(p) commons.powers.show(p, 'jutsu') end }
+-- You have the following jutsu:
+```
+
+### `powers.lines(p, what)`
+
+The same lines as a list, to change or add to before you send each with `p:tell`.
