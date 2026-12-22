@@ -41,19 +41,21 @@ pub const JANUS_EMBLEMS: &str = include_str!("../janus_emblems.lua");
 pub const TOAD_VENOM: &str = include_str!("../toad_venom.lua");
 pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
 pub const HEXER: &str = include_str!("../monsters/goblin_hexer.lua");
+pub const FARMSTEAD: &str = include_str!("../ruined_farmstead.lua");
+pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
 
-const GATE: RoomKey = RoomKey::new(1, 47);
+pub const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
 const RIVER: [u32; 4] = [2377, 2378, 2381, 2370];
 const ROAD: RoomKey = RoomKey::new(18, 1);
-const WEST: i16 = 3;
-const EAST: i16 = 2;
-const NORTH: i16 = 0;
-const SOUTH: i16 = 1;
-const NORTHWEST: i16 = 5;
-const SOUTHEAST: i16 = 6;
-const NORTHEAST: i16 = 4;
-const SOUTHWEST: i16 = 7;
+pub const WEST: i16 = 3;
+pub const EAST: i16 = 2;
+pub const NORTH: i16 = 0;
+pub const SOUTH: i16 = 1;
+pub const NORTHWEST: i16 = 5;
+pub const SOUTHEAST: i16 = 6;
+pub const NORTHEAST: i16 = 4;
+pub const SOUTHWEST: i16 = 7;
 
 const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smaller than the \
     Main gates across the city, they stand over ten feet high, and are made of three foot \
@@ -69,7 +71,7 @@ fn exit(room: u32) -> Exit {
 }
 
 /// The world with the pack defined, and the lock the definitions left.
-fn world() -> World {
+pub fn world() -> World {
     let mut w = combat_world();
     let state = w.room_state.values().next().unwrap().clone();
     let mut gate = blank::clear_room(GATE);
@@ -179,6 +181,7 @@ fn world() -> World {
             for (file, text) in [
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
+                ("ruined_farmstead", FARMSTEAD),
                 ("janus_emblems", JANUS_EMBLEMS),
                 ("toad_venom", TOAD_VENOM),
             ] {
@@ -191,6 +194,7 @@ fn world() -> World {
                 ("old_forde", FORDE),
                 ("giant_poison_toad", POISON_TOAD),
                 ("goblin_hexer", HEXER),
+                ("olgam_bulls", BULLS),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),
@@ -218,7 +222,7 @@ fn screen(w: &mut World, id: SessionId) -> Vec<String> {
     crate::support::screen_rows(&String::from_utf8_lossy(&b))
 }
 
-fn at(w: &World, id: SessionId) -> RoomKey {
+pub fn at(w: &World, id: SessionId) -> RoomKey {
     w.session(id).unwrap().room_key().unwrap()
 }
 
@@ -599,7 +603,7 @@ fn the_bridge_sees_a_jump_and_the_river_a_landing() {
 }
 
 /// A room of the road's map by its name in the pack: `warmage_camp`, `hidden_trail_1`.
-fn named(name: &str) -> RoomKey {
+pub fn named(name: &str) -> RoomKey {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let id: Table = sm.get("id").unwrap();
     let room: Function = id.get("room").unwrap();
@@ -1185,7 +1189,7 @@ fn turn_in_emblems_pays_janus_bounty_all_at_once() {
 /// The room before the bridge (18/13), where the road's first casting monsters keep.
 const BEFORE_BRIDGE: RoomKey = RoomKey::new(18, 13);
 
-fn known(w: &World, name: &str) -> silvermere_types::records::KnownMonster {
+pub fn known(w: &World, name: &str) -> silvermere_types::records::KnownMonster {
     w.monsters
         .values()
         .find(|m| m.name == name)
@@ -1194,7 +1198,7 @@ fn known(w: &World, name: &str) -> silvermere_types::records::KnownMonster {
 }
 
 /// The active monster of `name` in `key`.
-fn monster_in(w: &World, key: RoomKey, name: &str) -> silvermere_types::ids::ActiveMonsterId {
+pub fn monster_in(w: &World, key: RoomKey, name: &str) -> silvermere_types::ids::ActiveMonsterId {
     let k = known(w, name).number;
     *w.room_state[&key]
         .monsters
@@ -1309,5 +1313,85 @@ fn the_toad_venom_poisons_a_tenth_of_bites_ticks_and_wears_off() {
         bite(&mut w);
     }
     assert!(!poisoned(&w), "a poison-immune player took the venom");
+    lua::stop();
+}
+
+/// The road's step `n`, on its own map.
+fn step(n: u32) -> RoomKey {
+    RoomKey::new(18, n)
+}
+
+#[test]
+fn the_road_runs_33_steps_from_the_gate_and_back() {
+    const PATH: [i16; 33] = [
+        WEST, WEST, WEST, WEST, WEST, NORTHWEST, NORTH, NORTH, NORTHWEST, NORTHWEST, WEST,
+        NORTHWEST, NORTH, NORTH, NORTH, NORTH, NORTH, NORTH, NORTH, NORTH, NORTHWEST, WEST, WEST,
+        WEST, NORTHWEST, NORTH, NORTH, NORTH, WEST, WEST, WEST, NORTHWEST, NORTHWEST,
+    ];
+    let back = |d: i16| match d {
+        WEST => EAST,
+        NORTH => SOUTH,
+        _ => SOUTHEAST,
+    };
+    let mut w = world();
+    let id = enter(&mut w, "Ayla", GATE.room.0, MessageLevel::Low);
+    for (i, dir) in PATH.into_iter().enumerate() {
+        assert!(move_user(&mut w, id, dir, 0), "step {}", i + 1);
+        assert_eq!(at(&w, id), step(i as u32 + 1));
+    }
+    for dir in PATH.into_iter().rev() {
+        assert!(move_user(&mut w, id, back(dir), 0), "{:?}", at(&w, id));
+    }
+    assert_eq!(at(&w, id), GATE);
+    lua::stop();
+}
+
+#[test]
+fn the_roads_descriptions_hint_at_what_is_near() {
+    let w = world();
+    for (n, hint) in [
+        (2, "Flies swarm"),
+        (4, "Dead bushes are stacked"),
+        (6, "an old game trail"),
+        (7, "a low stringed instrument"),
+        (9, "a low stringed instrument"),
+        (21, "a low stringed instrument"),
+        (23, "a low stringed instrument"),
+    ] {
+        let desc = w.room(step(n)).unwrap().desc.join(" ");
+        assert!(desc.contains(hint), "step {n}: {desc}");
+    }
+    lua::stop();
+}
+
+#[test]
+fn the_cicadas_and_the_lone_dog_have_their_lairs() {
+    let w = world();
+    let cicada = known(&w, "carniverous giant cicada");
+    assert_eq!(
+        (cicada.level, cicada.maxhp, cicada.ac, cicada.exp),
+        (1, 32, 12, 25)
+    );
+    // the chances are kept as running totals: 80% and 20%
+    let bites: Vec<_> = cicada.attacks[..2]
+        .iter()
+        .map(|a| (a.pct, a.min, a.max, a.energy))
+        .collect();
+    assert_eq!(bites, [(80, 1, 4, 400), (100, 4, 16, 800)], "bite, pounce");
+    // step, what lives there, how many, minutes after a kill
+    for (n, monster, most, delay) in [
+        (8, cicada.number.0, 1, 1),
+        (10, 50, 1, 2),
+        (20, cicada.number.0, 2, 1),
+        (22, cicada.number.0, 2, 1),
+    ] {
+        let r = w.room(step(n)).unwrap();
+        assert_eq!(r.room_type, RoomType::Lair, "step {n}");
+        assert_eq!(
+            (r.genmonster.0, r.maxmonsters, r.regendelay),
+            (monster, most, delay),
+            "step {n}"
+        );
+    }
     lua::stop();
 }
