@@ -13,6 +13,7 @@ use std::sync::Arc;
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, ScriptSetup, rooms};
 use silvermere_engine::movement::move_user::{move_user, set_user_location};
+use silvermere_engine::pack_store::PackStores;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
@@ -52,6 +53,13 @@ pub const JANUS_HEAD: &str = include_str!("../janus_head.lua");
 pub const WAR_SHAMAN: &str = include_str!("../monsters/orc_war_shaman.lua");
 pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
+pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
+/// The corn maze's files, `maze/<name>.lua`.
+const MAZE: [(&str, &str); 2] = [
+    ("grow", include_str!("../maze/grow.lua")),
+    ("maze", include_str!("../maze/maze.lua")),
+];
+
 pub const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
 const RIVER: [u32; 4] = [2377, 2378, 2381, 2370];
@@ -80,6 +88,12 @@ fn exit(room: u32) -> Exit {
 
 /// The world with the pack defined, and the lock the definitions left.
 pub fn world() -> World {
+    world_after(None)
+}
+
+/// The world as a server start makes it: with the pack's own tables as an earlier run left
+/// them (`World::pack_stores`), or empty.
+pub fn world_after(earlier: Option<&PackStores>) -> World {
     let mut w = combat_world();
     let state = w.room_state.values().next().unwrap().clone();
     let mut gate = blank::clear_room(GATE);
@@ -148,10 +162,26 @@ pub fn world() -> World {
         &[crate::quest_tracker::TABLES],
     )
     .expect("the tracker's stores");
+    // and the corn maze is kept in the pack's own
+    silvermere_testkit::pack_stores::install(&mut w, PACK, &[MAZE_TABLES])
+        .expect("the maze's stores");
+    if let Some(earlier) = earlier {
+        for name in ["maze", "maze_rooms", "maze_secrets", "maze_starts"] {
+            let to = w.pack_stores.get_mut("old_trade_road", name).unwrap();
+            for (_, row) in earlier.get("old_trade_road", name).unwrap().rows(None) {
+                to.load(None, row.clone());
+            }
+        }
+    }
+    let at_start = w.pack_stores.at_start_sources();
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: {
             // the road is built with commons.rooms
             let mut src = crate::commons::sources();
+            src.extend(at_start);
+            for (file, text) in MAZE {
+                src.push((format!("packs/old_trade_road/maze/{file}.lua"), text.into()));
+            }
             src.push((
                 "packs/quest_tracker/pack.toml".into(),
                 crate::quest_tracker::PACK.into(),

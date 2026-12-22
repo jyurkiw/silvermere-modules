@@ -126,14 +126,15 @@ fn check_grid(
 // ---- the whole map ----
 
 // Every room of the road's map can be walked to from the gate, and every exit has its way
-// back. (The game trail's way in is GO TRAIL, off the road's room 6.)
+// back. (The game trail's way in is GO TRAIL, off the road's room 6.) The corn maze keeps its
+// unused cells as rooms with no exits.
 #[test]
 fn every_room_is_reached_and_every_exit_leads_back() {
     let w = world();
     let on_map: BTreeSet<u32> = w
         .rooms
         .keys()
-        .filter(|k| k.map.0 == 18)
+        .filter(|k| k.map.0 == 18 && !w.room(**k).unwrap().desc[0].starts_with("Corn grows here"))
         .map(|k| k.room.0)
         .collect();
     let mut seen = BTreeSet::from([1]);
@@ -453,29 +454,6 @@ fn the_pasture_is_twelve_rooms_by_eight_and_holds_the_old_bull() {
     assert!(move_user(&mut w, id, NORTH, 0));
     assert_eq!(at(&w, id), lair);
     monster_in(&w, lair, "Old Bull");
-    assert_eq!(kinds(&w, lair).len(), 1, "alone");
-    lua::stop();
-}
-
-#[test]
-fn the_corn_maze_is_twenty_rooms_square_and_holds_the_drunk_bull() {
-    let mut w = world();
-    let corn = farm("farmstead_cornfield_entrance");
-    check_grid(&w, "cornfield_maze", (20, 20), &[], &[((0, 0), WEST, corn)]);
-    let plain = w.room(farm("cornfield_maze_19_19")).unwrap();
-    assert_eq!(band(plain), (1, 4, 8, 2, 3));
-
-    let lair = farm("cornfield_maze_10_10");
-    let bull = known(&w, "Bull");
-    assert_eq!(lairs_of(&w, bull.number), [lair], "his only place");
-    let r = w.room(lair).unwrap();
-    assert_eq!(
-        (r.room_type, r.maxmonsters, r.regendelay),
-        (RoomType::Lair, 1, 2)
-    );
-    let id = ayla(&mut w, farm("cornfield_maze_9_10"));
-    assert!(move_user(&mut w, id, EAST, 0));
-    monster_in(&w, lair, "Bull");
     assert_eq!(kinds(&w, lair).len(), 1, "alone");
     lua::stop();
 }

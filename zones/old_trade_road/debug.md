@@ -1,0 +1,16 @@
+# old_trade_road: debug lines
+
+The zone writes with `sm.debug_write`, so its lines appear only when the sysop turns debugging on
+(`[scripts.debug]` in silvermere's config), in `<data_dir>/logs/debug/old_trade_road--<name>.log`.
+
+## `maze`
+
+The corn maze's comings and goings, a few lines a server start:
+
+| Line | Means |
+|---|---|
+| `start 7: maze 2 (next), seed 81372` | the server's 7th start laid out maze 2. In the brackets, where it came from: `first` (nothing stored, so the built-in seed), `now` (the same one as last time) or `next` (a new one, which had been waiting) |
+| `growing the next maze from seed 5521` | a new maze is due, or a sysop asked for one |
+| `maze 3 is waiting for the next start: seed 5521, 214 rooms` | it's grown and stored |
+| `no maze from seed 5521 in 60 tries: the present one stays` | the generator gave up, which no seed tried so far has made it do |
+| `maze 3 (next) not used: some of its rows are missing` | a stored maze that can't be laid out, and why. The server went down while it was being written, or someone changed the tables by hand |

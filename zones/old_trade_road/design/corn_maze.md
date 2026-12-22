@@ -177,6 +177,10 @@ while the game runs: when the command is given, or during the last run before on
 restart then only reads it. So the exits are fixed for the whole run, a restart isn't slowed down,
 and a sysop can look at the next maze first (`sys otr corn-maze next`).
 
+- It's grown a slice at a time, six slices a medium tick, since a script may only do so much in one
+  go. That usually takes 15 seconds, and a few minutes at worst.
+- Calling a new maze off starts the present one's count again, or the next tick would grow another.
+
 - The very first start uses a maze grown from a fixed seed, since nothing is stored yet.
 - Every start counts, a crash included.
 - A new maze clears out the monsters inside. Things lying on the floor stay in their rooms, and
@@ -206,7 +210,11 @@ requirement.
 | `maze_secrets` | `maze`, `x`, `y`, `direction`, `section_a`, `section_b` | one for each secret path |
 
 - The rooms are what's read at a start. The seed is only for growing the same maze again.
-- The start number and the starts left go in `sm.saved_world()`.
+- `maze_starts` is one row: the server's starts, how many the present maze has had, and whether a
+  sysop has asked for a new one. It's a table so that the count can be read as it was at the start: a
+  script reload then finds the same start number, and isn't taken for a start itself.
+- `maze` also has the number of its rooms and secret paths. A maze with rows missing, from a crash
+  half way through writing it, is passed over and the present one stays.
 - Active secret paths aren't stored: after a restart they're all inactive.
 
 ## 7. The bull

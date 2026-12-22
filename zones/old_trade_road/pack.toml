@@ -1,5 +1,5 @@
 name = "old_trade_road"
-version = "0.4.0"
+version = "0.5.0"
 description = "The Old Trade Road: the city's Western Gate and a new map west of it"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
@@ -7,5 +7,20 @@ depends = [
   { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
   { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
 ]
+
+# the corn maze's tables (design/corn_maze.md, section 6); PostgreSQL only, as the quest
+# tracker's are
+[data]
+db_support = true
+database = "postgres"
+
+[data.stores]
+maze = { key = "id" }
+maze_rooms = { key = ["maze", "x", "y"] }
+maze_secrets = { key = ["maze", "x", "y", "direction"] }
+maze_starts = { key = "id" }
+
+[settings]
+maze_rebuild_starts = 6   # a new corn maze every this many server starts; 1 every start, 0 never
 
 # design/old_trade_road.md

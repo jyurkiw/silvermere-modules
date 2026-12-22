@@ -132,3 +132,20 @@ end)
 A string from `before_enter` refuses the move and is the line the player sees. `ctx.forced` is `true` for a teleport or a respawn, which can't be refused.
 
 A room your pack makes can carry its hooks in its own definition instead, as `on = { before_enter = fn }`.
+
+### `sm.exit.on(event, exit, fn)`
+
+Calls `fn(ctx, who)` when something happens to one exit: it's searched for, gone through, opened or locked. Only at load. [Exit hooks](../hooks.md#exits) lists the events.
+
+| Field of `exit` | What it is |
+|---|---|
+| `map`, `room` | The room the exit leads out of, by number. |
+| `dir` | Which way: `'north'` or `'n'`, `'northeast'` or `'ne'`, `'up'` or `'u'`, ... |
+
+```lua
+sm.exit.on('before_open', { map = 1, room = 2150, dir = 'north' }, function(ctx, p)
+  if ctx.how == 'bash' then return 'The door is iron. Your shoulder is not.' end
+end)
+```
+
+An exit is the way out of one room. A door between two rooms is two exits, and a hook hears only its own side. An exit your pack makes can carry its hooks in its definition, beside its type: `north = { to = 'vault', type = 'door', on = { before_open = fn } }`.
