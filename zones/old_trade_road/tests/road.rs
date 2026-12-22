@@ -46,6 +46,11 @@ pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
 pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
 pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
 pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
+pub const SHRINE: &str = include_str!("../orc_shrine.lua");
+pub const SHAMAN_FIGHT: &str = include_str!("../war_shaman_fight.lua");
+pub const JANUS_HEAD: &str = include_str!("../janus_head.lua");
+pub const WAR_SHAMAN: &str = include_str!("../monsters/orc_war_shaman.lua");
+pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const GATE: RoomKey = RoomKey::new(1, 47);
 /// The Silver River rooms JUMP lands in: east 2377 or 2378, west 2381 or 2370.
@@ -121,6 +126,13 @@ pub fn world() -> World {
             0,
             &[(Ability::DamageArmour, 0)],
         );
+        // and elemental chaos (stock 30), the war-shaman's, which his own spells are made
+        // like: the same without a resistance roll
+        let mut chaos = mm.clone();
+        chaos.number = silvermere_types::ids::SpellNo(30);
+        chaos.name = "elemental chaos".into();
+        chaos.resist = Default::default();
+        w.spells.insert(chaos.number, chaos);
         w.spells.insert(mm.number, mm);
     }
     for n in [47, 46, 48, 449].into_iter().chain(RIVER) {
@@ -188,6 +200,9 @@ pub fn world() -> World {
                 ("bull_yard", BULL_YARD),
                 ("janus_emblems", JANUS_EMBLEMS),
                 ("toad_venom", TOAD_VENOM),
+                ("orc_shrine", SHRINE),
+                ("war_shaman_fight", SHAMAN_FIGHT),
+                ("janus_head", JANUS_HEAD),
             ] {
                 src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
             }
@@ -201,6 +216,8 @@ pub fn world() -> World {
                 ("olgam_bulls", BULLS),
                 ("goblin_huntsman", HUNTSMAN),
                 ("goblin_rustler", RUSTLER),
+                ("orc_war_shaman", WAR_SHAMAN),
+                ("orc_bodyguard", BODYGUARD),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),

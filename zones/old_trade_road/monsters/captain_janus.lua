@@ -2,7 +2,8 @@
 -- tent. Friendly: Lawful Good and not a Guard, so he never starts a fight, and attacking him
 -- costs evil points. Well above the road (level 10), so a low-level evil character can't farm
 -- him. He answers ENEMIES, HORSE and DANGER, and pays a bounty on black horse emblems
--- (janus_emblems.lua): EMBLEMS takes it, TURN IN EMBLEMS in his tent hands them in.
+-- (janus_emblems.lua): EMBLEMS takes it, TURN IN EMBLEMS in his tent hands them in. He wants
+-- the orc war-shaman's head too (janus_head.lua): SHAMAN, then TURN IN HEAD.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -38,8 +39,10 @@ return monsters.build_monster {
         { 'HORSE', '"We don\'t know what the black horse signifies," Janus says flatly. "We do '
             .. 'know we\'ve met far greater DANGER out here than we were sent to expect. Every one of them '
             .. 'wears the horse on an EMBLEM."' },
-        { 'DANGER', 'Janus\'s jaw tightens. "An orc leader. Rides a manticore." He shakes his '
+        { 'DANGER', 'Janus\'s jaw tightens. "An orc leader. Rides a manticore. And his SHAMAN." He shakes his '
             .. 'head. "Don\'t ask me how. Manticores eat anyone brave enough to try to ride them."' },
+        { 'SHAMAN', 'Janus puts a finger on the end of the road.',
+          clause = 'old_trade_road_janus_head' },
         -- the emblem bounty (janus_emblems.lua): the clause says the lines
         { 'EMBLEMS', 'Janus taps a pile of iron discs on the corner of the map.',
           clause = 'old_trade_road_janus_emblems' },
