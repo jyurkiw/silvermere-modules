@@ -261,6 +261,7 @@ rb.path(road, {
 -- places off the road, after it: they start from its rooms
 sm.require('packs.old_trade_road.warmage_camp')(road)
 sm.require('packs.old_trade_road.ruined_farmstead')(road)
+sm.require('packs.old_trade_road.orc_shrine')(road)
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 

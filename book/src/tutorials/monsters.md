@@ -375,7 +375,8 @@ orc thief has nothing to tell you!
 **Spells.** A monster casts from a list after its combat rounds (`spells`), on a hit
 (`hitspell` on an attack), as it spawns (`createspell`) and as it dies (`deathspell`). Spells
 only monsters use belong to the Monster school, `magic = 'Mon-0'`. All of it, with a pack's own
-poison, is in [Monsters that cast](monster-spells.md).
+poison, is in [Monsters that cast](monster-spells.md). A boss whose spell moves from player to player is in
+[A boss with a mechanic](war-shaman.md).
 
 **Groups.** Monsters of one group move together behind a leader, as stock ones do:
 

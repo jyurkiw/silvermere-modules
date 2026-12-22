@@ -58,6 +58,12 @@ goblin_hexer for a caster, giant_poison_toad for a hit spell) and
   - Never ask for the engine to hard-code a monster rule: if Lua can't reach it, it's an
     engine hook request (`skills/silvermere-engine-hook`), and support work.
 
+- **A mechanic that moves or lasts** (a bolt that leaps, a phase, adds called once): keep it in a
+  Lua table on `round_tick`, and use a lasting spell only to show it. Copy
+  `zones/old_trade_road/war_shaman_fight.lua`; `book/src/tutorials/war-shaman.md` explains it.
+- **Plain spell damage is `DamageNoArmour`.** `DamageArmour` is changed by the target's magic
+  resistance, and `Damage` isn't damage at all.
+
 ## Groups
 
 `group = 100, grouprole = 'Leader', maxfollow = 4` on the leader and
