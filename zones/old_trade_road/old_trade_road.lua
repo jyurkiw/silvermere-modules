@@ -264,4 +264,7 @@ sm.require('packs.old_trade_road.ruined_farmstead')(road)
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
+-- the rooms have their numbers now
+sm.require('packs.old_trade_road.bull_yard').ready()
+
 return M

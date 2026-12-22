@@ -507,8 +507,13 @@ fn the_bulls_are_the_farms_hardest_monsters() {
     ] {
         let m = known(&w, name);
         assert_eq!((m.maxhp, m.ac, m.dr, m.magicres, m.exp), stats, "{name}");
-        // no room's level band reaches 0: a bull spawns only in his lair
-        assert_eq!((m.montype, m.genindex), (MonsterType::Wanderer, 0));
+        // no room's level band reaches 0: a bull spawns only in his lair. The old bull is
+        // moved by his script, so the game mustn't wander him as well
+        let montype = match name {
+            "Old Bull" => MonsterType::Lair,
+            _ => MonsterType::Wanderer,
+        };
+        assert_eq!((m.montype, m.genindex), (montype, 0));
         let mut verbs = BTreeMap::new();
         for (i, a) in m.attacks[..3].iter().enumerate() {
             assert_eq!(
