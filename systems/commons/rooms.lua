@@ -251,7 +251,8 @@ M.spawn_group = public(function(opts)
 end)
 
 -- The fields of a den.
-local DEN_FIELDS = { type = true, group = true, monsters = true, count = true, few = true, delay = true }
+local DEN_FIELDS = { type = true, group = true, monsters = true, count = true, few = true, delay = true,
+  when = true }
 
 -- The fields of an arena-spawn lair.
 local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, max = true,
@@ -291,7 +292,8 @@ M.lair = public(function(opts)
     if not spec then fail('lair', 'den: ' .. why) end
     return {
       spawn = 'lair', lair_type = 'den',
-      den = { monsters = opts.monsters, count = opts.count, few = opts.few, delay = opts.delay },
+      den = { monsters = opts.monsters, count = opts.count, few = opts.few, delay = opts.delay,
+        when = opts.when },
       mongroup = opts.group ~= nil and group_number('lair', opts.group) or nil,
       minlevel = 0, maxlevel = 0, maxmonsters = spec.most,
     }
@@ -1265,7 +1267,7 @@ M.define = public(function(g, opts)
     if r.spawn and r.spawn.den then
       local d = r.spawn.den
       spawns.den { map = map, room = number, monsters = d.monsters, count = d.count, few = d.few,
-        delay = d.delay }
+        delay = d.delay, when = d.when }
     end
   end
 end)
