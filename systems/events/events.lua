@@ -315,6 +315,10 @@ function M.set_off(id, off)
   return true
 end
 
+-- The rooms a monster walks through from the first of `points` ({ map, room }) by each of them to the last, as a
+-- band's route does: { { map, room, dir }, ... }. Not while the packs load.
+M.path = bands.path
+
 -- the running event's `ev`, or nil: for a pack's own hooks to reach it
 function M.running(id)
   local run = runs[id]

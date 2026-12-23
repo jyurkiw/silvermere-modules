@@ -1,7 +1,7 @@
 //! The raid on Silvermere (raid/raid.lua): the march down the goatpath to the city's gate, the way to
 //! the warchief, and how it ends.
 
-use crate::old_trade_road::{GATE, kill, named, world};
+use crate::old_trade_road::{GATE, kill, named};
 use crate::old_trade_road_bull_yard::{monsters, name_of, player, put, round};
 use crate::old_trade_road_shrine::lines;
 
@@ -13,13 +13,13 @@ use silvermere_types::ids::{ActiveMonsterId, RoomKey};
 
 const HELD: [&str; 3] = ["raiders_camp_1", "raiders_camp_2", "raiders_camp_3"];
 
-fn fire(w: &mut World, hook: &str) {
+pub fn fire(w: &mut World, hook: &str) {
     lua::fire(w, hook, Tier::Event, |_, lua| ().into_lua_multi(lua));
     rooms::run_queued(w);
 }
 
 /// Runs a line of Lua in a hook of the tests' own.
-fn run(w: &mut World, code: &str) {
+pub fn run(w: &mut World, code: &str) {
     let host = lua::host().unwrap();
     host.eval(&format!(
         "EVENTS = sm.require('packs.events.events') CODE = function() {code} end"
@@ -28,13 +28,13 @@ fn run(w: &mut World, code: &str) {
     fire(w, "do");
 }
 
-fn ask<T: silvermere_script::mlua::FromLua>(w: &mut World, code: &str) -> T {
+pub fn ask<T: silvermere_script::mlua::FromLua>(w: &mut World, code: &str) -> T {
     run(w, &format!("ANSWER = {code}"));
     lua::host().unwrap().global("ANSWER").unwrap()
 }
 
 /// Half a minute at a time: ten medium ticks, then the long one.
-fn half_minutes(w: &mut World, n: usize) {
+pub fn half_minutes(w: &mut World, n: usize) {
     for _ in 0..n {
         for _ in 0..10 {
             w.wall += 3;
@@ -45,8 +45,8 @@ fn half_minutes(w: &mut World, n: usize) {
 }
 
 /// The raid begun, with Ayla at `at`.
-fn raid(at: RoomKey) -> (World, SessionId) {
-    let mut w = world();
+pub fn raid(at: RoomKey) -> (World, SessionId) {
+    let mut w = crate::old_trade_road_raid_city::silvermere();
     let id = player(&mut w, "Ayla", at);
     half_minutes(&mut w, 1);
     lines(&mut w, id);
@@ -54,12 +54,24 @@ fn raid(at: RoomKey) -> (World, SessionId) {
     (w, id)
 }
 
-fn going(w: &mut World) -> bool {
+/// Nobody of the city's in the raiders' way: `half_minutes` has no fights, and a band stands still for one.
+pub fn nobody_in_the_way(w: &mut World) {
+    run(
+        w,
+        "local city = sm.require('packs.old_trade_road.raid.city')
+         city.WATCH_MOST, city.POST_BACK = 0, 10000
+         for _, t in ipairs{ 'watch', 'post' } do
+           for _, b in ipairs(EVENTS.running('raid'):bands(t)) do b:dismiss() end
+         end",
+    );
+}
+
+pub fn going(w: &mut World) -> bool {
     ask(w, "EVENTS.running('raid') ~= nil")
 }
 
 /// How many of the raid's bands of a type there are, and the monsters in them.
-fn bands(w: &mut World, kind: &str) -> (i64, i64) {
+pub fn bands(w: &mut World, kind: &str) -> (i64, i64) {
     let n = ask(w, &format!("#EVENTS.running('raid'):bands('{kind}')"));
     run(
         w,
@@ -70,13 +82,13 @@ fn bands(w: &mut World, kind: &str) -> (i64, i64) {
     (n, lua::host().unwrap().global("ANSWER").unwrap())
 }
 
-fn warchief(w: &World) -> Option<ActiveMonsterId> {
+pub fn warchief(w: &World) -> Option<ActiveMonsterId> {
     monsters(w, named("raiders_banner"))
         .into_iter()
         .find(|&m| name_of(w, m) == "orc warchief")
 }
 
-fn pinned(w: &World, m: ActiveMonsterId) -> bool {
+pub fn pinned(w: &World, m: ActiveMonsterId) -> bool {
     w.active_monsters.is_pinned(m)
 }
 
@@ -109,6 +121,7 @@ fn war_horns_and_a_band_every_two_minutes() {
 #[test]
 fn they_march_to_the_gate_and_players_hear_them_come() {
     let (mut w, id) = raid(GATE);
+    nobody_in_the_way(&mut w);
     put(&mut w, id, named("command_tent"));
     let first = monsters(&w, named("raiders_camp_3"))[0];
     // 38 rooms at 15 seconds: under 10 minutes to the gate
@@ -127,8 +140,8 @@ fn they_march_to_the_gate_and_players_hear_them_come() {
     assert!(seen.contains("The birds go up out of the reeds"), "{seen}");
     put(&mut w, id, named("command_tent"));
     half_minutes(&mut w, 10);
-    let at_gate = monsters(&w, GATE);
-    assert!(at_gate.contains(&first), "{at_gate:?}");
+    let there = w.active_monsters.peek(first).unwrap();
+    assert_eq!(there.map, GATE.map, "through the gate, into the city");
     assert!(pinned(&w, first), "they act with nobody near");
     lua::stop();
 }
@@ -174,7 +187,13 @@ fn a_chasing_band_finds_whoever_is_in_the_camp() {
     }
     assert!(waited >= 4, "{waited}");
     half_minutes(&mut w, 2);
-    assert_eq!(monsters(&w, banner).len(), 5, "four and the warchief");
+    let there: Vec<String> = monsters(&w, banner)
+        .into_iter()
+        .map(|m| name_of(&w, m))
+        .collect();
+    // a stalker may look in as well
+    let there: Vec<&String> = there.iter().filter(|n| !n.contains("stalker")).collect();
+    assert_eq!(there.len(), 5, "four and the warchief: {there:?}");
     // she goes: they go home, and out of the raid
     put(&mut w, id, GATE);
     half_minutes(&mut w, 6);
@@ -225,12 +244,19 @@ fn the_warchiefs_death_ends_it() {
 #[test]
 fn after_two_hours_he_is_gone_and_stopping_it_takes_them_all() {
     let (mut w, id) = raid(GATE);
+    nobody_in_the_way(&mut w);
     put(&mut w, id, named("command_tent"));
     half_minutes(&mut w, 239);
     assert!(going(&mut w) && warchief(&w).is_some());
     half_minutes(&mut w, 1);
-    assert!(!going(&mut w) && warchief(&w).is_none());
-    assert!(!monsters(&w, GATE).is_empty(), "those at the gate stay");
+    assert!(warchief(&w).is_none());
+    run(
+        &mut w,
+        "for _, b in ipairs(EVENTS.running('raid'):bands('raiders')) do assert(b:where() == 1) end",
+    );
+    // the real guards see to those in the city
+    crate::old_trade_road_raid_city::fight(&mut w, 60);
+    assert!(!going(&mut w));
     let left = |w: &World| {
         w.room_state
             .iter()
@@ -324,7 +350,7 @@ fn a_restart_goes_on_from_where_it_was() {
 
 #[test]
 fn on_a_small_server_there_is_one_band_at_a_time() {
-    let mut w = world();
+    let mut w = crate::old_trade_road_raid_city::silvermere();
     let tent = named("command_tent");
     let id = player(&mut w, "Ayla", tent);
     half_minutes(&mut w, 1);

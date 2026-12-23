@@ -23,3 +23,12 @@ The corn maze's comings and goings, a few lines a server start:
 The raid is an event of the [events](../../systems/events) pack, so its lines are in that pack's log, under the
 feed `raid`: every stage, and every band sent out, arrived or dead. What they mean is in
 [its debug.md](../../systems/events/debug.md).
+
+| Command | Does |
+|---|---|
+| `#debug spawn event raid` | the raid from its start |
+| `#debug spawn event raid fast` | the same, with every band walking a room every 3 seconds instead of 15 |
+| `#debug spawn event raid taken` | begins with the sheriff and the mayor dead and six raiders in the bank |
+| `#debug spawn event raid small` | one band of raiders at a time, as on a server with a short monster list |
+| `SYS EVENTS STAGE raid hunt` | breaks a raid that's going on, as the warchief's death does: the real guards come back |
+| `#debug end event raid` | takes every monster of it away and puts the city back as it was |
