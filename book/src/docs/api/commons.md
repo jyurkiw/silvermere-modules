@@ -139,6 +139,25 @@ The bridge holds five: one engineer always, and the rest three soldiers to each 
 - **The room's own limits still hold.** Give it `maxmonsters` of at least `max`, and `maxlevel = 0` to stop the game's own spawns.
 - **For a room you make,** [`rooms.lair { type = 'arena-spawn' }`](commons-builders.md#arena-spawn-lairs) does all of this for you.
 
+### `spawns.den{ ... }`
+
+A lair that's drawn anew each time: how many, and which. It fills all at once when a player walks in, and again `delay` minutes after the last of its monsters is dead. Called at load.
+
+| Field | What it is |
+|---|---|
+| `map`, `room` | The room (required). |
+| `monsters` | What to draw from (required), as in `spawns.room`. |
+| `count` | How many (required): a number, or a weight for each, as `{ [2] = 1, [3] = 2, [4] = 1 }`. |
+| `few` | Kinds that may be at most half of it, rounded up. |
+| `delay` | Minutes after the last death, 0 when left out. |
+
+```lua
+commons.spawns.den{ map = MAP, room = CAVE, monsters = { { ORC, weight = 2 }, PRIEST },
+  count = { [2] = 1, [3] = 2, [4] = 1 }, few = { PRIEST }, delay = 5 }
+```
+
+The weights of `count` add up to 4, so it's two monsters a quarter of the time, three half the time, and four a quarter. For a room you make, use [`rooms.lair { type = 'den' }`](commons-builders.md#dens).
+
 ### `spawns.pick(list)`
 
 One number from a list like `monsters`, by weight. **Tier:** any.
@@ -146,6 +165,10 @@ One number from a list like `monsters`, by weight. **Tier:** any.
 ### `spawns.check(t)`
 
 Checks the fields of a `spawns.room` table, but for its map and room. **Returns** the checked spec, or `nil` and what's wrong. It's for a builder that wants the error where the list is written.
+
+### `spawns.check_den(t)`
+
+The same for a `spawns.den` table.
 
 ## `commons.powers`
 
