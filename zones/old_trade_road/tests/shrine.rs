@@ -531,6 +531,17 @@ fn a_fight_run_by_the_games_own_rounds() {
 
 // ---- the poison bolt ----
 
+/// Casts a cure poison on the player.
+pub fn cure_poison(w: &mut World, id: SessionId) {
+    let mut cure = w.spells[&SpellNo(30)].clone();
+    cure.number = SpellNo(900);
+    cure.name = "cure poison".into();
+    cure.element = silvermere_types::enums::Element::from_code(4);
+    cure.abilities[0] = (Ability::CurePoison, 0);
+    w.spells.insert(cure.number, cure);
+    silvermere_engine::spells::room::room_cast_on_user(w, id, SpellNo(900));
+}
+
 #[test]
 fn one_player_alone_gets_the_poison_bolt() {
     let mut w = world();
@@ -550,13 +561,7 @@ fn one_player_alone_gets_the_poison_bolt() {
     let sixth = hurt(&mut w);
     assert!((13..=19).contains(&sixth), "{sixth}");
     // cured: nothing more until the next bolt
-    let mut cure = w.spells[&SpellNo(30)].clone();
-    cure.number = SpellNo(900);
-    cure.name = "cure poison".into();
-    cure.element = silvermere_types::enums::Element::from_code(4);
-    cure.abilities[0] = (Ability::CurePoison, 0);
-    w.spells.insert(cure.number, cure);
-    silvermere_engine::spells::room::room_cast_on_user(&mut w, ayla, SpellNo(900));
+    cure_poison(&mut w, ayla);
     assert!(!has(&w, ayla, venom));
     for n in 7..=10 {
         assert_eq!(hurt(&mut w), 0, "round {n}, cured");
