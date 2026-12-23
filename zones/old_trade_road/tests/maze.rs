@@ -247,26 +247,36 @@ fn every_maze_holds_to_the_design() {
 
 const GROW_CHECKS: &str = r#"
 local grow = sm.require('packs.user.grow')
-local hearts = {}
+local hearts, empty_ends = {}, 0
 for seed = 1, 300 do
   local m = grow.maze(seed)
   assert(m, 'seed ' .. seed .. ' gives a maze')
   assert(grow.check(m))
   local main, camps, sections, warlocks = {}, 0, {}, 0
+  local at, doors = {}, {}
+  for _, r in ipairs(m.rooms) do at[grow.cell(r.x, r.y)] = r end
+  for _, e in pairs(grow.ENTRANCE) do doors[grow.cell(e[1], e[2])] = true end
   for _, r in ipairs(m.rooms) do
+    if r.camp == 0 and r.kind == 'branch' and #r.exits == 1 then empty_ends = empty_ends + 1 end
     if r.kind ~= 'branch' then main[r.section] = (main[r.section] or 0) + 1 end
     if r.camp > 0 then
       camps = camps + 1
       sections[r.section] = (sections[r.section] or 0) + 1
-      assert(r.kind == 'branch' and #r.exits == 1, 'a camp is a false branch\'s dead end')
+      assert(r.kind == 'branch' or r.kind == 'main', 'never in a centre')
+      for way in r.exits:gmatch('%a') do
+        local b = at[grow.cell(r.x + grow.STEP[way][1], r.y + grow.STEP[way][2])]
+        assert(b.camp == 0 and b.kind ~= 'heart' and b.kind ~= 'centre', 'none beside another, or a centre')
+        assert(not doors[grow.cell(b.x, b.y)], 'nor beside a way in')
+      end
+      assert(not doors[grow.cell(r.x, r.y)], 'nor in one')
       if r.camp == 2 then warlocks = warlocks + 1 end
     end
   end
   for _, q in ipairs(grow.SECTIONS) do
     assert(main[q] >= 24 and main[q] <= 40, 'a main path is 24 to 40 rooms')
-    assert(sections[q] >= 1 and sections[q] <= 3, 'one to three camps a section')
+    assert(sections[q] >= 6 and sections[q] <= 8, 'six to eight camps a section')
   end
-  assert(camps >= 7 and camps <= 9, 'seven to nine camps')
+  assert(camps >= 27 and camps <= 30, '27 to 30 camps')
   assert(warlocks == (camps + 1) // 3, 'a warlock in one of three')
   local pairs_of = {}
   for _, s in ipairs(m.secrets) do
@@ -282,6 +292,7 @@ for seed = 1, 300 do
     assert(table.concat(grow.draw(m)) == table.concat(grow.draw(again)))
   end
 end
+assert(empty_ends < 300, 'the dead ends come first: ' .. empty_ends)
 assert(hearts.SW and hearts.SE and hearts.NW and hearts.NE, 'the heart is anywhere')
 -- the check finds what's wrong
 local function broken(change)
@@ -295,6 +306,14 @@ broken(function(m) m.rooms[2] = m.rooms[1] end)
 broken(function(m) m.secrets = {} end)
 broken(function(m) m.heart = m.heart == 'SW' and 'NE' or 'SW' end)
 broken(function(m) for _, r in ipairs(m.rooms) do r.camp = 0 end end)
+-- one from when a maze had 9 camps at most
+broken(function(m)
+  local left = 9
+  for _, r in ipairs(m.rooms) do
+    if r.camp > 0 then left = left - 1 end
+    if left < 0 then r.camp = 0 end
+  end
+end)
 "#;
 
 // ---- the rooms ----
@@ -479,6 +498,44 @@ fn a_damaged_maze_is_passed_over() {
     lua::stop();
 }
 
+// a maze from before pack 0.25.0, which had 9 camps at most
+#[test]
+fn a_maze_with_too_few_camps_gives_way_at_the_next_start() {
+    let mut w = world();
+    tick(&mut w);
+    let mut old = world();
+    for name in ["maze", "maze_rooms", "maze_secrets", "maze_starts"] {
+        let from = w.pack_stores.get("old_trade_road", name).unwrap();
+        let camp = from.def.columns.iter().position(|c| c.name == "camp");
+        let mut left = 9;
+        let to = old.pack_stores.get_mut("old_trade_road", name).unwrap();
+        for (_, row) in from.rows(None) {
+            let mut row = row.clone();
+            if let Some(i) = camp
+                && row[i] != Cell::Int(0)
+            {
+                if left == 0 {
+                    row[i] = Cell::Int(0);
+                } else {
+                    left -= 1;
+                }
+            }
+            to.load(None, row);
+        }
+    }
+    let few = |w: &World| camps(w, true).len() + camps(w, false).len();
+    assert_eq!(few(&old), 9);
+    let mut w = restart(old);
+    assert_eq!(rows(&w, "maze").len(), 1, "the old one is gone");
+    let (now, _) = maze_in(&w, "now").unwrap();
+    assert_eq!((int(&now, "id"), starts(&w, "present").as_str()), (2, "1"));
+    assert!((27..=30).contains(&few(&w)));
+    // and the new one stays
+    w = restart(w);
+    assert_eq!(int(&maze_in(&w, "now").unwrap().0, "id"), 2);
+    lua::stop();
+}
+
 // ---- sys otr ----
 
 #[test]
@@ -632,7 +689,7 @@ pub fn plain_room(w: &World, nth: usize) -> RoomKey {
     let (_, rooms) = maze_in(w, "now").unwrap();
     let r = rooms
         .iter()
-        .filter(|r| r["kind"] == "main")
+        .filter(|r| r["kind"] == "main" && r["camp"] == "0")
         .nth(nth)
         .unwrap();
     cell(int(r, "x"), int(r, "y"))
@@ -1306,6 +1363,11 @@ fn staggering_he_hits_nobody_and_nothing_stops_him() {
             lines(&mut w, id);
             round(&mut w, &[m, g]);
             assert_eq!(target_of(&w, m), None);
+            // a fight may bring a scarecrow, which goes for goblins too: its blows aren't his
+            for s in scarecrows(&w, key) {
+                remove(&mut w, key, s);
+                w.active_monsters.peek_mut(g).unwrap().hp = whole;
+            }
             let said = lines(&mut w, id).join(" ");
             assert!(
                 !said.contains("Bull gores") && !said.contains("Bull tramples"),

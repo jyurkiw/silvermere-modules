@@ -38,8 +38,8 @@ local BRANCHES_LEAST = 3                  -- and does with
 local STRAY = 2                           -- cells a path may stray over the line
 local STRAY_COST = 4                      -- what each costs the sober walker
 local SECRET_PCT, SECRETS_MAX = 25, 4     -- for each two neighbouring sections
-local CAMPS_MIN, CAMPS_MAX = 7, 9
-local SECTION_CAMPS_MAX = 3
+local CAMPS_MIN, CAMPS_MAX = 27, 30
+local ENDS_MIN = 9                        -- dead ends a maze must have
 
 local N = M.SIZE
 -- a cell is one number, y * N + x. The four ways, and each one's way back
@@ -300,19 +300,47 @@ local function secrets(roll, g)
   return out
 end
 
--- The camps, in dead ends of the false branches: at least one a section and at most three.
+-- The camps, shared out evenly among the sections: first in the dead ends of the false branches,
+-- then anywhere on a branch or a main path. No open way joins two camps, and none is in a section's
+-- way in or its centre, or one step from either.
 -- Returns camp by cell, 1 or, for one in three of them, 2 (a warlock's).
 local function camps(roll, g)
-  local first, rest = {}, {}
-  for _, q in ipairs(M.SECTIONS) do
-    local ends = shuffle(roll, g.ends[q])
-    first[#first + 1] = ends[1]
-    for i = 2, math.min(#ends, SECTION_CAMPS_MAX) do rest[#rest + 1] = ends[i] end
+  local places, no = {}, {}
+  -- calls f with each cell an open way joins to `c`
+  local function beside(c, f)
+    for i = 1, 4 do
+      if g.ways[c][WAYS[i][1]] then f(c + WAYS[i][2]) end
+    end
   end
-  shuffle(roll, rest)
-  local want = roll(CAMPS_MIN, CAMPS_MAX)
-  local list = first
-  for i = 1, math.min(#rest, want - #first) do list[#list + 1] = rest[i] end
+  local function shut(c) no[c] = true end
+  for i, q in ipairs(M.SECTIONS) do
+    for _, c in ipairs({ cell(M.ENTRANCE[q]), cell(M.CENTRE[q]) }) do
+      shut(c)
+      beside(c, shut)
+    end
+    local ends, rest, is_end = shuffle(roll, g.ends[q]), {}, {}
+    for _, c in ipairs(ends) do is_end[c] = true end
+    for c = 0, N * N - 1 do
+      if g.owner[c] == q and not is_end[c] then rest[#rest + 1] = c end
+    end
+    shuffle(roll, rest)
+    places[i] = table.move(rest, 1, #rest, #ends + 1, ends)
+  end
+  local want, list, at = roll(CAMPS_MIN, CAMPS_MAX), {}, { 1, 1, 1, 1 }
+  -- a camp a section, round and round, in a random order so none always has the odd ones
+  local order, placed = shuffle(roll, { 1, 2, 3, 4 }), true
+  while #list < want and placed do
+    placed = false
+    for _, i in ipairs(order) do
+      while places[i][at[i]] and no[places[i][at[i]]] do at[i] = at[i] + 1 end
+      local c = places[i][at[i]]
+      if c and #list < want then
+        list[#list + 1], placed = c, true
+        shut(c)
+        beside(c, shut)
+      end
+    end
+  end
   if #list < CAMPS_MIN then return nil end
   shuffle(roll, list)
   local out = {}
@@ -401,7 +429,7 @@ function M.check(maze)
     first[q] = true
   end
   if hearts ~= 1 then return false, 'there is one heart' end
-  if ends < CAMPS_MAX then return false, ('only %d dead ends'):format(ends) end
+  if ends < ENDS_MIN then return false, ('only %d dead ends'):format(ends) end
   if camp_count < CAMPS_MIN then return false, ('only %d camps'):format(camp_count) end
   -- a way for the Bull between each two neighbours
   local joined = {}

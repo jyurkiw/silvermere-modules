@@ -19,7 +19,8 @@ time. `fight.py` moves by a few percent when it's changed.
 - **Paths must stay off each other's centre cells,** or a path that arrives early walls another out.
 - **Every pair of neighbouring sections needs a secret path.** By chance alone some pairs have none,
   and the Bull couldn't cross. The generator puts one in.
-- There were always at least 15 dead ends, so 7 to 9 camps always fit.
+- There were always at least 15 dead ends, so the first 7 to 9 camps always fit. (The
+  pack now has 27 to 30, on the paths as well.)
 - **The Bull's walk** to a random room of a neighbouring section: usually 25 rooms, 45 or fewer in 95%,
   66 at most. At a step every 3 seconds that's 75 seconds, 135, and 198.
 - **Not measured yet:** what growing a maze costs in Lua, against the 1,000,000 instructions a hook
