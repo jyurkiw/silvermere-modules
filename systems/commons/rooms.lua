@@ -39,6 +39,9 @@
 --   rooms.link(g, 'clearing', rooms.SW, 'camp', { exit = rooms.command_exit{
 --     words = { 'go path', 'enter path' }, you = '...', leave = '%s ...', arrive = '%s ...' } })
 --
+--   -- one found with SEARCH
+--   rooms.link(g, 'road_17', rooms.W, 'path_18', { exit = rooms.hidden_exit{ bonus = -10 } })
+--
 --   -- a room's own commands, in its spec: JUMP EAST to one of two rooms, by weight
 --   commands = { jump = { usage = 'Jump which way?', ways = { east = {
 --     to = { { map = 1, room = 2377, weight = 40 }, { map = 1, room = 2378, weight = 60 } },
@@ -530,7 +533,7 @@ end
 -- Sets room `from`'s exit `dir` to `to`. The same exit twice is fine; a different room
 -- through an exit already used is an error.
 -- The exit builders' kinds, as `exit_kind` names them.
-local EXIT_KINDS = { door = true, command = true }
+local EXIT_KINDS = { door = true, command = true, hidden = true }
 
 -- A door or a gate, for an exit: `rooms.link(g, from, dir, to, { exit = rooms.door{...} })`,
 -- a path's `path_exit_list`, or a side room's `via`. One door seen from both rooms: the way
@@ -627,6 +630,35 @@ M.command_exit = public(function(opts)
   for i, w in ipairs(words) do list[i] = w end
   return { exit_kind = 'command', type = 'text', unlisted = true, back = back,
     words = list, lines = { opts.you, opts.leave, opts.arrive } }
+end)
+
+-- A hidden exit: one a player finds with SEARCH, and then takes by its direction. The way back is
+-- a plain exit, so nobody is stuck on the other side. Give it where the graph makes an exit, as
+-- rooms.door is.
+--   bonus   added to the chance a search finds it, -100 to 100
+--   on      the exit's hooks, { before_search = fn, found = fn, before_pass = fn, ... }: a
+--           before_pass that answers true for a monster lets it through, which no monster
+--           otherwise goes
+local HIDDEN_FIELDS = { bonus = true, on = true }
+M.hidden_exit = public(function(opts)
+  opts = opts or {}
+  if type(opts) ~= 'table' then fail('hidden_exit', 'hidden_exit{ bonus = n, on = { ... } }') end
+  for k in pairs(opts) do
+    if not HIDDEN_FIELDS[k] then
+      fail('hidden_exit', ('%s is not a field of a hidden exit (bonus, on)'):format(tostring(k)))
+    end
+  end
+  local bonus = opts.bonus
+  if bonus ~= nil and (math.type(bonus) ~= 'integer' or bonus < -100 or bonus > 100) then
+    fail('hidden_exit', ('bonus is a whole number from -100 to 100: not %s'):format(tostring(bonus)))
+  end
+  for event, f in pairs(opts.on or {}) do
+    if type(event) ~= 'string' or type(f) ~= 'function' then
+      fail('hidden_exit', ('on.%s is a function'):format(tostring(event)))
+    end
+  end
+  return { exit_kind = 'hidden', type = 'hidden', unlisted = true,
+    settings = { search = true, search_bonus = bonus, on = opts.on } }
 end)
 
 local function set_exit(g, from, dir, to, fn, kind, why)
@@ -746,7 +778,7 @@ local function add_link(fn, g, from, dir, to, opts, final)
   end
   local kind = opts and opts.exit
   if kind ~= nil and not (type(kind) == 'table' and EXIT_KINDS[kind.exit_kind]) then
-    fail(fn, 'exit is an exit builder\'s: rooms.door{ ... } or rooms.command_exit{ ... }')
+    fail(fn, 'exit is an exit builder\'s: rooms.door{ ... }, rooms.command_exit{ ... } or rooms.hidden_exit{ ... }')
   end
   if not g.rooms[from] then
     later(g, { fn = fn, from = from, dir = dir, to = to, opts = opts })

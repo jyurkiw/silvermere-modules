@@ -1213,6 +1213,45 @@ fn a_command_exit_is_a_text_exit_with_its_words_and_lines() {
 }
 
 #[test]
+fn a_hidden_exit_is_found_by_searching_and_leads_back_plainly() {
+    let hidden = "rooms.hidden_exit{ bonus = -10, on = { before_search = function() SEARCHED = true return true end } }";
+    let i = WOOD.find("exit = rooms.command_exit{").unwrap();
+    let start = i + "exit = ".len();
+    let end = start + WOOD[start..].find("} })").unwrap() + 1;
+    let wood = format!("{}{hidden}{}", &WOOD[..start], &WOOD[end..]);
+    let mut w = try_world(&wood).expect("the wood is defined");
+    let (clearing, camp) = (wood_key("CLEARING_1"), wood_key("CAMP"));
+    assert_eq!(
+        w.room(clearing).unwrap().exits[SOUTHWEST].kind,
+        ExitType::Hidden
+    );
+    assert_eq!(
+        w.exit_search_bonus[&(clearing, SOUTHWEST as u8)],
+        -10,
+        "harder to find"
+    );
+    assert_eq!(
+        w.room(camp).unwrap().exits[NORTHEAST].kind,
+        ExitType::Normal
+    );
+    let desc = w.room(clearing).unwrap().desc.join(" ");
+    assert!(!desc.contains("southwest"), "{desc}");
+    let ayla = druid(&mut w, "Ayla", 5);
+    set_user_location(&mut w, ayla, clearing, true);
+    assert!(!move_user(&mut w, ayla, SOUTHWEST as i16, 0), "not found");
+    execute_input(&mut w, ayla, "search southwest", false);
+    assert!(move_user(&mut w, ayla, SOUTHWEST as i16, 0), "found");
+    assert!(move_user(&mut w, ayla, NORTHEAST as i16, 0), "and back");
+    lua::stop();
+    for (bad, says) in [("bonus = -10", "bonus = 101"), ("bonus = -10", "smell = 1")]
+        .map(|(a, b)| (wood.replace(a, b), b))
+    {
+        let err = refused(&bad);
+        assert!(err.contains("commons.rooms.hidden_exit"), "{says}: {err}");
+    }
+}
+
+#[test]
 fn its_words_take_the_player_through_and_its_direction_does_not() {
     let mut w = try_world(WOOD).expect("the wood is defined");
     let (clearing, camp) = (wood_key("CLEARING_1"), wood_key("CAMP"));
