@@ -720,6 +720,11 @@ fn the_zones_scripted_lairs_are_declared() {
         of("olgam_bull_yard_1_1"),
         (4, field.map(String::from).to_vec())
     );
+    let below = ["goblin huntsman", "goblin rustler", "goblin war-shaman"];
+    assert_eq!(
+        of("olgam_cornfield_pit"),
+        (4, below.map(String::from).to_vec())
+    );
     // the maze's: some with a warlock and some without
     let warlock = w
         .monsters
