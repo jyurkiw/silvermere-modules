@@ -17,8 +17,8 @@
 --   }
 --
 -- Every function gets `ev`: ev.data (its own values, saved), ev.stage, ev.ticks, ev.small,
--- ev:go(stage), ev:finish(how), ev:say(where, text, colour), and ev:band(type, kinds) and
--- ev:bands(type) (bands.lua has those).
+-- ev:go(stage), ev:finish(how), ev:say(where, text, colour), ev:credit(p, points) and ev:ranks()
+-- for who took part, and ev:band(type, kinds) and ev:bands(type) (bands.lua has those).
 --
 -- Where an event is gets saved in this pack's sm.saved_world, so it goes on after a restart.
 
@@ -44,7 +44,7 @@ local function log(id, level, fmt, ...) dbg.log('events', id, level, fmt, ...) e
 
 -- ---------------------------------------------------------------- what is saved
 
--- { due, off, run = { stage, ticks, stage_ticks, data, small } }
+-- { due, off, run = { stage, ticks, stage_ticks, data, small, credit, bands } }
 local function saved(id) return sm.saved_world()[id] or {} end
 
 local function change(id, fn)
@@ -57,7 +57,8 @@ local function keep(id)
   local run = runs[id]
   change(id, function(s)
     s.run = run and { stage = run.stage, ticks = run.ticks, stage_ticks = run.stage_ticks,
-                      data = run.ev.data, small = run.small, bands = bands.save(run) } or nil
+                      data = run.ev.data, small = run.small,
+                      credit = next(run.credit) and run.credit or nil, bands = bands.save(run) } or nil
   end)
 end
 
@@ -168,6 +169,30 @@ function Ev:say(where, text, colour)
   end
 end
 
+-- Points for what a player did in it, added to those they have. It's kept by the character's name, so logging off
+-- loses nothing, and what the points are worth is for the event to say.
+function Ev:credit(p, points)
+  if type(p) ~= 'table' or p.class == nil or math.type(points) ~= 'integer' or points < 1 then
+    error('ev:credit(player, points): points is a whole number, 1 or more', 2)
+  end
+  local credit = self[RUN].credit
+  credit[p.name] = (credit[p.name] or 0) + points
+end
+
+-- who has points, the most first: { { name, points, player }, ... }. `player` is nil for one who has logged off
+function Ev:ranks()
+  local on, out = {}, {}
+  for _, p in ipairs(sm.players()) do on[p.name] = p end
+  for name, points in pairs(self[RUN].credit) do
+    out[#out + 1] = { name = name, points = points, player = on[name] }
+  end
+  table.sort(out, function(a, b)
+    if a.points ~= b.points then return a.points > b.points end
+    return a.name < b.name
+  end)
+  return out
+end
+
 -- a band of these kinds (bands.lua), at the start of its route, or in the room `at`
 function Ev:band(type_name, kinds, data, at)
   local run = self[RUN]
@@ -190,7 +215,7 @@ end
 
 local function new_run(def, was)
   local run = { def = def, stage = was.stage, ticks = was.ticks or 0, stage_ticks = was.stage_ticks or 0,
-                small = was.small or false, fast = was.fast or false,
+                small = was.small or false, fast = was.fast or false, credit = was.credit or {},
                 bands = {}, member = {}, woken = {}, fighting = {} }
   -- a band's own functions, as the event's
   function run.call(fn, band)

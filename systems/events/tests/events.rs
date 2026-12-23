@@ -455,3 +455,54 @@ fn a_bad_definition_is_refused_and_says_why() {
     }
     lua::stop();
 }
+
+#[test]
+fn credit_adds_up_and_is_ranked_and_kept() {
+    let mut w = bells("");
+    let ids = ["Kasimir", "Brannoch", "Aldous"].map(|name| sysop(&mut w, name));
+    let ranks = |w: &mut World| {
+        run(
+            w,
+            "for _, r in ipairs(events.running('bells'):ranks()) do
+               LOG[#LOG + 1] = r.name .. ' ' .. r.points .. (r.player and '' or ' away')
+             end",
+        );
+        log(w)
+    };
+    ticks(&mut w, 1);
+    run(&mut w, "events.start('bells')");
+    log(&mut w);
+    assert!(ranks(&mut w).is_empty());
+    run(
+        &mut w,
+        "local by = { Kasimir = 2, Brannoch = 3, Aldous = 5 }
+         for _, p in ipairs(sm.players()) do events.running('bells'):credit(p, by[p.name]) end
+         for _, p in ipairs(sm.players()) do
+           if p.name == 'Kasimir' then events.running('bells'):credit(p, 3) end
+         end",
+    );
+    // the same points go by name
+    assert_eq!(ranks(&mut w), ["Aldous 5", "Kasimir 5", "Brannoch 3"]);
+    ticks(&mut w, 1);
+    w.sessions.remove(&ids[2]);
+    start(&mut w, &[("packs/bells/bells.lua", BELLS)]);
+    ticks(&mut w, 1);
+    log(&mut w);
+    assert_eq!(ranks(&mut w), ["Aldous 5 away", "Kasimir 5", "Brannoch 3"]);
+    for bad in ["p, 0", "p, 1.5", "nil, 1", "sm.monsters, 1"] {
+        run(
+            &mut w,
+            &format!(
+                "local p = sm.players()[1]
+                 LOG[#LOG + 1] = tostring(pcall(function() events.running('bells'):credit({bad}) end))"
+            ),
+        );
+        assert_eq!(log(&mut w), ["false"], "{bad}");
+    }
+    // another run begins with none
+    run(&mut w, "events.stop('bells')");
+    run(&mut w, "events.start('bells')");
+    log(&mut w);
+    assert!(ranks(&mut w).is_empty());
+    lua::stop();
+}
