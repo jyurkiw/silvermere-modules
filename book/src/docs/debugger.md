@@ -104,6 +104,22 @@ end)
   ```
 
   Only operators can run it, as with the rest of `#debug`. `words` are lower-case, one or more. When two commands fit, the one with more words runs. `show`, `list`, `on`, `off` and `mode` are taken, and so are another pack's words: both are an error at load.
+- **`dbg.word(pack, { word, usage, help, run })`** gives your pack a `#` word of its own, typed without `#debug`:
+
+  ```lua
+  dbg.word('feedback', {
+    word = 'feedback',                      -- typed as: #feedback ...
+    usage = '<text>',                       -- shown after the word in #debug list
+    help = 'notes a problem in this room',  -- and what it does
+    run = function(p, words, rest)          -- words: the words after it, as typed
+      if rest == '' then return p:tell('#feedback <text>') end
+      note(p, rest)                         -- rest: the same text as one string
+    end,
+  })
+  ```
+
+  Only operators can run it, and it's typed whole: `#feed` isn't `#feedback`. The word is lower-case letters, digits and `_`. `debug`, `mark` and another pack's word are an error at load. It needs debugger 0.3.0. The debugger can't see a word a pack takes with `sm.command`, such as room_command's `#room`, so don't reuse one of those.
+- **`dbg.operator(p)`** is whether a player is an operator, the test the debugger's own commands use.
 - **Document your lines** in a `debug.md` in your pack's folder: each feed, a sample of each line, and what every part of it means. See `classes/war_mage/debug.md`.
 
 ## The pieces underneath

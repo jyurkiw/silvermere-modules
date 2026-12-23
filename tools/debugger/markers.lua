@@ -15,7 +15,7 @@ local dbg = sm.require('packs.debugger.debugger')
 
 local M = {}
 
-local function operator(p) return p.sysop == true end
+local operator = dbg.operator
 
 -- Unix seconds -> 2026-12-15T08:00:00Z (UTC; days to a civil date, Hinnant's algorithm)
 function M.utc(t)

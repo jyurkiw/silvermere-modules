@@ -6,13 +6,14 @@
 --   #debug off <pack>[.<feed>]|all  unsubscribe
 --   #debug mode [screen|file|both]  where the lines go (screen by default); file is the
 --                                   server-side log, when the sysop has [scripts.debug] on
---   #debug <a pack's words> ...     a pack's own command (dbg.command); #debug list has them
+--   #debug <a pack's words> ...     a pack's own command (dbg.command); #debug list has them,
+--                                   and the packs' own # words (dbg.word)
 --
 -- Subscriptions are kept with the character (sm.saved) and come back at login.
 
 local dbg = sm.require('packs.debugger.debugger')
 
-local function operator(p) return p.sysop == true end
+local operator = dbg.operator
 
 local function save(p)
   local keep = {}
@@ -71,20 +72,21 @@ local function show(p)
   for _, s in ipairs(list) do p:tell('  ' .. s.feed .. ' (' .. s.level .. ')') end
 end
 
-local function command_line(c)
-  return '#debug ' .. c.key .. (c.usage ~= '' and ' ' .. c.usage or '') .. (c.help ~= '' and ' - ' .. c.help or '')
+local function command_line(typed, c)
+  return typed .. (c.usage ~= '' and ' ' .. c.usage or '') .. (c.help ~= '' and ' - ' .. c.help or '')
 end
 
 local function list(p)
-  local packs, commands = dbg.packs(), dbg.commands()
+  local packs, commands, words = dbg.packs(), dbg.commands(), dbg.words()
   if #packs == 0 then p:tell('No pack has registered debug feeds.') end
   for _, pk in ipairs(packs) do
     p:tell(pk.pack .. ':')
     for _, f in ipairs(pk.feeds) do p:tell('  ' .. pk.pack .. '.' .. f.name .. ' - ' .. f.description) end
   end
-  if #commands > 0 then
+  if #commands + #words > 0 then
     p:tell('Commands:')
-    for _, c in ipairs(commands) do p:tell('  ' .. command_line(c)) end
+    for _, c in ipairs(commands) do p:tell('  ' .. command_line('#debug ' .. c.key, c)) end
+    for _, w in ipairs(words) do p:tell('  ' .. command_line('#' .. w.word, w)) end
   end
 end
 

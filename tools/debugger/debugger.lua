@@ -21,9 +21,13 @@ local packs = {}     -- pack -> { feeds = { feed -> description }, names = sorte
 local subs = {}      -- session id -> { player = p, feeds = { 'pack.feed' -> rank } }
 local listening = {} -- 'pack.feed' -> how many subscribed sessions
 local commands = {}  -- 'spawn event' -> { pack, words, usage, help, run }
+local own_words = {}  -- 'feedback' -> { pack, word, usage, help, run }
 local modes = {}     -- session id -> { screen = bool, file = bool }; screen only by default
 
 local line_event = sm.event{ name = 'line' }
+
+-- who may use the debugger's commands, and the packs' own: the sysop or a game operator
+function M.operator(p) return p.sysop == true end
 
 local function check_name(what, s)
   if type(s) ~= 'string' or not s:match('^[a-z][a-z0-9_-]*$') or #s > 32 then
@@ -119,6 +123,49 @@ function M.find_command(words)
     if fits then best = c end
   end
   if best then return best, { table.unpack(words, #best.words + 1) } end
+end
+
+-- a command of a pack's own, typed as #<word> without the #debug, for the same operators:
+--   dbg.word('feedback', { word = 'feedback', usage = '<text>', help = 'notes a problem',
+--     run = function(p, words, rest) ... end })
+-- `run` gets the operator, the words typed after it, and the same text as one string, as it
+-- was typed. The word is typed whole. One pack's word can't be taken by another;
+-- registering it again from the same pack replaces it.
+local TAKEN = { debug = true, mark = true }
+function M.word(pack, spec)
+  check_name('pack', pack)
+  if type(spec) ~= 'table' or type(spec.word) ~= 'string' or type(spec.run) ~= 'function'
+      or type(spec.usage or '') ~= 'string' or type(spec.help or '') ~= 'string' then
+    error('debugger.word(pack, { word = string, run = function, usage = string or nil, help = string or nil })', 2)
+  end
+  local word = spec.word
+  if not word:match('^[a-z][a-z0-9_]*$') or #word > 32 then
+    error('debugger.word: `' .. word .. '`: lower-case letters, digits and _', 2)
+  end
+  if TAKEN[word] then error('debugger.word: #' .. word .. " is the debugger's own", 2) end
+  local had = own_words[word]
+  if had and had.pack ~= pack then
+    error('debugger.word: #' .. word .. ' is ' .. had.pack .. "'s", 2)
+  end
+  own_words[word] = { pack = pack, word = word, usage = spec.usage or '', help = spec.help or '',
+                      run = spec.run }
+  if had then return end
+  sm.command{
+    word = '#' .. word,
+    allow = M.operator,
+    run = function(p, words, rest)
+      own_words[word].run(p, words, rest)
+      return true
+    end,
+  }
+end
+
+-- the packs' own # words, sorted
+function M.words()
+  local out = {}
+  for _, w in pairs(own_words) do out[#out + 1] = w end
+  table.sort(out, function(a, b) return a.word < b.word end)
+  return out
 end
 
 -- subscribes the character to a feed at a level (nil: info); `feed` nil means every feed

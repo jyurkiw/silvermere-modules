@@ -54,6 +54,8 @@ mod default_meditate_rest;
 mod events;
 #[path = "../systems/events/tests/bands.rs"]
 mod events_bands;
+#[path = "../tools/feedback/tests/feedback.rs"]
+mod feedback;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../abilities/spells/invisibility/tests/spells.rs"]
