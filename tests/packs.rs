@@ -48,6 +48,8 @@ mod debugger_markers;
 mod debugger_modes;
 #[path = "../abilities/default_meditate/tests/rest.rs"]
 mod default_meditate_rest;
+#[path = "../systems/events/tests/events.rs"]
+mod events;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../abilities/spells/invisibility/tests/spells.rs"]

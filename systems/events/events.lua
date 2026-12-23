@@ -1,0 +1,410 @@
+-- World events (design/events.md): things that happen on their own, a raid say, for packs to
+-- build on. An event is always in one of its stages, and moves on the game's long tick, every
+-- 30 seconds.
+--
+--   local events = sm.require('packs.events.events')
+--
+--   events.define{
+--     id = 'raid', name = 'The raid',
+--     when = { every = { 240, 360 }, players = 1 },  -- minutes, drawn anew each time
+--     limit = 240,                                   -- the most long ticks it lasts
+--     first = 'march',
+--     stages = {
+--       march = { enter = fn, tick = fn, leave = fn },
+--       taken = { tick = fn, no_limit = true },
+--     },
+--     finish = function(ev, how) end,                -- 'won', 'lost', 'time' or 'stopped'
+--   }
+--
+-- Every function gets `ev`: ev.data (its own values, saved), ev.stage, ev.ticks, ev.small,
+-- ev:go(stage), ev:finish(how) and ev:say(where, text, colour).
+--
+-- Where an event is gets saved in this pack's sm.saved_world, so it goes on after a restart.
+
+local dbg = sm.require('packs.debugger.debugger')
+
+local M = {}
+
+M.REST = 4            -- long ticks an event waits after a restart, so players can log in
+local MAX_MOVES = 8   -- the most stages passed through at once: more is a loop
+
+local HOWS = { won = true, lost = true, time = true, stopped = true }
+
+local defs = {}       -- id -> the definition
+local runs = {}       -- id -> the run, while it's going
+local feeds = {}      -- what #debug list says of each event
+
+local started = sm.event{ name = 'started' }
+local moved = sm.event{ name = 'stage' }
+local finished = sm.event{ name = 'finished' }
+
+local function log(id, level, fmt, ...) dbg.log('events', id, level, fmt, ...) end
+
+-- ---------------------------------------------------------------- what is saved
+
+-- { due, off, run = { stage, ticks, stage_ticks, data, small } }
+local function saved(id) return sm.saved_world()[id] or {} end
+
+local function change(id, fn)
+  local s = saved(id)
+  fn(s)
+  sm.saved_world()[id] = next(s) and s or nil
+end
+
+local function keep(id)
+  local run = runs[id]
+  change(id, function(s)
+    s.run = run and { stage = run.stage, ticks = run.ticks, stage_ticks = run.stage_ticks,
+                      data = run.ev.data, small = run.small } or nil
+  end)
+end
+
+-- when it's next due, in the server's seconds; nil for one that isn't on a clock
+local function set_due(def)
+  local every = def.when.every
+  change(def.id, function(s)
+    s.due = every and sm.now() + 60 * math.random(every[1], every[2]) or nil
+  end)
+end
+
+-- ---------------------------------------------------------------- moving on
+
+-- An event's own functions run one at a time. ev:go and ev:finish asked for inside one are
+-- done once it's over; from anywhere else (a monster's death, say) they're done at once.
+--
+-- An error in one of them doesn't leave the event half moved: the rest is done, and the error
+-- goes on to the engine's log after.
+local function call(run, fn, ...)
+  if fn == nil then return end
+  run.busy = true
+  local ok, why = pcall(fn, run.ev, ...)
+  run.busy = false
+  if not ok and not run.error then run.error = why end
+end
+
+local function stage_of(run) return run.def.stages[run.stage] end
+
+local function ended(run, how)
+  local def = run.def
+  -- from here it's over, whatever goes wrong: `advance` clears up an event left like this
+  run.ending = how
+  call(run, stage_of(run) and stage_of(run).leave)
+  call(run, def.finish, how)
+  runs[def.id] = nil
+  keep(def.id)
+  set_due(def)
+  log(def.id, 'info', 'finished: %s, after %d long ticks', how, run.ticks)
+  finished(def.id, how)
+end
+
+local function settle(run)
+  if run.busy then return end
+  local moves = 0
+  while run.next and not run.ending do
+    local to = run.next
+    run.next = nil
+    moves = moves + 1
+    if to.how then
+      ended(run, to.how)
+    elseif moves > MAX_MOVES then
+      run.error = run.error or ('events: ' .. run.def.id .. ' went through ' .. MAX_MOVES .. ' stages at once')
+      ended(run, 'stopped')
+    else
+      call(run, stage_of(run).leave)
+      local from = run.stage
+      run.stage, run.stage_ticks = to.stage, 0
+      log(run.def.id, 'info', 'stage %s, from %s', to.stage, from)
+      moved(run.def.id, to.stage, from)
+      call(run, stage_of(run).enter)
+    end
+  end
+  if not run.ending then keep(run.def.id) end
+  local why = run.error
+  run.error = nil
+  if why then error(why, 0) end
+end
+
+-- ---------------------------------------------------------------- what an event's functions get
+
+local Ev = {}
+local RUN = {}   -- the key an `ev` keeps its run under
+
+-- to another stage. Of several asked for in one function the first is done, but an end
+-- always comes before a stage
+function Ev:go(stage)
+  local run = self[RUN]
+  if type(stage) ~= 'string' or not run.def.stages[stage] then
+    error('ev:go: ' .. run.def.id .. ' has no stage `' .. tostring(stage) .. '`', 2)
+  end
+  if run.ending or run.next then return end
+  run.next = { stage = stage }
+  settle(run)
+end
+
+function Ev:finish(how)
+  if not HOWS[how] then error("ev:finish('won', 'lost', 'time' or 'stopped')", 2) end
+  local run = self[RUN]
+  if run.ending or run.next and run.next.how then return end
+  run.next = { how = how }
+  settle(run)
+end
+
+-- a line to a room ({ map = n, room = n }), everyone on a map ({ map = n }) or everyone in the
+-- game ('all')
+function Ev:say(where, text, colour)
+  local usage = "ev:say('all', { map = n } or { map = n, room = n }, text, colour or nil)"
+  if text == nil then error(usage, 2) end
+  if where == 'all' or type(where) == 'table' and math.type(where.map) == 'integer' and where.room == nil then
+    for _, p in ipairs(sm.players()) do
+      if where == 'all' or p.map == where.map then p:tell(tostring(text), colour) end
+    end
+  elseif type(where) == 'table' and math.type(where.map) == 'integer' then
+    sm.room.tell(where.map, where.room, text, colour)
+  else
+    error(usage, 2)
+  end
+end
+
+local function new_run(def, was)
+  local run = { def = def, stage = was.stage, ticks = was.ticks or 0, stage_ticks = was.stage_ticks or 0,
+                small = was.small or false, fast = was.fast or false }
+  run.ev = setmetatable({ [RUN] = run, id = def.id, data = was.data or {} }, {
+    __index = function(_, k)
+      if k == 'stage' or k == 'ticks' or k == 'stage_ticks' or k == 'small' or k == 'fast' then return run[k] end
+      return Ev[k]
+    end,
+  })
+  return run
+end
+
+-- ---------------------------------------------------------------- after a restart
+
+-- an event that was going on when the server stopped
+local function bring_back(def)
+  local was = saved(def.id).run
+  if not was then return end
+  local run = new_run(def, was)
+  runs[def.id] = run
+  if not def.stages[run.stage] then
+    -- its definition has changed since
+    log(def.id, 'error', 'stopped: it was in stage %s, which is gone', run.stage)
+    run.next = { how = 'stopped' }
+    return settle(run)
+  end
+  run.rest = M.REST
+  log(def.id, 'info', 'back after a restart, in stage %s', run.stage)
+  call(run, def.resume)
+  settle(run)
+end
+
+-- the first time anything is done with an event: whether it was going on
+local function look(def)
+  if def == nil or def.looked then return false end
+  def.looked = true
+  bring_back(def)
+  return true
+end
+
+-- ---------------------------------------------------------------- starting
+
+-- Whether the monsters that act will hold what the event brings, with as many places again for
+-- everything else. If not, the event starts small, and the sysops hear about it.
+local function crowded(def)
+  if not def.monsters then return false end
+  local list, want = sm.monster_list(), 2 * def.monsters
+  local free = list.size - list.pinned
+  if free >= want then return false end
+  local line = ('%s starts small: it needs %d free places in the active monster list, and %d of %d are free. '
+    .. 'Raise game.buffers.monsbuf to at least %d.'):format(def.name, want, free, list.size, want + list.pinned)
+  sm.log('warn', line)
+  for _, p in ipairs(sm.players()) do
+    if p.sysop then p:tell(line, 'yellow') end
+  end
+  return true
+end
+
+local function rival(def)
+  for id in pairs(runs) do
+    if def.not_with[id] or defs[id].not_with[def.id] then return id end
+  end
+end
+
+-- Starts it now. `opts`, for testing: stage, to begin in another one; fast, which bands go by;
+-- small, as if the monster list were too short. Returns true, or nil and why not.
+function M.start(id, opts)
+  local def = defs[id]
+  opts = opts or {}
+  if not def then return nil, 'There\'s no event ' .. tostring(id) .. '.' end
+  look(def)
+  if runs[id] then return nil, id .. ' is going on already.' end
+  local other = rival(def)
+  if other then return nil, id .. ' can\'t go on beside ' .. other .. '.' end
+  local first = opts.stage or def.first
+  if not def.stages[first] then return nil, id .. ' has no stage ' .. tostring(first) .. '.' end
+  local run = new_run(def, { stage = first, fast = opts.fast })
+  run.small = opts.small or crowded(def)
+  runs[id] = run
+  log(id, 'info', 'started in stage %s%s', first, run.small and ', small' or '')
+  started(id)
+  call(run, stage_of(run).enter)
+  settle(run)
+  return true
+end
+
+-- Ends it: 'stopped' unless `how` says otherwise. Returns true, or nil and why not.
+function M.stop(id, how)
+  look(defs[id])
+  local run = runs[id]
+  if not run then return nil, tostring(id) .. ' isn\'t going on.' end
+  if run.busy then return nil, id .. ' is in the middle of something.' end
+  run.ev:finish(how or 'stopped')
+  return true
+end
+
+-- Moves a running event to a stage. Returns true, or nil and why not.
+function M.go(id, stage)
+  look(defs[id])
+  local run = runs[id]
+  if not run then return nil, tostring(id) .. ' isn\'t going on.' end
+  if not run.def.stages[stage] then return nil, id .. ' has no stage ' .. tostring(stage) .. '.' end
+  run.ev:go(stage)
+  return true
+end
+
+-- Whether it starts by itself. Kept over restarts; one that's going on isn't touched.
+function M.set_off(id, off)
+  if not defs[id] then return nil, 'There\'s no event ' .. tostring(id) .. '.' end
+  change(id, function(s) s.off = off and true or nil end)
+  if not off and not runs[id] then set_due(defs[id]) end
+  return true
+end
+
+-- the running event's `ev`, or nil: for a pack's own hooks to reach it
+function M.running(id)
+  local run = runs[id]
+  return run and not run.ending and run.ev or nil
+end
+
+-- every event, sorted by id: { id, name, stages, running, stage, ticks, small, off, due }
+function M.list()
+  local out = {}
+  for id, def in pairs(defs) do
+    local s, run, stages = saved(id), runs[id], {}
+    for name in pairs(def.stages) do stages[#stages + 1] = name end
+    table.sort(stages)
+    out[#out + 1] = { id = id, name = def.name, stages = stages, first = def.first, limit = def.limit,
+                      running = run ~= nil, stage = run and run.stage, ticks = run and run.ticks,
+                      small = run and run.small, off = s.off or false, due = s.due }
+  end
+  table.sort(out, function(a, b) return a.id < b.id end)
+  return out
+end
+
+-- ---------------------------------------------------------------- the long tick
+
+local function maybe_start(def)
+  local s, when = saved(def.id), def.when
+  if s.off then return end
+  -- the clock runs with nobody on; what's due waits for them
+  if when.every and not s.due then return set_due(def) end
+  if #sm.players() < when.players or rival(def) then return end
+  if when.every then
+    if sm.now() < s.due then return end
+  elseif not when.chance or math.random(100) > when.chance then
+    return
+  end
+  M.start(def.id)
+end
+
+local function advance(run)
+  local def = run.def
+  -- a function that ran past its budget was stopped where it was
+  run.busy = false
+  if run.ending then
+    runs[def.id] = nil
+    keep(def.id)
+    return set_due(def)
+  end
+  -- nobody is on: it stands still, and so does its limit
+  if #sm.players() == 0 then return end
+  if run.rest and run.rest > 0 then
+    run.rest = run.rest - 1
+    return
+  end
+  -- counted before its own functions, so one that always fails still ends
+  run.ticks, run.stage_ticks = run.ticks + 1, run.stage_ticks + 1
+  local stage = stage_of(run)
+  if run.ticks >= def.limit and not stage.no_limit then
+    run.next = { how = 'time' }
+  elseif stage.ticks and run.stage_ticks >= stage.ticks then
+    run.next = { stage = stage.next }
+  else
+    call(run, stage.tick)
+  end
+  settle(run)
+end
+
+local function long_tick(def)
+  if look(def) then return end
+  if runs[def.id] then
+    advance(runs[def.id])
+  else
+    maybe_start(def)
+  end
+end
+
+-- ---------------------------------------------------------------- defining
+
+local function whole(v, least) return math.type(v) == 'integer' and v >= least end
+
+local function check(ok, id, what) if not ok then error('events.define ' .. tostring(id) .. ': ' .. what, 3) end end
+
+local function check_stages(def, id)
+  check(type(def.stages) == 'table' and next(def.stages) ~= nil, id, 'stages = { name = { enter, tick, leave } }')
+  check(type(def.first) == 'string' and def.stages[def.first], id, '`first` names the stage it begins in')
+  for name, st in pairs(def.stages) do
+    check(type(name) == 'string' and type(st) == 'table', id, 'a stage is name = { enter, tick, leave }')
+    for _, key in ipairs{ 'enter', 'tick', 'leave' } do
+      check(st[key] == nil or type(st[key]) == 'function', id, 'stage ' .. name .. ': `' .. key .. '` is a function')
+    end
+    check((st.ticks == nil) == (st.next == nil), id, 'stage ' .. name .. ': `ticks` and `next` go together')
+    check(st.ticks == nil or whole(st.ticks, 1), id, 'stage ' .. name .. ': `ticks` is a whole number, 1 or more')
+    check(st.next == nil or def.stages[st.next], id, 'stage ' .. name .. ': there\'s no stage ' .. tostring(st.next))
+  end
+end
+
+function M.define(def)
+  if type(def) ~= 'table' then error('events.define{ id, name, when, limit, first, stages, finish }', 2) end
+  local id = def.id
+  check(type(id) == 'string' and id:match('^[a-z][a-z0-9_]*$') and #id <= 32, id, '`id` is lower-case letters, digits and _')
+  check(not defs[id], id, 'defined twice')
+  check(type(def.name) == 'string', id, 'it needs a `name`')
+  check(whole(def.limit, 1), id, '`limit` is the most long ticks it lasts')
+  check(def.monsters == nil or whole(def.monsters, 1), id, '`monsters` is the most it has out at once')
+  check_stages(def, id)
+  for _, key in ipairs{ 'finish', 'resume' } do
+    check(def[key] == nil or type(def[key]) == 'function', id, '`' .. key .. '` is a function')
+  end
+  local when = def.when or {}
+  check(type(when) == 'table' and not (when.every and when.chance), id, '`when` has `every` or `chance`, not both')
+  local every = when.every
+  check(every == nil or type(every) == 'table' and whole(every[1], 1) and whole(every[2], every[1]), id,
+    '`when.every` is { least, most } minutes')
+  check(when.chance == nil or whole(when.chance, 1) and when.chance <= 100, id, '`when.chance` is 1 to 100 percent')
+  check(when.players == nil or whole(when.players, 1), id, '`when.players` is 1 or more')
+  local not_with = {}
+  for _, other in ipairs(def.not_with or {}) do not_with[other] = true end
+
+  defs[id] = {
+    id = id, name = def.name, limit = def.limit, monsters = def.monsters, first = def.first,
+    stages = def.stages, finish = def.finish, resume = def.resume, not_with = not_with,
+    when = { every = every, chance = when.chance, players = when.players or 1 },
+  }
+  feeds[id] = def.name
+  dbg.register('events', { feeds = feeds })
+  -- a hook for each event, registered while its own file loads: one stopped for running past
+  -- its budget doesn't take the others with it
+  sm.on('long_tick', function() long_tick(defs[id]) end)
+end
+
+return M
