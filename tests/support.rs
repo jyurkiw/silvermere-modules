@@ -44,3 +44,45 @@ pub fn screen_rows(text: &str) -> Vec<String> {
         .map(str::to_string)
         .collect()
 }
+
+/// The lairs the world's scripts say they fill (`sm.define.lair`), found by running them again
+/// for their definitions, as the tools that draw the world do.
+pub fn declared_lairs(w: &silvermere_engine::World) -> Vec<silvermere_script::ScriptedLair> {
+    use silvermere_rules::rng::SeededRng;
+    use silvermere_script::{Kind, StockNames, load_sources};
+    let setup = w.script_setup.as_ref().expect("scripts");
+    // the world as it was before the scripts: without the records the lock names
+    let made: std::collections::HashSet<(Kind, i64)> =
+        setup.lock.entries().map(|(k, _, n)| (k, n)).collect();
+    let mut names = StockNames::default();
+    let mut add = |kind, n: i64, name: &str| {
+        if !made.contains(&(kind, n)) {
+            names.add(kind, n, name);
+        }
+    };
+    for c in w.classes.values() {
+        add(Kind::Class, i64::from(c.number.0), &c.name);
+    }
+    for i in w.items.values() {
+        add(Kind::Item, i64::from(i.number.0), &i.name);
+    }
+    for s in w.shops.values() {
+        add(Kind::Shop, i64::from(s.number.0), &s.name);
+    }
+    for s in w.spells.values() {
+        add(Kind::Spell, i64::from(s.number.0), &s.name);
+    }
+    for m in w.monsters.values() {
+        add(Kind::Monster, i64::from(m.number.0), &m.name);
+    }
+    for k in w.rooms.keys() {
+        let n = silvermere_script::ids::room_number(k.map.0, k.room.0);
+        if !made.contains(&(Kind::Room, n)) {
+            names.add_room(k.map.0, k.room.0);
+        }
+    }
+    let vm = vm();
+    let col = silvermere_script::define::install(vm.lua(), setup.lock.clone(), names).unwrap();
+    load_sources(&vm, &setup.sources, &mut SeededRng::new(0)).expect("the scripts load");
+    col.finish().expect("the definitions are whole").0.lairs
+}

@@ -388,3 +388,31 @@ fn a_dens_fields_are_checked() {
         assert!(err.contains(why), "{fields}: {err}");
     }
 }
+
+// a room's record doesn't show what a script spawns there: tools are told
+#[test]
+fn a_spawn_list_and_a_den_say_what_they_hold() {
+    let w = world(&format!(
+        "spawns.room{{ map = 1, rooms = {{ {ROOM} }}, monsters = {{ {{ {rat}, weight = 3 }}, {slime} }},
+                       always = {{ {kobold} }}, max = 4 }}
+         spawns.den{{ map = 1, room = {ROOM}, monsters = {{ {rat}, {slime} }},
+                      count = {{ [2] = 1, [3] = 1 }} }}",
+        rat = RAT.0,
+        slime = SLIME.0,
+        kobold = KOBOLD.0
+    ));
+    let lairs = crate::support::declared_lairs(&w);
+    lua::stop();
+    let n = |m: MonsterNo| i64::from(m.0);
+    let held: Vec<_> = lairs
+        .iter()
+        .map(|l| (l.map, l.room, l.monsters.clone(), l.max))
+        .collect();
+    assert_eq!(
+        held,
+        [
+            (1, ROOM, vec![n(KOBOLD), n(RAT), n(SLIME)], 4),
+            (1, ROOM, vec![n(RAT), n(SLIME)], 3),
+        ]
+    );
+}
