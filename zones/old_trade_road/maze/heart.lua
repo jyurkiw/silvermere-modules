@@ -1,12 +1,13 @@
 -- The heart of the corn maze (design/corn_maze.md, section 9): the room at the end of one section's
--- main path, behind a door of woven thorns that only the goblin athame opens. The Bull has the
--- athame stuck in him (monsters/olgam_bulls.lua).
+-- main path, behind a door of woven thorns that only the goblin athame opens, and the pit under it,
+-- down a ladder. The Bull has the athame stuck in him (monsters/olgam_bulls.lua).
 --
--- Opening the door puts the goblin war-shaman in the heart, one an opening. The door stays unlocked
+-- Opening the door puts the goblin war-shaman in the pit, one an opening. The door stays unlocked
 -- for about 5 minutes, for the whole party. The way out is no door, so it's never shut.
 --
--- maze.lua asks this file for the two rooms' definitions: heart.door(to) is the exit into it, and
--- heart.room_def(d) makes `d` the heart itself.
+-- maze.lua asks this file for the rooms' definitions: heart.door(to) is the exit into the heart,
+-- heart.room_def(d) makes `d` the heart itself, and heart.define_pit() defines the pit. The pit is the
+-- same room in every maze: only the ladder's top moves, with the heart.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -25,12 +26,29 @@ local function log(line) sm.debug_write('maze', line) end
 M.DOOR_TEXT = [[Across one way out hangs a door of living thorns, woven as tight as a basket, with a
   slit in the middle just wide enough for a knife.]]
 
-M.TEXT = [[A round floor of beaten earth, ringed by corn that has been plaited together while it grew, higher
-  than any ladder. Bones of cattle are set in it in rings, and a fire of green cobs smokes in the
-  middle and gives no heat.]]
+M.TEXT = [[A round floor of beaten earth, ringed by corn that has been plaited together while it grew. Furrows
+  cross it from every side, in pairs, as heels leave them, and a farmer's boot stands upright in one. They
+  all end at a hole in the middle, where a ladder goes down into smoke.]]
 
-local room            -- the heart's number, once the rooms have theirs
-function M.settle(number) room = number end
+local PIT = 'olgam_cornfield_pit'
+local PIT_TEXT = [[Corn roots hang from the roof of this pit, thick as fingers and wet, and every one of them bends
+  toward the middle. Straw hats and work boots are piled against the wall, enough for all the farms
+  hereabouts. Bones are set in the black floor in rings, cattle's and then men's, and the last ring isn't
+  finished. A fire of green cobs smokes at the centre and gives no heat. Whatever all this was for, it
+  wasn't meat. The ladder leads back up.]]
+
+local top             -- the heart's number, once the rooms have theirs
+local room            -- the pit's
+function M.settle(number) top = number end
+
+-- whether a room is the pit, for those who log off in it
+function M.is_pit(number) return number == room end
+
+-- Nothing lives at the top of the ladder: anyone there at a start is from the time when the war-shaman's
+-- fire was up here, or came up after somebody.
+function M.sweep()
+  for _, m in ipairs(sm.room.monsters(MAP, top)) do m:despawn('nobody stays at the top of the ladder') end
+end
 
 -- Whoever is left of the last opening goes, if nobody is in there with them, and he comes. With
 -- somebody in there he comes only if the last one is dead.
@@ -61,23 +79,38 @@ function M.door(to)
     } }
 end
 
-function M.room_def(def)
+-- a room where nothing spawns by itself
+local function empty(def)
   -- Lair's own group with no band: nothing spawns here by itself, and nothing wanders in
   def.mongroup, def.minlevel, def.maxlevel = rb.GROUPS.Lair, 0, 0
   def.maxmonsters, def.regendelay = 8, 0
+end
+
+-- the heart: the top of the ladder
+function M.room_def(def)
+  empty(def)
+  def.exits[rb.D] = PIT
+end
+
+-- `above` is the heart's name
+function M.define_pit(above)
+  local def = { id = PIT, map = MAP, name = 'Under the Cornfield', desc = PIT_TEXT, exits = { [rb.U] = above } }
+  empty(def)
   def.on = {
     before_spawn = function(ctx)
       ctx.arrive = ctx.monster == S.WAR_SHAMAN and 'The %s unfolds himself from beside the fire.'
-        or 'A %s cuts its way in through the corn!'
+        or 'A %s comes sliding down the ladder!'
     end,
   }
+  sm.define.room(def)
+  room = sm.id.room(PIT, MAP)
 end
 
 -- His fight: the orc war-shaman's without the lightning, and the bolt at anyone.
 shamans.new {
   shaman = S.WAR_SHAMAN, room = function() return room end,
   guards = { G.HUNTSMAN, G.HUNTSMAN, G.RUSTLER },
-  call = 'The goblin war-shaman shrieks, and something answers from the corn!',
+  call = 'The goblin war-shaman shrieks, and something answers from above!',
   casts = {
     { spell = shamans.BOLT, when = ('every %d rounds, at one player in his room'):format(shamans.WAIT) },
     { spell = shamans.VENOM, when = shamans.VENOM_WHEN },

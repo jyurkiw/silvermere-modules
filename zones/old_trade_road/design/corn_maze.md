@@ -359,6 +359,16 @@ changes is whether it can be found.
 - As with any key, using one on a door that's already unlocked uses it up for nothing.
 - Going out is always possible, locked or not.
 
+### The pit
+
+Behind the door is only the top of a ladder. The ritual is underground, down one more room, and that's where the war-shaman is.
+
+- **What's seen:** drag marks from every side to the hole, the farmers' hats and boots, and rings of bones, the cattle's and then the
+  farmers', the last ring unfinished. This is where most of the farmers went. What it was all for, nobody says.
+- **The pit is the same room in every maze.** The top of the ladder moves with the heart.
+- The way down makes the heart yellow on silvermere-tools' map, so it's easy to find there.
+- A character who logs off in the pit comes back outside the field after a restart, as from anywhere in the maze.
+
 ### The goblin war-shaman
 
 The orc war-shaman's fight without the chain lightning.
@@ -477,7 +487,7 @@ Every other room in use: two monsters at most, 3 minutes after a kill, from the 
 rustler and the scarecrow. They get places of their own in the spawn group, so none of them turns up
 elsewhere on the farm. The giant cane toad no longer spawns here. It's far too weak.
 
-Nothing spawns in the heart but the war-shaman and those he calls.
+Nothing spawns in the heart, and nothing in the pit but the war-shaman and those he calls.
 
 ## 11. How it's built
 

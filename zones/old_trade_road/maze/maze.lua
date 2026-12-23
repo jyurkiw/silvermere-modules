@@ -241,6 +241,9 @@ function M.define()
       if M.at[c] and M.at[c].camp > 0 then goblins.settle(M.number[c], M.at[c].camp == 2) end
     end
   end
+  for _, r in ipairs(M.maze.rooms) do
+    if r.kind == 'heart' then heart.define_pit(M.id(r.x, r.y)) end
+  end
 end
 
 -- ---------------------------------------------------------------- the next maze
@@ -336,6 +339,7 @@ local function begin_run()
   end
   -- 'first' too: it may take the place of one that wasn't fit to use
   if came ~= 'now' then clear_the_corn() end
+  heart.sweep()
   M.maze.grown_at = mazes:get(M.maze.id).grown_at
   -- what was there at the start and isn't this maze has had its day; one grown since stays
   local keep, old = { [M.maze.id] = true }, {}
@@ -470,10 +474,10 @@ sm.command {
 
 -- ---------------------------------------------------------------- characters who logged off inside
 
--- A server start empties the maze: whoever logged off inside, the lane included, comes back
+-- A server start empties the maze: whoever logged off inside, the lane and the pit included, comes back
 -- outside it. The mark they leave with says which start they were last here in. A crash leaves
 -- no mark, or an old one, which means the same.
-local function inside(p) return p.map == M.MAP and M.cell_of[p.room] ~= nil end
+local function inside(p) return p.map == M.MAP and (M.cell_of[p.room] ~= nil or heart.is_pit(p.room)) end
 
 sm.on('logout', function(p)
   if inside(p) then sm.saved(p).maze_start = M.START end
