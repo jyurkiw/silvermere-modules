@@ -111,6 +111,20 @@ end
 
 The room's flags, each `true` or `false`: `protected` (no fighting), `patrol`, `owned`, `specalive` (its own special monster is alive), `cleanup`, `entryspell` and `ganghouse`. Empty for a room that doesn't exist. **Tier:** any.
 
+### `sm.room.set_protected(map, room, on)`
+
+Changes whether anyone may fight in a room, while the game runs.
+
+- **`on`** is `true` to protect it, `false` to lift its protection, or `nil` to give it back its own.
+- **It isn't saved.** After a restart the room is as it was defined, so set it again if it should last.
+- **It counts for everyone.** In a room whose protection is lifted players can attack each other too, not only your monsters.
+- **Returns** `false` for a room that doesn't exist. **Tier:** Action.
+
+```lua
+sm.room.set_protected(1, 297, false)   -- the bank, while the raid is in it
+sm.room.set_protected(1, 297, nil)     -- and afterwards
+```
+
 ## Hooks on rooms
 
 ### `sm.room.on(event, filter, fn)`

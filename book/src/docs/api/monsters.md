@@ -146,10 +146,11 @@ Walks it through an exit, by the rules it would follow on its own.
 | `direction` | `'north'`, `'ne'`, `'up'`, ..., or a list tried in order until one works. |
 | `opts.forced` | `true` pushes it: held, slowed or knocked down, it goes anyway. Closed doors and full rooms still stop it, and a stationary monster never moves. |
 | `opts.any_area` | `true` lets it into a room of another monster group, which it otherwise refuses. For a monster only your script moves. |
+| `opts.any_map` | `true` lets it through a map change, to a room of another map. Give `any_area` too: the room there is most likely another area's. The rest of its group doesn't follow it across, so walk each one. |
 | `opts.quiet` | `true` leaves out the game's lines, for a script that writes its own. |
 | `opts.followers` | Whether a group leader's group follows. Left out, they follow a walk but not a push. |
 
-- **Returns** `true` and the way it went, or `false` and why not: `'no_exit'`, `'closed'`, `'locked'`, `'special'` (an exit no monster takes), `'refused'` (another area's room), `'full'`, `'held'`, `'slowed'`, `'down'`, `'waiting'` (for its leader), `'stationary'` or `'gone'`.
+- **Returns** `true` and the way it went, or `false` and why not: `'no_exit'`, `'closed'`, `'locked'`, `'special'` (an exit no monster takes, a map change without `any_map` among them), `'refused'` (another area's room), `'full'`, `'held'`, `'slowed'`, `'down'`, `'waiting'` (for its leader), `'stationary'` or `'gone'`.
 - **Tier:** Action, and never inside a blow. [`commons.walk.monster`](commons.md#walkmonsterm-dir-opts) handles that for you, and adds `'random'`.
 
 ### `m:drop(item)`
@@ -202,6 +203,19 @@ A pinned monster keeps acting with no player near it: a caravan on the road.
 The game keeps only so many monsters awake (`game.buffers.monsbuf` in the server's config). Looking at a monster, or fighting it, wakes it and pushes another out. One that's pushed out stays where it is and does nothing until something looks at it again. A pinned one is never pushed out, but it takes up a place, so pin few. Pins are lost at a restart. Pets are pinned for you.
 
 </details>
+
+### `sm.monster_list()`
+
+How many monsters the game keeps awake: `{ size = 300, pinned = 12 }`, the places there are and how many pinned monsters have one. Look before you pin a lot of them. **Tier:** any.
+
+```lua
+local list = sm.monster_list()
+if list.size - list.pinned < 60 then
+  sm.log('warn', 'the caravan needs 60 free places: raise game.buffers.monsbuf')
+end
+```
+
+60 is twice what this caravan has out at once, so the rest of the world still has room.
 
 ## Pets
 

@@ -368,6 +368,7 @@ orc thief has nothing to tell you!
 
 - **`magicres`:** its resistance to spells cast at it, and to being knocked down by a smash.
 - **`charmlvl`, `charmres`:** a caster below `charmlvl` can't charm it at all, and `charmres` is its resistance to charm and enslave spells.
+- **`friendly_spells = true`:** players can heal and bless it, as they can another player: `cast mend soldier`. For guards and soldiers on the players' side. It can still be fought.
 - **`undead = true`:** spells that only hurt the undead (Kill Dead) affect it.
 - **`abilities`:** up to 10, written as for classes: `{ { name = 'Dodge', value = 10 } }`.
 - **`tags`:** `tags = { 'thief' }` is accepted and kept, as for items, but hooks have no `has_tag` for monsters yet. Until they do, keep a list of your monster numbers in the pack (`M.THIEF`).
