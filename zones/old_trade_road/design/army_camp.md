@@ -3,7 +3,8 @@
 North of the road's last bend the royal army is building a camp to last. Today it's only mentioned: the bridge's
 soldiers, Captain Janus's map, the first plan of the road. This is the camp itself, behind the gate at room 28.
 
-**Status: draft,** nothing built. The [goatpath](goatpath.md) goes round it, and the supply wagon is a world event
+**Status: built,** and not yet played, but for the shops, the healer and the trainer, which wait for shop stock in
+silvermere-lua. The [goatpath](goatpath.md) goes round it, and the supply wagon is a world event
 ([events.md](../../../systems/events/design/events.md)).
 
 **The name:** it's the **royal army,** as everywhere in the game's text.
@@ -90,15 +91,16 @@ else lost.
 A world event: a wagon goes from the Western Gate to the camp.
 
 - **The way:** room 1 to room 28 and in at the gate, 28 moves, one a long tick. **14 minutes,** if nothing stops it.
-- **Who goes along:** a wagoner, 2 soldiers and an archer, as one band. The wagon is a monster too: 150 hit points, and it
+- **Who goes along:** a wagoner, 2 soldiers and an archer, as one band. The wagon is a monster too: 210 hit points, and it
   hits nobody.
 - **What goes wrong:** one or two ambushes at places picked beforehand: the dead bushes at room 4, the reeds before the
   bridge, the farm fork. Goblins from the road's own kinds, three or four each time,
   however many are escorting.
 - **It meets the raid** if both are out. The raiders like the wagon better than the bridge.
-- **When:** every 2 to 3 hours, with a player on. The sergeant and a crier at the Western Gate say so 2 minutes ahead.
-- **Unescorted, it gets through about half the time,** by the library's unwatched fights. That number is to be set by
-  simulation.
+- **When:** every 2 to 3 hours, with a player on, was the plan. As built it has no clock yet, and starts only when a sysop
+  asks. The sergeant and a crier at the Western Gate say so 2 minutes ahead.
+- **Unescorted, it gets through about half the time:** 139 of 300 measured, by the library's unwatched fights
+  (`wagons_nobody_helps` in `tests/wagon.rs`).
 - **Pay:** 1 gold and some experience for everyone who fought for it, and double from the quartermaster when it's in.
 
 **It's for lower levels than the raid:** levels 5 to 8, up to the bridge and past it.

@@ -4,7 +4,8 @@ War-horns in the north, and the tribes come down the [goatpath](goatpath.md). Th
 Silvermere, and go for the sheriff and the mayor in the bank. It's a world event, built on
 [events.md](../../../systems/events/design/events.md).
 
-**Status: draft,** nothing built. The numbers are a first set from a simulation with no players in it (section 9).
+**Status: built** (`raid/`), and not yet played. Section 9 has how often the city falls, measured on the real thing. It has no clock yet, and
+starts only when a sysop asks for it.
 
 **It doesn't scale and it isn't announced.** It gives plenty of warning, in clues players learn to read. Then they find
 somewhere safe, or risk their lives for the experience and the gold.
@@ -126,7 +127,7 @@ In the simulation the first group is in the bank after about 25 minutes.
 **While the raid is on:**
 
 - **City guards** are replaced by event ones: 100 hit points, armour 35/3, two blows of 5-18, **no regeneration.** One is
-  better than any raider, but they wear down. A post is filled again 5 minutes after it falls.
+  better than any raider, but they wear down. A post is filled again 7½ minutes after it falls (5 in the first plan, which made the city too strong).
 - **Watchmen,** like the army's soldiers at the Western Gate (46 hit points), leave the sheriff's street in groups of 3 every
   3 minutes and make for the bridge. At most 12 are out at once. No regeneration.
 - **The sheriff and the mayor** are in the bank, as event versions: the sheriff 500 hit points, armour 50/5, three blows of 10-30.
@@ -233,20 +234,22 @@ Only monsters on the active monster list act, and it has `game.buffers.monsbuf` 
 
 ## 9. The numbers
 
-[goatpath/raid.py](goatpath/raid.py) runs the whole raid with no players, 400 times each:
+Whole raids with no players, 400 of each by the plan's simulation, [goatpath/raid.py](goatpath/raid.py), and 60 of each by the game itself
+(`raids_nobody_stops` in `tests/raid_city.rs`):
 
-| | The city falls | After, half the time |
+| | The city falls, simulated | The city falls, built |
 |---|---|---|
-| Nobody helps | 70% | 91 minutes |
-| The camp helps from 10 min | 39% | 98 minutes |
-| The camp helps from 30 min | 44% | 98 minutes |
-| The camp helps from 60 min | 54% | 91 minutes |
+| Nobody helps | 70% | 78% |
+| The camp helps from 10 min | 39% | 33% |
+| The camp helps from 30 min | 44% | 38% |
+| The camp helps from 60 min | 54% | 45% |
 
-**What moves it most** is the sheriff's hit points: 450 gives about 80%, 550 about 57%. That's the one to turn once it's been tried on a server.
+The counter-attack frees what falls: 15 taken cities of 15, 78 to 80 minutes after the fall.
+
+**What moves it most,** in the simulation, is the sheriff's hit points: 450 gives about 80%, 550 about 57%. That's the one to turn once it's been tried on a server.
 It goes in `[settings]` with the rest.
 
-**What it leaves out:** players and their healing, and the fights only roughly. The real thing must work out unwatched fights by the same rules, or these numbers mean
-nothing. So the library's own fights are to be run through the same test.
+**What both leave out:** players and their healing. 60 raids are enough to tell 70% from 30%, not from 80%.
 
 ## 10. What the engine needs
 

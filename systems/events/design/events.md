@@ -3,7 +3,7 @@
 Things that happen on their own: a raid, a supply wagon on the road, a night of bad omens. This is the
 design of `events`, a system pack that zones build theirs on, as quests are built on `quest_tracker`.
 
-**Status: draft,** nothing built. It's designed around two real events, so it holds only what they need:
+**Status: built.** The book's chapter on a world event shows how to use it. It's designed around two real events, so it holds only what they need:
 
 | Event | What it needs | Designed in |
 |---|---|---|

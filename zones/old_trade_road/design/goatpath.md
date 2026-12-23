@@ -4,7 +4,7 @@ Orcs and goblins keep turning up at the Western Bridge. The army holds the road 
 nothing has come past the gate. Nothing has. The raiders use an old goatpath through the crags. It crosses the road
 behind the orc hole and comes out at the river.
 
-**Status: draft,** nothing built. The path is a place to level above 10, on a par with the dark cultists, clerics,
+**Status: built** (`goatpath.lua`), and not yet played. The path is a place to level above 10, on a par with the dark cultists, clerics,
 priests and paladins under the black house. The raid
 that comes down it is a world event, with a design of its own: [raid.md](raid.md).
 
