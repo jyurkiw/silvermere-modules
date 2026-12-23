@@ -10,7 +10,8 @@
 -- west_gate and east_gate are at the street's ends. Every name starts with fourways_.
 --
 -- Only its own people are made in it. Nothing follows anybody in: the gates are rooms of the type Guard, and the
--- game keeps every other type out of those. Outlaws are turned away as at the royal army's camp. The west, north and east gates are shut: their roads aren't built.
+-- game keeps every other type out of those. Outlaws are turned away as at the royal army's camp, on all seven ways
+-- in: the old trade road's, and those of the six roads out (roads_out.lua).
 --
 -- Returns { add(road), watch(room, dir), ready() }:
 --   add    adds the 25 rooms to the road's graph
@@ -22,6 +23,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local camp = sm.require('packs.old_trade_road.army_camp')
 local people = sm.require('packs.old_trade_road.monsters.fourways_people')
+local roads_out = sm.require('packs.old_trade_road.fourways.roads_out')
 
 local M = {}
 
@@ -76,8 +78,9 @@ function M.add(road)
         [[The lane runs along the foot of a short stone tower, and the ground in front of it is scorched. The
           shutters in the houses are nailed closed. The north gate is just ahead, and the crossroads south.]])
     room('north_lane', rb.N, 'north_gate', 'Fourways, North Gate',
-        [[The north gate is shut, with a tree trunk across it, and a heap of paving stones is piled against the
-          trunk. Cold air comes in underneath. The lane leads back south.]],
+        [[The north gate stands open just wide enough for a man and a pike. A tree trunk lies beside it, ready to
+          drop across, with a heap of paving stones. Cold air comes through. A road goes out to the north, and
+          the lane leads back south.]],
         people.GUARD, 2)
 
     -- the street, west of the crossroads and east
@@ -93,8 +96,9 @@ function M.add(road)
         [[It smells of horses to the north and of something a good deal worse to the south. The street has been
           swept anyway. It runs east, and west to the gate.]])
     room('street_w3', rb.W, 'west_gate', 'Fourways, West Gate',
-        [[The west gate is shut, and two wagons with their wheels off stand end to end behind it. A row of buckets
-          along the wall catches the rain, for the fires. The street runs east.]],
+        [[The west gate has been dragged open, and two wagons with their wheels off wait to be rolled across the
+          gap. Buckets along the wall catch the rain, for the fires. Two roads go out, west and northwest. The
+          street runs east.]],
         people.GUARD, 2)
     room('crossroads', rb.E, 'street_e1', 'Fourways Street',
         [[Two big houses face each other here. The inn is to the north, with every lamp lit. To the south is the
@@ -107,8 +111,9 @@ function M.add(road)
         [[A lantern hangs outside a house to the north, with a bench under it for those who are waiting. Boots go in
           and out of the guard house to the south. The street runs west, and east to the gate.]])
     room('street_e3', rb.E, 'east_gate', 'Fourways, East Gate',
-        [[The east gate is shut and barred, and somebody has hung a horseshoe on the bar. The gatehouse roof has
-          burned, and there's a sail stretched over what's left. The street runs west.]],
+        [[The east gate is open, and its bar stands against the wall with a horseshoe hung on it. A sail covers
+          what's left of the gatehouse roof. Three roads go out, northeast, east and southeast. The street runs
+          west.]],
         people.GUARD, 2)
 
     -- north of the street
@@ -155,6 +160,7 @@ end
 
 function M.ready()
     M.watch('north_road_60', 'north')
+    for _, r in ipairs(roads_out.ROADS) do M.watch(r.id:format(1), r.into) end
 end
 
 return M

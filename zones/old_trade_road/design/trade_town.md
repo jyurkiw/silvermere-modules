@@ -1,7 +1,7 @@
 # The trade post and its caravans (design)
 
-**Status: the design is finished, and being built.** The bridge, the road and the post with its people are in
-(`fourways/`). Section 8 has what's left. Section 9 has what's settled. Numbers
+**Status: the design is finished, and being built.** The bridge, the road, the post with its people, the six
+roads out and the siege are in (`fourways/`). Section 8 has what's left. Section 9 has what's settled. Numbers
 marked *proposed* are mine to change.
 
 Across the gorge the old trade road turns east, and comes to a trading post straight north of Silvermere. The black horse has it surrounded.
@@ -71,6 +71,9 @@ the post itself.
 - **No new camp.** The soldiers belong to the gates and the guard house.
 - **Inside** you see what a siege does: carts across the side streets, arrows in the roofs, prices to match.
 - **Only near players.** With nobody around, neither side is out, so it costs the server nothing.
+- **Built as** (`fourways/siege.lua`): bands of 3 to 5 in the third and fourth rooms from a gate, patrols of 4 between the first and the
+  fourth, and at most 24 monsters out over all seven roads. A band killed is back after 3 minutes, a patrol after 2. *Not measured:* which side
+  usually wins.
 
 ## 3. The post
 
@@ -368,12 +371,12 @@ what I'd do now so it fits:
 2. Ambushes that pay, for the supply wagon at once.
 3. The bridge, the road, and the post with its people. No services. **Built.**
 4. The new weapons, bows and armour, and the tower with its shops and trainer.
-5. The six roads out, the war bands and the patrols.
+5. The six roads out, the war bands and the patrols. **Built.**
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%.
 7. The shops in the park, the prize, and the way to Khazarad.
 8. `#debug spawn event trade_caravan`, `debug.md`, and a chapter in the book.
 
-**Room on the server:** about 60 monsters at once at worst, 24 of them the caravan itself. The raid needs 75.
+**Room on the server:** about 60 monsters at once at worst, 24 of them the caravan itself, and up to 24 more for the siege. The raid needs 75.
 
 ## 9. Settled
 

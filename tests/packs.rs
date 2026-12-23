@@ -82,6 +82,10 @@ mod old_trade_road_farm;
 mod old_trade_road_farmstead;
 #[path = "../zones/old_trade_road/tests/fourways.rs"]
 mod old_trade_road_fourways;
+#[path = "../zones/old_trade_road/tests/fourways_roads.rs"]
+mod old_trade_road_fourways_roads;
+#[path = "../zones/old_trade_road/tests/fourways_siege.rs"]
+mod old_trade_road_fourways_siege;
 #[path = "../zones/old_trade_road/tests/goatpath.rs"]
 mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/goatpath_quest.rs"]
