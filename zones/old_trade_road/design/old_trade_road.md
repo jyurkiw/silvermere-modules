@@ -208,7 +208,8 @@ Captain Janus and a tired priest; the giant cane toad; and random spawns along t
 ## The army's camp and the goatpath
 
 Drafts, not built: the camp behind the gate at room 28 ([army_camp.md](army_camp.md)), and the way the raiders take
-round it, from the orc hole to the bridge ([goatpath.md](goatpath.md)).
+round it to the bridge ([goatpath.md](goatpath.md)), a place to level above 10. That one also takes the road 13 rooms
+past the orc hole, to a broken bridge.
 
 ## Files
 

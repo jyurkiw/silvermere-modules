@@ -51,7 +51,7 @@ local events = sm.require('packs.events.events')
 events.define{
   id = 'goatpath_raid', name = 'The goatpath raid',
   when = { every = { 240, 360 }, players = 1 },
-  limit = 80,
+  limit = 100,
   first = 'muster',
   stages = {
     muster = { ticks = 4, enter = beat_the_drums, leave = send_the_bands },
