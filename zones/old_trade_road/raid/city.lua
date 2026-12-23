@@ -302,7 +302,7 @@ M.BANDS = {
     post = { pace = 15 },
     chiefs = { pace = 15, gone = function(ev) if ev.stage == 'march' then ev:go('taken') end end },
     watch = {
-        pace = 15, route = { city(SHERIFF_ST), M.ROUTE[2], M.ROUTE[1], road('trade_road_17'), road('western_bridge') },
+        pace = 15, route = { city(SHERIFF_ST), M.ROUTE[2], M.ROUTE[1], road('western_bridge') },
         arrive = 'Watchmen with pikes and lanterns come in from %s.', leave = 'The watchmen go off to %s.',
     },
     hunters = {
