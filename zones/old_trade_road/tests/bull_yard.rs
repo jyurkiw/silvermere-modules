@@ -17,7 +17,11 @@ use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{MessageLevel, MonsterType};
 use silvermere_types::ids::{ActiveMonsterId, RoomKey};
 
-const CAMPS: [(i32, i32); 8] = [
+const CAMPS: [(i32, i32); 12] = [
+    (6, 2),
+    (1, 7),
+    (7, 7),
+    (11, 5),
     (1, 1),
     (9, 1),
     (3, 3),

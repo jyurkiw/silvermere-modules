@@ -40,7 +40,8 @@ local CAMP = { { TRIBESMAN, weight = 3 }, { HUNTSMAN, weight = 2 }, { RUSTLER, w
 local GOBLINS = { TRIBESMAN, HUNTSMAN, RUSTLER }
 
 -- the camps, by cell: no two side by side, and none at the gate (5,0) or his own ground (6,4)
-local CAMPS = { '1,1', '9,1', '3,3', '11,3', '0,5', '8,5', '4,6', '10,7' }
+local CAMPS = { '1,1', '9,1', '3,3', '11,3', '0,5', '8,5', '4,6', '10,7',
+    '6,2', '1,7', '7,7', '11,5' }
 
 local CAMP_TEXT = [[The grass has been trampled flat around a cold cookfire here. Snares of
     knotted rope lie half hidden, and the bones of a cow have been picked clean.]]

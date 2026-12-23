@@ -334,7 +334,8 @@ local function begin_run()
     mine.state = 'now'
     mazes:put(mine)
   end
-  if came == 'next' then clear_the_corn() end
+  -- 'first' too: it may take the place of one that wasn't fit to use
+  if came ~= 'now' then clear_the_corn() end
   M.maze.grown_at = mazes:get(M.maze.id).grown_at
   -- what was there at the start and isn't this maze has had its day; one grown since stays
   local keep, old = { [M.maze.id] = true }, {}

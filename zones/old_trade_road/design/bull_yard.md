@@ -22,7 +22,8 @@ been tried by a real party yet.
 
 ## The camps
 
-Eight, none beside another: 1,1 - 9,1 - 3,3 - 11,3 - 0,5 - 8,5 - 4,6 - 10,7. Each holds 2 to 4
+Twelve, none beside another: 1,1 - 9,1 - 6,2 - 3,3 - 11,3 - 0,5 - 8,5 - 11,5 - 4,6 - 1,7 - 7,7 -
+10,7. Each holds 2 to 4
 goblins, three tribesmen to two huntsmen to one rustler on average.
 
 | When | What spawns |

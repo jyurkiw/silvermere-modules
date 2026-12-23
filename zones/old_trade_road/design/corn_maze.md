@@ -89,7 +89,7 @@ Wherever rooms of two sections lie side by side, there may be a secret path betw
 - No open way joins two sections.
 - With the secret paths, the bull can reach every section.
 - The heart has exactly one way in.
-- There are at least 9 dead ends, enough for the camps.
+- There are at least 9 dead ends, and at least 27 camps.
 
 If 60 tries fail, the last maze is kept and the log says so.
 
@@ -418,8 +418,11 @@ perhaps the southern slums. That's work of its own, and none of the maze's numbe
 
 ### The camps
 
-- **7 to 9,** drawn again for each maze, in dead ends of the false branches. Each section gets at
-  least one and at most three.
+- **27 to 30,** drawn again for each maze and shared out evenly: 6 to 8 a section. The dead ends of
+  the false branches come first, then any room of a branch or a main path. No two are joined by an
+  open way, and none is in a section's way in or its centre, or one step from either. (It was 7 to 9,
+  in dead ends only, until pack 0.25.0. A maze kept from before has too few, so the server grows
+  another at its next start.)
 - **2 to 4 goblins each:** tribesmen, huntsmen and rustlers, 3 to 2 to 1. When a camp fills, and what
   the Bull does to it, are as in the fenced field.
 - **One camp in three has a warlock,** never more than one, and always at least one tribesman to
