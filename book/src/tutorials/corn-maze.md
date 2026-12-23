@@ -21,7 +21,7 @@ Read [New rooms and a new map](old-trade-road.md) first. If you want to make a r
 | `maze.lua` | the rooms, the tables, `SYS OTR` |
 | `secrets.lua` | the hidden paths |
 | `bull.lua` | the Bull |
-| `heart.lua` | the door and the room behind it |
+| `heart.lua` | the door, the room behind it and the pit below |
 
 The code here is cut down to what each section is about. The files have the rest. The plan they were
 built from is
@@ -378,7 +378,17 @@ return { to = to, type = 'door', key = S.ATHAME, lock = 'locked', open_steps = 1
 - **`open_steps`** is how long it stays unlocked. One step is about 5 minutes.
 - **`before_open`** is asked for each way of opening it. `ctx.how` is `'open'`, `'pick'`, `'bash'` or
   `'key'`. A string refuses with that line, and returning nothing lets the game decide.
-- **`unlocked`** runs as it unlocks. `rise()` puts the goblin war-shaman in the room.
+- **`unlocked`** runs as it unlocks. `rise()` puts the goblin war-shaman in the pit under it.
+
+Behind the door is only a ladder down. The pit is **one room that's the same in every maze**, and its way up goes to wherever
+the heart is this time:
+
+```lua
+exits = { [rb.U] = above }
+```
+
+- **`rb.U`** is the direction up, from `commons`.
+- **`above`** is the name of the heart's room, `olgam_cornfield_maze_9_10` for one.
 
 > **Always leave a way out.** The exit back is an ordinary one, not a door. If it were a door, it would lock
 > too, with a party inside.

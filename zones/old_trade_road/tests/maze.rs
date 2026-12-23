@@ -618,10 +618,11 @@ fn ayla(w: &mut World, key: RoomKey) -> SessionId {
 
 #[test]
 fn whoever_logged_off_inside_is_outside_after_a_start() {
-    for (x, y) in [(1, 1), (5, 0)] {
+    let places: [fn() -> RoomKey; 3] = [|| cell(1, 1), || cell(5, 0), pit];
+    for place in places {
         let mut w = world();
         tick(&mut w);
-        let inside = cell(x, y);
+        let inside = place();
         // no mark: the server crashed, or was an older one
         let id = ayla(&mut w, inside);
         hook(&mut w, "login", id);
@@ -1657,10 +1658,14 @@ fn a_path_he_took_can_be_found_for_half_an_hour_on_each_side() {
 
 /// Walks a way, and whether that took her to `to`.
 fn move_there(w: &mut World, id: SessionId, dir: &str, to: RoomKey) -> bool {
-    let n = ["north", "south", "east", "west"]
-        .iter()
-        .position(|d| *d == dir)
-        .unwrap();
+    let n = match dir {
+        "up" => 8,
+        "down" => 9,
+        _ => ["north", "south", "east", "west"]
+            .iter()
+            .position(|d| *d == dir)
+            .unwrap(),
+    };
     move_user(w, id, n as i16, 0);
     rooms::run_queued(w);
     at(w, id) == to
@@ -1681,6 +1686,11 @@ fn heart(w: &World) -> (RoomKey, RoomKey, &'static str) {
         other => panic!("one way out: {other}"),
     };
     (cell(x, y), cell(before.0, before.1), way)
+}
+
+/// Down the ladder from the heart.
+fn pit() -> RoomKey {
+    named("olgam_cornfield_pit")
 }
 
 fn back(way: &str) -> &'static str {
@@ -1751,11 +1761,10 @@ fn only_the_athame_opens_the_heart_and_it_is_used_up() {
     assert_eq!(has(&w, id, "goblin athame"), 0, "{said}");
     say(&mut w, id, &format!("open {way}"));
     assert!(move_there(&mut w, id, way, heart));
-    let there: Vec<_> = monsters(&w, heart)
-        .iter()
-        .map(|&m| name_of(&w, m))
-        .collect();
-    assert_eq!(there, ["goblin war-shaman"]);
+    assert!(monsters(&w, heart).is_empty(), "he's below");
+    assert_eq!(names(&w, pit()), ["goblin war-shaman"]);
+    assert!(move_there(&mut w, id, "down", pit()));
+    assert!(move_there(&mut w, id, "up", heart));
     // out, and a friend goes in: it's open for the party
     assert!(move_there(&mut w, id, back(way), before));
     let bern = player(&mut w, "Bern", before);
@@ -1801,8 +1810,9 @@ fn with_the_shaman() -> (World, SessionId, RoomKey, ActiveMonsterId) {
     rooms::run_queued(&mut w);
     say(&mut w, id, &format!("open {way}"));
     assert!(move_there(&mut w, id, way, heart));
-    let m = monsters(&w, heart)[0];
-    (w, id, heart, m)
+    assert!(move_there(&mut w, id, "down", pit()));
+    let m = monsters(&w, pit())[0];
+    (w, id, pit(), m)
 }
 
 #[test]
@@ -1849,8 +1859,8 @@ fn the_goblin_war_shaman_calls_three_once_and_throws_poison_every_five_rounds() 
 
 #[test]
 fn he_always_leaves_the_chest_and_each_athame_brings_another() {
-    let (mut w, id, heart, m) = with_the_shaman();
-    let (_, before, way) = self::heart(&w);
+    let (mut w, id, pit, m) = with_the_shaman();
+    let (heart, before, way) = self::heart(&w);
     let key = |w: &mut World| {
         give(w, id, "goblin athame");
         let i = ["north", "south", "east", "west"]
@@ -1863,36 +1873,42 @@ fn he_always_leaves_the_chest_and_each_athame_brings_another() {
         say(w, id, &format!("open {way}"));
     };
     kill(&mut w, m, id);
-    assert_eq!(on_the_floor(&w, heart, "thorn-bound chest"), 1);
-    assert!(monsters(&w, heart).is_empty());
+    assert_eq!(on_the_floor(&w, pit, "thorn-bound chest"), 1);
+    assert!(monsters(&w, pit).is_empty());
+    assert!(move_there(&mut w, id, "up", heart));
     assert!(move_there(&mut w, id, back(way), before));
     clear(&mut w, before);
     for chests in 2..=8 {
         key(&mut w);
         assert!(move_there(&mut w, id, way, heart));
-        assert_eq!(monsters(&w, heart).len(), 1);
-        let m = monsters(&w, heart)[0];
+        assert!(move_there(&mut w, id, "down", pit));
+        assert_eq!(monsters(&w, pit).len(), 1);
+        let m = monsters(&w, pit)[0];
         kill(&mut w, m, id);
-        assert_eq!(on_the_floor(&w, heart, "thorn-bound chest"), chests);
+        assert_eq!(on_the_floor(&w, pit, "thorn-bound chest"), chests);
+        assert!(move_there(&mut w, id, "up", heart));
         assert!(move_there(&mut w, id, back(way), before));
     }
     // with somebody still in there he comes again too, but never a second one beside him
-    let bern = player(&mut w, "Bern", heart);
+    let bern = player(&mut w, "Bern", pit);
     key(&mut w);
-    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    assert_eq!(names(&w, pit), ["goblin war-shaman"]);
     key(&mut w);
-    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    assert_eq!(names(&w, pit), ["goblin war-shaman"]);
+    assert!(move_there(&mut w, bern, "up", heart));
     assert!(move_there(&mut w, bern, back(way), before));
     // one that nobody finished is gone when the door opens again, with his guards
     key(&mut w);
     assert!(move_there(&mut w, id, way, heart));
-    let old = monsters(&w, heart)[0];
+    assert!(move_there(&mut w, id, "down", pit));
+    let old = monsters(&w, pit)[0];
     end_round(&mut w);
     round(&mut w, &[old]);
-    assert_eq!(monsters(&w, heart).len(), 4);
+    assert_eq!(monsters(&w, pit).len(), 4);
+    assert!(move_there(&mut w, id, "up", heart));
     assert!(move_there(&mut w, id, back(way), before));
     key(&mut w);
-    assert_eq!(names(&w, heart), ["goblin war-shaman"]);
+    assert_eq!(names(&w, pit), ["goblin war-shaman"]);
     lua::stop();
 }
 
@@ -1922,14 +1938,29 @@ fn the_bull_drops_the_athame_whoever_kills_him() {
 }
 
 #[test]
-fn nothing_spawns_in_the_heart_or_wanders_in() {
+fn nothing_spawns_in_the_heart_or_the_pit() {
     let (mut w, _, heart, ..) = at_the_door();
-    let r = w.room(heart).unwrap();
-    assert_eq!((r.minlevel, r.maxlevel, r.mongroup), (0, 0, 0));
-    player(&mut w, "Bern", heart);
+    for (key, who) in [(heart, "Bern"), (pit(), "Cole")] {
+        let r = w.room(key).unwrap();
+        assert_eq!((r.minlevel, r.maxlevel, r.mongroup), (0, 0, 0));
+        player(&mut w, who, key);
+    }
     for _ in 0..50 {
         silvermere_engine::monsters::spawn_pass::generate_monsters_near_users(&mut w);
     }
+    assert!(monsters(&w, heart).is_empty() && monsters(&w, pit()).is_empty());
+    lua::stop();
+}
+
+/// The war-shaman used to stand in the heart itself, and monsters are kept over a restart.
+#[test]
+fn a_war_shaman_left_at_the_top_of_the_ladder_is_gone_at_the_next_start() {
+    let w = maze();
+    lua::stop();
+    let mut w = world_after(Some(&w.pack_stores));
+    let (heart, ..) = heart(&w);
+    put_monster(&mut w, heart, "goblin war-shaman");
+    tick(&mut w);
     assert!(monsters(&w, heart).is_empty());
     lua::stop();
 }
