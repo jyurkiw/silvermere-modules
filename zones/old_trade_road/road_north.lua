@@ -1,6 +1,7 @@
 -- The road past the orc hole (design/goatpath.md, section 1): from the fork at room 33 it goes on
--- north for 13 rooms, worse and worse kept, to the Broken Bridge. Room 36 is the crossing, where the
--- old goatpath cuts over it. The next zone starts across the gorge.
+-- north for 13 rooms, worse and worse kept, to the gorge. Room 36 is the crossing, where the
+-- old goatpath cuts over it. Room 46 is the south end of the merchants' bridge, and what's across it is
+-- fourways/road.lua's.
 --
 -- Returns add(road): adds rooms 34 to 46 to the road's graph. old_trade_road.lua calls it after
 -- everything else, so that on a new server the rooms made before keep their numbers.
@@ -67,13 +68,5 @@ return function(road)
         { [43] = 'An old wagon wheel stands propped against nothing.',
           [45] = 'The heather is torn up, as if something had been dragged through it.' },
         { [44] = lookout() },
-        { [46] = {
-            id = 'trade_road_46',
-            name = 'The Broken Bridge',
-            desc = [[The old trade road ends in the air. Two stone piers stand in the gorge, one behind
-              the other, with nothing between them but wind and a river too far down to hear
-              well. On the other side the road goes on, green and empty. Whoever broke the
-              bridge took the keystones with them. The only way is back southeast.]],
-            spawn = WANDERERS,
-        } })
+        { [46] = sm.require('packs.old_trade_road.fourways.road').SOUTH_END })
 end

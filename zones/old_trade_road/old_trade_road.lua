@@ -4,8 +4,9 @@
 --
 --   * western_gate.lua: room 1/47 becomes the Western Gate, where the road starts
 --   * warmage_camp.lua: GO TRAIL from room 6 to the hidden warmage camp
---   * road_north.lua: past the orc hole, rooms 34 to 46, to the Broken Bridge
+--   * road_north.lua: past the orc hole, rooms 34 to 46, to the gorge
 --   * goatpath.lua: the old goatpath, from the road's crossing to the Western Bridge
+--   * fourways/: over the gorge, the road to the trade post, and the post
 --
 -- The road is on a map of its own (18, the first map the game doesn't use).
 
@@ -273,6 +274,10 @@ sm.require('packs.old_trade_road.road_north')(road)
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 goatpath.build(road)
 army_camp.add(road)
+-- last, so that on a new server the road's other rooms keep their numbers
+sm.require('packs.old_trade_road.fourways.road').add(road)
+local fourways = sm.require('packs.old_trade_road.fourways.town')
+fourways.add(road)
 sm.require('packs.old_trade_road.berserk')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
@@ -287,6 +292,7 @@ sm.require('packs.old_trade_road.supplies').ready()
 sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 goatpath.ready()
 army_camp.ready()
+fourways.ready()
 sm.require('packs.old_trade_road.army_services').ready()
 sm.require('packs.old_trade_road.raid.raid')
 sm.require('packs.old_trade_road.wagon.wagon')
