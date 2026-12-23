@@ -175,7 +175,7 @@ fn the_fighters_are_as_strong_as_the_design_has_them() {
         ("orc berserker", 90, 30, 3, 160),
     ] {
         let k = w.monsters.values().find(|m| m.name == name).unwrap();
-        let has = (k.maxhp as i32, k.ac as i32, k.dr as i32, k.exp as i32);
+        let has = (k.maxhp as i32, k.ac as i32, k.dr as i32, k.exp);
         assert_eq!(has, (hp, ac, dr, exp), "{name}");
         // the server keeps them added up
         let pct = k.attacks.iter().map(|a| a.pct as i32).max();
