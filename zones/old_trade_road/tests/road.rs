@@ -92,6 +92,20 @@ const FOURWAYS: [(&str, &str); 8] = [
     ("town", include_str!("../fourways/town.lua")),
 ];
 
+/// The trade caravan's files, `caravan/<name>.lua`.
+const CARAVAN: [(&str, &str); 5] = [
+    ("caravan", include_str!("../caravan/caravan.lua")),
+    (
+        "caravan_monsters",
+        include_str!("../caravan/caravan_monsters.lua"),
+    ),
+    ("sides", include_str!("../caravan/sides.lua")),
+    ("spill", include_str!("../caravan/spill.lua")),
+    ("burning", include_str!("../caravan/burning.lua")),
+];
+/// What a wagon of it spills.
+pub const GOOD_SHELF: [i32; 9] = [1169, 1361, 686, 1229, 727, 733, 728, 752, 1228];
+
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
@@ -237,7 +251,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         let number = ShopNo(n);
         w.shops.insert(number, shop(number, kind));
     }
-    for n in CAMP_GOODS {
+    for n in CAMP_GOODS.into_iter().chain(GOOD_SHELF) {
         let number = silvermere_types::ids::ItemNo(n);
         let mut item = blank::clear_item(number);
         item.name = format!("goods {n}");
@@ -338,6 +352,12 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
             for (file, text) in FOURWAYS {
                 src.push((
                     format!("packs/old_trade_road/fourways/{file}.lua"),
+                    text.into(),
+                ));
+            }
+            for (file, text) in CARAVAN {
+                src.push((
+                    format!("packs/old_trade_road/caravan/{file}.lua"),
                     text.into(),
                 ));
             }

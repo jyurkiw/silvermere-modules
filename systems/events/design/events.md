@@ -90,6 +90,7 @@ it can be too much for whoever is in its way.
 
 **Several at once:** one event of a kind at a time, always. Two different ones may run together unless either
 names the other in `not_with`. The raid and the wagon should meet.
+`not_during` is the same one way: a caravan doesn't set out in a raid, but a raid can begin with a caravan out.
 
 ## 3. Bands
 
@@ -105,6 +106,36 @@ local band = ev:band{ id = 'first', monsters = { LEADER, TRIBESMAN, TRIBESMAN },
 - **The monsters are real and pinned,** so players can meet, follow or ambush them anywhere. The game keeps 300
   monsters awake by default.
 - **They're of type `Lair`,** which the game never wanders, and walk with `any_area`. The Bull does the same.
+
+### Several in a line
+
+A caravan is too many monsters for one room, which holds 15. So it's several bands, each a room behind the one ahead:
+
+```lua
+local bands = ev:line('wagons', { { WAGON, ESCORT }, { WAGON, ESCORT } }, { { name = 'first' }, { name = 'second' } })
+```
+
+- **They start in one room,** and the first goes on. The next follows as soon as it would still be a room behind.
+- **One ahead that's held up by a fight holds those behind it.** One behind that's held up doesn't hold those ahead.
+- **When a band is dead,** the next closes up to the one before it.
+- **It never goes into a room that can't take all of it,** for four turns. Then those there's room for go in, and the rest catch up.
+- **`band:hold()`** keeps a band where it is until `band:hold(false)`, and **`band:join(kinds)`** adds to it on the way. With more than
+  15 at the start, have some join later.
+- **`band:go_to`** takes a band out of its line.
+
+### Who stands in front
+
+```lua
+sides = { caravan = { kinds = { WAGON, MERCHANT, ESCORT },
+                      protect = { by = { ESCORT }, whom = { WAGON, MERCHANT }, pct = 75 } } }
+```
+
+- **Between monsters** it's asked every round: with an escort in the room, 75 in 100 of the rounds meant for a wagon go to an escort. One who has
+  stepped in front of somebody stays there, so it isn't another each round.
+- **For a player's attack** it's asked as they start it, by the game's own rule for guards (`before_attack`), and once: the game has no way to turn a
+  fight that has begun. When the escort is dead they have to attack again, and are asked again.
+- **The line is the game's** for both: *"caravan guard moves to protect trade wagon"*.
+- **A spell on the whole room** hits everybody in it, as ever.
 
 ### Fights nobody sees
 

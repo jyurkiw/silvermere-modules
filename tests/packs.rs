@@ -76,6 +76,8 @@ mod old_trade_road;
 mod old_trade_road_army_camp;
 #[path = "../zones/old_trade_road/tests/bull_yard.rs"]
 mod old_trade_road_bull_yard;
+#[path = "../zones/old_trade_road/tests/caravan.rs"]
+mod old_trade_road_caravan;
 #[path = "../zones/old_trade_road/tests/farm.rs"]
 mod old_trade_road_farm;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]

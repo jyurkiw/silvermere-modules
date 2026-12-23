@@ -52,3 +52,28 @@ An event too, `supply_wagon`, with a feed of that name. A raid can go on beside 
 | `#debug spawn event supply_wagon road` | it leaves at once |
 | `#debug spawn event supply_wagon fast` | it walks a room every 3 seconds, not every 30 |
 | `#debug end event supply_wagon` | takes it away. Supplies stay as they were |
+
+## The trade caravan
+
+An event too, `trade_caravan`, with a feed of that name in the [events](../../systems/events/debug.md) pack's log. Besides every
+event's own lines, it writes:
+
+| Line | Means |
+|---|---|
+| `3 wagons load` | a caravan of three (or 4) stands in the yard at Fourways. The horns are heard five minutes later |
+| `pack of 5 comes out at wagon 2, at 18/1174` | five of them, in the room with the second wagon: map 18, room 1174. One line for each wagon that's left, each time they come out. Fewer than its size when the room is full, and 0 when there was no room for any |
+| `wagon burns at 18/1174, 2 things spilled` | a wagon was killed there, by anybody or anything. It burns for 30 minutes |
+| `2 of 3 wagons are in the park, with 3 merchants` | everybody who's coming is there: wagons, and merchants who still have one |
+
+Its bands are `wagon`, one for each wagon with its people, and `pack`. `band wagon is joined by 2 of 2` is a wagon's guards, who
+meet it in the street, and `band wagon has arrived` comes twice for each: at the Fountain, and in its own room of the park.
+
+| Command | Does |
+|---|---|
+| `#debug spawn event trade_caravan` | a caravan loads in the yard at Fourways, and leaves in 10 minutes. Not in a raid |
+| `#debug spawn event trade_caravan road` | it leaves at once |
+| `#debug spawn event trade_caravan fast` | it walks a room every 3 seconds, not every 30 |
+| `#debug spawn event trade_caravan small` | three wagons, and the fewest and smallest packs |
+| `#debug caravan leave` | it has finished loading |
+| `#debug caravan ambush` | packs come out at every wagon at the first one's next step |
+| `#debug end event trade_caravan` | takes it away, with whatever came out at it. Wagons that burn go on burning |

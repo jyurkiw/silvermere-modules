@@ -20,7 +20,10 @@
 --
 -- Every function gets `ev`: ev.data (its own values, saved), ev.stage, ev.ticks, ev.small,
 -- ev:go(stage), ev:finish(how), ev:say(where, text, colour), ev:credit(p, points) and ev:ranks()
--- for who took part, and ev:band(type, kinds) and ev:bands(type) (bands.lua has those).
+-- for who took part, and ev:band(type, kinds), ev:line(type, list) and ev:bands(type) (bands.lua has those).
+--
+-- Two that can't go on at once: not_with = { 'other' } keeps either from starting beside the other, and
+-- not_during = { 'other' } only this one.
 --
 -- The schedule: M.schedule() is what's coming, soonest first; M.due(id), M.hasten(id, minutes),
 -- M.put_off(id, minutes) and M.due_in(id, minutes) are for a pack to move its events about.
@@ -214,6 +217,19 @@ function Ev:band(type_name, kinds, data, at)
   return band
 end
 
+-- Several bands of one type, one behind the other (bands.lua): `list` has each one's kinds, the first in front,
+-- and `datas` each one's data. Returns the bands.
+function Ev:line(type_name, list, datas)
+  local run = self[RUN]
+  if type(list) ~= 'table' or type(list[1]) ~= 'table' or not (run.def.bands[type_name] or {}).route then
+    error('ev:line(type, { { kinds }, ... }, { data, ... }): ' .. run.def.id .. ' needs a band `'
+      .. tostring(type_name) .. '` with a route', 2)
+  end
+  local out = bands.send_line(run, type_name, list, datas)
+  log(run.def.id, 'info', 'line of %d bands %s sent out, of %d', #out, type_name, #list)
+  return out
+end
+
 -- its bands that are still about, of one type or all
 function Ev:bands(type_name)
   local out = {}
@@ -226,7 +242,7 @@ end
 local function new_run(def, was)
   local run = { def = def, stage = was.stage, ticks = was.ticks or 0, stage_ticks = was.stage_ticks or 0,
                 small = was.small or false, fast = was.fast or false, credit = was.credit or {},
-                bands = {}, member = {}, woken = {}, fighting = {} }
+                bands = {}, member = {}, woken = {}, fighting = {}, meant = {} }
   -- a band's own functions, as the event's
   function run.call(fn, band)
     call(run, fn, band)
@@ -294,7 +310,7 @@ end
 
 local function rival(def)
   for id in pairs(runs) do
-    if def.not_with[id] or defs[id].not_with[def.id] then return id end
+    if def.not_with[id] or def.not_during[id] or defs[id].not_with[def.id] then return id end
   end
 end
 
@@ -543,6 +559,9 @@ end
 local function check_bands(def, id)
   for name, side in pairs(def.sides or {}) do
     check(type(side) == 'table' and type(side.kinds) == 'table', id, 'side ' .. tostring(name) .. ' needs its `kinds`')
+    local p = side.protect
+    check(p == nil or type(p) == 'table' and type(p.by) == 'table' and type(p.whom) == 'table' and whole(p.pct, 1)
+      and p.pct <= 100, id, 'side ' .. tostring(name) .. ': `protect` is { by = { kinds }, whom = { kinds }, pct = 1 to 100 }')
   end
   for name, b in pairs(def.bands or {}) do
     local what = 'band ' .. tostring(name) .. ': '
@@ -581,10 +600,12 @@ function M.define(def)
   check(when.players == nil or whole(when.players, 1), id, '`when.players` is 1 or more')
   local not_with = {}
   for _, other in ipairs(def.not_with or {}) do not_with[other] = true end
+  local not_during = {}
+  for _, other in ipairs(def.not_during or {}) do not_during[other] = true end
 
   defs[id] = {
     id = id, name = def.name, limit = def.limit, monsters = def.monsters, first = def.first,
-    stages = def.stages, finish = def.finish, resume = def.resume, not_with = not_with,
+    stages = def.stages, finish = def.finish, resume = def.resume, not_with = not_with, not_during = not_during,
     sides = def.sides or {}, bands = {},
     when = { every = when.every, first = when.first, from = when.from,
              chance = when.chance, players = when.players or 1 },
@@ -594,7 +615,7 @@ function M.define(def)
     for k, v in pairs(b) do copy[k] = v end
     defs[id].bands[name] = copy
   end
-  defs[id].side_of, defs[id].first_of = bands.sides(def)
+  defs[id].side_of, defs[id].first_of, defs[id].protected = bands.sides(def)
   feeds[id] = def.name
   dbg.register('events', { feeds = feeds })
   -- hooks for each event, registered while its own file loads: one stopped for running past
@@ -606,6 +627,10 @@ function M.define(def)
   sm.on('hit_roll', function(attacker, defender)
     if runs[id] then bands.blow(runs[id], attacker, defender) end
   end)
+  -- at any time: some of its monsters may be about after it's over
+  if next(defs[id].protected) then
+    sm.on('before_attack', function(_, monster) return bands.step_in(defs[id], monster) end)
+  end
 end
 
 return M
