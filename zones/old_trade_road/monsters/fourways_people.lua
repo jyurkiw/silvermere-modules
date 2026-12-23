@@ -117,12 +117,21 @@ M.WIZARD = person {
     arrive = 'From %s, %s sweeps in.',
     death = 'Aldous Pell says that you\'ll be hearing from him, and dies.',
     greeting = '"Pell," says the wizard. "Aldous Pell. You\'ll have heard of me, or you\'ll have heard of JORAH, and '
-        .. 'I\'m sorry for you. Mind the LETTERS."',
+        
+        .. 'I\'m sorry for you. Mind the LETTERS, and you may go UPSTAIRS."',
     answers = {
         { 'JORAH', '"Oh, he has a blue tower. A tall one. And you pay for every inch of it! I taught that man to boil '
             .. 'an egg. By fire, by lightning AND by post. Has he ever once mentioned it?"' },
         { 'LETTERS', '"From my former towers. Read the signatures, not the words. Jealousy has a very particular '
             .. 'handwriting."' },
+        { 'UPSTAIRS', '"Light BLADES, then heavy ones and things to hit people with, then BOWS and a very nice line '
+            .. 'in SCALES. I\'m at the top, when I\'m TEACHING."' },
+        { 'BLADES', '"Every one of them better than it was. I did that. Hence the PRICES."' },
+        { 'BOWS', '"The fey-oak ones are still growing. Don\'t leave one in the umbrella stand."' },
+        { 'SCALES', '"Drake. The drake objected, and then it didn\'t."' },
+        { 'TEACHING', '"Anybody who can get up the stairs, and has something left to learn that I can still remember. '
+            .. 'JORAH turns people away. I charge them."' },
+        { 'PRICES', '"I\'m told Jorah asks as much for less. I\'m told it by me, but I have it on good authority."' },
         { 'SIEGE', '"Is it still going on?" says the wizard.' },
     },
 }

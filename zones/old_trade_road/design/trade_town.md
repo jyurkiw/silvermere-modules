@@ -155,6 +155,9 @@ The Blue Tower already has the glowing broadsword, the fine silvery broadsword a
 
 The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells today. The game spells it *sabre*, and I'd keep that.
 
+**As built,** the silvered weapons don't yet hurt the undead any more than others do: a script can't ask whether a monster is undead. They're
+tagged `silvered`, ready for it.
+
 **Bows:**
 
 | | Stock | Glowing (level 10) | Fey-oak (level 20) |
@@ -166,6 +169,9 @@ The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells
 
 Fey-oak also gives +2 to dodge, and shoots a little faster. For comparison, the stock sapling longbow is 7-19 at level 30.
 
+The glowing bows aim 3 better than the plain ones and cost 400 gold before markup, as the other glowing weapons do. Fey-oak aims 5 better, and
+costs 1,200.
+
 **Drake-scale armour.** The Blue Tower's chain is a step up from plain chain at level 15 and again at 30. Scale has no step until the
 crimson at 40, and nothing between. Drake-scale goes there, at **level 20**:
 
@@ -176,6 +182,8 @@ crimson at 40, and nothing between. Drake-scale goes there, at **level 20**:
 | **Gauntlets** | 60/6 | **68/7** | 75/8 | 65/7 |
 | **Weight,** tunic | 800 | **700** | 1000 | 1200 |
 | **Price,** tunic, before markup | 25 gold | **2,000 gold** | 12,000 gold | 9,000 gold |
+
+The leggings are 640 gold and the gauntlets 320, and each weighs 220.
 
 ## 4. The caravan's journey
 

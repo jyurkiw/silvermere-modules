@@ -81,7 +81,11 @@ const FARM: [(&str, &str); 6] = [
 ];
 
 /// The trade post's files, `fourways/<name>.lua`.
-const FOURWAYS: [(&str, &str); 4] = [
+const FOURWAYS: [(&str, &str); 8] = [
+    ("armour", include_str!("../fourways/armour.lua")),
+    ("services", include_str!("../fourways/services.lua")),
+    ("tower", include_str!("../fourways/tower.lua")),
+    ("weapons", include_str!("../fourways/weapons.lua")),
     ("road", include_str!("../fourways/road.lua")),
     ("roads_out", include_str!("../fourways/roads_out.lua")),
     ("siege", include_str!("../fourways/siege.lua")),
@@ -136,7 +140,7 @@ const CAMP_GOODS: [i32; 24] = [
 ];
 
 /// One of the city's shops, with nothing on its shelves.
-fn shop(number: ShopNo, shop_type: ShopType) -> Shop {
+pub fn shop(number: ShopNo, shop_type: ShopType) -> Shop {
     Shop {
         number,
         name: format!("Shop {}", number.0),
@@ -240,6 +244,8 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         item.gettable = 1;
         w.items.entry(number).or_insert(item);
     }
+    // what Fourways' weapons and armour are made like, and what its shops sell
+    crate::old_trade_road_fourways_tower::stand_ins(&mut w);
     for (n, kind) in [
         (KEY_ITEM, silvermere_types::enums::ItemType::Key),
         (CHEST_ITEM, silvermere_types::enums::ItemType::Container),
