@@ -12,8 +12,9 @@
 --   * Neither side goes into the post: the script never walks them there, and the gates' rooms refuse them anyway.
 --   * The soldiers turn on outlaws, as the guards do.
 --
--- Returns { SIDES, CAP, APPROACHES, ready() }: SIDES is { horde = { kinds }, army = { kinds } }, who is at war round
--- the post. APPROACHES is, once ready() has run, { [i] = { name, gate, rooms, past } } by room number, rooms[1]
+-- Returns { SIDES, CAP, APPROACHES, ready(), enlist(side, kinds) }: SIDES is { horde = { kinds }, army = { kinds } },
+-- who is at war round the post, and enlist adds kinds that something else sends there: they're fought, but the siege
+-- never puts them out. APPROACHES is, once ready() has run, { [i] = { name, gate, rooms, past } } by room number, rooms[1]
 -- next to the gate.
 
 -- load sm if not the server for testing
@@ -58,6 +59,11 @@ for side, kinds in pairs(M.SIDES) do
     for _, kind in ipairs(kinds) do side_of[kind] = side end
 end
 local begun = false
+
+function M.enlist(side, kinds)
+    for _, kind in ipairs(kinds) do side_of[kind] = side end
+end
+
 local provoked = {}         -- [soldier's id] = the name of the player who struck at him
 
 -- ---------------------------------------------------------------- who is where
@@ -245,12 +251,18 @@ local function march(a)
     if patrol.at == 1 then patrol.wait = REST end
 end
 
+-- in a fight with anybody, a trade caravan's people among them (caravan/sides.lua)
+local function busy(m)
+    local foe = m:target()
+    return foe ~= nil and foe.map == m.map and foe.room == m.room
+end
+
 local function prowl(a)
     local band = a.band
     local list = strays(a, band)
     if #list == 0 then return end
     for _, m in ipairs(list) do
-        if #players(m.room) > 0 or #by_side(m.room).army > 0 then return end
+        if #players(m.room) > 0 or #by_side(m.room).army > 0 or busy(m) then return end
     end
     band.wait = band.wait - 1
     if band.wait <= 0 then

@@ -37,4 +37,7 @@ M.raiders = {
     },
 }
 
+-- a pack that catches a wagon near the post has the patrols to deal with, as a war band has
+sm.require('packs.old_trade_road.fourways.siege').enlist('horde', { people.SCOUT, people.AXEMAN, people.HOBGOBLIN })
+
 return M

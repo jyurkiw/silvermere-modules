@@ -3,6 +3,7 @@
 
 use crate::old_trade_road::{EAST, GOOD_SHELF, NORTH, SOUTH, WEST, exit, kill, named};
 use crate::old_trade_road_bull_yard::{monsters, name_of, player, put};
+use crate::old_trade_road_goatpath::medium_tick;
 use crate::old_trade_road_raid::{ask, fire, half_minutes, run};
 use crate::old_trade_road_raid_city::{fight, silvermere};
 use crate::old_trade_road_shrine::lines;
@@ -741,4 +742,78 @@ fn caravans_nobody_helps() {
         "lost whole: {:.0}%",
         100.0 * (0.7 * lost_of[0] + 0.3 * lost_of[1])
     );
+}
+
+/// The siege and the caravan at once: a war band that has met a wagon doesn't walk off and leave it.
+#[test]
+fn a_war_band_stays_with_a_wagon_it_has_met() {
+    let (mut w, id) = caravan(3, city(8));
+    put(&mut w, id, named("north_road_55"));
+    run(&mut w, &format!("{EVENT}:go('road')"));
+    no_ambushes(&mut w);
+    let horde = |w: &World, r: RoomKey| -> usize {
+        let kinds = [
+            "gnoll scout",
+            "gnoll axeman",
+            "hobgoblin",
+            "orc warrior",
+            "orc berserker",
+        ];
+        kinds.iter().map(|k| at(w, r, k).len()).sum()
+    };
+    // no patrol, which would hold the band there by itself
+    let no_patrol = |w: &mut World| {
+        for (m, _) in all(w, "army pikeman") {
+            run(w, &format!("sm.monster({}):despawn()", m.0));
+        }
+    };
+    // the caravan walks into it
+    let ground = [named("north_road_57"), named("north_road_58")];
+    let mut there = None;
+    for _ in 0..400 {
+        medium_tick(&mut w);
+        no_patrol(&mut w);
+        there = ground
+            .into_iter()
+            .find(|&r| horde(&w, r) > 0 && !at(&w, r, "trade wagon").is_empty());
+        if there.is_some() {
+            break;
+        }
+    }
+    let there = there.expect("they meet");
+    run(
+        &mut w,
+        &format!("for _, b in ipairs({EVENT}:bands()) do b:hold() end"),
+    );
+    rounds(&mut w, 1);
+    let guard = at(&w, there, "caravan guard")[0];
+    let target = format!("sm.monster({}):target() ~= nil", guard.0);
+    assert!(ask::<bool>(&mut w, &target), "they fight on sight");
+    assert!(at(&w, there, "army pikeman").is_empty());
+    let band = horde(&w, there);
+    assert!(band > 0);
+    for _ in 0..60 {
+        medium_tick(&mut w);
+        no_patrol(&mut w);
+        assert_eq!(horde(&w, there), band, "the band stands and fights");
+    }
+    lua::stop();
+}
+
+/// And a caravan's attackers are the army's enemies too.
+#[test]
+fn a_patrol_fights_a_pack_it_meets() {
+    let (mut w, id) = caravan(3, city(8));
+    put(&mut w, id, named("fourways_north_gate"));
+    medium_tick(&mut w);
+    let first = named("pass_road_1");
+    let patrol = at(&w, first, "army pikeman");
+    assert_eq!(patrol.len(), 4);
+    let scout = spawn(&mut w, first, "gnoll scout");
+    rounds(&mut w, 1);
+    for m in patrol {
+        let target = format!("(sm.monster({}):target() or {{}}).id", m.0);
+        assert_eq!(ask::<i64>(&mut w, &target), i64::from(scout.0));
+    }
+    lua::stop();
 }
