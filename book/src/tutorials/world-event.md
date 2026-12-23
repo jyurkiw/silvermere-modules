@@ -571,6 +571,31 @@ end
 - **Why not a band?** Twenty-four monsters nobody is near would take 24 places among those that act, for two hours. Made
   when they're needed, they take none.
 
+**And nobody walks past them.** Without this a party could run through all three rooms and fight only the warchief. Each way
+on has a `before_pass` hook, which is asked before anyone goes through:
+
+```lua
+-- raid/garrison.lua
+sm.exit.on('before_pass', { map = MAP, room = room(name), dir = dir }, function(_, who) return hold(name, who) end)
+```
+
+- **`{ map, room, dir }`** is one way out of one room. The way back south has no hook, so running away always works.
+- **`hold(name, who)`** answers with a line of text while any of the room's eight are alive. Text means *no*, and the player sees it.
+  It answers `nil`, the usual rules, once they're dead.
+- **`who.class == nil`** is a monster, and `hold` lets it through. The raiders have to get out.
+
+<details>
+<summary>What if one of the eight isn't there to be killed?</summary>
+
+A lock that waits for a death can wait for ever, so `hold` looks before it says no:
+
+- **It ran after somebody,** and stayed where they lost it. `call_back` puts another of its kind in the room and takes the stray away,
+  unless a player is with it.
+- **It's gone without dying,** by a sysop's command or as somebody's pet. `standing` stops counting it.
+- **The server restarted** with a player in the room. The eight are gone, so `hold` turns out eight more.
+
+</details>
+
 **Somebody coming after you.** While a player is anywhere in the camp, a band of four sets out every 2 to 3 minutes. It
 has no route, only somewhere to go:
 

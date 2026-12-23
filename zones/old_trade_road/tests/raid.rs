@@ -406,3 +406,102 @@ fn on_a_small_server_there_is_one_band_at_a_time() {
     assert_eq!(bands(&mut w, "raiders"), (1, 6), "the next");
     lua::stop();
 }
+
+/// Whether she gets through an exit, by its number (0 north, 1 south, 2 east, 3 west, 4 northeast).
+fn walks(w: &mut World, id: SessionId, dir: usize) -> bool {
+    let went = silvermere_engine::movement::move_user::move_user(w, id, dir as _, 0);
+    // the room's after_enter
+    rooms::run_queued(w);
+    went
+}
+
+fn at(w: &World, id: SessionId) -> RoomKey {
+    let p = w.session(id).unwrap().player().unwrap();
+    RoomKey::new(p.map.0, p.room.0)
+}
+
+#[test]
+fn nobody_gets_past_a_room_that_isnt_cleared() {
+    let (mut w, id) = raid(GATE);
+    // the first band is out of the way
+    half_minutes(&mut w, 2);
+    put(&mut w, id, named("trade_road_36"));
+    assert!(walks(&mut w, id, 0));
+    for (i, (name, on)) in HELD
+        .into_iter()
+        .zip([&[4][..], &[0], &[3, 2, 0]])
+        .enumerate()
+    {
+        let key = named(name);
+        assert_eq!(at(&w, id), key);
+        let here = monsters(&w, key);
+        assert!(here.len() >= 8, "{name}: {}", here.len());
+        lines(&mut w, id);
+        for &dir in on {
+            assert!(!walks(&mut w, id, dir), "{name}, {dir}");
+        }
+        assert!(
+            lines(&mut w, id)
+                .join(" ")
+                .contains("Nobody goes any further")
+        );
+        // one left is enough to hold it
+        for &m in &here[1..] {
+            kill(&mut w, id, m);
+        }
+        assert!(!walks(&mut w, id, on[0]));
+        // back is always open
+        let back = if i == 1 { 7 } else { 1 };
+        assert!(walks(&mut w, id, back), "{name}, back");
+        put(&mut w, id, key);
+        for m in monsters(&w, key) {
+            kill(&mut w, id, m);
+        }
+        assert!(walks(&mut w, id, *on.last().unwrap()), "{name} is clear");
+    }
+    assert_eq!(at(&w, id), named("raiders_banner"));
+    assert!(warchief(&w).is_some());
+    lua::stop();
+}
+
+#[test]
+fn a_garrisons_strays_come_back_and_one_taken_away_doesnt_shut_it_for_ever() {
+    let (mut w, id) = raid(GATE);
+    half_minutes(&mut w, 2);
+    let key = named(HELD[0]);
+    put(&mut w, id, key);
+    let here = monsters(&w, key);
+    assert_eq!(here.len(), 8);
+    // one has run down to the farm after somebody, and seven are dead
+    for &m in &here[1..] {
+        kill(&mut w, id, m);
+    }
+    crate::old_trade_road_bull_yard::place(&mut w, here[0], named("trade_road_2"));
+    assert!(monsters(&w, key).is_empty());
+    assert!(!walks(&mut w, id, 4));
+    let back = monsters(&w, key);
+    assert_eq!(back.len(), 1, "it's back");
+    assert!(w.active_monsters.peek(here[0]).is_none() || back == here[..1]);
+    // a sysop takes it out of the world
+    run(
+        &mut w,
+        &format!(
+            "sm.room.monsters({}, {})[1]:despawn()",
+            key.map.0, key.room.0
+        ),
+    );
+    assert!(monsters(&w, key).is_empty());
+    assert!(walks(&mut w, id, 4));
+    lua::stop();
+}
+
+#[test]
+fn with_no_raid_the_camps_ways_are_open() {
+    let mut w = crate::old_trade_road_raid_city::silvermere();
+    let id = player(&mut w, "Ayla", named(HELD[0]));
+    for dir in [4, 0, 0] {
+        assert!(walks(&mut w, id, dir));
+    }
+    assert_eq!(at(&w, id), named("raiders_banner"));
+    lua::stop();
+}
