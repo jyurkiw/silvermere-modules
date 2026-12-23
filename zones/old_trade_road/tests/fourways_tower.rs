@@ -3,8 +3,10 @@
 
 use crate::old_trade_road::{named, shop, world};
 use crate::old_trade_road_bull_yard::{player, put};
+use crate::old_trade_road_goatpath::put_monster;
 use crate::old_trade_road_maze::say;
 
+use silvermere_engine::combat::autocombat::do_autocombat_for_user;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::move_user;
 use silvermere_engine::{AccountRef, SessionId, World};
@@ -377,4 +379,49 @@ fn pell_says_whats_upstairs() {
         assert!(seen.contains(answer), "{line}: {seen}");
     }
     lua::stop();
+}
+
+/// The least damage of many blows at a monster of this kind with one of the post's weapons, which does 10.
+fn least_blow(kind: &str, weapon: &str) -> i32 {
+    let mut w = world();
+    let key = named("north_road_30");
+    let id = player(&mut w, "Ayla", key);
+    let number = item(&w, weapon).number;
+    let it = w.items.get_mut(&number).unwrap();
+    (it.mindmg, it.maxdmg) = (10, 10);
+    let c = crate::casting::plr(&mut w, id);
+    (c.weapon, c.level) = (number, 20);
+    let m = put_monster(&mut w, kind, 9001, key);
+    say(&mut w, id, "attack horse");
+    say(&mut w, id, "attack orc");
+    let mut least = i32::MAX;
+    for _ in 0..60 {
+        let mon = w.active_monsters.peek_mut(m).unwrap();
+        (mon.hp, mon.maxhp, mon.ac, mon.dr) = (30_000, 30_000, 0, 0);
+        crate::old_trade_road_shrine::lines(&mut w, id);
+        crate::casting::plr(&mut w, id).energy = 1000;
+        do_autocombat_for_user(&mut w, id);
+        for line in crate::old_trade_road_shrine::lines(&mut w, id) {
+            if let Some((_, rest)) = line.split_once(" for ")
+                && let Some((n, _)) = rest.split_once(" damage")
+                && line.starts_with("You ")
+            {
+                least = least.min(n.parse().unwrap());
+            }
+        }
+    }
+    assert!(least < i32::MAX, "nothing hit");
+    lua::stop();
+    least
+}
+
+#[test]
+fn silver_hurts_the_undead() {
+    let plain = least_blow("skeletal_horse", "fine_dagger");
+    assert_eq!(least_blow("skeletal_horse", "silvered_dagger"), plain + 2);
+    // and nobody else
+    assert_eq!(
+        least_blow("orc_berserker", "silvered_dagger"),
+        least_blow("orc_berserker", "fine_dagger")
+    );
 }

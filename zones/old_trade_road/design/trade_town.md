@@ -155,8 +155,7 @@ The Blue Tower already has the glowing broadsword, the fine silvery broadsword a
 
 The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells today. The game spells it *sabre*, and I'd keep that.
 
-**As built,** the silvered weapons don't yet hurt the undead any more than others do: a script can't ask whether a monster is undead. They're
-tagged `silvered`, ready for it.
+**Silver** is 2 more damage a blow to anything the game counts as undead, before its armour takes its share.
 
 **Bows:**
 
@@ -383,10 +382,10 @@ what I'd do now so it fits:
 | A wagon that's a monster, ambushes | built, for the supply wagon |
 | **Guards who step in front** | against a player, the engine has it. Between monsters, **new in `events`,** which picks who hits whom |
 | **Several wagons in a line** | **new in `events`** |
-| **Taking a player's money** | **new in the engine:** scripts can give coins, but not take them. The park shops need it, since their stock changes while the server runs |
-| **Coins from an ambush** | **new in the engine:** a script can drop an item, but not coins |
+| **Taking a player's money** | `p:take{ gold = 5 }`, new in the engine for this: it pays as a shop does, and makes change |
+| **Coins from an ambush** | `m:drop{ gold = 5 }`, new in the engine. `ambush.lua` pays them, the supply wagon's ambushers too |
 | **Burning wagon,** the damage each round | a script |
-| **Drops from a fight nobody sees** | **to check** |
+| **Drops from a fight nobody sees** | they fall as any others do, and `monster_loot` runs with no killer |
 
 **The build order,** each a pull request:
 

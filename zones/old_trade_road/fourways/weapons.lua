@@ -1,6 +1,7 @@
 -- What Aldous Pell sells that cuts, breaks and shoots (design/trade_town.md, section 3, "What it sells"): each a
 -- plain stock weapon a grade better. Damage, accuracy and speed are given here; class limits, strength, weight and
--- the plain weapon's other abilities come with `like`. A silvered weapon is tagged 'silvered'.
+-- the plain weapon's other abilities come with `like`. A silvered weapon is tagged 'silvered', and does
+-- 2 more damage to the undead.
 --
 -- Returns { LIGHT, HEAVY, BOWS }, the item numbers for each floor, the stock ones sold again among them.
 
@@ -132,5 +133,12 @@ for _, w in ipairs(BOWS) do
         abilities = abilities(FEY, GRADES.glowing.quality, { { name = 'Dodge', value = BOW_DODGE + FEY_DODGE } }),
     })
 end
+
+local SILVER = 2
+sm.on('damage_roll', function(attacker, defender, r)
+    -- a player's blow: only they have a weapon's number
+    if not defender.undead or (attacker.weapon or 0) == 0 then return end
+    if sm.item(attacker.weapon):has_tag('silvered') then r.damage = r.damage + SILVER end
+end)
 
 return M
