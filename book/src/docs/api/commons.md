@@ -150,6 +150,7 @@ A lair that's drawn anew each time: how many, and which. It fills all at once wh
 | `count` | How many (required): a number, or a weight for each, as `{ [2] = 1, [3] = 2, [4] = 1 }`. |
 | `few` | Kinds that may be at most half of it, rounded up. |
 | `delay` | Minutes after the last death, 0 when left out. |
+| `when` | A function, or nil: the den fills only while it returns `true`. |
 
 ```lua
 commons.spawns.den{ map = MAP, room = CAVE, monsters = { { ORC, weight = 2 }, PRIEST },

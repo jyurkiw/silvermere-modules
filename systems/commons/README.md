@@ -517,6 +517,7 @@ last of them is dead.
 | `count` | How many (required): a number, or a weight for each, `{ [2] = 1, [3] = 2, [4] = 1 }`. |
 | `few` | Kinds there shouldn't be many of, such as casters, or nil. At most half the lair, rounded up, is of these. |
 | `delay` | Minutes from the death of the last of them until it draws again. 0 when left out. |
+| `when` | A function, or nil. The den fills only while it returns `true`: one that stands empty during an event, say. Those already in it stay. |
 | `group` | The room's monster type, by name or number, for wanderers, or nil. It spawns nothing from it. |
 
 ```lua
