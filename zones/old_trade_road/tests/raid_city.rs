@@ -602,3 +602,30 @@ fn the_army_frees_a_city_no_player_goes_near() {
     restored(&mut w);
     lua::stop();
 }
+
+#[test]
+fn a_sysop_can_send_the_soldiers_and_the_army_at_once() {
+    let (mut w, id) = raid(GATE);
+    crate::events::make_sysop(&mut w, id, "Ayla");
+    put(&mut w, id, named("command_tent"));
+    let type_it = |w: &mut World, line: &str| crate::events::typed(w, id, line).join(" ");
+    let said = type_it(&mut w, "#debug raid army");
+    assert!(said.contains("hasn't fallen"), "{said}");
+    type_it(&mut w, "#debug raid message");
+    half_minutes(&mut w, 1);
+    assert_eq!(bands(&mut w, "soldiers").1, 8);
+    let said = type_it(&mut w, "#debug raid message");
+    assert!(said.contains("already"), "{said}");
+    type_it(&mut w, "#debug end event raid");
+    type_it(&mut w, "#debug spawn event raid taken");
+    let said = type_it(&mut w, "#debug raid army");
+    assert!(said.contains("marches"), "{said}");
+    half_minutes(&mut w, 1);
+    assert_eq!(bands(&mut w, "army"), (1, 9));
+    half_minutes(&mut w, 20);
+    assert_eq!(bands(&mut w, "army").0, 2, "and then every 10 minutes");
+    type_it(&mut w, "#debug end event raid");
+    let said = type_it(&mut w, "#debug raid army");
+    assert!(said.contains("There's no raid."), "{said}");
+    lua::stop();
+}

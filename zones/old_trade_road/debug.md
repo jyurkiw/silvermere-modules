@@ -30,5 +30,7 @@ feed `raid`: every stage, and every band sent out, arrived or dead. What they me
 | `#debug spawn event raid fast` | the same, with every band walking a room every 3 seconds instead of 15 |
 | `#debug spawn event raid taken` | begins with the sheriff and the mayor dead and six raiders in the bank |
 | `#debug spawn event raid small` | one band of raiders at a time, as on a server with a short monster list |
+| `#debug raid message` | the captain has the sheriff's message, so eight soldiers set out in half a minute. No runner needed |
+| `#debug raid army` | in a taken city: the royal army marches in half a minute, not after an hour |
 | `SYS EVENTS STAGE raid hunt` | breaks a raid that's going on, as the warchief's death does: the real guards come back |
 | `#debug end event raid` | takes every monster of it away and puts the city back as it was |

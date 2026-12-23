@@ -35,7 +35,7 @@ local function waiting()
 end
 
 -- The captain has it. ev.data.message is how, and ev.data.asked the long tick she got it.
-local function delivered(ev, how)
+function M.delivered(ev, how)
     ev.data.message, ev.data.asked = how, ev.ticks
 end
 
@@ -60,7 +60,7 @@ end
 local function hand_over(ev, band)
     -- bodyguards who lost him have nothing to bring
     if not runner_of(band) then return end
-    delivered(ev, 'runner')
+    M.delivered(ev, 'runner')
     ev:say(TENT, 'The runner holds out the sheriff\'s letter, and gets his breath back while the captain reads it. She '
         .. 'reads it twice. "Every man I\'ve got," she says. "To the bridge!"')
     for _, p in ipairs(sm.room.players(TENT.map, TENT.room)) do p:add_exp(M.FOR_THE_RUNNER) end
@@ -123,7 +123,7 @@ sm.command {
             return
         end
         if p:take(people.REQUEST, 1000) == 0 then return p:tell('"What request?" says the captain.') end
-        delivered(ev, 'letter')
+        M.delivered(ev, 'letter')
         p:tell('You hand the captain the sheriff\'s letter.')
         p:say_room(p.name .. ' hands the captain a letter with a broken seal.')
         ev:say(TENT, 'The captain reads it twice, and looks at the blood on it. "Every man I\'ve got," she says. "To '
