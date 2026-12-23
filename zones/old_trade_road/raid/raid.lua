@@ -6,13 +6,15 @@
 --   taken   the sheriff and the mayor are dead, until nobody holds the bank or Bridge Street
 --   hunt    it's broken: the real guards go after the raiders left in the city
 --
--- The sheriff's message goes to the royal army's camp meanwhile. Its soldiers come later. The raid has no clock (`when`) yet, so it starts only when a
+-- The sheriff's message goes to the royal army's camp meanwhile, and when it gets there the camp sends soldiers to
+-- the bridge. The raid has no clock (`when`) yet, so it starts only when a
 -- sysop asks for it: #debug spawn event raid, or #debug spawn event raid taken.
 --
 --   boss.lua, boss_monsters.lua   the warchief and the runts he calls
 --   garrison.lua                  the way to him: the rooms held, and the bands that chase
 --   city.lua, city_monsters.lua   Silvermere's side: who holds the city, taken and freed
 --   message.lua                   the runner and his letter
+--   soldiers.lua                  what the camp sends
 --   clues.lua                     what everyone hears
 
 -- load sm if not the server for testing
@@ -24,6 +26,7 @@ local boss = sm.require('packs.old_trade_road.raid.boss')
 local garrison = sm.require('packs.old_trade_road.raid.garrison')
 local city = sm.require('packs.old_trade_road.raid.city')
 local message = sm.require('packs.old_trade_road.raid.message')
+local soldiers = sm.require('packs.old_trade_road.raid.soldiers')
 local clues = sm.require('packs.old_trade_road.raid.clues')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
@@ -87,6 +90,7 @@ end
 local function raiders_come(ev)
     if ev.stage_ticks % M.GROUP_EVERY == 0 or ev.small then send_group(ev) end
     garrison.tick(ev, function(n) return room_for(ev, n) end)
+    soldiers.tick(ev)
 end
 
 -- what the raid begins with, whichever stage it's started in
@@ -219,6 +223,7 @@ events.define{
         watch = city.BANDS.watch,
         hunters = city.BANDS.hunters,
         runner = message.BAND,
+        soldiers = soldiers.BAND,
     },
     resume = function(ev)
         garrison.resume(ev)

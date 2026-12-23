@@ -2,7 +2,7 @@
 -- guards, its sheriff and its mayor until it's over. None of them heals by itself, and players can cast
 -- healing and strengthening spells on them all (friendly_spells). city.lua puts them out.
 --
--- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, REQUEST }: REQUEST is the letter
+-- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, SOLDIER, REQUEST }: REQUEST is the letter
 -- the runner carries, and drops when he's killed (message.lua).
 
 -- load sm if not the server for testing
@@ -80,6 +80,23 @@ M.MAYOR = defender {
     },
     arrive = '%s hurries in from %s.',
     death = 'Mayor Godfrey falls across the counter of his own bank.',
+}
+
+-- One of the royal army's, sent from the camp when the message gets there (soldiers.lua).
+M.SOLDIER = defender {
+    id = 'raid_soldier', name = 'royal army soldier',
+    desc = [[A soldier of the royal army who was asleep half an hour ago. The buckles are wrong and the sword is
+        right.]],
+    gender = 'he', exp = 35, maxhp = 46, ac = 15, dr = 1, magicres = 40,
+    attacks = {
+        { name = 'slash', verb = 'slashes at', miss_verb = 'slashes at',
+          pct = 80, accuracy = 50, min = 2, max = 12, energy = 750 },
+        { name = 'cleave', verb = 'cleaves', miss_verb = 'swings a longsword at',
+          pct = 20, accuracy = 40, min = 3, max = 18, energy = 1000 },
+    },
+    arrive = '%s marches in from %s.',
+    death = 'The royal army soldier falls, his longsword clattering to the ground.',
+    names = { before = { 'young', 'grizzled', 'weary' }, keep = true },
 }
 
 sm.define.item {
