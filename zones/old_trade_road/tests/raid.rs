@@ -60,7 +60,7 @@ pub fn nobody_in_the_way(w: &mut World) {
         w,
         "local city = sm.require('packs.old_trade_road.raid.city')
          city.WATCH_MOST, city.POST_BACK = 0, 10000
-         for _, t in ipairs{ 'watch', 'post' } do
+         for _, t in ipairs{ 'watch', 'post', 'runner' } do
            for _, b in ipairs(EVENTS.running('raid'):bands(t)) do b:dismiss() end
          end",
     );

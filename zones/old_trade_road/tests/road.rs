@@ -74,7 +74,8 @@ const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
 /// The raid's files, `raid/<name>.lua`.
-const RAID: [(&str, &str); 7] = [
+const RAID: [(&str, &str); 8] = [
+    ("message", include_str!("../raid/message.lua")),
     ("raid", include_str!("../raid/raid.lua")),
     ("boss", include_str!("../raid/boss.lua")),
     ("boss_monsters", include_str!("../raid/boss_monsters.lua")),

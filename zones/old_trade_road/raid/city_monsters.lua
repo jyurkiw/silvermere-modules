@@ -2,7 +2,8 @@
 -- guards, its sheriff and its mayor until it's over. None of them heals by itself, and players can cast
 -- healing and strengthening spells on them all (friendly_spells). city.lua puts them out.
 --
--- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN }.
+-- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, REQUEST }: REQUEST is the letter
+-- the runner carries, and drops when he's killed (message.lua).
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -79,6 +80,46 @@ M.MAYOR = defender {
     },
     arrive = '%s hurries in from %s.',
     death = 'Mayor Godfrey falls across the counter of his own bank.',
+}
+
+sm.define.item {
+    id = 'request_for_aid', like = 486,  -- a plain thing to carry, as a hide is
+    name = 'request for aid',
+    desc = {
+        'A folded letter under the seal of Silvermere, addressed to the captain of the',
+        'royal army\'s camp. The seal is cracked, and through the gap you can read the',
+        'last line: "Send everyone."',
+    },
+    weight = 1, cost = 0,
+}
+M.REQUEST = sm.id.item('request_for_aid')
+
+M.RUNNER = defender {
+    id = 'raid_runner', name = 'runner',
+    desc = [[A thin young man in the sheriff's colours, breathing hard. He has one hand pressed flat against his
+        coat, where the letter is.]],
+    gender = 'he', exp = 10, maxhp = 30, ac = 10, dr = 0, magicres = 30,
+    attacks = {
+        { name = 'fist', verb = 'punches', miss_verb = 'flails at',
+          pct = 100, accuracy = 30, min = 1, max = 4, energy = 1000 },
+    },
+    items = { { item = M.REQUEST, pct = 100 } },
+    -- with no name list the game gives the direction first, then the name
+    arrive = 'From %s, %s comes in at a run.',
+    death = 'The runner falls with his hand still on his coat, and a letter slides out from under it.',
+}
+
+M.BODYGUARD = defender {
+    id = 'raid_bodyguard', name = 'bodyguard',
+    desc = [[One of the two the sheriff could spare to go with the runner. She doesn't look as if she expects to
+        come back.]],
+    gender = 'she', exp = 20, maxhp = 20, ac = 15, dr = 1, magicres = 40,
+    attacks = {
+        { name = 'sword', verb = 'cuts', miss_verb = 'cuts at',
+          pct = 100, accuracy = 50, min = 2, max = 10, energy = 1000 },
+    },
+    arrive = 'From %s, %s comes in at a run.',
+    death = 'The bodyguard falls. "Run," she says.',
 }
 
 -- One of the city's real guards, for the hunt when the raid is broken: as strong as they ever are.

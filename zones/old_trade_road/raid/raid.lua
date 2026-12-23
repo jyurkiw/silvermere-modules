@@ -6,12 +6,13 @@
 --   taken   the sheriff and the mayor are dead, until nobody holds the bank or Bridge Street
 --   hunt    it's broken: the real guards go after the raiders left in the city
 --
--- The message and the camp's soldiers come later. The raid has no clock (`when`) yet, so it starts only when a
+-- The sheriff's message goes to the royal army's camp meanwhile. Its soldiers come later. The raid has no clock (`when`) yet, so it starts only when a
 -- sysop asks for it: #debug spawn event raid, or #debug spawn event raid taken.
 --
 --   boss.lua, boss_monsters.lua   the warchief and the runts he calls
 --   garrison.lua                  the way to him: the rooms held, and the bands that chase
 --   city.lua, city_monsters.lua   Silvermere's side: who holds the city, taken and freed
+--   message.lua                   the runner and his letter
 --   clues.lua                     what everyone hears
 
 -- load sm if not the server for testing
@@ -22,6 +23,7 @@ local events = sm.require('packs.events.events')
 local boss = sm.require('packs.old_trade_road.raid.boss')
 local garrison = sm.require('packs.old_trade_road.raid.garrison')
 local city = sm.require('packs.old_trade_road.raid.city')
+local message = sm.require('packs.old_trade_road.raid.message')
 local clues = sm.require('packs.old_trade_road.raid.clues')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
@@ -97,6 +99,7 @@ local function begin(ev)
     clues.horns(ev)
     ev:band('boss', { boss.WARCHIEF }, nil, BANNER)
     city.begin(ev)
+    message.begin(ev)
     send_group(ev)
 end
 
@@ -161,6 +164,7 @@ end)
 local function finish(ev, how)
     if ev.stage ~= 'hunt' then city.restore(ev) end
     city.shut_bank()
+    message.over()
     if how == 'stopped' then return end
     release(ev, 'raiders')
     release(ev, 'chasers')
@@ -195,7 +199,7 @@ events.define{
     stages = { march = march, taken = taken, hunt = hunt },
     sides = {
         raiders = { players = true, kinds = RAIDER_KINDS },
-        crown = { kinds = crown },
+        crown = { kinds = crown, first = { message.RUNNER } },
     },
     bands = {
         raiders = {
@@ -214,10 +218,12 @@ events.define{
         chiefs = city.BANDS.chiefs,
         watch = city.BANDS.watch,
         hunters = city.BANDS.hunters,
+        runner = message.BAND,
     },
     resume = function(ev)
         garrison.resume(ev)
         city.resume(ev)
+        message.resume(ev)
     end,
     finish = finish,
 }

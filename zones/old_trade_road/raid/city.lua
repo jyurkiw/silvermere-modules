@@ -88,7 +88,7 @@ end
 
 -- The city as it was. More than once does no harm: the game makes no second sheriff or mayor.
 local function restore(ev)
-    for _, type_name in ipairs{ 'post', 'chiefs', 'watch' } do
+    for _, type_name in ipairs{ 'post', 'chiefs', 'watch', 'runner' } do
         for _, band in ipairs(ev:bands(type_name)) do band:dismiss() end
     end
     send_off(ev.data.lent or {}, function(kind) return kind == people.CITY_GUARD end)
@@ -296,7 +296,8 @@ end
 
 -- ---------------------------------------------------------------- for raid.lua
 
-M.KINDS = { people.CITY_GUARD, people.WATCHMAN, people.SHERIFF, people.MAYOR, people.GUARDSMAN }
+M.KINDS = { people.CITY_GUARD, people.WATCHMAN, people.SHERIFF, people.MAYOR, people.GUARDSMAN, people.RUNNER,
+    people.BODYGUARD }
 
 M.BANDS = {
     post = { pace = 15 },
