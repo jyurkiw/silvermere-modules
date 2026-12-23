@@ -16,6 +16,7 @@
   - [Definitions, names and numbers](docs/api/definitions.md)
   - [commons: combat, walks, spawns, powers](docs/api/commons.md)
   - [commons: room and monster builders](docs/api/commons-builders.md)
+- [When casters learn their spells](docs/spell-schedule.md)
 - [Testing a pack](docs/testing.md)
 - [smt, the database tool](docs/smt.md)
 - [The debugger: feeds, output and markers](docs/debugger.md)
