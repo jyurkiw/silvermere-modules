@@ -13,7 +13,7 @@ use silvermere_script::{IdLock, Tier};
 use silvermere_types::enums::MessageLevel;
 use silvermere_types::ids::AccountId;
 
-const DEBUGGER: [(&str, &str); 3] = [
+pub const DEBUGGER: [(&str, &str); 3] = [
     (
         "packs/debugger/pack.toml",
         include_str!("../../../tools/debugger/pack.toml"),
@@ -27,7 +27,7 @@ const DEBUGGER: [(&str, &str); 3] = [
         include_str!("../../../tools/debugger/commands.lua"),
     ),
 ];
-const EVENTS: [(&str, &str); 4] = [
+pub const EVENTS: [(&str, &str); 4] = [
     ("packs/events/pack.toml", include_str!("../pack.toml")),
     ("packs/events/events.lua", include_str!("../events.lua")),
     ("packs/events/bands.lua", include_str!("../bands.lua")),
@@ -99,6 +99,11 @@ fn bells(before: &str) -> World {
 
 fn sysop(w: &mut World, name: &str) -> SessionId {
     let id = kang(w, name, MessageLevel::High);
+    make_sysop(w, id, name);
+    id
+}
+
+pub fn make_sysop(w: &mut World, id: SessionId, name: &str) {
     let s = w.session_mut(id).unwrap();
     s.flags.sysop = true;
     s.account = Some(AccountRef {
@@ -109,11 +114,10 @@ fn sysop(w: &mut World, name: &str) -> SessionId {
         sex: b'M',
     });
     lines(w, id);
-    id
 }
 
 /// What the command answers, and what it asked for done on the next medium tick.
-fn typed(w: &mut World, id: SessionId, text: &str) -> Vec<String> {
+pub fn typed(w: &mut World, id: SessionId, text: &str) -> Vec<String> {
     execute_input(w, id, text, false);
     let told = lines(w, id);
     lua::fire(w, "medium_tick", Tier::Event, |_, lua| {
@@ -259,6 +263,94 @@ fn an_event_starts_when_its_due_and_somebody_is_on() {
     w.session_mut(id).unwrap().state = silvermere_types::enums::SessionState::MainMenu;
     ticks(&mut w, 9);
     assert!(log(&mut w).is_empty());
+    lua::stop();
+}
+
+fn due(w: &mut World) -> i64 {
+    run(w, "NUMBER = events.due('bells')");
+    lua::host().unwrap().global("NUMBER").unwrap()
+}
+
+// `first` from the server's start, whatever was due before, then `every` from its beginning.
+#[test]
+fn a_clock_can_begin_with_the_server_and_run_from_the_events_start() {
+    let clock = "WHEN = { first = { 30, 30 }, every = { 90, 90 }, from = 'start' }";
+    let source = format!("{clock}\n{BELLS}");
+    let mut w = bells(clock);
+    w.wall = 1_000_000;
+    let id = sysop(&mut w, "Kasimir");
+    ticks(&mut w, 1);
+    assert_eq!(due(&mut w), 1_000_000 + 30 * 60);
+    w.wall += 30 * 60;
+    ticks(&mut w, 1);
+    assert_eq!(log(&mut w), ["started bells", "ring"]);
+    let next = w.wall + 90 * 60;
+    assert_eq!(due(&mut w), next);
+    // a restart in the middle of it leaves the next one alone, and so does its end
+    start(&mut w, &[("packs/bells/bells.lua", &source)]);
+    ticks(&mut w, 1);
+    w.wall += 60;
+    run(&mut w, "events.stop('bells')");
+    assert_eq!(due(&mut w), next);
+    // one with none going on begins the wait anew
+    start(&mut w, &[("packs/bells/bells.lua", &source)]);
+    ticks(&mut w, 1);
+    assert_eq!(due(&mut w), w.wall + 30 * 60);
+    assert_eq!(typed(&mut w, id, "sys events").len(), 1);
+    lua::stop();
+}
+
+#[test]
+fn the_schedule_counts_down_and_can_be_moved() {
+    let mut w = world();
+    let others = "
+        events.define{ id = 'storm', name = 'A storm', limit = 9, first = 'rain',
+          when = { every = { 430, 430 } }, stages = { rain = {} } }
+        events.define{ id = 'asked', name = 'Only if asked', limit = 9, first = 'x', stages = { x = {} } }";
+    start(
+        &mut w,
+        &[
+            ("packs/bells/bells.lua", BELLS),
+            ("packs/storm/storm.lua", others),
+        ],
+    );
+    let id = sysop(&mut w, "Kasimir");
+    let schedule = |w: &mut World| -> Vec<String> {
+        typed(w, id, "#debug event schedule")
+            .iter()
+            .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
+            .collect()
+    };
+    ticks(&mut w, 2);
+    assert_eq!(
+        schedule(&mut w),
+        ["The bells 0:10", "A storm 7:10", "Only if asked -"]
+    );
+    run(
+        &mut w,
+        "events.put_off('bells', 480) events.hasten('storm', 60)",
+    );
+    assert_eq!(
+        schedule(&mut w),
+        ["A storm 6:10", "The bells 8:10", "Only if asked -"]
+    );
+    // never sooner than now, and nothing to move without a clock
+    run(
+        &mut w,
+        "events.hasten('storm', 1000) assert(events.hasten('asked', 5) == nil)",
+    );
+    assert_eq!(schedule(&mut w)[0], "A storm 0:00");
+    assert_eq!(
+        typed(&mut w, id, "#debug event due bells 2"),
+        ["bells is due in 2 min."]
+    );
+    assert_eq!(schedule(&mut w)[1], "The bells 0:02");
+    assert_eq!(
+        typed(&mut w, id, "#debug event due asked 2"),
+        ["asked has no clock."]
+    );
+    typed(&mut w, id, "sys events off storm");
+    assert!(schedule(&mut w).contains(&"A storm -".to_string()));
     lua::stop();
 }
 
@@ -449,5 +541,56 @@ fn a_bad_definition_is_refused_and_says_why() {
         let got: String = lua::host().unwrap().global("WHY").unwrap();
         assert!(got.contains(why), "{def}: {got}");
     }
+    lua::stop();
+}
+
+#[test]
+fn credit_adds_up_and_is_ranked_and_kept() {
+    let mut w = bells("");
+    let ids = ["Kasimir", "Brannoch", "Aldous"].map(|name| sysop(&mut w, name));
+    let ranks = |w: &mut World| {
+        run(
+            w,
+            "for _, r in ipairs(events.running('bells'):ranks()) do
+               LOG[#LOG + 1] = r.name .. ' ' .. r.points .. (r.player and '' or ' away')
+             end",
+        );
+        log(w)
+    };
+    ticks(&mut w, 1);
+    run(&mut w, "events.start('bells')");
+    log(&mut w);
+    assert!(ranks(&mut w).is_empty());
+    run(
+        &mut w,
+        "local by = { Kasimir = 2, Brannoch = 3, Aldous = 5 }
+         for _, p in ipairs(sm.players()) do events.running('bells'):credit(p, by[p.name]) end
+         for _, p in ipairs(sm.players()) do
+           if p.name == 'Kasimir' then events.running('bells'):credit(p, 3) end
+         end",
+    );
+    // the same points go by name
+    assert_eq!(ranks(&mut w), ["Aldous 5", "Kasimir 5", "Brannoch 3"]);
+    ticks(&mut w, 1);
+    w.sessions.remove(&ids[2]);
+    start(&mut w, &[("packs/bells/bells.lua", BELLS)]);
+    ticks(&mut w, 1);
+    log(&mut w);
+    assert_eq!(ranks(&mut w), ["Aldous 5 away", "Kasimir 5", "Brannoch 3"]);
+    for bad in ["p, 0", "p, 1.5", "nil, 1", "sm.monsters, 1"] {
+        run(
+            &mut w,
+            &format!(
+                "local p = sm.players()[1]
+                 LOG[#LOG + 1] = tostring(pcall(function() events.running('bells'):credit({bad}) end))"
+            ),
+        );
+        assert_eq!(log(&mut w), ["false"], "{bad}");
+    }
+    // another run begins with none
+    run(&mut w, "events.stop('bells')");
+    run(&mut w, "events.start('bells')");
+    log(&mut w);
+    assert!(ranks(&mut w).is_empty());
     lua::stop();
 }

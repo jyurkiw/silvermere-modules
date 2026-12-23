@@ -18,6 +18,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
 
 local head = sm.require('packs.old_trade_road.janus_head')
+local spoils = sm.require('packs.old_trade_road.raid.spoils')
 
 local M = {}
 
@@ -96,20 +97,22 @@ local function janus_here(map, rm)
     return false
 end
 
--- TURN IN EMBLEMS (TURN IN EMBLEM too), in the command tent; and TURN IN HEAD, which is
--- janus_head.lua's.
+-- TURN IN EMBLEMS (TURN IN EMBLEM too), in the command tent; TURN IN HEAD, which is janus_head.lua's; and TURN IN
+-- BANNER, which is raid/spoils.lua's.
 sm.command {
     word = 'turn', min = 4,
     allow = function(p) return p.map == M.MAP and p.room == room('command_tent') end,
     run = function(p, words, rest)
         local what = (rest or ''):lower():gsub('%s+', ' '):match('^%s*(.-)%s*$')
         local is_head = what == 'in head'
-        if not is_head and what ~= 'in emblems' and what ~= 'in emblem' then return false end
+        local is_banner = what == 'in banner' or what == 'in black horse banner'
+        if not is_head and not is_banner and what ~= 'in emblems' and what ~= 'in emblem' then return false end
         if not janus_here(p.map, p.room) then
             p:tell('There\'s nobody here to take them.')
             return
         end
         if is_head then return head.turn_in(p) end
+        if is_banner then return spoils.turn_in_banner(p, 'Captain Janus') end
         local n = p:take(M.EMBLEM, 1000)
         if n == 0 then
             p:tell('"You\'ve no emblems on you, citizen," Janus says. "Come back when you do."')

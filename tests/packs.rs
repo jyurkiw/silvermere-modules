@@ -24,6 +24,8 @@ mod book_guards;
 mod book_random_area;
 #[path = "../book/tests/reference.rs"]
 mod book_reference;
+#[path = "../book/tests/world_event.rs"]
+mod book_world_event;
 #[path = "../systems/commons/tests/commons.rs"]
 mod commons;
 #[path = "../systems/commons/tests/combat.rs"]
@@ -70,16 +72,32 @@ mod kensei_world;
 mod newhaven_arena;
 #[path = "../zones/old_trade_road/tests/road.rs"]
 mod old_trade_road;
+#[path = "../zones/old_trade_road/tests/army_camp.rs"]
+mod old_trade_road_army_camp;
 #[path = "../zones/old_trade_road/tests/bull_yard.rs"]
 mod old_trade_road_bull_yard;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]
 mod old_trade_road_farmstead;
 #[path = "../zones/old_trade_road/tests/goatpath.rs"]
 mod old_trade_road_goatpath;
+#[path = "../zones/old_trade_road/tests/goatpath_quest.rs"]
+mod old_trade_road_goatpath_quest;
 #[path = "../zones/old_trade_road/tests/maze.rs"]
 mod old_trade_road_maze;
+#[path = "../zones/old_trade_road/tests/raid.rs"]
+mod old_trade_road_raid;
+#[path = "../zones/old_trade_road/tests/raid_city.rs"]
+mod old_trade_road_raid_city;
+#[path = "../zones/old_trade_road/tests/raid_message.rs"]
+mod old_trade_road_raid_message;
+#[path = "../zones/old_trade_road/tests/raid_spoils.rs"]
+mod old_trade_road_raid_spoils;
 #[path = "../zones/old_trade_road/tests/shrine.rs"]
 mod old_trade_road_shrine;
+#[path = "../zones/old_trade_road/tests/supplies.rs"]
+mod old_trade_road_supplies;
+#[path = "../zones/old_trade_road/tests/wagon.rs"]
+mod old_trade_road_wagon;
 #[path = "../systems/pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../systems/pets/tests/core.rs"]

@@ -4,7 +4,8 @@
 --
 --   * goatpath_1 to _18: the main path, with one monster in every second or third room
 --   * eight dead ends off it, each a den of 2 to 4
---   * the river end is hidden from the bridge, and found with SEARCH. The way out is never hidden
+--   * the river end is hidden from the bridge, and found with SEARCH: always after a raid has been through, and
+--     by whoever has done the captain's quest (goatpath_quest.lua). The way out is never hidden
 --
 -- The rooms are of the type Lair, which nothing wanders into, and spawn nothing by themselves: what lives
 -- here is what the dens below hold.
@@ -17,6 +18,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
+local events = sm.require('packs.events.events')
+local quest = sm.require('packs.old_trade_road.goatpath_quest')
 local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
@@ -30,16 +33,19 @@ local QUIET = rb.spawn_group{ group = 'Lair', minlevel = 0, maxlevel = 0 }
 -- minutes from the last one's death until a den may fill again
 local DELAY = 5
 
--- one on the path itself
-local function loner()
-    return rb.lair{ type = 'den', group = 'Lair', count = 1, delay = DELAY, monsters = {
+-- no raid is going on (raid/raid.lua)
+local function calm() return events.running('raid') == nil end
+
+-- one on the path itself. `when`: only while that's true
+local function loner(when)
+    return rb.lair{ type = 'den', group = 'Lair', count = 1, delay = DELAY, when = when, monsters = {
         { GOBLIN, weight = 5 }, { ORC, weight = 4 }, { MERCENARY, weight = 3 },
         { ORC_SENTRY, weight = 2 }, { BERSERKER, weight = 1 } } }
 end
 
 -- 2 to 4 in a dead end, 3 half the time. `few`: the kinds that are half of them at most
-local function den(monsters, few)
-    return rb.lair{ type = 'den', group = 'Lair', monsters = monsters, few = few, delay = DELAY,
+local function den(monsters, few, when)
+    return rb.lair{ type = 'den', group = 'Lair', monsters = monsters, few = few, delay = DELAY, when = when,
         count = { [2] = 1, [3] = 2, [4] = 1 } }
 end
 
@@ -70,6 +76,21 @@ local function place(road, from, dir, spec)
 end
 
 local PATH = 'The Old Goatpath'
+
+-- For an hour after a raid anyone can see where it came out, and SEARCH always finds the way in.
+function M.trample() sm.saved_world().goatpath_trampled = sm.now() + 60 * 60 end
+
+function M.trampled() return sm.now() < (sm.saved_world().goatpath_trampled or 0) end
+
+-- the rooms have their numbers
+function M.ready()
+    quest.ready()
+    local map = sm.id.map('old_trade_road')
+    sm.room.on('after_enter', { map = map, rooms = { sm.id.room('trade_road_17', map) }, who = 'player' },
+        function(_, p)
+            if M.trampled() then p:tell('The reeds on the west side have been trampled flat, by a lot of feet.') end
+        end)
+end
 
 local function main_path(road)
     way(road, 'trade_road_36', 'goatpath', 1, { rb.SW, rb.S, rb.S, rb.S, rb.S, rb.S }, PATH,
@@ -104,7 +125,10 @@ local function main_path(road)
           },
           lairs = { [15] = loner(), [17] = loner() } })
     -- nobody on the bridge is told of it: SEARCH WEST finds it
-    rb.link(road, 'trade_road_17', rb.W, 'goatpath_18', { exit = rb.hidden_exit() })
+    rb.link(road, 'trade_road_17', rb.W, 'goatpath_18', { exit = rb.hidden_exit{
+        on = { before_search = function(_, p)
+            if M.trampled() or p and p.class ~= nil and quest.knows(p) then return true end
+        end } } })
 end
 
 local function camp(road)
@@ -115,12 +139,12 @@ local function camp(road)
             [1] = 'Smoke hangs in the air above.',
             [3] = 'Tents, cook fires and a tall pole: this is where the tribes sleep.',
           },
-          lairs = { [2] = loner() } })
+          lairs = { [2] = loner(calm) } })   -- the raid has a garrison here
     place(road, 'raiders_camp_3', rb.N, {
         id = 'raiders_banner', name = 'The Banner',
         desc = [[A pole as tall as a ship's mast stands on a heap of stones, and a black horse rears on the
           cloth at its top. The ground in front of it has been stamped hard. The only way out is south.]],
-        spawn = den({ { BERSERKER, weight = 3 }, { ORC, weight = 2 }, MAGE }, { MAGE }),
+        spawn = den({ { BERSERKER, weight = 3 }, { ORC, weight = 2 }, MAGE }, { MAGE }, calm),   -- the warchief stands here in a raid
     })
     place(road, 'raiders_camp_3', rb.W, {
         id = 'raiders_tents', name = 'The Tents',

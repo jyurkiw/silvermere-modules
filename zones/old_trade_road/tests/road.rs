@@ -19,9 +19,9 @@ use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType};
-use silvermere_types::ids::{RoomId, RoomKey};
-use silvermere_types::records::Exit;
+use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType, ShopType};
+use silvermere_types::ids::{ClassNo, ItemNo, RoomId, RoomKey, ShopNo};
+use silvermere_types::records::{Exit, Shop, ShopSlot};
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
@@ -73,6 +73,21 @@ const MAZE: [(&str, &str); 7] = [
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
+/// The raid's files, `raid/<name>.lua`.
+const RAID: [(&str, &str); 11] = [
+    ("spoils", include_str!("../raid/spoils.lua")),
+    ("counter_attack", include_str!("../raid/counter_attack.lua")),
+    ("soldiers", include_str!("../raid/soldiers.lua")),
+    ("message", include_str!("../raid/message.lua")),
+    ("raid", include_str!("../raid/raid.lua")),
+    ("boss", include_str!("../raid/boss.lua")),
+    ("boss_monsters", include_str!("../raid/boss_monsters.lua")),
+    ("garrison", include_str!("../raid/garrison.lua")),
+    ("clues", include_str!("../raid/clues.lua")),
+    ("city", include_str!("../raid/city.lua")),
+    ("city_monsters", include_str!("../raid/city_monsters.lua")),
+];
+
 /// What the maze's athame and its chest are made like: the stock iron key and alder chest.
 const KEY_ITEM: i32 = 338;
 const CHEST_ITEM: i32 = 974;
@@ -96,7 +111,37 @@ const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smal
     sentry. Westwall St. continues to the north and south, while Crown street angles off to \
     the east.";
 
-fn exit(room: u32) -> Exit {
+/// What army_services.lua sells.
+const CAMP_GOODS: [i32; 24] = [
+    175, 176, 282, 283, 191, 570, 68, 64, 71, 87, 85, 100, 14, 24, 15, 25, 37, 44, 51, 18, 27, 19,
+    28, 846,
+];
+
+/// One of the city's shops, with nothing on its shelves.
+fn shop(number: ShopNo, shop_type: ShopType) -> Shop {
+    Shop {
+        number,
+        name: format!("Shop {}", number.0),
+        desc: Default::default(),
+        shop_type,
+        minlevel: 1,
+        maxlevel: 500,
+        markup: 0,
+        ownable: 0,
+        expandable: 0,
+        trainclass: ClassNo(0),
+        stock: std::array::from_fn(|_| ShopSlot {
+            item: ItemNo(0),
+            maxqty: 0,
+            qty: 0,
+            regentime: 0,
+            regennum: 0,
+            regenpct: 0,
+        }),
+    }
+}
+
+pub fn exit(room: u32) -> Exit {
     Exit {
         target: RoomId(room),
         ..Exit::NONE
@@ -139,6 +184,22 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
     for n in [295, 223, 68, 486, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
+    }
+    // the city's shops that the camp's are made like, and what the camp sells
+    for (n, kind) in [
+        (3, ShopType::Specific),
+        (4, ShopType::Hospital),
+        (6, ShopType::Specific),
+    ] {
+        let number = ShopNo(n);
+        w.shops.insert(number, shop(number, kind));
+    }
+    for n in CAMP_GOODS {
+        let number = silvermere_types::ids::ItemNo(n);
+        let mut item = blank::clear_item(number);
+        item.name = format!("goods {n}");
+        item.gettable = 1;
+        w.items.entry(number).or_insert(item);
     }
     for (n, kind) in [
         (KEY_ITEM, silvermere_types::enums::ItemType::Key),
@@ -207,6 +268,22 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
             // the road is built with commons.rooms
             let mut src = crate::commons::sources();
             src.extend(at_start);
+            // the raid is an event, and the events say what they do to the debugger
+            for (file, text) in crate::events::DEBUGGER.iter().chain(&crate::events::EVENTS) {
+                src.push(((*file).into(), (*text).into()));
+            }
+            for (file, text) in RAID {
+                src.push((format!("packs/old_trade_road/raid/{file}.lua"), text.into()));
+            }
+            // the tests' own: a `do` hook runs what they ask for
+            src.push((
+                "packs/asks/pack.toml".into(),
+                "name = \"asks\"\nversion = \"1.0.0\"\ndescription = \"x\"\nrequires = \">=1\"\norigin = \"x\"\n".into(),
+            ));
+            src.push((
+                "packs/asks/asks.lua".into(),
+                "sm.on('do', function() CODE() end)".into(),
+            ));
             for (file, text) in MAZE {
                 src.push((format!("packs/old_trade_road/maze/{file}.lua"), text.into()));
             }
@@ -254,6 +331,19 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
             for (file, text) in [
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
+                ("army_camp", include_str!("../army_camp.lua")),
+                ("supplies", include_str!("../supplies.lua")),
+                ("goatpath_quest", include_str!("../goatpath_quest.lua")),
+                ("wagon/wagon", include_str!("../wagon/wagon.lua")),
+                (
+                    "wagon/wagon_monsters",
+                    include_str!("../wagon/wagon_monsters.lua"),
+                ),
+                ("army_services", include_str!("../army_services.lua")),
+                (
+                    "monsters/camp_people",
+                    include_str!("../monsters/camp_people.lua"),
+                ),
                 ("ruined_farmstead", FARMSTEAD),
                 ("bull_yard", BULL_YARD),
                 ("goblin_feud", FEUD),
@@ -305,6 +395,11 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                     text.into(),
                 ));
             }
+            // the zone's own files after the other packs', by path, as a server runs them
+            src.sort_by_key(|(file, _)| {
+                let own = file.strip_prefix("packs/old_trade_road/");
+                own.filter(|f| f.ends_with(".lua")).map(str::to_string)
+            });
             src
         },
         memory: 16 * 1024 * 1024,
@@ -545,14 +640,14 @@ fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
         RoomId(north.room.0),
         "and back"
     );
-    // the royal army squad is the middle room's: three, a kill holding the next back 5 minutes
+    // the royal army squad is the middle room's: four at the most, a kill holding the next back 5 minutes
     let squad = |k: RoomKey| {
         let r = room(k);
         (r.minlevel, r.maxlevel, r.maxmonsters, r.regendelay)
     };
-    assert_eq!(squad(middle), (0, 0, 3, 5));
-    assert_ne!(squad(south).2, 3, "no squad at the ends");
-    assert_ne!(squad(north).2, 3, "no squad at the ends");
+    assert_eq!(squad(middle), (0, 0, 4, 5));
+    assert_ne!(squad(south).2, 4, "no squad at the ends");
+    assert_ne!(squad(north).2, 4, "no squad at the ends");
     lua::stop();
 }
 

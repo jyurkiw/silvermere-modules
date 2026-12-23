@@ -1,5 +1,5 @@
 name = "events"
-version = "0.2.0"
+version = "0.4.0"
 description = "World events: things that happen on their own, in stages, over the game's long tick"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

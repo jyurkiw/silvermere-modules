@@ -17,3 +17,38 @@ The corn maze's comings and goings, a few lines a server start:
 | `the Bull is in the maze, at 7,12` | he was made there, column 7 and row 12 counted from the southwest corner |
 | `the Bull is dead, back in 471 minutes` | somebody or something killed him |
 | `the heart is open: the goblin war-shaman is there` | a player used an athame on the door |
+
+## The raid
+
+The raid is an event of the [events](../../systems/events) pack, so its lines are in that pack's log, under the
+feed `raid`: every stage, and every band sent out, arrived or dead. What they mean is in
+[its debug.md](../../systems/events/debug.md).
+
+| Command | Does |
+|---|---|
+| `#debug spawn event raid` | the raid from its start |
+| `#debug spawn event raid fast` | the same, with every band walking a room every 3 seconds instead of 15 |
+| `#debug spawn event raid taken` | begins with the sheriff and the mayor dead and six raiders in the bank |
+| `#debug spawn event raid small` | one band of raiders at a time, as on a server with a short monster list |
+| `#debug raid message` | the captain has the sheriff's message, so eight soldiers set out in half a minute. No runner needed |
+| `#debug raid army` | in a taken city: the royal army marches in half a minute, not after an hour |
+| `SYS EVENTS STAGE raid hunt` | breaks a raid that's going on, as the warchief's death does: the real guards come back |
+| `#debug end event raid` | takes every monster of it away and puts the city back as it was |
+
+## The camp's supplies
+
+| Command | Does |
+|---|---|
+| `#debug supplies` | how well the royal army's camp is supplied, 0 to 5, and how many soldiers that puts on the bridge |
+| `#debug supplies 5` | sets it. It still goes back a step towards 3 each day |
+
+## The supply wagon
+
+An event too, `supply_wagon`, with a feed of that name. A raid can go on beside it, and they fight if they meet.
+
+| Command | Does |
+|---|---|
+| `#debug spawn event supply_wagon` | they shout for it at both ends, and 2 minutes later it leaves the Western Gate |
+| `#debug spawn event supply_wagon road` | it leaves at once |
+| `#debug spawn event supply_wagon fast` | it walks a room every 3 seconds, not every 30 |
+| `#debug end event supply_wagon` | takes it away. Supplies stay as they were |

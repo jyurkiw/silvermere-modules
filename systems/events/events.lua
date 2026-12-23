@@ -6,7 +6,9 @@
 --
 --   events.define{
 --     id = 'raid', name = 'The raid',
---     when = { every = { 240, 360 }, players = 1 },  -- minutes, drawn anew each time
+--     when = { every = { 240, 360 }, players = 1 },  -- minutes after it ends, drawn anew each time
+--     -- or, too: first = { 60, 120 }, how long after the server starts, whatever was due before;
+--     -- from = 'start', `every` counts from when it began
 --     limit = 240,                                   -- the most long ticks it lasts
 --     first = 'march',
 --     stages = {
@@ -17,8 +19,11 @@
 --   }
 --
 -- Every function gets `ev`: ev.data (its own values, saved), ev.stage, ev.ticks, ev.small,
--- ev:go(stage), ev:finish(how), ev:say(where, text, colour), and ev:band(type, kinds) and
--- ev:bands(type) (bands.lua has those).
+-- ev:go(stage), ev:finish(how), ev:say(where, text, colour), ev:credit(p, points) and ev:ranks()
+-- for who took part, and ev:band(type, kinds) and ev:bands(type) (bands.lua has those).
+--
+-- The schedule: M.schedule() is what's coming, soonest first; M.due(id), M.hasten(id, minutes),
+-- M.put_off(id, minutes) and M.due_in(id, minutes) are for a pack to move its events about.
 --
 -- Where an event is gets saved in this pack's sm.saved_world, so it goes on after a restart.
 
@@ -44,7 +49,7 @@ local function log(id, level, fmt, ...) dbg.log('events', id, level, fmt, ...) e
 
 -- ---------------------------------------------------------------- what is saved
 
--- { due, off, run = { stage, ticks, stage_ticks, data, small } }
+-- { due, off, run = { stage, ticks, stage_ticks, data, small, credit, bands } }
 local function saved(id) return sm.saved_world()[id] or {} end
 
 local function change(id, fn)
@@ -57,16 +62,22 @@ local function keep(id)
   local run = runs[id]
   change(id, function(s)
     s.run = run and { stage = run.stage, ticks = run.ticks, stage_ticks = run.stage_ticks,
-                      data = run.ev.data, small = run.small, bands = bands.save(run) } or nil
+                      data = run.ev.data, small = run.small,
+                      credit = next(run.credit) and run.credit or nil, bands = bands.save(run) } or nil
   end)
 end
 
 -- when it's next due, in the server's seconds; nil for one that isn't on a clock
-local function set_due(def)
-  local every = def.when.every
+local function set_due(def, wait)
+  wait = wait or def.when.every
   change(def.id, function(s)
-    s.due = every and sm.now() + 60 * math.random(every[1], every[2]) or nil
+    s.due = wait and sm.now() + 60 * math.random(wait[1], wait[2]) or nil
   end)
+end
+
+-- an event is over: the wait for the next begins, unless it did when this one started
+local function wait_again(def)
+  if def.when.from ~= 'start' then set_due(def) end
 end
 
 -- ---------------------------------------------------------------- moving on
@@ -95,7 +106,7 @@ local function ended(run, how)
   bands.clear(run)
   runs[def.id] = nil
   keep(def.id)
-  set_due(def)
+  wait_again(def)
   log(def.id, 'info', 'finished: %s, after %d long ticks', how, run.ticks)
   finished(def.id, how)
 end
@@ -168,6 +179,30 @@ function Ev:say(where, text, colour)
   end
 end
 
+-- Points for what a player did in it, added to those they have. It's kept by the character's name, so logging off
+-- loses nothing, and what the points are worth is for the event to say.
+function Ev:credit(p, points)
+  if type(p) ~= 'table' or p.class == nil or math.type(points) ~= 'integer' or points < 1 then
+    error('ev:credit(player, points): points is a whole number, 1 or more', 2)
+  end
+  local credit = self[RUN].credit
+  credit[p.name] = (credit[p.name] or 0) + points
+end
+
+-- who has points, the most first: { { name, points, player }, ... }. `player` is nil for one who has logged off
+function Ev:ranks()
+  local on, out = {}, {}
+  for _, p in ipairs(sm.players()) do on[p.name] = p end
+  for name, points in pairs(self[RUN].credit) do
+    out[#out + 1] = { name = name, points = points, player = on[name] }
+  end
+  table.sort(out, function(a, b)
+    if a.points ~= b.points then return a.points > b.points end
+    return a.name < b.name
+  end)
+  return out
+end
+
 -- a band of these kinds (bands.lua), at the start of its route, or in the room `at`
 function Ev:band(type_name, kinds, data, at)
   local run = self[RUN]
@@ -190,7 +225,7 @@ end
 
 local function new_run(def, was)
   local run = { def = def, stage = was.stage, ticks = was.ticks or 0, stage_ticks = was.stage_ticks or 0,
-                small = was.small or false, fast = was.fast or false,
+                small = was.small or false, fast = was.fast or false, credit = was.credit or {},
                 bands = {}, member = {}, woken = {}, fighting = {} }
   -- a band's own functions, as the event's
   function run.call(fn, band)
@@ -211,7 +246,11 @@ end
 -- an event that was going on when the server stopped
 local function bring_back(def)
   local was = saved(def.id).run
-  if not was then return end
+  if not was then
+    -- scripts load only as the server starts, so this is once a start
+    if def.when.first then set_due(def, def.when.first) end
+    return
+  end
   local run = new_run(def, was)
   runs[def.id] = run
   if not def.stages[run.stage] then
@@ -280,6 +319,7 @@ function M.start(id, opts)
   local run = new_run(def, { stage = first, fast = opts.fast })
   run.small = opts.small or crowded(def)
   runs[id] = run
+  if def.when.from == 'start' then set_due(def) end
   log(id, 'info', 'started in stage %s%s', first, run.small and ', small' or '')
   started(id)
   call(run, stage_of(run).enter)
@@ -315,6 +355,48 @@ function M.set_off(id, off)
   return true
 end
 
+-- ---------------------------------------------------------------- the schedule
+
+local function clock(id, minutes, name)
+  if not defs[id] then error('events.' .. name .. ': no event `' .. tostring(id) .. '`', 3) end
+  if minutes ~= nil and (math.type(minutes) ~= 'integer' or minutes < 0) then
+    error('events.' .. name .. '(id, minutes): minutes is a whole number, 0 or more', 3)
+  end
+  look(defs[id])
+  return saved(id).due
+end
+
+-- When it's next due, in the server's seconds (sm.now), or nil for one with no clock. What's due waits
+-- for players, for its rivals, and for itself to be over.
+function M.due(id) return (clock(id, nil, 'due')) end
+
+local function move(id, due)
+  change(id, function(s) s.due = due end)
+  log(id, 'info', 'due in %d min', (due - sm.now()) // 60)
+  return due
+end
+
+-- Sooner by so many minutes, and no sooner than now. Returns when it's due, or nil with no clock.
+function M.hasten(id, minutes)
+  local due = clock(id, minutes, 'hasten')
+  return due and move(id, math.max(math.min(due, sm.now()), due - 60 * minutes))
+end
+
+-- later by so many
+function M.put_off(id, minutes)
+  local due = clock(id, minutes, 'put_off')
+  return due and move(id, math.max(due, sm.now()) + 60 * minutes)
+end
+
+-- in so many from now, whatever it was
+function M.due_in(id, minutes)
+  return clock(id, minutes, 'due_in') and move(id, sm.now() + 60 * minutes)
+end
+
+-- The rooms a monster walks through from the first of `points` ({ map, room }) by each of them to the last, as a
+-- band's route does: { { map, room, dir }, ... }. Not while the packs load.
+M.path = bands.path
+
 -- the running event's `ev`, or nil: for a pack's own hooks to reach it
 function M.running(id)
   local run = runs[id]
@@ -333,6 +415,17 @@ function M.list()
                       small = run and run.small, off = s.off or false, due = s.due }
   end
   table.sort(out, function(a, b) return a.id < b.id end)
+  return out
+end
+
+-- The same, the soonest due first; after them those that wait to be started or go by chance.
+function M.schedule()
+  local out = M.list()
+  local function at(e) return not e.off and e.due or math.huge end
+  table.sort(out, function(a, b)
+    if at(a) ~= at(b) then return at(a) < at(b) end
+    return a.id < b.id
+  end)
   return out
 end
 
@@ -359,7 +452,7 @@ local function advance(run)
   if run.ending then
     runs[def.id] = nil
     keep(def.id)
-    return set_due(def)
+    return wait_again(def)
   end
   -- nobody is on: it stands still, and so does its limit
   if #sm.players() == 0 then return end
@@ -477,9 +570,13 @@ function M.define(def)
   end
   local when = def.when or {}
   check(type(when) == 'table' and not (when.every and when.chance), id, '`when` has `every` or `chance`, not both')
-  local every = when.every
-  check(every == nil or type(every) == 'table' and whole(every[1], 1) and whole(every[2], every[1]), id,
-    '`when.every` is { least, most } minutes')
+  for _, key in ipairs{ 'every', 'first' } do
+    local t = when[key]
+    check(t == nil or type(t) == 'table' and whole(t[1], 1) and whole(t[2], t[1]), id,
+      '`when.' .. key .. '` is { least, most } minutes')
+  end
+  check(when.every or not (when.first or when.from), id, '`when.first` and `when.from` need `when.every`')
+  check(when.from == nil or when.from == 'start' or when.from == 'end', id, "`when.from` is 'start' or 'end'")
   check(when.chance == nil or whole(when.chance, 1) and when.chance <= 100, id, '`when.chance` is 1 to 100 percent')
   check(when.players == nil or whole(when.players, 1), id, '`when.players` is 1 or more')
   local not_with = {}
@@ -489,7 +586,8 @@ function M.define(def)
     id = id, name = def.name, limit = def.limit, monsters = def.monsters, first = def.first,
     stages = def.stages, finish = def.finish, resume = def.resume, not_with = not_with,
     sides = def.sides or {}, bands = {},
-    when = { every = every, chance = when.chance, players = when.players or 1 },
+    when = { every = when.every, first = when.first, from = when.from,
+             chance = when.chance, players = when.players or 1 },
   }
   for name, b in pairs(def.bands or {}) do
     local copy = {}

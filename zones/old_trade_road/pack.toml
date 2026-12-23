@@ -1,10 +1,12 @@
 name = "old_trade_road"
-version = "0.12.0"
+version = "0.24.0"
 description = "The Old Trade Road: the city's Western Gate and a new map west of it"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
 depends = [
   { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "debugger", source = "jyurkiw/silvermere-modules:tools/debugger" },
+  { name = "events", source = "jyurkiw/silvermere-modules:systems/events" },
   { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
 ]
 
@@ -24,5 +26,6 @@ maze_starts = { key = "id" }
 maze_rebuild_starts = 6   # a new corn maze every this many server starts; 1 every start, 0 never
 bull_rounds_min = 5       # the Bull of the corn maze fights this many combat rounds at least,
 bull_rounds_max = 9       # and this many at most, before he staggers off
+raid_sheriff_hp = 500     # the sheriff's hit points in a raid. The fewer, the more often the city falls
 
 # design/old_trade_road.md
