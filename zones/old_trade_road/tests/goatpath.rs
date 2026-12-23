@@ -2,16 +2,17 @@
 
 use crate::combat_flow;
 use crate::old_trade_road::{GATE, NORTH, NORTHWEST, SOUTHEAST, WEST, named, world};
-use crate::old_trade_road_bull_yard::{monsters, name_of, place, player, round};
+use crate::old_trade_road_bull_yard::{end_round, hp, monsters, name_of, place, player, round};
 use crate::old_trade_road_shrine::lines;
 
 use std::collections::BTreeSet;
 
+use silvermere_engine::combat::monster_cast;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::move_user;
 use silvermere_engine::world::World;
 use silvermere_script::mlua::{Function, Table};
-use silvermere_types::ids::{ActiveMonsterId, MonsterNo, RoomKey, SessionId};
+use silvermere_types::ids::{ActiveMonsterId, MonsterNo, RoomKey, SessionId, SpellNo};
 
 fn road(n: usize) -> String {
     format!("trade_road_{n}")
@@ -166,13 +167,16 @@ fn a_berserker_pays_for_one_round_of_three_blows_and_never_with_his_life() {
 }
 
 #[test]
-fn the_fighters_are_as_strong_as_the_design_has_them() {
+fn the_tribes_are_as_strong_as_the_design_has_them() {
     let w = world();
     for (name, hp, ac, dr, exp) in [
         ("half-orc mercenary", 60, 20, 1, 50),
         ("goblin warrior", 60, 20, 1, 50),
         ("orc warrior", 85, 30, 2, 155),
         ("orc berserker", 90, 30, 3, 160),
+        ("goblin shaman", 70, 15, 1, 150),
+        ("orc mage", 65, 10, 0, 150),
+        ("orc priest", 75, 10, 1, 150),
     ] {
         let k = w.monsters.values().find(|m| m.name == name).unwrap();
         let has = (k.maxhp as i32, k.ac as i32, k.dr as i32, k.exp);
@@ -182,5 +186,160 @@ fn the_fighters_are_as_strong_as_the_design_has_them() {
         assert_eq!(pct, Some(100), "{name}");
         assert_eq!(k.genindex, 0, "{name} never spawns by himself");
     }
+    lua::stop();
+}
+
+fn spell_no(w: &World, name: &str) -> SpellNo {
+    w.spells.values().find(|s| s.name == name).unwrap().number
+}
+
+fn heal(w: &mut World, id: SessionId) {
+    let p = w.session_mut(id).unwrap().character.as_mut().unwrap();
+    (p.hp, p.maxhp, p.mr) = (5000, 5000, 0);
+}
+
+#[test]
+fn each_caster_has_a_spell_of_its_own() {
+    let mut w = world();
+    let key = named(&road(40));
+    let id = player(&mut w, "Ayla", key);
+    for (n, kind, spell, pct, least, most, says) in [
+        (
+            9001,
+            "goblin_shaman",
+            "hex",
+            45,
+            4,
+            14,
+            "spits a hex at you",
+        ),
+        (
+            9002,
+            "orc_mage",
+            "fire bolt",
+            50,
+            6,
+            18,
+            "throws a fire bolt at you",
+        ),
+        (
+            9003,
+            "orc_priest",
+            "dark prayer",
+            40,
+            4,
+            14,
+            "gurgles a dark prayer at you",
+        ),
+    ] {
+        let m = put_monster(&mut w, kind, n, key);
+        let number = spell_no(&w, spell);
+        let k = &w.monsters[&w.active_monsters.peek(m).unwrap().knownnum];
+        assert_eq!(
+            (k.spells[0].spell, k.spells[0].pct),
+            (number, pct),
+            "{kind}"
+        );
+        let (mut low, mut high) = (i16::MAX, 0);
+        for _ in 0..300 {
+            heal(&mut w, id);
+            lines(&mut w, id);
+            w.active_monsters.peek_mut(m).unwrap().energy = 1000;
+            monster_cast(&mut w, m, None, id, i32::from(number.0));
+            let lost = 5000 - hp(&w, id);
+            let seen = lines(&mut w, id).join(" ");
+            assert!(lost == 0 || seen.contains(says), "{lost} {seen}");
+            if lost > 0 {
+                (low, high) = (low.min(lost), high.max(lost));
+            }
+        }
+        assert_eq!((low, high), (least, most), "{kind}");
+        silvermere_engine::monsters::owned::despawn(&mut w, m);
+    }
+    lua::stop();
+}
+
+/// Ayla with a larva under her skin.
+fn spat_at(w: &mut World, id: SessionId, priest: ActiveMonsterId) {
+    let larva = spell_no(w, "strange larva");
+    w.active_monsters.peek_mut(priest).unwrap().energy = 1000;
+    monster_cast(w, priest, None, id, i32::from(larva.0));
+}
+
+fn has_larva(w: &World, id: SessionId) -> bool {
+    let larva = spell_no(w, "strange larva");
+    w.session(id)
+        .unwrap()
+        .player()
+        .unwrap()
+        .spells
+        .contains(&larva)
+}
+
+#[test]
+fn the_larva_bites_for_twelve_rounds() {
+    let mut w = world();
+    let key = named(&road(40));
+    let id = player(&mut w, "Ayla", key);
+    let m = put_monster(&mut w, "orc_priest", 9001, key);
+    // the spit: a twentieth of its attacks, and the larva with it
+    let k = &w.monsters[&w.active_monsters.peek(m).unwrap().knownnum];
+    assert_eq!((k.attacks[0].pct, k.attacks[1].pct), (95, 100));
+    assert_eq!(k.attacks[1].hitspell, spell_no(&w, "strange larva"));
+    let mut total = 0;
+    for _ in 0..100 {
+        heal(&mut w, id);
+        lines(&mut w, id);
+        spat_at(&mut w, id, m);
+        let seen = lines(&mut w, id).join(" ");
+        assert!(seen.contains("It burrows under your skin!"), "{seen}");
+        let (mut rounds, mut bites, mut since) = (0, 0, 0);
+        while has_larva(&w, id) {
+            (rounds, since) = (rounds + 1, since + 1);
+            let before = hp(&w, id);
+            end_round(&mut w);
+            let lost = before - hp(&w, id);
+            if lost > 0 {
+                assert!((5..=7).contains(&lost), "{lost}");
+                assert!((2..=4).contains(&since), "{since} rounds after the last");
+                (bites, since) = (bites + 1, 0);
+                total += i32::from(lost);
+            }
+        }
+        assert_eq!(rounds, 12);
+        assert!((3..=6).contains(&bites), "{bites}");
+    }
+    assert!((1900..2500).contains(&total), "22 each or so: {total}");
+    lua::stop();
+}
+
+#[test]
+fn a_second_larva_starts_the_minute_again_and_a_cure_ends_it() {
+    let mut w = world();
+    let key = named(&road(40));
+    let id = player(&mut w, "Ayla", key);
+    let m = put_monster(&mut w, "orc_priest", 9001, key);
+    heal(&mut w, id);
+    spat_at(&mut w, id, m);
+    for _ in 0..8 {
+        end_round(&mut w);
+    }
+    spat_at(&mut w, id, m);
+    let mut rounds = 0;
+    while has_larva(&w, id) {
+        end_round(&mut w);
+        rounds += 1;
+    }
+    assert_eq!(rounds, 12, "the minute again, and only one larva");
+    // it ends as any poison does
+    spat_at(&mut w, id, m);
+    assert!(has_larva(&w, id));
+    crate::old_trade_road_shrine::cure_poison(&mut w, id);
+    assert!(!has_larva(&w, id));
+    let before = hp(&w, id);
+    for _ in 0..12 {
+        end_round(&mut w);
+    }
+    assert_eq!(hp(&w, id), before);
     lua::stop();
 }

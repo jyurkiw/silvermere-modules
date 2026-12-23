@@ -262,6 +262,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("orc_shrine", SHRINE),
                 ("road_north", ROAD_NORTH),
                 ("berserk", include_str!("../berserk.lua")),
+                ("larva", include_str!("../larva.lua")),
                 ("war_shaman_fight", SHAMAN_FIGHT),
                 ("shaman_fights", SHAMAN_FIGHTS),
                 ("janus_head", JANUS_HEAD),
@@ -284,6 +285,10 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
                 ("half_orc_mercenary", MERCENARY),
+                (
+                    "tribe_casters",
+                    include_str!("../monsters/tribe_casters.lua"),
+                ),
                 (
                     "tribe_fighters",
                     include_str!("../monsters/tribe_fighters.lua"),
