@@ -21,15 +21,43 @@ somewhere safe, or risk their lives for the experience and the gold.
 | **It lasts** | 2 hours. If the city falls, until it's freed |
 | **If nobody helps** | the city falls about 70% of the time |
 
-## 2. The boss
+## 2. The way to the boss, and the boss
 
 - **Where:** the Banner, the dead end north of the raiders' camp. Its usual lair stands empty for the raid.
+- **Getting to him is the hard part.** Once there, he's a plain fight.
 - **He never leaves it.** He's the way to end the raid, for a party that goes and gets him.
 - **His death** ends it at once: *"A war-horn sounds, breaks off, and is not answered."*
 - **He drops a chest,** with much better loot than anything on the path. Only from a kill.
 - **At 2 hours he's gone,** and so is the chest. That's the kill timer.
-- *Proposed:* 600 hit points, armour 40/4, two blows a round of 6-20 or 10-30, two berserkers beside him. For four characters
-  of level 12 or better. Not simulated yet.
+
+### The garrison
+
+**The three rooms between the crossing and him** (n1, n2 and n3 on the goatpath's map) each hold **8 orcs and goblins,** drawn from the path's kinds, more
+warriors and berserkers than casters.
+
+- **They're there when a player walks in,** as a lair is. A room that's been cleared stays clear for the rest of the raid.
+- **You can't rest.** While a player is anywhere from n1 to the boss's room, a chasing group of 4 comes out of the Tents or the Cook Fires every 2 to 3
+  minutes and goes straight for them. It keeps on for as long as anyone is there, the fight with the boss included.
+- **The raiding groups** leave from n3 every 2 minutes too, and fight anyone in their way.
+
+### The boss himself
+
+- **1,500 hit points,** armour 35/3, two blows a round of 5-18, now and then 10-28. That's all: no spells, no tricks, and he never leaves the room.
+- **Every fifth round he calls an orc,** a runt of 25 hit points that a group kills in a round.
+
+### How hard it is
+
+Simulated with parties of level 12, by [goatpath/boss.py](goatpath/boss.py). The whole climb is three rooms of 8, a chasing group after each, and
+then him, with little rest between:
+
+| | Four players | Six |
+|---|---|---|
+| Kill him | 77 to 80% | nearly always |
+| Never reach him | 10 to 15% | nearly never |
+| His own fight, coming to it fresh | 30 rounds (2½ minutes), won 99% | 18 rounds |
+
+With rooms of 6 four players nearly always make it, so 8 is where the climb starts to hurt. **It leaves out mana:** the simulated priest never runs dry, so
+real parties will do worse, and the chasing groups will count for more. A lone player has no chance.
 
 ### The war chest
 
@@ -126,7 +154,7 @@ it's dead.
 
 | Where it is | When |
 |---|---|
-| **On the goatpath or the Old Trade Road** | at once, when the boss dies. *Proposed:* when he leaves at 2 hours with the city taken, too |
+| **On the goatpath or the Old Trade Road** | at once, when the boss dies or leaves |
 | **In Silvermere** | when a third are left of those there as the last new group came in |
 
 The counter-attack pins those in a room again as it walks in.
@@ -163,7 +191,7 @@ fight there until they die. No regeneration, so they wear down too.
 | End | How | What follows |
 |---|---|---|
 | **The boss dies** | players | the horns break off. No more raiders come. **The real guards return at once,** at full strength, and hunt down any raiders left in the city. Those outside it are unpinned and stay about until somebody kills them |
-| **2 hours, city standing** | the clock | the boss and the raiders go home. No chest. Things go back as they were |
+| **2 hours, city standing** | the clock | the boss leaves. No chest. Otherwise as if he had died: the real guards return, and raiders outside the city are unpinned |
 | **The city is taken** | the sheriff and the mayor both dead | it runs past the 2 hours, until the city is freed |
 
 **Once the city is taken,** the boss still leaves at 2 hours, and no new groups come after that. Killing him before then brings the real
@@ -192,11 +220,11 @@ guards back, and they free the city.
 ## 8. Is the server big enough?
 
 Only monsters on the active monster list act, and it has `game.buffers.monsbuf` places (300 by default). The raid had at most
-75 monsters out at once in the simulation.
+75 monsters out at once in the simulation, and a party on its way to the boss wakes about 15 more.
 
 - **At the start it checks:** the places that aren't already held by pinned monsters (pets, say) must be at least twice the raid's
-  peak, so about 160. The default passes.
-- **If they aren't,** it writes a warning to the server log and shows it to every admin logged in: *"The raid on Silvermere needs 160 free places on
+  peak, so about 180. The default passes.
+- **If they aren't,** it writes a warning to the server log and shows it to every admin logged in: *"The raid on Silvermere needs 180 free places on
   the active monster list and has 90. Running the small version. Raise game.buffers.monsbuf."*
 - **The small version** has the boss, the runner and the city's defenders, but only **one group of raiders at a time.** The next comes when the
   last is dead.
@@ -249,8 +277,10 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 ## 12. Tests
 
 - The boss's death ends it in every stage, and the real guards are back in the same tick.
+- A garrison room holds 8, and once cleared stays clear. A chasing group finds the players within 3 minutes, every time, and none comes when nobody is there.
+- The boss calls one orc every fifth round, and does nothing else.
 - Two hours with nobody near ends it, and he drops nothing.
-- The boss's death unpins every raider outside the city in the same tick. In the city the pins go when a third are left, and a room of unpinned ones still
+- The boss's death or leaving unpins every raider outside the city in the same tick. In the city the pins go when a third are left, and a room of unpinned ones still
   counts as held.
 - A banner pays 50,000 in all, split over the group, from either captain, once.
 - An hour after the fall the counter-attack marches, and frees a city no player goes near.
@@ -265,4 +295,4 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 
 ## 13. Still to settle
 
-Nothing that stops the engine work or the library. **The boss's own numbers** (section 2) are to be simulated before he's built.
+Nothing. The numbers are first ones, to be tried on a server.

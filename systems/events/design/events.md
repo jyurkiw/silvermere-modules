@@ -52,7 +52,7 @@ events.define{
   id = 'goatpath_raid', name = 'The raid on Silvermere',
   when = { every = { 240, 360 }, players = 1 },
   limit = 240,                       -- long ticks: 2 hours
-  monsters = 80,                     -- the most it has out at once
+  monsters = 90,                     -- the most it has out at once
   first = 'raid',
   stages = {
     raid  = { enter = sound_the_horns, tick = send_groups },
