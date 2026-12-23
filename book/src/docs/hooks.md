@@ -24,6 +24,7 @@ A dash under "Return" means the game ignores what your function returns. "Change
 | `logout` | player, still in the game | — | Event | pets |
 | `round_tick` | none: walk `sm.players()` | — | Event | armsman, war_mage, warden, warlock_weapon_enchants |
 | `medium_tick` | none: every 3 seconds, the beat wild monsters wander on | — | Event | old_trade_road (the Old Bull's wandering) |
+| `long_tick` | none: every 30 seconds, after the game's own slow work. It has a budget ten times `medium_tick`'s, for planning that needn't happen on time | — | Long | events |
 | `equip_changed` | player | — | Event | armsman |
 | `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war_mage, warden |
 | `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | default_meditate, warden |
@@ -121,7 +122,7 @@ These aren't `sm.on` hooks: register them with [`sm.room.on`](api/rooms.md#smroo
 | `before_exit` | before a player walks out | as `before_enter` | Action | — |
 | `after_exit` | once they have gone | — | Action | — |
 | `tick` | each combat round, while a player or monster is in the room. `who` is `nil` | — | Event | commons, newhaven_arena |
-| `before_spawn` | before a monster is made there. `who` is `nil` | — (set `ctx.arrive`) | Action | — |
+| `before_spawn` | before a monster is made there. `who` is `nil` | — (set `ctx.refuse`, `ctx.monster` or `ctx.arrive`) | Action | old_trade_road |
 
 | `ctx` field | What it is |
 |---|---|
@@ -133,7 +134,8 @@ These aren't `sm.on` hooks: register them with [`sm.room.on`](api/rooms.md#smroo
 | `dir` | In `before_exit`, the way they are going |
 | `who` | `{ kind, id }`: `kind` is `'player'` or `'monster'` |
 | `reason` | In `before_spawn`, why: `'pass'`, `'lair'`, `'specmon'`, `'preload'`, `'script'`, `'summon'`, `'sysop'` or `'action'` |
-| `monster` | In `before_spawn`, the kind's number |
+| `monster` | In `before_spawn`, the kind's number. Set another to have that kind made instead, if its own rules and the room's let it in |
+| `refuse` | In `before_spawn`, set this to `true` and nothing is made |
 | `arrive` | In `before_spawn`, set this to the line the room sees, `%s` the monster's name |
 
 Only players set off the four enter and exit events for now. Monsters are counted in `tick`.
