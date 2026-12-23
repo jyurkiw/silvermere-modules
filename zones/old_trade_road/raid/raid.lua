@@ -7,8 +7,11 @@
 --   hunt    it's broken: the real guards go after the raiders left in the city
 --
 -- The sheriff's message goes to the royal army's camp meanwhile, and when it gets there the camp sends soldiers to
--- the bridge. The raid has no clock (`when`) yet, so it starts only when a
--- sysop asks for it: #debug spawn event raid, or #debug spawn event raid taken.
+-- the bridge.
+--
+-- It comes 3 to 12 hours after the server starts, and then 7 to 21 hours after the last one began. Each time the
+-- orc war-shaman in the pit is killed, the next is an hour sooner. A sysop has it now with #debug spawn event raid,
+-- or #debug spawn event raid taken, and sees when it's due with #debug event schedule.
 --
 --   boss.lua, boss_monsters.lua   the warchief and the runts he calls
 --   garrison.lua                  the way to him: the rooms held, and the bands that chase
@@ -37,8 +40,13 @@ local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
 local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
 local function army(name) return sm.require('packs.old_trade_road.monsters.royal_army_' .. name) end
 
+local WAR_SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
+
 local M = {}
 
+M.FIRST = { 3 * 60, 12 * 60 }    -- minutes from the server's start to the first raid
+M.EVERY = { 7 * 60, 21 * 60 }    -- and from one raid's beginning to the next
+M.SHAMAN = 60           -- minutes sooner for each war-shaman killed
 M.HOURS_2 = 240         -- long ticks the warchief stays
 M.LONGEST = 720         -- long ticks, 6 hours: the most a raid lasts, a taken city that nobody frees too
 M.GROUP = 6             -- raiders in a band
@@ -168,6 +176,11 @@ sm.on('monster_loot', function(m)
     if ev and m.number == boss.WARCHIEF then ev.data.killed = true end
 end)
 
+-- The tribes want blood for him.
+sm.on('monster_loot', function(m, killer)
+    if m.number == WAR_SHAMAN and killer and killer.class ~= nil then events.hasten('raid', M.SHAMAN) end
+end)
+
 -- A sysop who stops it takes everybody away. Otherwise raiders still about stay, and wake for players.
 local function finish(ev, how)
     if ev.stage ~= 'hunt' then city.restore(ev) end
@@ -202,6 +215,7 @@ table.move(city.ROUTE, 1, #city.ROUTE, #route + 1, route)
 
 events.define{
     id = 'raid', name = 'The raid on Silvermere',
+    when = { first = M.FIRST, every = M.EVERY, from = 'start' },
     limit = M.LONGEST,
     monsters = 90,
     first = 'march',

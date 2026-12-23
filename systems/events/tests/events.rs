@@ -266,6 +266,94 @@ fn an_event_starts_when_its_due_and_somebody_is_on() {
     lua::stop();
 }
 
+fn due(w: &mut World) -> i64 {
+    run(w, "NUMBER = events.due('bells')");
+    lua::host().unwrap().global("NUMBER").unwrap()
+}
+
+// `first` from the server's start, whatever was due before, then `every` from its beginning.
+#[test]
+fn a_clock_can_begin_with_the_server_and_run_from_the_events_start() {
+    let clock = "WHEN = { first = { 30, 30 }, every = { 90, 90 }, from = 'start' }";
+    let source = format!("{clock}\n{BELLS}");
+    let mut w = bells(clock);
+    w.wall = 1_000_000;
+    let id = sysop(&mut w, "Kasimir");
+    ticks(&mut w, 1);
+    assert_eq!(due(&mut w), 1_000_000 + 30 * 60);
+    w.wall += 30 * 60;
+    ticks(&mut w, 1);
+    assert_eq!(log(&mut w), ["started bells", "ring"]);
+    let next = w.wall + 90 * 60;
+    assert_eq!(due(&mut w), next);
+    // a restart in the middle of it leaves the next one alone, and so does its end
+    start(&mut w, &[("packs/bells/bells.lua", &source)]);
+    ticks(&mut w, 1);
+    w.wall += 60;
+    run(&mut w, "events.stop('bells')");
+    assert_eq!(due(&mut w), next);
+    // one with none going on begins the wait anew
+    start(&mut w, &[("packs/bells/bells.lua", &source)]);
+    ticks(&mut w, 1);
+    assert_eq!(due(&mut w), w.wall + 30 * 60);
+    assert_eq!(typed(&mut w, id, "sys events").len(), 1);
+    lua::stop();
+}
+
+#[test]
+fn the_schedule_counts_down_and_can_be_moved() {
+    let mut w = world();
+    let others = "
+        events.define{ id = 'storm', name = 'A storm', limit = 9, first = 'rain',
+          when = { every = { 430, 430 } }, stages = { rain = {} } }
+        events.define{ id = 'asked', name = 'Only if asked', limit = 9, first = 'x', stages = { x = {} } }";
+    start(
+        &mut w,
+        &[
+            ("packs/bells/bells.lua", BELLS),
+            ("packs/storm/storm.lua", others),
+        ],
+    );
+    let id = sysop(&mut w, "Kasimir");
+    let schedule = |w: &mut World| -> Vec<String> {
+        typed(w, id, "#debug event schedule")
+            .iter()
+            .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
+            .collect()
+    };
+    ticks(&mut w, 2);
+    assert_eq!(
+        schedule(&mut w),
+        ["The bells 0:10", "A storm 7:10", "Only if asked -"]
+    );
+    run(
+        &mut w,
+        "events.put_off('bells', 480) events.hasten('storm', 60)",
+    );
+    assert_eq!(
+        schedule(&mut w),
+        ["A storm 6:10", "The bells 8:10", "Only if asked -"]
+    );
+    // never sooner than now, and nothing to move without a clock
+    run(
+        &mut w,
+        "events.hasten('storm', 1000) assert(events.hasten('asked', 5) == nil)",
+    );
+    assert_eq!(schedule(&mut w)[0], "A storm 0:00");
+    assert_eq!(
+        typed(&mut w, id, "#debug event due bells 2"),
+        ["bells is due in 2 min."]
+    );
+    assert_eq!(schedule(&mut w)[1], "The bells 0:02");
+    assert_eq!(
+        typed(&mut w, id, "#debug event due asked 2"),
+        ["asked has no clock."]
+    );
+    typed(&mut w, id, "sys events off storm");
+    assert!(schedule(&mut w).contains(&"A storm -".to_string()));
+    lua::stop();
+}
+
 #[test]
 fn an_event_goes_on_after_a_restart() {
     let mut w = bells("");

@@ -332,14 +332,19 @@ As a sysop:
 ```text
 #debug spawn event wolves
 #debug spawn event wolves hunt
-SYS EVENTS
+#debug event schedule
+#debug event due wolves 1
 #debug on events.wolves
 #debug end event wolves
 ```
 
 The first begins it from the start. The second skips to the stage `hunt`: the wolves are off, but the shepherd was put
-there by `howl`, so there's nobody at the fold. **Each stage should work when it's begun in,** if you want to test that
-way. The raid does it, and section 10 shows how.
+there by `howl`, so there's nobody at the fold.
+
+`#debug event schedule` lists every event with the hours and minutes until it next starts, and `#debug event due wolves 1`
+has this one start by itself in a minute.
+
+**Each stage should work when it's begun in,** if you want to test that way. The raid does it, and section 10 shows how.
 
 `#debug on events.wolves` shows you every band sent out, arrived and killed, as it happens.
 
@@ -397,7 +402,45 @@ end
 The plan it was built from, with the reasons, is
 [`design/raid.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/raid.md).
 
-## 6. Raiders, six at a time
+## 6. When it comes, and with how many
+
+A raid has to be rare, and nobody should be able to set a clock by it:
+
+```lua
+-- raid/raid.lua
+M.FIRST = { 3 * 60, 12 * 60 }    -- minutes from the server's start to the first raid
+M.EVERY = { 7 * 60, 21 * 60 }    -- and from one raid's beginning to the next
+M.SHAMAN = 60           -- minutes sooner for each war-shaman killed
+-- ...
+    when = { first = M.FIRST, every = M.EVERY, from = 'start' },
+```
+
+- **`first`** is the wait after the server starts, 3 to 12 hours. It's drawn anew at every start, whatever was due before,
+  so a restart never brings a raid with it. Without `first` an event keeps the time it had.
+- **`every`** is the wait for the next one, 7 to 21 hours.
+- **`from = 'start'`**: that wait runs from the moment a raid **begins**. Leave it out and it runs from the end.
+
+And players can hurry it along, if they work out how:
+
+```lua
+-- raid/raid.lua
+sm.on('monster_loot', function(m, killer)
+    if m.number == WAR_SHAMAN and killer and killer.class ~= nil then events.hasten('raid', M.SHAMAN) end
+end)
+```
+
+- **`events.hasten(id, minutes)`** has an event come sooner by that much, but no sooner than now. `events.put_off(id, minutes)`
+  is the other way.
+- **Nothing tells them.** The horns come sooner in a week when many went down the pit. Somebody will notice.
+
+<details><summary>What if it's due and it can't start?</summary>
+
+Then it waits. It starts as soon as enough players are on, no event of its `not_with` list is going, and the last one of its own
+is over.
+
+</details>
+
+### Raiders, six at a time
 
 ```lua
 -- raid/raid.lua
@@ -947,6 +990,8 @@ for `resume`:
 | `#debug raid army` | the counter-attack, without the hour's wait |
 | `SYS EVENTS STAGE raid hunt` | the end of it |
 | `#debug end event raid` | everything as it was |
+| `#debug event schedule` | how long until the next one |
+| `#debug event due raid 1` | it starts by itself in a minute, as it will for the players |
 
 The third and fifth are the raid's own. A pack can add words to `#debug`:
 
@@ -1013,7 +1058,7 @@ enough to tell 70 from 75. Four times as many runs make the range half as wide.
 | Field | What it is |
 |---|---|
 | `id`, `name` | its name for scripts and commands, and for people |
-| `when` | `{ every = { least, most } }` in minutes, or `{ chance = percent }` each long tick, and `players`, the fewest in the game. Left out, it starts only when asked |
+| `when` | `{ every = { least, most } }` in minutes, or `{ chance = percent }` each long tick, and `players`, the fewest in the game. With `every`, too: `first = { least, most }` after the server starts, and `from = 'start'` or `'end'`. Left out, it starts only when asked |
 | `limit` | the most long ticks it lasts |
 | `monsters` | the most it has out at once, for the check in section 15 |
 | `first` | the stage it begins in |
@@ -1051,5 +1096,8 @@ enough to tell 70 from 75. Four times as many runs make the range half as wide.
 | `band.data` | your own values for it, saved |
 
 **The rest:** `events.running(id)` is the running event's `ev`, or `nil`. `events.start(id, { stage = ..., fast = true })` and
-`events.stop(id)` do what the commands do. Other packs can listen with `sm.on('events:started', ...)`,
+`events.stop(id)` do what the commands do.
+`events.due(id)` is when it next starts, as `sm.now()` counts, `events.schedule()` is a list of all of them, the soonest first, and
+`events.hasten`, `events.put_off` and `events.due_in` move one. So an event can arrange itself around the others: look at when
+the raid is due, and put yourself off if it's too close. Other packs can listen with `sm.on('events:started', ...)`,
 `'events:stage'` and `'events:finished'`. The army's camp counts a fallen city against its supplies that way.
