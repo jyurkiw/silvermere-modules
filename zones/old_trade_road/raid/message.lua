@@ -23,6 +23,7 @@ local MAP = sm.id.map('old_trade_road')
 local function road(name) return { map = MAP, room = sm.id.room(name, MAP) } end
 local function city(room) return { map = CITY, room = room } end
 local TENT = road('army_camp_pavilion')
+M.TENT = TENT   -- the captain's
 
 local breath   -- medium ticks until he speaks, while he's in the captain's tent
 

@@ -88,7 +88,7 @@ end
 
 -- The city as it was. More than once does no harm: the game makes no second sheriff or mayor.
 local function restore(ev)
-    for _, type_name in ipairs{ 'post', 'chiefs', 'watch', 'runner' } do
+    for _, type_name in ipairs{ 'post', 'chiefs', 'watch', 'runner', 'soldiers' } do
         for _, band in ipairs(ev:bands(type_name)) do band:dismiss() end
     end
     send_off(ev.data.lent or {}, function(kind) return kind == people.CITY_GUARD end)
@@ -297,14 +297,25 @@ end
 -- ---------------------------------------------------------------- for raid.lua
 
 M.KINDS = { people.CITY_GUARD, people.WATCHMAN, people.SHERIFF, people.MAYOR, people.GUARDSMAN, people.RUNNER,
-    people.BODYGUARD }
+    people.BODYGUARD, people.SOLDIER }
 
 M.BANDS = {
     post = { pace = 15 },
     chiefs = { pace = 15, gone = function(ev) if ev.stage == 'march' then ev:go('taken') end end },
     watch = {
-        pace = 15, route = { city(SHERIFF_ST), M.ROUTE[2], M.ROUTE[1], road('western_bridge') },
+        pace = 15, route = { city(SHERIFF_ST), M.ROUTE[2], M.ROUTE[1], road('western_bridge_south') },
         arrive = 'Watchmen with pikes and lanterns come in from %s.', leave = 'The watchmen go off to %s.',
+        -- Six go on to the middle of the bridge, and the others stay at this end: a room holds 15 monsters, and
+        -- a full one would keep the raiders out.
+        arrived = function(_, band)
+            local middle, there = road('western_bridge'), 0
+            for _, m in ipairs(sm.room.monsters(middle.map, middle.room)) do
+                if m.number == people.WATCHMAN then there = there + 1 end
+            end
+            if select(2, band:where()) ~= middle.room and there + M.WATCH <= 2 * M.WATCH then
+                band:go_to(middle.map, middle.room)
+            end
+        end,
     },
     hunters = {
         pace = 6,

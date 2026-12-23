@@ -175,3 +175,42 @@ fn by_himself_he_never_gets_there() {
         lua::stop();
     }
 }
+
+#[test]
+fn the_camp_sends_eight_and_makes_them_up_every_five_minutes() {
+    let (mut w, id) = clear_road(GATE);
+    let soldiers = |w: &World, key: RoomKey| -> Vec<ActiveMonsterId> {
+        let here = monsters(w, key).into_iter();
+        here.filter(|&m| name_of(w, m).ends_with("royal army soldier"))
+            .collect()
+    };
+    half_minutes(&mut w, 12);
+    assert_eq!(bands(&mut w, "soldiers").0, 0, "nobody has asked");
+    run(
+        &mut w,
+        "local ev = EVENTS.running('raid') ev.data.message, ev.data.asked = 'letter', ev.ticks",
+    );
+    half_minutes(&mut w, 1);
+    assert_eq!(bands(&mut w, "soldiers"), (1, 8));
+    // 16 rooms
+    half_minutes(&mut w, 9);
+    let north = named("western_bridge_north");
+    let there = soldiers(&w, north);
+    assert_eq!(there.len(), 8);
+    assert!(
+        there
+            .iter()
+            .all(|&m| w.active_monsters.peek(m).unwrap().hpregen == 0)
+    );
+    for &m in &there[..3] {
+        kill(&mut w, id, m);
+    }
+    assert_eq!(bands(&mut w, "soldiers").1, 5);
+    half_minutes(&mut w, 1);
+    assert_eq!(bands(&mut w, "soldiers"), (2, 8), "made up to eight");
+    half_minutes(&mut w, 30);
+    assert_eq!(bands(&mut w, "soldiers").1, 8, "and never more");
+    run(&mut w, "EVENTS.stop('raid')");
+    assert!(soldiers(&w, north).is_empty());
+    lua::stop();
+}

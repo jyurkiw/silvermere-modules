@@ -245,7 +245,7 @@ fn a_post_is_filled_seven_and_a_half_minutes_after_it_falls() {
 }
 
 #[test]
-fn watchmen_go_out_in_threes_and_stop_at_the_bridge() {
+fn watchmen_go_out_in_threes_and_leave_room_on_the_bridge() {
     let (mut w, id) = raid(GATE);
     // no raiders: only the watch is on the road
     let mut most = 0;
@@ -258,12 +258,14 @@ fn watchmen_go_out_in_threes_and_stop_at_the_bridge() {
         most = most.max(count(&w, "watchman"));
     }
     assert_eq!(most, 12);
-    let bridge = monsters(&w, named("western_bridge"));
-    let theirs = bridge
-        .iter()
-        .filter(|&&m| name_of(&w, m).ends_with("watchman"))
-        .count();
-    assert!(theirs >= 9, "{theirs}");
+    let at = |name: &str| {
+        let there = monsters(&w, named(name));
+        there
+            .iter()
+            .filter(|&&m| name_of(&w, m).ends_with("watchman"))
+            .count()
+    };
+    assert_eq!((at("western_bridge"), at("western_bridge_south")), (6, 6));
     put(&mut w, id, GATE);
     lua::stop();
 }
