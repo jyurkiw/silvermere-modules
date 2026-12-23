@@ -31,6 +31,8 @@ M.TEXT = [[A round floor of beaten earth, ringed by corn that has been plaited t
   all end at a hole in the middle, where a ladder goes down into smoke.]]
 
 local PIT = 'olgam_cornfield_pit'
+-- those the war-shaman calls
+local GUARDS = { G.HUNTSMAN, G.HUNTSMAN, G.RUSTLER }
 local PIT_TEXT = [[Corn roots hang from the roof of this pit, thick as fingers and wet, and every one of them bends
   toward the middle. Straw hats and work boots are piled against the wall, enough for all the farms
   hereabouts. Bones are set in the black floor in rings, cattle's and then men's, and the last ring isn't
@@ -104,12 +106,16 @@ function M.define_pit(above)
   }
   sm.define.room(def)
   room = sm.id.room(PIT, MAP)
+  -- he and those he calls, for tools that draw the world: the room's record shows none of them
+  if sm.define.lair then
+    sm.define.lair{ map = MAP, room = room, monsters = { S.WAR_SHAMAN, G.HUNTSMAN, G.RUSTLER }, max = 1 + #GUARDS }
+  end
 end
 
 -- His fight: the orc war-shaman's without the lightning, and the bolt at anyone.
 shamans.new {
   shaman = S.WAR_SHAMAN, room = function() return room end,
-  guards = { G.HUNTSMAN, G.HUNTSMAN, G.RUSTLER },
+  guards = GUARDS,
   call = 'The goblin war-shaman shrieks, and something answers from above!',
   casts = {
     { spell = shamans.BOLT, when = ('every %d rounds, at one player in his room'):format(shamans.WAIT) },
