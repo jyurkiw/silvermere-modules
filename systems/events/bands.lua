@@ -5,6 +5,8 @@
 --     sides = {                                         -- kinds at war, wherever they meet
 --       raiders = { kinds = { ORC, GOBLIN }, players = true },   -- goes for players too
 --       city = { kinds = { GUARD, RUNNER }, first = { RUNNER } },  -- gone for before the others
+--       wagons = { kinds = { WAGON, MERCHANT, ESCORT },
+--                  protect = { by = { ESCORT }, whom = { WAGON, MERCHANT }, pct = 75 } },
 --     },
 --     bands = { raiders = {
 --       route = { { map = 18, room = 60 }, { map = 1, room = 297 } },  -- and any between
@@ -14,6 +16,14 @@
 --     } },
 --   }
 --   local band = ev:band('raiders', { ORC, ORC, GOBLIN })
+--   local bands = ev:line('wagons', { { WAGON, ESCORT }, { WAGON, ESCORT } })   -- one behind the other
+--
+-- `protect`: while one of `by` is in the room, that many attacks in a hundred meant for one of `whom` go to
+-- him instead. For a monster that's asked every round, and for a player each time they start an attack.
+--
+-- A line's bands start in one room and go a room apart, the first in front. One waits while the band ahead is
+-- held up, and while the room it would go into can't take all of it. A room holds 15 monsters, so with more than
+-- that in the first room some would never be made: have them join their band on the way (band:join).
 --
 -- The monsters are real ones, pinned so that they act with nobody near. Give their kinds the type
 -- Lair, which the game never wanders.
@@ -25,6 +35,7 @@ local M = {}
 local TICK = 3            -- seconds in a medium tick
 local PATIENCE = 4        -- turns a band waits for a member that can't follow
 local FAR = 4000          -- the most rooms looked through for the way between two
+local ROOM_HOLDS = 15     -- monsters
 
 -- ---------------------------------------------------------------- the way
 
@@ -137,15 +148,18 @@ function Band:ahead(n)
   return out
 end
 
--- Off to another room from where it is: true, or false when there's no way
+-- Off to another room from where it is: true, or false when there's no way. It leaves the line it was in.
 function Band:go_to(map, room)
   local here_map, here_room = self:where()
   local ok, path = pcall(M.path, { { map = here_map, room = here_room }, { map = map, room = room } })
   if not ok then return false end
   self.path, self.at, self.points = path, 1, { path[1], { map = map, room = room } }
-  self.come = false
+  self.come, self.line, self.place = false, nil, nil
   return true
 end
+
+-- It stays where it is until band:hold(false).
+function Band:hold(on) self.held = on ~= false or nil end
 
 local function forget(band)
   local run = band[RUN]
@@ -181,9 +195,17 @@ local function add(band, kind, hp)
   band[RUN].member[m.id] = band
 end
 
+-- More of these kinds come into the room it's in, and go with it from there. Returns how many there was room for.
+function Band:join(kinds)
+  local had = #self.members
+  for _, kind in ipairs(kinds) do add(self, kind) end
+  log(self, 'is joined by %d of %d', #self.members - had, #kinds)
+  return #self.members - had
+end
+
 local function make(run, type_name, path, at)
   local band = setmetatable({ [RUN] = run, type = type_name, path = path, at = at, members = {}, data = {},
-                              stuck = 0, wait = 0 }, Band)
+                              stuck = 0, waited = 0, wait = 0 }, Band)
   run.bands[#run.bands + 1] = band
   return band
 end
@@ -212,6 +234,21 @@ function M.send(run, type_name, kinds, data, at)
   return band
 end
 
+-- Bands of one type in a line, the first of `list` in front: each is its own list of kinds, with the data at the
+-- same place in `datas`. Returns those that there was any room for.
+function M.send_line(run, type_name, list, datas)
+  local line, out = 1, {}
+  for _, band in ipairs(run.bands) do line = math.max(line, (band.line or 0) + 1) end
+  for place, kinds in ipairs(list) do
+    local band = M.send(run, type_name, kinds, datas and datas[place])
+    if band then
+      band.line, band.place = line, place
+      out[#out + 1] = band
+    end
+  end
+  return out
+end
+
 -- ---------------------------------------------------------------- walking
 
 local WALK = { any_area = true, any_map = true, quiet = true }
@@ -220,8 +257,8 @@ local function tell(map, room, text, dir)
   if text and #sm.room.players(map, room) > 0 then sm.room.tell(map, room, text:format(FROM[dir])) end
 end
 
--- One step. A member that couldn't follow the last one catches up first, for a while.
-local function step(run, band)
+-- Its members in the room it's in, and those that couldn't follow it there, each brought a room nearer.
+local function gather(band)
   local map, room = band:where()
   local here, behind = {}, {}
   for _, m in ipairs(band:monsters()) do
@@ -231,6 +268,37 @@ local function step(run, band)
     local back = way(m, { map = map, room = room })
     if back then m:walk(back[1].dir, WALK) end
   end
+  return here, behind
+end
+
+-- the band next ahead of it in its line
+local function ahead_of(run, band)
+  local ahead
+  for _, b in ipairs(run.bands) do
+    if b.line == band.line and b.place < band.place and (not ahead or b.place > ahead.place) then ahead = b end
+  end
+  return ahead
+end
+
+-- Whether it has to stand where it is: it's been told to, or the line isn't ready for it to go on.
+local function waits(run, band)
+  if band.held then return true end
+  if not band.line then return false end
+  local ahead, on = ahead_of(run, band), band.path[band.at + 1]
+  if ahead and band.at + 1 >= ahead.at then return true end
+  if on and #sm.room.monsters(on.map, on.room) + #band.members > ROOM_HOLDS and band.waited < PATIENCE then
+    band.waited = band.waited + 1
+    return true
+  end
+  band.waited = 0
+  return false
+end
+
+-- One step. A member that couldn't follow the last one catches up first, for a while.
+local function step(run, band)
+  local here, behind = gather(band)
+  if waits(run, band) then return end
+  local map, room = band:where()
   if #here == 0 or band:at_end() then return end
   if #behind > 0 and band.stuck < PATIENCE then
     band.stuck = band.stuck + 1
@@ -250,14 +318,41 @@ end
 
 -- ---------------------------------------------------------------- the sides
 
--- { [kind] = side } and { [kind] = true } for those gone for first
+-- { [kind] = side }, { [kind] = true } for those gone for first, and { [kind] = { by = { [kind] = true }, pct } }
+-- for those protected
 function M.sides(def)
-  local side_of, first = {}, {}
+  local side_of, first, protected = {}, {}, {}
   for name, side in pairs(def.sides or {}) do
     for _, kind in ipairs(side.kinds) do side_of[kind] = name end
     for _, kind in ipairs(side.first or {}) do first[kind] = true end
+    if side.protect then
+      local by = {}
+      for _, kind in ipairs(side.protect.by) do by[kind] = true end
+      for _, kind in ipairs(side.protect.whom) do protected[kind] = { by = by, pct = side.protect.pct } end
+    end
   end
-  return side_of, first
+  return side_of, first, protected
+end
+
+-- Whoever of `them` steps in front of `foe` this time, or nil. `already`: one that has, and stays in front.
+local function in_front(def, foe, them, already)
+  local cover = def.protected[foe.number]
+  if not cover then return nil end
+  local able = {}
+  for _, m in ipairs(them) do
+    if cover.by[m.number] then
+      if already and m.id == already.id then able = { m } break end
+      able[#able + 1] = m
+    end
+  end
+  if #able == 0 or math.random(100) > cover.pct then return nil end
+  return able[math.random(#able)]
+end
+
+-- A player starts an attack on a monster: the one who takes it in its place, or nil. The game says the line.
+function M.step_in(def, monster)
+  if not def.protected[monster.number] then return nil end
+  return in_front(def, monster, sm.room.monsters(monster.map, monster.room))
 end
 
 -- the monsters in a room that are on a side: { [side] = { handle, ... } }, and how many sides
@@ -276,6 +371,30 @@ local function by_side(run, map, room)
 end
 
 local AT_WAR = { wild = true, unseen = true }
+
+-- the enemy `m` was going for when another stepped in front, if it's still there
+local function meant(run, m)
+  local was = run.meant[m.id]
+  local foe = was and sm.monster(was.id)
+  if foe and foe.number == was.kind and foe.map == m.map and foe.room == m.room then return foe end
+  run.meant[m.id] = nil
+end
+
+-- `m` goes for `foe`, one of `foes`, unless somebody steps in front of it
+local function go_for(run, m, foe, foes)
+  if not run.def.protected[foe.number] then
+    run.meant[m.id] = nil
+    return m:attack(foe, AT_WAR)
+  end
+  run.meant[m.id] = { id = foe.id, kind = foe.number }
+  local was = m:target()
+  local guard = in_front(run.def, foe, foes, was)
+  if guard and not (was and was.id == guard.id) then
+    -- the game's own line, as a player who attacks reads it
+    sm.room.tell(m.map, m.room, ('%s moves to protect %s'):format(guard.name, foe.name))
+  end
+  m:attack(guard or foe, AT_WAR)
+end
 
 -- Whom each one fights next round. It keeps to the enemy it has, but one whose side goes for
 -- players too draws again each round from everybody there.
@@ -299,12 +418,16 @@ local function take_sides(run, map, room, sides)
         run.woken[m.id] = m.number
       end
       run.fighting[m.id] = true
+      local still = meant(run, m)
       if #first > 0 then
-        m:attack(first[math.random(#first)], AT_WAR)
+        go_for(run, m, first[math.random(#first)], foes)
       elseif hunts and math.random(#foes + players) > #foes then
+        run.meant[m.id] = nil
         m:stop()
-      elseif hunts or not m:target() then
-        m:attack(foes[math.random(#foes)], AT_WAR)
+      elseif hunts or not (still or m:target()) then
+        go_for(run, m, foes[math.random(#foes)], foes)
+      elseif still then
+        go_for(run, m, still, foes)
       end
     end
   end
@@ -351,6 +474,9 @@ function M.round(run)
       local sides, n = by_side(run, map, room)
       if n > 1 then take_sides(run, map, room, sides) end
     end
+  end
+  for id in pairs(run.meant) do
+    if not run.fighting[id] then run.meant[id] = nil end
   end
   let_sleep(run)
 end
@@ -402,7 +528,7 @@ function M.save(run)
     local members = {}
     for _, m in ipairs(band:monsters()) do members[#members + 1] = { kind = m.number, hp = m.hp } end
     out[i] = { type = band.type, at = band.at, come = band.come, points = band.points, data = band.data,
-               members = members }
+               members = members, line = band.line, place = band.place, held = band.held }
   end
   return out
 end
@@ -427,6 +553,7 @@ function M.bring_back(run, saved)
   for _, b in ipairs(back) do
     local band = make(run, b.s.type, b.path, math.min(b.s.at, #b.path))
     band.data, band.come, band.points, band.wait = b.s.data or {}, b.s.come, b.s.points, pace_of(band)
+    band.line, band.place, band.held = b.s.line, b.s.place, b.s.held
     for _, x in ipairs(b.s.members) do add(band, x.kind, x.hp) end
   end
 end

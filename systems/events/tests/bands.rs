@@ -5,6 +5,7 @@ use crate::casting::{ROOM, lines};
 use crate::events::{log, run, start_with, ticks};
 
 use silvermere_engine::combat::autocombat::background_energy;
+use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua;
 use silvermere_engine::{SessionId, World};
 use silvermere_script::Tier;
@@ -55,8 +56,30 @@ const RAID: &str = "
       },
       finish = function(ev, how) log('finish ' .. how) end,
     }
+    -- wagons in a line, whose escorts step in front of them; the orcs go for the wagons first
+    WAGON, ESCORT = kind('wagon', 30000, 0, 1000), kind('escort', 30000, 1, 1000)
+    events.define{
+      id = 'caravan', name = 'The caravan', limit = 1000, first = 'on', stages = { on = {} },
+      sides = { raiders = { kinds = { ORC } },
+                caravan = { kinds = { WAGON, ESCORT }, first = { WAGON },
+                            protect = { by = { ESCORT }, whom = { WAGON }, pct = 75 } } },
+      bands = {
+        wagons = { route = { { map = ROAD, room = sm.id.room('road_1', ROAD) },
+                             { map = TOWN, room = sm.id.room('town_3', TOWN) } }, pace = 30 },
+        orcs = { pace = 15 },
+      },
+    }
+    -- where each of a line's bands is, counted from the first room
+    function PLACES()
+      local out = {}
+      for _, b in ipairs(EV:bands('wagons')) do out[#out + 1] = b.at end
+      LOG = { table.concat(out, ' ') }
+    end
     sm.on('do', function() CODE() end)
 ";
+
+const LINE: &str = "events.start('caravan') EV = events.running('caravan')
+    WAGONS = EV:line('wagons', { { WAGON, ESCORT }, { WAGON, ESCORT }, { WAGON } })";
 
 /// A room of the fixture's world, off the route.
 const AWAY: RoomKey = RoomKey::new(1, ROOM);
@@ -356,5 +379,157 @@ fn with_nobody_on_nothing_moves_or_fights() {
     w.session_mut(id).unwrap().state = silvermere_types::enums::SessionState::Playing;
     turns(&mut w, 5);
     assert_ne!(hp(&w), before);
+    lua::stop();
+}
+
+fn places(w: &mut World) -> String {
+    run(w, "EV = events.running('caravan') PLACES()");
+    log(w).remove(0)
+}
+
+/// An event with a band of orcs in a room of the road, and nothing else in the way.
+fn orcs(w: &mut World, room: &str, n: usize) {
+    let kinds = vec!["ORC"; n].join(", ");
+    run(
+        w,
+        &format!(
+            "EV:band('orcs', {{ {kinds} }}, nil, {{ map = ROAD, room = sm.id.room('raid:{room}', ROAD) }})"
+        ),
+    );
+}
+
+#[test]
+fn a_line_goes_a_room_apart_and_holds_behind_a_fight() {
+    let (mut w, _) = raid();
+    run(&mut w, LINE);
+    assert_eq!(places(&mut w), "1 1 1");
+    assert_eq!(here(&w, "road_1").len(), 5);
+    // half a minute a room
+    medium(&mut w, 10);
+    assert_eq!(places(&mut w), "2 1 1");
+    medium(&mut w, 10);
+    assert_eq!(places(&mut w), "3 2 1");
+    // the second meets orcs: the one ahead goes on, the one behind doesn't
+    orcs(&mut w, "road_2", 1);
+    turns(&mut w, 4);
+    assert_eq!(places(&mut w), "5 2 1");
+    // and so it is after a restart
+    ticks(&mut w, 1);
+    start_with(&mut w, sources());
+    ticks(&mut w, 5);
+    assert_eq!(places(&mut w), "5 2 1");
+    run(
+        &mut w,
+        "for _, b in ipairs(EV:bands('orcs')) do b:dismiss() end",
+    );
+    turns(&mut w, 4);
+    assert_eq!(places(&mut w), "7 4 3", "the first is at the end");
+    turns(&mut w, 10);
+    assert_eq!(places(&mut w), "7 6 5", "a room apart there too");
+    // one that's sent elsewhere is out of the line, and the next closes up
+    run(
+        &mut w,
+        "EV:bands('wagons')[1]:go_to(TOWN, sm.id.room('raid:town_2', TOWN))",
+    );
+    turns(&mut w, 2);
+    assert_eq!(places(&mut w), "2 7 6");
+    lua::stop();
+}
+
+#[test]
+fn a_dead_band_leaves_no_gap() {
+    let (mut w, _) = raid();
+    run(&mut w, LINE);
+    turns(&mut w, 6);
+    assert_eq!(places(&mut w), "4 3 2");
+    run(&mut w, "WAGONS[1]:hold() WAGONS[2]:dismiss()");
+    turns(&mut w, 4);
+    assert_eq!(places(&mut w), "4 3", "held, and right behind it");
+    run(&mut w, "WAGONS[1]:hold(false)");
+    turns(&mut w, 2);
+    assert_eq!(places(&mut w), "5 4");
+    lua::stop();
+}
+
+#[test]
+fn a_line_never_puts_more_than_fifteen_in_a_room() {
+    let (mut w, _) = raid();
+    run(&mut w, LINE);
+    run(
+        &mut w,
+        "LOG = { WAGONS[3]:join{ ESCORT, ESCORT, ESCORT }, WAGONS[1]:join{ ESCORT, ESCORT } }",
+    );
+    assert_eq!(here(&w, "road_1").len(), 10);
+    // twelve who are on nobody's side stand in the next room: four wouldn't fit
+    run(
+        &mut w,
+        "for i = 1, 12 do
+           assert(sm.room.spawn(ROAD, sm.id.room('raid:road_2', ROAD), { monster = GUARD, no_delay = true, crowd = true }))
+         end",
+    );
+    turns(&mut w, 8);
+    assert_eq!(places(&mut w), "1 1 1");
+    // four turns' patience, and then as many as there's room for
+    turns(&mut w, 2);
+    assert_eq!(places(&mut w), "2 1 1");
+    assert_eq!(here(&w, "road_2").len(), 15);
+    lua::stop();
+}
+
+// Three attacks in four meant for a wagon go to somebody in front of it, a monster's or a player's.
+#[test]
+fn escorts_step_in_front_of_a_wagon() {
+    let (mut w, id) = raid();
+    let road_1 = room("road_1");
+    run(
+        &mut w,
+        "events.start('caravan') EV = events.running('caravan')
+         EV:line('wagons', { { WAGON, ESCORT, ESCORT } })",
+    );
+    let who = here(&w, "road_1");
+    orcs(&mut w, "road_1", 1);
+    let orc = *here(&w, "road_1").last().unwrap();
+    let mut at_wagon = 0;
+    for _ in 0..400 {
+        w.active_monsters.peek_mut(orc).unwrap().hp = 100;
+        background_energy(&mut w);
+        at_wagon += u32::from(w.monster_targets[&orc] == who[0]);
+    }
+    assert!((75..125).contains(&at_wagon), "{at_wagon} of 400");
+    put(&mut w, id, road_1);
+    let mut stepped = false;
+    for _ in 0..20 {
+        background_energy(&mut w);
+        // as it's sent: a line of a script's may come after the prompt
+        let palette = silvermere_engine::tell::palette_of(&w, id);
+        let s = w.session_mut(id).unwrap();
+        let sent = s.output.render(palette, b"");
+        s.output.clear();
+        stepped |= String::from_utf8_lossy(&sent).contains("escort moves to protect wagon");
+    }
+    assert!(stepped, "in the game's own words");
+
+    run(&mut w, "EV:bands('orcs')[1]:dismiss()");
+    let mut at_wagon = 0;
+    for _ in 0..200 {
+        lines(&mut w, id);
+        execute_input(&mut w, id, "attack wagon", false);
+        let said = lines(&mut w, id);
+        at_wagon += u32::from(!said.contains(&"escort moves to protect wagon".to_string()));
+        assert!(said.contains(&"*Combat Engaged*".to_string()), "{said:?}");
+        execute_input(&mut w, id, "break", false);
+        let p = w.session_mut(id).unwrap().character.as_mut().unwrap();
+        (p.delay, p.hp) = (0, 20_000);
+        for m in &who {
+            w.active_monsters.peek_mut(*m).unwrap().hp = 30_000;
+        }
+    }
+    assert!((30..70).contains(&at_wagon), "{at_wagon} of 200");
+    // with nobody left to stand in front, it's the wagon's turn
+    for m in &who[1..] {
+        silvermere_engine::monsters::owned::despawn(&mut w, *m);
+    }
+    execute_input(&mut w, id, "attack wagon", false);
+    assert!(!lines(&mut w, id).join(" ").contains("protect"));
     lua::stop();
 }

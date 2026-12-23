@@ -445,6 +445,31 @@ fn rivals_dont_go_on_together() {
 }
 
 #[test]
+fn one_can_wait_for_another_that_doesnt_wait_for_it() {
+    let mut w = world();
+    let wagon = "
+        events.define{ id = 'wagon', name = 'A wagon', limit = 9, first = 'on',
+          when = { chance = 100 }, not_during = { 'bells' }, stages = { on = {} } }";
+    start(
+        &mut w,
+        &[
+            ("packs/bells/bells.lua", BELLS),
+            ("packs/wagon/wagon.lua", wagon),
+        ],
+    );
+    sysop(&mut w, "Kasimir");
+    run(&mut w, "events.start('bells')");
+    ticks(&mut w, 3);
+    assert!(!log(&mut w).contains(&"started wagon".to_string()));
+    run(&mut w, "events.stop('bells')");
+    ticks(&mut w, 1);
+    assert!(log(&mut w).contains(&"started wagon".to_string()));
+    run(&mut w, "events.start('bells')");
+    assert_eq!(log(&mut w), ["started bells", "ring"], "beside the wagon");
+    lua::stop();
+}
+
+#[test]
 fn the_sysop_starts_moves_and_ends_events() {
     let mut w = bells("");
     let id = sysop(&mut w, "Kasimir");
