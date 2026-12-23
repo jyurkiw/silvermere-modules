@@ -119,7 +119,11 @@ Quests planned (pack work, [warmage_camp.md](zones/old_trade_road/design/warmage
   alternative to the graveyard. Leg 1, a kill count at the orc hole, after the tracker.
 - **Old Forde's athame quest:** parts from monster drops, forged by Forde. After his pack.
 
-Events have notes, not a design yet: [events.md](systems/events/design/events.md).
+## World events, the army's camp and the goatpath
+
+Four designs that belong together, built but for the camp's shops, and not yet played: the [events library](systems/events/design/events.md), the royal
+army's [encampment](zones/old_trade_road/design/army_camp.md) with its supply wagon, and the
+[old goatpath](zones/old_trade_road/design/goatpath.md) with [the raid on Silvermere](zones/old_trade_road/design/raid.md).
 
 ## Classes in design
 
