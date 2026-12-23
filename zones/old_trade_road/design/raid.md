@@ -1,0 +1,199 @@
+# The raid on Silvermere (design)
+
+War-horns in the north, and the tribes come down the [goatpath](goatpath.md). They cross the Western Bridge, break into
+Silvermere, and go for the sheriff and the mayor in the bank. It's a world event, built on
+[events.md](../../../systems/events/design/events.md).
+
+**Status: draft,** nothing built. The numbers are a first set from a simulation with no players in it (section 9).
+
+**It doesn't scale and it isn't announced.** It gives plenty of warning, in clues players learn to read. Then they find
+somewhere safe, or risk their lives for the experience and the gold.
+
+## 1. In short
+
+| | |
+|---|---|
+| **The boss** | spawns in one room at the north end of the goatpath. Killing him ends the raid at once, and he drops a chest |
+| **The raiders** | groups of 6, one every 2 minutes, from the room south of him |
+| **They want** | the sheriff and the mayor, in the Bank of Godfrey |
+| **The city sends** | groups of 3 watchmen towards the bridge, and a runner to the army's camp |
+| **The camp sends** | up to 8 soldiers, if the message gets there |
+| **It lasts** | 2 hours. If the city falls, until it's freed |
+| **If nobody helps** | the city falls about 70% of the time |
+
+## 2. The boss
+
+- **Where:** the Banner, the dead end north of the raiders' camp. Its usual lair stands empty for the raid.
+- **He never leaves it.** He's the way to end the raid, for a party that goes and gets him.
+- **His death** ends it at once: *"A war-horn sounds, breaks off, and is not answered."*
+- **He drops a chest,** with much better loot than anything on the path. Only from a kill.
+- **At 2 hours he's gone,** and so is the chest. That's the kill timer.
+- *Proposed:* 600 hit points, armour 40/4, two blows a round of 6-20 or 10-30, two berserkers beside him. For four characters
+  of level 12 or better. Not simulated yet.
+
+## 3. The raiders
+
+- **Groups of 6,** drawn at random from the goatpath's own nine kinds, but for the stalker: warriors and mercenaries mostly,
+  sentries, and now and then a berserker, a shaman, a mage or a priest. They pay what those pay.
+- **A group every 2 minutes,** and never more than 48 raiders alive.
+- **A room every 15 seconds.** A fight holds a group until it's over.
+- **They attack any player they meet,** of any level.
+
+**The route, 71 rooms, about 18 minutes with nothing in the way:**
+
+| Leg | Rooms |
+|---|---|
+| The raiders' camp, over the road, down the goatpath | 22 |
+| The Western Bridge and the road south | 17 |
+| The Western Gate and Crown Street | 18 |
+| Bridge Street, down to Silver Street | 5 |
+| Silver Street and Sovereign Street to the bank | 9 |
+
+In the simulation the first group is in the bank after about 25 minutes.
+
+## 4. The city
+
+**While the raid is on:**
+
+- **City guards** are replaced by event ones: 100 hit points, armour 35/3, two blows of 5-18, **no regeneration.** One is
+  better than any raider, but they wear down. A post is filled again 5 minutes after it falls.
+- **Watchmen,** like the army's soldiers at the Western Gate (46 hit points), leave the sheriff's street in groups of 3 every
+  3 minutes and make for the bridge. At most 12 are out at once. No regeneration.
+- **The sheriff and the mayor** are in the bank, as event versions: the sheriff 500 hit points, armour 50/5, three blows of 10-30.
+  The mayor 250, armour 35/1, two blows of 6-20. The real ones are away until it's over. The stock sheriff has 1,000 hit points and gets 150
+  back every 30 seconds, so no raid would ever kill him.
+- **The bank stops being a protected room,** or nobody could fight in it, players included. That also lets players attack each
+  other there, until the raid is over.
+
+**If both die, Silvermere is taken:**
+
+- Guards stop spawning in the city. Raiders already there stay, and hold the bank and Bridge Street.
+- It stays taken until **no raider is left in the bank or on Bridge Street.** Then the real guards, sheriff and mayor come back.
+- Players free it by killing them all, or the counter-event does (question 1).
+
+## 5. The message
+
+**The runner** starts from the sheriff's room on Silver Street as the raid begins. Anyone there sees it:
+
+> *The sheriff presses a sealed letter into a runner's hands. "Get this missive to the imperial camp on the other side of the Silver
+> River. We need assistance!"*
+
+- **He has 30 hit points,** and two bodyguards of 20. There's one of him a raid. They walk a room every 15 seconds: 57 rooms, about
+  14 minutes.
+- **Raiders go for him first,** before anyone else in the room. One or two blows kill him.
+- **On his own he never makes it:** not once in 400 simulated raids. He meets the first group on the road south of the bridge.
+- **He can be escorted.** Clear the way ahead of him.
+
+| How the message gets there | Who is paid | Experience |
+|---|---|---|
+| **The runner arrives.** 15 seconds after he walks into the captain's room, he hands it over | every player in the room then | 5,000 |
+| **He's dead, and a player brings the letter.** He drops a *request for aid*; TURN IN REQUEST to the captain | everyone in that player's party | 3,000 |
+
+It counts once a raid, whichever way. The letter crumbles when the raid ends.
+
+**Then the camp sends soldiers:** up to 8, topped up to 8 every 5 minutes, walking the 16 rooms from the captain's tent to the bridge. They
+fight there until they die. No regeneration, so they wear down too.
+
+## 6. How it ends
+
+| End | How | What follows |
+|---|---|---|
+| **The boss dies** | players | the horns break off. No more raiders come. **The real guards return at once,** at full strength, and hunt down any raiders left in the city |
+| **2 hours, city standing** | the clock | the boss and the raiders go home. No chest. Things go back as they were |
+| **The city is taken** | the sheriff and the mayor both dead | it runs past the 2 hours, until the city is freed |
+
+**Once the city is taken,** *proposed:* the boss still leaves at 2 hours, and no new groups come after that. Killing him before then still
+brings the real guards back, and they free the city.
+
+## 7. The clues
+
+| When | Who | What |
+|---|---|---|
+| It begins | the road, the goatpath, the camp and the whole city | *"Far to the north, a war-horn sounds. Another answers it, and another."* |
+| The first minutes | the road from room 25 on | *"Drums are beating, somewhere behind the orc hole."* |
+| A group is 3 rooms away or less | those rooms, on the goatpath | *"Loose stones clatter down the rocks."* |
+| One nears the river | the bridge and the rooms beside it | *"The birds go up out of the reeds, all at once."* |
+| One is through the gate | the city | *"Bells begin to ring along the west wall."* |
+| The city is taken | road and city | *"The bells stop."* |
+| The boss dies | everyone who heard the start | *"A war-horn sounds, breaks off, and is not answered."* |
+
+**Where a player learns what they mean,** by asking about HORNS:
+
+- **Captain Janus:** *"One horn, they're boasting. Three, they're coming. Get off the road."*
+- **The sergeant at the army's camp:** they always hear the horns, and never see a raid go by.
+- **The orc prisoner:** *"Horn for the road? No. Horn for the goats."*
+
+**Where it's safe:** the warmage camp, the army's camp, and any part of the city off the route.
+
+## 8. Is the server big enough?
+
+Only monsters on the active monster list act, and it has `game.buffers.monsbuf` places (300 by default). The raid had at most
+75 monsters out at once in the simulation.
+
+- **At the start it checks:** the places that aren't already held by pinned monsters (pets, say) must be at least twice the raid's
+  peak, so about 160. The default passes.
+- **If they aren't,** it writes a warning to the server log and shows it to every admin logged in: *"The raid on Silvermere needs 160 free places on
+  the active monster list and has 90. Running the small version. Raise game.buffers.monsbuf."*
+- **The small version** has the boss, the runner and the city's defenders, but only **one group of raiders at a time.** The next comes when the
+  last is dead.
+
+**The small version can't take the city by itself:** in 200 simulated raids no group ever reached the bank. It's still a raid with a boss to hunt.
+
+## 9. The numbers
+
+[goatpath/raid.py](goatpath/raid.py) runs the whole raid with no players, 400 times each:
+
+| | The city falls | After, half the time |
+|---|---|---|
+| Nobody helps | 70% | 91 minutes |
+| The camp helps from 10 min | 39% | 98 minutes |
+| The camp helps from 30 min | 44% | 98 minutes |
+| The camp helps from 60 min | 54% | 91 minutes |
+
+**What moves it most** is the sheriff's hit points: 450 gives about 80%, 550 about 57%. That's the one to turn once it's been tried on a server.
+It goes in `[settings]` with the rest.
+
+**What it leaves out:** players, and the fights only roughly. The real thing must work out unwatched fights by the same rules, or these numbers mean
+nothing. So the library's own fights are to be run through the same test.
+
+## 10. What the engine needs
+
+| Gap | For |
+|---|---|
+| **`long_tick`,** with its budget | the event itself ([events.md](../../../systems/events/design/events.md)) |
+| **Monsters through a map change** | the road and the city are different maps, and no monster can walk between them |
+| **Lifting a room's protection** while running | fighting in the bank |
+| **`before_spawn` that refuses a spawn, or changes its kind** | event guards for real ones, and no guards in a taken city |
+| **The active monster list's size, and how much is pinned** | section 8 |
+| **A line in the server's log from a script** | section 8. Showing it to the admins online works today |
+
+Each is a small pull request of its own in silvermere-lua, with its tests.
+
+## 11. In what order
+
+1. The engine's six.
+2. The events library, with bands, unwatched fights and its debug command.
+3. The goatpath's rooms and monsters.
+4. **The march:** the boss, the raiders, the route as far as the gate. The horns.
+5. **The city:** event guards, the watchmen, the bank, taken and freed.
+6. **The message:** the runner and the letter. It needs the army's camp, at least the way to the captain's tent.
+7. **The soldiers,** the server check and the small version.
+
+## 12. Tests
+
+- The boss's death ends it in every stage, and the real guards are back in the same tick.
+- Two hours with nobody near ends it, and he drops nothing.
+- Both chiefs dead: no guard spawns anywhere in the city until the bank and Bridge Street are clear. Then the real sheriff and mayor are back, once each.
+- The bank is protected again after every kind of end, and after a restart.
+- Escorted, the runner delivers 15 seconds after he arrives, and pays those in the room. Killed, he drops one letter, and it pays the party, once.
+- Soldiers come after either, never more than 8, and nobody in the event regenerates.
+- A short monster list warns in the log and to admins only, and there's never a second group.
+- The server stopped in each stage carries on from it.
+
+## 13. Questions
+
+1. **What is the counter-event?** *Proposed:* an hour after the city is taken, if nobody has freed it, the army marches: groups of 8 stronger soldiers with
+   an officer, from the camp to the bank, until it's clear.
+2. **Royal or imperial?** The sheriff's order says *imperial*, and every soldier in the game is *royal army*. *Proposed: make it imperial everywhere,* before the
+   camp is built. It's the names and texts of a handful of monsters and rooms.
+3. **What's in the chest?** Yours to say, or shall I propose some items?

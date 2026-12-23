@@ -121,9 +121,9 @@ Quests planned (pack work, [warmage_camp.md](zones/old_trade_road/design/warmage
 
 ## World events, the army's camp and the goatpath
 
-Three drafts that belong together, nothing built: the [events library](systems/events/design/events.md), the royal
+Four drafts that belong together, nothing built: the [events library](systems/events/design/events.md), the royal
 army's [encampment](zones/old_trade_road/design/army_camp.md) with its supply wagon, and the
-[old goatpath](zones/old_trade_road/design/goatpath.md) with the raid. First is a `long_tick` hook in silvermere-lua.
+[old goatpath](zones/old_trade_road/design/goatpath.md) with [the raid on Silvermere](zones/old_trade_road/design/raid.md). First is a `long_tick` hook in silvermere-lua.
 
 ## Classes in design
 

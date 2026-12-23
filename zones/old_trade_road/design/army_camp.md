@@ -57,8 +57,8 @@ a name, a text and a sentry of its own, as the road's first plan has them.
 
 - **The sentries stop outlaws,** and nobody else. The way in is an exit with a script (`before_pass`), so an outlaw is told
   why: *"Not with that face, you don't."*
-- **During a raid's muster and march** it's as usual, since the army doesn't know. Once the raid is at the bridge the gate
-  is shut to those outside, and those inside can still leave.
+- **During a raid** the gate stays open. The army learns of it only if the sheriff's message arrives, and then sends soldiers to
+  the bridge ([raid.md](raid.md)). The captain who takes the message is the commander here.
 - **It isn't a safe room.** The army's people can be attacked, with the evil points that brings, as at the warmage camp.
 - **They're hard to kill here:** sentries as strong as the orc lieutenant, and the commander a good deal past Janus. The
   others in earshot come to help, which `Guarded` and `before_attack` can do.
@@ -71,7 +71,7 @@ One number from 0 to 5, kept over restarts. It starts at 3.
 |---|---|
 | A wagon arrives | +1 |
 | A wagon is lost | -1 |
-| A raid is lost | -1 |
+| Silvermere is taken in a raid | -1 |
 | Each day, nothing else happening | one step back towards 3 |
 
 | Supplies | The camp | The bridge |

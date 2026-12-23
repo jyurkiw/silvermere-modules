@@ -1,4 +1,4 @@
-# The old goatpath, and the raid (design)
+# The old goatpath (design)
 
 Orcs and goblins keep turning up at the Western Bridge. The army holds the road north of it, and swears that
 nothing has come past the gate. Nothing has. The raiders use an old goatpath through the crags. It crosses the road
@@ -6,7 +6,7 @@ behind the orc hole and comes out at the river.
 
 **Status: draft,** nothing built. The path is a place to level above 10, on a par with the dark cultists, clerics,
 priests and paladins under the black house. The raid
-that comes down it is a world event, built on [events.md](../../../systems/events/design/events.md).
+that comes down it is a world event, with a design of its own: [raid.md](raid.md).
 
 ## 1. The road goes on
 
@@ -212,90 +212,11 @@ hurt far more than the table above says.
 
 ## 6. The raid
 
-**It's at the path's level, wherever it goes.** It doesn't scale to who is about, and it doesn't care that the bridge and the
-road are used by weaker characters. What players get is a warning, in clues they have to learn to read. Then it's their
-choice: find somewhere safe, or risk their lives for the experience and the gold.
+Every few hours the tribes come down this path to Silvermere, with a boss at the Banner while it lasts. That's
+[raid.md](raid.md). They leave the path's own monsters alone, and the other way round.
 
-### Its course
-
-| Stage | Long ticks | What happens |
-|---|---|---|
-| **Muster** | 4 (2 minutes) | War-horns sound over the whole zone, and the raiders start to spawn at their camp north of the crossing |
-| **March** | 23 for each band | The three bands cross the road and come down the goatpath, 2 long ticks apart, one room a tick. The last is at the river after 27 |
-| **The bridge** | up to 20 | They fight the squad and anyone else there, for all three of its rooms |
-| **The road** | 13 | If they win the bridge, they go on to the city, room 13 down to room 1 |
-| **The gate** | up to 6 | They hammer on the Western Gate. If nobody stops them, it counts as lost |
-
-From the first horn, the raid is at the bridge in **about 13 minutes** and could be at the gate in 20, with the fighting on top.
-
-**It stops at room 1,** because the game doesn't let a monster walk onto another map, and the gate is on the city's.
-
-### The clues
-
-Nothing ever says "a raid has begun", or where it's going. Each of these is true, and means something to a player who has
-learned it:
-
-| When | Who hears or sees it | What |
-|---|---|---|
-| The raid begins | the whole zone, the Western Gate and the camp too | *"Far to the north, a war-horn sounds. Another answers it, and another."* |
-| Each band sets off | the whole zone | *"A war-horn sounds, one long note."* Three notes, three bands |
-| The muster | the road from room 25 on | *"Drums are beating, somewhere behind the orc hole."* |
-| A band is 3 rooms away or less | those rooms | *"Loose stones clatter down the rocks."* |
-| It nears the river | the bridge and the rooms beside it | *"The birds go up out of the reeds, all at once."* |
-| The bridge falls | the whole zone | *"A war-horn sounds from the river, and there is cheering, in no tongue you know."* |
-| It's beaten | the whole zone | *"A war-horn sounds, breaks off, and is not answered."* |
-
-**Where a player learns what they mean,** by asking about HORNS:
-
-- **Captain Janus:** *"One horn, they're boasting. Three, they're coming. Get off the road."*
-- **The sergeant at the army's camp:** they always hear the horns, and never see a raid go by.
-- **The orc prisoner:** *"Horn for the road? No. Horn for the goats."*
-
-**Where it's safe:** inside the city, and the warmage camp, which is hidden. The army's camp is too, for those who are in before
-it shuts its gate. The goatpath, the crossing, the bridge and the road south of it are not.
-
-### The bands
-
-| Band | Who |
-|---|---|
-| **First** | 2 goblin warriors, an orc warrior, a goblin stalker |
-| **Second** | 2 orc warriors, a berserker, a goblin warrior, a goblin shaman |
-| **The banner** | the raid leader, 2 berserkers, an orc priest, an orc mage |
-
-- **They're the path's own monsters,** with the same pay, 13 of them and the leader.
-- **The raid leader** is new: an orc with 250 hit points, armour 35/3, and two blows a round of 4-16 or 8-26. He carries the black
-  horse banner. *Proposed pay: 1,000 experience and up to 10 gold.*
-- **They attack any player they meet,** of any level.
-- **Emblems:** today only what the orc hole spawned drops a black horse emblem (10%). The raiders and the goatpath's
-  own orcs and goblins should too, so Janus's bounty pays here as well. That's one check in `janus_emblems.lua`.
-- **They leave the path's own monsters alone,** and the other way round.
-
-How often a fresh party of level 12 beats each band, simulated, with no help from the squad:
-
-| Party | First band | Second | The banner |
-|---|---|---|---|
-| a warrior alone | 100% | 30% | 0% |
-| two fighters | 100% | 100% | 1% |
-| four, with a priest and a mage | 100% | 100% | 98% |
-
-The army's squad is as weak as orc sentries, so without players the bridge falls.
-
-### Who fights whom
-
-- Raiders and the army are at war, as the goblins and the bulls are. Nobody else is drawn in.
-- **The squad on the bridge** only exists today while a player is there. During a raid the event puts one there itself, so
-  the bridge is always defended.
-- A soldier's kill pays the players who were fighting that raider, as the game does.
-
-### How it ends
-
-| End | How | What follows |
-|---|---|---|
-| **Won** | the leader is dead, or no raiders are left | experience by what each player did; the camp's supplies hold |
-| **Lost** | they reach the gate and stay 3 minutes | they go home; supplies fall by 1; for an hour the bridge has no squad, and three of the goatpath's goblin warriors hold it instead |
-| **Time** | 100 long ticks (50 minutes) | they slip away; nothing gained or lost |
-
-**A loss heals by itself** after the hour. Dying to a raid costs what dying always does.
+**Emblems:** today only what the orc hole spawned drops a black horse emblem (10%). The raiders and the goatpath's own orcs and
+goblins should too, so Janus's bounty pays here as well. That's one check in `janus_emblems.lua`.
 
 ## 7. A quest: how are they getting past us?
 
@@ -329,8 +250,7 @@ Nothing here needs a change to silvermere-lua. Only the raid does.
 5. **The goatpath's 36 rooms,** its lairs and its hidden end.
 6. **The stalkers.**
 7. **LOOK CAMP,** once the camp has supplies to show.
-8. **The raid,** once `events` has bands: muster, march and the bridge first; then the road and the gate. The clues
-   come with the stage they belong to.
+8. **The raid** ([raid.md](raid.md)).
 9. **The quest.**
 
 ## 10. Tests
@@ -343,12 +263,3 @@ Nothing here needs a change to silvermere-lua. Only the raid does.
 - A stalker's first blow is a backstab, and its second isn't. After a walk it is again.
 - There are 2 or 3 stalkers after a kill, after an hour with nobody on, and after a restart.
 - The larva lasts 12 rounds, bites 3 to 6 times, and any cure poison ends it.
-- A raid with nobody there reaches the gate, and ends. One met on the path never reaches the bridge.
-- The server stopped in each stage of a raid carries on from it.
-- Raiders and soldiers fight only each other and players.
-- The horns are heard in every room of the zone, and no line names the raid.
-- A raid is the same whoever is on, and however many.
-
-## 11. Questions
-
-1. **What should the raid leader pay?** *Proposed: 1,000 experience and up to 10 gold.*

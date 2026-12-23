@@ -7,7 +7,7 @@ design of `events`, a system pack that zones build theirs on, as quests are buil
 
 | Event | What it needs | Designed in |
 |---|---|---|
-| **The goatpath raid** | bands of monsters on a route, fights with the army, an outcome | [goatpath.md](../../../zones/old_trade_road/design/goatpath.md) |
+| **The goatpath raid** | groups of monsters on a route, a boss, a city to take, an outcome | [raid.md](../../../zones/old_trade_road/design/raid.md) |
 | **The supply wagon** | a thing to escort, that other events can attack | [army_camp.md](../../../zones/old_trade_road/design/army_camp.md) |
 
 **Not to be confused with** *pack events* (`sm.event`, `sm.on('pack:name', fn)`), which are messages between
@@ -37,11 +37,11 @@ players might feel.
 | On the long tick | On the faster ticks |
 |---|---|
 | start and end events, change stages | who hits whom this round (`round_tick`) |
-| move bands along their routes, one room a tick | a player walking in or dying (room hooks) |
-| work out fights nobody is watching | |
-| save the event's state | |
+| send out new bands | a player walking in or dying (room hooks) |
+| save the event's state | bands walking, and fights nobody is watching (`medium_tick`, every few seconds) |
 
-**One room every 30 seconds** is a good pace for a raid. A player who hears about it has time to get there.
+**A band's pace is its own.** The raid walks a room every 15 seconds, so bands move on the 3-second tick and only the planning is on
+the long one.
 
 ## 2. An event
 
@@ -49,14 +49,14 @@ players might feel.
 local events = sm.require('packs.events.events')
 
 events.define{
-  id = 'goatpath_raid', name = 'The goatpath raid',
+  id = 'goatpath_raid', name = 'The raid on Silvermere',
   when = { every = { 240, 360 }, players = 1 },
-  limit = 100,
-  first = 'muster',
+  limit = 240,                       -- long ticks: 2 hours
+  monsters = 80,                     -- the most it has out at once
+  first = 'raid',
   stages = {
-    muster = { ticks = 4, enter = beat_the_drums, leave = send_the_bands },
-    march  = { tick = march },
-    bridge = { tick = fight_for_the_bridge },
+    raid  = { enter = sound_the_horns, tick = send_groups },
+    taken = { enter = stop_the_guards, tick = is_it_free, no_limit = true },
   },
   finish = function(ev, how) ... end,
 }
@@ -66,9 +66,11 @@ events.define{
   in the game. Other ways to start: `chance = 5` (percent, each long tick), or neither, for one that only a
   sysop or another event starts.
 - **`limit`**: the most long ticks it may last. Then it ends with `how = 'time'`. Every event needs one, so
-  none can hang.
+  none can hang. A stage may have `no_limit`, if something else is sure to end it.
 - **`stages`**: it's always in one. `enter` and `leave` run once and `tick` every long tick. `ticks` moves on to
   the next by itself.
+- **`monsters`**: the most it has out at once. The game's active monster list must have twice that free, or the event starts with
+  `ev.small` set, and a warning goes to the server log and every admin online. What small means is the event's to say.
 - **`finish`** runs once, however it ends: `'won'`, `'lost'`, `'time'` or `'stopped'`.
 
 Each of these functions gets **`ev`**:
@@ -94,21 +96,21 @@ names the other in `not_with`. The raid and the wagon should meet.
 A band is a few monsters that go somewhere together. Both events need them, so the library has them.
 
 ```lua
-local band = ev:band{ id = 'first', monsters = { LEADER, TRIBESMAN, TRIBESMAN }, route = GOATPATH }
+local band = ev:band{ id = 'first', monsters = { LEADER, TRIBESMAN, TRIBESMAN }, route = GOATPATH, pace = 15 }
 ```
 
-- **Each long tick** it takes one step along its route.
-- **A fight holds it.** With a blow struck by it or at it since the last long tick, it stays.
+- **Every `pace` seconds** it takes one step along its route.
+- **A fight holds it.** With a blow struck by it or at it since its last step, it stays.
 - **One line for the band,** not one a monster: *"A band of raiders comes down the path from the north."*
 - **The monsters are real and pinned,** so players can meet, follow or ambush them anywhere. The game keeps 300
-  monsters awake, so a raid of 15 is no strain. The library refuses more than 40 for all events together.
+  monsters awake by default.
 - **They're of type `Lair`,** which the game never wanders, and walk with `any_area`. The Bull does the same.
 
 ### Fights nobody sees
 
 The game's monsters fight only where a player is. A raid that reaches the bridge with nobody there would stand
-and stare at the squad. So on the long tick, a band and its enemies in an unwatched room trade the damage they'd
-do in the 6 rounds of 30 seconds, worked out from their attacks.
+and stare at the squad. So each time a band would step, it and its enemies in an unwatched room fight the
+rounds of that time instead (3 in 15 seconds), blow by blow, by the game's own hit rule.
 
 When a player walks in, it carries on as an ordinary fight with whatever is left. The rounds are then
 `round_tick`'s, as in the bulls' feud.
@@ -118,7 +120,7 @@ When a player walks in, it carries on as an ordinary fight with whatever is left
 A pack's rooms start empty: the monsters in them aren't saved. So after every long tick the library saves where
 the event is: its stage, `ev.data`, and each band's room, kinds and hit points.
 
-- **At a start** it puts the bands back and waits 4 long ticks before going on, so players can log in.
+- **At a start** it clears away any of its monsters the database kept (those in the game's own rooms), puts the bands back and waits 4 long ticks before going on, so players can log in.
 - **It's kept in `sm.saved_world()`,** not in tables. It's a few hundred bytes, and that way the pack works on
   SQLite too, and installs with no database step.
 - **An event whose definition has changed** so its stage is gone ends as `'stopped'`.
@@ -138,6 +140,23 @@ the event is: its stage, `ev.data`, and each band's room, kinds and hit points.
 | `SYS EVENTS STAGE goatpath_raid bridge` | jumps to a stage, for testing |
 | `SYS EVENTS STOP goatpath_raid` | ends it as `'stopped'` |
 | `SYS EVENTS OFF goatpath_raid`, `ON` | no more until it's put on again, over restarts |
+
+### For testing: `#debug spawn event`
+
+For operators, through the `debugger` pack, so events can be tried without waiting for them:
+
+| Command | Does |
+|---|---|
+| `#debug spawn event` | lists the events and their stages |
+| `#debug spawn event goatpath_raid` | starts it now, whatever `when` says |
+| `#debug spawn event goatpath_raid taken` | starts it in that stage |
+| `#debug spawn event goatpath_raid fast` | bands walk a room every 3 seconds |
+| `#debug spawn event goatpath_raid small` | as if the active monster list were too short |
+| `#debug end event goatpath_raid` | ends it as `'stopped'`, and cleans up |
+
+- **What it needs:** `#debug` only knows its own words today. The debugger gets `dbg.command(pack, { words = 'spawn event', usage = ..., run = fn })`, a
+  small pull request, and `events` registers these with it.
+- **A feed too,** `events.goatpath_raid`: groups sent out, fights and who's left, stages. `#debug on events` shows it live.
 
 Each event's `when` is in its own pack's `[settings]`, so times change without touching code.
 
@@ -159,14 +178,16 @@ name. The quest tracker could count "beat 3 raids" from the last one.
 
 Each is a pull request that works by itself.
 
-1. **silvermere-lua:** `long_tick` and its budget, measured in the engine.
-2. **The library:** define, stages, `when`, `limit`, saving, `SYS EVENTS`. Tested with a small event that has no
+1. **silvermere-lua:** `long_tick` and its budget, measured in the engine, and the active monster list's size. The raid needs four
+   more ([raid.md](../../../zones/old_trade_road/design/raid.md#10-what-the-engine-needs)).
+2. **The debugger:** `dbg.command`.
+3. **The library:** define, stages, `when`, `limit`, saving, `SYS EVENTS`, `#debug spawn event`. Tested with a small event that has no
    monsters.
-3. **Bands:** routes, holding, unwatched fights, restarts.
-4. **The raid,** after the goatpath's rooms.
-5. **Credit and rewards.**
-6. **The supply wagon,** after the camp's rooms.
-7. **The book:** a tutorial on a small event, complete on the page and tested from it.
+4. **Bands:** routes, holding, unwatched fights, restarts.
+5. **The raid,** after the goatpath's rooms.
+6. **Credit and rewards.**
+7. **The supply wagon,** after the camp's rooms.
+8. **The book:** a tutorial on a small event, complete on the page and tested from it.
 
 ## 10. Questions
 
