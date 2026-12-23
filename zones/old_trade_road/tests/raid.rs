@@ -54,6 +54,40 @@ pub fn raid(at: RoomKey) -> (World, SessionId) {
     (w, id)
 }
 
+// The first 3 to 12 hours after the server starts, the next 7 to 21 after that one began, and an hour
+// sooner for every war-shaman a player kills.
+#[test]
+fn it_has_a_clock_and_the_war_shaman_moves_it() {
+    let mut w = crate::old_trade_road_raid_city::silvermere();
+    let id = player(&mut w, "Ayla", crate::old_trade_road::GATE);
+    half_minutes(&mut w, 1);
+    let left = |w: &mut World| -> i64 { ask(w, "EVENTS.due('raid') - sm.now()") };
+    let first = left(&mut w);
+    assert!((3 * 3600..=12 * 3600).contains(&first), "{first}");
+    assert!(!going(&mut w));
+
+    run(
+        &mut w,
+        "SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
+         HERE = sm.players()[1]
+         sm.room.spawn(HERE.map, HERE.room, { monster = SHAMAN, no_delay = true, crowd = true })",
+    );
+    let shaman: i64 = ask(&mut w, "SHAMAN");
+    let shaman = crate::old_trade_road_bull_yard::monsters(&w, crate::old_trade_road::GATE)
+        .into_iter()
+        .find(|m| i64::from(w.active_monsters.peek(*m).unwrap().knownnum.0) == shaman)
+        .expect("he's there");
+    crate::old_trade_road::kill(&mut w, id, shaman);
+    assert_eq!(left(&mut w), first - 3600);
+
+    w.wall += left(&mut w);
+    half_minutes(&mut w, 1);
+    assert!(going(&mut w), "it starts by itself");
+    let next = left(&mut w);
+    assert!((7 * 3600 - 60..=21 * 3600).contains(&next), "{next}");
+    lua::stop();
+}
+
 /// Nobody of the city's in the raiders' way: `half_minutes` has no fights, and a band stands still for one.
 pub fn nobody_in_the_way(w: &mut World) {
     run(

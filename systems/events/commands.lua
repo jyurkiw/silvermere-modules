@@ -8,6 +8,8 @@
 --
 --   #debug spawn event [event] [stage] [fast] [small]
 --   #debug end event <event>
+--   #debug event schedule                 their names, and hours:minutes until each next starts
+--   #debug event due <event> <minutes>    has it start by itself in so many
 --
 -- Each is done within 3 seconds, on the next medium tick.
 
@@ -72,6 +74,36 @@ dbg.command('events', {
       if word == 'fast' or word == 'small' then opts[word] = true else opts.stage = word end
     end
     answer(p, id .. ' begins.', events.ask_start(id, opts))
+  end,
+})
+
+-- hours:minutes until it next starts, a minute begun counting as one; a dash for one that won't by itself
+local function countdown(e)
+  if e.off or not e.due then return '-' end
+  local n = math.max(0, (e.due - sm.now() + 59) // 60)
+  return ('%d:%02d'):format(n // 60, n % 60)
+end
+
+dbg.command('events', {
+  words = 'event schedule', help = 'the world events, and hours:minutes until each next starts',
+  run = function(p)
+    local list = events.schedule()
+    if #list == 0 then return p:tell('No pack has defined a world event.') end
+    for _, e in ipairs(list) do p:tell(('%-40s %6s'):format(e.name, countdown(e))) end
+  end,
+})
+
+dbg.command('events', {
+  words = 'event due', usage = '<event> <minutes>', help = 'has a world event start by itself in so many minutes',
+  run = function(p, args)
+    local id, n = (args[1] or ''):lower(), math.tointeger(tonumber(args[2]))
+    if not n or n < 0 then return p:tell('#debug event due <event> <minutes>') end
+    for _, e in ipairs(events.list()) do
+      if e.id == id then
+        return p:tell(events.due_in(id, n) and ('%s is due in %d min.'):format(id, n) or id .. ' has no clock.')
+      end
+    end
+    p:tell('There\'s no event ' .. id .. '.')
   end,
 })
 
