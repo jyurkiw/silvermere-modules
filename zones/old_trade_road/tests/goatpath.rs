@@ -312,9 +312,10 @@ fn the_larva_bites_for_twelve_rounds() {
             }
         }
         assert_eq!(rounds, 12);
+        assert_eq!(since, 0, "the last bite is in the last round");
         assert!((3..=6).contains(&bites), "{bites}");
     }
-    assert!((1900..2500).contains(&total), "22 each or so: {total}");
+    assert!((2250..2800).contains(&total), "25 each or so: {total}");
     lua::stop();
 }
 

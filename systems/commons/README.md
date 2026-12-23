@@ -71,6 +71,8 @@ rooms.path(g, { path = { rooms.S, rooms.W, rooms.N }, origin = 'trade_road_1',
 rooms.link(g, 'farm_track_2', rooms.SW, 'trade_road_3')                          -- a link
 rooms.room(g, { id = 'shed', name = 'A Shed', desc = '...', exits = { south = 'farm_track_2' } })
 rooms.side_room(g, 'trade_road_33', rooms.NW, { id = 'orc_hole_1', ... })        -- one room off
+rooms.polygon(g, { vertices = { { 2, 0 }, { 5, 1 }, { 6, 4 }, { 1, 5 } }, holes = { '3,3' },
+    grid_id_base = 'pond_%d_%d', ... })                                  -- an area of any shape
 rooms.grid(g, { width = 3, height = 2, origin = 'farm_track_2', direction = rooms.N,
     entry = { x = 1, y = 0 }, grid_id_base = 'field_%d_%d', ... })                -- a field of rooms
 rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
@@ -403,6 +405,7 @@ local field = rooms.grid(g, {
 | `grid_map_name` | The name every room is shown by. |
 | `grid_room_list` | Single rooms by cell, in place of the grid's own room there: `{ ['2,1'] = { id = 'olgam_well', ... } }`, each a `rooms.room` spec. It keeps its exits to its neighbours, but takes nothing else of the grid's (name, blueprint, spawn, `fields`), so the lists below can't name its cell. |
 | `grid_addendum_list` | Extra details by cell, `{ ['0,1'] = '...' }`, or nil. |
+| `grid_wall_list` | Sides with a wall, by cell: `{ ['0,1'] = { rooms.E, rooms.W } }`, or nil. There's no exit through a wall from either room, so naming it from one is enough. A side with no neighbour may be named too, so a row of stalls can share one list. |
 | `spawn` | `rooms.spawn_group{...}` or `rooms.lair{...}` for every room, or nil. |
 | `grid_spawn_list` | A spawn group or lair by cell, in place of `spawn` there. |
 | `grid_handler_list` | A room's own hooks by cell: `{ ['1,1'] = { after_enter = function(ctx, p) ... end } }`. Not with `fields.on`. |
@@ -439,6 +442,49 @@ Anything else stops the load:
   `path_map_name is not a field of a grid (a grid has grid_map_name)`.
 - **Returns** the rooms' names by cell, `'x,y'` = name.
 - **More than one way in:** add them with `rooms.link` from the cells, after the grid.
+
+### `rooms.polygon(g, opts)`
+
+A pond, a wood, a cavern: an area of any shape. It's a grid with everything outside a polygon left out, and any
+holes you poke in it. Give the corners in order round the edge, and every cell inside or on a side is a room:
+
+```text
+y 4         o  o
+y 3   o  o  o  o  o
+y 2   o  o  o  .  o
+y 1   o  o  .  o  o
+y 0      o  o  o
+            ^ lane (north into 2,0)
+```
+
+```lua
+local pond = rooms.polygon(g, {
+    vertices = { { 1, 0 }, { 3, 0 }, { 4, 1 }, { 4, 3 }, { 3, 4 }, { 2, 4 }, { 0, 3 }, { 0, 1 } },
+    holes = { '3,2', '2,1' },
+    origin = 'farm_lane_3', direction = rooms.N, entry = { x = 2, y = 0 },
+    grid_id_base = 'olgam_pond_%d_%d',
+    grid_map_name = 'A Green Pond',
+    room_blueprints = pond_blueprint,
+})
+-- pond['0,1'] is 'olgam_pond_0_1'
+```
+
+| Field | What it is |
+|---|---|
+| `vertices` | The corners, 3 or more, in order round the edge, either way: `{ x, y }` each, numbers 0 or more. They needn't be whole. The sides mustn't cross. |
+| `holes` | Cells left out, `{ '3,2', '2,1' }`, each inside the polygon, or nil. |
+
+**Every other field is [`rooms.grid`](#roomsgridg-opts)'s,** but `width` and `height`, which it doesn't take: `origin`, `direction`,
+`entry`, the `grid_` lists, `spawn`, `room_blueprints` and `fields`. The rooms keep the names and keys of
+their cells on the square grid, so a shape moved off `0,0` has no `pond_0_0`.
+
+- **The entry** has no room of the polygon on the side `origin` is on: going north, none south of it.
+  A cell beside a hole will do. Up and down reach any cell.
+- **In one piece.** A room that no other reaches, because of the shape or a hole, stops the load:
+  `cell 0,1 is cut off from cell 2,0`. Diagonals don't count, since no exit goes that way. Walls
+  (`grid_wall_list`) aren't looked at.
+- **It doesn't know what's around it.** Two areas may be drawn over the same ground on a map: work out where it
+  lies from its entry.
 
 ### `rooms.spawn_group(opts)` and `rooms.lair(opts)`
 
@@ -516,8 +562,10 @@ last of them is dead.
 | `type` | `'den'` (required). |
 | `monsters` | The monsters it draws from (required): numbers, or `{ number, weight = n }` for one drawn more often. |
 | `count` | How many (required): a number, or a weight for each, `{ [2] = 1, [3] = 2, [4] = 1 }`. |
+| `always` | Kinds it holds one each of, or nil. They're part of `count`, and the rest comes from `monsters`. |
 | `few` | Kinds there shouldn't be many of, such as casters, or nil. At most half the lair, rounded up, is of these. |
 | `delay` | Minutes from the death of the last of them until it draws again. 0 when left out. |
+| `chance` | The percent it draws at all when it's due, 100 when left out. When it doesn't, it stands empty for another `delay` minutes, so it needs a `delay`. For a row of stalls that shouldn't all be full. |
 | `when` | A function, or nil. The den fills only while it returns `true`: one that stands empty during an event, say. Those already in it stay. |
 | `group` | The room's monster type, by name or number, for wanderers, or nil. It spawns nothing from it. |
 
@@ -633,6 +681,8 @@ Each way:
 | `you` | The player's line (required), or a list of lines told one at a time. |
 | `room` | The line the others in the room see, `%s` the player's name, or nil. |
 | `arrive` | The line the room they land in sees, `%s` the player's name, or nil. Only with `to`. |
+| `land` | The player's line once they're there, or nil. Only with `to`. |
+| `damage` | `{ least, most }`: hit points the landing costs them, drawn each time, or nil. It can kill. Only with `to`. |
 
 - **Only in its room:** each command is a script command (`sm.command`) that takes the line
   only from a player standing in its room. Anywhere else, the line goes on to the next script

@@ -1,5 +1,5 @@
 name = "commons"
-version = "0.6.3"
+version = "0.7.0"
 description = "Shared helpers for packs: the friendly API over silvermere's hooks and calls, so packs don't each write their own"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

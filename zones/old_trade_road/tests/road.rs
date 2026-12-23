@@ -70,6 +70,16 @@ const MAZE: [(&str, &str); 7] = [
     ("scarecrows", include_str!("../maze/scarecrows.lua")),
 ];
 
+/// The farm's files, `farm/<name>.lua`.
+const FARM: [(&str, &str); 6] = [
+    ("afflictions", include_str!("../farm/afflictions.lua")),
+    ("barn", include_str!("../farm/barn.lua")),
+    ("bloods", include_str!("../farm/bloods.lua")),
+    ("etched_weapons", include_str!("../farm/etched_weapons.lua")),
+    ("pond", include_str!("../farm/pond.lua")),
+    ("toad_rider", include_str!("../farm/toad_rider.lua")),
+];
+
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
@@ -182,11 +192,17 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
     // and the orc sentry
     dog.number = silvermere_types::ids::MonsterNo(18);
     dog.name = "orc sentry".into();
-    w.monsters.insert(dog.number, dog);
+    w.monsters.insert(dog.number, dog.clone());
+    // and the farm's undead, the graveyard's skeleton and zombie
+    for (n, name) in [(11, "skeleton"), (12, "zombie")] {
+        dog.number = silvermere_types::ids::MonsterNo(n);
+        (dog.name, dog.undead) = (name.into(), 1);
+        w.monsters.insert(dog.number, dog.clone());
+    }
     // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
     // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
-    // hellhound hide): blank items under their stock numbers
-    for n in [295, 223, 68, 486, KEY_ITEM, CHEST_ITEM] {
+    // hellhound hide), and three of what the toad's weapons are made like: blank items under their stock numbers
+    for n in [295, 223, 68, 486, 65, 75, 103, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
     }
@@ -240,6 +256,12 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         chaos.number = silvermere_types::ids::SpellNo(30);
         chaos.name = "elemental chaos".into();
         chaos.resist = Default::default();
+        // and the raptor's summoning (stock 198), cast on itself: the bloods' merging is like it
+        let mut summon = chaos.clone();
+        summon.number = silvermere_types::ids::SpellNo(198);
+        summon.name = "raptor summon".into();
+        summon.target = SpellTarget::OnSelf;
+        w.spells.insert(summon.number, summon);
         w.spells.insert(chaos.number, chaos);
         w.spells.insert(mm.number, mm);
     }
@@ -289,6 +311,9 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 "packs/asks/asks.lua".into(),
                 "sm.on('do', function() CODE() end)".into(),
             ));
+            for (file, text) in FARM {
+                src.push((format!("packs/old_trade_road/farm/{file}.lua"), text.into()));
+            }
             for (file, text) in MAZE {
                 src.push((format!("packs/old_trade_road/maze/{file}.lua"), text.into()));
             }
@@ -382,6 +407,27 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
                 ("half_orc_mercenary", MERCENARY),
+                (
+                    "murder_of_ravens",
+                    include_str!("../monsters/murder_of_ravens.lua"),
+                ),
+                (
+                    "murder_of_crows",
+                    include_str!("../monsters/murder_of_crows.lua"),
+                ),
+                (
+                    "plague_of_rats",
+                    include_str!("../monsters/plague_of_rats.lua"),
+                ),
+                (
+                    "skeletal_horse",
+                    include_str!("../monsters/skeletal_horse.lua"),
+                ),
+                (
+                    "animated_bloods",
+                    include_str!("../monsters/animated_bloods.lua"),
+                ),
+                ("pond_warlock", include_str!("../monsters/pond_warlock.lua")),
                 (
                     "goblin_stalker",
                     include_str!("../monsters/goblin_stalker.lua"),
@@ -1448,7 +1494,7 @@ pub fn monster_in(w: &World, key: RoomKey, name: &str) -> silvermere_types::ids:
 #[test]
 fn a_giant_poison_toad_and_a_goblin_hexer_keep_the_room_before_the_bridge() {
     let mut w = world();
-    // the venom: a Monster school spell of the Poison element, 7 rounds
+    // the venom: a Monster school spell of the Poison element, longer than its 6 rounds
     let venom = w
         .spells
         .values()
@@ -1460,7 +1506,7 @@ fn a_giant_poison_toad_and_a_goblin_hexer_keep_the_room_before_the_bridge() {
         (silvermere_types::enums::Magery::Monster, 0)
     );
     assert_eq!(venom.element, silvermere_types::enums::Element::Poison);
-    assert_eq!(venom.duration, 7);
+    assert_eq!(venom.duration, 16);
     // the toad's bite carries it; the hexer casts magic missile a quarter of the time
     let toad = known(&w, "giant poison toad");
     assert_eq!(toad.attacks[0].hitspell, venom.number);
@@ -1522,26 +1568,31 @@ fn the_toad_venom_poisons_a_tenth_of_bites_ticks_and_wears_off() {
             ().into_lua_multi(lua)
         });
     };
-    let mut rounds = 0;
-    let mut dealt = Vec::new();
-    while poisoned(&w) {
-        rounds += 1;
-        assert!(rounds < 300, "never shaken off");
-        let before = me(&w).hp;
-        round(&mut w);
-        dealt.push(before - me(&w).hp);
+    let mut lasted = std::collections::BTreeSet::new();
+    let mut seen = Vec::new();
+    for _ in 0..60 {
+        while !poisoned(&w) {
+            bite(&mut w);
+        }
+        let mut dealt = Vec::new();
+        while poisoned(&w) {
+            let before = me(&w).hp;
+            round(&mut w);
+            dealt.push(before - me(&w).hp);
+        }
+        // damage every round, the one it ends in too
+        assert!(dealt.iter().all(|d| [1, 2].contains(d)), "{dealt:?}");
+        lasted.insert(dealt.len());
+        seen.extend(lines(&mut w, ayla));
     }
-    assert!(dealt.iter().all(|d| [1, 2].contains(d)), "{dealt:?}");
-    let seen = lines(&mut w, ayla);
-    assert!(
-        seen.iter()
-            .any(|l| l.starts_with("The toad venom burns in your veins for")),
-        "{seen:?}"
-    );
-    assert!(
-        seen.iter().any(|l| l == "You shake off the toad venom."),
-        "{seen:?}"
-    );
+    assert_eq!(lasted.last(), Some(&6), "{lasted:?}");
+    for line in [
+        "The toad venom burns in your veins for",
+        "The toad venom wears off.",
+        "You shake off the toad venom.",
+    ] {
+        assert!(seen.iter().any(|l| l.contains(line)), "{line}: {seen:?}");
+    }
 
     // a kang: racial Poison Immunity keeps the venom off
     let race = me(&w).race;

@@ -45,7 +45,8 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    last direction then being the step into it), `rooms.link` to join two rooms directly,
    `rooms.room` for a room of its own, `rooms.grid` for an open area (a field, a square, a
    hall: width by height rooms joined north, south, east and west, cells from `'0,0'` at the
-   lower left, its lists keyed `['x,y']`, its `entry` on the edge facing `origin`),
+   lower left, its lists keyed `['x,y']`, its `entry` on the edge facing `origin`; `grid_wall_list` for sides with no exit),
+   `rooms.polygon` for one that isn't a rectangle (a pond: `vertices` round the edge and `holes`, else as a grid),
    `rooms.existing(g, key, { map, room }, fields)` for a
    stock room the zone joins (the gate; `define` changes it, adding only the graph's exits, so
    never route a path through a direction it already uses), then one `rooms.define(g, { pack, map })`. Build the
@@ -60,7 +61,7 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    on the path; never key an addendum, spawn or handler to its number. A door or gate is `rooms.door{ gate, lock, bonus, open_steps, key }`, given on a link (`{ exit = ... }`), a path's
    `path_exit_list`, or a side room's `via`; commons makes both sides, as the server needs. An exit taken by its words (GO PATH) is
    `rooms.command_exit{ words, you, leave, arrive, back }`, given in the same places; it isn't listed, so hint at it in the description. One room off another is `rooms.side_room(g, from, dir, spec)`
-   (it refuses an exit already in use). A word only one room answers (JUMP, CLIMB) is `commands = { word = { usage, ways = { way = { to, you, room, arrive } } } }`
+   (it refuses an exit already in use). A word only one room answers (JUMP, CLIMB) is `commands = { word = { usage, ways = { way = { to, you, room, arrive, land, damage } } } }`
    in its spec, with `to` a room or a weighted list; don't hand-write `sm.command` for it. A room's own hooks are `on = {...}` in its spec, or
    `path_handler_list = { [step] = {...} }` on a path. Check spawning with
    `lua54 tools/mock_sm/run.lua <file> [players] [rounds]`. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather

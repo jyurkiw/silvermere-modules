@@ -4,6 +4,8 @@ A side area off the Old Trade Road: a burned-out farm where goblin toad wardens 
 and toads they tame. It's the road's first place where monsters cast spells, and the book's
 tutorial on monster spells is written from it.
 
+The farm was built another way: [farm.md](farm.md) is what's there now.
+
 ## Status
 
 - **Proposed.** Nothing is built. The open questions are at the end.
@@ -83,6 +85,8 @@ Levels sit between the road (level 1 to 3) and the camp's level-10 NPCs: 3 to 6.
 - **No stock text** is copied: every name, description and line is new.
 
 ### The toad venom
+
+Since built, it lasts 6 rounds (30 seconds) and ends with a round's damage.
 
 The one new spell. A **Monster school** spell (`magic = 'Mon-0'`) the frogs' and toad's bite
 carries as its `hitspell`, so it's tried on every bite that does damage. Lua decides the rest:

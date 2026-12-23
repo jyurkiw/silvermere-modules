@@ -749,7 +749,7 @@ fn the_mazes_goblins_are_their_own_and_pay_in_gold() {
         .filter(|m| m.montype == MonsterType::Group30)
     {
         assert!(
-            m.name.starts_with("goblin ") || m.name == "scarecrow",
+            m.name.starts_with("goblin ") || ["scarecrow", "murder of crows"].contains(&&*m.name),
             "{}",
             m.name
         );
@@ -870,7 +870,8 @@ fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
         lines(&mut w, id);
         round(&mut w, &[warlock]);
         let said = lines(&mut w, id).join("\n");
-        if said.contains("lightning bolt on you") {
+        // a scarecrow may join in: its blows aren't the bolt's
+        if said.contains("lightning bolt on you") && !said.contains("scarecrow") {
             // what the staff did comes off
             let staff: i16 = said
                 .split("cracks you for ")
@@ -915,9 +916,14 @@ fn the_rest_of_the_maze_spawns_its_own_monsters_two_at_most() {
     }
     assert_eq!(
         seen,
-        ["goblin huntsman", "goblin rustler", "scarecrow"]
-            .map(String::from)
-            .into()
+        [
+            "goblin huntsman",
+            "goblin rustler",
+            "murder of crows",
+            "scarecrow"
+        ]
+        .map(String::from)
+        .into()
     );
     lua::stop();
 }

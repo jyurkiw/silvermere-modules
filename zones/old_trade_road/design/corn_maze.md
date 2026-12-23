@@ -479,12 +479,14 @@ abilities = { { name = 'Guarded', value = sm.id.monster('maze_goblin_tribesman')
 - **It and the Bull ignore each other.**
 - **Neither living nor undead:** it has the game's "Non Living" ability, as golems do, and isn't
   marked undead. Spells against the undead don't work on it, nor do those that need a living target.
+- **It calls the crows:** one round in ten of its fight with a player, a murder of crows comes down, however full
+  the room is, but not while one is there ([farm.md](farm.md), "The flocks").
 - **It drops nothing,** coins included.
 
 ### Natural spawns
 
 Every other room in use: two monsters at most, 3 minutes after a kill, from the maze's huntsman, its
-rustler and the scarecrow. They get places of their own in the spawn group, so none of them turns up
+rustler, the scarecrow and the murder of crows. They get places of their own in the spawn group, so none of them turns up
 elsewhere on the farm. The giant cane toad no longer spawns here. It's far too weak.
 
 Nothing spawns in the heart, and nothing in the pit but the war-shaman and those he calls.
@@ -525,6 +527,7 @@ twice at a start and again on a world reload, and each time must see the same ma
 | `maze/heart.lua` | section 9: the door, the room and his fight |
 | `monsters/maze_goblins.lua` | the maze's tribesman, huntsman, rustler and warlock |
 | `monsters/scarecrow.lua`, `maze/scarecrows.lua` | it, and how it joins fights |
+| `monsters/murder_of_crows.lua` | the crows |
 | `monsters/goblin_war_shaman.lua` | him, the athame and the chest |
 | `shaman_fights.lua` | the call for help, the wait between casts and the poison bolt, shared by both shamans |
 | `goblin_feud.lua` | camps and who fights whom, taken out of `bull_yard.lua` so both fields share it |

@@ -20,6 +20,9 @@
 --   rooms.side_room(g, 'trade_road_3', rooms.W, { id = 'orc_hole_1', ... })  -- one room off
 --   rooms.grid(g, { width = 3, height = 2, origin = 'farm_track_2', direction = rooms.N,
 --     entry = { x = 1, y = 0 }, grid_id_base = 'field_%d_%d', ... })   -- a field of rooms
+--   rooms.polygon(g, { vertices = { { 2, 0 }, { 5, 1 }, { 6, 4 }, { 1, 5 } }, holes = { '3,3' },
+--     origin = 'field_0_1', direction = rooms.N, entry = { x = 2, y = 0 },
+--     grid_id_base = 'pond_%d_%d', ... })                -- an area of any shape
 --   -- one room in the middle of a path: path_room_list = { [17] = { id = 'bridge', ... } },
 --   -- or two paths meeting it (`to`, then `origin`, the second with path_id_start = 18)
 --   rooms.define(g, { pack = 'old_trade_road', map = M.MAP })
@@ -251,8 +254,8 @@ M.spawn_group = public(function(opts)
 end)
 
 -- The fields of a den.
-local DEN_FIELDS = { type = true, group = true, monsters = true, count = true, few = true, delay = true,
-  when = true }
+local DEN_FIELDS = { type = true, group = true, monsters = true, count = true, always = true, few = true,
+  delay = true, chance = true, when = true }
 
 -- The fields of an arena-spawn lair.
 local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, max = true,
@@ -292,8 +295,9 @@ M.lair = public(function(opts)
     if not spec then fail('lair', 'den: ' .. why) end
     return {
       spawn = 'lair', lair_type = 'den',
-      den = { monsters = opts.monsters, count = opts.count, few = opts.few, delay = opts.delay,
-        when = opts.when },
+      den = { monsters = opts.monsters, count = opts.count, always = opts.always,
+        few = opts.few, delay = opts.delay,
+        chance = opts.chance, when = opts.when },
       mongroup = opts.group ~= nil and group_number('lair', opts.group) or nil,
       minlevel = 0, maxlevel = 0, maxmonsters = spec.most,
     }
@@ -360,11 +364,14 @@ end
 local SHORT_DIRS = { north = 'n', south = 's', east = 'e', west = 'w', northeast = 'ne',
   northwest = 'nw', southeast = 'se', southwest = 'sw', up = 'u', down = 'd' }
 
+local WAY_FIELDS = { to = true, you = true, room = true, arrive = true, land = true, damage = true }
+
 -- Checks `commands`, a room's own commands, and returns them checked:
---   { word = { usage = '...', min = n, ways = { way = { to, you, room, arrive } } } }
+--   { word = { usage = '...', min = n, ways = { way = { to, you, room, arrive, land, damage } } } }
 -- `to` is a room (a name in the graph, or { map = m, room = r }) or a list of them, each
 -- with `weight` (1); `you` the player's line; `room` and `arrive` the lines the room left and
--- the room arrived in see, `%s` the player's name.
+-- the room arrived in see, `%s` the player's name. `land` is the player's line once they're there,
+-- and `damage`, { least, most }, what landing costs them.
 local function check_commands(fn, key, commands)
   if commands == nil then return nil end
   local function bad(what) fail(fn, ('room %s: %s'):format(key, what)) end
@@ -396,8 +403,8 @@ local function check_commands(fn, key, commands)
       end
       if type(w) ~= 'table' then bad(wat .. ' is { to = ..., you = ... }') end
       for k in pairs(w) do
-        if k ~= 'to' and k ~= 'you' and k ~= 'room' and k ~= 'arrive' then
-          bad(('%s.%s is not a field of a way (to, you, room, arrive)'):format(wat, tostring(k)))
+        if not WAY_FIELDS[k] then
+          bad(('%s.%s is not a field of a way (to, you, room, arrive, land, damage)'):format(wat, tostring(k)))
         end
       end
       -- the player's line, or lines: a list is told a line at a time
@@ -412,12 +419,18 @@ local function check_commands(fn, key, commands)
       elseif type(you) ~= 'string' then
         bad(wat .. ".you is the player's line, or a list of lines")
       end
-      for _, k in ipairs({ 'room', 'arrive' }) do
+      for _, k in ipairs({ 'room', 'arrive', 'land' }) do
         if w[k] ~= nil and type(w[k]) ~= 'string' then bad(('%s.%s is a line'):format(wat, k)) end
+      end
+      local hurt = w.damage
+      if hurt ~= nil and (type(hurt) ~= 'table' or math.type(hurt[1]) ~= 'integer'
+          or math.type(hurt[2]) ~= 'integer' or hurt[1] < 1 or hurt[2] < hurt[1]) then
+        bad(wat .. '.damage is { least, most }, whole numbers from 1')
       end
       -- a way with no `to` only tells: READ MAP, LOOK UNDER BED
       if w.to == nil then
         if w.arrive ~= nil then bad(wat .. ".arrive is the room reached's line: give `to`") end
+        if w.land ~= nil or hurt ~= nil then bad(wat .. ': land and damage come with `to`') end
         ways[way:lower()] = { you = w.you, room = w.room }
         goto next_way
       end
@@ -446,7 +459,8 @@ local function check_commands(fn, key, commands)
           bad(('%s.to[%d] is a room: its name, or { map = m, room = r }'):format(wat, i))
         end
       end
-      ways[way:lower()] = { to = to, you = w.you, room = w.room, arrive = w.arrive }
+      ways[way:lower()] = { to = to, you = w.you, room = w.room, arrive = w.arrive,
+        land = w.land, damage = hurt }
       ::next_way::
     end
     out[word:lower()] = { usage = c.usage, min = min, ways = ways }
@@ -477,7 +491,8 @@ local function register_commands(map, number, commands, where)
         to[i] = { map = at.map, room = at.room, weight = dest.weight }
         total = total + dest.weight
       end
-      local entry = { to = to, total = total, you = w.you, room = w.room, arrive = w.arrive }
+      local entry = { to = to, total = total, you = w.you, room = w.room, arrive = w.arrive,
+        land = w.land, damage = w.damage }
       by[way] = entry
       if SHORT_DIRS[way] then by[SHORT_DIRS[way]] = entry end
     end
@@ -504,9 +519,13 @@ local function register_commands(map, number, commands, where)
         end
         tell_lines(p, w.you)
         if w.room then p:say_room(w.room:format(p.name)) end
-        if sm.room.move(dest.map, dest.room, p) and w.arrive then
+        if not sm.room.move(dest.map, dest.room, p) then return end
+        if w.arrive then
           sm.room.tell(dest.map, dest.room, w.arrive:format(p.name), nil, { except = p })
         end
+        if w.land then p:tell(w.land) end
+        -- last: it may kill them
+        if w.damage then p:damage(math.random(w.damage[1], w.damage[2])) end
       end,
     }
   end
@@ -1020,13 +1039,149 @@ local function edge_text(edge, width, height)
   return ('the right column (x = %d)'):format(width - 1)
 end
 
--- The fields of rooms.grid, so a path's field name given by habit is caught.
-local GRID_FIELDS = {
-  width = true, height = true, origin = true, direction = true, entry = true,
+-- The fields rooms.grid and rooms.polygon share, and each one's own, so a path's field name given by
+-- habit is caught.
+local AREA_FIELDS = {
+  origin = true, direction = true, entry = true,
   grid_id_base = true, grid_map_name = true, grid_room_list = true, grid_addendum_list = true,
-  grid_spawn_list = true, grid_handler_list = true, spawn = true, room_blueprints = true,
-  fields = true,
+  grid_spawn_list = true, grid_handler_list = true, grid_wall_list = true, spawn = true,
+  room_blueprints = true, fields = true,
 }
+local GRID_FIELDS = { width = true, height = true }
+local POLYGON_FIELDS = { vertices = true, holes = true }
+
+local function cell_key(x, y) return ('%d,%d'):format(x, y) end
+
+-- A cell written 'x,y' as its x and y, or nil.
+local function read_cell(k)
+  if type(k) ~= 'string' then return nil end
+  local x, y = k:match('^%s*(%d+)%s*,%s*(%d+)%s*$')
+  if x then return tonumber(x), tonumber(y) end
+end
+
+-- `opts` is a table, with no field but the shared ones and `own`.
+local function check_area_fields(fn, opts, own, usage)
+  if type(opts) ~= 'table' then fail(fn, usage) end
+  for k in pairs(opts) do
+    if not AREA_FIELDS[k] and not own[k] then
+      local hint = type(k) == 'string' and k:match('^path_(.+)$')
+      fail(fn, ('%s is not a field of a %s%s'):format(tostring(k), fn,
+        hint and AREA_FIELDS['grid_' .. hint] and (' (a %s has grid_%s)'):format(fn, hint) or ''))
+    end
+  end
+end
+
+-- Adds the rooms of an area laid on the square grid, for rooms.grid and rooms.polygon (`fn`):
+--   cells        its cells in order, { { x = 0, y = 0 }, ... }
+--   has          the same by key, { ['0,0'] = true }
+--   span         where its cells are, for errors
+--   check_entry  check_entry(entry, dir) fails when origin can't lead into that cell
+local function add_area(fn, g, opts, cells, has, span, check_entry)
+  local base = opts.grid_id_base
+  if type(base) ~= 'string' or select(2, base:gsub('%%d', '')) ~= 2 then
+    fail(fn, "grid_id_base is the rooms' ids with two %d, for x and y: 'farm_field_%d_%d'")
+  end
+  -- the lists by cell, each key turned to its 'x,y'
+  local function by_cell(name)
+    local list = opts[name] or {}
+    if type(list) ~= 'table' then fail(fn, ("%s is a table by cell, { ['2,3'] = ... }"):format(name)) end
+    local out = {}
+    for k, v in pairs(list) do
+      local x, y = read_cell(k)
+      if not x then
+        fail(fn, ("%s[%s]: a cell is written 'x,y', as '2,3'"):format(name, tostring(k)))
+      end
+      local cell = cell_key(x, y)
+      if not has[cell] then
+        fail(fn, ('%s[%s]: the %s has no cell %s (%s)'):format(name, k, fn, cell, span))
+      end
+      if out[cell] ~= nil then fail(fn, ('%s names cell %s twice'):format(name, cell)) end
+      out[cell] = v
+    end
+    return out
+  end
+  local singles = by_cell('grid_room_list')
+  local addenda = by_cell('grid_addendum_list')
+  local spawn_list = by_cell('grid_spawn_list')
+  local handlers = by_cell('grid_handler_list')
+  if next(handlers) and opts.fields and opts.fields.on ~= nil then
+    fail(fn, 'give grid_handler_list or fields.on, not both')
+  end
+  for k, spec in pairs(singles) do
+    if type(spec) ~= 'table' or type(spec.id) ~= 'string' or spec.id == '' then
+      fail(fn, ("grid_room_list['%s'] is a room spec with its own id"):format(k))
+    end
+    for _, name in ipairs({ { 'grid_addendum_list', addenda }, { 'grid_spawn_list', spawn_list },
+        { 'grid_handler_list', handlers } }) do
+      if name[2][k] ~= nil then
+        fail(fn, ("%s['%s']: cell %s is the single room %s, which takes only its own spec")
+          :format(name[1], k, k, spec.id))
+      end
+    end
+  end
+  -- [cell] = { [direction] = true }: the sides with a wall
+  local walls = {}
+  for k, sides in pairs(by_cell('grid_wall_list')) do
+    if type(sides) ~= 'table' or #sides == 0 then
+      fail(fn, ("grid_wall_list['%s'] is a list of the cell's walled sides, { rooms.E, rooms.W }"):format(k))
+    end
+    walls[k] = {}
+    for _, dir in ipairs(sides) do
+      if dir ~= M.N and dir ~= M.S and dir ~= M.E and dir ~= M.W then
+        fail(fn, ("grid_wall_list['%s']: a side is north, south, east or west: not %s"):format(k, tostring(dir)))
+      end
+      walls[k][dir] = true
+    end
+  end
+  -- the way in
+  local origin, dir, entry = opts.origin, opts.direction, opts.entry
+  if origin == nil then
+    if dir ~= nil or entry ~= nil then
+      fail(fn, ('direction and entry join the %s to its origin: give origin too'):format(fn))
+    end
+  else
+    if not M.BACK[dir] then
+      fail(fn, ('direction is the way from origin into the %s: not %s'):format(fn, tostring(dir)))
+    end
+    if type(entry) ~= 'table' or math.type(entry.x) ~= 'integer' or math.type(entry.y) ~= 'integer' then
+      fail(fn, 'entry is the cell origin leads into, { x = 0, y = 0 }')
+    end
+    if not has[cell_key(entry.x, entry.y)] then
+      fail(fn, ('entry: the %s has no cell %s (%s)'):format(fn, cell_key(entry.x, entry.y), span))
+    end
+    check_entry(entry, dir)
+  end
+  local ids = {}
+  for _, c in ipairs(cells) do
+    local k = cell_key(c.x, c.y)
+    local spec = singles[k]
+    if spec == nil then
+      spec = { id = base:format(c.x, c.y), name = opts.grid_map_name,
+        room_blueprint = opts.room_blueprints, adder_detail = addenda[k],
+        spawn = spawn_list[k] or opts.spawn }
+      for f, v in pairs(opts.fields or {}) do spec[f] = v end
+      if handlers[k] ~= nil then spec.on = handlers[k] end
+    end
+    ids[k] = add_room(fn, g, spec)
+  end
+  if origin ~= nil then
+    local into = ids[cell_key(entry.x, entry.y)]
+    if type(origin) == 'string' and g.rooms[origin] then
+      add_link(fn, g, origin, dir, into)
+    else
+      add_link(fn, g, into, M.BACK[dir], origin)
+    end
+  end
+  for _, c in ipairs(cells) do
+    local k = cell_key(c.x, c.y)
+    for _, way in ipairs({ { M.E, 1, 0 }, { M.N, 0, 1 } }) do
+      local to = cell_key(c.x + way[2], c.y + way[3])
+      local walled = (walls[k] and walls[k][way[1]]) or (walls[to] and walls[to][M.BACK[way[1]]])
+      if has[to] and not walled then add_link(fn, g, ids[k], way[1], ids[to]) end
+    end
+  end
+  return ids
+end
 
 -- Adds a grid of `width` by `height` rooms, each joined both ways to its neighbours north,
 -- south, east and west (never diagonally), and the entry room to `origin`. Cells count from
@@ -1047,6 +1202,8 @@ local GRID_FIELDS = {
 --                       spec, in place of the grid's own room there. It keeps the grid's
 --                       exits, but takes nothing else of the grid's
 --   grid_addendum_list  extra details by cell, { ['0,1'] = '...' }, or nil
+--   grid_wall_list      walled sides by cell, { ['0,1'] = { rooms.E, rooms.W } }: no exit there,
+--                       from either room. A side with no neighbour may be named too
 --   room_blueprints     the description fields of build_room_desc
 --   spawn               rooms.spawn_group{...} or rooms.lair{...} for every room, or nil
 --   grid_spawn_list     a spawn group or lair by cell, in place of `spawn` there
@@ -1055,128 +1212,169 @@ local GRID_FIELDS = {
 -- The lists are keyed 'x,y', each a cell of the grid.
 M.grid = public(function(g, opts)
   need_graph('grid', g)
-  if type(opts) ~= 'table' then
-    fail('grid', "grid(g, { width = w, height = h, grid_id_base = 'field_%d_%d', ... })")
-  end
-  for k in pairs(opts) do
-    if not GRID_FIELDS[k] then
-      local hint = type(k) == 'string' and k:match('^path_(.+)$')
-      fail('grid', ('%s is not a field of a grid%s'):format(tostring(k),
-        hint and GRID_FIELDS['grid_' .. hint] and (' (a grid has grid_%s)'):format(hint) or ''))
-    end
-  end
+  check_area_fields('grid', opts, GRID_FIELDS,
+    "grid(g, { width = w, height = h, grid_id_base = 'field_%d_%d', ... })")
   local width, height = opts.width, opts.height
   for _, f in ipairs({ { 'width', width }, { 'height', height } }) do
     if math.type(f[2]) ~= 'integer' or f[2] < 1 then
       fail('grid', ('%s is a whole number of rooms, 1 or more: not %s'):format(f[1], tostring(f[2])))
     end
   end
-  local base = opts.grid_id_base
-  if type(base) ~= 'string' or select(2, base:gsub('%%d', '')) ~= 2 then
-    fail('grid', "grid_id_base is the rooms' ids with two %d, for x and y: 'farm_field_%d_%d'")
+  -- row by row from the bottom
+  local cells, has = {}, {}
+  for y = 0, height - 1 do
+    for x = 0, width - 1 do
+      cells[#cells + 1] = { x = x, y = y }
+      has[cell_key(x, y)] = true
+    end
   end
-  local function key(x, y) return ('%d,%d'):format(x, y) end
   local span = ('x is 0 to %d, y is 0 to %d'):format(width - 1, height - 1)
-  -- the lists by cell, each key turned to its 'x,y'
-  local function by_cell(name)
-    local list = opts[name] or {}
-    if type(list) ~= 'table' then fail('grid', ("%s is a table by cell, { ['2,3'] = ... }"):format(name)) end
-    local out = {}
-    for k, v in pairs(list) do
-      local x, y
-      if type(k) == 'string' then x, y = k:match('^%s*(%d+)%s*,%s*(%d+)%s*$') end
-      if not x then
-        fail('grid', ("%s[%s]: a cell is written 'x,y', as '2,3'"):format(name, tostring(k)))
-      end
-      x, y = tonumber(x), tonumber(y)
-      if x >= width or y >= height then
-        fail('grid', ('%s[%s]: the grid has no cell %s (%s)'):format(name, k, key(x, y), span))
-      end
-      if out[key(x, y)] ~= nil then
-        fail('grid', ('%s names cell %s twice'):format(name, key(x, y)))
-      end
-      out[key(x, y)] = v
-    end
-    return out
-  end
-  local singles = by_cell('grid_room_list')
-  local addenda = by_cell('grid_addendum_list')
-  local spawn_list = by_cell('grid_spawn_list')
-  local handlers = by_cell('grid_handler_list')
-  if next(handlers) and opts.fields and opts.fields.on ~= nil then
-    fail('grid', 'give grid_handler_list or fields.on, not both')
-  end
-  for k, spec in pairs(singles) do
-    if type(spec) ~= 'table' or type(spec.id) ~= 'string' or spec.id == '' then
-      fail('grid', ("grid_room_list['%s'] is a room spec with its own id"):format(k))
-    end
-    for _, name in ipairs({ { 'grid_addendum_list', addenda }, { 'grid_spawn_list', spawn_list },
-        { 'grid_handler_list', handlers } }) do
-      if name[2][k] ~= nil then
-        fail('grid', ("%s['%s']: cell %s is the single room %s, which takes only its own spec")
-          :format(name[1], k, k, spec.id))
-      end
-    end
-  end
-  -- the way in
-  local origin, dir, entry = opts.origin, opts.direction, opts.entry
-  if origin == nil then
-    if dir ~= nil or entry ~= nil then
-      fail('grid', 'direction and entry join the grid to its origin: give origin too')
-    end
-  else
-    if not M.BACK[dir] then
-      fail('grid', ('direction is the way from origin into the grid: not %s'):format(tostring(dir)))
-    end
-    if type(entry) ~= 'table' or math.type(entry.x) ~= 'integer' or math.type(entry.y) ~= 'integer' then
-      fail('grid', 'entry is the cell origin leads into, { x = 0, y = 0 }')
-    end
-    if entry.x < 0 or entry.y < 0 or entry.x >= width or entry.y >= height then
-      fail('grid', ('entry: the grid has no cell %s (%s)'):format(key(entry.x, entry.y), span))
-    end
+  return add_area('grid', g, opts, cells, has, span, function(entry, dir)
     local edges = GRID_EDGES[dir]
-    if edges then
-      local ok = false
-      for _, e in ipairs(edges) do ok = ok or on_edge(e, entry.x, entry.y, width, height) end
-      if not ok then
-        local names = {}
-        for i, e in ipairs(edges) do names[i] = edge_text(e, width, height) end
-        fail('grid', ('entry %s: going %s into the grid, the entry is on %s'):format(
-          key(entry.x, entry.y), dir, table.concat(names, ' or ')))
+    if not edges then return end
+    local names = {}
+    for i, e in ipairs(edges) do
+      if on_edge(e, entry.x, entry.y, width, height) then return end
+      names[i] = edge_text(e, width, height)
+    end
+    fail('grid', ('entry %s: going %s into the grid, the entry is on %s'):format(
+      cell_key(entry.x, entry.y), dir, table.concat(names, ' or ')))
+  end)
+end)
+
+-- Which side of the line a-b the point c is on: 1, -1, or 0 on the line.
+local function side(a, b, c)
+  local n = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1])
+  return n > 0 and 1 or n < 0 and -1 or 0
+end
+
+-- Whether c, on the line a-b, is between a and b.
+local function between(a, b, c)
+  return c[1] >= math.min(a[1], b[1]) and c[1] <= math.max(a[1], b[1])
+    and c[2] >= math.min(a[2], b[2]) and c[2] <= math.max(a[2], b[2])
+end
+
+-- Whether the sides a-b and c-d meet.
+local function sides_meet(a, b, c, d)
+  local s1, s2, s3, s4 = side(a, b, c), side(a, b, d), side(c, d, a), side(c, d, b)
+  return (s1 ~= s2 and s3 ~= s4) or (s1 == 0 and between(a, b, c)) or (s2 == 0 and between(a, b, d))
+    or (s3 == 0 and between(c, d, a)) or (s4 == 0 and between(c, d, b))
+end
+
+-- Whether the cell x,y is inside the polygon or on one of its sides.
+local function in_polygon(corners, x, y)
+  local p, inside = { x, y }, false
+  for i, a in ipairs(corners) do
+    local b = corners[i % #corners + 1]
+    if side(a, b, p) == 0 and between(a, b, p) then return true end
+    if (a[2] > y) ~= (b[2] > y) and x < (b[1] - a[1]) * (y - a[2]) / (b[2] - a[2]) + a[1] then
+      inside = not inside
+    end
+  end
+  return inside
+end
+
+-- The step to the cell a way comes in from.
+local STEP_FROM = {
+  [M.N] = { 0, -1 }, [M.S] = { 0, 1 }, [M.E] = { -1, 0 }, [M.W] = { 1, 0 },
+  [M.NE] = { -1, -1 }, [M.NW] = { 1, -1 }, [M.SE] = { -1, 1 }, [M.SW] = { 1, 1 },
+}
+
+-- Adds an area of any shape: the cells of the square grid inside a polygon or on its sides, but
+-- its `holes`. In everything else it's a grid (M.grid): the rooms are joined and named by their
+-- cells the same way, and it takes the same fields but width and height. Returns the ids by cell.
+--   vertices  the corners in order round the edge, either way, 3 or more: { { 2, 0 }, { 5, 1 }, ... },
+--             x then y, each a number 0 or more. The sides mustn't cross
+--   holes     cells left out, { '3,4', '3,5' }: each inside the polygon. Or nil
+--   entry     as a grid's, but the edge facing origin is any cell with no room on that side
+-- Every room must be reachable from every other (grid_wall_list aside).
+M.polygon = public(function(g, opts)
+  need_graph('polygon', g)
+  check_area_fields('polygon', opts, POLYGON_FIELDS,
+    "polygon(g, { vertices = { { 2, 0 }, { 5, 1 }, { 3, 4 } }, grid_id_base = 'pond_%d_%d', ... })")
+  local corners = opts.vertices
+  if type(corners) ~= 'table' or #corners < 3 then
+    fail('polygon', 'vertices is a list of 3 corners or more, { { 2, 0 }, { 5, 1 }, { 3, 4 } }')
+  end
+  local x0, y0, x1, y1 = math.huge, math.huge, 0, 0
+  for i, c in ipairs(corners) do
+    for n = 1, 2 do
+      local v = type(c) == 'table' and c[n]
+      if not math.type(v) or not (v >= 0 and v < math.huge) then
+        fail('polygon', ('vertices[%d] is a corner, { x, y }, each 0 or more'):format(i))
+      end
+    end
+    x0, x1 = math.min(x0, c[1]), math.max(x1, c[1])
+    y0, y1 = math.min(y0, c[2]), math.max(y1, c[2])
+  end
+  local n = #corners
+  for i = 1, n do
+    local a, b = corners[i], corners[i % n + 1]
+    if a[1] == b[1] and a[2] == b[2] then
+      fail('polygon', ('vertices: corners %d and %d are the same'):format(i, i % n + 1))
+    end
+    -- the sides beside it share a corner with it
+    for j = i + 2, n do
+      if not (i == 1 and j == n) and sides_meet(a, b, corners[j], corners[j % n + 1]) then
+        fail('polygon', ('vertices: the side from corner %d crosses the side from corner %d'):format(i, j))
       end
     end
   end
-  -- the rooms, row by row from the bottom
-  local ids = {}
-  for y = 0, height - 1 do
-    for x = 0, width - 1 do
-      local k = key(x, y)
-      local spec = singles[k]
-      if spec == nil then
-        spec = { id = base:format(x, y), name = opts.grid_map_name,
-          room_blueprint = opts.room_blueprints, adder_detail = addenda[k],
-          spawn = spawn_list[k] or opts.spawn }
-        for f, v in pairs(opts.fields or {}) do spec[f] = v end
-        if handlers[k] ~= nil then spec.on = handlers[k] end
+  local span = ('x is %d to %d, y is %d to %d, inside the corners and not a hole'):format(
+    math.ceil(x0), math.floor(x1), math.ceil(y0), math.floor(y1))
+  local hole = {}
+  if opts.holes ~= nil and type(opts.holes) ~= 'table' then
+    fail('polygon', "holes is a list of cells, { '3,4' }")
+  end
+  for i, k in ipairs(opts.holes or {}) do
+    local x, y = read_cell(k)
+    if not x then fail('polygon', ("holes[%d]: a cell is written 'x,y', as '2,3'"):format(i)) end
+    if not in_polygon(corners, x, y) then
+      fail('polygon', ('holes[%d]: %s is outside the polygon already'):format(i, cell_key(x, y)))
+    end
+    hole[cell_key(x, y)] = true
+  end
+  -- row by row from the bottom
+  local cells, has = {}, {}
+  for y = math.ceil(y0), math.floor(y1) do
+    for x = math.ceil(x0), math.floor(x1) do
+      local k = cell_key(x, y)
+      if not hole[k] and in_polygon(corners, x, y) then
+        cells[#cells + 1] = { x = x, y = y }
+        has[k] = true
       end
-      ids[k] = add_room('grid', g, spec)
     end
   end
-  if origin ~= nil then
-    local into = ids[key(entry.x, entry.y)]
-    if type(origin) == 'string' and g.rooms[origin] then
-      add_link('grid', g, origin, dir, into)
-    else
-      add_link('grid', g, into, M.BACK[dir], origin)
+  if #cells == 0 then fail('polygon', 'there is no cell in it') end
+  -- all in one piece
+  local seen, queue, head = { [cell_key(cells[1].x, cells[1].y)] = true }, { cells[1] }, 1
+  while queue[head] do
+    local c = queue[head]
+    head = head + 1
+    for _, d in ipairs({ M.N, M.S, M.E, M.W }) do
+      local x, y = c.x + STEP_FROM[d][1], c.y + STEP_FROM[d][2]
+      local k = cell_key(x, y)
+      if has[k] and not seen[k] then
+        seen[k] = true
+        queue[#queue + 1] = { x = x, y = y }
+      end
     end
   end
-  for y = 0, height - 1 do
-    for x = 0, width - 1 do
-      if x + 1 < width then add_link('grid', g, ids[key(x, y)], M.E, ids[key(x + 1, y)]) end
-      if y + 1 < height then add_link('grid', g, ids[key(x, y)], M.N, ids[key(x, y + 1)]) end
+  for _, c in ipairs(cells) do
+    if not seen[cell_key(c.x, c.y)] then
+      fail('polygon', ('cell %s is cut off from cell %s'):format(cell_key(c.x, c.y),
+        cell_key(cells[1].x, cells[1].y)))
     end
   end
-  return ids
+  return add_area('polygon', g, opts, cells, has, span, function(entry, dir)
+    local step = STEP_FROM[dir]
+    if not step then return end
+    local before = cell_key(entry.x + step[1], entry.y + step[2])
+    if has[before] then
+      fail('polygon', ('entry %s: going %s into the polygon, the entry has no room %s of it, and %s is one')
+        :format(cell_key(entry.x, entry.y), dir, M.BACK[dir], before))
+    end
+  end)
 end)
 
 -- Defines every room of the graph with sm.define.room, in the order they were added; a room
@@ -1267,8 +1465,8 @@ M.define = public(function(g, opts)
     end
     if r.spawn and r.spawn.den then
       local d = r.spawn.den
-      spawns.den { map = map, room = number, monsters = d.monsters, count = d.count, few = d.few,
-        delay = d.delay, when = d.when }
+      spawns.den { map = map, room = number, monsters = d.monsters, count = d.count, always = d.always, few = d.few,
+        delay = d.delay, chance = d.chance, when = d.when }
     end
   end
 end)
