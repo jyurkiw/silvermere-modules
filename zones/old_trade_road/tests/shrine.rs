@@ -25,7 +25,7 @@ const HITS: [(i16, i16); 5] = [(8, 14), (8, 16), (8, 18), (8, 20), (8, 22)];
 
 /// What the player was sent since the last call, without its colours. (The usual `lines`
 /// drops what follows a prompt on its line, as a script's lines do.)
-fn lines(w: &mut World, id: SessionId) -> Vec<String> {
+pub fn lines(w: &mut World, id: SessionId) -> Vec<String> {
     let raw = combat_flow::raw(w, id);
     let mut text = String::new();
     let mut parts = raw.split('\u{1b}');
