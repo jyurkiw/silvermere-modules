@@ -166,6 +166,26 @@ sm.define.lair{ map = MAP, room = sm.id.room('orc_cave', MAP), monsters = { ORC,
 
 You only need it when you call `sm.room.spawn` from hooks of your own. [`spawns.room`, `spawns.den`](commons.md) and `rooms.lair` declare their rooms for you, and a room with `room_type = 'Lair'` shows itself.
 
+### `sm.define.cast{ monster, spell, when }`
+
+Says that your hooks cast this spell for a monster, for tools that show monsters, such as silvermere-tools. It changes nothing in the game. `monster` and `spell` are numbers, and `when` says when it's cast, in words for a person to read.
+
+```lua
+sm.define.cast{ monster = SHAMAN, spell = sm.id.spell('poison_bolt'), when = 'every 5 rounds, at one player' }
+```
+
+You only need it when you call `m:cast` from hooks of your own. A spell in the monster's `spells`, or an attack's `hitspell`, shows itself.
+
+### `sm.define.map{ map, name }`
+
+Names a map, for tools that list maps, such as silvermere-tools. The game itself has no names for maps, so this changes nothing in it. Without a name, a tool goes by the map's most common room name.
+
+```lua
+sm.define.map{ map = sm.id.map('old_trade_road'), name = 'The Old Trade Road' }
+```
+
+`map` is the map's number, from [`sm.id.map`](#smidmapname), and `name` is what people should read.
+
 ### `sm.define.help{ words, text }`
 
 A HELP topic. `words` is what a player types after HELP. The same words as a stock topic replace it. The [help_format](https://github.com/jyurkiw/silvermere-modules/tree/main/tools/help_format) library draws the stock box around the text.
