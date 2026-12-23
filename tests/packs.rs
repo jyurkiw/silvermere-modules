@@ -24,6 +24,8 @@ mod book_guards;
 mod book_random_area;
 #[path = "../book/tests/reference.rs"]
 mod book_reference;
+#[path = "../book/tests/world_event.rs"]
+mod book_world_event;
 #[path = "../systems/commons/tests/commons.rs"]
 mod commons;
 #[path = "../systems/commons/tests/combat.rs"]
