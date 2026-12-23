@@ -192,6 +192,7 @@ local RAIDER_KINDS = {
     casters.ORC_MAGE, casters.ORC_PRIEST, MERCENARY, boss.WARCHIEF, boss.RUNT,
 }
 city.set_raiders(RAIDER_KINDS)
+M.RAIDER_KINDS = RAIDER_KINDS   -- they go for the supply wagon too, if they meet it
 
 local crown = { army('soldier'), army('archer'), army('witchunter'), army('engineer') }
 table.move(city.KINDS, 1, #city.KINDS, #crown + 1, crown)

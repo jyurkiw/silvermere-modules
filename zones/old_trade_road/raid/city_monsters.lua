@@ -2,8 +2,9 @@
 -- guards, its sheriff and its mayor until it's over. None of them heals by itself, and players can cast
 -- healing and strengthening spells on them all (friendly_spells). city.lua puts them out.
 --
--- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, SOLDIER, VETERAN, OFFICER, REQUEST }: REQUEST is the letter
--- the runner carries, and drops when he's killed (message.lua).
+-- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, SOLDIER, VETERAN, OFFICER, REQUEST,
+-- defender }: REQUEST is the letter the runner carries, and drops when he's killed (message.lua). defender makes
+-- another like them, for the supply wagon.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -19,6 +20,7 @@ local function defender(t)
     t.hpregen, t.bsdefense, t.friendly_spells = t.hpregen or 0, 0, true
     return monsters.build_monster(t)
 end
+M.defender = defender
 
 M.CITY_GUARD = defender {
     id = 'raid_city_guard', name = 'city guard',
