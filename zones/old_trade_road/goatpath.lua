@@ -4,7 +4,8 @@
 --
 --   * goatpath_1 to _18: the main path, with one monster in every second or third room
 --   * eight dead ends off it, each a den of 2 to 4
---   * the river end is hidden from the bridge, and found with SEARCH. The way out is never hidden
+--   * the river end is hidden from the bridge, and found with SEARCH: always after a raid has been through, and
+--     by whoever has done the captain's quest (goatpath_quest.lua). The way out is never hidden
 --
 -- The rooms are of the type Lair, which nothing wanders into, and spawn nothing by themselves: what lives
 -- here is what the dens below hold.
@@ -18,6 +19,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local events = sm.require('packs.events.events')
+local quest = sm.require('packs.old_trade_road.goatpath_quest')
 local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
@@ -82,6 +84,7 @@ function M.trampled() return sm.now() < (sm.saved_world().goatpath_trampled or 0
 
 -- the rooms have their numbers
 function M.ready()
+    quest.ready()
     local map = sm.id.map('old_trade_road')
     sm.room.on('after_enter', { map = map, rooms = { sm.id.room('trade_road_17', map) }, who = 'player' },
         function(_, p)
@@ -123,7 +126,9 @@ local function main_path(road)
           lairs = { [15] = loner(), [17] = loner() } })
     -- nobody on the bridge is told of it: SEARCH WEST finds it
     rb.link(road, 'trade_road_17', rb.W, 'goatpath_18', { exit = rb.hidden_exit{
-        on = { before_search = function() if M.trampled() then return true end end } } })
+        on = { before_search = function(_, p)
+            if M.trampled() or p and p.class ~= nil and quest.knows(p) then return true end
+        end } } })
 end
 
 local function camp(road)
