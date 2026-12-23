@@ -93,7 +93,8 @@ A world event: a wagon goes from the Western Gate to the camp.
 - **Who goes along:** a wagoner, 2 soldiers and an archer, as one band. The wagon is a monster too: 150 hit points, and it
   hits nobody.
 - **What goes wrong:** one or two ambushes at places picked beforehand: the dead bushes at room 4, the reeds before the
-  bridge, the farm fork. Goblins from the road's own kinds, a few for each player there.
+  bridge, the farm fork. Goblins from the road's own kinds, three or four each time,
+  however many are escorting.
 - **It meets the raid** if both are out. The raiders like the wagon better than the bridge.
 - **When:** every 2 to 3 hours, with a player on. The sergeant and a crier at the Western Gate say so 2 minutes ahead.
 - **Unescorted, it gets through about half the time,** by the library's unwatched fights. That number is to be set by

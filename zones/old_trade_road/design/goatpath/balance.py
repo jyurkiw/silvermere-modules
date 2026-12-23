@@ -23,14 +23,22 @@ PATH = {
     'orc sentry': dict(hp=46, ac=15, dr=1, at=[(80, 50, 2, 12, 750, ''), (20, 40, 3, 18, 1000, '')]),
     'half-orc mercenary': dict(hp=60, ac=20, dr=1, at=[(100, 55, 3, 12, 600, '')]),
     'goblin warrior': dict(hp=60, ac=20, dr=1, at=[(80, 55, 2, 10, 500, ''), (20, 50, 3, 14, 500, '')]),
-    'orc warrior': dict(hp=85, ac=30, dr=2, at=[(80, 60, 3, 15, 750, ''), (20, 55, 5, 20, 1000, '')]),
+    'orc warrior': dict(hp=85, ac=30, dr=2, at=[(80, 72, 3, 15, 750, ''), (20, 68, 5, 20, 1000, '')]),
     'orc berserker': dict(hp=90, ac=30, dr=3, rage=10, at=[(80, 70, 2, 10, 500, ''), (20, 65, 4, 14, 500, '')]),
-    'goblin stalker': dict(hp=55, ac=25, dr=1, stab=1.5, at=[(100, 70, 3, 11, 500, '')]),
-    'goblin shaman': dict(hp=60, ac=15, dr=1, at=[(100, 40, 2, 8, 1000, '')], sp=(45, 4, 14)),
-    'orc mage': dict(hp=55, ac=10, dr=0, at=[(100, 35, 2, 7, 1000, '')], sp=(50, 6, 18)),
+    'goblin stalker': dict(hp=70, ac=25, dr=1, stab=1.5, at=[(100, 70, 3, 11, 500, '')]),
+    'goblin shaman': dict(hp=70, ac=15, dr=1, at=[(100, 40, 2, 8, 1000, '')], sp=(45, 4, 14)),
+    'orc mage': dict(hp=65, ac=10, dr=0, at=[(100, 35, 2, 7, 1000, '')], sp=(50, 6, 18)),
     'orc priest': dict(hp=75, ac=10, dr=1, at=[(95, 40, 3, 12, 1000, ''), (5, 80, 3, 6, 1000, 'larva')],
                        sp=(40, 4, 14)),
 }
+
+LEADER = {'raid leader': dict(hp=250, ac=35, dr=3, at=[(70, 85, 4, 16, 500, ''), (30, 80, 8, 26, 500, '')])}
+ALL = dict(PATH, **LEADER)
+BANDS = (
+    ('goblin warrior', 'goblin warrior', 'orc warrior', 'goblin stalker'),
+    ('orc warrior', 'orc warrior', 'orc berserker', 'goblin warrior', 'goblin shaman'),
+    ('raid leader', 'orc berserker', 'orc berserker', 'orc priest', 'orc mage'),
+)
 
 
 def mk(kinds, n):
@@ -137,7 +145,7 @@ if __name__ == '__main__':
             f = [fight([mk(kinds, n)], party(1)) for _ in range(3000)]
             print(f"  {n:19} {per_round(kinds, n, 28, 1):5.1f} {per_round(kinds, n, 45, 4):5.1f}"
                   f"   {st.mean(x[1] for x in f):4.1f} rounds, {st.mean(x[2] for x in f):3.0f} lost, wins {st.mean(x[0] for x in f):4.0%}")
-    lair = [n for n in PATH if n not in ('orc sentry', 'half-orc mercenary')]
+    lair = list(PATH)
     for size in (1, 2, 4):
         print(f'{size} of the party against a lair')
         for title, kinds, names in (('black house', HOUSE, list(HOUSE)), ('goatpath', PATH, lair)):
@@ -145,5 +153,11 @@ if __name__ == '__main__':
                 f = [fight([mk(kinds, R.choice(names)) for _ in range(k)], party(size)) for _ in range(2500)]
                 print(f"  {title:12} {k}: wins {st.mean(x[0] for x in f):4.0%}, {st.mean(x[1] for x in f):4.1f} rounds,"
                       f" {st.mean(x[2] for x in f):3.0f} lost, {st.mean(x[3] for x in f):.2f} deaths")
+    for size in (1, 2, 4):
+        print(f'{size} of the party against a raiding band')
+        for i, band in enumerate(BANDS):
+            f = [fight([mk(ALL, n) for n in band], party(size)) for _ in range(2500)]
+            print(f"  band {i + 1}: wins {st.mean(x[0] for x in f):4.0%}, {st.mean(x[1] for x in f):4.1f} rounds,"
+                  f" {st.mean(x[2] for x in f):3.0f} lost, {st.mean(x[3] for x in f):.2f} deaths")
     b = [larva() for _ in range(50000)]
     print(f'larva: {st.mean(b):.0f} on average, {min(b)} to {max(b)}')

@@ -4,7 +4,8 @@ Orcs and goblins keep turning up at the Western Bridge. The army holds the road 
 nothing has come past the gate. Nothing has. The raiders use an old goatpath through the crags. It crosses the road
 behind the orc hole and comes out at the river.
 
-**Status: draft,** nothing built. The path is a place to level above 10, on a par with the black house's cultists. The raid
+**Status: draft,** nothing built. The path is a place to level above 10, on a par with the dark cultists, clerics,
+priests and paladins under the black house. The raid
 that comes down it is a world event, built on [events.md](../../../systems/events/design/events.md).
 
 ## 1. The road goes on
@@ -82,11 +83,10 @@ Dead ends are in `<angle brackets>`, and rooms where one monster lairs have a `*
 
 The layout was checked by script against the road, the hole, the farm lane and the army's camp: no two rooms share a square.
 
-## 3. Ways in, and keeping low levels out
+## 3. Ways in
 
-- **From the road,** at the crossing (36), three rooms past the hole. It's open, but it says what it is: goat skulls on
-  poles, a black horse daubed on a stone, and *"This is no place for the unready."* **The hole has no way onto the path,** so
-  nobody hunting there strays into it.
+- **From the road,** at the crossing (36), three rooms past the hole. Goat skulls on poles, and a black
+  horse daubed on a stone. Nothing says what level it's for. The hole itself has no way onto the path.
 - **From the bridge,** a hidden exit west from room 17, found with SEARCH. For an hour after a raid, room 17's description
   gains *"The reeds on the west side have been trampled flat, by a lot of feet."*, and SEARCH always finds it.
 - **From inside,** the way out to room 17 is never hidden, so nobody is stuck.
@@ -97,19 +97,19 @@ The raiders go through the hidden exit as the Bull goes through his: the exit's 
 
 ## 4. The monsters
 
-Set against the black house's dark cultists, clerics, priests and paladins (50 to 90 hit points). The accuracy and damage
-are a first set, measured below.
+Set against what's under the black house, in the same two grades: **the lesser** like the dark cultist (50 hit points), and
+**the greater** like the dark cleric, priest and paladin (75 to 90). The accuracy and damage are a first set, measured below.
 
 | Monster | Hit points | Armour | Attacks a round | Damage | Like |
 |---|---|---|---|---|---|
-| **Orc sentry** | 46 | 15/1 | 1-2 | 2-12, sometimes 3-18 | the stock one, unchanged |
-| **Half-orc mercenary** | 60 | 20/1 | 1-2 | 3-12 | the slums' mercenary, tougher |
-| **Goblin warrior** | 60 | 20/1 | 2 | 2-10, sometimes 3-14 | the cultist |
-| **Orc warrior** | 85 | 30/2 | 1-2 | 3-15, sometimes 5-20 | the cleric's toughness, no spells |
+| **Orc sentry** | 46 | 15/1 | 1-2 | 2-12, sometimes 3-18 | the stock one, unchanged. Lesser |
+| **Half-orc mercenary** | 60 | 20/1 | 1-2 | 3-12 | the slums' mercenary, tougher. Lesser |
+| **Goblin warrior** | 60 | 20/1 | 2 | 2-10, sometimes 3-14 | the cultist. Lesser |
+| **Orc warrior** | 85 | 30/2 | 1-2 | 3-15, sometimes 5-20 | the cleric, no spells |
 | **Orc berserker** | 90 | 30/3 | 2, or 3 | 2-10, sometimes 4-14 | the paladin |
-| **Goblin stalker** | 55 | 25/1 | 2 | 3-11 | |
-| **Goblin shaman** | 60 | 15/1 | 1 | 2-8, and a hex 45% of rounds, 4-14 | |
-| **Orc mage** | 55 | 10/0 | 1 | 2-7, and a fire bolt 50% of rounds, 6-18 | |
+| **Goblin stalker** | 70 | 25/1 | 2 | 3-11 | |
+| **Goblin shaman** | 70 | 15/1 | 1 | 2-8, and a hex 45% of rounds, 4-14 | |
+| **Orc mage** | 65 | 10/0 | 1 | 2-7, and a fire bolt 50% of rounds, 6-18 | |
 | **Orc priest** | 75 | 10/1 | 1 | 3-12, and a dark prayer 40% of rounds, 4-14 | the priest |
 
 ### Orc berserker: going berserk
@@ -138,7 +138,7 @@ are a first set, measured below.
 - **It's a poison.** It lasts 12 rounds (1 minute), and every 2 to 4 rounds it does 5 to 7: *"Something squirms under your skin for 6
   damage!"* That's 22 in all on average, and 15 to 41.
 - **Any cure poison ends it,** and those immune to poison never get it. A second larva starts the minute again. They don't add up.
-- **It otherwise falls quickly,** as the cultists' priests do.
+- **It otherwise falls quickly,** as the dark priests do.
 
 ### How they measure up
 
@@ -154,40 +154,39 @@ warrior takes to kill it.
 | Orc sentry | 3.7 | 0.4 | 2.1 |
 | Half-orc mercenary | 6.8 | 0.5 | 2.6 |
 | Goblin warrior | 6.6 | 0.5 | 2.6 |
-| Orc warrior | 6.9 | 1.1 | 4.3 |
+| Orc warrior | 8.1 | 3.0 | 4.3 |
 | Orc berserker | 9.0 | 2.4 | 4.6 |
-| Goblin stalker | 9.8 | 2.9 | 2.6 |
-| Goblin shaman | 5.2 | 4.1 | 2.5 |
-| Orc mage | 6.4 | 6.0 | 2.2 |
-| Orc priest | 6.5 | 4.1 | 3.0 |
+| Goblin stalker | 9.8 | 2.9 | 3.2 |
+| Goblin shaman | 5.1 | 4.2 | 2.9 |
+| Orc mage | 6.4 | 6.0 | 2.5 |
+| Orc priest | 6.4 | 4.2 | 3.0 |
 
-A whole lair, black house against goatpath, drawn at random from each:
+A whole lair, black house against goatpath, drawn at random from all of each:
 
 | Party | Lair | Wins | Hit points lost |
 |---|---|---|---|
-| a warrior alone | 2 | 100% and 100% | 21 and 21 |
-| a warrior alone | 3 | 99% and 99% | 45 and 46 |
-| a warrior alone | 4 | 88% and 87% | 73 and 77 |
-| two fighters | 2 | 100% and 100% | 14 and 15 |
-| two fighters | 3 | 100% and 100% | 31 and 34 |
-| two fighters | 4 | 100% and 100% | 56 and 58 |
+| a warrior alone | 2 | 100% and 100% | 21 and 20 |
+| a warrior alone | 3 | 99% and 99% | 45 and 42 |
+| a warrior alone | 4 | 88% and 88% | 73 and 71 |
+| two fighters | 2 | 100% and 100% | 15 and 14 |
+| two fighters | 3 | 100% and 100% | 31 and 31 |
+| two fighters | 4 | 100% and 100% | 56 and 54 |
 | four, with a priest and a mage | 2 | 100% and 100% | 12 and 12 |
-| four, with a priest and a mage | 3 | 100% and 100% | 27 and 30 |
-| four, with a priest and a mage | 4 | 100% and 100% | 49 and 54 |
+| four, with a priest and a mage | 3 | 100% and 100% | 28 and 28 |
+| four, with a priest and a mage | 4 | 100% and 100% | 49 and 52 |
 
 **What that leaves out:** the characters are guesses, nobody flees or uses class powers, and curses, resistances and
 dodging aren't there. The script is [goatpath/balance.py](goatpath/balance.py).
 
 ### What they pay
 
-The black house pays 50 for a cultist and 150 to 160 for the others. The corn maze pays more for the same toughness: 225 for
-its 90 hit point rustler. *Proposed: the maze's rate,* about 2.5 a hit point, so the path is worth coming to:
-
-| 115 | 150 | 175 | 200 | 215 | 225 |
-|---|---|---|---|---|---|
-| orc sentry | mercenary, goblin warrior | stalker, shaman, mage | priest | orc warrior | berserker |
-
-**The sentry:** a stock monster can't be changed, and pays 35. So the path's is a copy, the same but for what it pays.
+| Grade | Who | Experience | Coins, up to |
+|---|---|---|---|
+| **Greater** | shaman, mage, priest | 150 | 25 silver and 3 gold |
+| | orc warrior, stalker | 155 | 25 silver and 3 gold |
+| | berserker | 160 | 25 silver and 3 gold |
+| **Lesser** | goblin warrior, half-orc mercenary | 50, as the dark cultist | 10 silver |
+| | orc sentry, the stock one | its own 35 | its own 7 silver |
 
 ## 5. Who is where
 
@@ -213,39 +212,73 @@ hurt far more than the table above says.
 
 ## 6. The raid
 
-The raid is for a lower level than the path itself, since it's fought at the bridge, among the road's own players. The
-tribes send their young ones; the warriors stay home.
+**It's at the path's level, wherever it goes.** It doesn't scale to who is about, and it doesn't care that the bridge and the
+road are used by weaker characters. What players get is a warning, in clues they have to learn to read. Then it's their
+choice: find somewhere safe, or risk their lives for the experience and the gold.
 
 ### Its course
 
 | Stage | Long ticks | What happens |
 |---|---|---|
-| **Muster** | 4 (2 minutes) | Drums at the raiders' camp, past the crossing. Players on the road from room 25 north hear them. The bands gather |
+| **Muster** | 4 (2 minutes) | War-horns sound over the whole zone, and the raiders start to spawn at their camp north of the crossing |
 | **March** | 23 for each band | The three bands cross the road and come down the goatpath, 2 long ticks apart, one room a tick. The last is at the river after 27 |
 | **The bridge** | up to 20 | They fight the squad and anyone else there, for all three of its rooms |
 | **The road** | 13 | If they win the bridge, they go on to the city, room 13 down to room 1 |
 | **The gate** | up to 6 | They hammer on the Western Gate. If nobody stops them, it counts as lost |
 
-Unopposed, it takes about 20 minutes of walking from the camp to the gate, 39 rooms, and the fighting on top.
+From the first horn, the raid is at the bridge in **about 13 minutes** and could be at the gate in 20, with the fighting on top.
 
-**It stops at room 1.** The game doesn't let a monster walk onto another map, and the gate is on the city's. That suits
-us: no level 1 character meets an orc band inside the walls.
+**It stops at room 1,** because the game doesn't let a monster walk onto another map, and the gate is on the city's.
+
+### The clues
+
+Nothing ever says "a raid has begun", or where it's going. Each of these is true, and means something to a player who has
+learned it:
+
+| When | Who hears or sees it | What |
+|---|---|---|
+| The raid begins | the whole zone, the Western Gate and the camp too | *"Far to the north, a war-horn sounds. Another answers it, and another."* |
+| Each band sets off | the whole zone | *"A war-horn sounds, one long note."* Three notes, three bands |
+| The muster | the road from room 25 on | *"Drums are beating, somewhere behind the orc hole."* |
+| A band is 3 rooms away or less | those rooms | *"Loose stones clatter down the rocks."* |
+| It nears the river | the bridge and the rooms beside it | *"The birds go up out of the reeds, all at once."* |
+| The bridge falls | the whole zone | *"A war-horn sounds from the river, and there is cheering, in no tongue you know."* |
+| It's beaten | the whole zone | *"A war-horn sounds, breaks off, and is not answered."* |
+
+**Where a player learns what they mean,** by asking about HORNS:
+
+- **Captain Janus:** *"One horn, they're boasting. Three, they're coming. Get off the road."*
+- **The sergeant at the army's camp:** they always hear the horns, and never see a raid go by.
+- **The orc prisoner:** *"Horn for the road? No. Horn for the goats."*
+
+**Where it's safe:** inside the city, and the warmage camp, which is hidden. The army's camp is too, for those who are in before
+it shuts its gate. The goatpath, the crossing, the bridge and the road south of it are not.
 
 ### The bands
 
 | Band | Who |
 |---|---|
-| **First** | 2 huntsmen, 2 tribesmen |
-| **Second** | 1 hexer, 1 rustler, 2 tribesmen, 1 orc sentry |
-| **The banner** | the raid leader, 2 orc sentries, 1 rustler |
+| **First** | 2 goblin warriors, an orc warrior, a goblin stalker |
+| **Second** | 2 orc warriors, a berserker, a goblin warrior, a goblin shaman |
+| **The banner** | the raid leader, 2 berserkers, an orc priest, an orc mage |
 
-- **The raid leader** is new: an orc with about 180 hit points, on a par with Captain Janus. He carries the black
-  horse banner, and it's what the bounty pays best for.
-- **More players, more raiders:** one more tribesman or huntsman a band for every 2 players on the road's map past
-  the first 2, up to 8 a band.
+- **They're the path's own monsters,** with the same pay, 13 of them and the leader.
+- **The raid leader** is new: an orc with 250 hit points, armour 35/3, and two blows a round of 4-16 or 8-26. He carries the black
+  horse banner. *Proposed pay: 1,000 experience and up to 10 gold.*
+- **They attack any player they meet,** of any level.
 - **Emblems:** today only what the orc hole spawned drops a black horse emblem (10%). The raiders and the goatpath's
   own orcs and goblins should too, so Janus's bounty pays here as well. That's one check in `janus_emblems.lua`.
 - **They leave the path's own monsters alone,** and the other way round.
+
+How often a fresh party of level 12 beats each band, simulated, with no help from the squad:
+
+| Party | First band | Second | The banner |
+|---|---|---|---|
+| a warrior alone | 100% | 30% | 0% |
+| two fighters | 100% | 100% | 1% |
+| four, with a priest and a mage | 100% | 100% | 98% |
+
+The army's squad is as weak as orc sentries, so without players the bridge falls.
 
 ### Who fights whom
 
@@ -258,11 +291,11 @@ us: no level 1 character meets an orc band inside the walls.
 
 | End | How | What follows |
 |---|---|---|
-| **Won** | the leader is dead, or no raiders are left | experience by what each player did; Janus's gate squad cheers; the camp's supplies hold |
-| **Lost** | they reach the gate and stay 3 minutes | they go home; supplies fall by 1; for an hour the bridge has no squad and a goblin lair instead |
+| **Won** | the leader is dead, or no raiders are left | experience by what each player did; the camp's supplies hold |
+| **Lost** | they reach the gate and stay 3 minutes | they go home; supplies fall by 1; for an hour the bridge has no squad, and three of the goatpath's goblin warriors hold it instead |
 | **Time** | 100 long ticks (50 minutes) | they slip away; nothing gained or lost |
 
-**A loss is felt but heals by itself.** No player's things or progress are ever taken.
+**A loss heals by itself** after the hour. Dying to a raid costs what dying always does.
 
 ## 7. A quest: how are they getting past us?
 
@@ -296,7 +329,8 @@ Nothing here needs a change to silvermere-lua. Only the raid does.
 5. **The goatpath's 36 rooms,** its lairs and its hidden end.
 6. **The stalkers.**
 7. **LOOK CAMP,** once the camp has supplies to show.
-8. **The raid,** once `events` has bands: muster, march and the bridge first; then the road, the gate and the scaling.
+8. **The raid,** once `events` has bands: muster, march and the bridge first; then the road and the gate. The clues
+   come with the stage they belong to.
 9. **The quest.**
 
 ## 10. Tests
@@ -312,10 +346,9 @@ Nothing here needs a change to silvermere-lua. Only the raid does.
 - A raid with nobody there reaches the gate, and ends. One met on the path never reaches the bridge.
 - The server stopped in each stage of a raid carries on from it.
 - Raiders and soldiers fight only each other and players.
+- The horns are heard in every room of the zone, and no line names the raid.
+- A raid is the same whoever is on, and however many.
 
 ## 11. Questions
 
-1. **What level is the raid for?** *Proposed: 2 to 4 characters of level 8 to 10,* so it stays below the path itself.
-2. **Is losing the bridge for an hour too hard on low levels?** *Proposed: keep it, with goblins no stronger than the road's
-   own.*
-3. **What should kills pay?** *Proposed: the maze's rate,* about 1.4 times the black house's for a paladin's toughness.
+1. **What should the raid leader pay?** *Proposed: 1,000 experience and up to 10 gold.*

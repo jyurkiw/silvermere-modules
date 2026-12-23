@@ -82,6 +82,10 @@ Each of these functions gets **`ev`**:
 | `ev:band{ ... }` | a band of monsters (section 3) |
 | `ev:credit(p, points)`, `ev:ranks()` | who took part, and how much |
 
+**Clues, not announcements.** An event never says what it is or tells players what to do. It makes sounds and signs that can be
+learned: a war-horn, drums, birds going up. A big one gives plenty of warning that way. It doesn't scale to who is on, and
+it can be too much for whoever is in its way.
+
 **Several at once:** one event of a kind at a time, always. Two different ones may run together unless either
 names the other in `not_with`. The raid and the wagon should meet.
 
@@ -149,8 +153,7 @@ name. The quest tracker could count "beat 3 raids" from the last one.
   registered the hook. **To check first:** which file that is when a library registers a pack's function.
 - **An event nobody can finish.** `limit` covers it.
 - **Players who feed on it.** Rewards go by what someone did, through `ev:credit`, not by being there.
-- **Too much noise.** Lines go to the people nearby. Whole-game lines are for the start of something big and
-  its end.
+- **Too much noise.** Lines go to the people nearby. Zone-wide ones are for the start of something big and its end.
 
 ## 9. In what order
 
@@ -167,9 +170,7 @@ Each is a pull request that works by itself.
 
 ## 10. Questions
 
-1. **Whole-game lines:** should everyone in the game hear that a raid has reached the bridge, or only players on
-   the road's map? *Proposed: everyone, once when it reaches the bridge and once at the end.*
-2. **How often:** a raid every 4 to 6 hours. *Is that right for your player numbers?*
+1. **How often:** a raid every 4 to 6 hours. *Is that right for your player numbers?*
 
 ## Later
 
