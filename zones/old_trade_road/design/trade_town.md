@@ -1,6 +1,6 @@
 # The trade post and its caravans (design)
 
-**Status: a proposal, third draft,** waiting for approval. Nothing is built. Section 9 has what's settled. Numbers
+**Status: the design is finished.** Nothing is built yet. Section 9 has what's settled. Numbers
 marked *proposed* are mine to change.
 
 Across the gorge the old trade road turns east, and comes to a trading post straight north of Silvermere. The black horse has it surrounded.
@@ -383,4 +383,4 @@ what I'd do now so it fits:
 - **Four wagons home** takes high-level help. The bigger rewards are gated behind the realm working together.
 - **The rest:** the names, placeholder monsters on the dead ends, on to Khazarad and gone, a burning wagon is a hazard, and every 13 to 21 hours.
 
-Nothing is waiting for an answer. It needs your approval before I build it.
+Nothing is waiting for an answer.
