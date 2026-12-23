@@ -33,8 +33,13 @@ somewhere safe, or risk their lives for the experience and the gold.
 
 ### The war chest
 
-*Proposed.* Between two stock chests: better than the alder chest (gems, and now and then a fine weapon), and short of the
-massive wooden chest that the two-headed troll drops (starsteel and adamantite). It's a lot of work to get, so nobody opens it to only stones.
+Between two stock chests:
+
+| Chest | What it gives, on average |
+|---|---|
+| **Alder chest** | about 6 gems worth 850 gold, and 3 or 4 pieces of gear, a glowing broadsword or gilded robes most often. Little of it is above level 10 |
+| **The war chest** | the table below: 2 or 3 pieces, some of them level 15 to 25 |
+| **Large chest,** in the Royal Treasure Vault (8/707) | 4 pieces for levels 15 to 25, out of four kinds: the diamond-studded ring, the mithril-runed tunic, the large silvery cross and the pristine scroll. And one roll from the alder chest's table |
 
 > *An iron-bound war chest with a rearing black horse burned into the lid. It has been carried a long way by people who didn't
 > look after it.*
@@ -45,8 +50,8 @@ massive wooden chest that the two-headed troll drops (starsteel and adamantite).
 | **Small gems** | 4 to 6 | the stock ones worth 10 to 100 gold |
 | **A large gem** | 1 | garnet, topaz, pearl, aquamarine or an opal: 500 to 1,000 gold |
 | **Good gear** | 2 | from the first list below, each as likely as the next |
-| **Something magical** | 1 in 3 chests | from the second |
-| **The prize** | 1 in 20 chests | from the third |
+| **Something magical** | 1 in 2 chests | from the second |
+| **The prize** | 1 in 10 chests | from the third |
 | **The black horse banner** | always | new, below |
 | **The tribes' war-horn** | 1 in 10 chests | new, below |
 
@@ -58,11 +63,13 @@ massive wooden chest that the two-headed troll drops (starsteel and adamantite).
 
 **Two new items:**
 
-- **The black horse banner:** a trophy. Captain Janus pays 25 gold for it, as he does a crown for an emblem.
+- **The black horse banner:** a quest item. TURN IN BANNER to Captain Janus, or to the royal army's captain in the camp, for **50,000 experience, split
+  evenly over the group:** four players get 12,500 each. One a chest, and it can be turned in after every raid that's won.
 - **The tribes' war-horn:** USE HORN, once a day, and the whole zone hears what it hears when a raid begins. That's all it does. Whoever has learned what the
   horns mean will run for it.
 
-**Left out on purpose:** starsteel, adamantite, and the vorpal sword and sunsword. Those belong to things much harder than this.
+**Left out on purpose:** the large chest's own four pieces, so there's still a reason to go there, and starsteel, adamantite, the vorpal sword and
+the sunsword.
 
 **To check first:** that a pack's chest can open by a script of the pack's, as the stock ones open by a spell and a table.
 
@@ -114,9 +121,15 @@ In the simulation the first group is in the bank after about 25 minutes.
 - It stays taken until **no raider is left in the bank or on Bridge Street.** Then the real guards, sheriff and mayor come back.
 - Players free it by killing them all, or the counter-attack does.
 
-**Orcs that hold the city don't all stay awake.** The raid counts the raiders it has pinned. Once the city is taken and no more are coming, and half of
-those left have been killed, it unpins the rest: they stay where they are, and wake when a player comes near. They still count until they're dead. The
-counter-attack pins those in a room again as it walks in.
+**When raiders are unpinned.** Unpinned, a raider stays where it is, and wakes when a player comes near. It still counts as holding the city until
+it's dead.
+
+| Where it is | When |
+|---|---|
+| **On the goatpath or the Old Trade Road** | at once, when the boss dies. *Proposed:* when he leaves at 2 hours with the city taken, too |
+| **In Silvermere** | when a third are left of those there as the last new group came in |
+
+The counter-attack pins those in a room again as it walks in.
 
 **The counter-attack:** an hour after the city falls, if nobody has freed it, the royal army marches from the camp to the bank. Groups of 8 with an officer, each soldier
 as strong as an event city guard, one group every 10 minutes until the bank and Bridge Street are clear. Players can go with them, and heal them. It comes whether
@@ -149,7 +162,7 @@ fight there until they die. No regeneration, so they wear down too.
 
 | End | How | What follows |
 |---|---|---|
-| **The boss dies** | players | the horns break off. No more raiders come. **The real guards return at once,** at full strength, and hunt down any raiders left in the city |
+| **The boss dies** | players | the horns break off. No more raiders come. **The real guards return at once,** at full strength, and hunt down any raiders left in the city. Those outside it are unpinned and stay about until somebody kills them |
 | **2 hours, city standing** | the clock | the boss and the raiders go home. No chest. Things go back as they were |
 | **The city is taken** | the sheriff and the mayor both dead | it runs past the 2 hours, until the city is freed |
 
@@ -237,7 +250,9 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 
 - The boss's death ends it in every stage, and the real guards are back in the same tick.
 - Two hours with nobody near ends it, and he drops nothing.
-- After the city falls, the pins go once half the raiders left are dead, and a room of unpinned ones still counts as held.
+- The boss's death unpins every raider outside the city in the same tick. In the city the pins go when a third are left, and a room of unpinned ones still
+  counts as held.
+- A banner pays 50,000 in all, split over the group, from either captain, once.
 - An hour after the fall the counter-attack marches, and frees a city no player goes near.
 - Every chest holds two pieces of gear, and nothing from outside the lists.
 - Both chiefs dead: no guard spawns anywhere in the city until the bank and Bridge Street are clear. Then the real sheriff and mayor are back, once each.
@@ -248,6 +263,6 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 - A short monster list warns in the log and to admins only, and there's never a second group.
 - The server stopped in each stage carries on from it.
 
-## 13. Questions
+## 13. Still to settle
 
-1. **Is the chest right?** Section 2 has a proposal: what's in it, and the two new items.
+Nothing that stops the engine work or the library. **The boss's own numbers** (section 2) are to be simulated before he's built.
