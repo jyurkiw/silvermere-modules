@@ -122,3 +122,40 @@ fn its_people_know_more_than_they_understand() {
     }
     lua::stop();
 }
+
+#[test]
+fn it_sells_heals_and_trains() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", named("army_camp_quartermaster"));
+    let p = crate::casting::plr(&mut w, id);
+    p.coins.gold = 1000;
+    (p.basstr, p.str, p.maxwgt) = (250, 250, 17_000);
+    let seen = say(&mut w, id, "list");
+    assert!(
+        seen.contains("goods 175 ") && seen.contains("goods 64 "),
+        "{seen}"
+    );
+    assert!(!seen.contains("goods 14 "), "{seen}");
+    let seen = say(&mut w, id, "buy goods 175");
+    assert!(seen.contains("goods 175"), "{seen}");
+    assert!(say(&mut w, id, "inventory").contains("goods 175"));
+    put(&mut w, id, named("army_camp_smithy"));
+    let seen = say(&mut w, id, "list");
+    assert!(
+        seen.contains("goods 37 ") && !seen.contains("goods 846 "),
+        "{seen}"
+    );
+    // the surgeon
+    crate::casting::plr(&mut w, id).hp = 19_900;
+    put(&mut w, id, named("army_camp_infirmary"));
+    say(&mut w, id, "buy healing");
+    assert_eq!(crate::casting::plr(&mut w, id).hp, 20_000);
+    // the yard, for all classes from level 12
+    let yard = w.room(named("army_camp_training_yard")).unwrap().shopnum;
+    let yard = &w.shops[&yard];
+    assert_eq!(
+        (yard.minlevel, yard.maxlevel, yard.trainclass.0),
+        (12, 20, 0)
+    );
+    lua::stop();
+}

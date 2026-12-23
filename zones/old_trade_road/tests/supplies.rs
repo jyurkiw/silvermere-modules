@@ -43,6 +43,56 @@ fn the_bridge_is_as_strong_as_the_camp_is_fed() {
 }
 
 #[test]
+fn the_shops_go_by_the_supplies() {
+    let (mut w, id) = quiet();
+    let p = crate::casting::plr(&mut w, id);
+    p.coins.gold = 1000;
+    (p.basstr, p.str, p.maxwgt) = (250, 250, 17_000);
+    let set = |w: &mut World, n: i32| {
+        crate::events::typed(w, id, &format!("#debug supplies {n}"));
+    };
+    // torches are 175, longswords 64, scalemail 15, full plate 19
+    for (supplies, sword, mail, plate) in [
+        (0, false, false, false),
+        (1, false, false, false),
+        (2, true, true, false),
+        (3, true, true, false),
+        (4, true, true, true),
+        (5, true, true, true),
+    ] {
+        set(&mut w, supplies);
+        put(&mut w, id, named("army_camp_quartermaster"));
+        let list = say(&mut w, id, "list");
+        assert!(list.contains("goods 175 "), "{supplies}: {list}");
+        assert_eq!(list.contains("goods 64 "), sword, "{supplies}: {list}");
+        put(&mut w, id, named("army_camp_smithy"));
+        let list = say(&mut w, id, "list");
+        assert_eq!(list.contains("goods 15 "), mail, "{supplies}: {list}");
+        assert_eq!(list.contains("goods 19 "), plate, "{supplies}: {list}");
+        assert_eq!(
+            list.contains("The forge is cold"),
+            supplies < 2,
+            "{supplies}: {list}"
+        );
+        let said = say(&mut w, id, "buy goods 19");
+        let no = match supplies {
+            0 | 1 => "The forge is cold",
+            2 | 3 => "if I'd the IRON",
+            _ => "You just bought goods 19",
+        };
+        assert!(said.contains(no), "{supplies}: {said}");
+        if supplies == 4 {
+            // there was one; the smith makes another for the last round
+            let shop = w.room(named("army_camp_smithy")).unwrap().shopnum;
+            for s in w.shops.get_mut(&shop).unwrap().stock.iter_mut() {
+                s.qty = s.maxqty as _;
+            }
+        }
+    }
+    lua::stop();
+}
+
+#[test]
 fn a_quiet_day_brings_it_a_step_back() {
     let (mut w, _) = quiet();
     for (from, to) in [(0, [1, 2, 3, 3]), (5, [4, 3, 3, 3])] {

@@ -108,8 +108,8 @@ M.QUARTERMASTER = person {
     desc = [[A thin man with three pairs of spectacles, wearing one and hunting for another. Behind him the
         crates go up to the canvas.]],
     death = 'The quartermaster falls among his crates, and every list in the tent goes up in the air.',
-    greeting = '"Everything here is counted," says the quartermaster. "I\'m not selling yet. There\'s an order to '
-        .. 'things, and the shelves come after the crates."',
+    greeting = '"Everything here is counted," says the quartermaster. "LIST is what I can spare, and you BUY it '
+        .. 'or you don\'t. No, I don\'t know when there\'ll be more."',
 }
 
 M.SMITH = person {
@@ -122,8 +122,8 @@ M.SMITH = person {
           pct = 100, accuracy = 70, min = 10, max = 26, energy = 1000 },
     },
     death = 'The smith goes down like an anvil.',
-    greeting = '"Mending first, making after," says the smith, and doesn\'t stop. "Come back when I\'ve IRON to '
-        .. 'spare."',
+    greeting = '"Mending first, making after," says the smith, and doesn\'t stop. "What\'s made is on the wall: '
+        .. 'LIST it, and mind the hot end. There\'d be more if I\'d the IRON."',
     answers = {
         { 'IRON', '"It comes up from the city by wagon. When the wagon comes."' },
     },
@@ -167,8 +167,8 @@ M.DRILLMASTER = person {
           pct = 100, accuracy = 95, min = 8, max = 24, energy = 500 },
     },
     death = 'The master-at-arms drops to one knee, and salutes you with the wooden sword.',
-    greeting = '"Feet," says the master-at-arms, without looking up. "It\'s always the feet. I\'ll have a yard '
-        .. 'fit to train in when these can stand up in it."',
+    greeting = '"Feet," says the master-at-arms, without looking up. "It\'s always the feet. If yours have '
+        .. 'carried you past your own trainer, TRAIN here."',
 }
 
 M.SURGEON = person {
@@ -180,7 +180,8 @@ M.SURGEON = person {
           pct = 100, accuracy = 70, min = 4, max = 16, energy = 750 },
     },
     death = 'The surgeon presses a hand to the wound, nods, and dies of it.',
-    greeting = '"If you can stand, you can wait," says the surgeon round the needle. "I\'ve enough lying down."',
+    greeting = '"If you can stand, you can wait," says the surgeon round the needle. "If you can\'t, BUY HEALING. '
+        .. 'I\'ve enough lying down."',
 }
 
 M.CHAPLAIN = person {

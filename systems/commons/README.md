@@ -483,7 +483,8 @@ They become the room's `mongroup`, `minlevel`, `maxlevel`, `maxmonsters`, `regen
   monsters where `genmonster` takes one, or an unknown field stops the load at your line.
 - **One or the other:** a room given `spawn` can't also give `mongroup`, `minlevel`,
   `maxlevel`, `maxmonsters`, `regendelay`, `genmonster` or `room_type` itself. Neither can a
-  path's `fields` alongside its `spawn`.
+  path's `fields` alongside its `spawn`. An arena-spawn lair may stand beside `room_type`: a shop
+  with its keeper, say.
 - **A step's lair replaces the path's group** for that room. It doesn't add to it.
 - **No spawning:** a room with no `spawn` spawns nothing from the graph. A stock room keeps what
   it had. For a room that must never spawn on its own, give `maxlevel = 0` instead of `spawn`.

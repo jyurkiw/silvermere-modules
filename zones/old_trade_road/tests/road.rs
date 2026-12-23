@@ -19,9 +19,9 @@ use silvermere_engine::{SessionId, World};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
-use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType};
-use silvermere_types::ids::{RoomId, RoomKey};
-use silvermere_types::records::Exit;
+use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType, ShopType};
+use silvermere_types::ids::{ClassNo, ItemNo, RoomId, RoomKey, ShopNo};
+use silvermere_types::records::{Exit, Shop, ShopSlot};
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
@@ -111,6 +111,36 @@ const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smal
     sentry. Westwall St. continues to the north and south, while Crown street angles off to \
     the east.";
 
+/// What army_services.lua sells.
+const CAMP_GOODS: [i32; 24] = [
+    175, 176, 282, 283, 191, 570, 68, 64, 71, 87, 85, 100, 14, 24, 15, 25, 37, 44, 51, 18, 27, 19,
+    28, 846,
+];
+
+/// One of the city's shops, with nothing on its shelves.
+fn shop(number: ShopNo, shop_type: ShopType) -> Shop {
+    Shop {
+        number,
+        name: format!("Shop {}", number.0),
+        desc: Default::default(),
+        shop_type,
+        minlevel: 1,
+        maxlevel: 500,
+        markup: 0,
+        ownable: 0,
+        expandable: 0,
+        trainclass: ClassNo(0),
+        stock: std::array::from_fn(|_| ShopSlot {
+            item: ItemNo(0),
+            maxqty: 0,
+            qty: 0,
+            regentime: 0,
+            regennum: 0,
+            regenpct: 0,
+        }),
+    }
+}
+
 pub fn exit(room: u32) -> Exit {
     Exit {
         target: RoomId(room),
@@ -154,6 +184,22 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
     for n in [295, 223, 68, 486, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
+    }
+    // the city's shops that the camp's are made like, and what the camp sells
+    for (n, kind) in [
+        (3, ShopType::Specific),
+        (4, ShopType::Hospital),
+        (6, ShopType::Specific),
+    ] {
+        let number = ShopNo(n);
+        w.shops.insert(number, shop(number, kind));
+    }
+    for n in CAMP_GOODS {
+        let number = silvermere_types::ids::ItemNo(n);
+        let mut item = blank::clear_item(number);
+        item.name = format!("goods {n}");
+        item.gettable = 1;
+        w.items.entry(number).or_insert(item);
     }
     for (n, kind) in [
         (KEY_ITEM, silvermere_types::enums::ItemType::Key),
@@ -293,6 +339,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                     "wagon/wagon_monsters",
                     include_str!("../wagon/wagon_monsters.lua"),
                 ),
+                ("army_services", include_str!("../army_services.lua")),
                 (
                     "monsters/camp_people",
                     include_str!("../monsters/camp_people.lua"),

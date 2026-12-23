@@ -336,7 +336,8 @@ local function check_spawn(fn, key, spawn, fields)
     fail(fn, ('room %s: spawn is rooms.spawn_group{...} or rooms.lair{...}'):format(key))
   end
   for k in pairs(fields or {}) do
-    if SPAWN_FIELDS[k] then
+    -- an arena-spawn lair is filled by script in a room of any type: a shop, say, with its keeper
+    if SPAWN_FIELDS[k] and not (k == 'room_type' and spawn.lair_type == 'arena-spawn') then
       fail(fn, ('room %s: give spawn or %s, not both'):format(key, k))
     end
   end

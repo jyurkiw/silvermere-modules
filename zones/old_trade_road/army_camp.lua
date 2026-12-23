@@ -1,6 +1,6 @@
 -- The royal army's camp (design/army_camp.md): fourteen rooms straight north of the road's last bend, behind the
--- gate at room 28. A place to talk and rest: only its own people are made in it. The quartermaster, the smith, the
--- surgeon and the master-at-arms don't serve anyone yet.
+-- gate at room 28. A place to talk, shop and train: only its own people are made in it. What they sell is in
+-- army_services.lua.
 --
 -- Returns { GATE, add(road), ready() }: GATE is the road's room 28, for old_trade_road.lua's path. add adds the rooms
 -- behind it, after everything else, so that on a new server the rooms made before keep their numbers. ready is for
@@ -10,6 +10,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local people = sm.require('packs.old_trade_road.monsters.camp_people')
+local services = sm.require('packs.old_trade_road.army_services')
 
 local M = {}
 
@@ -66,12 +67,12 @@ function M.add(road)
           where smoke hangs over an open shed, and to the west a long tent is stacked to the roof with crates.]],
     })
     room('army_camp_street_south', rb.W, {
-        id = 'army_camp_quartermaster', name = 'Quartermaster\'s Tent',
+        id = 'army_camp_quartermaster', name = 'Quartermaster\'s Tent', room_type = 'Shop', shopnum = services.STORE,
         desc = [[Crates, barrels, sacks and more crates, each with a number chalked on it, and a trestle table to
           keep people away from them.]],
     }, people.QUARTERMASTER)
     room('army_camp_street_south', rb.E, {
-        id = 'army_camp_smithy', name = 'Smithy',
+        id = 'army_camp_smithy', name = 'Smithy', room_type = 'Shop', shopnum = services.SMITHY,
         desc = [[A forge under a tin roof. Broken things come in on the left and go out mended on the right, and the
           pile on the left is much the bigger.]],
     }, people.SMITH)
@@ -92,7 +93,7 @@ function M.add(road)
           fastened to the best-made post in the whole camp.]],
     }, people.PRISONER)
     room('army_camp_parade_ground', rb.E, {
-        id = 'army_camp_training_yard', name = 'Training Yard',
+        id = 'army_camp_training_yard', name = 'Training Yard', trainer = services.YARD,
         desc = [[Straw men on poles stand in a row along the fence. Each has been killed several times, and somebody
           has painted a small black horse on every one.]],
     }, people.DRILLMASTER)
@@ -103,7 +104,7 @@ function M.add(road)
           and candles are burning in the small one to the east. The largest tent of all stands to the north.]],
     })
     room('army_camp_street_north', rb.W, {
-        id = 'army_camp_infirmary', name = 'Infirmary',
+        id = 'army_camp_infirmary', name = 'Infirmary', room_type = 'Shop', shopnum = services.INFIRMARY,
         desc = [[Every cot is taken. The floor has been scrubbed until the boards are white, all but one corner,
           where they've stopped trying.]],
     }, people.SURGEON)
