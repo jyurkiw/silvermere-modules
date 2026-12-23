@@ -6,6 +6,7 @@
 --   #debug off <pack>[.<feed>]|all  unsubscribe
 --   #debug mode [screen|file|both]  where the lines go (screen by default); file is the
 --                                   server-side log, when the sysop has [scripts.debug] on
+--   #debug <a pack's words> ...     a pack's own command (dbg.command); #debug list has them
 --
 -- Subscriptions are kept with the character (sm.saved) and come back at login.
 
@@ -45,6 +46,14 @@ local function mode(p, words)
   end
 end
 
+-- a pack's own command, if `words` begin with one
+local function packs_own(p, words)
+  local c, args = dbg.find_command(words)
+  if not c then return false end
+  c.run(p, args)
+  return true
+end
+
 -- 'war_mage.spellstrike' -> 'war_mage', 'spellstrike'; 'war_mage' -> 'war_mage', nil
 local function target(word)
   local pack, feed = word:match('^([^.]+)%.(.+)$')
@@ -62,15 +71,20 @@ local function show(p)
   for _, s in ipairs(list) do p:tell('  ' .. s.feed .. ' (' .. s.level .. ')') end
 end
 
+local function command_line(c)
+  return '#debug ' .. c.key .. (c.usage ~= '' and ' ' .. c.usage or '') .. (c.help ~= '' and ' - ' .. c.help or '')
+end
+
 local function list(p)
-  local packs = dbg.packs()
-  if #packs == 0 then
-    p:tell('No pack has registered debug feeds.')
-    return
-  end
+  local packs, commands = dbg.packs(), dbg.commands()
+  if #packs == 0 then p:tell('No pack has registered debug feeds.') end
   for _, pk in ipairs(packs) do
     p:tell(pk.pack .. ':')
     for _, f in ipairs(pk.feeds) do p:tell('  ' .. pk.pack .. '.' .. f.name .. ' - ' .. f.description) end
+  end
+  if #commands > 0 then
+    p:tell('Commands:')
+    for _, c in ipairs(commands) do p:tell('  ' .. command_line(c)) end
   end
 end
 
@@ -116,7 +130,9 @@ sm.command{
     elseif sub == 'on' then on(p, words)
     elseif sub == 'off' then off(p, words)
     elseif sub == 'mode' then mode(p, words)
-    else p:tell('#debug [show|list|on|off|mode]') end
+    elseif not packs_own(p, words) then
+      p:tell('#debug [show|list|on|off|mode], or a command from #debug list')
+    end
     return true
   end,
 }

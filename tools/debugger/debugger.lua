@@ -20,6 +20,7 @@ M.COLOUR = 'cyan'
 local packs = {}     -- pack -> { feeds = { feed -> description }, names = sorted feeds }
 local subs = {}      -- session id -> { player = p, feeds = { 'pack.feed' -> rank } }
 local listening = {} -- 'pack.feed' -> how many subscribed sessions
+local commands = {}  -- 'spawn event' -> { pack, words, usage, help, run }
 local modes = {}     -- session id -> { screen = bool, file = bool }; screen only by default
 
 local line_event = sm.event{ name = 'line' }
@@ -66,6 +67,58 @@ end
 -- whether anyone would see a line of `pack`'s `feed`: check it before building costly text
 function M.wanted(pack, feed)
   return (listening[pack .. '.' .. feed] or 0) > 0
+end
+
+-- the words #debug has of its own: no pack may take them
+local OWN = { show = true, list = true, on = true, off = true, mode = true }
+
+-- a #debug command of a pack's own, for operators:
+--   dbg.command('events', { words = 'spawn event', usage = '[name] [stage]',
+--     help = 'starts a world event', run = function(p, args) ... end })
+-- `run` gets the operator and a list of the words typed after its own, as they were typed.
+-- One pack's words can't be taken by another; registering them again from the same pack
+-- replaces them.
+function M.command(pack, spec)
+  check_name('pack', pack)
+  if type(spec) ~= 'table' or type(spec.words) ~= 'string' or type(spec.run) ~= 'function'
+      or type(spec.usage or '') ~= 'string' or type(spec.help or '') ~= 'string' then
+    error('debugger.command(pack, { words = string, run = function, usage = string or nil, help = string or nil })', 2)
+  end
+  local words = {}
+  for w in spec.words:gmatch('%S+') do
+    check_name('command word', w)
+    words[#words + 1] = w
+  end
+  if #words == 0 then error('debugger.command: no words', 2) end
+  if OWN[words[1]] then error('debugger.command: `' .. words[1] .. "` is #debug's own", 2) end
+  local key = table.concat(words, ' ')
+  if commands[key] and commands[key].pack ~= pack then
+    error('debugger.command: `' .. key .. "` is " .. commands[key].pack .. "'s", 2)
+  end
+  commands[key] = { pack = pack, words = words, key = key, usage = spec.usage or '',
+                    help = spec.help or '', run = spec.run }
+end
+
+-- the packs' commands, sorted by their words
+function M.commands()
+  local out = {}
+  for _, c in pairs(commands) do out[#out + 1] = c end
+  table.sort(out, function(a, b) return a.key < b.key end)
+  return out
+end
+
+-- the command `words` begin with, the one with the most words when several fit, and the
+-- words after it; nil when there's none
+function M.find_command(words)
+  local best
+  for _, c in pairs(commands) do
+    local fits = #words >= #c.words and (not best or #c.words > #best.words)
+    for i = 1, fits and #c.words or 0 do
+      if words[i]:lower() ~= c.words[i] then fits = false break end
+    end
+    if fits then best = c end
+  end
+  if best then return best, { table.unpack(words, #best.words + 1) } end
 end
 
 -- subscribes the character to a feed at a level (nil: info); `feed` nil means every feed
