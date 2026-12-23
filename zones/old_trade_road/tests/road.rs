@@ -70,6 +70,9 @@ const MAZE: [(&str, &str); 7] = [
     ("scarecrows", include_str!("../maze/scarecrows.lua")),
 ];
 
+const ROAD_NORTH: &str = include_str!("../road_north.lua");
+const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
+
 /// What the maze's athame and its chest are made like: the stock iron key and alder chest.
 const KEY_ITEM: i32 = 338;
 const CHEST_ITEM: i32 = 974;
@@ -125,6 +128,10 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
     // first monster, renumbered
     let mut dog = w.monsters.values().next().unwrap().clone();
     dog.number = silvermere_types::ids::MonsterNo(50);
+    w.monsters.insert(dog.number, dog.clone());
+    // and the orc sentry
+    dog.number = silvermere_types::ids::MonsterNo(18);
+    dog.name = "orc sentry".into();
     w.monsters.insert(dog.number, dog);
     // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
     // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
@@ -253,6 +260,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("janus_emblems", JANUS_EMBLEMS),
                 ("toad_venom", TOAD_VENOM),
                 ("orc_shrine", SHRINE),
+                ("road_north", ROAD_NORTH),
                 ("war_shaman_fight", SHAMAN_FIGHT),
                 ("shaman_fights", SHAMAN_FIGHTS),
                 ("janus_head", JANUS_HEAD),
@@ -274,6 +282,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("goblin_rustler", RUSTLER),
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
+                ("half_orc_mercenary", MERCENARY),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),
