@@ -144,8 +144,8 @@ function M.add(road)
         [[Hides are stretched on frames all round the walls, and more are soaking in pits you'd do well not to look
           into. Your eyes water. The way out is north.]], people.TANNER, 1, sells(services.TANNERY))
     room('street_w2', rb.S, 'smithy', 'The Smithy',
-        [[Two forges are going, and there isn't a horseshoe in sight. It's all arrowheads, in barrels. The way out is
-          north.]], people.SMITH)
+        [[Two forges are going, and arrowheads stand about in barrels. There are blades racked along one wall,
+          and a long row of pegs for armour along the other. The way out is north.]], people.SMITH, 1, sells(services.SMITHY))
     room('street_w1', rb.S, 'general_store', 'The General Store',
         [[There are more empty shelves than full ones. Each has a card, and on each card the price has been crossed
           out, and written again higher up, several times. The way out is north.]], people.STOREKEEPER, 1, sells(services.STORE))

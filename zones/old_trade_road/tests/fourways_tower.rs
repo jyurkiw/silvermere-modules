@@ -9,7 +9,8 @@ use crate::old_trade_road_maze::say;
 use silvermere_engine::combat::autocombat::do_autocombat_for_user;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::move_user;
-use silvermere_engine::{AccountRef, SessionId, World};
+use silvermere_engine::shops::{check_initiate_restocking, restock_items};
+use silvermere_engine::{AccountRef, SeededRng, SessionId, World};
 use silvermere_script::Kind;
 use silvermere_types::enums::{Ability, ArmourType, Currency, ItemType, ShopType, WeaponType};
 use silvermere_types::ids::{AccountId, ItemNo, ShopNo};
@@ -60,6 +61,8 @@ pub fn stand_ins(w: &mut World) {
     ] {
         stand_in(w, n);
     }
+    // the city's armour shop adds 100%, as its weapon shops do
+    w.shops.get_mut(&ShopNo(6)).unwrap().markup = 100;
     // the city's bank, a shop that adds 200% and one of the Blue Tower's
     for (n, kind, markup) in [
         (8, ShopType::Bank, 0),
@@ -350,6 +353,9 @@ fn the_post_banks_and_heals() {
     lua::stop();
 }
 
+const BLADES: [i32; 10] = [64, 65, 67, 68, 71, 78, 87, 91, 514, 633];
+const PLATE: [i32; 9] = [14, 18, 19, 24, 27, 28, 37, 44, 51];
+
 #[test]
 fn the_posts_shops_have_plain_goods_at_a_siege_price() {
     let w = world();
@@ -361,6 +367,70 @@ fn the_posts_shops_have_plain_goods_at_a_siege_price() {
         assert_eq!(shelves(&w, room), expected(&w, [], goods), "{room}");
         assert_eq!(w.shops[&shop_of(&w, room)].markup, 200, "{room}");
     }
+    lua::stop();
+}
+
+#[test]
+fn the_smithy_has_blades_in_stock_and_no_armour_yet() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", named("fourways_smithy"));
+    rich(&mut w, id);
+    let sold: Vec<i32> = BLADES.into_iter().chain(PLATE).collect();
+    assert_eq!(shelves(&w, "fourways_smithy"), expected(&w, [], &sold));
+    let smithy = w.shops[&shop_of(&w, "fourways_smithy")].clone();
+    // the city's own prices
+    assert_eq!(smithy.markup, w.shops[&ShopNo(6)].markup);
+    for slot in smithy.stock.iter().filter(|s| s.item.0 != 0) {
+        let rule = (slot.maxqty, slot.regentime, slot.regennum, slot.regenpct);
+        if PLATE.contains(&slot.item.0) {
+            assert_eq!(rule, (1, 240, 1, 10), "item {}", slot.item.0);
+            assert_eq!(slot.qty, 0, "item {}", slot.item.0);
+        } else {
+            assert_eq!(rule, (5, 180, 1, 50), "item {}", slot.item.0);
+            assert_eq!(slot.qty, 5, "item {}", slot.item.0);
+        }
+    }
+    let seen = say(&mut w, id, "list");
+    assert!(
+        seen.contains("goods 633") && !seen.contains("goods 37 "),
+        "{seen}"
+    );
+    say(&mut w, id, "buy goods 37");
+    assert!(!say(&mut w, id, "inventory").contains("goods 37"));
+    say(&mut w, id, "buy goods 633");
+    assert!(say(&mut w, id, "inventory").contains("goods 633"));
+    put(&mut w, id, named("fourways_smithy"));
+    rooms::tick(&mut w);
+    let seen = say(&mut w, id, "ask smith plate").replace(['\r', '\n'], " ");
+    assert!(seen.contains("on a peg"), "{seen}");
+    lua::stop();
+}
+
+/// What a shelf of the smithy holds now.
+fn held(w: &World, shop: ShopNo, item: i32) -> u16 {
+    let slot = w.shops[&shop].stock.iter().find(|s| s.item.0 == item);
+    slot.unwrap().qty
+}
+
+#[test]
+fn a_restock_brings_one_piece_of_armour_at_most() {
+    let mut w = world();
+    let shop = shop_of(&w, "fourways_smithy");
+    // queue the smithy's timed shelves as a server start does, then pass restock times until one brings something
+    let mut rng = SeededRng::new(1);
+    check_initiate_restocking(&mut w, shop, &mut rng);
+    let mut most = 0;
+    for _ in 0..200 {
+        for node in w.restock.iter_mut() {
+            node.due = 0;
+        }
+        restock_items(&mut w, &mut rng);
+        most = PLATE
+            .iter()
+            .map(|&n| held(&w, shop, n))
+            .fold(most, u16::max);
+    }
+    assert_eq!(most, 1);
     lua::stop();
 }
 

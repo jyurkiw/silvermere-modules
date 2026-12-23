@@ -157,6 +157,10 @@ The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells
 
 **Silver** is 2 more damage a blow to anything the game counts as undead, before its armour takes its share.
 
+**The post's smithy** sells plain metal weapons, the rapier and saber among them (the tower's second floor holds 20 things and has no room
+for them), and at Silvermere's prices. Its armour is chainmail, light plate and plate, none of it in stock to start with: each piece has one
+chance in ten every four hours of being on its peg, one at most. The other shops of the post are dearer than the city's.
+
 **Bows:**
 
 | | Stock | Glowing (level 10) | Fey-oak (level 20) |
