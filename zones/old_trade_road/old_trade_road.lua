@@ -285,5 +285,6 @@ sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 goatpath.ready()
 army_camp.ready()
 sm.require('packs.old_trade_road.raid.raid')
+sm.require('packs.old_trade_road.wagon.wagon')
 
 return M

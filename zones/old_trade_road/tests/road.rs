@@ -287,6 +287,11 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("warmage_camp", WARMAGE_CAMP),
                 ("army_camp", include_str!("../army_camp.lua")),
                 ("supplies", include_str!("../supplies.lua")),
+                ("wagon/wagon", include_str!("../wagon/wagon.lua")),
+                (
+                    "wagon/wagon_monsters",
+                    include_str!("../wagon/wagon_monsters.lua"),
+                ),
                 (
                     "monsters/camp_people",
                     include_str!("../monsters/camp_people.lua"),

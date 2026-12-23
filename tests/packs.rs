@@ -92,6 +92,8 @@ mod old_trade_road_raid_spoils;
 mod old_trade_road_shrine;
 #[path = "../zones/old_trade_road/tests/supplies.rs"]
 mod old_trade_road_supplies;
+#[path = "../zones/old_trade_road/tests/wagon.rs"]
+mod old_trade_road_wagon;
 #[path = "../systems/pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../systems/pets/tests/core.rs"]

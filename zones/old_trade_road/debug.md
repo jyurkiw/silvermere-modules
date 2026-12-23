@@ -41,3 +41,14 @@ feed `raid`: every stage, and every band sent out, arrived or dead. What they me
 |---|---|
 | `#debug supplies` | how well the royal army's camp is supplied, 0 to 5, and how many soldiers that puts on the bridge |
 | `#debug supplies 5` | sets it. It still goes back a step towards 3 each day |
+
+## The supply wagon
+
+An event too, `supply_wagon`, with a feed of that name. A raid can go on beside it, and they fight if they meet.
+
+| Command | Does |
+|---|---|
+| `#debug spawn event supply_wagon` | they shout for it at both ends, and 2 minutes later it leaves the Western Gate |
+| `#debug spawn event supply_wagon road` | it leaves at once |
+| `#debug spawn event supply_wagon fast` | it walks a room every 3 seconds, not every 30 |
+| `#debug end event supply_wagon` | takes it away. Supplies stay as they were |
