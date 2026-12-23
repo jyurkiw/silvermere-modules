@@ -11,7 +11,7 @@ Last updated: 2026-12-22.
 | Pack | What | Design |
 |---|---|---|
 | `commons` | Shared Lua helpers: room graphs and their builders (paths, side rooms, lairs, spawn groups, doors, command exits, room commands), monster building, `mock_sm` | [README](systems/commons/README.md) |
-| `old_trade_road` | A new map west of Silvermere: the Western Gate, the road, the Western Bridge and its royal army squad, lairs, the orc hole, the hidden warmage camp, the giant cane toad, the farmstead's Old Bull and his feud with the goblins, the orc shrine and its war-shaman, and the corn maze, grown again every few server starts, with its Bull and the goblin war-shaman at its heart | [old_trade_road.md](zones/old_trade_road/design/old_trade_road.md), [warmage_camp.md](zones/old_trade_road/design/warmage_camp.md) |
+| `old_trade_road` | A new map west of Silvermere: the Western Gate, the road, the Western Bridge and its royal army squad, lairs, the orc hole, the hidden warmage camp, the giant cane toad, the farmstead's Old Bull and his feud with the goblins, the farmhouse, its barn and the pond's goblin bog warlock, the orc shrine and its war-shaman, and the corn maze, grown again every few server starts, with its Bull and the goblin war-shaman at its heart | [old_trade_road.md](zones/old_trade_road/design/old_trade_road.md), [warmage_camp.md](zones/old_trade_road/design/warmage_camp.md) |
 | `newhaven_arena` | Rooms that run on hooks | [newhaven_arena.md](zones/newhaven_arena/design/newhaven_arena.md) |
 | `pets` | What a pet does once it's yours | [pets.md](systems/pets/design/pets.md) |
 | `warlock_weapon_enchants` | Weapon enchant spells with scripted effects | [enchants.md](abilities/spells/warlock_weapon_enchants/design/enchants.md) |

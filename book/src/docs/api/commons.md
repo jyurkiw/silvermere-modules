@@ -148,8 +148,10 @@ A lair that's drawn anew each time: how many, and which. It fills all at once wh
 | `map`, `room` | The room (required). |
 | `monsters` | What to draw from (required), as in `spawns.room`. |
 | `count` | How many (required): a number, or a weight for each, as `{ [2] = 1, [3] = 2, [4] = 1 }`. |
+| `always` | Kinds it holds one each of, as part of `count`. |
 | `few` | Kinds that may be at most half of it, rounded up. |
 | `delay` | Minutes after the last death, 0 when left out. |
+| `chance` | The percent it draws at all when it's due, 100 when left out. When it doesn't, it stands empty for another `delay` minutes, which it then needs. |
 | `when` | A function, or nil: the den fills only while it returns `true`. |
 
 ```lua

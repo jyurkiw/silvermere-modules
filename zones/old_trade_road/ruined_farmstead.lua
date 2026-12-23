@@ -1,14 +1,41 @@
 -- The ruinied farmstead (design/ruined_farmstead.md): walk from room 19 of the road NE and follow the
 -- lane to the yard and the farmhouse.
 --
--- Returns add(road): adds the camp and the trail to the road's graph. old_trade_road.lua calls
--- it after the road, since the trail starts from trade_road_6.
+-- Here are the farmhouse and the path behind it. The bulls' pasture is bull_yard.lua, the barn farm/barn.lua
+-- and the pond farm/pond.lua (design/farm.md).
+--
+-- Returns add(road): adds the farm to the road's graph. old_trade_road.lua calls it after the road, since
+-- the lane starts from the road's fork.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local build_bull_yard = sm.require('packs.old_trade_road.bull_yard').build
+local build_barn = sm.require('packs.old_trade_road.farm.barn')
+local build_pond = sm.require('packs.old_trade_road.farm.pond').build
+sm.require('packs.old_trade_road.farm.bloods')
+
+local TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
+local HUNTSMAN = sm.require('packs.old_trade_road.monsters.goblin_huntsman')
+local RUSTLER = sm.require('packs.old_trade_road.monsters.goblin_rustler')
+local CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
+local RAVENS = sm.require('packs.old_trade_road.monsters.murder_of_ravens')
+local BLOOD = sm.require('packs.old_trade_road.monsters.animated_bloods').BLOOD
+-- stock ones: the graveyard's two, and the wild dog
+local SKELETON, ZOMBIE, DOG = 11, 12, 50
+
+-- The goblins have the run of the house: one a player turns up now and then, two at most, 3 minutes after the
+-- last was killed.
+local function goblins()
+    return rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = { { TRIBESMAN, weight = 4 },
+        { HUNTSMAN, weight = 2 }, RUSTLER }, min = 1, max = 2, chance = 25, regendelay = 3 }
+end
+
+-- One of the farm's dead in a grown-ups' bedroom, and what has come in to eat the rest.
+local function bedroom()
+    return rb.lair{ type = 'den', always = { ZOMBIE }, monsters = { DOG, CICADA }, count = 3, delay = 5 }
+end
 
 local function build_farm_house(road)
     -- Farmhouse Entrance
@@ -16,7 +43,7 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_entrance',
         name = 'Ruined Farmhouse, Entrance',
         desc = [[A heavy door hangs askew, revealing a hearth with cold embers. The scent of old bread lingers in the air. East leads to a dim kitchen; west opens to a silent hallway.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = goblins(),
         commands = nil,
     })
 
@@ -27,7 +54,7 @@ local function build_farm_house(road)
         desc = [[A massive stew pot sits cold on the hearth, its interior crusted with dried blood.
             Rotten grain lies in a sack, and splatters of red stain the walls. The air reeks of decay and iron.
             The front door, once sturdy oak, lies in ruins; broken down from the inside.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = goblins(),
         commands = nil,
     })
 
@@ -37,7 +64,8 @@ local function build_farm_house(road)
         name = 'Ruined Farmhouse, Larder',
         desc = [[Rusted canning jars line the walls, their contents spoiled or plundered. A meat hook dangles from the ceiling, the corpse of one of the farmers hangs there,
             half-consumed.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = rb.lair{ type = 'den', monsters = { { ZOMBIE, weight = 2 }, SKELETON },
+            count = { [1] = 1, [2] = 2 }, delay = 5 },
     })
 
     -- Farmhouse Sitting Room
@@ -47,7 +75,7 @@ local function build_farm_house(road)
         desc = [[A shattered fireplace dominates the room. Broken furniture lies in splinters, and dried blood crusted on the walls. A pair of deer antlers hang
         askew above the fireplace while the remains of a herding dog remain on a spit inside, burned to a crisp and half consumed. A door leading
         behing the farmhouse is in splinters, broken in from the outside.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = goblins(),
     })
 
     -- Farmhouse Hallway
@@ -60,7 +88,7 @@ local function build_farm_house(road)
             [4] = [[A door leading into the ceiling lies open, and a cool draft flows into
             the hall.]]
         },
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = goblins(),
         room_blueprints = {
             room_desc = [[The hallway lies in ruins: splintered floorboards, shattered lanterns, and dried blood crusted on the walls. Several doors lead to bedrooms.]],
             verb_list = { 'continues', 'continues' },
@@ -73,7 +101,7 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_master_bedroom',
         name = 'Ruined Farmhouse, Master Bedroom',
         desc = [[A master bed frame lies overturned, its curtains torn. A child's toy horse rests under a broken window.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = bedroom(),
         commands = nil,
     })
 
@@ -82,7 +110,7 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_older_boys_room',
         name = 'Ruined Farmhouse, Older Boys\' Room',
         desc = [[Bunk beds creak in the dim light. A rusted sword leans against the wall, its hilt cracked.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = bedroom(),
         commands = nil,
     })
 
@@ -91,7 +119,8 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_childrens_room',
         name = 'Ruined Farmhouse, Children\'s Room',
         desc = [[Three small beds sit in a row, their linens tattered. A chalk drawing of a horse adorns the wall.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = rb.lair{ type = 'den', monsters = { BLOOD },
+            count = { [1] = 1, [2] = 2, [3] = 3, [4] = 3 }, delay = 10 },
         commands = nil,
     })
 
@@ -100,7 +129,7 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_study',
         name = 'Ruined Farmhouse, Study',
         desc = [[A single chair sits by a desk cluttered with ledgers and maps. A child's math tablet rests on the edge, half-erased.]],
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = rb.lair{ type = 'den', monsters = { { SKELETON, weight = 2 }, ZOMBIE }, count = 2, delay = 5 },
         commands = nil,
     })
 
@@ -115,7 +144,8 @@ local function build_farm_house(road)
             ['5,0'] = [[A cracked window frames the withered corn field, the stalks bending in the
             wind.]]
         },
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 3, maxlevel = 5, maxmonsters = 2, regendelay = 3 },
+        spawn = rb.lair{ type = 'den', group = 'Wanderer', monsters = { { TRIBESMAN, weight = 3 },
+            { CICADA, weight = 3 }, { RAVENS, weight = 2 } }, count = { [1] = 2, [2] = 1 }, chance = 50, delay = 5 },
         room_blueprints = {
             room_desc = [[A cramped crawlspace filled with dust and rot. Rusted tools hang 
                 from the ceiling, and a broken ladder creaks underfoot. An od royal army
@@ -124,6 +154,12 @@ local function build_farm_house(road)
             room_exit_noun = 'attic'
         }
     })
+end
+
+-- Whatever has got hold of the path behind the house.
+local function pack_of()
+    return rb.lair{ type = 'den', group = 'Wanderer', monsters = { TRIBESMAN, DOG, CICADA },
+        count = { [2] = 2, [3] = 1 }, delay = 4 }
 end
 
 local function build_farm_yard(road)
@@ -138,14 +174,15 @@ local function build_farm_yard(road)
     })
 
     rb.path(road, {
-        path = { rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W }, -- 12 west steps
+        path = { rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W, rb.W }, -- 13 west steps
         origin = "olgam_farmstead_cornfield_entrance",
         to = "olgam_farmstead_barn_entrance",
         path_id_base = "olgam_farmstead_farm_path_%d",
         path_map_name = "Cornfield Path",
         path_addendum_list = {
             [4] = [[A gate stands closed in the fence. It is wedged shut with the brutalized corpse of a goblin.]],
-            [7] = [[A broken sword lies in the dirt next to a severed human hand.]]
+            [7] = [[A broken sword lies in the dirt next to a severed human hand.]],
+            [12] = [[The fence ends here. A muddy track follows its west side north, toward the croaking of toads.]]
         },
         path_room_list = {
             [6] = {
@@ -157,47 +194,23 @@ local function build_farm_yard(road)
             }
         },
         spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 6, maxmonsters = 2, regendelay = 3 },
+        path_spawn_list = { [2] = pack_of(), [7] = pack_of(), [10] = pack_of() },
         room_blueprints = {
             room_desc = [[A dilapidated fence stretches east to west, running along the northern side of the path behind the farmhouse.
                 A deep bellow echoes from the pasture to the north.]],
-            verb_list = { "continues" },
+            verb_list = { "continues", "continues" },
             room_exit_noun = 'path'
         },
     })
     rb.link(road, 'olgam_farmstead_farm_path_junction_1', rb.S, 'sitting_room')
-
-    rb.grid(road, {
-        width = 6, height = 3,
-        origin = 'olgam_farmstead_farm_path_11', direction = rb.W,
-        entry = { x = 5, y = 1 },
-        grid_id_base = 'olgam_farmstead_barn_%d_%d',
-        grid_map_name = 'Ruined Farmstead, Barn',
-        grid_addendum_list = {
-        },
-        grid_room_list = {
-            ['5,1'] = {
-                id = 'olgam_farmstead_barn_entrance',
-                name = 'The Ruined Barn Entrance',
-                desc = [[The barn's interior is dark and smells of a mix of maneuer, horses, and blood. This barn once housed stalls for eight horses, and now houses nothing 
-                    but rotting meat.]],
-                spawn = nil,
-            }
-        },
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 6, maxmonsters = 2, regendelay = 3 },
-        room_blueprints = {
-            room_desc = [[A cramped crawlspace filled with dust and rot. Rusted tools hang 
-                from the ceiling, and a broken ladder creaks underfoot. An od royal army
-                banner hangs on the wall proclaiming a glorious youth as faded as the banner.]],
-            verb_list = { 'continues', 'spreads out' },
-            room_exit_noun = 'attic'
-        }
-    })
 end
 
 return function(road)
     build_farm_house(road)
     build_farm_yard(road)
     build_bull_yard(road)  -- bull_yard.lua
+    build_barn(road)       -- farm/barn.lua
+    build_pond(road)       -- farm/pond.lua
     -- the corn maze is maze/maze.lua's, defined after the road
     rb.link(road, 'olgam_farmstead_cornfield_entrance', rb.E, 'olgam_cornfield_maze_0_0', { one_way = true })
 end

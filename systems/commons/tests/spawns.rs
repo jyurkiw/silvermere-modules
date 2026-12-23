@@ -368,6 +368,46 @@ fn a_den_stands_empty_while_its_condition_says_so() {
 }
 
 #[test]
+fn a_den_always_holds_one_of_each_it_should() {
+    let mut w = den(&format!(
+        "monsters = {{ {} }}, always = {{ {} }}, count = {{ [1] = 1, [3] = 1 }}",
+        RAT.0, KOBOLD.0
+    ));
+    druid(&mut w, "Ayla", 5);
+    for _ in 0..40 {
+        ticks(&mut w, 1);
+        let all = kinds(&w);
+        assert_eq!(all.iter().filter(|k| **k == KOBOLD).count(), 1, "{all:?}");
+        assert!(all.len() == 1 || all.len() == 3, "{all:?}");
+        kill_all(&mut w);
+    }
+    lua::stop();
+}
+
+#[test]
+fn a_den_with_a_chance_is_sometimes_empty_until_its_delay_is_over() {
+    let mut w = den(&format!(
+        "monsters = {{ {} }}, count = 1, delay = 5, chance = 40",
+        RAT.0
+    ));
+    druid(&mut w, "Ayla", 5);
+    let mut full = 0;
+    for _ in 0..300 {
+        ticks(&mut w, 1);
+        let n = wild(&w).len();
+        ticks(&mut w, 5);
+        assert_eq!(wild(&w).len(), n, "it doesn't try again at once");
+        full += n;
+        if n > 0 {
+            kill_all(&mut w);
+        }
+        w.wall += 300;
+    }
+    assert!((90..=150).contains(&full), "{full} of 300");
+    lua::stop();
+}
+
+#[test]
 fn a_dens_fields_are_checked() {
     for (fields, why) in [
         ("count = 2", "monsters is a list"),
@@ -382,6 +422,18 @@ fn a_dens_fields_are_checked() {
         (
             "monsters = { 1 }, count = 2, when = true",
             "when is a function",
+        ),
+        (
+            "monsters = { 1 }, count = 2, delay = 5, chance = 0",
+            "chance is a whole number from 1 to 100",
+        ),
+        (
+            "monsters = { 1 }, count = { [1] = 1, [2] = 1 }, always = { 1, 2 }",
+            "always names more monsters than the smallest count",
+        ),
+        (
+            "monsters = { 1 }, count = 2, chance = 50",
+            "chance needs a delay",
         ),
     ] {
         let err = refused(&format!("spawns.den{{ map = 1, room = {ROOM}, {fields} }}"));

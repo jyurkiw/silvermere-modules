@@ -89,7 +89,7 @@ Monster spell. Use it for every spell only monsters should use.
 sm.define.spell {
     id = 'toad_venom', like = 1, name = 'toad venom', short = 'tvnm',
     magic = 'Mon-0', element = 'poison',
-    duration = M.ROUNDS, minval = 0, maxval = 0, mana = 0,
+    duration = M.ROUNDS * 2 + 4, minval = 0, maxval = 0, mana = 0,
     abilities = { { name = 'Poison', value = 0 } },
 }
 M.VENOM = sm.id.spell('toad_venom')
@@ -102,7 +102,8 @@ M.VENOM = sm.id.spell('toad_venom')
 - **`element = 'poison'`:** the element decides what resists it. A Poison spell that lasts is
   one every cure poison spell ends: a priest's or a druid's cure poison ends the venom with no
   code of ours.
-- **`duration`** is in combat rounds: `M.ROUNDS` is 7, 35 seconds.
+- **`duration`** counts down every 3 seconds, not every combat round (5 seconds). `M.ROUNDS` is 6
+  rounds, 30 seconds, and the spell is given longer than that: section 5 ends it on time.
 - **`M.VENOM = sm.id.spell('toad_venom')`** keeps its number for the hooks below.
 
 <details><summary>Why one <code>Poison</code> ability at <code>value = 0</code>, with <code>minval = maxval = 0</code>?</summary>
@@ -187,20 +188,39 @@ player it's cast at (nil for a spell on itself or the room), the spell number, a
 ## 5. The poison's rounds: `round_tick`, `p:damage`, `p:end_spell`
 
 ```lua
+-- by player id: the rounds it has left
+local left = {}
+
+sm.on('monster_cast_done', function(_, p, spell, r)
+    if spell == M.VENOM and p and r.outcome == 'applied' then left[p.id] = M.ROUNDS end
+end)
+
+-- each round: the venom's damage, then its end, or the roll to shake it off
 sm.on('round_tick', function()
+    local still = {}
     for _, p in ipairs(sm.players()) do
         if p:has_spell(M.VENOM) then
+            -- nothing noted: they've had it since before a restart
+            local rounds = (left[p.id] or M.ROUNDS) - 1
             local amount = math.random(100) <= M.TWO_PCT and 2 or 1
             local dealt, died = p:damage { amount = amount, element = 'poison' }
             if dealt > 0 and not died then
                 p:tell(('The toad venom burns in your veins for %d damage!'):format(dealt), 'red')
             end
-            if not died and math.random(1000) <= M.SHAKE_PERMILLE then
+            if died then
+                -- the spell went with them
+            elseif rounds == 0 then
+                p:end_spell(M.VENOM)
+                p:tell('The toad venom wears off.', 'green')
+            elseif math.random(1000) <= M.SHAKE_PERMILLE then
                 p:end_spell(M.VENOM)
                 p:tell('You shake off the toad venom.', 'green')
+            else
+                still[p.id] = rounds
             end
         end
     end
+    left = still
 end)
 ```
 
@@ -214,15 +234,17 @@ script walks `sm.players()` for what it tracks. For each player with the venom:
   stock poison does. It returns the damage dealt and whether they died.
 - **Shaking it off:** after the damage, a roll of `M.SHAKE_PERMILLE` (75) in 1000, 7.5%, ends
   the venom early. `p:end_spell(n)` ends a spell as its last round would.
-- **Otherwise** it runs out after its 7 rounds on its own.
+- **Its end:** `left` counts the rounds, from `monster_cast_done`, and the script ends it after its
+  6th round's damage. The game counts a spell's `duration` down every 3 seconds, not every round, so
+  a `duration` of 6 would be over in 18 seconds. The spell is given longer than it needs.
 
-<details><summary>Where 7 on average comes from</summary>
+<details><summary>Where 6 on average comes from</summary>
 
-Each round does 1.25 on average (1, and 2 a quarter of the time). The venom lasts its 7
-rounds unless a 7.5% roll ends it sooner, so it lasts 5.6 rounds on average: 1.25 × 5.6 = 7.
-At most it does 14 (2 every round, never shaken off). The design's table
+Each round does 1.25 on average (1, and 2 a quarter of the time). The venom lasts its 6
+rounds unless a 7.5% roll ends it sooner, so it lasts 5 rounds on average: 1.25 × 5 = 6.
+At most it does 12 (2 every round, never shaken off). The design's table
 ([ruined_farmstead.md](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/ruined_farmstead.md))
-gives other pairs with the same average; the four numbers are constants at the top of
+worked them out for 7 rounds; the four numbers are constants at the top of
 `toad_venom.lua`.
 
 </details>

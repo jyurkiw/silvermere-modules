@@ -1,5 +1,6 @@
 //! The ruined farmstead (old_trade_road/ruined_farmstead.lua): the lane from the road's fork,
-//! the farmhouse, the path behind it, the barn, the bull's pasture and the corn maze.
+//! the farmhouse, the path behind it, the bulls' pasture and the corn maze. The barn, the pond and what
+//! lives on the farm are farm.rs.
 
 use crate::casting::lines;
 use crate::old_trade_road::{
@@ -291,6 +292,15 @@ fn the_farmhouse_rooms_join_up() {
     let entrance = farm("farmstead_farmhouse_entrance");
     let kitchen = farm("farmstead_farmhouse_kitchen");
     let hall = |n: u32| farm(&format!("farmstead_farmhouse_hallway_{n}"));
+    // what's in them is farm.rs's: no stock band anywhere in the house, the most each holds, and the
+    // minutes the goblins wait
+    let holds = |name: &str| match name.rsplit(", ").next().unwrap() {
+        "Master Bedroom" | "Older Boys' Room" => (0, 0, 0, 3, 0),
+        "Children's Room" => (0, 0, 0, 4, 0),
+        "Study" | "Larder" => (0, 0, 0, 2, 0),
+        "Attic" => (1, 0, 0, 2, 0),
+        _ => (1, 0, 0, 2, 3),
+    };
     for (from, dir, to, name) in [
         (entrance, EAST, kitchen, "Ruined Farmhouse, Kitchen"),
         (kitchen, NORTH, named("larder"), "Ruined Farmhouse, Larder"),
@@ -338,7 +348,7 @@ fn the_farmhouse_rooms_join_up() {
         assert_eq!(leads(&w, from, dir), Some(to), "to {name}");
         let room = w.room(to).unwrap();
         assert_eq!(room.name, name);
-        assert_eq!(band(room), (1, 3, 5, 2, 3), "{name}");
+        assert_eq!(band(room), holds(name), "{name}");
     }
     // the hallway ends at the attic's trapdoor
     assert_eq!(leads(&w, hall(4), WEST), None);
@@ -368,7 +378,7 @@ fn the_attic_is_six_rooms_by_two_over_the_hallways_end() {
 
 // ---- behind the farmhouse ----
 
-// From the cornfield west to the barn, eleven rooms, passing the farmhouse's back door and
+// From the cornfield west to the barn, twelve rooms, passing the farmhouse's back door and
 // the gate to the pasture.
 #[test]
 fn the_back_path_joins_the_cornfield_the_house_the_pasture_and_the_barn() {
@@ -377,11 +387,11 @@ fn the_back_path_joins_the_cornfield_the_house_the_pasture_and_the_barn() {
     let junction = farm("farmstead_farm_path_junction_1");
     let barn = farm("farmstead_barn_entrance");
     let mut here = corn;
-    for n in 1..=12 {
+    for n in 1..=13 {
         here = leads(&w, here, WEST).unwrap_or_else(|| panic!("no way on at {n}"));
         let expected = match n {
             6 => junction,
-            12 => barn,
+            13 => barn,
             _ => farm(&format!("farmstead_farm_path_{n}")),
         };
         assert_eq!(here, expected, "room {n}");
@@ -400,25 +410,6 @@ fn the_back_path_joins_the_cornfield_the_house_the_pasture_and_the_barn() {
     for key in [junction, barn] {
         assert_eq!(band(w.room(key).unwrap()), (0, 0, 0, 0, 0), "{key:?}");
     }
-    lua::stop();
-}
-
-#[test]
-fn the_barn_is_six_rooms_by_three_with_its_entrance_on_the_east() {
-    let w = world();
-    let path = farm("farmstead_farm_path_11");
-    check_grid(
-        &w,
-        "farmstead_barn",
-        (6, 3),
-        &[((5, 1), "farmstead_barn_entrance")],
-        &[((5, 1), EAST, path)],
-    );
-    let entrance = w.room(farm("farmstead_barn_entrance")).unwrap();
-    assert_eq!(entrance.name, "The Ruined Barn Entrance");
-    let inside = w.room(farm("farmstead_barn_0_0")).unwrap();
-    assert_eq!(inside.name, "Ruined Farmstead, Barn");
-    assert_eq!(band(inside), (1, 4, 6, 2, 3));
     lua::stop();
 }
 

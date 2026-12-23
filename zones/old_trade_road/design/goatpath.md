@@ -136,7 +136,7 @@ Set against what's under the black house, in the same two grades: **the lesser**
 
 - **5% of its attacks** are the spit: *"The orc priest spits a strange larva at you! It burrows under your skin!"* It has to hit.
 - **It's a poison.** It lasts 12 rounds (1 minute), and every 2 to 4 rounds it does 5 to 7: *"Something squirms under your skin for 6
-  damage!"* That's 22 in all on average, and 15 to 41.
+  damage!"* The last bite is in the last round. That's 25 in all on average, and 15 to 42.
 - **Any cure poison ends it,** and those immune to poison never get it. A second larva starts the minute again. They don't add up.
 - **It otherwise falls quickly,** as the dark priests do.
 

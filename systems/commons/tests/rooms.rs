@@ -618,12 +618,20 @@ fn a_rooms_commands_are_checked() {
             "commands.peer.ways.crack.arrive is the room reached's line: give `to`",
         ),
         (
+            "commands = { peer = { ways = { crack = { you = 'x', damage = { 1, 2 } } } } }",
+            "commands.peer.ways.crack: land and damage come with `to`",
+        ),
+        (
+            "commands = { jump = { ways = { east = { to = { map = 1, room = 1 }, you = 'x', damage = { 3, 2 } } } } }",
+            "commands.jump.ways.east.damage is { least, most }, whole numbers from 1",
+        ),
+        (
             "commands = { peer = { ways = { crack = { you = {} } } } }",
             "commands.peer.ways.crack.you is the player's line, or a list of lines",
         ),
         (
             "commands = { jump = { ways = { east = { to = { map = 1, room = 1 }, you = 'x', smell = 'y' } } } }",
-            "commands.jump.ways.east.smell is not a field of a way (to, you, room, arrive)",
+            "commands.jump.ways.east.smell is not a field of a way (to, you, room, arrive, land, damage)",
         ),
     ] {
         let commands = commands.replace("WAYS", ok);
@@ -1676,6 +1684,175 @@ fn a_grid_on_its_own_has_no_way_in() {
     assert!(open_exits(&w, "LANE").is_empty(), "the lane leads nowhere");
     assert_eq!(open_exits(&w, "F10"), [NORTH, EAST, WEST]);
     lua::stop();
+}
+
+// A pond of eight sides north of a lane, with two holes in it, the second cell of its middle row
+// walled off to the east. A stable of 3 by 1, walled between every stall.
+//
+//   y 4         o  o
+//   y 3   o  o  o  o  o
+//   y 2   o  o| o  .  o
+//   y 1   o  o  .  o  o
+//   y 0      o  o  o
+const POND: &str = r#"
+    local rooms = sm.require('packs.commons.commons').rooms
+    local MAP = sm.id.map('farm')
+    local blueprint = { room_desc = 'Green water.', room_exit_noun = 'water' }
+    local g = rooms.graph()
+    rooms.room(g, { id = 'lane', name = 'A Lane', desc = 'A lane.' })
+    IDS = rooms.polygon(g, {
+      vertices = { { 1, 0 }, { 3, 0 }, { 4, 1 }, { 4, 3 }, { 3, 4 }, { 2, 4 }, { 0, 3 }, { 0, 1 } },
+      holes = { '3,2', '2,1' },
+      origin = 'lane', direction = rooms.N, entry = { x = 2, y = 0 },
+      grid_id_base = 'pond_%d_%d', grid_map_name = 'A Pond', room_blueprints = blueprint,
+      grid_addendum_list = { ['0,1'] = 'A frog croaks.' },
+      grid_wall_list = { ['1,2'] = { rooms.E } },
+      grid_room_list = { ['2,3'] = { id = 'island', name = 'An Island', desc = 'Mud.' } },
+    })
+    rooms.grid(g, { width = 3, height = 1, grid_id_base = 'stall_%d_%d', grid_map_name = 'A Stall',
+      room_blueprints = blueprint,
+      grid_wall_list = { ['0,0'] = { rooms.W, rooms.E }, ['2,0'] = { rooms.W } } })
+    rooms.define(g, { pack = 'user', map = MAP })
+    LANE, ISLAND = sm.id.room('lane', MAP), sm.id.room('island', MAP)
+    MAP_N = MAP
+    local function cell(k) return sm.id.room(IDS[k], MAP) end
+    P01, P12, P20, P22, P24, P42 = cell('0,1'), cell('1,2'), cell('2,0'), cell('2,2'), cell('2,4'), cell('4,2')
+    S0, S1, S2 = sm.id.room('stall_0_0', MAP), sm.id.room('stall_1_0', MAP), sm.id.room('stall_2_0', MAP)
+"#;
+
+#[test]
+fn a_polygon_is_the_cells_inside_its_sides_but_its_holes() {
+    let w = try_world(POND).expect("the pond is defined");
+    let ids: std::collections::HashMap<String, String> =
+        lua::host().unwrap().global("IDS").unwrap();
+    let rows: Vec<String> = (0..5)
+        .map(|y| {
+            (0..5)
+                .map(|x| match ids.contains_key(&format!("{x},{y}")) {
+                    true => 'o',
+                    false => '.',
+                })
+                .collect()
+        })
+        .collect();
+    assert_eq!(rows, [".ooo.", "oo.oo", "ooo.o", "ooooo", "..oo."]);
+    assert_eq!(ids["0,1"], "pond_0_1", "named by its cell");
+    assert_eq!(ids["2,3"], "island");
+    assert_eq!(room(&w, "P01").name, "A Pond");
+    assert!(desc(&w, "P01").contains("A frog croaks."));
+    // the lane, neighbours, holes and the outside
+    assert_eq!(exit(&w, "LANE", NORTH), id("P20"));
+    assert_eq!(open_exits(&w, "P20"), [SOUTH, EAST, WEST], "2,1 is a hole");
+    assert_eq!(exit(&w, "P20", SOUTH), id("LANE"));
+    assert_eq!(open_exits(&w, "P42"), [NORTH, SOUTH], "3,2 is a hole");
+    assert_eq!(exit(&w, "ISLAND", NORTH), id("P24"));
+    lua::stop();
+}
+
+#[test]
+fn a_wall_shuts_both_sides() {
+    let w = try_world(POND).expect("the pond is defined");
+    assert_eq!(open_exits(&w, "P12"), [NORTH, SOUTH, WEST]);
+    assert_eq!(open_exits(&w, "P22"), [NORTH], "named from the other side");
+    for stall in ["S0", "S1", "S2"] {
+        assert!(open_exits(&w, stall).is_empty(), "{stall}");
+    }
+    lua::stop();
+}
+
+#[test]
+fn a_polygons_shape_and_cells_are_checked() {
+    let shape = "vertices = { { 1, 0 }, { 3, 0 }, { 4, 1 }, { 4, 3 }, { 3, 4 }, { 2, 4 }, { 0, 3 }, { 0, 1 } },";
+    for (from, to, says) in [
+        (shape, "", "vertices is a list of 3 corners or more"),
+        (
+            shape,
+            "vertices = { { 1, 0 }, { 3, 0 } },",
+            "vertices is a list of 3 corners or more",
+        ),
+        (
+            shape,
+            "vertices = { { 1, 0 }, { 3, -1 }, { 4, 4 } },",
+            "vertices[2] is a corner, { x, y }, each 0 or more",
+        ),
+        (
+            shape,
+            "vertices = { { 0, 0 }, { 4, 4 }, { 4, 0 }, { 0, 4 } },",
+            "the side from corner 1 crosses the side from corner 3",
+        ),
+        (
+            shape,
+            "vertices = { { 0, 0 }, { 0, 0 }, { 4, 0 }, { 0, 4 } },",
+            "corners 1 and 2 are the same",
+        ),
+        (
+            shape,
+            "vertices = { { 0.2, 0.2 }, { 0.8, 0.2 }, { 0.5, 0.8 } },",
+            "outside the polygon already",
+        ),
+        (
+            "holes = { '3,2', '2,1' },",
+            "holes = { '0,0' },",
+            "holes[1]: 0,0 is outside the polygon already",
+        ),
+        (
+            "holes = { '3,2', '2,1' },",
+            "holes = { { 3, 2 } },",
+            "holes[1]: a cell is written 'x,y'",
+        ),
+        (
+            "holes = { '3,2', '2,1' },",
+            "holes = { '0,2', '1,1', '1,0' },",
+            "cell 0,1 is cut off from cell 2,0",
+        ),
+        (
+            "entry = { x = 2, y = 0 },",
+            "entry = { x = 2, y = 1 },",
+            "entry: the polygon has no cell 2,1",
+        ),
+        (
+            "entry = { x = 2, y = 0 },",
+            "entry = { x = 1, y = 1 },",
+            "entry 1,1: going north into the polygon, the entry has no room south of it, and 1,0 is one",
+        ),
+        (
+            "grid_addendum_list = { ['0,1'] =",
+            "grid_addendum_list = { ['3,2'] =",
+            "grid_addendum_list[3,2]: the polygon has no cell 3,2",
+        ),
+        (
+            "grid_wall_list = { ['1,2'] = { rooms.E } },",
+            "grid_wall_list = { ['1,2'] = { rooms.NE } },",
+            "grid_wall_list['1,2']: a side is north, south, east or west: not northeast",
+        ),
+        (
+            "grid_wall_list = { ['1,2'] = { rooms.E } },",
+            "grid_wall_list = { ['1,2'] = rooms.E },",
+            "grid_wall_list['1,2'] is a list of the cell's walled sides",
+        ),
+        (
+            "holes = { '3,2', '2,1' },",
+            "width = 3,",
+            "width is not a field of a polygon",
+        ),
+    ] {
+        let script = POND.replacen(from, to, 1);
+        assert_ne!(script, POND, "{from} is in the fixture");
+        let err = refused(&script);
+        assert!(err.contains(says), "{to}: {err}");
+        assert!(err.contains("user.lua"), "at the caller: {err}");
+    }
+    // an entry facing a hole, and corners the other way round, are fine
+    for (from, to) in [
+        ("entry = { x = 2, y = 0 },", "entry = { x = 2, y = 2 },"),
+        (
+            shape,
+            "vertices = { { 0, 1 }, { 0, 3 }, { 2, 4 }, { 3, 4 }, { 4, 3 }, { 4, 1 }, { 3, 0 }, { 1, 0 } },",
+        ),
+    ] {
+        try_world(&POND.replacen(from, to, 1)).unwrap_or_else(|e| panic!("{to}: {e}"));
+        lua::stop();
+    }
 }
 
 // A blueprint that gives `room_exit_noun` in place of `room_exit_desc`, `verb_list` and the

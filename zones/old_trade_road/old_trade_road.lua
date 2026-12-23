@@ -282,6 +282,7 @@ sm.require('packs.old_trade_road.maze.maze').define()
 
 -- the rooms have their numbers now
 sm.require('packs.old_trade_road.bull_yard').ready()
+sm.require('packs.old_trade_road.farm.pond').ready()
 sm.require('packs.old_trade_road.supplies').ready()
 sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 goatpath.ready()

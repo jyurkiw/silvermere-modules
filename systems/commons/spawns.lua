@@ -15,8 +15,11 @@
 --   spawns.den{ map = M.MAP, room = M.CAVE,          -- a lair of its own, drawn anew each time
 --     monsters = { ORC, { PRIEST, weight = 2 } },
 --     count = { [2] = 1, [3] = 2, [4] = 1 },         -- how many: 2, 3 or 4, by weight
+--     always = { CHIEF },                            -- one each of these, counted in `count`
 --     few = { PRIEST },                              -- at most half of it, rounded up, of these
 --     delay = 5,                                     -- minutes after the last of them dies
+--     chance = 40,                                   -- optional: percent it draws at all when it's
+--                                                    -- due. If not, it stands empty `delay` minutes
 --     when = function() return not RAID end }        -- optional: it fills only while this is true
 --
 --   spawns.pick(list)   -- one monster number from a list like `monsters`, by weight
@@ -209,6 +212,12 @@ function M.check_den(t)
   for n in pairs(count) do
     if not whole(n, 1) or n > 15 then return nil, 'count is for 1 to 15 monsters' end
   end
+  local always = t.always or {}
+  if type(always) ~= 'table' then return nil, 'always is a list of monster numbers' end
+  for i, n in ipairs(always) do
+    if not whole(n, 1) then return nil, ('always[%d]: a monster number'):format(i) end
+  end
+  if #always > counts[1][1] then return nil, 'always names more monsters than the smallest count' end
   local few = {}
   for i, n in ipairs(t.few or {}) do
     if not whole(n, 1) then return nil, ('few[%d]: a monster number'):format(i) end
@@ -219,15 +228,24 @@ function M.check_den(t)
   if not plenty then return nil, 'monsters needs one that isn\'t in few' end
   local delay = t.delay or 0
   if not whole(delay, 0) then return nil, 'delay is a whole number of minutes' end
+  local chance = t.chance or 100
+  if not whole(chance, 1) or chance > 100 then return nil, 'chance is a whole number from 1 to 100' end
+  if chance < 100 and delay == 0 then
+    return nil, 'chance needs a delay: how long the den stands empty when it draws nothing'
+  end
   if t.when ~= nil and type(t.when) ~= 'function' then return nil, 'when is a function' end
   return { monsters = monsters, total = total, counts = counts, weights = weights, most = most,
-           few = few, delay = delay, when = t.when }
+           always = always, few = few, delay = delay, chance = chance, when = t.when }
 end
 
 -- a den's monsters, as many as it draws
 local function draw(spec)
   local n = roll(spec.counts, spec.weights)
   local out, left = {}, (n + 1) // 2
+  for i, kind in ipairs(spec.always) do
+    out[i] = kind
+    if spec.few[kind] then left = left - 1 end
+  end
   while #out < n do
     local kind = roll(spec.monsters, spec.total)
     if not spec.few[kind] or left > 0 then
@@ -240,13 +258,13 @@ end
 
 -- Registers a den (see the top of the file).
 function M.den(t)
-  local den_usage = 'commons.spawns.den{ map, room, monsters, count, few, delay, when }: '
+  local den_usage = 'commons.spawns.den{ map, room, monsters, count, always, few, delay, chance, when }: '
   if type(t) ~= 'table' or not whole(t.map, 1) or not whole(t.room, 1) then
     error(den_usage .. 'map and room are numbers', 2)
   end
   local spec, why = M.check_den(t)
   if not spec then error(den_usage .. why, 2) end
-  declare(t.map, t.room, spec.most, spec.monsters)
+  declare(t.map, t.room, spec.most, spec.monsters, spec.always)
   -- those it made that are alive, by id, and when it may draw again
   local mine, ready = {}, 0
 
@@ -257,6 +275,10 @@ function M.den(t)
       if not m or m.number ~= kind then mine[id] = nil end
     end
     if next(mine) or sm.now() < ready or (spec.when and not spec.when()) then return end
+    if spec.chance < 100 and math.random(100) > spec.chance then
+      ready = sm.now() + spec.delay * 60
+      return
+    end
     for _, kind in ipairs(draw(spec)) do
       local m = sm.room.spawn(t.map, t.room, { monster = kind, no_delay = true, crowd = true })
       if m then mine[m.id] = kind end
