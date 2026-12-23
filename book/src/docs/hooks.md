@@ -47,7 +47,7 @@ A dash under "Return" means the game ignores what your function returns. "Change
 | `round_order` | player in auto-combat, before each round | a number above 0 gives them their round before the monsters and everyone else, highest first | Action | kensei |
 | `keeps_combat` | player, spell number | `true` keeps auto-combat on through a typed cast of that spell, which otherwise stops it | Action | kensei, sohei |
 | `monster_choice` | monster, player | a number added to the monster's odds of attacking that player | Blow | armsman, invisibility |
-| `monster_loot` | monster, killer or nil, pet or nil | — (add drops with `m:drop` or `sm.loot.drop`) | Event | pets |
+| `monster_loot` | monster, killer or nil, pet or nil | — (add drops with `m:drop`, items or coins, or `sm.loot.drop`) | Event | pets |
 
 - **`fighter`'s `a` and `d`:** `av`, `dv`, `defalign`, `dr`, `energy`, `mindmg`, `maxdmg`, `dodge`, `crit`, `defmod`, `hit_pct` and `fast_bonus`.
 - **`blow`'s `b`:** `outcome` (`"hit"`, `"miss"`, `"dodged"`, `"nodamage"`), `damage` and `critical`. A hit brought to 0 becomes one the armour stopped.
