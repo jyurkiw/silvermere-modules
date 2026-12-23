@@ -82,6 +82,19 @@ sm.define.shop{ change = 9, items = { sm.id.item('throwing_axe') }, remove = { 7
 
 `items` go into its free slots. `remove` takes items out first, and one the shop doesn't sell is an error.
 
+An item given by its number has a shelf for one copy, filled again at a start and in the daily cleanup. Give a table for a real shelf:
+
+```lua
+sm.define.shop{ id = 'camp_store', name = 'Camp Store', like = 3,
+  items = { { item = 175, stock = 60, restock = 120, by = 10, chance = 50 } } }
+```
+
+- **`like = 3`** starts from stock shop 3: how it deals and what it adds to a price, not its goods.
+- **`stock = 60`** is the most the shelf holds.
+- **`restock = 120, by = 10, chance = 50`**: every 120 minutes there's a 50% chance of 10 more.
+
+What a shop sells to whom, or when, is for the [`can_buy` hook](../hooks.md).
+
 ### `sm.define.class{ ... }`
 
 A character class: `name`, `hp` (`'6-10'` a level), `exp` (percent), `magic` (`'Mage-1'`), `fighting`, `weapons`, `armour`, `abilities` and `titles`. [A class: the War Mage](../../tutorials/war-mage.md).

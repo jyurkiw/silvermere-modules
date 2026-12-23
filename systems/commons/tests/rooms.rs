@@ -445,6 +445,31 @@ fn a_spawn_group_is_checked() {
     }
 }
 
+// An arena-spawn lair is filled by script, in a room of any type: a shop with its keeper. A stock lair is a type.
+#[test]
+fn only_an_arena_spawn_lair_goes_beside_a_room_type() {
+    let shed = |spawn: &str| {
+        ROAD.replace(
+            "exits = { south = 'track_2' }, maxlevel = 0 })",
+            &format!(
+                "exits = {{ south = 'track_2' }}, room_type = 'Shop',\n      spawn = rooms.lair{{ {spawn} }} }})"
+            ),
+        )
+    };
+    let err = refused(&shed(
+        "group = 1, minlevel = 1, maxlevel = 2, maxmonsters = 2",
+    ));
+    assert!(
+        err.contains("room shed: give spawn or room_type, not both"),
+        "{err}"
+    );
+    let w = try_world(&shed("type = 'arena-spawn', monsters = { 1 }, max = 1"))
+        .expect("the shed is a shop");
+    let shed = w.rooms.values().find(|r| r.name == "A Shed").unwrap();
+    assert_eq!(shed.room_type, RoomType::Shop);
+    silvermere_engine::lua::stop();
+}
+
 #[test]
 fn spawn_and_the_fields_it_sets_are_refused_together() {
     let err = refused(&ROAD.replace(
