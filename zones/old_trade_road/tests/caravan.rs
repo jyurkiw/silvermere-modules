@@ -1,7 +1,7 @@
 //! The trade caravan (caravan/), from the wagon yard at Fourways to the park round the Fountain: who goes with it,
 //! what comes out at it, what's left of it when it's killed, and how often it gets there by itself.
 
-use crate::old_trade_road::{EAST, GOOD_SHELF, NORTH, SOUTH, WEST, exit, kill, named};
+use crate::old_trade_road::{EAST, NORTH, SOUTH, WEST, exit, kill, named, shelves};
 use crate::old_trade_road_bull_yard::{monsters, name_of, player, put};
 use crate::old_trade_road_goatpath::medium_tick;
 use crate::old_trade_road_raid::{ask, fire, half_minutes, run};
@@ -22,12 +22,12 @@ const WAY: [u32; 28] = [
 ];
 /// The park: the Fountain's other three sides, and the rooms in its corners.
 const FOUNTAIN: u32 = 140;
-const PARK: [u32; 4] = [131, 136, 120, 133];
+pub const PARK: [u32; 4] = [131, 136, 120, 133];
 const SIDES: [u32; 3] = [139, 134, 135];
 
-const EVENT: &str = "EVENTS.running('trade_caravan')";
+pub const EVENT: &str = "EVENTS.running('trade_caravan')";
 
-fn city(n: u32) -> RoomKey {
+pub fn city(n: u32) -> RoomKey {
     RoomKey::new(1, n)
 }
 
@@ -66,7 +66,7 @@ fn world() -> World {
 }
 
 /// A caravan of `n` loading in the yard, with Ayla at `at`.
-fn caravan(n: usize, at: RoomKey) -> (World, SessionId) {
+pub fn caravan(n: usize, at: RoomKey) -> (World, SessionId) {
     let mut w = world();
     let id = player(&mut w, "Ayla", at);
     half_minutes(&mut w, 1);
@@ -90,11 +90,11 @@ fn going(w: &mut World) -> bool {
     ask(w, &format!("{EVENT} ~= nil"))
 }
 
-fn stage(w: &mut World) -> String {
+pub fn stage(w: &mut World) -> String {
     ask(w, &format!("{EVENT} and {EVENT}.stage or 'over'"))
 }
 
-fn no_ambushes(w: &mut World) {
+pub fn no_ambushes(w: &mut World) {
     run(w, &format!("{EVENT}.data.places = {{}}"));
 }
 
@@ -103,12 +103,12 @@ fn yard() -> RoomKey {
 }
 
 /// Those in a room whose names end so.
-fn at(w: &World, room: RoomKey, who: &str) -> Vec<ActiveMonsterId> {
+pub fn at(w: &World, room: RoomKey, who: &str) -> Vec<ActiveMonsterId> {
     let here = monsters(w, room).into_iter();
     here.filter(|&m| name_of(w, m).ends_with(who)).collect()
 }
 
-fn all(w: &World, who: &str) -> Vec<(ActiveMonsterId, RoomKey)> {
+pub fn all(w: &World, who: &str) -> Vec<(ActiveMonsterId, RoomKey)> {
     let rooms: Vec<RoomKey> = w.rooms.keys().copied().collect();
     let mut out = Vec::new();
     for r in rooms {
@@ -154,14 +154,14 @@ fn it_goes_to_the_park() {
 }
 
 /// Out of the yard, with nothing coming out at it.
-fn on_the_road(w: &mut World, n: usize) {
+pub fn on_the_road(w: &mut World, n: usize) {
     run(w, &format!("{EVENT}:go('road')"));
     no_ambushes(w);
     half_minutes(w, n);
 }
 
 /// What's on a room's floor.
-fn floor(w: &World, room: RoomKey) -> Vec<i32> {
+pub fn floor(w: &World, room: RoomKey) -> Vec<i32> {
     let there = w.room_state[&room].items.iter().map(|i| i.item.0);
     there.filter(|&n| n != 0).collect()
 }
@@ -186,7 +186,7 @@ fn spawn(w: &mut World, room: RoomKey, name: &str) -> ActiveMonsterId {
     now.find(|m| !before.contains(m)).unwrap()
 }
 
-fn dies(w: &mut World, m: ActiveMonsterId) {
+pub fn dies(w: &mut World, m: ActiveMonsterId) {
     run(w, &format!("sm.monster({}):damage(30000)", m.0));
 }
 
@@ -196,7 +196,7 @@ fn rounds(w: &mut World, n: usize) {
     }
 }
 
-fn restart(w: &mut World) {
+pub fn restart(w: &mut World) {
     lua::stop();
     lua::start(w).expect("it loads again");
 }
@@ -420,7 +420,11 @@ fn there() -> (World, SessionId, ActiveMonsterId, RoomKey) {
 fn spilled(w: &mut World, room: RoomKey) {
     let there = floor(w, room);
     assert!((1..=3).contains(&there.len()), "{there:?}");
-    assert!(there.iter().all(|n| GOOD_SHELF.contains(n)), "{there:?}");
+    let [good, ..] = shelves();
+    assert!(
+        there.iter().all(|n| good.iter().any(|g| g.0 == *n)),
+        "{there:?}"
+    );
     let said: String = ask(w, "table.concat(SPILLED, ' ')");
     assert_eq!(said, format!("18/{} {}", room.room.0, there.len()));
     assert_eq!(burning(w, room), 1);

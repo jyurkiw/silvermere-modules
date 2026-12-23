@@ -65,6 +65,10 @@ event's own lines, it writes:
 | `wagon burns at 18/1174, 2 things spilled` | a wagon was killed there, by anybody or anything. It burns for 30 minutes |
 | `2 of 3 wagons are in the park, with 3 merchants` | everybody who's coming is there: wagons, and merchants who still have one |
 
+| `wagon 2 has on board: 1169 752 47 1861 205` | what it left the yard with, as item numbers |
+| `wagon 3 has a prize: Nightfall` | a whole caravan of four got there, and this time there's a prize. Players aren't told |
+| `Ayla buys moonblade for 28 platinum` | something was sold in the park |
+
 Its bands are `wagon`, one for each wagon with its people, and `pack`. `band wagon is joined by 2 of 2` is a wagon's guards, who
 meet it in the street, and `band wagon has arrived` comes twice for each: at the Fountain, and in its own room of the park.
 
