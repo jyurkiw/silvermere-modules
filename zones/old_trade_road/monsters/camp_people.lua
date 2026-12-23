@@ -233,13 +233,14 @@ M.CAPTAIN = person {
           pct = 100, accuracy = 95, min = 12, max = 34, energy = 500 },
     },
     death = 'The captain falls across the map, and the little lead soldiers go everywhere.',
-    greeting = '"Be quick," says the captain. "I\'ve a BRIDGE to hold and a CITY to hold it for, and half the '
-        .. 'men I asked for."',
+    greeting = '"Be quick," says the captain. "I\'ve a BRIDGE to hold and a CITY to hold it for, half the '
+        .. 'men I asked for, and ORCS where there can\'t be any."',
     answers = {
         { 'BRIDGE', '"If they want Silvermere, they have to cross the river. There\'s one bridge. I hold it with a '
             .. 'squad, because a squad is what I have."' },
         { 'CITY', '"The sheriff has my word. If he\'s in trouble he sends a runner, and I send him soldiers. Every '
             .. 'one I\'ve got." She looks at the map. "He has to send, though. I can\'t see through a hill."' },
+        { 'ORCS', 'The captain looks up from the map.', clause = 'old_trade_road_captain_orcs' },
         { 'BANNER', '"The black horse. Whoever carries it is why they fight together. TURN IN BANNER here and I\'ll '
             .. 'see that the whole army knows your name."' },
         { 'RUNNER', '"From the sheriff\'s office to this tent. An hour, for a good one."' },

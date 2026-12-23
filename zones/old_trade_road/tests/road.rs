@@ -287,6 +287,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("warmage_camp", WARMAGE_CAMP),
                 ("army_camp", include_str!("../army_camp.lua")),
                 ("supplies", include_str!("../supplies.lua")),
+                ("goatpath_quest", include_str!("../goatpath_quest.lua")),
                 ("wagon/wagon", include_str!("../wagon/wagon.lua")),
                 (
                     "wagon/wagon_monsters",
