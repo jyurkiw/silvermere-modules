@@ -90,6 +90,8 @@ mod old_trade_road_raid_message;
 mod old_trade_road_raid_spoils;
 #[path = "../zones/old_trade_road/tests/shrine.rs"]
 mod old_trade_road_shrine;
+#[path = "../zones/old_trade_road/tests/supplies.rs"]
+mod old_trade_road_supplies;
 #[path = "../systems/pets/tests/commands.rs"]
 mod pets_commands;
 #[path = "../systems/pets/tests/core.rs"]

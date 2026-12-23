@@ -34,3 +34,10 @@ feed `raid`: every stage, and every band sent out, arrived or dead. What they me
 | `#debug raid army` | in a taken city: the royal army marches in half a minute, not after an hour |
 | `SYS EVENTS STAGE raid hunt` | breaks a raid that's going on, as the warchief's death does: the real guards come back |
 | `#debug end event raid` | takes every monster of it away and puts the city back as it was |
+
+## The camp's supplies
+
+| Command | Does |
+|---|---|
+| `#debug supplies` | how well the royal army's camp is supplied, 0 to 5, and how many soldiers that puts on the bridge |
+| `#debug supplies 5` | sets it. It still goes back a step towards 3 each day |

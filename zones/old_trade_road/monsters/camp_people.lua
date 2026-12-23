@@ -50,11 +50,12 @@ M.SERGEANT = person {
         slate, and she's looking at you with the chalk ready.]],
     gender = 'she', maxhp = 150,
     death = 'The sergeant\'s slate breaks under her.',
-    greeting = '"Name? No, never mind," says the sergeant. "Ask what you want to know. The ROAD, the CAMP, or '
-        .. 'the CAPTAIN. If it\'s about breakfast, you\'ve missed it."',
+    greeting = '"Name? No, never mind," says the sergeant. "Ask what you want to know. The ROAD, the CAMP, '
+        .. 'the SUPPLIES, or the CAPTAIN. If it\'s about breakfast, you\'ve missed it."',
     answers = {
         { 'CAMP', '"Stores and the smith by the gate, the yard to the east for training, the surgeon at the top '
             .. 'end. The CAPTAIN\'s tent is north of that. Don\'t feed the PRISONER."' },
+        { 'SUPPLIES', 'The sergeant runs a finger down her slate.', clause = 'old_trade_road_supplies' },
         { 'ROAD', '"Ours, from here to the bridge. Not one orc has marched past this gate since it was hung." '
             .. 'She taps the slate. "Not one."' },
         { 'CAPTAIN', '"North, all the way up. Knock on the tent pole. She doesn\'t like surprises."' },
