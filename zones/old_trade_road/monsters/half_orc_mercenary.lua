@@ -13,8 +13,8 @@ return monsters.build_monster {
     gender = 'he', alignment = 'chaotic evil',
     level = 1, exp = 50, maxhp = 60, hpregen = 6, energy = 1000,
     ac = 20, dr = 1, magicres = 40, bsdefense = 0,
-    -- Lair: he stays where he's put, and only a script walks him anywhere
-    montype = 'Lair', genindex = 0, followpct = 0, charmlvl = 10, charmres = 60,
+    -- Lair: he stays where he's put, unless he's following someone
+    montype = 'Lair', genindex = 0, followpct = 50, charmlvl = 10, charmres = 60,
     attacks = {
         { name = 'axe', verb = 'chops at', miss_verb = 'swings an axe at',
           pct = 100, accuracy = 55, min = 3, max = 12, energy = 600 },

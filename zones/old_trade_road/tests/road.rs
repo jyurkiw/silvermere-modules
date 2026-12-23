@@ -261,6 +261,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("toad_venom", TOAD_VENOM),
                 ("orc_shrine", SHRINE),
                 ("road_north", ROAD_NORTH),
+                ("berserk", include_str!("../berserk.lua")),
                 ("war_shaman_fight", SHAMAN_FIGHT),
                 ("shaman_fights", SHAMAN_FIGHTS),
                 ("janus_head", JANUS_HEAD),
@@ -283,6 +284,10 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
                 ("half_orc_mercenary", MERCENARY),
+                (
+                    "tribe_fighters",
+                    include_str!("../monsters/tribe_fighters.lua"),
+                ),
             ] {
                 src.push((
                     format!("packs/old_trade_road/monsters/{file}.lua"),

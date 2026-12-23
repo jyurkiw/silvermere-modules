@@ -264,6 +264,7 @@ sm.require('packs.old_trade_road.warmage_camp')(road)
 sm.require('packs.old_trade_road.ruined_farmstead')(road)
 sm.require('packs.old_trade_road.orc_shrine')(road)
 sm.require('packs.old_trade_road.road_north')(road)
+sm.require('packs.old_trade_road.berserk')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
