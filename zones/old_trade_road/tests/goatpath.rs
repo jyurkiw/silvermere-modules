@@ -1,17 +1,20 @@
 //! The road past the orc hole (road_north.lua): its rooms, who's on it, and where it ends.
 
 use crate::combat_flow;
-use crate::old_trade_road::{GATE, NORTH, NORTHWEST, SOUTHEAST, WEST, named, world};
-use crate::old_trade_road_bull_yard::{end_round, hp, monsters, name_of, place, player, round};
+use crate::old_trade_road::{EAST, GATE, NORTH, NORTHWEST, SOUTHEAST, WEST, named, world};
+use crate::old_trade_road_bull_yard::{
+    end_round, hp, monsters, name_of, place, player, put, round,
+};
 use crate::old_trade_road_shrine::lines;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use silvermere_engine::combat::monster_cast;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::move_user;
 use silvermere_engine::world::World;
 use silvermere_script::mlua::{Function, Table};
+use silvermere_types::enums::ExitType;
 use silvermere_types::ids::{ActiveMonsterId, MonsterNo, RoomKey, SessionId, SpellNo};
 
 fn road(n: usize) -> String {
@@ -341,5 +344,148 @@ fn a_second_larva_starts_the_minute_again_and_a_cure_ends_it() {
         end_round(&mut w);
     }
     assert_eq!(hp(&w, id), before);
+    lua::stop();
+}
+
+// ---- the path's rooms (goatpath.lua) ----
+
+const DENS: [&str; 8] = [
+    "raiders_banner",
+    "raiders_tents",
+    "raiders_cook_fires",
+    "weeping_cave",
+    "goatpath_overlook",
+    "goatherds_hut",
+    "goat_pen",
+    "sunken_barge",
+];
+const LONERS: [&str; 7] = [
+    "raiders_camp_2",
+    "goatpath_3",
+    "goatpath_6",
+    "goatpath_9",
+    "goatpath_12",
+    "goatpath_15",
+    "goatpath_17",
+];
+
+/// Every room of the path that can be walked to from `start`, without the road.
+fn path_rooms(w: &World, start: RoomKey) -> BTreeSet<u32> {
+    let last = named("sunken_barge").room.0;
+    let first = named("goatpath_1").room.0;
+    let mut seen = BTreeSet::from([start.room.0]);
+    let mut todo = vec![start];
+    while let Some(key) = todo.pop() {
+        for e in &w.room(key).unwrap().exits {
+            let to = e.target.0;
+            if (first..=last).contains(&to) && e.kind == ExitType::Normal && seen.insert(to) {
+                todo.push(RoomKey::new(key.map.0, to));
+            }
+        }
+    }
+    seen
+}
+
+#[test]
+fn the_goatpath_runs_from_the_crossing_to_the_bridge() {
+    let mut w = world();
+    // 30 rooms on the path's side of the road, and the raiders' camp's 6 on the other
+    let river = path_rooms(&w, named("goatpath_18"));
+    assert_eq!(river.len(), 30);
+    let camp = path_rooms(&w, named("raiders_camp_1"));
+    assert_eq!(camp.len(), 6);
+    assert!(river.is_disjoint(&camp));
+    // both start at the crossing, and the hole has no way in
+    let crossing = w.room(named(&road(36))).unwrap();
+    let to: Vec<u32> = crossing.exits.iter().map(|e| e.target.0).collect();
+    for name in ["goatpath_1", "raiders_camp_1"] {
+        assert!(to.contains(&named(name).room.0), "{name}");
+    }
+    for e in &w.room(named("orc_hole_1")).unwrap().exits {
+        assert!(!river.contains(&e.target.0) && !camp.contains(&e.target.0));
+    }
+    // each room names the ways out it has, and fits the screen
+    for &n in river.iter().chain(&camp) {
+        let r = w.room(RoomKey::new(18, n)).unwrap();
+        let desc = r.desc.join(" ");
+        assert!(r.desc.iter().all(|l| l.len() <= 70), "{desc}");
+        for (i, name) in [
+            (0, "north"),
+            (1, "south"),
+            (2, "east"),
+            (3, "west"),
+            (4, "northeast"),
+            (5, "northwest"),
+            (6, "southeast"),
+            (7, "southwest"),
+        ] {
+            let words: Vec<&str> = desc.split(|c: char| !c.is_alphabetic()).collect();
+            if r.exits[i].target.0 != 0 {
+                assert!(words.contains(&name), "{name}: {desc}");
+            }
+        }
+        assert_eq!(
+            (r.minlevel, r.maxlevel),
+            (0, 0),
+            "nothing by itself: {desc}"
+        );
+    }
+    // the way out by the river is plain, and the way in has to be found
+    let id = player(&mut w, "Ayla", named("goatpath_18"));
+    assert!(move_user(&mut w, id, EAST, 0), "nobody is stuck");
+    assert!(!move_user(&mut w, id, WEST, 0), "hidden");
+    let bridge = w.room(named(&road(17))).unwrap();
+    assert!(
+        !bridge.desc.join(" ").contains("the west"),
+        "{:?}",
+        bridge.desc
+    );
+    let mut tries = 0;
+    while !move_user(&mut w, id, WEST, 0) {
+        crate::old_trade_road_maze::say(&mut w, id, "search west");
+        tries += 1;
+        assert!(tries < 500, "never found");
+    }
+    lua::stop();
+}
+
+#[test]
+fn a_dead_end_holds_two_to_four_and_the_path_one() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", GATE);
+    let mut counts = [0; 5];
+    let mut who: BTreeMap<&str, BTreeSet<String>> = BTreeMap::new();
+    for _ in 0..40 {
+        for name in DENS.into_iter().chain(LONERS) {
+            let key = named(name);
+            put(&mut w, id, key);
+            let here = monsters(&w, key);
+            if LONERS.contains(&name) {
+                assert_eq!(here.len(), 1, "{name}");
+            } else {
+                counts[here.len()] += 1;
+            }
+            let names: Vec<String> = here.iter().map(|&m| name_of(&w, m)).collect();
+            let casters = names
+                .iter()
+                .filter(|n| ["orc priest", "orc mage", "goblin shaman"].contains(&n.as_str()))
+                .count();
+            if name != "weeping_cave" {
+                assert!(casters <= names.len().div_ceil(2), "{name}: {names:?}");
+            }
+            who.entry(name).or_default().extend(names);
+            for m in here {
+                silvermere_engine::monsters::owned::despawn(&mut w, m);
+            }
+        }
+        put(&mut w, id, GATE);
+    }
+    // 320 of them: a quarter, half, a quarter
+    assert_eq!(counts[0] + counts[1], 0);
+    assert!((50..115).contains(&counts[2]), "{counts:?}");
+    assert!((125..195).contains(&counts[3]), "{counts:?}");
+    assert!((50..115).contains(&counts[4]), "{counts:?}");
+    assert!(who["weeping_cave"].contains("orc priest"));
+    assert!(who["goatpath_3"].contains("goblin warrior"));
     lua::stop();
 }

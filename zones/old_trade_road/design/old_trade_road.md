@@ -123,7 +123,8 @@ Goblin and orc bandits spawn here, with the same logic as the Newhaven arena.
 
 Room 33 is a fork: the orc hole northwest, the old road north. It goes on for 13 rooms, worse and worse kept
 (`road_north.lua`).
-- **The crossing (36):** the old goatpath cuts over the road between goat skulls on poles. It isn't open yet.
+- **The crossing (36):** the old goatpath cuts over the road between goat skulls on poles
+  (`goatpath.lua`, [goatpath.md](goatpath.md)).
 - **Lookouts (38, 41 and 44):** one orc sentry or half-orc mercenary each, a den of 1, back 5 minutes after it's
   killed.
 - **The Broken Bridge (46):** two piers in a gorge and no way over, for now. No monsters. The next zone starts on
@@ -223,5 +224,6 @@ Captain Janus and a tired priest; the giant cane toad; and random spawns along t
 `old_trade_road.lua` is the main file: the road, the Western Bridge and the orc hole, which are
 part of the road. Places off the road have short files of their own, each returning a function
 that adds its rooms to the road's graph, called in order by the main file:
-`western_gate.lua` (before the road), `warmage_camp.lua` (after it) and `road_north.lua` (last). Monsters are a file
+`western_gate.lua` (before the road), `warmage_camp.lua` (after it), and `road_north.lua` and
+`goatpath.lua` (last). Monsters are a file
 each under `monsters/`.

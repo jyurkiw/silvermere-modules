@@ -41,7 +41,7 @@ return monsters.build_monster {
             .. 'wears the horse on an EMBLEM."' },
         { 'DANGER', 'Janus\'s jaw tightens. "An orc leader. Rides a manticore. And his SHAMAN." He shakes his '
             .. 'head. "Don\'t ask me how. Manticores eat anyone brave enough to try to ride them."' },
-        { 'SHAMAN', 'Janus puts a finger on the end of the road.',
+        { 'SHAMAN', 'Janus puts a finger on the map, up the road.',
           clause = 'old_trade_road_janus_head' },
         -- the emblem bounty (janus_emblems.lua): the clause says the lines
         { 'EMBLEMS', 'Janus taps a pile of iron discs on the corner of the map.',

@@ -261,6 +261,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("toad_venom", TOAD_VENOM),
                 ("orc_shrine", SHRINE),
                 ("road_north", ROAD_NORTH),
+                ("goatpath", include_str!("../goatpath.lua")),
                 ("berserk", include_str!("../berserk.lua")),
                 ("larva", include_str!("../larva.lua")),
                 ("war_shaman_fight", SHAMAN_FIGHT),
@@ -1203,6 +1204,18 @@ fn black_horse_emblems_drop_only_from_the_orc_holes_own_monsters() {
     let dog = dog_from(&mut w, 9102, road, hole);
     kill(&mut w, id, dog);
     assert_eq!(floor_count(&w, hole, emblem), 0);
+    // the tribes' own drop one wherever they die: here, on the bridge
+    let bridge = named("trade_road_17");
+    let orc = w
+        .monsters
+        .values()
+        .find(|m| m.name == "orc warrior")
+        .unwrap()
+        .number;
+    let orc = combat_flow::spawn(&mut w, orc, GATE.room.0, 9150);
+    crate::old_trade_road_bull_yard::place(&mut w, orc, bridge);
+    kill(&mut w, id, orc);
+    assert_eq!(floor_count(&w, bridge, emblem), 1);
     // at the stock 10%, not every kill (all 20 dropping is a 1 in 10^20 chance)
     emblem_drop_pct(10);
     for n in 0..20 {
