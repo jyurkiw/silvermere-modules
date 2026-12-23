@@ -81,8 +81,9 @@ const FARM: [(&str, &str); 6] = [
 ];
 
 /// The trade post's files, `fourways/<name>.lua`.
-const FOURWAYS: [(&str, &str); 2] = [
+const FOURWAYS: [(&str, &str); 3] = [
     ("road", include_str!("../fourways/road.lua")),
+    ("roads_out", include_str!("../fourways/roads_out.lua")),
     ("town", include_str!("../fourways/town.lua")),
 ];
 

@@ -278,6 +278,7 @@ army_camp.add(road)
 sm.require('packs.old_trade_road.fourways.road').add(road)
 local fourways = sm.require('packs.old_trade_road.fourways.town')
 fourways.add(road)
+sm.require('packs.old_trade_road.fourways.roads_out').add(road)
 sm.require('packs.old_trade_road.berserk')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
