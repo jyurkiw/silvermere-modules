@@ -265,7 +265,8 @@ sm.require('packs.old_trade_road.warmage_camp')(road)
 sm.require('packs.old_trade_road.ruined_farmstead')(road)
 sm.require('packs.old_trade_road.orc_shrine')(road)
 sm.require('packs.old_trade_road.road_north')(road)
-sm.require('packs.old_trade_road.goatpath')(road)
+local goatpath = sm.require('packs.old_trade_road.goatpath')
+goatpath.build(road)
 sm.require('packs.old_trade_road.berserk')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
@@ -275,5 +276,6 @@ sm.require('packs.old_trade_road.maze.maze').define()
 
 -- the rooms have their numbers now
 sm.require('packs.old_trade_road.bull_yard').ready()
+sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 
 return M
