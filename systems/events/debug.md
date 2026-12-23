@@ -7,6 +7,9 @@ Every world event is a feed of its own in the [debugger](../../tools/debugger), 
 |---|---|
 | `started in stage <stage>` | it has begun; `, small` when the active monster list was too short for it (the server's log says by how much) |
 | `stage <stage>, from <stage>` | it moved |
+| `band <type> sent out: <n> of <m>` | how many of its monsters there was room for |
+| `band <type> has arrived: <n> of them` | at the end of its route |
+| `band <type> is dead, at step <n> of <m>` | the last of it fell, that far along its route |
 | `finished: <how>, after <n> long ticks` | it's over: `won`, `lost`, `time` (its limit) or `stopped` (a sysop, or a fault) |
 | `back after a restart, in stage <stage>` | the server stopped while it was going on; it waits 4 long ticks (2 minutes) and carries on |
 | `stopped: it was in stage <stage>, which is gone` | an error: the event's definition changed while the server was down |

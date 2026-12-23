@@ -27,9 +27,10 @@ const DEBUGGER: [(&str, &str); 3] = [
         include_str!("../../../tools/debugger/commands.lua"),
     ),
 ];
-const EVENTS: [(&str, &str); 3] = [
+const EVENTS: [(&str, &str); 4] = [
     ("packs/events/pack.toml", include_str!("../pack.toml")),
     ("packs/events/events.lua", include_str!("../events.lua")),
+    ("packs/events/bands.lua", include_str!("../bands.lua")),
     ("packs/events/commands.lua", include_str!("../commands.lua")),
 ];
 
@@ -64,19 +65,27 @@ const BELLS: &str = "
     sm.on('do', function() CODE() end)
 ";
 
-fn start(w: &mut World, sources: &[(&str, &str)]) {
-    let own = |s: &[(&str, &str)]| -> Vec<(String, String)> {
-        s.iter()
-            .map(|(p, t)| ((*p).to_string(), (*t).to_string()))
-            .collect()
-    };
+/// Starts the scripts: the library with the debugger, and `own`.
+pub fn start_with(w: &mut World, own: Vec<(String, String)>) {
+    let library = DEBUGGER
+        .iter()
+        .chain(&EVENTS)
+        .map(|(p, t)| ((*p).to_string(), (*t).to_string()));
     w.script_setup = Some(Arc::new(ScriptSetup {
-        sources: [own(&DEBUGGER), own(&EVENTS), own(sources)].concat(),
+        sources: library.chain(own).collect(),
         memory: 32 * 1024 * 1024,
         budgets: Default::default(),
         lock: IdLock::default(),
     }));
+    lua::define_into_world(w).expect("the packs' definitions apply");
     lua::start(w).expect("the packs start");
+}
+
+fn start(w: &mut World, sources: &[(&str, &str)]) {
+    let own = sources
+        .iter()
+        .map(|(p, t)| ((*p).to_string(), (*t).to_string()));
+    start_with(w, own.collect());
 }
 
 fn bells(before: &str) -> World {
@@ -103,13 +112,18 @@ fn sysop(w: &mut World, name: &str) -> SessionId {
     id
 }
 
+/// What the command answers, and what it asked for done on the next medium tick.
 fn typed(w: &mut World, id: SessionId, text: &str) -> Vec<String> {
     execute_input(w, id, text, false);
-    lines(w, id)
+    let told = lines(w, id);
+    lua::fire(w, "medium_tick", Tier::Event, |_, lua| {
+        ().into_lua_multi(lua)
+    });
+    told
 }
 
 /// Runs Lua in the game, as a hook would.
-fn run(w: &mut World, code: &str) {
+pub fn run(w: &mut World, code: &str) {
     lua::host()
         .unwrap()
         .eval(&format!("CODE = function() {code}\nend"))
@@ -117,14 +131,14 @@ fn run(w: &mut World, code: &str) {
     lua::fire(w, "do", Tier::Event, |_, lua| ().into_lua_multi(lua));
 }
 
-fn ticks(w: &mut World, n: usize) {
+pub fn ticks(w: &mut World, n: usize) {
     for _ in 0..n {
         w.slow_cycle_end();
     }
 }
 
 /// What happened since the last look.
-fn log(w: &mut World) -> Vec<String> {
+pub fn log(w: &mut World) -> Vec<String> {
     let out = lua::host().unwrap().global("LOG").unwrap();
     run(w, "for i = #LOG, 1, -1 do LOG[i] = nil end");
     out
@@ -345,7 +359,7 @@ fn the_sysop_starts_moves_and_ends_events() {
     ticks(&mut w, 2);
     assert_eq!(
         typed(&mut w, id, "sys events start bells"),
-        ["bells has begun."]
+        ["bells begins."]
     );
     assert_eq!(
         typed(&mut w, id, "sys events"),
@@ -353,16 +367,13 @@ fn the_sysop_starts_moves_and_ends_events() {
     );
     assert_eq!(
         typed(&mut w, id, "sys events stage bells hum"),
-        ["bells is in stage hum."]
+        ["bells goes to stage hum."]
     );
     assert_eq!(
         typed(&mut w, id, "sys events stage bells dance"),
         ["bells has no stage dance."]
     );
-    assert_eq!(
-        typed(&mut w, id, "sys events stop bells"),
-        ["bells is over."]
-    );
+    assert_eq!(typed(&mut w, id, "sys events stop bells"), ["bells ends."]);
     assert_eq!(
         typed(&mut w, id, "sys events stop bells"),
         ["bells isn't going on."]
@@ -394,20 +405,19 @@ fn the_debugger_spawns_events() {
     typed(&mut w, id, "#debug on events.bells");
     assert_eq!(
         typed(&mut w, id, "#debug spawn event bells hum fast small"),
-        [
-            "[dbg] events.bells info: started in stage hum, small",
-            "bells has begun."
-        ]
+        ["bells begins."]
+    );
+    assert_eq!(
+        lines(&mut w, id),
+        ["[dbg] events.bells info: started in stage hum, small"]
     );
     run(
         &mut w,
         "local ev = events.running('bells') LOG[#LOG + 1] = ev.stage .. tostring(ev.fast) .. tostring(ev.small)",
     );
     assert_eq!(log(&mut w), ["started bells", "humtruetrue"]);
-    assert_eq!(
-        typed(&mut w, id, "#debug end event bells").last().unwrap(),
-        "bells is over."
-    );
+    assert_eq!(typed(&mut w, id, "#debug end event bells"), ["bells ends."]);
+    assert!(lines(&mut w, id)[0].contains("finished: stopped"));
     lua::stop();
 }
 
