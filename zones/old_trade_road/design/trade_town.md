@@ -1,6 +1,6 @@
 # The trade post and its caravans (design)
 
-**Status: a proposal, second draft,** with your answers to the first one in it. Nothing is built. Section 9 has what's still open. Numbers
+**Status: a proposal, third draft,** waiting for approval. Nothing is built. Section 9 has what's settled. Numbers
 marked *proposed* are mine to change.
 
 Across the gorge the old trade road turns east, and comes to a trading post straight north of Silvermere. The black horse has it surrounded.
@@ -17,8 +17,8 @@ that does opens shop in the park, and sells things nobody else has.
 | **Dead ends** | six of the seven roads, 20 rooms each, for zones to come |
 | **In the wizard's tower** | a trainer for levels 15 to 30, and shops that fill the Blue Tower's gaps |
 | **The caravan** | every **13 to 21 hours.** 3 wagons seven times in ten, otherwise 4. Each with 1 or 2 merchants and 2 or 3 guards |
-| **With no help** | about 7 caravans in 10 are lost, every wagon |
-| **The prize** | a shop in the park for each wagon that arrives with a merchant |
+| **With no help** | about 7 caravans in 10 are lost, every wagon. One of four wagons always is |
+| **The prize** | a shop in the park for each wagon that arrives with a merchant. Four wagons and eight merchants, all home, and there may be something better |
 
 About 210 new rooms, all on the Old Trade Road's own map. They're numbered after the ones there now, so no room changes its number.
 
@@ -200,36 +200,48 @@ All are real monsters a player can meet, follow, heal or attack.
 | | How many | Hit points | Armour | Fights |
 |---|---|---|---|---|
 | **Wagon** | 3, or 4 three times in ten | 400 | 10/4 | never |
-| **Merchant** | 1 or 2 a wagon | 80 | 20/1 | one with a **crossbow,** or one who casts a **mage's bolts:** 6-20 |
+| **Merchant** | 1 or 2 a wagon, and always 2 in a caravan of four | 80 | 20/1 | one with a **crossbow,** or one who casts a **mage's bolts:** 6-20 |
 | **Guard** | 2 or 3 a wagon | 300 | 35/3 | two blows of 5-18 |
 
 - **The guards go first.** While a wagon has a guard standing, 3 blows in 4 meant for the wagon or its merchants hit a guard instead:
   *"The caravan guard moves to protect the trade wagon."* That's the game's own line, and it's the same for a player's blows as for a monster's.
-- **Nobody in it heals.** Players can heal and strengthen the guards and the merchants, with any spell they could cast on another player. Not
-  the wagons.
+- **Nobody in it heals,** not even with time. Players can heal and strengthen the guards and the merchants, **one at a time:** spells on a whole room or
+  party don't touch them. Nothing mends a wagon.
 - **They and the road's monsters are enemies on sight,** both ways. The royal army and the townspeople are not.
 - **A player who attacks any of them** has every guard and merchant in the room on them for the rest of the fight.
 
 ### What comes after them
 
-Between 4 and 9 times on the way, in places drawn anew, packs come out at the caravan, **3 to 5 at each wagon.** Gnolls, hobgoblins and orcs do it on the
+Several times on the way, in places drawn anew, packs come out at the caravan, one at each wagon. Gnolls, hobgoblins and orcs do it on the
 northern half, and the tribes on the southern. That's on top of whatever lives there.
 
-| Who helps | Every wagon lost | Some get in | All get in | A caravan of 4 with all 4 in |
-|---|---|---|---|---|
-| **Nobody** | **68%** | 31% | 1% | 1% |
-| 1 player | 29% | 67% | 4% | 2% |
-| 2 | 5% | 82% | 14% | 6% |
-| 4 | 0% | 66% | 34% | 18% |
-| 6 | 0% | 49% | 51% | 34% |
+| | Times | At each wagon |
+|---|---|---|
+| **A caravan of three** | 4 to 7 | 3 to 5 |
+| **A caravan of four** | 6 to 8 | 6 to 8 |
 
-From 900 journeys each, by [trade_town/caravan.py](trade_town/caravan.py), with the engine's hit and damage rules.
+**Four wagons are a richer prize, and more of the horde comes for them.** The horns on the hills say so before it sets out: one for three wagons, and a
+whole ring of them for four. Nobody is told what that means.
 
-- **The guards decide it.** If they didn't step in front, 99% would be lost. So keeping the guards alive is what an escort does.
-- **All four in is rare,** since only three caravans in ten have four. With six players that's about one caravan in ten, or one in a week.
-- **What I guessed:** each player does 20 to 45 damage a round, helps one wagon at a time, and never dies.
-- **What it leaves out:** healing, the monsters that live there, the patrols and the burning wagons.
-- **No scaling.** The packs are the same size whoever is there.
+| Who helps | Three wagons: all lost | all get in | Four wagons: all lost | all get in | **all, and all 8 merchants** |
+|---|---|---|---|---|---|
+| **Nobody** | 61% | 1% | 100% | 0% | 0% |
+| 1 at level 20 | 19% | 12% | 100% | 0% | 0% |
+| 3 at level 20 | 0% | 94% | 0% | 0% | 0% |
+| 6 at level 20 | 0% | 100% | 0% | 10% | **4%** |
+| 6 at level 35 | 0% | 100% | 0% | 73% | **41%** |
+| 6 at level 50 | 0% | 100% | 0% | 95% | **67%** |
+| 10 at level 50 | 0% | 100% | 0% | 100% | **94%** |
+
+From 400 journeys each, by [trade_town/caravan.py](trade_town/caravan.py), with the engine's hit and damage rules.
+
+- **With nobody there,** that comes to about 73% of all caravans lost whole.
+- **A few level 20s** can bring three wagons home. Four wagons take a crowd, and characters a long way past the road's own level.
+- **The guards decide it.** Keeping them alive is what an escort does.
+- **What I guessed:** what a player does in a round, from 20-45 damage at level 20 to 100-180 at 50; one in three heals, one guard or merchant a round, and
+  a dozen times between fights; they all help one wagon at a time; and none of them ever dies. The last makes the table kinder than the road will be.
+- **What it leaves out:** the monsters that live there, the patrols and the burning wagons.
+- **No scaling.** The packs go by the caravan, never by who is with it.
 
 I'll measure it again in the real game once it's built, as the raid was, and set the packs to hit 70%.
 
@@ -258,43 +270,55 @@ Each wagon that arrives with a merchant alive parks in a Park room of its own ar
 - **Bought is gone.** They don't buy anything.
 - **They're drawn as the caravan leaves,** not in the park, so what's lost on the road is really lost.
 
-**What they bring:** any weapon, armour or worn thing in the game that isn't limited, about 350 of level 15 and up, plus a few of the renamed ones below. No quest items.
+**What they bring:** weapons, armour and worn things that aren't limited, and that a shop sells or a monster drops somewhere. **Nothing any quest gives or
+asks for:** that's for earning. That leaves about 100 things of level 15 and up.
 
 | Shelf | For levels | Chance, each thing | Price, *proposed* |
 |---|---|---|---|
-| **Good** | 15 to 25 | 45% | 5 to 30 platinum |
-| **Better** | 30 to 40 | 35% | 50 platinum to 2 runic |
-| **Best** | 45 and up | 17% | 3 to 10 runic |
-| **Renamed** | mostly 40 to 50 | 3% | 8 to 25 runic |
+| **Good** | 15 to 25 | 60% | 5 to 30 platinum |
+| **Better** | 30 to 40 | 33% | 50 platinum to 2 runic |
+| **Best** | 45 and up | 7% | 2 to 4 runic |
 
 (A runic is 100 platinum, or 10,000 gold.)
 
 - **Something for everyone.** Each wagon always has a weapon, a piece of armour, and something a caster would want.
-- **A caravan of four** has at least one *Best* or *Renamed* thing on every wagon, one of them a weapon. So if all four get in, there's plenty for a
-  level 50.
-- **I set the prices, by level and strength.** The game's own are no guide: most of its level 50 weapons cost 15 platinum in their records.
+- **I set the prices, by level and strength.** The game's own are no guide.
+- ***Best* is a short list,** nine things: the lunar chainmail, the ethereal sabre, the platinum gauntlets and a few more. Nearly everything else at that level
+  belongs to a quest.
 
-### The renamed ones
+### The prize
 
-Like a famous limited item, with every number a few points lower, and a name and description of its own. Nothing says what it's a copy of. Twelve
-to start with, such as:
+**One thing, at the very most, in a whole caravan,** for 8 to 25 runic. All of this has to be so:
 
-| Sold as | Damage | Speed | Accuracy | After | Which has |
-|---|---|---|---|---|---|
-| **Nightfall** | 26-70 | 3550 | 17 | Dusk | 29-74, 3500, 20 |
-| **cinderblade** | 16-37 | 2250 | 0 | hellblade | 18-40, 2200, 0 |
-| **ashen scythe** | 18-76 | 3750 | 0 | nightblack scythe | 20-80, 3700, 0 |
-| **exile's longsword** | 13-37 | 2050 | 0 | Sword of Ozrinom | 15-40, 2000, 0 |
-| **wyrmtooth blade** | 11-32 | 2050 | 0 | dragonfang ninjato | 13-35, 2000, 0 |
-| **quicksilver cutlass** | 7-17 | 1600 | 17 | mithril cutlass | 8-18, 1550, 20 |
+1. the caravan set out with **four** wagons;
+2. **all four wagons** reach the park;
+3. **all eight merchants** are alive when they do;
+4. and then it's **an even chance** whether there is one.
 
-| Sold as | Armour | After | Which has |
-|---|---|---|---|
-| **thunderhead corselet** | 365/150 | stormmetal corselet | 380/160 |
-| **gilded breastplate** | 200/65 | golden breastplate | 210/70 |
+- **Nobody is told** what was or wasn't there. It's on one merchant's list, or it isn't.
+- **It's drawn in the park,** unlike the rest, so there's never one to be had by robbing the caravan.
+- **How rare:** three caravans in ten have four wagons, so one in seven at the very best. That's one in five days, if nobody ever loses a merchant.
+
+**What it is:** like a limited item that a **boss drops,** with every number a few points lower, and a name and description of its own. Nothing says what
+it's a copy of. No item that any quest gives or asks for is copied. Twelve to start with, such as:
+
+| Sold as | Damage | Speed | Accuracy | After | Which has | Dropped by |
+|---|---|---|---|---|---|---|
+| **Nightfall** | 26-70 | 3550 | 13 | Dusk | 29-74, 3500, 15 | Darken Beast Lord |
+| **ashen scythe** | 18-76 | 3750 | 0 | nightblack scythe | 20-80, 3700, 0 | death minion |
+| **exile's longsword** | 13-37 | 2050 | 8 | Sword of Ozrinom | 15-40, 2000, 10 | Ozrinom the Vampire Lord |
+| **cinderblade** | 16-37 | 2250 | 0 | hellblade | 18-40, 2200, 0 | Devil Fiend Malivek |
+| **wyrmtooth blade** | 11-32 | 2050 | 8 | dragonfang ninjato | 13-35, 2000, 10 | Shadow Master |
+| **headsman's axe** | 17-68 | 4050 | 0 | mithril executioner's axe | 19-72, 4000, 0 | Bloody Executioner |
+
+| Sold as | Armour | After | Which has | Dropped by |
+|---|---|---|---|---|
+| **thunderhead corselet** | 365/152 | stormmetal corselet | 380/160 | storm giant commander |
+| **duskmail corselet** | 325/142 | shadowy corselet | 340/150 | Lord Feyr |
+| **stargazer's helm** | 113/46 | star helm | 120/50 | Dreadlord of Blood |
 
 - **Whatever else the first one does** (resistances, stats, extra damage) is a few points lower too. A power that can't be lowered is left off.
-- **They aren't limited.** There can be as many as the caravans bring.
+- **They aren't limited.** They're rare because of what it takes.
 
 ## 6. When somebody attacks them
 
@@ -345,20 +369,18 @@ what I'd do now so it fits:
 4. The new weapons, bows and armour, and the tower with its shops and trainer.
 5. The six roads out, the war bands and the patrols.
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%.
-7. The shops in the park, the renamed items, and the way to Khazarad.
+7. The shops in the park, the prize, and the way to Khazarad.
 8. `#debug spawn event trade_caravan`, `debug.md`, and a chapter in the book.
 
-**Room on the server:** about 45 monsters at once at worst, half of them the caravan itself. The raid needs 75.
+**Room on the server:** about 60 monsters at once at worst, 24 of them the caravan itself. The raid needs 75.
 
-## 9. Still open
+## 9. Settled
 
-**Settled:** 70% is the whole caravan's; the trade road is the south road; no escort pay, ambushes pay instead; a few placeholder monsters on the dead
-ends; the names; on to Khazarad and gone; a burning wagon is a hazard; every 13 to 21 hours.
+- **Lost caravans:** 70% is the whole caravan's chance with nobody helping, over caravans of three and four together.
+- **The road** is 60 rooms, and is the post's south road. The post is north of Silvermere.
+- **Pay:** none for the escort. Ambushes drop three times the gold, and 2 more.
+- **The shops:** nothing that belongs to a quest. One prize at most, copied from limited boss drops only.
+- **Four wagons home** takes high-level help. The bigger rewards are gated behind the realm working together.
+- **The rest:** the names, placeholder monsters on the dead ends, on to Khazarad and gone, a burning wagon is a hazard, and every 13 to 21 hours.
 
-1. **Is a 60-room road all right?** It has to be about that long to end up north of Silvermere. The other way is to put the post nearer the bridge, and
-   not above the city.
-2. **Quest weapons in the shops?** About 45 level 50 weapons aren't sold or dropped anywhere, such as the AngelCrusher and the Judicator, and look like quest
-   rewards. They aren't limited, so *by your rule they're in.* That lets people buy what others had to earn.
-3. **Are the prices right?** 3 to 10 runic for the best unlimited things, and 8 to 25 for the renamed ones.
-4. **Should four wagons come in together more often?** With six players it's about one caravan in ten. Fewer ambushes would raise that, but would lose
-   fewer than 70% when nobody helps.
+Nothing is waiting for an answer. It needs your approval before I build it.
