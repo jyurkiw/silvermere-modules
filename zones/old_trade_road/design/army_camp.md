@@ -102,6 +102,7 @@ A world event: a wagon goes from the Western Gate to the camp.
 - **Unescorted, it gets through about half the time:** 139 of 300 measured, by the library's unwatched fights
   (`wagons_nobody_helps` in `tests/wagon.rs`).
 - **Pay:** 1 gold and some experience for everyone who fought for it, and double from the quartermaster when it's in.
+  Each goblin of an ambush also drops three times its coins and 2 gold more ([trade_town.md](trade_town.md), section 4).
 
 **It's for lower levels than the raid:** levels 5 to 8, up to the bridge and past it.
 
