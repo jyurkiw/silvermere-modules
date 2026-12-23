@@ -30,6 +30,7 @@ local message = sm.require('packs.old_trade_road.raid.message')
 local soldiers = sm.require('packs.old_trade_road.raid.soldiers')
 local army_back = sm.require('packs.old_trade_road.raid.counter_attack')
 local clues = sm.require('packs.old_trade_road.raid.clues')
+local dbg = sm.require('packs.debugger.debugger')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
@@ -236,5 +237,39 @@ events.define{
     end,
     finish = finish,
 }
+
+-- ---------------------------------------------------------------- for testing it
+
+-- a raid that's going on, or nil once the sysop has been told there's none
+local function going_on(p)
+    local ev = events.running('raid')
+    if not ev then p:tell('There\'s no raid. #debug spawn event raid begins one.') end
+    return ev
+end
+
+dbg.command('events', {
+    words = 'raid message', help = 'the captain has the sheriff\'s message: soldiers in half a minute',
+    run = function(p)
+        local ev = going_on(p)
+        if not ev then return end
+        if ev.stage ~= 'march' then return p:tell('She only sends soldiers until the city falls.') end
+        if ev.data.asked then return p:tell('She has it already.') end
+        message.delivered(ev, 'debug')
+        p:tell('The captain has the message.')
+    end,
+})
+
+dbg.command('events', {
+    words = 'raid army', help = 'the royal army marches on a taken city now, not after an hour',
+    run = function(p)
+        local ev = going_on(p)
+        if not ev then return end
+        if ev.stage ~= 'taken' then
+            return p:tell('The city hasn\'t fallen. #debug spawn event raid taken begins with a fallen one.')
+        end
+        army_back.now(ev)
+        p:tell('The royal army marches within half a minute.')
+    end,
+})
 
 return M

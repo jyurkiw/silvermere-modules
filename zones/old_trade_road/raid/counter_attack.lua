@@ -28,9 +28,12 @@ M.BAND = {
 local GROUP = { people.OFFICER }
 for i = 2, 9 do GROUP[i] = people.VETERAN end
 
+-- the sysop's #debug raid army: it marches on the next long tick, and no hour goes by first
+function M.now(ev) ev.data.army_from = ev.stage_ticks + 1 end
+
 -- every long tick of a taken city
 function M.tick(ev)
-    local since = ev.stage_ticks - M.AFTER
+    local since = ev.stage_ticks - (ev.data.army_from or M.AFTER)
     if since < 0 then return end
     -- those who have come to the bank go on to wherever else it's held
     city.hunt_down(ev, 'army', city.HOLD)
