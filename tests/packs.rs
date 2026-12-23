@@ -78,6 +78,8 @@ mod old_trade_road_farmstead;
 mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/maze.rs"]
 mod old_trade_road_maze;
+#[path = "../zones/old_trade_road/tests/raid.rs"]
+mod old_trade_road_raid;
 #[path = "../zones/old_trade_road/tests/shrine.rs"]
 mod old_trade_road_shrine;
 #[path = "../systems/pets/tests/commands.rs"]

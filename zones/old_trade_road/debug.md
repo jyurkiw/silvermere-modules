@@ -17,3 +17,9 @@ The corn maze's comings and goings, a few lines a server start:
 | `the Bull is in the maze, at 7,12` | he was made there, column 7 and row 12 counted from the southwest corner |
 | `the Bull is dead, back in 471 minutes` | somebody or something killed him |
 | `the heart is open: the goblin war-shaman is there` | a player used an athame on the door |
+
+## The raid
+
+The raid is an event of the [events](../../systems/events) pack, so its lines are in that pack's log, under the
+feed `raid`: every stage, and every band sent out, arrived or dead. What they mean is in
+[its debug.md](../../systems/events/debug.md).

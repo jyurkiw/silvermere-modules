@@ -73,6 +73,15 @@ const MAZE: [(&str, &str); 7] = [
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
+/// The raid's files, `raid/<name>.lua`.
+const RAID: [(&str, &str); 5] = [
+    ("raid", include_str!("../raid/raid.lua")),
+    ("boss", include_str!("../raid/boss.lua")),
+    ("boss_monsters", include_str!("../raid/boss_monsters.lua")),
+    ("garrison", include_str!("../raid/garrison.lua")),
+    ("clues", include_str!("../raid/clues.lua")),
+];
+
 /// What the maze's athame and its chest are made like: the stock iron key and alder chest.
 const KEY_ITEM: i32 = 338;
 const CHEST_ITEM: i32 = 974;
@@ -207,6 +216,22 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
             // the road is built with commons.rooms
             let mut src = crate::commons::sources();
             src.extend(at_start);
+            // the raid is an event, and the events say what they do to the debugger
+            for (file, text) in crate::events::DEBUGGER.iter().chain(&crate::events::EVENTS) {
+                src.push(((*file).into(), (*text).into()));
+            }
+            for (file, text) in RAID {
+                src.push((format!("packs/old_trade_road/raid/{file}.lua"), text.into()));
+            }
+            // the tests' own: a `do` hook runs what they ask for
+            src.push((
+                "packs/asks/pack.toml".into(),
+                "name = \"asks\"\nversion = \"1.0.0\"\ndescription = \"x\"\nrequires = \">=1\"\norigin = \"x\"\n".into(),
+            ));
+            src.push((
+                "packs/asks/asks.lua".into(),
+                "sm.on('do', function() CODE() end)".into(),
+            ));
             for (file, text) in MAZE {
                 src.push((format!("packs/old_trade_road/maze/{file}.lua"), text.into()));
             }
@@ -305,6 +330,11 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                     text.into(),
                 ));
             }
+            // the zone's own files after the other packs', by path, as a server runs them
+            src.sort_by_key(|(file, _)| {
+                let own = file.strip_prefix("packs/old_trade_road/");
+                own.filter(|f| f.ends_with(".lua")).map(str::to_string)
+            });
             src
         },
         memory: 16 * 1024 * 1024,

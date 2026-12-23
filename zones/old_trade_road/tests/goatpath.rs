@@ -89,7 +89,7 @@ fn a_lookout_stands_in_three_rooms() {
 }
 
 /// A monster of the pack's by its id, as active monster `n`, whole, in room `key`.
-fn put_monster(w: &mut World, id: &str, n: u16, key: RoomKey) -> ActiveMonsterId {
+pub fn put_monster(w: &mut World, id: &str, n: u16, key: RoomKey) -> ActiveMonsterId {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let ids: Table = sm.get("id").unwrap();
     let find: Function = ids.get("monster").unwrap();
@@ -100,7 +100,7 @@ fn put_monster(w: &mut World, id: &str, n: u16, key: RoomKey) -> ActiveMonsterId
 }
 
 /// Sets a number in one of the zone's modules.
-fn set(module: &str, field: &str, value: i64) {
+pub fn set(module: &str, field: &str, value: i64) {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let require: Function = sm.get("require").unwrap();
     let m: Table = require
@@ -109,7 +109,7 @@ fn set(module: &str, field: &str, value: i64) {
     m.set(field, value).unwrap();
 }
 
-fn m_hp(w: &World, m: ActiveMonsterId) -> i32 {
+pub fn m_hp(w: &World, m: ActiveMonsterId) -> i32 {
     i32::from(w.active_monsters.peek(m).unwrap().hp)
 }
 
@@ -194,11 +194,11 @@ fn the_tribes_are_as_strong_as_the_design_has_them() {
     lua::stop();
 }
 
-fn spell_no(w: &World, name: &str) -> SpellNo {
+pub fn spell_no(w: &World, name: &str) -> SpellNo {
     w.spells.values().find(|s| s.name == name).unwrap().number
 }
 
-fn heal(w: &mut World, id: SessionId) {
+pub fn heal(w: &mut World, id: SessionId) {
     let p = w.session_mut(id).unwrap().character.as_mut().unwrap();
     (p.hp, p.maxhp, p.mr) = (5000, 5000, 0);
 }
@@ -494,7 +494,7 @@ fn a_dead_end_holds_two_to_four_and_the_path_one() {
 
 // ---- the stalkers (stalkers.lua) ----
 
-fn medium_tick(w: &mut World) {
+pub fn medium_tick(w: &mut World) {
     w.wall += 3;
     lua::fire(w, "medium_tick", Tier::Event, |_, lua| {
         ().into_lua_multi(lua)

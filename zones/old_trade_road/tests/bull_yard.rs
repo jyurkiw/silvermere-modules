@@ -403,6 +403,8 @@ fn he_goes_for_the_goblins_first_and_they_for_him_or_the_player() {
         for &m in g.iter().chain([&bull]) {
             let a = w.active_monsters.peek_mut(m).unwrap();
             (a.hp, a.maxhp) = (20_000, 20_000);
+            // only the bull strikes: `round` gives him his strength back
+            a.energy = 0;
         }
         assert_eq!(target_of(&w, bull), Some(first), "one at a time");
         for &m in &g {
