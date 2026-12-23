@@ -23,7 +23,7 @@ fn road(n: usize) -> String {
 }
 
 #[test]
-fn the_road_goes_on_to_the_broken_bridge() {
+fn the_road_goes_on_to_the_gorge() {
     let mut w = world();
     let id = player(&mut w, "Ayla", named(&road(33)));
     let (n, nw, west) = (NORTH, NORTHWEST, WEST);
@@ -36,9 +36,9 @@ fn the_road_goes_on_to_the_broken_bridge() {
         assert!(desc.iter().all(|l| l.len() <= 70), "{desc:?}");
     }
     let end = w.room(named(&road(46))).unwrap();
-    assert_eq!(end.name, "The Broken Bridge");
+    assert_eq!(end.name, "The New Bridge, South End");
     let ways: Vec<usize> = (0..10).filter(|&i| end.exits[i].target.0 != 0).collect();
-    assert_eq!(ways, [SOUTHEAST as usize], "the only way is back");
+    assert_eq!(ways, [NORTH as usize, SOUTHEAST as usize]);
     // the fork: the hole is still northwest, and the road back southeast
     let fork = w.room(named(&road(33))).unwrap();
     assert_eq!(

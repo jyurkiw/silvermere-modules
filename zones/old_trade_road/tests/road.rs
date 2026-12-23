@@ -80,6 +80,12 @@ const FARM: [(&str, &str); 6] = [
     ("toad_rider", include_str!("../farm/toad_rider.lua")),
 ];
 
+/// The trade post's files, `fourways/<name>.lua`.
+const FOURWAYS: [(&str, &str); 2] = [
+    ("road", include_str!("../fourways/road.lua")),
+    ("town", include_str!("../fourways/town.lua")),
+];
+
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
@@ -193,6 +199,16 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
     dog.number = silvermere_types::ids::MonsterNo(18);
     dog.name = "orc sentry".into();
     w.monsters.insert(dog.number, dog.clone());
+    // and those of the Dragon's Teeth Hills, on the road to the trade post
+    for (n, name) in [
+        (224, "gnoll scout"),
+        (225, "gnoll axeman"),
+        (294, "hobgoblin"),
+    ] {
+        dog.number = silvermere_types::ids::MonsterNo(n);
+        dog.name = name.into();
+        w.monsters.insert(dog.number, dog.clone());
+    }
     // and the farm's undead, the graveyard's skeleton and zombie
     for (n, name) in [(11, "skeleton"), (12, "zombie")] {
         dog.number = silvermere_types::ids::MonsterNo(n);
@@ -311,6 +327,12 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 "packs/asks/asks.lua".into(),
                 "sm.on('do', function() CODE() end)".into(),
             ));
+            for (file, text) in FOURWAYS {
+                src.push((
+                    format!("packs/old_trade_road/fourways/{file}.lua"),
+                    text.into(),
+                ));
+            }
             for (file, text) in FARM {
                 src.push((format!("packs/old_trade_road/farm/{file}.lua"), text.into()));
             }
@@ -393,6 +415,10 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
             }
             for (file, text) in [
                 ("captain_janus", JANUS),
+                (
+                    "fourways_people",
+                    include_str!("../monsters/fourways_people.lua"),
+                ),
                 ("tired_priest", PRIEST),
                 ("giant_cane_toad", TOAD),
                 ("old_forde", FORDE),

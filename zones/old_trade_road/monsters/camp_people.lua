@@ -3,7 +3,7 @@
 -- costs evil points. The sentries are as strong as the orc lieutenant, the captain a good deal past Janus.
 --
 -- Returns { SENTRY, SERGEANT, LOOKOUT, WAGONER, QUARTERMASTER, SMITH, RECRUIT, OFF_DUTY, DRILLMASTER, SURGEON,
--- CHAPLAIN, PRISONER, CAPTAIN }.
+-- CHAPLAIN, PRISONER, CAPTAIN }, and person(t), which makes one more of their kind (Fourways' people).
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -12,7 +12,7 @@ local monsters = sm.require('packs.commons.commons').at_least(1).monsters
 local M = {}
 
 -- A soldier who works in the camp: sword at the hip, and not to be trifled with. `t` changes any of it.
-local function person(t)
+function M.person(t)
     local p = {
         pack = 'old_trade_road', gender = 'he', alignment = 'lawful good',
         level = 10, exp = 350, maxhp = 120, hpregen = 8, energy = 1000,
@@ -29,6 +29,7 @@ local function person(t)
     for k, v in pairs(t) do p[k] = v end
     return monsters.build_monster(p)
 end
+local person = M.person
 
 M.SENTRY = person {
     id = 'camp_sentry', name = 'royal sentry', montype = 'Guard',
@@ -58,6 +59,8 @@ M.SERGEANT = person {
         { 'SUPPLIES', 'The sergeant runs a finger down her slate.', clause = 'old_trade_road_supplies' },
         { 'ROAD', '"Ours, from here to the bridge. Not one orc has marched past this gate since it was hung." '
             .. 'She taps the slate. "Not one."' },
+        { 'BRIDGE', '"Which? The one over the river\'s ours. The one over the gorge is the merchants\'. The army had '
+            .. 'no hand in it." She finds the line on her slate, and reads it to you. "No hand in it."' },
         { 'CAPTAIN', '"North, all the way up. Knock on the tent pole. She doesn\'t like surprises."' },
         { 'PRISONER', '"In the stockade, west of the barracks. Caught him with a goat. He won\'t say why."' },
         { 'HORNS', '"Oh, we hear them. Every time." She frowns at the slate. "And every time I turn out the '

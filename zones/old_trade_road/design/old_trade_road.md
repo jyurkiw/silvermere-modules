@@ -127,8 +127,8 @@ Room 33 is a fork: the orc hole northwest, the old road north. It goes on for 13
   (`goatpath.lua`, [goatpath.md](goatpath.md)).
 - **Lookouts (38, 41 and 44):** one orc sentry or half-orc mercenary each, a den of 1, back 5 minutes after it's
   killed.
-- **The Broken Bridge (46):** two piers in a gorge and no way over, for now. No monsters. The next zone starts on
-  the other side.
+- **The gorge (46):** once the Broken Bridge, now the south end of the merchants' new one. No monsters. Over it the road
+  goes on to Fourways ([trade_town.md](trade_town.md)).
 - **Numbers:** these rooms are added after all the others, so a new server gives the older rooms the same numbers
   as before. They're `trade_road_34` to `trade_road_46` by name, whatever their numbers are.
 
@@ -223,7 +223,7 @@ Captain Janus and a tired priest; the giant cane toad; and random spawns along t
 
 Drafts, not built: the camp behind the gate at room 28 ([army_camp.md](army_camp.md)), and the way the raiders take
 round it to the bridge ([goatpath.md](goatpath.md)), a place to level above 10. That one also takes the road 13 rooms
-past the orc hole, to a broken bridge.
+past the orc hole, to a gorge.
 
 ## Files
 

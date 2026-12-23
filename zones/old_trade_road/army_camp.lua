@@ -4,7 +4,7 @@
 --
 -- Returns { GATE, add(road), ready() }: GATE is the road's room 28, for old_trade_road.lua's path. add adds the rooms
 -- behind it, after everything else, so that on a new server the rooms made before keep their numbers. ready is for
--- once the rooms are defined.
+-- once the rooms are defined. OUTLAW and staff are for Fourways, which has the same rules (fourways/town.lua).
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -14,17 +14,18 @@ local services = sm.require('packs.old_trade_road.army_services')
 
 local M = {}
 
-local OUTLAW = 40   -- evil points: from here the game's guards attack too
+M.OUTLAW = 40   -- evil points: from here the game's guards attack too
 
 -- Somebody of the camp's, there while a player is, back 10 minutes after they're killed
-local function staff(who, n, group)
+function M.staff(who, n, group)
     return rb.lair{ type = 'arena-spawn', group = group or 'NPC', always = { who }, monsters = { who },
         min = n or 1, max = n or 1, per_round = n or 1, regendelay = 10 }
 end
+local staff = M.staff
 
 -- The sentries let everybody in but an outlaw. The army's own soldiers go in and out as they please.
 local function past_the_sentries(_, who)
-    if who and who.class ~= nil and who.evil >= OUTLAW then return 'Not with that face, you don\'t.' end
+    if who and who.class ~= nil and who.evil >= M.OUTLAW then return 'Not with that face, you don\'t.' end
 end
 
 M.GATE = {

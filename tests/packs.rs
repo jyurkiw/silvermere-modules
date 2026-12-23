@@ -80,6 +80,8 @@ mod old_trade_road_bull_yard;
 mod old_trade_road_farm;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]
 mod old_trade_road_farmstead;
+#[path = "../zones/old_trade_road/tests/fourways.rs"]
+mod old_trade_road_fourways;
 #[path = "../zones/old_trade_road/tests/goatpath.rs"]
 mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/goatpath_quest.rs"]
