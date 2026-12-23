@@ -125,7 +125,7 @@ if sm.listening('war:front_moved') then front_moved(describe_front()) end
 
 ### `sm.tier()`
 
-The tier your code is running at: `'blow'`, `'action'`, `'event'` or `'load'`. Use it in a helper that both blow hooks and commands call. **Tier:** any.
+The tier your code is running at: `'blow'`, `'action'`, `'event'`, `'long'` or `'load'`. Use it in a helper that both blow hooks and commands call. **Tier:** any.
 
 ### `sm.after_blow(fn)`
 
@@ -160,6 +160,14 @@ s.last_prayer = sm.now()
 ```
 
 3600 is the seconds in an hour. `or 0` covers a player who has never prayed, whose saved value is `nil`.
+
+### `sm.log(level, text)`
+
+A line in the server's own log, for its sysop: a setting that's wrong, or something worth a record. The line has your pack's name on it.
+
+- **`level`** is `'info'`, `'warn'` or `'error'`.
+- **`text`** is put on one line, and cut at 1,000 characters.
+- **Tier:** Action. To follow what your script does while you write it, use `sm.debug_write` below.
 
 ### `sm.debug_write(name, line)`
 
