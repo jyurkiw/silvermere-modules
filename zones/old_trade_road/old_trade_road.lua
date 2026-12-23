@@ -166,13 +166,13 @@ rb.path(road, {
             [[This sturdy wooden bridge has seen better days, but a squad of royal army
               soldiers stand guard as a royal engineer studies the bridge, taking stock of what
               repairs are necessary.]],
-            -- three while a player is here: always the engineer, and soldiers and archers
+            -- three while a player is here, or two or four by the camp's supplies (supplies.lua): always the engineer, and soldiers and archers
             -- guarding him; a kill holds the next spawn back 5 minutes, so a squad cut down
             -- stays down a while
             rb.lair{ type = 'arena-spawn', group = 'Wanderer',
                 always = { M.ROYAL_ARMY_ENGINEER },
                 monsters = { M.ROYAL_ARMY_SOLDIER, M.ROYAL_ARMY_WITCHUNTER, M.ROYAL_ARMY_ARCHER },
-                min = 3, max = 3, per_round = 3, regendelay = 5 }),
+                min = 4, max = 4, per_round = 4, regendelay = 5 }),
         [16] = bridge_room('western_bridge_north',
             [[The sturdy wooden bridge ends here, its last planks resting on a stone footing
               set into the riverbank. Behind you, royal army soldiers stand guard over the
@@ -280,6 +280,7 @@ sm.require('packs.old_trade_road.maze.maze').define()
 
 -- the rooms have their numbers now
 sm.require('packs.old_trade_road.bull_yard').ready()
+sm.require('packs.old_trade_road.supplies').ready()
 sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 goatpath.ready()
 army_camp.ready()

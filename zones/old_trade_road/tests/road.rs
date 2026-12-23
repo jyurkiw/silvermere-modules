@@ -286,6 +286,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
                 ("army_camp", include_str!("../army_camp.lua")),
+                ("supplies", include_str!("../supplies.lua")),
                 (
                     "monsters/camp_people",
                     include_str!("../monsters/camp_people.lua"),
@@ -586,14 +587,14 @@ fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
         RoomId(north.room.0),
         "and back"
     );
-    // the royal army squad is the middle room's: three, a kill holding the next back 5 minutes
+    // the royal army squad is the middle room's: four at the most, a kill holding the next back 5 minutes
     let squad = |k: RoomKey| {
         let r = room(k);
         (r.minlevel, r.maxlevel, r.maxmonsters, r.regendelay)
     };
-    assert_eq!(squad(middle), (0, 0, 3, 5));
-    assert_ne!(squad(south).2, 3, "no squad at the ends");
-    assert_ne!(squad(north).2, 3, "no squad at the ends");
+    assert_eq!(squad(middle), (0, 0, 4, 5));
+    assert_ne!(squad(south).2, 4, "no squad at the ends");
+    assert_ne!(squad(north).2, 4, "no squad at the ends");
     lua::stop();
 }
 
