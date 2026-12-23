@@ -191,14 +191,14 @@ An event on the events library, like the supply wagon and the raid.
 
 | Stage | How long | What |
 |---|---|---|
-| **Loading** | 10 minutes | the wagons stand in the yard. Word goes round the post, the bridge and the park |
-| **To Silvermere** | about 70 minutes | 140 rooms at 30 seconds, and longer for every fight |
+| **Loading** | 10 minutes | the wagons stand in the yard, where nobody can fight. Word goes round the post, the bridge and the park. The guards join them in the street |
+| **To Silvermere** | about 80 minutes | 141 rooms at 30 seconds, and longer for every fight |
 | **In the park** | 1 hour | each wagon that made it is a shop |
 | **To Khazarad** | about 80 minutes | out of the east gate, through the Darkwood and the valley, to the dwarves' gates |
 | **Gone** | | *The merchants retire their wagons and head home...* |
 
 - **How often:** 13 to 21 hours from the start of one to the start of the next, drawn anew each time.
-- **Not during a raid.** It won't set out while one is on. If a raid begins with the caravan out, they meet, and it goes badly.
+- **Not during a raid.** It won't set out while one is on, and one that's loading waits for it to end. If a raid begins with the caravan out, they meet, and it goes badly.
 - **A wagon goes with its own people, a room behind the one ahead.** A room holds 15 monsters at the most, and four wagons with everyone are up to 24.
 - **To Khazarad they go by road,** 156 rooms and no hidden ways. The packs belong to the old trade road, so nothing comes after them there.
   A player still can.
@@ -216,7 +216,8 @@ All are real monsters a player can meet, follow, heal or attack.
 | **Guard** | 2 or 3 a wagon | 300 | 35/3 | two blows of 5-18 |
 
 - **The guards go first.** While a wagon has a guard standing, 3 blows in 4 meant for the wagon or its merchants hit a guard instead:
-  *"The caravan guard moves to protect the trade wagon."* That's the game's own line, and it's the same for a player's blows as for a monster's.
+  *"caravan guard moves to protect trade wagon"*. That's the game's own line. For a monster it's drawn every round. For a player it's drawn once, as
+  they start an attack, because the game can't turn a fight that has begun: when that guard is dead they attack again, and it's drawn again.
 - **Nobody in it heals,** not even with time. Players can heal and strengthen the guards and the merchants, **one at a time:** spells on a whole room or
   party don't touch them. Nothing mends a wagon.
 - **They and the road's monsters are enemies on sight,** both ways. The royal army and the townspeople are not.
@@ -232,8 +233,22 @@ northern half, and the tribes on the southern. That's on top of whatever lives t
 | **A caravan of three** | 4 to 7 | 3 to 5 |
 | **A caravan of four** | 6 to 8 | 6 to 8 |
 
+The places are at least 5 rooms apart, and none is within sight of the post or of the city's gate. **A pack that wins** stands about for 10 minutes, and goes when
+nobody's looking, if the burning wagon hasn't killed it first.
+
 **Four wagons are a richer prize, and more of the horde comes for them.** The horns on the hills say so before it sets out: one for three wagons, and a
 whole ring of them for four. Nobody is told what that means.
+
+**Measured in the real game, with nobody helping:** 432 caravans of three and 432 of four, by the test `caravans_nobody_helps`.
+
+| Wagons that got in | None | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| **Three set out** | 53% | 26% | 13% | 8% | |
+| **Four set out** | 100% | 0% | 0% | 0% | 0% |
+
+**That's 67% of all caravans lost whole,** so the packs stay as they were drawn up. With 5 to 7 packs for three wagons it's 77%.
+
+What help is worth has only been simulated:
 
 | Who helps | Three wagons: all lost | all get in | Four wagons: all lost | all get in | **all, and all 8 merchants** |
 |---|---|---|---|---|---|
@@ -247,15 +262,13 @@ whole ring of them for four. Nobody is told what that means.
 
 From 400 journeys each, by [trade_town/caravan.py](trade_town/caravan.py), with the engine's hit and damage rules.
 
-- **With nobody there,** that comes to about 73% of all caravans lost whole.
+- **With nobody there,** the simulation has about 73% of all caravans lost whole, a little more than the game.
 - **A few level 20s** can bring three wagons home. Four wagons take a crowd, and characters a long way past the road's own level.
 - **The guards decide it.** Keeping them alive is what an escort does.
 - **What I guessed:** what a player does in a round, from 20-45 damage at level 20 to 100-180 at 50; one in three heals, one guard or merchant a round, and
   a dozen times between fights; they all help one wagon at a time; and none of them ever dies. The last makes the table kinder than the road will be.
 - **What it leaves out:** the monsters that live there, the patrols and the burning wagons.
 - **No scaling.** The packs go by the caravan, never by who is with it.
-
-I'll measure it again in the real game once it's built, as the raid was, and set the packs to hit 70%.
 
 ### What the packs pay
 
@@ -338,7 +351,9 @@ Players may, and some will. It shouldn't be the cheap way to a runic sword:
 
 - **A killed wagon spills 1 to 3 things from the *Good* shelf,** as ordinary items on the ground. The rest burns. Nothing dearer is ever spilled.
 - **A merchant** drops a purse of 20 to 60 gold. **A guard** drops the sword and mail they wear, one time in four.
-- **It makes you an outlaw by degrees,** as killing any good person in the city does. *To check:* how much each kind counts.
+- **It makes you an outlaw by degrees,** as attacking any good person in the city does: 10 evil points, and at 40 you're an outlaw. The game counts them as
+  the attack starts, not for the kill, and only on somebody who isn't after you already. They all are after the first, so it's about 10 for a room, not for each of them.
+- **A merchant's purse** is an item. USE PURSE has the gold in it.
 - **It's the same whoever kills them.** So a pack that wins leaves the same things lying there.
 
 ## 7. For the looting pack, later
