@@ -1,76 +1,113 @@
-# The trade town and its caravans (design)
+# The trade post and its caravans (design)
 
-**Status: a proposal.** Nothing is built. Section 9 has the questions. Names, prices and numbers marked *proposed* are mine to
-change.
+**Status: the design is finished.** Nothing is built yet. Section 9 has what's settled. Numbers
+marked *proposed* are mine to change.
 
-Across the gorge the old trade road goes on to a small trade town at a crossroads. From there a caravan sets out for Silvermere every
-few hours, and most of its wagons burn on the way unless somebody walks with it. The ones that get through open shop in the park, and
-sell things nobody else has.
+Across the gorge the old trade road turns east, and comes to a trading post straight north of Silvermere. The black horse has it surrounded.
+Two or three times in two days a caravan sets out for the city all the same, and most never get there unless somebody walks with them. A wagon
+that does opens shop in the park, and sells things nobody else has.
 
 ## 1. In short
 
 | | |
 |---|---|
 | **The bridge** | a new one over the gorge, where the Broken Bridge is now |
-| **The road** | about 20 rooms, winding north and northwest |
-| **The town** | a crossroads and 12 buildings, *proposed name* **Fourways** |
-| **Roads out** | north, south, east and west, about 20 rooms each, all dead ends for now |
+| **The road** | about 60 rooms, north and then curving east |
+| **The post** | **Fourways:** longer east to west, 12 buildings, 7 roads |
+| **Dead ends** | six of the seven roads, 20 rooms each, for zones to come |
 | **In the wizard's tower** | a trainer for levels 15 to 30, and shops that fill the Blue Tower's gaps |
-| **The caravan** | 3 or 4 wagons, each with 1 or 2 merchants and 2 or 3 guards |
-| **With no help** | about 7 wagons in 10 are lost |
-| **The prize** | a shop in the park for each wagon that arrives with a merchant |
+| **The caravan** | every **13 to 21 hours.** 3 wagons seven times in ten, otherwise 4. Each with 1 or 2 merchants and 2 or 3 guards |
+| **With no help** | about 7 caravans in 10 are lost, every wagon. One of four wagons always is |
+| **The prize** | a shop in the park for each wagon that arrives with a merchant. Four wagons and eight merchants, all home, and there may be something better |
 
-About 130 new rooms, all on the Old Trade Road's own map. They're numbered after the ones there now, so no room changes its number.
+About 210 new rooms, all on the Old Trade Road's own map. They're numbered after the ones there now, so no room changes its number.
 
 ## 2. The way there
 
-**The bridge, 3 rooms.** The two old piers still stand, and somebody has laid new timber over them.
+**Where it is.** Measured from the fountain, one step a room:
 
-- *The Broken Bridge* (room 46) becomes the south end and gets a new description. It keeps its number.
-- The merchants' guild built it. The army had no hand in it, and says so.
+| | East | North |
+|---|---|---|
+| River Street | 0 | 15 |
+| The labyrinth | -13 to 11 | 27 to 46 |
+| The Broken Bridge | **-45** | 42 |
+| **Fourways' south gate** | **1** | **81** |
 
-**The road, 20 rooms:** `N NW N N NW W NW N N NW N NW W NW N N NW N NW N` (*proposed*). It's better kept the nearer it gets to town:
-wheel ruts, then gravel, then paving.
+That's 35 rooms north of the labyrinth, and straight above the fountain.
 
-**Who lives on it:** the wilder kinds from the road's north end, with lairs in 4 or 5 rooms. The last three rooms before the town are quiet.
+**The bridge, 3 rooms.** The two old piers still stand, and somebody has laid new timber over them. *The Broken Bridge* becomes its south end, with a
+new description and the same number. The merchants' guild built it. The army had no hand in it, and says so.
 
-## 3. The town
+**The road, 60 rooms.** The first draft's 20 can't get there: the bridge is 45 rooms west of Silvermere, and the road has to make all of that up.
+It winds, and never crosses itself:
 
 ```
-                          to the north (20)
-                                 |
-                 [Stables]--[North St]--[Wagon Yard]
-                                 |
-               [Tannery]    [North St]     [Bank]
-                       \         |         /
- west (20)--[West St]--[West St]--(Fourways)--[East St]--[East St]--east (20)
-                |          |     |     |           |          |
-           [Chandler]  [Tower]   |  [Inn]     [Guildhall]  [Healer]
-                                 |
-              [Smithy]------[South St]------[General Store]
-                                 |
-                            [South St]------[Guard House]
-                            /         \
-                 to the south (20)    the trade road, southeast to Silvermere
+N NW N NW N N N NE N NE N NE NE E NE N NE E NE NE E E SE E NE E NE NE E NE
+E E SE E NE NE E NE E NE NE E NE E E NE N NE E NE NE E NE NE E NE E E NE N
 ```
 
-- **12 buildings.** All are open to anyone but outlaws, as the army's camp is. No monsters inside the town.
-- **The trade road comes in at the southeast corner,** as a fifth road, so all four of the others can lead somewhere new.
+It comes up to the south gate, where a signpost says *SOUTH ROAD LEADS TO SILVERMERE!*
+
+**Who lives along it.** It gets harder the further you go:
+
+| | Lives there | As hard as |
+|---|---|---|
+| **First 20 rooms** | the tribes' orcs and goblins | the road south of the bridge |
+| **Next 20** | orcs, with gnoll scouts among them | between the two |
+| **Last 20, and round the post** | gnolls, hobgoblins and orcs | the Dragon's Teeth Hills |
+
+The gnolls are the stock ones that live in those hills now: 100 to 130 hit points, armour 40 to 45, 325 to 375 experience. The hobgoblin is stock as well, and a
+little above them, with 190 hit points for 650.
+
+### The siege
+
+The post is surrounded, under the same black horse as the orcs near Silvermere. That's how the place *is,* and not an event. Nobody attacks
+the post itself.
+
+- **War bands** of gnolls, hobgoblins and orcs keep to the last rooms of every road, just out of bowshot.
+- **The Royal Army** walks those rooms in patrols of four, from the gates and back.
+- **They fight wherever they meet,** and you can join in, or heal the soldiers, as at the bridge now.
+- **No new camp.** The soldiers belong to the gates and the guard house.
+- **Inside** you see what a siege does: carts across the side streets, arrows in the roofs, prices to match.
+- **Only near players.** With nobody around, neither side is out, so it costs the server nothing.
+
+## 3. The post
+
+```
+ NW                                N                                NE
+   \                               |                               /
+    \  Stables Chandler Tower      |       Inn    Bank   Healer   /
+     \    |       |       |        |        |      |       |     /
+ W --Gate-St.-----St.-----St.--(Fourways)--St.----St.-----St.--Gate-- E
+          |       |       |        |        |      |       |     \
+       Tannery Smithy  General     |    Guildhall Yard   Guard    \
+                                   |                               SE
+                               South Gate
+                                   |
+                            S, to Silvermere
+```
+
+- **One long street,** 9 rooms from gate to gate, with a short lane north and south from the middle. 12 buildings, six a side.
+- **Seven roads:** the old trade road is the **south** road. West, northwest, north, northeast, east and southeast are new.
+- **It has been Fourways** since there were four. Nobody has got round to changing the sign.
+- **Open to anyone but outlaws,** as the army's camp is. No monsters inside.
 - **The wagon yard** is where caravans load. Anyone there can see one getting ready.
-- **Guards at each way in** keep the road's monsters out.
 
-**The four dead ends** are left as places a later zone can start from, each with a reason you can't go on:
+**The six dead ends,** 20 rooms each. A few placeholder monsters for levels 15 to 20 live on them, two or three lairs a road, using the kinds above.
+Each stops for a reason a later zone can take away, and nothing on them says what comes after:
 
 | Road | Ends at |
 |---|---|
-| North | a pass shut by snow |
-| East | a ferry landing with no ferry |
-| South | the gorge again, further west, with no bridge |
 | West | a forest that has closed over the road |
+| Northwest | the gorge again, with no bridge |
+| North | a pass shut by snow |
+| Northeast | a wall across the road, and a gate with no handle on this side |
+| East | a ferry landing with no ferry |
+| Southeast | a landslide |
 
 ### The wizard's tower, 5 rooms
 
-A short tower a few steps from the crossroads. Its wizard has been thrown out of better ones, and thinks Jorah overcharges.
+A short tower a few steps from the crossroads. Its wizard, **Aldous Pell,** has been thrown out of better ones, and thinks Jorah overcharges.
 
 | Floor | What |
 |---|---|
@@ -142,14 +179,17 @@ An event on the events library, like the supply wagon and the raid.
 
 | Stage | How long | What |
 |---|---|---|
-| **Loading** | 10 minutes | the wagons stand in the yard. Word goes round the town, the bridge and the park |
-| **On the road** | about an hour | a room every 30 seconds, and longer for every fight |
+| **Loading** | 10 minutes | the wagons stand in the yard. Word goes round the post, the bridge and the park |
+| **To Silvermere** | about 70 minutes | 140 rooms at 30 seconds, and longer for every fight |
 | **In the park** | 1 hour | each wagon that made it is a shop |
-| **Gone** | | the merchants pack up and drive off |
+| **To Khazarad** | about 80 minutes | out of the east gate, through the Darkwood and the valley, to the dwarves' gates |
+| **Gone** | | *The merchants retire their wagons and head home...* |
 
-- **How often:** 4 to 6 hours from the end of one to the start of the next, *proposed*.
+- **How often:** 13 to 21 hours from the start of one to the start of the next, drawn anew each time.
 - **Not during a raid.** It won't set out while one is on. If a raid begins with the caravan out, they meet, and it goes badly.
-- **The wagons travel together,** as one caravan with one line as it comes in, not twenty.
+- **A wagon goes with its own people, a room behind the one ahead.** A room holds 15 monsters at the most, and four wagons with everyone are up to 24.
+- **To Khazarad they go by road,** 156 rooms and no hidden ways. The packs belong to the old trade road, so nothing comes after them there.
+  A player still can.
 - **It never stops for players.** Nobody has to be there for it to run, but one player must be in the game.
 - **It's saved every half minute,** so a restart carries on from the same place.
 
@@ -159,38 +199,56 @@ All are real monsters a player can meet, follow, heal or attack.
 
 | | How many | Hit points | Armour | Fights |
 |---|---|---|---|---|
-| **Wagon** | 3 or 4 | 400 | 10/4 | never |
-| **Merchant** | 1 or 2 a wagon | 80 | 20/1 | badly, 2-8 |
+| **Wagon** | 3, or 4 three times in ten | 400 | 10/4 | never |
+| **Merchant** | 1 or 2 a wagon, and always 2 in a caravan of four | 80 | 20/1 | one with a **crossbow,** or one who casts a **mage's bolts:** 6-20 |
 | **Guard** | 2 or 3 a wagon | 300 | 35/3 | two blows of 5-18 |
 
-- **Nobody in it heals by itself.** Players can heal and strengthen the guards and the merchants, with any spell they could cast on
-  another player. Not the wagons.
-- **They and the road's monsters are enemies on sight,** both ways: dogs, cicadas, toads, goblins, orcs, everything.
-  The royal army and the town's people are not.
-- **A player who attacks any of them** has every guard in the room on them for the rest of the fight.
+- **The guards go first.** While a wagon has a guard standing, 3 blows in 4 meant for the wagon or its merchants hit a guard instead:
+  *"The caravan guard moves to protect the trade wagon."* That's the game's own line, and it's the same for a player's blows as for a monster's.
+- **Nobody in it heals,** not even with time. Players can heal and strengthen the guards and the merchants, **one at a time:** spells on a whole room or
+  party don't touch them. Nothing mends a wagon.
+- **They and the road's monsters are enemies on sight,** both ways. The royal army and the townspeople are not.
+- **A player who attacks any of them** has every guard and merchant in the room on them for the rest of the fight.
 
 ### What comes after them
 
-Eight times on the way, in places drawn anew each journey, a pack of 8 to 10 of the tribes' fighters comes out at the caravan.
-That's on top of whatever lives there.
+Several times on the way, in places drawn anew, packs come out at the caravan, one at each wagon. Gnolls, hobgoblins and orcs do it on the
+northern half, and the tribes on the southern. That's on top of whatever lives there.
 
-| Who helps | Wagons lost | Every wagon lost | None lost |
-|---|---|---|---|
-| **Nobody** | **73%** | 52% | 5% |
-| 1 player | 59% | 38% | 13% |
-| 2 | 47% | 25% | 20% |
-| 4 | 25% | 7% | 43% |
-| 6 | 10% | 0% | 71% |
+| | Times | At each wagon |
+|---|---|---|
+| **A caravan of three** | 4 to 7 | 3 to 5 |
+| **A caravan of four** | 6 to 8 | 6 to 8 |
 
-From 500 journeys each, by [trade_town/caravan.py](trade_town/caravan.py), with the engine's hit and damage rules.
+**Four wagons are a richer prize, and more of the horde comes for them.** The horns on the hills say so before it sets out: one for three wagons, and a
+whole ring of them for four. Nobody is told what that means.
 
-- **What I guessed:** each player does 12 to 30 damage a round, is a target like any other, and never dies.
-- **What it leaves out:** healing, the monsters that live there, and the burning wagons.
-- **The guards nearly always live.** The wagons are what's lost, since everything is hit evenly. So standing in front of a wagon and
-  killing fast is what helps.
-- **No scaling.** The packs are the same size whoever is there.
+| Who helps | Three wagons: all lost | all get in | Four wagons: all lost | all get in | **all, and all 8 merchants** |
+|---|---|---|---|---|---|
+| **Nobody** | 61% | 1% | 100% | 0% | 0% |
+| 1 at level 20 | 19% | 12% | 100% | 0% | 0% |
+| 3 at level 20 | 0% | 94% | 0% | 0% | 0% |
+| 6 at level 20 | 0% | 100% | 0% | 10% | **4%** |
+| 6 at level 35 | 0% | 100% | 0% | 73% | **41%** |
+| 6 at level 50 | 0% | 100% | 0% | 95% | **67%** |
+| 10 at level 50 | 0% | 100% | 0% | 100% | **94%** |
+
+From 400 journeys each, by [trade_town/caravan.py](trade_town/caravan.py), with the engine's hit and damage rules.
+
+- **With nobody there,** that comes to about 73% of all caravans lost whole.
+- **A few level 20s** can bring three wagons home. Four wagons take a crowd, and characters a long way past the road's own level.
+- **The guards decide it.** Keeping them alive is what an escort does.
+- **What I guessed:** what a player does in a round, from 20-45 damage at level 20 to 100-180 at 50; one in three heals, one guard or merchant a round, and
+  a dozen times between fights; they all help one wagon at a time; and none of them ever dies. The last makes the table kinder than the road will be.
+- **What it leaves out:** the monsters that live there, the patrols and the burning wagons.
+- **No scaling.** The packs go by the caravan, never by who is with it.
 
 I'll measure it again in the real game once it's built, as the raid was, and set the packs to hit 70%.
+
+### What the packs pay
+
+There's no reward for getting the caravan through. Instead, **every monster that comes out in a scripted ambush drops three times its gold, and 2 more:**
+never less than 2 gold. That's for the supply wagon's ambushes as well. The raid isn't an ambush, so its raiders pay what they do now.
 
 ### A burning wagon
 
@@ -198,7 +256,7 @@ I'll measure it again in the real game once it's built, as the raid was, and set
 
 - **It takes the place of a wagon that's killed,** in the same room. It stays 30 minutes, then falls in on itself.
 - **1 to 3 fire damage a round to everyone in the room,** players and monsters. Resistance to fire counts.
-- **It can't be attacked, and does nothing else.** Two in a room burn twice.
+- **It's a hazard.** It's no longer a monster: it can't be attacked, targeted or put out. Two in a room burn twice.
 - **A restart** doesn't put it out early.
 
 **Its merchants** walk on with the other wagons if they live, but a merchant without a wagon doesn't open a shop.
@@ -207,38 +265,66 @@ I'll measure it again in the real game once it's built, as the raid was, and set
 
 Each wagon that arrives with a merchant alive parks in a Park room of its own around the Fountain, so LIST and BUY work as in any shop.
 
-- **Before that they sell nothing.** Ask in town or on the road and they say so: *"In the park. If there's still a wagon."*
-- **Each merchant brings 5 things,** one of each, drawn at random. A wagon with two has 10.
+- **Before that they sell nothing.** Ask at the post or on the road and they say so: *"In the park. If there's still a wagon."*
+- **Each merchant brings 5 things,** one of each. A wagon with two has 10.
 - **Bought is gone.** They don't buy anything.
 - **They're drawn as the caravan leaves,** not in the park, so what's lost on the road is really lost.
 
-| Shelf | Chance, each thing | What | Price |
+**What they bring:** weapons, armour and worn things that aren't limited, and that a shop sells or a monster drops somewhere. **Nothing any quest gives or
+asks for:** that's for earning. That leaves about 100 things of level 15 and up.
+
+| Shelf | For levels | Chance, each thing | Price, *proposed* |
 |---|---|---|---|
-| **Good** | 60% | the raid chest's gear and magical lists | twice the Blue Tower's |
-| **Rare** | 30% | starsteel, dragon armour, the raid chest's prizes | 3 times |
-| **Wonder** | 9% | below | 50,000 to 200,000 gold |
-| **Legend** | 1% | below | 500,000 gold and up |
+| **Good** | 15 to 25 | 60% | 5 to 30 platinum |
+| **Better** | 30 to 40 | 33% | 50 platinum to 2 runic |
+| **Best** | 45 and up | 7% | 2 to 4 runic |
 
-A caravan with four wagons in has about 30 things, so usually two or three wonders. A legend turns up in about one full caravan in four.
+(A runic is 100 platinum, or 10,000 gold.)
 
-**Some wonders and legends** (*all proposed*, to show how far I'd go):
+- **Something for everyone.** Each wagon always has a weapon, a piece of armour, and something a caster would want.
+- **I set the prices, by level and strength.** The game's own are no guide.
+- ***Best* is a short list,** nine things: the lunar chainmail, the ethereal sabre, the platinum gauntlets and a few more. Nearly everything else at that level
+  belongs to a quest.
 
-| | Shelf | What it does |
-|---|---|---|
-| **Ring of the Second Breath** | wonder | once a day, a blow that would kill you leaves you on 1 hit point |
-| **Boots of the Long Road** | wonder | moving costs nothing, however much you carry |
-| **Quiver of Kindling** | wonder | every arrow does 5 to 15 more, as fire |
-| **Merchant's Scales** | wonder | shops sell to you as if your charm were 100 |
-| **Drakelord's Hauberk** | legend | scale, 340/120, resists fire and cold by half |
-| **Widow's Needle** | legend | a rapier, 12-34 at 1200 speed, and its criticals can't be dodged |
-| **The Crown Nobody Sold** | legend | +10 to every stat. Everyone in the game hears who bought it |
+### The prize
+
+**One thing, at the very most, in a whole caravan,** for 8 to 25 runic. All of this has to be so:
+
+1. the caravan set out with **four** wagons;
+2. **all four wagons** reach the park;
+3. **all eight merchants** are alive when they do;
+4. and then it's **an even chance** whether there is one.
+
+- **Nobody is told** what was or wasn't there. It's on one merchant's list, or it isn't.
+- **It's drawn in the park,** unlike the rest, so there's never one to be had by robbing the caravan.
+- **How rare:** three caravans in ten have four wagons, so one in seven at the very best. That's one in five days, if nobody ever loses a merchant.
+
+**What it is:** like a limited item that a **boss drops,** with every number a few points lower, and a name and description of its own. Nothing says what
+it's a copy of. No item that any quest gives or asks for is copied. Twelve to start with, such as:
+
+| Sold as | Damage | Speed | Accuracy | After | Which has | Dropped by |
+|---|---|---|---|---|---|---|
+| **Nightfall** | 26-70 | 3550 | 13 | Dusk | 29-74, 3500, 15 | Darken Beast Lord |
+| **ashen scythe** | 18-76 | 3750 | 0 | nightblack scythe | 20-80, 3700, 0 | death minion |
+| **exile's longsword** | 13-37 | 2050 | 8 | Sword of Ozrinom | 15-40, 2000, 10 | Ozrinom the Vampire Lord |
+| **cinderblade** | 16-37 | 2250 | 0 | hellblade | 18-40, 2200, 0 | Devil Fiend Malivek |
+| **wyrmtooth blade** | 11-32 | 2050 | 8 | dragonfang ninjato | 13-35, 2000, 10 | Shadow Master |
+| **headsman's axe** | 17-68 | 4050 | 0 | mithril executioner's axe | 19-72, 4000, 0 | Bloody Executioner |
+
+| Sold as | Armour | After | Which has | Dropped by |
+|---|---|---|---|---|
+| **thunderhead corselet** | 365/152 | stormmetal corselet | 380/160 | storm giant commander |
+| **duskmail corselet** | 325/142 | shadowy corselet | 340/150 | Lord Feyr |
+| **stargazer's helm** | 113/46 | star helm | 120/50 | Dreadlord of Blood |
+
+- **Whatever else the first one does** (resistances, stats, extra damage) is a few points lower too. A power that can't be lowered is left off.
+- **They aren't limited.** They're rare because of what it takes.
 
 ## 6. When somebody attacks them
 
-Players may, and some will. It shouldn't be the cheap way to a legend:
+Players may, and some will. It shouldn't be the cheap way to a runic sword:
 
-- **A killed wagon spills 1 to 3 things from the *Good* shelf,** as ordinary items on the ground. The rest burns. Rare things, wonders and
-  legends are never spilled.
+- **A killed wagon spills 1 to 3 things from the *Good* shelf,** as ordinary items on the ground. The rest burns. Nothing dearer is ever spilled.
 - **A merchant** drops a purse of 20 to 60 gold. **A guard** drops the sword and mail they wear, one time in four.
 - **It makes you an outlaw by degrees,** as killing any good person in the city does. *To check:* how much each kind counts.
 - **It's the same whoever kills them.** So a pack that wins leaves the same things lying there.
@@ -267,35 +353,34 @@ what I'd do now so it fits:
 | Rooms, shops, trainer, talk | built |
 | The journey, sides, packs, fights nobody sees, restarts | built: `events` |
 | Healing the guards | built: `friendly_spells` |
-| Ambushes, a wagon that's a monster | built, for the supply wagon |
+| A wagon that's a monster, ambushes | built, for the supply wagon |
+| **Guards who step in front** | against a player, the engine has it. Between monsters, **new in `events`,** which picks who hits whom |
+| **Several wagons in a line** | **new in `events`** |
 | **Taking a player's money** | **new in the engine:** scripts can give coins, but not take them. The park shops need it, since their stock changes while the server runs |
+| **Coins from an ambush** | **new in the engine:** a script can drop an item, but not coins |
 | **Burning wagon,** the damage each round | a script |
 | **Drops from a fight nobody sees** | **to check** |
 
 **The build order,** each a pull request:
 
-1. Engine: taking coins.
-2. The bridge, the road, and the town with its people. No services.
-3. The new weapons, bows and armour, and the tower with its shops and trainer.
-4. The four roads out.
-5. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%.
-6. The shops in the park, and the wonders.
-7. `#debug spawn event trade_caravan`, `debug.md`, and a chapter in the book.
+1. Engine: taking coins, and dropping them.
+2. Ambushes that pay, for the supply wagon at once.
+3. The bridge, the road, and the post with its people. No services.
+4. The new weapons, bows and armour, and the tower with its shops and trainer.
+5. The six roads out, the war bands and the patrols.
+6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%.
+7. The shops in the park, the prize, and the way to Khazarad.
+8. `#debug spawn event trade_caravan`, `debug.md`, and a chapter in the book.
 
-**Room on the server:** about 35 monsters at once, most of them the caravan itself. The raid needs 75.
+**Room on the server:** about 60 monsters at once at worst, 24 of them the caravan itself. The raid needs 75.
 
-## 9. Questions
+## 9. Settled
 
-1. **Is the 70% each wagon's chance, or the whole caravan's?** *Proposed: each wagon's.* Then all of them are lost about half the time, and
-   some get in the rest.
-2. **Is the trade road a fifth way into town?** You asked for roads out N, S, E and W that all dead-end, so I've brought it in at the southeast corner.
-   The other way is that it *is* the south road, with three new ones.
-3. **What pays the escort?** You didn't ask for anything. *Proposed:* 2,000 experience and 20 gold for each wagon that gets in, to everyone who
-   killed something on the way, and the first five minutes in the shops to themselves.
-4. **How far should the wonders and legends go?** Section 5 has seven. Are they the right size, too much, or not ridiculous enough? And are the
-   prices right for what your players carry?
-5. **What lives on the four roads?** *Proposed:* monsters for levels 15 to 20, thin on the ground, using kinds the pack has now. Or leave them empty until
-   there's somewhere for them to lead.
-6. **The town's name,** and the wizard's. *Proposed:* Fourways, and Aldous Pell.
-7. **Do the merchants go home?** *Proposed: no,* they drive off and are gone. Walking back would give players a second chance at them, and doubles the
-   time they're on the road.
+- **Lost caravans:** 70% is the whole caravan's chance with nobody helping, over caravans of three and four together.
+- **The road** is 60 rooms, and is the post's south road. The post is north of Silvermere.
+- **Pay:** none for the escort. Ambushes drop three times the gold, and 2 more.
+- **The shops:** nothing that belongs to a quest. One prize at most, copied from limited boss drops only.
+- **Four wagons home** takes high-level help. The bigger rewards are gated behind the realm working together.
+- **The rest:** the names, placeholder monsters on the dead ends, on to Khazarad and gone, a burning wagon is a hazard, and every 13 to 21 hours.
+
+Nothing is waiting for an answer.
