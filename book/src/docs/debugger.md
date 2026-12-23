@@ -29,12 +29,13 @@ It needs silvermere-lua's pull requests #64-#67 (pack events, tagged tells, debu
 | Typed | Does |
 |---|---|
 | `#debug` | lists this character's subscriptions |
-| `#debug list` | lists the packs that registered feeds, with what each feed shows |
+| `#debug list` | lists the packs that registered feeds, with what each feed shows, and the packs' own commands |
 | `#debug on <pack> [level]` | subscribes to every feed of a pack |
 | `#debug on <pack>.<feed> [level]` | subscribes to one feed |
 | `#debug off <pack>[.<feed>]` | unsubscribes |
 | `#debug off all` | unsubscribes from everything |
 | `#debug mode [screen\|file\|both]` | shows or sets where the lines go |
+| `#debug <command> ...` | runs a pack's own command, one of those in `#debug list` |
 
 - **Levels:** `error`, `info` and `trace`, from quietest to loudest. A subscription at `info` gets `error` and `info` lines. `info` is the default.
 - **Per character:** each character has their own subscriptions and mode, kept across logins. Run two characters at once to watch two feeds, or one feed from two rooms.
@@ -88,6 +89,21 @@ end)
 - **`dbg.log(pack, feed, level, format, ...)`** formats with `string.format`. It returns at once when nobody is subscribed, so leave your debug lines in. A bad format doesn't fail your hook: the line says what was wrong with it.
 - **`dbg.wanted(pack, feed)`** is true when anyone is subscribed. Check it before building text that costs something, such as walking a table.
 - **Choosing levels:** use `info` for decisions (what happened and why), `trace` for the numbers behind them, and `error` for what shouldn't happen.
+- **`dbg.command(pack, { words, usage, help, run })`** gives `#debug` a command of your pack's own, for testing things without waiting for them:
+
+  ```lua
+  dbg.command('war', {
+    words = 'spawn battle',                 -- typed as: #debug spawn battle ...
+    usage = '[place]',                      -- shown after the words in #debug list
+    help = 'starts a battle now',           -- and what it does
+    run = function(p, args)                 -- p is the operator who typed it
+      start_battle(args[1] or 'the ford')   -- args: the words after yours, as typed
+      p:tell('A battle begins.')
+    end,
+  })
+  ```
+
+  Only operators can run it, as with the rest of `#debug`. `words` are lower-case, one or more. When two commands fit, the one with more words runs. `show`, `list`, `on`, `off` and `mode` are taken, and so are another pack's words: both are an error at load.
 - **Document your lines** in a `debug.md` in your pack's folder: each feed, a sample of each line, and what every part of it means. See `classes/war_mage/debug.md`.
 
 ## The pieces underneath
