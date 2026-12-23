@@ -27,7 +27,7 @@ local TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
 local HUNTSMAN = sm.require('packs.old_trade_road.monsters.goblin_huntsman')
 local RUSTLER = sm.require('packs.old_trade_road.monsters.goblin_rustler')
 
-local MAP = 18
+local MAP = sm.id.map('old_trade_road')
 local WIDTH, HEIGHT = 12, 8
 local ROOM_ID = 'olgam_bull_yard_%d_%d'
 

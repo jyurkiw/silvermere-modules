@@ -156,6 +156,11 @@ pub fn world() -> World {
 /// The world as a server start makes it: with the pack's own tables as an earlier run left
 /// them (`World::pack_stores`), or empty.
 pub fn world_after(earlier: Option<&PackStores>) -> World {
+    world_with(earlier, IdLock::default())
+}
+
+/// The same with the numbers an `ids.lock` has already given out.
+fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
     let mut w = combat_world();
     let state = w.room_state.values().next().unwrap().clone();
     let mut gate = blank::clear_room(GATE);
@@ -404,7 +409,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
         },
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
-        lock: IdLock::default(),
+        lock,
     }));
     lua::define_into_world(&mut w).expect("the definitions apply");
     lua::start(&mut w).expect("the pack starts");
@@ -471,6 +476,26 @@ fn the_road_starts_on_map_18_west_of_the_gate() {
         lock.get(Kind::Map, "old_trade_road:old_trade_road"),
         Some(18)
     );
+    lua::stop();
+}
+
+/// A server that once had the pack under another name keeps map 18 for it in ids.lock.
+#[test]
+fn the_whole_zone_moves_when_map_18_is_taken() {
+    let rooms_on = |w: &World, map| w.rooms.keys().filter(|k| k.map.0 == map).count();
+    let w = world();
+    let rooms = rooms_on(&w, 18);
+    lua::stop();
+    assert!(rooms > 100);
+
+    let lock = IdLock::parse("map old-trade-road:old_trade_road = 18\n").unwrap();
+    let w = world_with(None, lock);
+    assert_eq!((rooms_on(&w, 18), rooms_on(&w, 19)), (0, rooms));
+    for (key, room) in &w.rooms {
+        for e in room.exits.iter().filter(|e| e.kind == ExitType::MapChange) {
+            assert_ne!(e.par1, 18, "{key:?} still leads to map 18");
+        }
+    }
     lua::stop();
 }
 
