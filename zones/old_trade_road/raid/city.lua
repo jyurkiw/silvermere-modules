@@ -40,6 +40,9 @@ local BRIDGE_ST = { 184, 186, 187, 188, 189, 190, 103 }
 local GUARDS, SHERIFF, MAYOR = { [14] = true, [757] = true }, 40, 784
 local MAYORS_ROOMS = { BANK, 101, 224 }
 
+-- the rooms that hold a taken city
+M.HOLD = { BANK, table.unpack(BRIDGE_ST) }
+
 local raider = {}   -- [kind] = true, from raid.lua
 
 -- ---------------------------------------------------------------- whose monsters the city gets
@@ -88,7 +91,7 @@ end
 
 -- The city as it was. More than once does no harm: the game makes no second sheriff or mayor.
 local function restore(ev)
-    for _, type_name in ipairs{ 'post', 'chiefs', 'watch', 'runner', 'soldiers' } do
+    for _, type_name in ipairs{ 'post', 'chiefs', 'watch', 'runner', 'soldiers', 'army' } do
         for _, band in ipairs(ev:bands(type_name)) do band:dismiss() end
     end
     send_off(ev.data.lent or {}, function(kind) return kind == people.CITY_GUARD end)
@@ -247,20 +250,24 @@ end
 
 -- ---------------------------------------------------------------- the raid is broken
 
--- where a band of guards goes next: the raiders with the fewest others after them
-local function send_hunters(ev)
-    local at, all = raiders()
-    if not at[BANK] then M.shut_bank() end
-    if all == 0 then return false end
-    local after, bands = {}, ev:bands('hunters')
+-- Where each band of a type goes next: the raiders with the fewest others after them, of those in `rooms`.
+-- Returns whether there are any.
+function M.hunt_down(ev, type_name, rooms)
+    local at = raiders()
+    local left = false
+    for _, room in ipairs(rooms or on_the_way) do left = left or at[room] ~= nil end
+    if not left then return false end
+    local after, bands = {}, ev:bands(type_name)
     for _, band in ipairs(bands) do
         if band.data.after then after[band.data.after] = (after[band.data.after] or 0) + 1 end
     end
     for _, band in ipairs(bands) do
-        if band:at_end() or not at[band.data.after] then
+        -- on its way somewhere, it's left alone until there's nobody there any more
+        local after_whom = band.data.after
+        if band:at_end() or after_whom and not at[after_whom] then
             local _, here = band:where()
             local best
-            for _, room in ipairs(on_the_way) do
+            for _, room in ipairs(rooms or on_the_way) do
                 if at[room] and (not best or (after[room] or 0) < (after[best] or 0)) then best = room end
             end
             if best ~= here and band:go_to(CITY, best) then
@@ -270,6 +277,11 @@ local function send_hunters(ev)
         end
     end
     return true
+end
+
+local function send_hunters(ev)
+    if not raiders()[BANK] then M.shut_bank() end
+    return M.hunt_down(ev, 'hunters')
 end
 
 -- The real guards are back. Returns whether there's anybody for them to hunt.
@@ -297,7 +309,7 @@ end
 -- ---------------------------------------------------------------- for raid.lua
 
 M.KINDS = { people.CITY_GUARD, people.WATCHMAN, people.SHERIFF, people.MAYOR, people.GUARDSMAN, people.RUNNER,
-    people.BODYGUARD, people.SOLDIER }
+    people.BODYGUARD, people.SOLDIER, people.VETERAN, people.OFFICER }
 
 M.BANDS = {
     post = { pace = 15 },

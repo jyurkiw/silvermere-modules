@@ -15,6 +15,7 @@
 --   city.lua, city_monsters.lua   Silvermere's side: who holds the city, taken and freed
 --   message.lua                   the runner and his letter
 --   soldiers.lua                  what the camp sends
+--   counter_attack.lua            the royal army takes the city back
 --   clues.lua                     what everyone hears
 
 -- load sm if not the server for testing
@@ -27,6 +28,7 @@ local garrison = sm.require('packs.old_trade_road.raid.garrison')
 local city = sm.require('packs.old_trade_road.raid.city')
 local message = sm.require('packs.old_trade_road.raid.message')
 local soldiers = sm.require('packs.old_trade_road.raid.soldiers')
+local army_back = sm.require('packs.old_trade_road.raid.counter_attack')
 local clues = sm.require('packs.old_trade_road.raid.clues')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
@@ -144,6 +146,7 @@ function taken.tick(ev)
         city.last_of_them(ev)
     end
     city.let_go(ev)
+    army_back.tick(ev)
 end
 
 local hunt = {}
@@ -224,6 +227,7 @@ events.define{
         hunters = city.BANDS.hunters,
         runner = message.BAND,
         soldiers = soldiers.BAND,
+        army = army_back.BAND,
     },
     resume = function(ev)
         garrison.resume(ev)

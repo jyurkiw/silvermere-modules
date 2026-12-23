@@ -2,7 +2,7 @@
 -- guards, its sheriff and its mayor until it's over. None of them heals by itself, and players can cast
 -- healing and strengthening spells on them all (friendly_spells). city.lua puts them out.
 --
--- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, SOLDIER, REQUEST }: REQUEST is the letter
+-- Returns { CITY_GUARD, WATCHMAN, SHERIFF, MAYOR, GUARDSMAN, RUNNER, BODYGUARD, SOLDIER, VETERAN, OFFICER, REQUEST }: REQUEST is the letter
 -- the runner carries, and drops when he's killed (message.lua).
 
 -- load sm if not the server for testing
@@ -97,6 +97,34 @@ M.SOLDIER = defender {
     arrive = '%s marches in from %s.',
     death = 'The royal army soldier falls, his longsword clattering to the ground.',
     names = { before = { 'young', 'grizzled', 'weary' }, keep = true },
+}
+
+-- The army that takes the city back (counter_attack.lua): each as strong as a city guard, and an officer to a
+-- group.
+M.VETERAN = defender {
+    id = 'raid_veteran', name = 'royal army veteran',
+    desc = [[A veteran of the royal army in good mail, shield up, walking in step with seven others.]],
+    gender = 'he', exp = 75, maxhp = 100, ac = 35, dr = 3, magicres = 50,
+    attacks = {
+        { name = 'sword', verb = 'slashes', miss_verb = 'slashes at',
+          pct = 100, accuracy = 75, min = 5, max = 18, energy = 500 },
+    },
+    arrive = '%s marches in from %s.',
+    death = 'The veteran falls, and the one behind him steps over him.',
+    names = { before = { 'scarred', 'steady', 'grey' }, keep = true },
+}
+
+M.OFFICER = defender {
+    id = 'raid_officer', name = 'royal army officer',
+    desc = [[An officer of the royal army with her visor up and her sword out, calling the step.]],
+    gender = 'she', exp = 150, maxhp = 180, ac = 45, dr = 4, magicres = 60,
+    attacks = {
+        { name = 'sword', verb = 'slashes', miss_verb = 'slashes at',
+          pct = 100, accuracy = 85, min = 8, max = 24, energy = 500 },
+    },
+    arrive = '%s marches in from %s.',
+    death = 'The officer falls. Nobody breaks step.',
+    names = { before = { 'tall', 'hoarse', 'stern' }, keep = true },
 }
 
 sm.define.item {

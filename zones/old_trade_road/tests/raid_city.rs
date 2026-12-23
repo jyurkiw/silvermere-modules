@@ -416,7 +416,7 @@ fn a_restart_in_a_raid_opens_the_bank_again() {
 
 /// The whole raid with nobody helping, as goatpath/raid.py runs it: 70% of cities fall there. Not a check,
 /// it takes minutes: `RAIDS=40 cargo test -- --ignored raids_nobody_stops --nocapture`. SHERIFF is his hit
-/// points, SEED the first raid's dice, and TUNE a line of Lua on `city`, as `city.POST_BACK = 20`.
+/// points, SEED the first raid's dice, FREED goes on until a taken city is free again, and TUNE a line of Lua on `city`, as `city.POST_BACK = 20`.
 #[test]
 #[ignore]
 fn raids_nobody_stops() {
@@ -450,6 +450,15 @@ fn raids_nobody_stops() {
             if stage(&mut w) == "taken" {
                 fell += 1;
                 at.push(t / 2);
+                // and how long until the army has it back, with FREED set
+                let mut held = 0;
+                while std::env::var("FREED").is_ok() && going(&mut w) && held < 480 {
+                    fight(&mut w, 1);
+                    held += 1;
+                }
+                if held > 0 {
+                    eprintln!("freed {} after {}", !going(&mut w), held / 2);
+                }
                 break;
             }
         }
@@ -547,5 +556,49 @@ fn a_sysop_starts_each_stage_and_ends_it_by_command() {
     type_it(&mut w, "#debug spawn event raid taken");
     type_it(&mut w, "sys events stage raid hunt");
     assert_eq!(stage(&mut w), "hunt");
+    lua::stop();
+}
+
+#[test]
+fn an_hour_after_it_falls_the_royal_army_takes_it_back() {
+    let (mut w, id) = raid(GATE);
+    put(&mut w, id, named("command_tent"));
+    run(&mut w, "EVENTS.stop('raid')");
+    run(&mut w, "assert(EVENTS.start('raid', { stage = 'taken' }))");
+    nobody_in_the_way(&mut w);
+    half_minutes(&mut w, 119);
+    assert_eq!(bands(&mut w, "army").0, 0);
+    lines(&mut w, id);
+    half_minutes(&mut w, 1);
+    assert_eq!(bands(&mut w, "army"), (1, 9));
+    assert!(lines(&mut w, id).join(" ").contains("A trumpet sounds"));
+    half_minutes(&mut w, 40);
+    assert_eq!(bands(&mut w, "army").0, 3, "one every 10 minutes");
+    lua::stop();
+}
+
+#[test]
+fn the_army_frees_a_city_no_player_goes_near() {
+    let (mut w, id) = raid(GATE);
+    put(&mut w, id, named("command_tent"));
+    run(&mut w, "EVENTS.stop('raid')");
+    run(&mut w, "assert(EVENTS.start('raid', { stage = 'taken' }))");
+    // six in the bank, six more on Bridge Street, and no others on the way
+    run(
+        &mut w,
+        "sm.require('packs.old_trade_road.raid.raid').MOST = 0
+         sm.require('packs.old_trade_road.raid.counter_attack').AFTER = 2
+         for _, b in ipairs(EVENTS.running('raid'):bands('raiders')) do
+           if b:where() ~= 1 then b:go_to(1, 188) end
+         end",
+    );
+    let mut waited = 0;
+    while going(&mut w) {
+        fight(&mut w, 1);
+        waited += 1;
+        assert!(waited < 200, "{}", stage(&mut w));
+    }
+    assert!(waited > 30, "it's 68 rooms from the camp: {waited}");
+    restored(&mut w);
     lua::stop();
 }
