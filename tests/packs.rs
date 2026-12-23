@@ -70,6 +70,8 @@ mod kensei_world;
 mod newhaven_arena;
 #[path = "../zones/old_trade_road/tests/road.rs"]
 mod old_trade_road;
+#[path = "../zones/old_trade_road/tests/army_camp.rs"]
+mod old_trade_road_army_camp;
 #[path = "../zones/old_trade_road/tests/bull_yard.rs"]
 mod old_trade_road_bull_yard;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]

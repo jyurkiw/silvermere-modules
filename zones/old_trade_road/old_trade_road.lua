@@ -41,6 +41,8 @@ local road = rb.graph()
 -- the gate first: the road starts from it
 sm.require('packs.old_trade_road.western_gate')(road)
 
+local army_camp = sm.require('packs.old_trade_road.army_camp')
+
 local road_path = {
     rb.W, rb.W, rb.W, rb.W, rb.W,
     rb.NW, rb.N, rb.N, rb.NW, rb.NW, rb.W, rb.NW,
@@ -176,6 +178,7 @@ rb.path(road, {
               set into the riverbank. Behind you, royal army soldiers stand guard over the
               bridge.]]),
         [19] = farmstead_room('olgam_farmstead_fork'),
+        [28] = army_camp.GATE,
     },
     path_spawn_list = {
         [2] = rb.lair{ group = 'Wanderer', genmonster = 50, maxmonsters = 2, regendelay = 3 },
@@ -267,6 +270,7 @@ sm.require('packs.old_trade_road.orc_shrine')(road)
 sm.require('packs.old_trade_road.road_north')(road)
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 goatpath.build(road)
+army_camp.add(road)
 sm.require('packs.old_trade_road.berserk')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
@@ -278,6 +282,7 @@ sm.require('packs.old_trade_road.maze.maze').define()
 sm.require('packs.old_trade_road.bull_yard').ready()
 sm.require('packs.old_trade_road.stalkers').ready(goatpath.ROOMS)
 goatpath.ready()
+army_camp.ready()
 sm.require('packs.old_trade_road.raid.raid')
 
 return M

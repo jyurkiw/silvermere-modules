@@ -281,6 +281,11 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
             for (file, text) in [
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
+                ("army_camp", include_str!("../army_camp.lua")),
+                (
+                    "monsters/camp_people",
+                    include_str!("../monsters/camp_people.lua"),
+                ),
                 ("ruined_farmstead", FARMSTEAD),
                 ("bull_yard", BULL_YARD),
                 ("goblin_feud", FEUD),
