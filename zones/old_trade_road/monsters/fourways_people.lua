@@ -117,7 +117,6 @@ M.WIZARD = person {
     arrive = 'From %s, %s sweeps in.',
     death = 'Aldous Pell says that you\'ll be hearing from him, and dies.',
     greeting = '"Pell," says the wizard. "Aldous Pell. You\'ll have heard of me, or you\'ll have heard of JORAH, and '
-        
         .. 'I\'m sorry for you. Mind the LETTERS, and you may go UPSTAIRS."',
     answers = {
         { 'JORAH', '"Oh, he has a blue tower. A tall one. And you pay for every inch of it! I taught that man to boil '
