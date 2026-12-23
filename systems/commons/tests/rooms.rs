@@ -503,6 +503,31 @@ fn an_arena_spawn_lair_fills_to_one_a_player_on_its_ticks() {
 }
 
 #[test]
+fn a_den_fills_as_a_player_walks_in() {
+    let arena = "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2 }";
+    let den =
+        "rooms.lair{ type = 'den', monsters = { 1 }, count = { [2] = 1, [3] = 1 }, delay = 5 }";
+    let mut w = try_world(&ROAD.replace(arena, den)).expect("the pack loads");
+    let nook = room(&w, "NOOK");
+    assert_eq!((nook.minlevel, nook.maxlevel, nook.maxmonsters), (0, 0, 3));
+    let key = RoomKey::new(global("MAP_N") as u32, id("NOOK"));
+    let who = druid(&mut w, "Ayla", 5);
+    assert!(walk(&mut w, who, UP));
+    assert!(walk(&mut w, who, NORTH));
+    rooms::run_queued(&mut w);
+    let here = w.room_state[&key].monsters;
+    let n = here.iter().filter(|m| m.0 != 0).count();
+    assert!(
+        (2..=3).contains(&n),
+        "there already, with no round gone by: {n}"
+    );
+    lua::stop();
+    let bad = den.replace("count =", "max = 3, count =");
+    let err = try_world(&ROAD.replace(arena, &bad)).err().unwrap();
+    assert!(err.contains("max is not a field of a den"), "{err}");
+}
+
+#[test]
 fn an_arena_spawn_lairs_regendelay_is_the_rooms_and_holds_its_spawns() {
     let arena = "rooms.lair{ type = 'arena-spawn', monsters = { 1 }, min = 1, max = 2 }";
     let mut w = try_world(&ROAD.replace(
@@ -709,7 +734,7 @@ fn lair_types_and_handlers_are_checked() {
     for (bad, says) in [
         (
             "rooms.lair{ type = 'arena', monsters = { 1 }, min = 1, max = 2 }",
-            "commons.rooms.lair: type is 'basic' or 'arena-spawn': not arena",
+            "commons.rooms.lair: type is 'basic', 'arena-spawn' or 'den': not arena",
         ),
         (
             "rooms.lair{ type = 'arena-spawn', 1, 2, max = 2 }",

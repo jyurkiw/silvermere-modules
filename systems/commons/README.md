@@ -434,6 +434,7 @@ through. Pass either one as `spawn`:
 |---|---|
 | `'basic'` (left out) | A stock lair, filled by the game's own spawner from a monster type. The fields below. |
 | `'arena-spawn'` | A lair filled from a list of monsters, as an arena is: one monster a player. Its own fields, [below](#arena-spawn-lairs). |
+| `'den'` | A lair drawn anew each time from a list: so many monsters, on odds you give. Its own fields, [below](#dens). |
 
 The fields of `rooms.spawn_group` and a basic `rooms.lair`:
 
@@ -481,6 +482,36 @@ rooms.path(g, {
 rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
     spawn = rooms.spawn_group { group = 'Wanderer', minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
 ```
+
+#### Dens
+
+`rooms.lair { type = 'den', ... }` is a lair that's different each time. When a player walks in it
+draws how many there are, and which. They're all there at once, and it draws again some minutes after the
+last of them is dead.
+
+| Field | What it is |
+|---|---|
+| `type` | `'den'` (required). |
+| `monsters` | The monsters it draws from (required): numbers, or `{ number, weight = n }` for one drawn more often. |
+| `count` | How many (required): a number, or a weight for each, `{ [2] = 1, [3] = 2, [4] = 1 }`. |
+| `few` | Kinds there shouldn't be many of, such as casters, or nil. At most half the lair, rounded up, is of these. |
+| `delay` | Minutes from the death of the last of them until it draws again. 0 when left out. |
+| `group` | The room's monster type, by name or number, for wanderers, or nil. It spawns nothing from it. |
+
+```lua
+rooms.side_room(g, 'path_9', rooms.NE, {
+    id = 'cave', name = 'A Wet Cave', desc = '...',
+    spawn = rooms.lair { type = 'den', monsters = { { ORC, weight = 2 }, PRIEST },
+        count = { [2] = 1, [3] = 2, [4] = 1 }, few = { PRIEST }, delay = 5 },
+})
+```
+
+Four times out of eight this cave holds three, and two or four the rest of the time (`count`'s weights add up to 4: a quarter,
+half, a quarter). Two orcs are drawn for each priest, but never more than one priest in a lair of two.
+
+- **Its monsters count wherever they are.** One that has followed a player out is still alive, so the den waits for it.
+- **Others in the room don't count:** something that wandered in neither fills the den nor stops it filling.
+- **Against `arena-spawn`:** an arena tops itself up while you fight, one a player. A den is one fight, and then quiet.
 
 #### Arena-spawn lairs
 

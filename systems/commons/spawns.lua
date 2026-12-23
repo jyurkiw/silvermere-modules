@@ -12,8 +12,15 @@
 --     chance = 100,                                  -- percent a round spawns at all
 --     delay = false }                                -- true: wait out the room's regendelay
 --
+--   spawns.den{ map = M.MAP, room = M.CAVE,          -- a lair of its own, drawn anew each time
+--     monsters = { ORC, { PRIEST, weight = 2 } },
+--     count = { [2] = 1, [3] = 2, [4] = 1 },         -- how many: 2, 3 or 4, by weight
+--     few = { PRIEST },                              -- at most half of it, rounded up, of these
+--     delay = 5 }                                    -- minutes after the last of them dies
+--
 --   spawns.pick(list)   -- one monster number from a list like `monsters`, by weight
---   spawns.check(t)     -- t's fields but map and room checked: the spec, or nil and why
+--   spawns.check(t), spawns.check_den(t)   -- t's fields but map and room checked: the spec, or
+--                                          -- nil and why
 --
 -- Each combat round, while a player is in the room, it spawns from the list until the room
 -- holds `max` wild monsters (or one a player, from `min` to `max`, with `per_player`). It
@@ -29,7 +36,11 @@
 --
 --   sm.define.room{ id = 'orc_hole_1', ..., maxlevel = 0, maxmonsters = 5 }
 --
--- Call it at load, as a pack's hooks are registered.
+-- A den is empty until a player walks in, and then holds a whole lair at once. It draws again
+-- when every monster it made is dead, wherever they died, and `delay` minutes have passed: with a
+-- player standing in it, on the next round after that. Others in the room don't count.
+--
+-- Call them at load, as a pack's hooks are registered.
 
 local M = {}
 
@@ -159,6 +170,91 @@ function M.room(t)
   sm.room.on('tick', { map = t.map, rooms = rooms, who = 'player' }, function(ctx)
     fill(spec, ctx.room.map, ctx.room.room)
   end)
+end
+
+-- ---------------------------------------------------------------- dens
+
+-- The den's fields but `map` and `room` checked: the spec spawns.den keeps, or nil and what's
+-- wrong.
+function M.check_den(t)
+  if type(t) ~= 'table' then return nil, 'the fields are a table' end
+  local monsters, total = weighted(t.monsters)
+  if not monsters then return nil, total end
+  local count = type(t.count) == 'number' and { [t.count] = 1 } or t.count
+  if type(count) ~= 'table' or next(count) == nil then
+    return nil, 'count is how many monsters, or { [how many] = weight, ... }'
+  end
+  -- in order, so the same draw gives the same number every time
+  local counts, weights, most = {}, 0, 0
+  for n = 1, 15 do
+    if count[n] ~= nil then
+      if not whole(count[n], 1) then return nil, ('count[%d]: a weight, 1 or more'):format(n) end
+      counts[#counts + 1] = { n, count[n] }
+      weights, most = weights + count[n], n
+    end
+  end
+  for n in pairs(count) do
+    if not whole(n, 1) or n > 15 then return nil, 'count is for 1 to 15 monsters' end
+  end
+  local few = {}
+  for i, n in ipairs(t.few or {}) do
+    if not whole(n, 1) then return nil, ('few[%d]: a monster number'):format(i) end
+    few[n] = true
+  end
+  local plenty = false
+  for _, entry in ipairs(monsters) do plenty = plenty or not few[entry[1]] end
+  if not plenty then return nil, 'monsters needs one that isn\'t in few' end
+  local delay = t.delay or 0
+  if not whole(delay, 0) then return nil, 'delay is a whole number of minutes' end
+  return { monsters = monsters, total = total, counts = counts, weights = weights, most = most,
+           few = few, delay = delay }
+end
+
+-- a den's monsters, as many as it draws
+local function draw(spec)
+  local n = roll(spec.counts, spec.weights)
+  local out, left = {}, (n + 1) // 2
+  while #out < n do
+    local kind = roll(spec.monsters, spec.total)
+    if not spec.few[kind] or left > 0 then
+      if spec.few[kind] then left = left - 1 end
+      out[#out + 1] = kind
+    end
+  end
+  return out
+end
+
+-- Registers a den (see the top of the file).
+function M.den(t)
+  local den_usage = 'commons.spawns.den{ map, room, monsters, count, few, delay }: '
+  if type(t) ~= 'table' or not whole(t.map, 1) or not whole(t.room, 1) then
+    error(den_usage .. 'map and room are numbers', 2)
+  end
+  local spec, why = M.check_den(t)
+  if not spec then error(den_usage .. why, 2) end
+  -- those it made that are alive, by id, and when it may draw again
+  local mine, ready = {}, 0
+
+  local function fill()
+    for id, kind in pairs(mine) do
+      local m = sm.monster(id)
+      -- gone with no death (despawned), and its id may be another's by now
+      if not m or m.number ~= kind then mine[id] = nil end
+    end
+    if next(mine) or sm.now() < ready then return end
+    for _, kind in ipairs(draw(spec)) do
+      local m = sm.room.spawn(t.map, t.room, { monster = kind, no_delay = true, crowd = true })
+      if m then mine[m.id] = kind end
+    end
+  end
+
+  sm.on('monster_loot', function(m)
+    if mine[m.id] ~= m.number then return end
+    mine[m.id] = nil
+    if not next(mine) then ready = sm.now() + spec.delay * 60 end
+  end)
+  sm.room.on('after_enter', { map = t.map, rooms = { t.room }, who = 'player' }, fill)
+  sm.room.on('tick', { map = t.map, rooms = { t.room }, who = 'player' }, fill)
 end
 
 return M
