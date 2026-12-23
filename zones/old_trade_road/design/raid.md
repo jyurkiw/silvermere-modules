@@ -4,8 +4,8 @@ War-horns in the north, and the tribes come down the [goatpath](goatpath.md). Th
 Silvermere, and go for the sheriff and the mayor in the bank. It's a world event, built on
 [events.md](../../../systems/events/design/events.md).
 
-**Status: built** (`raid/`), and not yet played. Section 9 has how often the city falls, measured on the real thing. It has no clock yet, and
-starts only when a sysop asks for it.
+**Status: built** (`raid/`), and not yet played. Section 9 has how often the city falls, measured on the real thing. `#debug event schedule` shows
+how long until the next.
 
 **It doesn't scale and it isn't announced.** It gives plenty of warning, in clues players learn to read. Then they find
 somewhere safe, or risk their lives for the experience and the gold.
@@ -19,8 +19,9 @@ somewhere safe, or risk their lives for the experience and the gold.
 | **They want** | the sheriff and the mayor, in the Bank of Godfrey |
 | **The city sends** | groups of 3 watchmen towards the bridge, and a runner to the army's camp |
 | **The camp sends** | up to 8 soldiers, if the message gets there |
+| **It comes** | 3 to 12 hours after the server starts, then 7 to 21 hours after the last one began. An hour sooner for each orc war-shaman players kill |
 | **It lasts** | 2 hours. If the city falls, until it's freed |
-| **If nobody helps** | the city falls about 70% of the time |
+| **If nobody helps** | the city falls about 78% of the time |
 
 ## 2. The way to the boss, and the boss
 

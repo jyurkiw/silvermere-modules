@@ -139,6 +139,7 @@ the event is: its stage, `ev.data`, and each band's room, kinds and hit points.
 | `SYS EVENTS START goatpath_raid` | starts it now |
 | `SYS EVENTS STAGE goatpath_raid bridge` | jumps to a stage, for testing |
 | `SYS EVENTS STOP goatpath_raid` | ends it as `'stopped'` |
+| `#debug event schedule` | the events, and hours:minutes until each next starts |
 | `SYS EVENTS OFF goatpath_raid`, `ON` | no more until it's put on again, over restarts |
 
 ### For testing: `#debug spawn event`
