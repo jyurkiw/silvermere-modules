@@ -314,6 +314,27 @@ rb.side_room(g, 'clearing', rb.E, { id = 'hollow', name = 'Hollow', desc = [[...
 - **Checked when called:** `words` that aren't 1 to 3 lines, a missing `you`, `leave` or
   `arrive`, an unknown field, or a `back` that isn't a command exit stops the load at your line.
 
+### Hidden exits: `rooms.hidden_exit(opts)`
+
+An exit that's found with SEARCH and then taken by its direction. Give it where an exit is made, as a door
+is. The way back is a plain exit, so nobody is stuck on the far side.
+
+| Field | What it is |
+|---|---|
+| `bonus` | Added to the chance that a search finds it, -100 to 100, or nil. |
+| `on` | The exit's [hooks](https://jyurkiw.github.io/silvermere-modules/docs/hooks.html#exits), or nil: `before_search`, `found`, `before_pass`, `after_pass`. |
+
+```lua
+rb.link(g, 'trade_road_17', rb.W, 'goatpath_18', { exit = rb.hidden_exit{
+    on = { before_pass = function(ctx, who)
+        if who.number then return is_raider(who) end   -- of the monsters, only a raider
+    end } } })
+```
+
+- **Unlisted:** the room's exits sentence leaves it out. A hint in the description is up to you.
+- **Monsters:** none goes through a hidden exit by itself. A `before_pass` that answers `true` lets one through.
+  `who.number` is a monster's kind and nil for a player, whom the hook above leaves to the game's own rule.
+
 ### `rooms.side_room(g, from, dir, spec)`
 
 One room off another: a cave beside a road, a shed off a yard. `from` is a room of the graph,
