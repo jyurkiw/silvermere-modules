@@ -350,6 +350,24 @@ fn a_den_has_few_of_the_kinds_it_should() {
 }
 
 #[test]
+fn a_den_stands_empty_while_its_condition_says_so() {
+    let mut w = den(&format!(
+        "monsters = {{ {} }}, count = 2, when = function() return sm.now() >= WHEN end",
+        RAT.0
+    ));
+    let lua = lua::host().unwrap();
+    let now = w.wall;
+    lua.eval(&format!("WHEN = {}", now + 60)).unwrap();
+    druid(&mut w, "Ayla", 5);
+    ticks(&mut w, 3);
+    assert!(wild(&w).is_empty());
+    w.wall += 60;
+    ticks(&mut w, 1);
+    assert_eq!(wild(&w).len(), 2);
+    lua::stop();
+}
+
+#[test]
 fn a_dens_fields_are_checked() {
     for (fields, why) in [
         ("count = 2", "monsters is a list"),
@@ -361,6 +379,10 @@ fn a_dens_fields_are_checked() {
             "one that isn't in few",
         ),
         ("monsters = { 1 }, count = 2, delay = -1", "delay is"),
+        (
+            "monsters = { 1 }, count = 2, when = true",
+            "when is a function",
+        ),
     ] {
         let err = refused(&format!("spawns.den{{ map = 1, room = {ROOM}, {fields} }}"));
         assert!(err.contains(why), "{fields}: {err}");

@@ -16,7 +16,8 @@
 --     monsters = { ORC, { PRIEST, weight = 2 } },
 --     count = { [2] = 1, [3] = 2, [4] = 1 },         -- how many: 2, 3 or 4, by weight
 --     few = { PRIEST },                              -- at most half of it, rounded up, of these
---     delay = 5 }                                    -- minutes after the last of them dies
+--     delay = 5,                                     -- minutes after the last of them dies
+--     when = function() return not RAID end }        -- optional: it fills only while this is true
 --
 --   spawns.pick(list)   -- one monster number from a list like `monsters`, by weight
 --   spawns.check(t), spawns.check_den(t)   -- t's fields but map and room checked: the spec, or
@@ -206,8 +207,9 @@ function M.check_den(t)
   if not plenty then return nil, 'monsters needs one that isn\'t in few' end
   local delay = t.delay or 0
   if not whole(delay, 0) then return nil, 'delay is a whole number of minutes' end
+  if t.when ~= nil and type(t.when) ~= 'function' then return nil, 'when is a function' end
   return { monsters = monsters, total = total, counts = counts, weights = weights, most = most,
-           few = few, delay = delay }
+           few = few, delay = delay, when = t.when }
 end
 
 -- a den's monsters, as many as it draws
@@ -226,7 +228,7 @@ end
 
 -- Registers a den (see the top of the file).
 function M.den(t)
-  local den_usage = 'commons.spawns.den{ map, room, monsters, count, few, delay }: '
+  local den_usage = 'commons.spawns.den{ map, room, monsters, count, few, delay, when }: '
   if type(t) ~= 'table' or not whole(t.map, 1) or not whole(t.room, 1) then
     error(den_usage .. 'map and room are numbers', 2)
   end
@@ -241,7 +243,7 @@ function M.den(t)
       -- gone with no death (despawned), and its id may be another's by now
       if not m or m.number ~= kind then mine[id] = nil end
     end
-    if next(mine) or sm.now() < ready then return end
+    if next(mine) or sm.now() < ready or (spec.when and not spec.when()) then return end
     for _, kind in ipairs(draw(spec)) do
       local m = sm.room.spawn(t.map, t.room, { monster = kind, no_delay = true, crowd = true })
       if m then mine[m.id] = kind end
