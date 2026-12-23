@@ -81,9 +81,10 @@ const FARM: [(&str, &str); 6] = [
 ];
 
 /// The trade post's files, `fourways/<name>.lua`.
-const FOURWAYS: [(&str, &str); 3] = [
+const FOURWAYS: [(&str, &str); 4] = [
     ("road", include_str!("../fourways/road.lua")),
     ("roads_out", include_str!("../fourways/roads_out.lua")),
+    ("siege", include_str!("../fourways/siege.lua")),
     ("town", include_str!("../fourways/town.lua")),
 ];
 
@@ -416,6 +417,10 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
             }
             for (file, text) in [
                 ("captain_janus", JANUS),
+                (
+                    "fourways_soldiers",
+                    include_str!("../monsters/fourways_soldiers.lua"),
+                ),
                 (
                     "fourways_people",
                     include_str!("../monsters/fourways_people.lua"),
