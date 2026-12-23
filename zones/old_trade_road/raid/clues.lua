@@ -14,8 +14,14 @@ local function everyone(ev, line)
     ev:say({ map = CITY }, line, 'yellow')
 end
 
-function M.horns(ev)
-    everyone(ev, 'Far to the north, a war-horn sounds. Another answers it, and another.')
+local HORNS = 'Far to the north, a war-horn sounds. Another answers it, and another.'
+function M.horns(ev) everyone(ev, HORNS) end
+
+-- the same with no raid: somebody has blown the tribes' war-horn (spoils.lua)
+function M.sound_horns()
+    for _, p in ipairs(sm.players()) do
+        if p.map == MAP or p.map == CITY then p:tell(HORNS, 'yellow') end
+    end
 end
 
 function M.broken_horn(ev)

@@ -86,6 +86,8 @@ mod old_trade_road_raid;
 mod old_trade_road_raid_city;
 #[path = "../zones/old_trade_road/tests/raid_message.rs"]
 mod old_trade_road_raid_message;
+#[path = "../zones/old_trade_road/tests/raid_spoils.rs"]
+mod old_trade_road_raid_spoils;
 #[path = "../zones/old_trade_road/tests/shrine.rs"]
 mod old_trade_road_shrine;
 #[path = "../systems/pets/tests/commands.rs"]
