@@ -4,6 +4,7 @@ D = {'N': (0, -1), 'S': (0, 1), 'E': (1, 0), 'W': (-1, 0),
 
 MAIN = 'W W W W W NW N N NW NW W NW N N N N N1 N N N NW W W W NW N N N2'.split()
 BRANCH = 'W W W NW NW3'.split()   # from N2 (see the doc's open questions)
+NORTH = 'N N NW W NW W NW N N NW W NW NW'.split()   # on from the branch's end, to the Broken Bridge
 
 
 def walk(start, steps, first_no, rooms, links, marks):
@@ -34,6 +35,8 @@ nxt = walk((0, 0), MAIN, 1, rooms, links, marks)
 n2_room = next(r for r, m in marks.items() if m == '2')
 n2_pos = next(p for p, r in rooms.items() if r == n2_room)
 end = walk(n2_pos, BRANCH, nxt, rooms, links, marks)
+fork = next(p for p, r in rooms.items() if r == end - 1)
+end = walk(fork, NORTH, end, rooms, links, marks)
 
 pos_of = {r: p for p, r in rooms.items()}
 xs = [p[0] for p in rooms]

@@ -74,6 +74,8 @@ mod old_trade_road;
 mod old_trade_road_bull_yard;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]
 mod old_trade_road_farmstead;
+#[path = "../zones/old_trade_road/tests/goatpath.rs"]
+mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/maze.rs"]
 mod old_trade_road_maze;
 #[path = "../zones/old_trade_road/tests/shrine.rs"]

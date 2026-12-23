@@ -72,6 +72,7 @@ The new map is **map 18**. The rooms are numbered from 1 in the order you walk t
 - **The script:** `tools/zonemap.py` lays the walk out on a grid and checks that no two rooms land on the same square.
 - **The main road** is `W W W W W NW N N NW NW W NW N N N N N1 N N N NW W W W NW N N N2`.
 - **The branch** is `W W W NW NW3`, from room 28.
+- **On to the Broken Bridge** is `N N NW W NW W NW N N NW W NW NW`, from room 33 (`tools/zonemap.py` draws it too).
 - **Every exit has a way back:** a room's west exit pairs with the next room's east exit, and so on.
 
 ### Open questions on the layout
@@ -117,6 +118,18 @@ Goblin and orc bandits spawn here, with the same logic as the Newhaven arena.
 - **Normal spawns:** while the room has more players than wild monsters, there's a 90% chance each round that a bandit spawns.
 - **Bosses:** every 10–25 spawns (a new number is rolled after each boss), the spawn is a Bandit Boss or a Bandit Lasso instead, one or the other at even odds.
 - **The count is kept** in `sm.saved_world`, so it carries on across restarts.
+
+### On to the Broken Bridge (rooms 34 to 46)
+
+Room 33 is a fork: the orc hole northwest, the old road north. It goes on for 13 rooms, worse and worse kept
+(`road_north.lua`).
+- **The crossing (36):** the old goatpath cuts over the road between goat skulls on poles. It isn't open yet.
+- **Lookouts (38, 41 and 44):** one orc sentry or half-orc mercenary each, a den of 1, back 5 minutes after it's
+  killed.
+- **The Broken Bridge (46):** two piers in a gorge and no way over, for now. No monsters. The next zone starts on
+  the other side.
+- **Numbers:** these rooms are added after all the others, so a new server gives the older rooms the same numbers
+  as before. They're `trade_road_34` to `trade_road_46` by name, whatever their numbers are.
 
 ## Monsters
 
@@ -210,5 +223,5 @@ Captain Janus and a tired priest; the giant cane toad; and random spawns along t
 `old_trade_road.lua` is the main file: the road, the Western Bridge and the orc hole, which are
 part of the road. Places off the road have short files of their own, each returning a function
 that adds its rooms to the road's graph, called in order by the main file:
-`western_gate.lua` (before the road) and `warmage_camp.lua` (after it). Monsters are a file
+`western_gate.lua` (before the road), `warmage_camp.lua` (after it) and `road_north.lua` (last). Monsters are a file
 each under `monsters/`.
