@@ -178,7 +178,7 @@ name. The quest tracker could count "beat 3 raids" from the last one.
 
 Each is a pull request that works by itself.
 
-1. **silvermere-lua:** `long_tick` and its budget, measured in the engine, and the active monster list's size. The raid needs four
+1. **silvermere-lua:** `long_tick` and its budget, measured in the engine, and the active monster list's size. The raid needs five
    more ([raid.md](../../../zones/old_trade_road/design/raid.md#10-what-the-engine-needs)).
 2. **The debugger:** `dbg.command`.
 3. **The library:** define, stages, `when`, `limit`, saving, `SYS EVENTS`, `#debug spawn event`. Tested with a small event that has no

@@ -65,6 +65,14 @@ In the simulation the first group is in the bank after about 25 minutes.
 - **The bank stops being a protected room,** or nobody could fight in it, players included. That also lets players attack each
   other there, until the raid is over.
 
+**Players can heal and strengthen the defenders.** None of them heals by itself, so a priest standing with them can turn a fight:
+
+- **Who:** everyone the event puts on the city's side: city guards, watchmen, the camp's soldiers, the runner and his bodyguards, the
+  sheriff and the mayor.
+- **What:** any healing or buff that can be cast on another player, cast the same way: `cast mend sheriff`, `cast bless soldier`.
+- **Not** spells for the caster alone, or a party's area spells, which don't reach pets either.
+- **Never the raiders,** nor any ordinary monster.
+
 **If both die, Silvermere is taken:**
 
 - Guards stop spawning in the city. Raiders already there stay, and hold the bank and Bridge Street.
@@ -153,7 +161,7 @@ Only monsters on the active monster list act, and it has `game.buffers.monsbuf` 
 **What moves it most** is the sheriff's hit points: 450 gives about 80%, 550 about 57%. That's the one to turn once it's been tried on a server.
 It goes in `[settings]` with the rest.
 
-**What it leaves out:** players, and the fights only roughly. The real thing must work out unwatched fights by the same rules, or these numbers mean
+**What it leaves out:** players and their healing, and the fights only roughly. The real thing must work out unwatched fights by the same rules, or these numbers mean
 nothing. So the library's own fights are to be run through the same test.
 
 ## 10. What the engine needs
@@ -165,13 +173,14 @@ nothing. So the library's own fights are to be run through the same test.
 | **Lifting a room's protection** while running | fighting in the bank |
 | **`before_spawn` that refuses a spawn, or changes its kind** | event guards for real ones, and no guards in a taken city |
 | **The active monster list's size, and how much is pinned** | section 8 |
+| **Helpful spells on a friendly monster:** a field on its kind, say `friendly_spells = true` | healing and buffing the defenders. The engine allows it for pets only |
 | **A line in the server's log from a script** | section 8. Showing it to the admins online works today |
 
 Each is a small pull request of its own in silvermere-lua, with its tests.
 
 ## 11. In what order
 
-1. The engine's six.
+1. The engine's seven.
 2. The events library, with bands, unwatched fights and its debug command.
 3. The goatpath's rooms and monsters.
 4. **The march:** the boss, the raiders, the route as far as the gate. The horns.
@@ -187,6 +196,7 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 - The bank is protected again after every kind of end, and after a restart.
 - Escorted, the runner delivers 15 seconds after he arrives, and pays those in the room. Killed, he drops one letter, and it pays the party, once.
 - Soldiers come after either, never more than 8, and nobody in the event regenerates.
+- A heal and a buff land on every kind of defender, and the buff changes its fights, watched or not. Neither can be cast on a raider.
 - A short monster list warns in the log and to admins only, and there's never a second group.
 - The server stopped in each stage carries on from it.
 
