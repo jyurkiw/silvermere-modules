@@ -40,7 +40,7 @@ function M.settle(room, warlock)
     if warlock and not has[G.TRIBESMAN] and #out < n then out[#out + 1] = G.TRIBESMAN end
     while #out < n do out[#out + 1] = spawns.pick(CAMP) end
     return out
-  end)
+  end, { G.TRIBESMAN, G.HUNTSMAN, G.RUSTLER, warlock and G.WARLOCK or nil })
 end
 
 return M

@@ -57,8 +57,8 @@ sm.define.room {
   They count from where a new server starts: maps from 18, rooms from 1 on each map
   (`sm.id.room(name, map)`), monsters from 9000, messages and text blocks from 20000. On
   your server the numbers come from `ids.lock` and may differ.
-- **`sm.define.room{...}`**, **`sm.define.monster{...}`**, **`sm.define.message{...}`** and
-  **`sm.define.text{...}`** print the table they were given:
+- **`sm.define.room{...}`**, **`sm.define.monster{...}`**, **`sm.define.message{...}`**,
+  **`sm.define.text{...}`** and **`sm.define.lair{...}`** print the table they were given:
   `id`, `change`, `map`, `room` and `name` first, then the other fields by name. Short tables
   stay on one line.
 - **`sm.require('packs.<pack>.<file>')`** runs that pack's file from this repository, once,

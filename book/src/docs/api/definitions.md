@@ -156,6 +156,16 @@ The game fills in `%s` (a name) and `%d` (a number) in order. They have to match
 
 A text block: a talk block, a script, a list of names. `id` and `text` make a new one (`link` names the block after it), and `replace = n` with `text` replaces a stock block's whole text.
 
+### `sm.define.lair{ map, room, monsters, max }`
+
+Says that your hooks keep these monsters in a room, for tools that draw the world, such as silvermere-tools' map. It changes nothing in the game. `monsters` is a list of numbers, and `max` is the most there at once.
+
+```lua
+sm.define.lair{ map = MAP, room = sm.id.room('orc_cave', MAP), monsters = { ORC, SHAMAN }, max = 4 }
+```
+
+You only need it when you call `sm.room.spawn` from hooks of your own. [`spawns.room`, `spawns.den`](commons.md) and `rooms.lair` declare their rooms for you, and a room with `room_type = 'Lair'` shows itself.
+
 ### `sm.define.help{ words, text }`
 
 A HELP topic. `words` is what a player types after HELP. The same words as a stock topic replace it. The [help_format](https://github.com/jyurkiw/silvermere-modules/tree/main/tools/help_format) library draws the stock box around the text.

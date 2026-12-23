@@ -675,3 +675,63 @@ fn a_restart_finds_them_and_one_that_strays_is_replaced() {
     );
     lua::stop();
 }
+
+// what tools that draw the world are told: the dens, and the goblins' camps in the field
+#[test]
+fn the_zones_scripted_lairs_are_declared() {
+    let w = world();
+    let lairs = crate::support::declared_lairs(&w);
+    let of = |name: &str| {
+        let key = named(name);
+        let l = lairs
+            .iter()
+            .find(|l| (l.map, l.room) == (key.map.0, key.room.0))
+            .unwrap_or_else(|| panic!("{name} isn't declared"));
+        let mut kinds: Vec<String> = l
+            .monsters
+            .iter()
+            .map(|n| {
+                w.monsters[&silvermere_types::ids::MonsterNo(*n as _)]
+                    .name
+                    .clone()
+            })
+            .collect();
+        kinds.sort();
+        (l.max, kinds)
+    };
+    for n in [3, 6, 9, 12, 15, 17] {
+        assert_eq!(of(&format!("goatpath_{n}")).0, 1, "one on the path");
+    }
+    for den in [
+        "weeping_cave",
+        "goatpath_overlook",
+        "goatherds_hut",
+        "goat_pen",
+        "sunken_barge",
+        "raiders_banner",
+        "raiders_tents",
+        "raiders_cook_fires",
+    ] {
+        assert_eq!(of(den).0, 4, "{den}");
+    }
+    assert_eq!(of("raiders_camp_2").0, 1);
+    let field = ["goblin huntsman", "goblin rustler", "goblin tribesman"];
+    assert_eq!(
+        of("olgam_bull_yard_1_1"),
+        (4, field.map(String::from).to_vec())
+    );
+    // the maze's: some with a warlock and some without
+    let warlock = w
+        .monsters
+        .values()
+        .find(|m| m.name == "goblin warlock")
+        .unwrap();
+    let camps = lairs.iter().filter(|l| {
+        let r = &w.rooms[&RoomKey::new(l.map, l.room)];
+        r.name == "The Cornfield Maze"
+    });
+    let (with, without): (Vec<_>, Vec<_>) =
+        camps.partition(|l| l.monsters.contains(&i64::from(warlock.number.0)));
+    assert!(!with.is_empty() && !without.is_empty());
+    lua::stop();
+}

@@ -7,8 +7,9 @@
 --   feud.bull = function() return handle or nil end    -- where he is, when there's a bull
 --   feud.meek = function() return bool end             -- he's hitting nobody just now
 --
---   feud.camp(room, roster)    -- a camp in room `room`. roster(n, here) lists n kinds to spawn,
---                              -- with the goblins in `here` still standing in it
+--   feud.camp(room, roster, kinds)  -- a camp in room `room`. roster(n, here) lists n kinds to
+--                              -- spawn, with the goblins in `here` still standing in it. `kinds` is
+--                              -- all it may list, for tools that draw the world: `goblins` if left out
 --   feud.camp_hooks()          -- the room hooks a camp's room needs, for its `on`
 --   feud.take_sides(b)         -- once a round in the bull's room
 --   feud.bull_enters(b)        -- he has walked into a room
@@ -91,7 +92,12 @@ function M.new(t)
     F.take_sides(b)
   end
 
-  function F.camp(room, roster) camps[room] = { roster = roster, wait = 0 } end
+  function F.camp(room, roster, may)
+    camps[room] = { roster = roster, wait = 0 }
+    if sm.define.lair then
+      sm.define.lair{ map = F.map, room = room, monsters = may or t.goblins, max = M.MAX }
+    end
+  end
 
   function F.camp_hooks()
     return {

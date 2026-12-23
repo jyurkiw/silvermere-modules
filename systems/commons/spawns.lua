@@ -41,7 +41,8 @@
 -- when every monster it made is dead, wherever they died, and `delay` minutes have passed: with a
 -- player standing in it, on the next round after that. Others in the room don't count.
 --
--- Call them at load, as a pack's hooks are registered.
+-- Call them at load, as a pack's hooks are registered. Both also tell the server which monsters the
+-- room is a lair of (sm.define.lair), for tools that draw the world: its record doesn't say.
 
 local M = {}
 
@@ -73,6 +74,16 @@ local function weighted(list)
     total = total + w
   end
   return out, total
+end
+
+-- Says that `room` holds up to `max` of the kinds in `always` and `monsters` (made by `weighted`).
+-- An older server has nowhere to say it.
+local function declare(map, room, max, monsters, always)
+  if not sm.define.lair then return end
+  local kinds = {}
+  for i, n in ipairs(always or {}) do kinds[i] = n end
+  for _, entry in ipairs(monsters) do kinds[#kinds + 1] = entry[1] end
+  sm.define.lair{ map = map, room = room, monsters = kinds, max = max }
 end
 
 -- One number from a list made by `weighted`.
@@ -168,6 +179,7 @@ function M.room(t)
   end
   local spec, why = M.check(t)
   if not spec then bad(why) end
+  for _, r in ipairs(rooms) do declare(t.map, r, spec.max, spec.monsters, spec.always) end
   sm.room.on('tick', { map = t.map, rooms = rooms, who = 'player' }, function(ctx)
     fill(spec, ctx.room.map, ctx.room.room)
   end)
@@ -234,6 +246,7 @@ function M.den(t)
   end
   local spec, why = M.check_den(t)
   if not spec then error(den_usage .. why, 2) end
+  declare(t.map, t.room, spec.most, spec.monsters)
   -- those it made that are alive, by id, and when it may draw again
   local mine, ready = {}, 0
 

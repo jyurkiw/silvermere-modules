@@ -450,6 +450,7 @@ local mock = area('sm', {
     monster = definer('sm.define.monster'),
     message = definer('sm.define.message'),
     text = definer('sm.define.text'),
+    lair = definer('sm.define.lair'),
   }),
   mock = M,
 })
