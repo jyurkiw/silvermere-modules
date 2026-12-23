@@ -1,5 +1,5 @@
 name = "old_trade_road"
-version = "0.29.0"
+version = "0.30.0"
 description = "The Old Trade Road: the city's Western Gate and a new map west of it"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

@@ -1,7 +1,7 @@
 # The trade post and its caravans (design)
 
 **Status: the design is finished, and being built.** The bridge, the road, the post with its people, the six
-roads out and the siege are in (`fourways/`). Section 8 has what's left. Section 9 has what's settled. Numbers
+roads out, the siege, and the wizard's tower with its goods are in (`fourways/`). Section 8 has what's left. Section 9 has what's settled. Numbers
 marked *proposed* are mine to change.
 
 Across the gorge the old trade road turns east, and comes to a trading post straight north of Silvermere. The black horse has it surrounded.
@@ -378,7 +378,7 @@ what I'd do now so it fits:
 1. Engine: taking coins, and dropping them.
 2. Ambushes that pay, for the supply wagon at once.
 3. The bridge, the road, and the post with its people. No services. **Built.**
-4. The new weapons, bows and armour, and the tower with its shops and trainer.
+4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy waits on an engine change.
 5. The six roads out, the war bands and the patrols. **Built.**
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%.
 7. The shops in the park, the prize, and the way to Khazarad.
