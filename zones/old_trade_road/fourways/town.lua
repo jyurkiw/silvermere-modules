@@ -24,6 +24,7 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local camp = sm.require('packs.old_trade_road.army_camp')
 local people = sm.require('packs.old_trade_road.monsters.fourways_people')
 local roads_out = sm.require('packs.old_trade_road.fourways.roads_out')
+local services = sm.require('packs.old_trade_road.fourways.services')
 
 local M = {}
 
@@ -54,6 +55,8 @@ function M.add(road)
             rb.room(road, spec)
         end
     end
+
+    local function sells(shopnum) return { room_type = 'Shop', shopnum = shopnum } end
 
     -- the lane, from the south gate to the north
     room(nil, nil, 'south_gate', 'Fourways, South Gate',
@@ -122,7 +125,7 @@ function M.add(road)
           on eating. The way out is south.]], people.OSTLER)
     room('street_w2', rb.N, 'chandler', 'The Chandlery',
         [[Rope hangs in coils from the beams, with lanterns, harness, buckets and hats between them, and you have to
-          go sideways. The way out is south.]], people.CHANDLER)
+          go sideways. The way out is south.]], people.CHANDLER, 1, sells(services.CHANDLERY))
     room('street_w1', rb.N, 'tower_hall', 'The Wizard\'s Hall',
         [[It's a small round hall with a very large chair in it. The walls are hung with framed letters. They're from
           other towers, and most of them begin "We regret." A stair goes up. The way out is south.]], people.WIZARD)
@@ -131,21 +134,21 @@ function M.add(road)
           have been there long enough to be used as tables. The way out is south.]], people.INNKEEPER)
     room('street_e2', rb.N, 'bank', 'The Counting House',
         [[A counter runs from wall to wall, with iron bars from the counter to the ceiling. Behind them is a door
-          with three locks. The way out is south.]], people.BANKER)
+          with three locks. The way out is south.]], people.BANKER, 1, sells(services.BANK))
     room('street_e3', rb.N, 'healer', 'The Healer\'s House',
         [[It was somebody's parlour. There are cots where the chairs were, and bandages drying in front of the fire,
-          and a clock that has been stopped. The way out is south.]], people.HEALER)
+          and a clock that has been stopped. The way out is south.]], people.HEALER, 1, sells(services.HEALER))
 
     -- and south
     room('street_w3', rb.S, 'tannery', 'The Tannery',
         [[Hides are stretched on frames all round the walls, and more are soaking in pits you'd do well not to look
-          into. Your eyes water. The way out is north.]], people.TANNER)
+          into. Your eyes water. The way out is north.]], people.TANNER, 1, sells(services.TANNERY))
     room('street_w2', rb.S, 'smithy', 'The Smithy',
         [[Two forges are going, and there isn't a horseshoe in sight. It's all arrowheads, in barrels. The way out is
           north.]], people.SMITH)
     room('street_w1', rb.S, 'general_store', 'The General Store',
         [[There are more empty shelves than full ones. Each has a card, and on each card the price has been crossed
-          out, and written again higher up, several times. The way out is north.]], people.STOREKEEPER)
+          out, and written again higher up, several times. The way out is north.]], people.STOREKEEPER, 1, sells(services.STORE))
     room('street_e1', rb.S, 'guildhall', 'The Merchants\' Guildhall',
         [[A long table stands under a painted ceiling. The painting shows wagons going out to all the ends of the
           world, and a good many of them have been crossed off in chalk. The way out is north.]], people.GUILDMASTER)
