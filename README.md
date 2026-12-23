@@ -79,6 +79,7 @@ None yet.
 | Pack | What it adds |
 |---|---|
 | [debugger](tools/debugger) | Debug feeds: packs register feeds and log to them through `sm.require('packs.debugger.debugger')`; operators subscribe per character. Needs silvermere-lua's PRs #64-#67. |
+| [feedback](tools/feedback) | `#feedback <text>` for operators: notes what they typed, with the time, their character's name and the room they stand in, in the pack's own table. `#debug feedback` shows it, newest first ([README](tools/feedback/README.md)). Needs `debugger`, and pack tables on PostgreSQL. |
 | [help_format](tools/help_format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
 | [room_command](tools/room_command) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
 
@@ -133,6 +134,7 @@ Tools:
 
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:tools/debugger
+silvermere scripts install jyurkiw/silvermere-modules:tools/feedback   # with debugger; pack tables on PostgreSQL
 silvermere scripts install jyurkiw/silvermere-modules:tools/help_format
 silvermere scripts install jyurkiw/silvermere-modules:tools/room_command
 ```

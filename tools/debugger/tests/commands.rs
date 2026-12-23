@@ -28,6 +28,14 @@ for i, c in ipairs{ { 'war', 'on fire' }, { 'peace', 'spawn' }, { 'war', '' }, {
   refused[i] = not pcall(dbg.command, c[1], { words = c[2], run = print or say('') })
 end
 refused[5] = not pcall(dbg.command, 'war', { words = 'x' })
+dbg.word('war', { word = 'muster', run = say('old') })
+dbg.word('war', { word = 'muster', usage = '<text>', help = 'calls the troops',
+  run = function(p, words, rest) p:tell(#words .. ' <' .. rest .. '>') end })
+for i, c in ipairs{ { 'war', 'debug' }, { 'war', 'mark' }, { 'peace', 'muster' }, { 'war', 'Horn' },
+                    { 'war', 'two words' }, { 'war', '' } } do
+  refused[5 + i] = not pcall(dbg.word, c[1], { word = c[2], run = say('') })
+end
+refused[12] = not pcall(dbg.word, 'war', { word = 'x' })
 sm.on('ping', function()
   dbg.log('war', 'spawns', 'trace', 'pool of %d', 3)
   dbg.log('war', 'ai', 'info', 'chose %s', 'Kasimir')
@@ -94,7 +102,8 @@ fn debug_lists_subscribes_and_unsubscribes() {
             "war.spawns - what spawns",
             "Commands:",
             "#debug spawn",
-            "#debug spawn event [name] - starts a battle"
+            "#debug spawn event [name] - starts a battle",
+            "#muster <text> - calls the troops"
         ]
     );
     assert_eq!(
@@ -136,11 +145,33 @@ fn a_packs_own_commands_run_for_operators() {
         ["#debug [show|list|on|off|mode], or a command from #debug list"]
     );
     let refused: Vec<bool> = lua::host().unwrap().global("refused").unwrap();
-    assert_eq!(refused, [true; 5]);
+    assert_eq!(refused, [true; 12]);
     let p = kang(&mut w, "Bors", MessageLevel::High);
     lines(&mut w, p);
     let out = run(&mut w, p, "#debug spawn event raid");
     assert!(!out.iter().any(|l| l.contains("event:")), "{out:?}");
+}
+
+#[test]
+fn a_packs_own_word_runs_for_operators() {
+    let mut w = with_pack();
+    let id = sysop(&mut w);
+    // whatever the word's case, and the rest exactly as typed
+    assert_eq!(
+        run(&mut w, id, "#MUSTER  At  the Ford! "),
+        ["3 <At  the Ford!>"]
+    );
+    assert_eq!(run(&mut w, id, "#muster"), ["0 <>"]);
+    // only the whole word
+    let out = run(&mut w, id, "#muste now");
+    assert!(!out.iter().any(|l| l.contains("<now>")), "{out:?}");
+    let p = kang(&mut w, "Bors", MessageLevel::High);
+    lines(&mut w, p);
+    let out = run(&mut w, p, "#muster now");
+    assert!(!out.iter().any(|l| l.contains("<now>")), "{out:?}");
+    // a game operator is one too
+    w.session_mut(p).unwrap().flags.gameop = true;
+    assert_eq!(run(&mut w, p, "#muster now"), ["1 <now>"]);
 }
 
 #[test]
