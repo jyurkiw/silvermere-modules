@@ -3,7 +3,7 @@
 use crate::combat_flow;
 use crate::old_trade_road::{EAST, GATE, NORTH, NORTHWEST, SOUTHEAST, WEST, named, world};
 use crate::old_trade_road_bull_yard::{
-    end_round, hp, monsters, name_of, place, player, put, round,
+    end_round, hp, monsters, name_of, place, player, put, room_of, round,
 };
 use crate::old_trade_road_shrine::lines;
 
@@ -13,7 +13,8 @@ use silvermere_engine::combat::monster_cast;
 use silvermere_engine::lua::{self, rooms};
 use silvermere_engine::movement::move_user::move_user;
 use silvermere_engine::world::World;
-use silvermere_script::mlua::{Function, Table};
+use silvermere_script::Tier;
+use silvermere_script::mlua::{Function, IntoLuaMulti, Table};
 use silvermere_types::enums::ExitType;
 use silvermere_types::ids::{ActiveMonsterId, MonsterNo, RoomKey, SessionId, SpellNo};
 
@@ -177,6 +178,7 @@ fn the_tribes_are_as_strong_as_the_design_has_them() {
         ("goblin warrior", 60, 20, 1, 50),
         ("orc warrior", 85, 30, 2, 155),
         ("orc berserker", 90, 30, 3, 160),
+        ("goblin stalker", 70, 25, 1, 155),
         ("goblin shaman", 70, 15, 1, 150),
         ("orc mage", 65, 10, 0, 150),
         ("orc priest", 75, 10, 1, 150),
@@ -487,5 +489,189 @@ fn a_dead_end_holds_two_to_four_and_the_path_one() {
     assert!((50..115).contains(&counts[4]), "{counts:?}");
     assert!(who["weeping_cave"].contains("orc priest"));
     assert!(who["goatpath_3"].contains("goblin warrior"));
+    lua::stop();
+}
+
+// ---- the stalkers (stalkers.lua) ----
+
+fn medium_tick(w: &mut World) {
+    w.wall += 3;
+    lua::fire(w, "medium_tick", Tier::Event, |_, lua| {
+        ().into_lua_multi(lua)
+    });
+    rooms::run_queued(w);
+}
+
+/// Every stalker in the world, and where it is.
+fn stalkers(w: &World) -> Vec<(ActiveMonsterId, RoomKey)> {
+    (1..=60)
+        .map(|n| RoomKey::new(18, n))
+        .chain([named(&road(36))])
+        .chain(goatpath(w))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .flat_map(|key| monsters(w, key).into_iter().map(move |m| (m, key)))
+        .filter(|&(m, _)| name_of(w, m) == "goblin stalker")
+        .collect()
+}
+
+fn goatpath(w: &World) -> Vec<RoomKey> {
+    let mut all = path_rooms(w, named("goatpath_1"));
+    all.extend(path_rooms(w, named("raiders_camp_1")));
+    all.into_iter().map(|n| RoomKey::new(18, n)).collect()
+}
+
+#[test]
+fn three_stalkers_roam_the_path_and_nowhere_else() {
+    let mut w = world();
+    let path: BTreeSet<RoomKey> = goatpath(&w).into_iter().collect();
+    assert_eq!(path.len(), 36);
+    let crossing = named(&road(36));
+    let (mut seen, mut steps, mut last) = (BTreeSet::new(), 0, BTreeMap::new());
+    let ticks = 2000;
+    for _ in 0..ticks {
+        medium_tick(&mut w);
+        let now = stalkers(&w);
+        assert_eq!(now.len(), 3, "with nobody near");
+        for (m, key) in now {
+            assert!(path.contains(&key) || key == crossing, "{key:?}");
+            if let Some(before) = last.insert(m, key)
+                && before != key
+            {
+                steps += 1;
+            } else {
+                assert_ne!(key, crossing, "it doesn't stop on the road");
+            }
+            seen.insert(key);
+        }
+    }
+    assert_eq!(seen.len(), 37, "everywhere, the crossing too");
+    let share = f64::from(steps) / f64::from(ticks * 3);
+    assert!((0.32..0.40).contains(&share), "{share}");
+    lua::stop();
+}
+
+#[test]
+fn a_dead_stalker_is_made_good_out_of_sight() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", named("goatpath_10"));
+    medium_tick(&mut w);
+    let first = stalkers(&w);
+    assert_eq!(first.len(), 3);
+    // one dead: two are enough, for five minutes
+    crate::old_trade_road::kill(&mut w, id, first[0].0);
+    medium_tick(&mut w);
+    assert_eq!(stalkers(&w).len(), 2);
+    // two dead: another at once, neither where she is nor next to it
+    let near: Vec<RoomKey> = ["goatpath_9", "goatpath_10", "goatpath_11"]
+        .map(named)
+        .into();
+    crate::old_trade_road::kill(&mut w, id, first[1].0);
+    medium_tick(&mut w);
+    let now = stalkers(&w);
+    assert_eq!(now.len(), 2);
+    // (its id may be a dead one's)
+    let new = now.iter().find(|s| s.0 != first[2].0).unwrap();
+    assert!(!near.contains(&new.1), "{new:?}");
+    // and the third when its time has come
+    w.wall += 4 * 60;
+    medium_tick(&mut w);
+    assert_eq!(stalkers(&w).len(), 2);
+    w.wall += 61;
+    medium_tick(&mut w);
+    assert_eq!(stalkers(&w).len(), 3);
+    lua::stop();
+}
+
+#[test]
+fn its_first_blow_in_a_room_is_a_backstab() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", GATE);
+    medium_tick(&mut w);
+    let (m, _) = stalkers(&w)[0];
+    set("stalkers", "STEP_PCT", 100);
+    let (mut stabs, mut most, mut plain) = (0, 0, 0);
+    for _ in 0..60 {
+        // it walks somewhere, and there she is
+        medium_tick(&mut w);
+        let at = room_of(&w, m);
+        put(&mut w, id, at);
+        let mut blow = 0;
+        for _ in 0..4 {
+            // the two of them alone
+            for other in monsters(&w, at) {
+                if other != m {
+                    silvermere_engine::monsters::owned::despawn(&mut w, other);
+                }
+            }
+            heal(&mut w, id);
+            lines(&mut w, id);
+            round(&mut w, &[m]);
+            for line in lines(&mut w, id) {
+                if line.contains("steps out from behind you") {
+                    assert_eq!(blow, 0, "the first only");
+                    stabs += 1;
+                } else if line.contains("talker cuts") && line.contains(" you") {
+                    blow += 1;
+                    if let Some(d) = line
+                        .split(" for ")
+                        .nth(1)
+                        .and_then(|s| s.split(' ').next())
+                        .and_then(|n| n.parse::<i32>().ok())
+                    {
+                        most = most.max(d);
+                        plain += i32::from(blow > 1);
+                        assert!(blow == 1 || d <= 11, "{line}");
+                    }
+                }
+            }
+            medium_tick(&mut w);
+            assert_eq!(room_of(&w, m), at, "it stays with her");
+        }
+        put(&mut w, id, GATE);
+        // it lets go of the fight
+        for _ in 0..3 {
+            medium_tick(&mut w);
+        }
+    }
+    assert!(stabs > 20 && plain > 50, "{stabs} {plain}");
+    assert!((12..=16).contains(&most), "half as much again: {most}");
+    lua::stop();
+}
+
+#[test]
+fn a_restart_finds_them_and_one_that_strays_is_replaced() {
+    let mut w = world();
+    medium_tick(&mut w);
+    let old: BTreeSet<ActiveMonsterId> = stalkers(&w).iter().map(|s| s.0).collect();
+    lua::stop();
+    lua::start(&mut w).expect("the pack starts again");
+    for _ in 0..40 {
+        medium_tick(&mut w);
+        let now: BTreeSet<ActiveMonsterId> = stalkers(&w).iter().map(|s| s.0).collect();
+        assert_eq!(now, old, "the same three, and no more");
+    }
+    // one runs after her down the road, and stays while she's there
+    let road = named(&road(34));
+    let id = player(&mut w, "Ayla", road);
+    let m = *old.first().unwrap();
+    place(&mut w, m, road);
+    for _ in 0..10 {
+        medium_tick(&mut w);
+        assert_eq!(room_of(&w, m), road);
+    }
+    // she's gone: so is it, and another is on the path
+    put(&mut w, id, GATE);
+    for _ in 0..4 {
+        medium_tick(&mut w);
+    }
+    let path = goatpath(&w);
+    assert!(monsters(&w, road).is_empty());
+    let now = stalkers(&w);
+    assert_eq!(now.len(), 3);
+    assert!(
+        now.iter()
+            .all(|s| path.contains(&s.1) || s.1 == named("trade_road_36"))
+    );
     lua::stop();
 }

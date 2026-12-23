@@ -9,8 +9,9 @@
 -- The rooms are of the type Lair, which nothing wanders into, and spawn nothing by themselves: what lives
 -- here is what the dens below hold.
 --
--- Returns add(road): adds the 36 rooms to the road's graph. old_trade_road.lua calls it last, so that on a
--- new server the rooms made before keep their numbers.
+-- build(road) adds the 36 rooms to the road's graph. old_trade_road.lua calls it last, so that on a new
+-- server the rooms made before keep their numbers. ROOMS lists their names from then on. The goblin stalkers
+-- that roam them are stalkers.lua's.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -22,6 +23,8 @@ local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
 local GOBLIN, ORC, BERSERKER = fighters.GOBLIN_WARRIOR, fighters.ORC_WARRIOR, fighters.ORC_BERSERKER
 local SHAMAN, MAGE, PRIEST = casters.GOBLIN_SHAMAN, casters.ORC_MAGE, casters.ORC_PRIEST
 local ORC_SENTRY = 18   -- the stock one
+
+local M = { ROOMS = {} }
 
 local QUIET = rb.spawn_group{ group = 'Lair', minlevel = 0, maxlevel = 0 }
 -- minutes from the last one's death until a den may fill again
@@ -44,7 +47,7 @@ end
 -- room at its end, when that's a place of its own
 local function way(road, origin, base, first, path, name, desc, opts)
     opts = opts or {}
-    rb.path(road, {
+    local made = rb.path(road, {
         path = path, origin = origin,
         path_id_base = base .. '_%d', path_id_start = first, path_map_name = name,
         path_addendum_list = opts.details, path_spawn_list = opts.lairs,
@@ -58,6 +61,12 @@ local function way(road, origin, base, first, path, name, desc, opts)
             room_exit_addt_final = ' and %s',
         },
     })
+    table.move(made, 1, #made, #M.ROOMS + 1, M.ROOMS)
+end
+
+-- one more room, `dir` of `from`
+local function place(road, from, dir, spec)
+    M.ROOMS[#M.ROOMS + 1] = rb.side_room(road, from, dir, spec)
 end
 
 local PATH = 'The Old Goatpath'
@@ -107,20 +116,20 @@ local function camp(road)
             [3] = 'Tents, cook fires and a tall pole: this is where the tribes sleep.',
           },
           lairs = { [2] = loner() } })
-    rb.side_room(road, 'raiders_camp_3', rb.N, {
+    place(road, 'raiders_camp_3', rb.N, {
         id = 'raiders_banner', name = 'The Banner',
         desc = [[A pole as tall as a ship's mast stands on a heap of stones, and a black horse rears on the
           cloth at its top. The ground in front of it has been stamped hard. The only way out is south.]],
         spawn = den({ { BERSERKER, weight = 3 }, { ORC, weight = 2 }, MAGE }, { MAGE }),
     })
-    rb.side_room(road, 'raiders_camp_3', rb.W, {
+    place(road, 'raiders_camp_3', rb.W, {
         id = 'raiders_tents', name = 'The Tents',
         desc = [[Hide tents are pitched so close together that their ropes cross. Mail hangs drying on
           some of them, and there are bedrolls enough here for a great many orcs. The only way out is
           east.]],
         spawn = den({ { ORC, weight = 2 }, BERSERKER }),
     })
-    rb.side_room(road, 'raiders_camp_3', rb.E, {
+    place(road, 'raiders_camp_3', rb.E, {
         id = 'raiders_cook_fires', name = 'The Cook Fires',
         desc = [[Three fires burn in a trench, with a pot over each. What's in the pots was a horse, or
           perhaps an ox, and the army will be missing it. The only way out is west.]],
@@ -150,13 +159,13 @@ local function dead_ends(road)
     way(road, 'goatpath_12', 'goat_fold', 1, { rb.SW, rb.S }, 'The Goatherd\'s Fold',
         [[Dry-stone walls enclose a fold where somebody kept goats for a long time, and then stopped.]],
         { details = { [2] = 'A stone hut stands on one side, and a pen on the other.' } })
-    rb.side_room(road, 'goat_fold_2', rb.W, {
+    place(road, 'goat_fold_2', rb.W, {
         id = 'goatherds_hut', name = 'The Hut',
         desc = [[It was a goatherd's hut. The bed has gone for firewood, and the table is covered with burnt
           scraps of parchment and small, careful drawings of the bridge. The only way out is east.]],
         spawn = den({ { MAGE, weight = 2 }, ORC_SENTRY }, { MAGE }),
     })
-    rb.side_room(road, 'goat_fold_2', rb.S, {
+    place(road, 'goat_fold_2', rb.S, {
         id = 'goat_pen', name = 'The Pen',
         desc = [[The goats are long gone. The pen has been swept, and there are lines scratched in the dirt, for
           standing on. This is where they drill. The only way out is north.]],
@@ -173,8 +182,10 @@ local function dead_ends(road)
         } })
 end
 
-return function(road)
+function M.build(road)
     main_path(road)
     camp(road)
     dead_ends(road)
 end
+
+return M

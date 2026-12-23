@@ -263,6 +263,7 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("road_north", ROAD_NORTH),
                 ("goatpath", include_str!("../goatpath.lua")),
                 ("berserk", include_str!("../berserk.lua")),
+                ("stalkers", include_str!("../stalkers.lua")),
                 ("larva", include_str!("../larva.lua")),
                 ("war_shaman_fight", SHAMAN_FIGHT),
                 ("shaman_fights", SHAMAN_FIGHTS),
@@ -286,6 +287,10 @@ pub fn world_after(earlier: Option<&PackStores>) -> World {
                 ("orc_war_shaman", WAR_SHAMAN),
                 ("orc_bodyguard", BODYGUARD),
                 ("half_orc_mercenary", MERCENARY),
+                (
+                    "goblin_stalker",
+                    include_str!("../monsters/goblin_stalker.lua"),
+                ),
                 (
                     "tribe_casters",
                     include_str!("../monsters/tribe_casters.lua"),
@@ -894,7 +899,7 @@ fn kill_one(w: &mut World, by: SessionId, kind: silvermere_types::ids::MonsterNo
     kill(w, by, mon);
 }
 
-fn kill(w: &mut World, by: SessionId, mon: silvermere_types::ids::ActiveMonsterId) {
+pub fn kill(w: &mut World, by: SessionId, mon: silvermere_types::ids::ActiveMonsterId) {
     if let Some(m) = w.active_monsters.peek_mut(mon) {
         m.hp = 0;
     }

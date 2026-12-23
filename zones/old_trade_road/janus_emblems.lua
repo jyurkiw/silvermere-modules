@@ -31,7 +31,10 @@ M.DROP_PCT = 10
 M.GOLD_EACH = 1
 
 -- the kinds that wear one wherever they are
-M.WEARERS = { [sm.require('packs.old_trade_road.monsters.half_orc_mercenary')] = true }
+M.WEARERS = {
+    [sm.require('packs.old_trade_road.monsters.half_orc_mercenary')] = true,
+    [sm.require('packs.old_trade_road.monsters.goblin_stalker')] = true,
+}
 for _, file in ipairs({ 'tribe_fighters', 'tribe_casters' }) do
     for _, number in pairs(sm.require('packs.old_trade_road.monsters.' .. file)) do M.WEARERS[number] = true end
 end
