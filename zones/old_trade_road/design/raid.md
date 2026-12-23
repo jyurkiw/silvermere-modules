@@ -38,6 +38,9 @@ somewhere safe, or risk their lives for the experience and the gold.
 warriors and berserkers than casters.
 
 - **They're there when a player walks in,** as a lair is. A room that's been cleared stays clear for the rest of the raid.
+- **Nobody gets past them.** The way on from each room is shut to players until its eight are dead: they fight for the first room, then the
+  second, then the third, and only then is the way to him open. The Tents and the Cook Fires are shut with it. The way back is always open.
+  Any that ran after somebody and stayed there come back to their room when the next player tries to pass.
 - **You can't rest.** While a player is anywhere from n1 to the boss's room, a chasing group of 4 comes out of the Tents or the Cook Fires every 2 to 3
   minutes and goes straight for them. It keeps on for as long as anyone is there, the fight with the boss included.
 - **The raiding groups** leave from n3 every 2 minutes too, and fight anyone in their way.
@@ -281,7 +284,7 @@ Each is a small pull request of its own in silvermere-lua, with its tests.
 ## 12. Tests
 
 - The boss's death ends it in every stage, and the real guards are back in the same tick.
-- A garrison room holds 8, and once cleared stays clear. A chasing group finds the players within 3 minutes, every time, and none comes when nobody is there.
+- A garrison room holds 8, and once cleared stays clear. No player gets past one that isn't, and anyone can go back. A chasing group finds the players within 3 minutes, every time, and none comes when nobody is there.
 - The boss calls one orc every fifth round, and does nothing else.
 - Two hours with nobody near ends it, and he drops nothing.
 - The boss's death or leaving unpins every raider outside the city in the same tick. In the city the pins go when a third are left, and a room of unpinned ones still

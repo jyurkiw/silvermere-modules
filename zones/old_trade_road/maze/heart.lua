@@ -78,6 +78,10 @@ shamans.new {
   shaman = S.WAR_SHAMAN, room = function() return room end,
   guards = { G.HUNTSMAN, G.HUNTSMAN, G.RUSTLER },
   call = 'The goblin war-shaman shrieks, and something answers from the corn!',
+  casts = {
+    { spell = shamans.BOLT, when = ('every %d rounds, at one player in his room'):format(shamans.WAIT) },
+    { spell = shamans.VENOM, when = shamans.VENOM_WHEN },
+  },
   cast = function(_, m, here) shamans.poison_bolt(m, shamans.pick(here)) end,
 }
 

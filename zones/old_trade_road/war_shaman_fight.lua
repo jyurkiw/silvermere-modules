@@ -155,6 +155,13 @@ fight = shamans.new {
     shaman = M.SHAMAN, room = shrine,
     guards = { M.BODYGUARD, M.BODYGUARD, M.BODYGUARD },
     call = 'The orc war-shaman bellows for his guards!',
+    casts = {
+        { spell = M.CHAIN, when = ('every %d rounds, with two or more players in his room; it then leaps between players for %d more rounds')
+            :format(shamans.WAIT, M.ROUNDS - 1) },
+        { spell = M.CHARGE, when = 'on whoever the chain lightning struck last' },
+        { spell = shamans.BOLT, when = ('every %d rounds, with one player in his room'):format(shamans.WAIT) },
+        { spell = shamans.VENOM, when = shamans.VENOM_WHEN },
+    },
     each_round = function(now)
         if now.chain and not leap(now.chain) then now.chain = nil end
     end,

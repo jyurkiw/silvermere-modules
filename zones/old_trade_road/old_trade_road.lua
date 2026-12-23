@@ -18,6 +18,8 @@ local M = {}
 
 -- the new map: its number is given the first time and kept in ids.lock
 M.MAP = sm.id.map('old_trade_road')
+-- what tools that list maps call it (a server from before sm.define.map does without)
+if sm.define.map then sm.define.map { map = M.MAP, name = 'The Old Trade Road' } end
 M.GATE = { map = 1, room = 47 }
 
 -- the road's monsters, a file each under monsters/; each answers its monster's number

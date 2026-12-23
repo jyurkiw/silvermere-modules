@@ -662,3 +662,42 @@ fn turn_in_head_pays_in_full_once_and_less_after() {
     assert!(!say(&mut w, "turn in head").contains("Janus"));
     lua::stop();
 }
+
+// what tools that show monsters are told: his record has only the elemental chaos
+#[test]
+fn both_war_shamans_scripted_spells_are_declared() {
+    let w = world();
+    let defs = crate::support::definitions(&w);
+    assert_eq!(
+        defs.maps[&named("trade_road_1").map.0],
+        "The Old Trade Road"
+    );
+    let casts = defs.casts;
+    let of = |name: &str| -> Vec<(String, String)> {
+        let m = w.monsters.values().find(|m| m.name == name).unwrap();
+        casts
+            .iter()
+            .filter(|c| c.monster == i64::from(m.number.0))
+            .map(|c| {
+                let spell = &w.spells[&SpellNo(c.spell as _)];
+                (spell.name.clone(), c.when.clone())
+            })
+            .collect()
+    };
+    let orc = of(SHAMAN);
+    let names: Vec<&str> = orc.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(
+        names,
+        [
+            "chain lightning",
+            "lightning charge",
+            "poison bolt",
+            "bolt venom"
+        ]
+    );
+    assert!(orc[0].1.starts_with("every 5 rounds"), "{}", orc[0].1);
+    let goblin = of("goblin war-shaman");
+    let names: Vec<&str> = goblin.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(names, ["poison bolt", "bolt venom"]);
+    lua::stop();
+}

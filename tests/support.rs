@@ -45,9 +45,9 @@ pub fn screen_rows(text: &str) -> Vec<String> {
         .collect()
 }
 
-/// The lairs the world's scripts say they fill (`sm.define.lair`), found by running them again
-/// for their definitions, as the tools that draw the world do.
-pub fn declared_lairs(w: &silvermere_engine::World) -> Vec<silvermere_script::ScriptedLair> {
+/// What the world's scripts define, found by running them again, as the tools that show the world
+/// do: the lairs they say they fill (`lairs`) and the spells they cast for monsters (`casts`).
+pub fn definitions(w: &silvermere_engine::World) -> silvermere_script::Definitions {
     use silvermere_rules::rng::SeededRng;
     use silvermere_script::{Kind, StockNames, load_sources};
     let setup = w.script_setup.as_ref().expect("scripts");
@@ -84,5 +84,10 @@ pub fn declared_lairs(w: &silvermere_engine::World) -> Vec<silvermere_script::Sc
     let vm = vm();
     let col = silvermere_script::define::install(vm.lua(), setup.lock.clone(), names).unwrap();
     load_sources(&vm, &setup.sources, &mut SeededRng::new(0)).expect("the scripts load");
-    col.finish().expect("the definitions are whole").0.lairs
+    col.finish().expect("the definitions are whole").0
+}
+
+/// The lairs the world's scripts say they fill (`sm.define.lair`).
+pub fn declared_lairs(w: &silvermere_engine::World) -> Vec<silvermere_script::ScriptedLair> {
+    definitions(w).lairs
 }

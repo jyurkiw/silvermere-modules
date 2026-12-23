@@ -12,6 +12,7 @@
 --     shaman = NUMBER, room = function() return room number end,
 --     guards = { NUMBER, ... }, call = 'the line as he calls them',
 --     cast = function(now, m, here) end,     -- here: the players he may cast at, one at least
+--     casts = { { spell = NUMBER, when = 'when, in words' }, ... },  -- all he casts here, for tools
 --     each_round = function(now) end,        -- before the cast, or nil
 --     over = function(now, by_another) end } -- he's dead or gone, or another took his place; or nil
 --
@@ -55,6 +56,8 @@ sm.define.spell {
 
 M.BOLT = sm.id.spell('shaman_poison_bolt')
 M.VENOM = sm.id.spell('bolt_venom')
+-- when the venom is cast, for `casts` below
+M.VENOM_WHEN = 'on whoever the poison bolt hits'
 
 -- The players in a room of the zone's map who are on their feet, but for the one with id `but`.
 function M.targets(room, but)
@@ -121,6 +124,14 @@ sm.on('round_tick', poison_round)
 
 function M.new(t)
     local F = { now = nil }
+
+    -- his record doesn't list what's cast from here, so tools that show him are told. A server
+    -- from before sm.define.cast does without
+    if sm.define.cast then
+        for _, c in ipairs(t.casts) do
+            sm.define.cast { monster = t.shaman, spell = c.spell, when = c.when }
+        end
+    end
 
     local function stop(by_another)
         local now = F.now
