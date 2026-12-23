@@ -20,6 +20,14 @@ const COMMANDS: &str = include_str!("../commands.lua");
 const WAR: &str = r#"
 local dbg = sm.require('packs.debugger.debugger')
 dbg.register('war', { feeds = { spawns = 'what spawns', ai = 'monster choices' } })
+local function say(name) return function(p, args) p:tell(name .. ': ' .. table.concat(args, ',')) end end
+dbg.command('war', { words = 'spawn', run = say('spawn') })
+dbg.command('war', { words = 'spawn event', usage = '[name]', help = 'starts a battle', run = say('event') })
+refused = {}
+for i, c in ipairs{ { 'war', 'on fire' }, { 'peace', 'spawn' }, { 'war', '' }, { 'war', 'Spawn' } } do
+  refused[i] = not pcall(dbg.command, c[1], { words = c[2], run = print or say('') })
+end
+refused[5] = not pcall(dbg.command, 'war', { words = 'x' })
 sm.on('ping', function()
   dbg.log('war', 'spawns', 'trace', 'pool of %d', 3)
   dbg.log('war', 'ai', 'info', 'chose %s', 'Kasimir')
@@ -83,7 +91,10 @@ fn debug_lists_subscribes_and_unsubscribes() {
         [
             "war:",
             "war.ai - monster choices",
-            "war.spawns - what spawns"
+            "war.spawns - what spawns",
+            "Commands:",
+            "#debug spawn",
+            "#debug spawn event [name] - starts a battle"
         ]
     );
     assert_eq!(
@@ -107,6 +118,29 @@ fn debug_lists_subscribes_and_unsubscribes() {
     );
     assert_eq!(run(&mut w, id, "#debug off all"), ["Debug off: 1 feed"]);
     assert!(ping(&mut w, id).is_empty());
+}
+
+#[test]
+fn a_packs_own_commands_run_for_operators() {
+    let mut w = with_pack();
+    let id = sysop(&mut w);
+    // the longest that fits, whatever its case; the rest as typed
+    assert_eq!(
+        run(&mut w, id, "#debug spawn EVENT Raid fast"),
+        ["event: Raid,fast"]
+    );
+    assert_eq!(run(&mut w, id, "#debug spawn orc"), ["spawn: orc"]);
+    assert_eq!(run(&mut w, id, "#debug spawn"), ["spawn:"]);
+    assert_eq!(
+        run(&mut w, id, "#debug despawn"),
+        ["#debug [show|list|on|off|mode], or a command from #debug list"]
+    );
+    let refused: Vec<bool> = lua::host().unwrap().global("refused").unwrap();
+    assert_eq!(refused, [true; 5]);
+    let p = kang(&mut w, "Bors", MessageLevel::High);
+    lines(&mut w, p);
+    let out = run(&mut w, p, "#debug spawn event raid");
+    assert!(!out.iter().any(|l| l.contains("event:")), "{out:?}");
 }
 
 #[test]
