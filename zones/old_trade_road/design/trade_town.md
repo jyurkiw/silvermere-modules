@@ -396,7 +396,7 @@ what I'd do now so it fits:
 1. Engine: taking coins, and dropping them.
 2. Ambushes that pay, for the supply wagon at once.
 3. The bridge, the road, and the post with its people. No services. **Built.**
-4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy waits on an engine change.
+4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy too.
 5. The six roads out, the war bands and the patrols. **Built.**
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%. **Built.**
 7. The shops in the park, the prize, and the way to Khazarad.
