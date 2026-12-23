@@ -23,6 +23,7 @@ The handle for a live monster's id, `m.id`. Ids are used again once a monster is
 | `hpregen` | Hit points it heals every 30 seconds |
 | `ac`, `dr` | Armour and damage resistance |
 | `map`, `room` | Where it is |
+| `undead` | `true` for an undead kind, else `false` |
 | `cash` | The coins it carries, `{ copper = 25, silver = 3, gold = 0, platinum = 0, runic = 0 }`. A copy, so changing it changes nothing. In `monster_loot` they've dropped already, and it still says how many |
 | `spawn_room` | The room on its map it was made in, wherever it is now |
 | `down` | `true` while it's knocked down |
