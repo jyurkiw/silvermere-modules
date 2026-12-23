@@ -74,12 +74,14 @@ const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
 
 /// The raid's files, `raid/<name>.lua`.
-const RAID: [(&str, &str); 5] = [
+const RAID: [(&str, &str); 7] = [
     ("raid", include_str!("../raid/raid.lua")),
     ("boss", include_str!("../raid/boss.lua")),
     ("boss_monsters", include_str!("../raid/boss_monsters.lua")),
     ("garrison", include_str!("../raid/garrison.lua")),
     ("clues", include_str!("../raid/clues.lua")),
+    ("city", include_str!("../raid/city.lua")),
+    ("city_monsters", include_str!("../raid/city_monsters.lua")),
 ];
 
 /// What the maze's athame and its chest are made like: the stock iron key and alder chest.
@@ -105,7 +107,7 @@ const GATE_DESC: &str = "Before you stands the Western Gates of Silvermere. Smal
     sentry. Westwall St. continues to the north and south, while Crown street angles off to \
     the east.";
 
-fn exit(room: u32) -> Exit {
+pub fn exit(room: u32) -> Exit {
     Exit {
         target: RoomId(room),
         ..Exit::NONE

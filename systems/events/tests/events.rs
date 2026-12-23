@@ -99,6 +99,11 @@ fn bells(before: &str) -> World {
 
 fn sysop(w: &mut World, name: &str) -> SessionId {
     let id = kang(w, name, MessageLevel::High);
+    make_sysop(w, id, name);
+    id
+}
+
+pub fn make_sysop(w: &mut World, id: SessionId, name: &str) {
     let s = w.session_mut(id).unwrap();
     s.flags.sysop = true;
     s.account = Some(AccountRef {
@@ -109,11 +114,10 @@ fn sysop(w: &mut World, name: &str) -> SessionId {
         sex: b'M',
     });
     lines(w, id);
-    id
 }
 
 /// What the command answers, and what it asked for done on the next medium tick.
-fn typed(w: &mut World, id: SessionId, text: &str) -> Vec<String> {
+pub fn typed(w: &mut World, id: SessionId, text: &str) -> Vec<String> {
     execute_input(w, id, text, false);
     let told = lines(w, id);
     lua::fire(w, "medium_tick", Tier::Event, |_, lua| {
