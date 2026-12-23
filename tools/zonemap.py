@@ -38,6 +38,27 @@ end = walk(n2_pos, BRANCH, nxt, rooms, links, marks)
 fork = next(p for p, r in rooms.items() if r == end - 1)
 end = walk(fork, NORTH, end, rooms, links, marks)
 
+# the old goatpath and its dead ends (zones/old_trade_road/goatpath.lua): from where, its name, the steps
+GOATPATH = [
+    (36, 'g', 'SW S S S S S SE S SE SE E SE SE E SE E E E'),
+    (36, 'n', 'N NE N'), ('n3', 'B', 'N'), ('n3', 'T', 'W'), ('n3', 'C', 'E'),
+    ('g5', 'w', 'W SW W'), ('g9', 'o', 'NE NE'), ('g12', 'f', 'SW S'), ('f2', 'h', 'W'), ('f2', 'p', 'S'),
+    ('g16', 'r', 'S SW S'),
+]
+rooms[tuple(a + b for a, b in zip(fork, D['NW']))] = 'OH'   # the orc hole, off the fork
+for origin, name, steps in GOATPATH:
+    at_, prev_ = next(p for p, r in rooms.items() if r == origin), origin
+    for i, d in enumerate(steps.split(), 1):
+        at_ = (at_[0] + D[d][0], at_[1] + D[d][1])
+        if at_ in rooms:
+            raise SystemExit(f'{name}{i} lands on {rooms[at_]} at {at_}')
+        rooms[at_] = f'{name}{i}'
+        links.append((prev_, rooms[at_], d))
+        prev_ = rooms[at_]
+river = next(p for p, r in rooms.items() if r == 'g18')
+if rooms.get((river[0] + 1, river[1])) != 17:
+    raise SystemExit("the goatpath doesn't come out at room 17")
+
 pos_of = {r: p for p, r in rooms.items()}
 xs = [p[0] for p in rooms]
 ys = [p[1] for p in rooms]

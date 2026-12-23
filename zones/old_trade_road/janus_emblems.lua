@@ -5,6 +5,7 @@
 --     when a player kills it, wherever it is by then. The hole's monsters are stock ones, the
 --     slums' orcs among them, so the drop goes by the room the monster came from
 --     (m.spawn_room), not by its kind: a slum orc killed in the slums never drops one.
+--     The tribes' own warriors, on the goatpath and wherever else they get to, drop them too.
 --   * ASK JANUS EMBLEMS takes the bounty, and QUESTS lists it from then on.
 --   * TURN IN EMBLEMS, in the command tent with Janus there, hands him every emblem the player
 --     carries, for 10 silver (a gold crown) each, paid in one go. Turning in takes the bounty
@@ -28,6 +29,12 @@ M.EMBLEM = sm.id.item('black_horse_emblem')
 M.DROP_PCT = 10
 -- what Janus pays for each, in gold crowns (10 silver)
 M.GOLD_EACH = 1
+
+-- the kinds that wear one wherever they are
+M.WEARERS = { [sm.require('packs.old_trade_road.monsters.half_orc_mercenary')] = true }
+for _, file in ipairs({ 'tribe_fighters', 'tribe_casters' }) do
+    for _, number in pairs(sm.require('packs.old_trade_road.monsters.' .. file)) do M.WEARERS[number] = true end
+end
 
 -- room numbers on the road's map, by the names the pack's files give them
 local function room(name) return sm.id.room(name, M.MAP) end
@@ -53,12 +60,14 @@ quests.define {
 
 -- the drop: by where the monster came from, not where it died
 sm.on('monster_loot', function(m, killer)
-    if killer == nil or m.map ~= M.MAP or m.spawn_room ~= room('orc_hole_1') then return end
+    if killer == nil then return end
+    local from_hole = m.map == M.MAP and m.spawn_room == room('orc_hole_1')
+    if not from_hole and not M.WEARERS[m.number] then return end
     if math.random(100) <= M.DROP_PCT then m:drop(M.EMBLEM) end
 end)
 
 local ABOUT = '"Every one of those raiders wears a black horse emblem. Bring me as many as you '
-    .. 'can get, and I\'ll pay ten silver apiece. The orc hole at the end of the road is '
+    .. 'can get, and I\'ll pay ten silver apiece. The orc hole up the road is '
     .. 'crawling with them. When you\'ve got some, TURN IN EMBLEMS here."'
 
 -- Starts the bounty for p if they're not on it, saying so.

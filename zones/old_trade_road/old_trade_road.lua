@@ -5,6 +5,7 @@
 --   * western_gate.lua: room 1/47 becomes the Western Gate, where the road starts
 --   * warmage_camp.lua: GO TRAIL from room 6 to the hidden warmage camp
 --   * road_north.lua: past the orc hole, rooms 34 to 46, to the Broken Bridge
+--   * goatpath.lua: the old goatpath, from the road's crossing to the Western Bridge
 --
 -- The road is on a map of its own (18, the first map the game doesn't use).
 
@@ -264,8 +265,8 @@ sm.require('packs.old_trade_road.warmage_camp')(road)
 sm.require('packs.old_trade_road.ruined_farmstead')(road)
 sm.require('packs.old_trade_road.orc_shrine')(road)
 sm.require('packs.old_trade_road.road_north')(road)
+sm.require('packs.old_trade_road.goatpath')(road)
 sm.require('packs.old_trade_road.berserk')
-sm.require('packs.old_trade_road.monsters.tribe_casters')
 
 rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 

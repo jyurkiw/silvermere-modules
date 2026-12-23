@@ -36,7 +36,7 @@ end
 
 -- SHAMAN: takes the bounty, or says it again.
 sm.clause('old_trade_road_janus_head', function(p)
-    p:tell('"He keeps a shrine down that orc hole at the end of the road, and calls lightning '
+    p:tell('"He keeps a shrine down that orc hole up the road, and calls lightning '
         .. 'that jumps from soldier to soldier. Take a torch and take friends. If it\'s on you, '
         .. 'get away from the others. Bring me his head and TURN IN HEAD here."')
     take_bounty(p)
