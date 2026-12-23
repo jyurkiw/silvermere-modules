@@ -43,6 +43,8 @@ return monsters.build_monster {
             .. 'head. "Don\'t ask me how. Manticores eat anyone brave enough to try to ride them."' },
         { 'SHAMAN', 'Janus puts a finger on the map, up the road.',
           clause = 'old_trade_road_janus_head' },
+        { 'HORNS', '"One horn, they\'re boasting. Three, they\'re coming. Get off the road."' },
+        { 'HORN', '"One horn, they\'re boasting. Three, they\'re coming. Get off the road."' },
         -- the emblem bounty (janus_emblems.lua): the clause says the lines
         { 'EMBLEMS', 'Janus taps a pile of iron discs on the corner of the map.',
           clause = 'old_trade_road_janus_emblems' },

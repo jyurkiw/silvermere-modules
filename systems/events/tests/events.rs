@@ -13,7 +13,7 @@ use silvermere_script::{IdLock, Tier};
 use silvermere_types::enums::MessageLevel;
 use silvermere_types::ids::AccountId;
 
-const DEBUGGER: [(&str, &str); 3] = [
+pub const DEBUGGER: [(&str, &str); 3] = [
     (
         "packs/debugger/pack.toml",
         include_str!("../../../tools/debugger/pack.toml"),
@@ -27,7 +27,7 @@ const DEBUGGER: [(&str, &str); 3] = [
         include_str!("../../../tools/debugger/commands.lua"),
     ),
 ];
-const EVENTS: [(&str, &str); 4] = [
+pub const EVENTS: [(&str, &str); 4] = [
     ("packs/events/pack.toml", include_str!("../pack.toml")),
     ("packs/events/events.lua", include_str!("../events.lua")),
     ("packs/events/bands.lua", include_str!("../bands.lua")),
