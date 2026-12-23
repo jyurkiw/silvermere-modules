@@ -219,6 +219,12 @@ GO TRAIL from room 6, down a warded game trail, to a hidden camp of royal army m
 Captain Janus and a tired priest; the giant cane toad; and random spawns along the road. See
 [warmage_camp.md](warmage_camp.md).
 
+## The army's camp and the goatpath
+
+Drafts, not built: the camp behind the gate at room 28 ([army_camp.md](army_camp.md)), and the way the raiders take
+round it to the bridge ([goatpath.md](goatpath.md)), a place to level above 10. That one also takes the road 13 rooms
+past the orc hole, to a broken bridge.
+
 ## Files
 
 `old_trade_road.lua` is the main file: the road, the Western Bridge and the orc hole, which are
