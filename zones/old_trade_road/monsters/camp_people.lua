@@ -239,6 +239,8 @@ M.CAPTAIN = person {
             .. 'squad, because a squad is what I have."' },
         { 'CITY', '"The sheriff has my word. If he\'s in trouble he sends a runner, and I send him soldiers. Every '
             .. 'one I\'ve got." She looks at the map. "He has to send, though. I can\'t see through a hill."' },
+        { 'BANNER', '"The black horse. Whoever carries it is why they fight together. TURN IN BANNER here and I\'ll '
+            .. 'see that the whole army knows your name."' },
         { 'RUNNER', '"From the sheriff\'s office to this tent. An hour, for a good one."' },
         { 'HORNS', '"My sergeant hears them. She turns out the guard, and nobody comes by. I don\'t like it '
             .. 'either."' },

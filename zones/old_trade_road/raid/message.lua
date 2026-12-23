@@ -7,6 +7,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local people = sm.require('packs.old_trade_road.raid.city_monsters')
+local spoils = sm.require('packs.old_trade_road.raid.spoils')
 local CAPTAIN = sm.require('packs.old_trade_road.monsters.camp_people').CAPTAIN
 
 local M = {}
@@ -104,15 +105,18 @@ local function captain_here(p)
     return false
 end
 
+local BANNER = { ['in banner'] = true, ['in black horse banner'] = true }
 local WORDS = { ['in request'] = true, ['in request for aid'] = true, ['in letter'] = true }
 
--- TURN IN REQUEST, in the captain's tent
+-- TURN IN REQUEST, in the captain's tent, and TURN IN BANNER, which is spoils.lua's
 sm.command {
     word = 'turn', min = 4,
     allow = function(p) return p.map == TENT.map and p.room == TENT.room end,
     run = function(p, _, rest)
-        if not WORDS[(rest or ''):lower():gsub('%s+', ' '):match('^%s*(.-)%s*$')] then return false end
+        local what = (rest or ''):lower():gsub('%s+', ' '):match('^%s*(.-)%s*$')
+        if not WORDS[what] and not BANNER[what] then return false end
         if not captain_here(p) then return p:tell('There\'s nobody here to take it.') end
+        if BANNER[what] then return spoils.turn_in_banner(p, 'the captain') end
         local ev = waiting()
         if not ev then
             if not crumble(p) then p:tell('"What request?" says the captain.') end

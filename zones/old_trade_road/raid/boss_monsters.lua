@@ -7,6 +7,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local monsters = sm.require('packs.commons.commons').at_least(1).monsters
 
+local CHEST = sm.require('packs.old_trade_road.raid.spoils').CHEST
+
 local M = {}
 
 M.WARCHIEF = monsters.build_monster {
@@ -24,6 +26,7 @@ M.WARCHIEF = monsters.build_monster {
         { name = 'cleave', verb = 'cleaves', miss_verb = 'brings a great axe down at',
           pct = 20, accuracy = 80, min = 10, max = 28, energy = 500 },
     },
+    items = { { item = CHEST, pct = 100 } },
     arrive = '%s strides in from %s.',
     death = 'The orc warchief sinks to his knees beneath his banner, and the camp falls silent.',
 }
