@@ -17,11 +17,13 @@
 --   }
 --
 -- Every function gets `ev`: ev.data (its own values, saved), ev.stage, ev.ticks, ev.small,
--- ev:go(stage), ev:finish(how) and ev:say(where, text, colour).
+-- ev:go(stage), ev:finish(how), ev:say(where, text, colour), and ev:band(type, kinds) and
+-- ev:bands(type) (bands.lua has those).
 --
 -- Where an event is gets saved in this pack's sm.saved_world, so it goes on after a restart.
 
 local dbg = sm.require('packs.debugger.debugger')
+local bands = sm.require('packs.events.bands')
 
 local M = {}
 
@@ -55,7 +57,7 @@ local function keep(id)
   local run = runs[id]
   change(id, function(s)
     s.run = run and { stage = run.stage, ticks = run.ticks, stage_ticks = run.stage_ticks,
-                      data = run.ev.data, small = run.small } or nil
+                      data = run.ev.data, small = run.small, bands = bands.save(run) } or nil
   end)
 end
 
@@ -90,6 +92,7 @@ local function ended(run, how)
   run.ending = how
   call(run, stage_of(run) and stage_of(run).leave)
   call(run, def.finish, how)
+  bands.clear(run)
   runs[def.id] = nil
   keep(def.id)
   set_due(def)
@@ -165,9 +168,35 @@ function Ev:say(where, text, colour)
   end
 end
 
+-- a band of these kinds (bands.lua), at the start of its route, or in the room `at`
+function Ev:band(type_name, kinds, data, at)
+  local run = self[RUN]
+  if type(kinds) ~= 'table' or not run.def.bands[type_name] then
+    error('ev:band: ' .. run.def.id .. ' has no band `' .. tostring(type_name) .. '`', 2)
+  end
+  local band = bands.send(run, type_name, kinds, data, at)
+  log(run.def.id, 'info', 'band %s sent out: %d of %d', type_name, band and #band.members or 0, #kinds)
+  return band
+end
+
+-- its bands that are still about, of one type or all
+function Ev:bands(type_name)
+  local out = {}
+  for _, band in ipairs(self[RUN].bands) do
+    if (type_name == nil or band.type == type_name) and #band:monsters() > 0 then out[#out + 1] = band end
+  end
+  return out
+end
+
 local function new_run(def, was)
   local run = { def = def, stage = was.stage, ticks = was.ticks or 0, stage_ticks = was.stage_ticks or 0,
-                small = was.small or false, fast = was.fast or false }
+                small = was.small or false, fast = was.fast or false,
+                bands = {}, member = {}, woken = {}, fighting = {} }
+  -- a band's own functions, as the event's
+  function run.call(fn, band)
+    call(run, fn, band)
+    settle(run)
+  end
   run.ev = setmetatable({ [RUN] = run, id = def.id, data = was.data or {} }, {
     __index = function(_, k)
       if k == 'stage' or k == 'ticks' or k == 'stage_ticks' or k == 'small' or k == 'fast' then return run[k] end
@@ -192,6 +221,7 @@ local function bring_back(def)
     return settle(run)
   end
   run.rest = M.REST
+  bands.bring_back(run, was.bands)
   log(def.id, 'info', 'back after a restart, in stage %s', run.stage)
   call(run, def.resume)
   settle(run)
@@ -229,18 +259,24 @@ local function rival(def)
   end
 end
 
+-- why it can't start, or nil
+local function cant_start(id, opts)
+  local def = defs[id]
+  if not def then return 'There\'s no event ' .. tostring(id) .. '.' end
+  look(def)
+  if runs[id] then return id .. ' is going on already.' end
+  local other = rival(def)
+  if other then return id .. ' can\'t go on beside ' .. other .. '.' end
+  if opts.stage and not def.stages[opts.stage] then return id .. ' has no stage ' .. opts.stage .. '.' end
+end
+
 -- Starts it now. `opts`, for testing: stage, to begin in another one; fast, which bands go by;
 -- small, as if the monster list were too short. Returns true, or nil and why not.
 function M.start(id, opts)
-  local def = defs[id]
   opts = opts or {}
-  if not def then return nil, 'There\'s no event ' .. tostring(id) .. '.' end
-  look(def)
-  if runs[id] then return nil, id .. ' is going on already.' end
-  local other = rival(def)
-  if other then return nil, id .. ' can\'t go on beside ' .. other .. '.' end
-  local first = opts.stage or def.first
-  if not def.stages[first] then return nil, id .. ' has no stage ' .. tostring(first) .. '.' end
+  local why = cant_start(id, opts)
+  if why then return nil, why end
+  local def, first = defs[id], opts.stage or defs[id].first
   local run = new_run(def, { stage = first, fast = opts.fast })
   run.small = opts.small or crowded(def)
   runs[id] = run
@@ -353,6 +389,44 @@ local function long_tick(def)
   end
 end
 
+-- What a command asks for, done on the event's next medium tick: a command's own budget is too
+-- small to begin a raid with.
+local asked = {}
+
+local function soon(id, fn)
+  asked[id] = asked[id] or {}
+  table.insert(asked[id], fn)
+  return true
+end
+
+function M.ask_start(id, opts)
+  local why = cant_start(id, opts or {})
+  if why then return nil, why end
+  return soon(id, function() M.start(id, opts) end)
+end
+
+function M.ask_stop(id)
+  look(defs[id])
+  if not runs[id] then return nil, tostring(id) .. ' isn\'t going on.' end
+  return soon(id, function() M.stop(id) end)
+end
+
+function M.ask_go(id, stage)
+  look(defs[id])
+  if not runs[id] then return nil, tostring(id) .. ' isn\'t going on.' end
+  if not defs[id].stages[stage] then return nil, id .. ' has no stage ' .. tostring(stage) .. '.' end
+  return soon(id, function() M.go(id, stage) end)
+end
+
+local function medium_tick(id)
+  local todo = asked[id]
+  asked[id] = nil
+  for _, fn in ipairs(todo or {}) do fn() end
+  local run = runs[id]
+  if not run or run.ending or run.busy then return end
+  bands.tick(run)
+end
+
 -- ---------------------------------------------------------------- defining
 
 local function whole(v, least) return math.type(v) == 'integer' and v >= least end
@@ -373,6 +447,21 @@ local function check_stages(def, id)
   end
 end
 
+local function check_bands(def, id)
+  for name, side in pairs(def.sides or {}) do
+    check(type(side) == 'table' and type(side.kinds) == 'table', id, 'side ' .. tostring(name) .. ' needs its `kinds`')
+  end
+  for name, b in pairs(def.bands or {}) do
+    local what = 'band ' .. tostring(name) .. ': '
+    check(type(b) == 'table' and whole(b.pace, 1), id, what .. '`pace` is the seconds it takes a room')
+    check(b.route == nil or type(b.route) == 'table' and #b.route >= 2, id,
+      what .. '`route` is a list of rooms, { map = n, room = n }, two or more')
+    for _, key in ipairs{ 'step', 'arrived', 'gone' } do
+      check(b[key] == nil or type(b[key]) == 'function', id, what .. '`' .. key .. '` is a function')
+    end
+  end
+end
+
 function M.define(def)
   if type(def) ~= 'table' then error('events.define{ id, name, when, limit, first, stages, finish }', 2) end
   local id = def.id
@@ -382,6 +471,7 @@ function M.define(def)
   check(whole(def.limit, 1), id, '`limit` is the most long ticks it lasts')
   check(def.monsters == nil or whole(def.monsters, 1), id, '`monsters` is the most it has out at once')
   check_stages(def, id)
+  check_bands(def, id)
   for _, key in ipairs{ 'finish', 'resume' } do
     check(def[key] == nil or type(def[key]) == 'function', id, '`' .. key .. '` is a function')
   end
@@ -398,13 +488,26 @@ function M.define(def)
   defs[id] = {
     id = id, name = def.name, limit = def.limit, monsters = def.monsters, first = def.first,
     stages = def.stages, finish = def.finish, resume = def.resume, not_with = not_with,
+    sides = def.sides or {}, bands = {},
     when = { every = every, chance = when.chance, players = when.players or 1 },
   }
+  for name, b in pairs(def.bands or {}) do
+    local copy = {}
+    for k, v in pairs(b) do copy[k] = v end
+    defs[id].bands[name] = copy
+  end
+  defs[id].side_of, defs[id].first_of = bands.sides(def)
   feeds[id] = def.name
   dbg.register('events', { feeds = feeds })
-  -- a hook for each event, registered while its own file loads: one stopped for running past
+  -- hooks for each event, registered while its own file loads: one stopped for running past
   -- its budget doesn't take the others with it
   sm.on('long_tick', function() long_tick(defs[id]) end)
+  sm.on('medium_tick', function() medium_tick(id) end)
+  if next(defs[id].bands) == nil then return end
+  sm.on('round_tick', function() if runs[id] then bands.round(runs[id]) end end)
+  sm.on('hit_roll', function(attacker, defender)
+    if runs[id] then bands.blow(runs[id], attacker, defender) end
+  end)
 end
 
 return M

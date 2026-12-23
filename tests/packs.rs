@@ -50,6 +50,8 @@ mod debugger_modes;
 mod default_meditate_rest;
 #[path = "../systems/events/tests/events.rs"]
 mod events;
+#[path = "../systems/events/tests/bands.rs"]
+mod events_bands;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../abilities/spells/invisibility/tests/spells.rs"]

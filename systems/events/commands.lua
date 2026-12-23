@@ -8,6 +8,8 @@
 --
 --   #debug spawn event [event] [stage] [fast] [small]
 --   #debug end event <event>
+--
+-- Each is done within 3 seconds, on the next medium tick.
 
 local events = sm.require('packs.events.events')
 local dbg = sm.require('packs.debugger.debugger')
@@ -44,13 +46,13 @@ sm.command{
     local what, id = (words[2] or ''):lower(), (words[3] or ''):lower()
     if what == '' then return show(p) end
     if id == '' then return p:tell(USAGE) end
-    if what == 'start' then answer(p, id .. ' has begun.', events.start(id))
-    elseif what == 'stop' then answer(p, id .. ' is over.', events.stop(id))
+    if what == 'start' then answer(p, id .. ' begins.', events.ask_start(id))
+    elseif what == 'stop' then answer(p, id .. ' ends.', events.ask_stop(id))
     elseif what == 'on' then answer(p, id .. ' starts by itself again.', events.set_off(id, false))
     elseif what == 'off' then answer(p, id .. ' won\'t start by itself.', events.set_off(id, true))
     elseif what == 'stage' then
       local stage = (words[4] or ''):lower()
-      answer(p, id .. ' is in stage ' .. stage .. '.', events.go(id, stage))
+      answer(p, id .. ' goes to stage ' .. stage .. '.', events.ask_go(id, stage))
     else p:tell(USAGE) end
   end,
 }
@@ -69,7 +71,7 @@ dbg.command('events', {
       local word = args[i]:lower()
       if word == 'fast' or word == 'small' then opts[word] = true else opts.stage = word end
     end
-    answer(p, id .. ' has begun.', events.start(id, opts))
+    answer(p, id .. ' begins.', events.ask_start(id, opts))
   end,
 })
 
@@ -77,6 +79,6 @@ dbg.command('events', {
   words = 'end event', usage = '<event>', help = 'ends a world event as stopped',
   run = function(p, args)
     local id = (args[1] or ''):lower()
-    answer(p, id .. ' is over.', events.stop(id))
+    answer(p, id .. ' ends.', events.ask_stop(id))
   end,
 })
