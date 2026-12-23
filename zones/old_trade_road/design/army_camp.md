@@ -6,7 +6,7 @@ soldiers, Captain Janus's map, the first plan of the road. This is the camp itse
 **Status: draft,** nothing built. The [goatpath](goatpath.md) goes round it, and the supply wagon is a world event
 ([events.md](../../../systems/events/design/events.md)).
 
-**The name:** the game's text says **royal army** everywhere already, so this does too. See question 1.
+**The name:** it's the **royal army,** as everywhere in the game's text.
 
 ## 1. What it's for
 
@@ -126,11 +126,8 @@ The first two need nothing from the events library, so they can be built beside 
 
 ## 8. Questions
 
-1. **Royal or imperial?** You called it the *imperial* army. The game's text, the bridge's soldiers and Janus all say
-   *royal*. *Proposed: stay with royal.* If it should be imperial, it's a change to the monsters' names and texts, and
-   better made first.
-2. **Who may come in?** *Proposed: everybody but outlaws.* The other way is that Janus sends you with a pass, which makes the
+1. **Who may come in?** *Proposed: everybody but outlaws.* The other way is that Janus sends you with a pass, which makes the
    camp a reward and leaves low levels outside.
-3. **What should the smith sell?** Something for level 12 that the city doesn't have is a reason to come. That needs items,
+2. **What should the smith sell?** Something for level 12 that the city doesn't have is a reason to come. That needs items,
    and you'll have a view on them.
-4. **The commander and the others need names.** Yours to give, or shall I propose some?
+3. **The commander and the others need names.** Yours to give, or shall I propose some?
