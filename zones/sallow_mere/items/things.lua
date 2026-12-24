@@ -64,7 +64,7 @@ thing('register', 'register of Sallow', [[The town's register, bound in sealskin
     '  To Aldermen Pyle, Munt and Hathersage, for their trouble. 60.',
     '  To the Council at Highcrown, by the hand of its own clerk, returned as not wanted. 500.',
     '  To Mrs. Hasp at the bakery, for bread for the road. 3 crowns. Delivered.',
-    'It comes to a hundred crowns short. Under it, in the same hand: "It\'s past eleven. I\'ve sent to Wat twice. Somebody\'s at the bell."' })
+    'It\'s ninety-seven crowns short. Under it, in the same hand: "It\'s past eleven. I\'ve sent to Wat twice. Somebody\'s at the bell."' })
 
 --- READ for what's carried: anything that fits none of it goes on to the game's own.
 sm.command{ word = 'read', min = 4, run = function(p, words)
