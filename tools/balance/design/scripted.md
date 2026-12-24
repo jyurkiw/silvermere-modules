@@ -1,0 +1,71 @@
+# What each class is worth to a script
+
+**Status: a design, to be approved. Nothing here is built.**
+
+Nobody plays purely by hand any more. A client walks a loop, fights what's there, rests when it's hurt, and does it for hours. So a class is worth what it earns **an hour, on a loop, played by a script**, and that's the number its experience value should follow.
+
+The first run ([results.md](results.md)) asked how hard a single fight a class can win. That stays, as a check. This asks how fast it levels.
+
+## The test
+
+A character walks a real loop in the real engine for hours of game time, with no one at the keys.
+
+- **The loops:** MudPlay comes with 194 for the stock game, from 2 to 647 steps. The tool reads them from a MudPlay folder on your machine; none are copied into this repository.
+- **The rooms are the real ones,** with their real lairs and respawn times, so an empty lap costs time, and a class that kills faster than a loop refills gains nothing from it.
+- **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
+- **For each class and level:** the best loop it can run safely, and the average of its best five, so one lucky loop doesn't decide it.
+- **Same characters as before:** every class, every even level, shop gear, the same races.
+
+## The script
+
+It plays as MudPlay does with its settings as they come:
+
+| | |
+|---|---|
+| Rest | below 60% hit points or 30% mana, until 95% |
+| Run | below 20% hit points: two rooms back the way it came |
+| Heal | in a fight below 70%, a bigger one below 40% |
+| Keep lasting spells up | while mana is above 70% |
+| Sneak | between rooms, if the class can |
+| Attack | an area spell for several monsters, then the best single one, then the weapon |
+
+**Two settings are chosen for each class** by trying them: what it attacks with, and the most monsters it will take on in one room. A script's owner would set those. Everything else is the same for everybody.
+
+**Running away is in,** though it wasn't in the first test. There, winning was the measure and running only blurred it. A script really does run, and it costs time, which is the measure here.
+
+## Stealth
+
+The first run gave a stealth class one backstab a fight, then a plain fight. A script does better, so each stealth class is played three ways, and the best at each level is kept:
+
+1. **Plain:** no sneaking.
+2. **Backstab first:** sneak from room to room, open each fight with a backstab, and finish it.
+3. **Hit and run:** where there are two monsters or more, backstab, step out, sneak back in and do it again. If it's followed three times, it stands and fights. MudPlay has this as an option, off to begin with.
+
+The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
+
+The report shows all three, so it also says what hit and run is worth.
+
+## Fair value
+
+**The value that makes a class level as fast as the middle class.** It's worked out at each level, and overall from 10 to 50, with margins.
+
+- **A loop is safe** at no more than one death in ten hours.
+- **Strength is a check.** Where it says something very different, the report says so and nobody should change a value before knowing why.
+- **Mages, Priests and Druids** are still marked **party basis** until there's a test for parties.
+
+## What it can't say
+
+- **What a careful person does by hand.** [handplay.md](handplay.md) says how to test that.
+- **Parties,** which come next, since scripts run those too: a leader on a loop, with followers.
+- **Bosses, and gear no shop sells.**
+- **Other players on the same loop.**
+
+## Building it
+
+Each step ends with something to look at:
+
+1. **One character, one loop.** The Warrior on a loop you know. Check: the lap, the rests and the experience an hour look like what you'd see at the keys.
+2. **The whole script, on every core.** Check: the same answer on 1 thread and on 16.
+3. **Stealth's three ways.**
+4. **The full run and its report.** Its length is measured in step 2: walking real rooms is slower than a fight in the ring. If a full run won't fit in a night, each class tries every loop briefly and only its best dozen at length.
+5. **Parties.**
