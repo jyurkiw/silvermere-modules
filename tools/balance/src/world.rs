@@ -157,7 +157,12 @@ pub fn load(
     }
     snapshot.rooms.push(ring_room());
     lap("lay them over the world", &mut times);
-    let mut world = World::load_seeded(GameConfig::default(), 64, snapshot, START, seed, true)?;
+    let mut game = GameConfig::default();
+    if !bosses {
+        // a night measures what a place pays: nobody there stops earning for want of a trainer
+        game.xtra_lvl = 16;
+    }
+    let mut world = World::load_seeded(game, 64, snapshot, START, seed, true)?;
     lap("build the world, its lairs filled", &mut times);
     let (mut kinds, mut rooms) = (Vec::new(), Vec::new());
     if let Some(sw) = &scripted {
