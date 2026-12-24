@@ -1,66 +1,211 @@
-//! The characters who fight: a class at a level, its stat points spent as a player would, in the
-//! best gear it could buy with that level's money, and what it types in a fight.
+//! The characters who fight: any class at a level, made from its own record. Its stat points are
+//! spent as a player would, it wears the best that level's money buys, knows the spells it could
+//! have learned, and plays by one set of plain rules. Nothing here names a class.
 
 use std::collections::BTreeMap;
 
+use silvermere_engine::combat::player_fighter_side;
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::player::make::{CharacterSpec, make_character};
 use silvermere_engine::player::secondary::{CalcMode, recalculate};
 use silvermere_engine::player_session::AccountRef;
+use silvermere_engine::scheduler::on_fast_tick;
 use silvermere_engine::{SessionId, World};
+use silvermere_rules::combat::{AlignGroup, Move, dodge_chance, effective_crit, hit_chance};
 use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
+use silvermere_rules::spells::{LegalBand, can_use_spell};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Ability, ItemType, Magery, MessageLevel, SpellTarget, WornLocation};
 use silvermere_types::flags::PlayerSettings;
 use silvermere_types::ids::{AccountId, ClassNo, ItemNo, RaceNo, SpellNo};
-use silvermere_types::records::{Character, Item, Spell};
+use silvermere_types::records::{Character, Class, Item, Race, Spell};
 
 use crate::world::RING;
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Who {
-    Warrior,
-    Mage,
-    Priest,
+pub const HUMAN: RaceNo = RaceNo(1);
+pub const HALFLING: RaceNo = RaceNo(4);
+pub const HALF_ORC: RaceNo = RaceNo(8);
+
+pub const STAT: [&str; 6] = ["str", "int", "wil", "agi", "hea", "cha"];
+const STR: usize = 0;
+const INT: usize = 1;
+const WIL: usize = 2;
+const AGI: usize = 3;
+const HEA: usize = 4;
+const CHA: usize = 5;
+
+/// The order stat points go in: ten at a time round the stats named, or each to its most before
+/// the next. What's left goes to the others, as `tail` has them.
+#[derive(Clone, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
+pub struct Order {
+    pub first: Vec<usize>,
+    pub deep: bool,
 }
 
-impl Who {
+impl Order {
+    pub fn name(&self) -> String {
+        let s: Vec<_> = self.first.iter().map(|&i| STAT[i]).collect();
+        s.join(if self.deep { ">" } else { "+" })
+    }
+    pub fn parse(s: &str) -> Option<Self> {
+        let deep = s.contains('>');
+        let first = s
+            .split(['>', '+'])
+            .map(|p| STAT.iter().position(|x| *x == p))
+            .collect::<Option<Vec<_>>>()?;
+        Some(Self { first, deep })
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
+pub enum Gear {
+    /// the weapon that does the most, then the rest
+    Best,
+    /// a weapon made for backstabbing
+    Stab,
+    /// a shield first, then a weapon that leaves a hand for it
+    Shield,
+    /// no weapon: for fists and feet
+    Bare,
+}
+
+impl Gear {
     pub fn parse(s: &str) -> Option<Self> {
         Some(match s {
-            "warrior" => Self::Warrior,
-            "mage" => Self::Mage,
-            "priest" => Self::Priest,
+            "Best" => Self::Best,
+            "Stab" => Self::Stab,
+            "Shield" => Self::Shield,
+            "Bare" => Self::Bare,
             _ => return None,
         })
     }
-    fn class(self) -> ClassNo {
-        ClassNo(match self {
-            Self::Warrior => 1,
-            Self::Mage => 12,
-            Self::Priest => 5,
-        })
-    }
-    /// The stats points go into, first to last: strength, intellect, willpower, agility,
-    /// health, charm by number.
-    fn wants(self) -> [usize; 4] {
-        match self {
-            Self::Warrior => [0, 3, 4, 5],
-            Self::Mage => [1, 4, 3, 2],
-            Self::Priest => [2, 4, 3, 1],
+}
+
+/// How a character fights.
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub struct Play {
+    /// what it types to fight hand to hand
+    pub word: String,
+    /// hides before the fight, and opens with a backstab
+    pub stab: bool,
+    /// throws spells while there's mana
+    pub magic: bool,
+    /// casts this on the enemy first
+    pub opener: Option<SpellNo>,
+}
+
+impl Default for Play {
+    fn default() -> Self {
+        Self {
+            word: "attack".into(),
+            stab: false,
+            magic: false,
+            opener: None,
         }
     }
 }
 
+#[derive(Clone, Debug)]
+pub struct Build {
+    pub class: ClassNo,
+    pub race: RaceNo,
+    pub level: u16,
+    pub order: Order,
+    pub gear: Gear,
+    pub play: Play,
+}
+
+pub fn class_has(c: &Class, a: Ability) -> bool {
+    c.abilities.iter().any(|s| s.0 == a)
+}
+
+/// The race a class fights as: a Halfling with stealth, a Human with spells, and otherwise (no
+/// magic, or Kai) a Half-Orc.
+pub fn race_of(c: &Class) -> RaceNo {
+    if class_has(c, Ability::ClassStealth) {
+        HALFLING
+    } else if matches!(c.magery, Magery::None | Magery::Kai) {
+        HALF_ORC
+    } else {
+        HUMAN
+    }
+}
+
+fn cast_stat(c: &Class) -> Option<usize> {
+    match c.magery {
+        Magery::Mage | Magery::Druid => Some(INT),
+        Magery::Priest => Some(WIL),
+        Magery::Bard => Some(CHA),
+        _ => None,
+    }
+}
+
+/// How a class plays before any pilot fight has said better: from hiding if it can hide, and with
+/// spells if they're what it's for. A priest's are for healing.
+pub fn usual_play(c: &Class) -> Play {
+    Play {
+        stab: class_has(c, Ability::ClassStealth),
+        magic: c.magelvl >= 3 && c.magery != Magery::Priest,
+        ..Play::default()
+    }
+}
+
+/// A class as it's usually played, at a level.
+pub fn usual(world: &World, class: ClassNo, level: u16) -> Build {
+    let c = &world.classes[&class];
+    Build {
+        class,
+        race: race_of(c),
+        level,
+        order: usual_order(c),
+        gear: Gear::Best,
+        play: usual_play(c),
+    }
+}
+
+/// The stats that matter to a class.
+pub fn main_stats(c: &Class) -> Vec<usize> {
+    match cast_stat(c) {
+        // a full caster has no use for strength
+        Some(s) if c.magelvl >= 3 => vec![s, AGI, HEA],
+        Some(s) => vec![STR, AGI, HEA, s],
+        None => vec![STR, AGI, HEA],
+    }
+}
+
+/// The milestones written by hand, which the pilot fights try to better.
+pub fn usual_order(c: &Class) -> Order {
+    let first = match cast_stat(c) {
+        Some(s) if c.magelvl >= 3 => vec![s, HEA, AGI],
+        Some(s) if class_has(c, Ability::ClassStealth) => vec![AGI, HEA, STR, s],
+        Some(s) => vec![STR, HEA, AGI, s],
+        None if class_has(c, Ability::ClassStealth) => vec![AGI, HEA, STR],
+        None => vec![STR, HEA, AGI],
+    };
+    Order { first, deep: false }
+}
+
 /// What a character of a level has to spend on one thing, in gold.
 fn purse(level: u16) -> i64 {
-    match level {
-        0..=9 => 200,
-        10..=14 => 1_000,
-        15..=19 => 4_000,
-        20..=29 => 15_000,
-        30..=39 => 60_000,
-        _ => 250_000,
+    // between two of these it grows evenly, so no level is a cliff
+    const AT: [(f64, f64); 7] = [
+        (1.0, 100.0),
+        (5.0, 250.0),
+        (10.0, 1_000.0),
+        (15.0, 4_000.0),
+        (20.0, 15_000.0),
+        (30.0, 60_000.0),
+        (40.0, 250_000.0),
+    ];
+    let l = f64::from(level);
+    for w in AT.windows(2) {
+        let ((a, ga), (b, gb)) = (w[0], w[1]);
+        if l <= b {
+            let t = ((l - a) / (b - a)).max(0.0);
+            return (ga.ln() + t * (gb.ln() - ga.ln())).exp().round() as i64;
+        }
     }
+    250_000
 }
 
 fn ability(slots: &[(Ability, i16)], a: Ability) -> Option<i16> {
@@ -79,7 +224,7 @@ fn gold(i: &Item) -> i64 {
     i64::from(i.cost) * per
 }
 
-/// Stock things a level can own: in a shop, or carried by a common monster; never a limited one.
+/// Things a level can own: in a shop; never a limited or a cursed one.
 fn goods(world: &World, level: u16) -> Vec<Item> {
     let mut have: Vec<ItemNo> = Vec::new();
     for s in world.shops.values() {
@@ -89,6 +234,10 @@ fn goods(world: &World, level: u16) -> Vec<Item> {
         i.limit == 0
             && gold(i) <= purse(level)
             && ability(&i.abilities, Ability::MinLevel).unwrap_or(0) <= level as i16
+            && !i
+                .abilities
+                .iter()
+                .any(|a| matches!(a.0, Ability::Cursed | Ability::MajorCurse))
     };
     have.sort();
     have.dedup();
@@ -99,89 +248,119 @@ fn goods(world: &World, level: u16) -> Vec<Item> {
         .collect()
 }
 
-fn stats(world: &World, who: Who, level: u16) -> [Option<u16>; 6] {
-    let race = &world.races[&RaceNo(1)];
-    let base = [
+/// The stats at `level`, the points spent level by level in `order` and never taken back.
+pub fn stats(race: &Race, order: &Order, level: u16) -> [u16; 6] {
+    let row = |v: [i16; 6]| v.map(|v| v.max(1) as u16);
+    let base = row([
         race.minstr,
         race.minint,
         race.minwil,
         race.minagi,
         race.minhea,
         race.mincha,
-    ]
-    .map(|v| v.max(1) as u16);
-    let most = [
+    ]);
+    let most = row([
         race.maxstr,
         race.maxint,
         race.maxwil,
         race.maxagi,
         race.maxhea,
         race.maxcha,
-    ]
-    .map(|v| v.max(1) as u16);
-    let mut now = base;
-    let mut cp = u32::from(race.basecp.max(0) as u16);
-    for l in 2..=level {
-        cp += u32::from(cp_gain_for_level(l));
-    }
-    // ten points at a time, round the first three and then the fourth
-    let wants = who.wants();
-    let mut left = true;
-    while left {
-        left = false;
-        for (k, &i) in wants.iter().enumerate() {
-            if k == 3 && now[wants[0]] < most[wants[0]] {
-                continue;
+    ]);
+    // the whole list of points to buy, first to last
+    let mut list: Vec<usize> = Vec::new();
+    let mut to = base;
+    let push = |set: &[usize], deep: bool, list: &mut Vec<usize>, to: &mut [u16; 6]| {
+        let step = if deep { 1000 } else { 10 };
+        loop {
+            let before = list.len();
+            for &i in set {
+                for _ in 0..step {
+                    if to[i] < most[i] {
+                        to[i] += 1;
+                        list.push(i);
+                    }
+                }
             }
-            let to = (now[i] + 10).min(most[i]);
-            let cost = cp_cost(base[i], to) - cp_cost(base[i], now[i]);
-            if to > now[i] && cost <= cp {
-                cp -= cost;
-                now[i] = to;
-                left = true;
+            if list.len() == before {
+                break;
             }
         }
+    };
+    push(&order.first, order.deep, &mut list, &mut to);
+    let rest: Vec<usize> = [CHA, WIL, INT, STR]
+        .into_iter()
+        .filter(|i| !order.first.contains(i))
+        .collect();
+    push(&rest, false, &mut list, &mut to);
+    let mut now = base;
+    let mut cp = u32::from(race.basecp.max(0) as u16);
+    let mut next = list.into_iter().peekable();
+    for l in 1..=level {
+        if l > 1 {
+            cp += u32::from(cp_gain_for_level(l));
+        }
+        while let Some(&i) = next.peek() {
+            let cost = cp_cost(base[i], now[i] + 1) - cp_cost(base[i], now[i]);
+            if cost > cp {
+                break;
+            }
+            cp -= cost;
+            now[i] += 1;
+            next.next();
+        }
     }
-    now.map(Some)
+    now
 }
 
 /// A character ready to fight, and the things it has on.
 #[derive(Clone)]
 pub struct Hero {
-    pub who: Who,
-    pub level: u16,
+    pub build: Build,
+    pub name: String,
     pub character: Character,
     pub gear: Vec<String>,
-    /// The spells it keeps on itself, and casts at monsters or friends, best first.
-    buffs: Vec<Spell>,
-    bolts: Vec<Spell>,
-    heals: Vec<Spell>,
+    pub fixed: Vec<ItemNo>,
+    /// the spells it has on it when the fight starts
+    pub buffs: Vec<Spell>,
+    /// at one enemy, and at all of them, most damage first
+    pub bolts: Vec<Spell>,
+    pub areas: Vec<Spell>,
+    pub heals: Vec<Spell>,
+    /// what it could open with, to hinder an enemy
+    pub hinders: Vec<Spell>,
 }
 
-/// `None` when it's too much to carry.
-fn made(
-    world: &mut World,
-    who: Who,
-    level: u16,
-    items: &[ItemNo],
-) -> Option<(Character, Vec<String>)> {
-    let spec = CharacterSpec {
+fn spec(world: &World, b: &Build, items: &[ItemNo]) -> CharacterSpec {
+    CharacterSpec {
         firstname: "Testa".into(),
         lastname: String::new(),
-        race: RaceNo(1),
-        class: who.class(),
+        race: b.race,
+        class: b.class,
         sex: b'F',
-        level,
-        stats: stats(world, who, level),
+        level: b.level,
+        stats: stats(&world.races[&b.race], &b.order, b.level).map(Some),
         items: items.to_vec(),
         gold: 0,
-    };
+    }
+}
+
+/// `None` when it's too much to carry, or something wouldn't go on.
+fn made(world: &mut World, b: &Build, items: &[ItemNo]) -> Option<(Character, Vec<String>)> {
+    let spec = spec(world, b, items);
     let m = make_character(world, AccountId(1), "TESTA", &spec, 0).ok()?;
-    Some((m.character, m.items))
+    let on = m
+        .items
+        .iter()
+        .all(|l| l.ends_with(": worn") || l.ends_with(": wielded"));
+    // over two thirds of what it can carry, it would be too slow to fight
+    let light = i32::from(m.character.wgt) * 3
+        <= silvermere_engine::items::inventory::max_weight(world, &m.character) * 2;
+    (on && light).then_some((m.character, m.items))
 }
 
 /// What a spell does at `level`, on average.
-fn strength(s: &Spell, level: u16) -> f64 {
+pub fn strength(s: &Spell, level: u16) -> f64 {
     let l = if s.levelcap > 0 && s.levelcap < 200 {
         i32::from(level.min(s.levelcap as u16))
     } else {
@@ -200,68 +379,173 @@ fn strength(s: &Spell, level: u16) -> f64 {
     f64::from(lo + hi) / 2.0
 }
 
+fn has(s: &Spell, a: Ability) -> bool {
+    s.abilities.iter().any(|x| x.0 == a)
+}
+
+/// The engine's own numbers for a character's blows and defence, against a plain enemy of its
+/// level: how much it does in a round, and how much of an enemy's blows gets through.
+#[derive(Clone, Copy, Debug)]
+pub struct Sheet {
+    pub hurts: f64,
+    pub takes: f64,
+    pub ac: i32,
+    pub dr: i32,
+    pub dodge: i32,
+    pub crit: i32,
+}
+
+pub fn sheet(world: &World, id: SessionId, c: &Character, mv: Move) -> Sheet {
+    let l = f64::from(c.level);
+    let f = player_fighter_side(world, id, c, mv, mv, AlignGroup::Neutral).unwrap_or_default();
+    let foe_dv = (10.0 + 1.1 * l) as i32;
+    let foe_av = (35.0 + 1.6 * l) as i32;
+    let foe_hit = 8.0 + 0.7 * l;
+    let blows = (1000.0 / f64::from(f.energy.clamp(200, 1000))).min(6.0);
+    let hit = f64::from(hit_chance(f.av, 0, foe_dv, 0, false)) / 100.0;
+    let crit = f64::from(effective_crit(f.crit.max(0))) / 100.0;
+    let mid = f64::from(f.mindmg + f.maxdmg) / 2.0;
+    let hurts = blows * hit * (mid * (1.0 - crit) + 3.0 * f64::from(f.maxdmg) * crit);
+    let gets = f64::from(hit_chance(foe_av, f.defmod, f.dv, 0, false)) / 100.0
+        * (1.0 - f64::from(dodge_chance(f.dodge.max(0), foe_av, false)) / 100.0)
+        * (foe_hit - f64::from(f.dr) / 10.0).max(foe_hit * 0.05);
+    Sheet {
+        hurts: hurts.max(0.1),
+        takes: (gets / foe_hit).max(0.005),
+        ac: f.dv,
+        dr: f.dr,
+        dodge: f.dodge,
+        crit: f.crit,
+    }
+}
+
+/// One number for how good a character is, to choose between things to wear and spells to keep
+/// up: how long it lasts times how hard it hits, as a logarithm.
+fn worth(world: &World, id: SessionId, c: &Character, class: &Class) -> f64 {
+    let s = sheet(world, id, c, Move::Attack);
+    // a full caster's blows hardly count, and its mana does
+    let blows = match class.magelvl {
+        3.. if class.magery != Magery::Kai => 0.15,
+        _ => 1.0,
+    };
+    let mut v = blows * s.hurts.ln() - s.takes.ln() + f64::from(c.maxhp.max(1)).ln();
+    if cast_stat(class).is_some() {
+        v += 0.4 * f64::from(c.maxmana + 10).ln() + 0.004 * f64::from(c.spellcast);
+    }
+    // some monsters are hurt only by magic weapons: worth a little to have
+    let magic = world.items.get(&c.weapon).map_or(0, |w| {
+        let of = |a| ability(&w.abilities, a).unwrap_or(0);
+        of(Ability::Magical)
+            .max(of(Ability::HitMagical))
+            .clamp(0, 5)
+    });
+    v += 0.05 * f64::from(magic);
+    v + 0.02 * f64::from(c.shield.max(0)) + 0.001 * f64::from(c.healrate)
+}
+
+const LASTS: i16 = 20;
+
 impl Hero {
-    pub fn new(world: &mut World, who: Who, level: u16) -> Self {
-        let goods = goods(world, level);
-        let mut on: Vec<ItemNo> = Vec::new();
-        let mut gear = Vec::new();
-        // the weapon: the most damage for its time. A mage's is only what its hands may hold
+    pub fn new(world: &mut World, b: &Build) -> Self {
+        let on = Self::dress(world, b);
+        Self::with(world, b, &on)
+    }
+
+    /// What it wears: place by place, whatever makes the best fighter of it.
+    pub fn dress(world: &mut World, b: &Build) -> Vec<ItemNo> {
+        let class = world.classes[&b.class].clone();
+        let id = enter(world, "Testa", RING.room.0, MessageLevel::Low);
         let mut slots: BTreeMap<u8, Vec<(f64, ItemNo)>> = BTreeMap::new();
-        for i in &goods {
+        for i in goods(world, b.level) {
             if i.item_type == ItemType::Weapon && i.speed > 0 {
-                let hits = f64::from(i.mindmg + i.maxdmg) / 2.0 / f64::from(i.speed) * 1000.0;
-                slots.entry(255).or_default().push((hits, i.number));
-            } else if i.item_type == ItemType::Armour
-                && i.worn != WornLocation::Nowhere
-                && i.ac + i.dr > 0
-            {
+                let stab = i.abilities.iter().any(|a| a.0 == Ability::BackstabAv);
+                if b.gear == Gear::Bare || (b.gear == Gear::Stab && !stab) {
+                    continue;
+                }
+                let v = f64::from(i.mindmg + i.maxdmg);
+                slots.entry(1).or_default().push((v, i.number));
+            } else if i.item_type == ItemType::Armour && i.worn != WornLocation::Nowhere {
+                if i.worn == WornLocation::OffHand && b.gear == Gear::Best {
+                    // after the weapon: only if a hand is free
+                }
                 let v = f64::from(i.ac) + 3.0 * f64::from(i.dr);
-                slots
-                    .entry(i.worn.code() as u8)
-                    .or_default()
-                    .push((v, i.number));
+                let place = match i.worn {
+                    WornLocation::OffHand if b.gear == Gear::Shield => 0,
+                    WornLocation::Torso => 2,
+                    WornLocation::Legs => 3,
+                    WornLocation::OffHand => 4,
+                    w => 5 + w.code() as u8,
+                };
+                slots.entry(place).or_default().push((v, i.number));
             }
         }
-        for (_, mut list) in slots.into_iter().rev() {
+        let mut on: Vec<ItemNo> = Vec::new();
+        let start = made(world, b, &on).expect("a character");
+        let mut best = worth(world, id, &start.0, &class);
+        for (place, mut list) in slots {
             list.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
-            for (_, n) in list.into_iter().take(60) {
+            let mut found: Option<(f64, ItemNo)> = None;
+            let mut tried = 0;
+            for (_, n) in list {
                 let mut with = on.clone();
                 with.push(n);
-                let Some((_, lines)) = made(world, who, level, &with) else {
+                let Some((c, _)) = made(world, b, &with) else {
                     continue;
                 };
-                let line = lines.last().unwrap();
-                // nothing that takes a thing already on off again
-                let all_on = lines
-                    .iter()
-                    .all(|l| l.ends_with(": worn") || l.ends_with(": wielded"));
-                if all_on {
-                    gear.push(line.split(':').next().unwrap().to_string());
-                    on.push(n);
+                let v = worth(world, id, &c, &class);
+                if found.is_none_or(|f| v > f.0) {
+                    found = Some((v, n));
+                }
+                tried += 1;
+                if tried >= 14 {
                     break;
                 }
             }
+            // a shield or a weapon asked for goes on whatever it does to the rest
+            if let Some((v, n)) = found
+                && (v > best || place <= 1)
+            {
+                best = v;
+                on.push(n);
+            }
         }
-        let (mut c, _) = made(world, who, level, &on).expect("a character");
-        let school = match who {
-            Who::Warrior => None,
-            Who::Mage => Some(Magery::Mage),
-            Who::Priest => Some(Magery::Priest),
-        };
+        world.sessions.remove(&id);
+        world.ids.free(id);
+        on
+    }
+
+    pub fn with(world: &mut World, b: &Build, on: &[ItemNo]) -> Self {
+        let level = b.level;
+        let class = world.classes[&b.class].clone();
+        let (mut c, lines) = made(world, b, on).expect("a character");
+        let gear = lines
+            .iter()
+            .map(|l| l.split(':').next().unwrap().to_string())
+            .collect();
+        let band = LegalBand::of_evil(c.evil);
+        // what somebody can learn: a Kai class its powers, the others what there's a scroll of
+        let taught: std::collections::BTreeSet<i16> = world
+            .items
+            .values()
+            .filter(|i| i.item_type == ItemType::Scroll && i.limit == 0)
+            .flat_map(|i| i.abilities.iter())
+            .filter(|a| a.0 == Ability::LinkSpell)
+            .map(|a| a.1)
+            .collect();
         let mut book: Vec<Spell> = world
             .spells
             .values()
             .filter(|s| {
-                Some(s.magery) == school
-                    && (1..=3).contains(&s.magelvl)
-                    && (1..=level).contains(&s.level)
+                s.magery == class.magery
+                    && class.magery != Magery::None
+                    && s.level > 0
                     && !s.shortnm.trim().is_empty()
-                    && s.mana > 0
-                    && s.diff <= 50
+                    && (class.magery == Magery::Kai || taught.contains(&(s.number.0 as i16)))
+                    && can_use_spell(s, &class, level, band).is_ok()
             })
             .cloned()
             .collect();
-        book.sort_by_key(|s| s.level);
+        book.sort_by_key(|s| (s.level, s.number));
         let mut by_word: BTreeMap<String, Spell> = BTreeMap::new();
         for s in book {
             by_word.entry(s.shortnm.to_lowercase()).or_insert(s);
@@ -276,146 +560,285 @@ impl Hero {
         // player gets
         c.randomhp /= 2;
         recalculate(world, &mut c, CalcMode::Refill);
-        let has = |s: &Spell, a: Ability| s.abilities.iter().any(|x| x.0 == a);
         let best = |mut v: Vec<Spell>| {
-            v.sort_by(|a, b| strength(b, level).total_cmp(&strength(a, level)));
+            v.sort_by(|a, b| {
+                strength(b, level)
+                    .total_cmp(&strength(a, level))
+                    .then(a.number.cmp(&b.number))
+            });
             v
         };
-        let bolts = best(
-            book.iter()
-                .filter(|s| {
-                    s.target == SpellTarget::MonsterOrSingle
-                        && s.energy > 0
-                        && (has(s, Ability::DamageArmour) || has(s, Ability::DamageNoArmour))
-                })
-                .cloned()
-                .collect(),
-        );
-        let heals = best(
-            book.iter()
-                .filter(|s| {
-                    s.target == SpellTarget::SelfOrSingle
-                        && has(s, Ability::Heal)
-                        && s.abilities.iter().filter(|a| a.0.code() != 0).count() <= 3
-                })
-                .cloned()
-                .collect(),
-        );
-        // what a mage keeps up: blur, armour, and one shield (each shield ends the other)
-        let word = |w: &str| book.iter().find(|s| s.shortnm.eq_ignore_ascii_case(w));
-        let buffs = [word("blur"), word("armr"), word("mshi").or(word("shld"))]
-            .into_iter()
-            .flatten()
-            .filter(|_| who == Who::Mage)
+        let pick = |f: &dyn Fn(&Spell) -> bool| -> Vec<Spell> {
+            best(book.iter().filter(|s| f(s)).cloned().collect())
+        };
+        // a spell it fails more than half the time is one it hasn't got yet
+        let sure = |s: &Spell| s.diff >= 100 || i32::from(c.spellcast) + i32::from(s.diff) >= 50;
+        let harm = |s: &Spell| {
+            sure(s)
+                && s.energy > 0
+                && s.duration == 0
+                && (has(s, Ability::DamageArmour)
+                    || has(s, Ability::DamageNoArmour)
+                    || has(s, Ability::StealHp))
+        };
+        use SpellTarget as T;
+        let bolts =
+            pick(&|s| harm(s) && matches!(s.target, T::MonsterOrSingle | T::Monster | T::Any));
+        let areas =
+            pick(&|s| harm(s) && matches!(s.target, T::FullAttack | T::DivAttack | T::DivArea));
+        let heals = pick(&|s| {
+            sure(s)
+                && s.duration == 0
+                && matches!(
+                    s.target,
+                    T::SelfOrSingle | T::OnSelf | T::FullParty | T::DivParty
+                )
+                && has(s, Ability::Heal)
+                && strength(s, level) > 0.0
+        });
+        let hinders: Vec<Spell> = book
+            .iter()
+            .filter(|s| {
+                sure(s)
+                    && s.duration > 0
+                    && matches!(s.target, T::MonsterOrSingle | T::FullAttack | T::Any)
+                    && !has(s, Ability::Enslave)
+            })
             .cloned()
             .collect();
-        Self {
-            who,
-            level,
+        let keep: Vec<Spell> = book
+            .iter()
+            .filter(|s| {
+                sure(s)
+                    && s.duration >= LASTS
+                    && matches!(
+                        s.target,
+                        T::OnSelf | T::SelfOrSingle | T::FullParty | T::DivParty
+                    )
+                    && !has(s, Ability::EvilInCombat)
+            })
+            .cloned()
+            .collect();
+        let mut hero = Self {
+            build: b.clone(),
+            name: class.name.clone(),
             character: c,
             gear,
-            buffs,
+            fixed: on.to_vec(),
+            buffs: vec![],
             bolts,
+            areas,
             heals,
+            hinders,
+        };
+        hero.keep_up(world, &class, &keep);
+        hero
+    }
+
+    /// Casts what it can keep on itself, in the engine, and stays with what makes it better: a
+    /// spell that ends another is kept only if the change was worth it.
+    fn keep_up(&mut self, world: &mut World, class: &Class, spells: &[Spell]) {
+        if spells.is_empty() {
+            return;
         }
+        let id = self.enter(world, "Testa");
+        let mut left: Vec<&Spell> = spells.iter().collect();
+        let mut now = self.character.clone();
+        let mut value = worth(world, id, &now, class);
+        loop {
+            // each in turn on what's up already, and the best of them stays
+            let mut best: Option<(f64, usize, Character)> = None;
+            for (k, s) in left.iter().enumerate() {
+                self.place(world, id, &now);
+                let mut done = None;
+                for _ in 0..40 {
+                    let p = world.session_mut(id).unwrap().character.as_mut().unwrap();
+                    p.mana = p.maxmana as i16;
+                    p.hp = p.maxhp;
+                    say(world, id, &s.shortnm);
+                    let p = world.session(id).unwrap().player().unwrap();
+                    if p.spells.contains(&s.number) {
+                        done = Some(p.clone());
+                        break;
+                    }
+                    for _ in 0..5 {
+                        tick(world);
+                    }
+                }
+                let Some(mut c) = done else { continue };
+                // it doesn't run down the others while this one is cast
+                for i in 0..c.spells.len() {
+                    if let Some(j) = now
+                        .spells
+                        .iter()
+                        .position(|n| n.0 != 0 && *n == c.spells[i])
+                    {
+                        c.spellrnds[i] = now.spellrnds[j];
+                    }
+                }
+                recalculate(world, &mut c, CalcMode::Refill);
+                let v = worth(world, id, &c, class);
+                if v > value + 0.002 && best.as_ref().is_none_or(|b| v > b.0) {
+                    best = Some((v, k, c));
+                }
+            }
+            let Some((v, k, c)) = best else { break };
+            value = v;
+            now = c;
+            left.remove(k);
+        }
+        self.leave(world, id);
+        now.energy = now.maxenergy;
+        now.delay = 0;
+        self.buffs = now
+            .spells
+            .iter()
+            .filter(|n| n.0 != 0)
+            .filter_map(|n| world.spells.get(n).cloned())
+            .collect();
+        self.character = now;
     }
 
-    /// Into the ring, whole.
-    pub fn enter(&self, world: &mut World, name: &str) -> SessionId {
-        let id = enter(world, name, RING.room.0, MessageLevel::Low);
-        let mut c = self.character.clone();
-        c.firstname = name.into();
+    fn place(&self, world: &mut World, id: SessionId, c: &Character) {
+        let name = world.session(id).unwrap().player().unwrap();
+        let name = name.firstname.clone();
+        let mut c = c.clone();
         c.userid = name.to_ascii_uppercase();
-        (c.map, c.room) = (RING.map, RING.room);
-        c.settings |= PlayerSettings::VALIDATED | PlayerSettings::CANCAST;
-        let n = AccountId(i64::from(id.0) + 100);
-        let s = world.session_mut(id).unwrap();
-        s.account = Some(AccountRef {
-            id: n,
-            username: c.userid.clone(),
-            sysop: false,
-            gameop: false,
-            sex: b'F',
-        });
-        s.character = Some(c);
-        world.pack_stores.load_character(n, Vec::new());
-        silvermere_engine::lua::on_login(world, id);
-        id
-    }
-
-    pub fn restore(&self, world: &mut World, id: SessionId) {
-        let name = world
-            .session(id)
-            .unwrap()
-            .player()
-            .unwrap()
-            .firstname
-            .clone();
-        let mut c = self.character.clone();
-        c.firstname = name.clone();
-        c.userid = name.to_ascii_uppercase();
+        c.firstname = name;
         (c.map, c.room) = (RING.map, RING.room);
         c.settings |= PlayerSettings::VALIDATED | PlayerSettings::CANCAST;
         world.session_mut(id).unwrap().character = Some(c);
     }
 
-    fn under(world: &World, id: SessionId, spell: SpellNo) -> bool {
-        let p = world.session(id).unwrap().player().unwrap();
-        p.spells.contains(&spell)
+    /// Into the ring, whole.
+    pub fn enter(&self, world: &mut World, name: &str) -> SessionId {
+        let id = enter(world, name, RING.room.0, MessageLevel::Low);
+        let n = AccountId(i64::from(id.0) + 100);
+        self.place(world, id, &self.character);
+        let s = world.session_mut(id).unwrap();
+        s.account = Some(AccountRef {
+            id: n,
+            username: name.to_ascii_uppercase(),
+            sysop: false,
+            gameop: false,
+            sex: b'F',
+        });
+        world.pack_stores.load_character(n, Vec::new());
+        silvermere_engine::lua::on_login(world, id);
+        id
     }
 
-    /// The spells it wants on itself and hasn't: the word to type for the next.
-    pub fn buff(&self, world: &World, id: SessionId) -> Option<String> {
-        let mana = world.session(id).unwrap().player().unwrap().mana;
-        self.buffs
-            .iter()
-            .find(|s| !Self::under(world, id, s.number) && s.mana <= mana)
-            .map(|s| s.shortnm.clone())
+    pub fn leave(&self, world: &mut World, id: SessionId) {
+        silvermere_engine::combat::autocombat::kill_autocombat(world, id);
+        world.sessions.remove(&id);
+        world.ids.free(id);
     }
 
-    /// What it types this second at `foe`, with `friends` beside it, or nothing.
+    pub fn restore(&self, world: &mut World, id: SessionId) {
+        self.place(world, id, &self.character);
+    }
+
+    /// What it types this second at `foes` (by name), with `friends` beside it, or nothing.
     pub fn types(
         &self,
         world: &World,
         id: SessionId,
-        foe: &str,
+        foes: &[String],
         friends: &[SessionId],
+        round: &mut Round,
     ) -> Option<String> {
         let me = world.session(id)?.player()?;
+        let play = &self.build.play;
+        let foe = foes.first()?;
+        let can = me.settings.contains(PlayerSettings::CANCAST);
         let fights = silvermere_engine::combat::autocombat::is_inside_autocombat(world, id);
-        if self.who == Who::Priest && me.settings.contains(PlayerSettings::CANCAST) {
+        // the blow from hiding comes first of all
+        if play.stab && !round.stabbed {
+            round.stabbed = true;
+            return Some(format!("backstab {foe}"));
+        }
+        if can {
+            let part = |p: &Character| i32::from(p.hp) * 100 / i32::from(p.maxhp.max(1));
             let hurt = friends
                 .iter()
                 .filter_map(|&f| world.session(f)?.player())
                 .filter(|p| p.hp > 0)
-                .min_by_key(|p| i32::from(p.hp) * 100 / i32::from(p.maxhp.max(1)))?;
-            if i32::from(hurt.hp) * 100 / i32::from(hurt.maxhp.max(1)) < 70
-                && let Some(s) = self.heals.iter().find(|s| s.mana <= me.mana)
+                .min_by_key(|p| part(p))?;
+            let line = if friends.len() > 1 { 70 } else { 50 };
+            if part(hurt) < line
+                && let Some(s) = self.heals.iter().find(|s| {
+                    s.mana <= me.mana
+                        && (hurt.firstname == me.firstname || s.target != SpellTarget::OnSelf)
+                })
             {
-                return Some(format!("{} {}", s.shortnm, hurt.firstname));
+                let whole = hurt.firstname == me.firstname
+                    || matches!(s.target, SpellTarget::FullParty | SpellTarget::DivParty);
+                return Some(if whole {
+                    s.shortnm.clone()
+                } else {
+                    format!("{} {}", s.shortnm, hurt.firstname)
+                });
+            }
+            if let Some(n) = play.opener
+                && round.opened < 3
+                && let Some(s) = self.hinders.iter().find(|s| s.number == n)
+                && s.mana <= me.mana
+                && !round.hindered(world, s.number)
+            {
+                round.opened += 1;
+                return Some(if s.target == SpellTarget::FullAttack {
+                    s.shortnm.clone()
+                } else {
+                    format!("{} {foe}", s.shortnm)
+                });
+            }
+        }
+        // an area spell is given up when one enemy is left
+        let again = round.area && foes.len() == 1;
+        if fights && !again {
+            return None;
+        }
+        round.area = false;
+        if play.magic && can {
+            // what it does in a round to everybody it hits, for a spell it can throw four times;
+            // or else the strongest it can throw at all
+            let does = |s: &Spell, n: usize| {
+                let casts = (1000 / i32::from(s.energy.max(200) as i16)).max(1);
+                let on = suits(world, s, n);
+                strength(s, self.build.level) * f64::from(casts) * on
+            };
+            let mut list: Vec<(f64, &Spell, bool)> =
+                self.bolts.iter().map(|s| (does(s, 1), s, false)).collect();
+            if foes.len() > 1 {
+                list.extend(self.areas.iter().map(|s| (does(s, foes.len()), s, true)));
+            }
+            let best = |times: i16| {
+                list.iter()
+                    .filter(|x| x.0 > 0.0 && x.1.mana.saturating_mul(times) <= me.mana)
+                    .max_by(|a, b| a.0.total_cmp(&b.0).then(b.1.number.cmp(&a.1.number)))
+            };
+            if let Some(&(_, s, area)) = best(4).or_else(|| best(1)) {
+                round.area = area;
+                return Some(if area {
+                    s.shortnm.clone()
+                } else {
+                    format!("{} {foe}", s.shortnm)
+                });
             }
         }
         if fights {
             return None;
         }
-        // the strongest bolt it can throw four times, or else the strongest at all
-        let bolt = self
-            .bolts
-            .iter()
-            .find(|s| s.mana * 4 <= me.mana)
-            .or_else(|| self.bolts.iter().rfind(|s| s.mana <= me.mana));
-        Some(match bolt {
-            Some(s) if self.who != Who::Priest => format!("{} {foe}", s.shortnm),
-            _ => format!("attack {foe}"),
-        })
+        Some(format!("{} {foe}", play.word))
     }
 
     pub fn describe(&self) -> String {
         let c = &self.character;
+        let b = &self.build;
         let mut out = format!(
-            "{:?} {}: {} hp, {} mana, str {} int {} wil {} agi {} hea {}; {}",
-            self.who,
-            self.level,
+            "{} {}: {} hp, {} mana, str {} int {} wil {} agi {} hea {} cha {} ({}); {}",
+            self.name,
+            b.level,
             c.maxhp,
             c.maxmana,
             c.str,
@@ -423,28 +846,108 @@ impl Hero {
             c.wil,
             c.agi,
             c.hea,
+            c.cha,
+            b.order.name(),
             self.gear.join(", ")
         );
-        let words = |v: &[Spell]| {
+        let words = |v: &[Spell], n: usize| {
             v.iter()
-                .map(|s| format!("{} ({:.0})", s.name, strength(s, self.level)))
+                .take(n)
+                .map(|s| format!("{} ({:.0})", s.name, strength(s, b.level)))
                 .collect::<Vec<_>>()
                 .join(", ")
         };
-        if !self.bolts.is_empty() {
-            out += &format!("; casts {}", words(&self.bolts[..self.bolts.len().min(3)]));
-        }
-        if !self.heals.is_empty() {
-            out += &format!("; heals {}", words(&self.heals[..self.heals.len().min(2)]));
+        for (what, v) in [
+            ("keeps up", &self.buffs),
+            ("throws", &self.bolts),
+            ("throws at all", &self.areas),
+            ("heals", &self.heals),
+        ] {
+            if !v.is_empty() {
+                out += &format!("; {what} {}", words(v, 8.min(v.len())));
+            }
         }
         out
     }
 }
 
+/// How much of a spell gets through to what's in the ring, as anybody knows who has met them: some
+/// spells do nothing to the living, or the dead, and fire little to a red dragon. For an area
+/// spell that hits each in full, added up; otherwise of the first (`n` is 1), or their mean.
+fn suits(world: &World, s: &Spell, n: usize) -> f64 {
+    use silvermere_types::enums::Element;
+    let of = |a: Ability, m: &silvermere_types::records::KnownMonster| {
+        m.abilities.iter().find(|x| x.0 == a).map(|x| x.1)
+    };
+    let element = match s.element {
+        Element::Cold => Some(Ability::ColdDefence),
+        Element::Hot => Some(Ability::HotDefence),
+        Element::Stone => Some(Ability::ResistStone),
+        Element::Poison => Some(Ability::PoisonImmune),
+        Element::Water => Some(Ability::ResistWater),
+        Element::Lightning => Some(Ability::ResistLightning),
+        _ => None,
+    };
+    let part: Vec<f64> = world.room_state[&RING]
+        .monsters
+        .iter()
+        .filter(|m| m.0 != 0)
+        .filter_map(|&m| world.active_monsters.peek(m))
+        .filter(|m| m.hp > 0)
+        .filter_map(|m| world.monsters.get(&m.knownnum))
+        .take(n)
+        .map(|m| {
+            let barred = has(s, Ability::KillDead) && m.undead == 0
+                || has(s, Ability::AffectsAnimal) && of(Ability::Animal, m).is_none()
+                || has(s, Ability::AffectsLiving) && of(Ability::NonLiving, m).is_some();
+            if barred {
+                return 0.0;
+            }
+            let resist = element.and_then(|a| of(a, m)).unwrap_or(0);
+            (1.0 - f64::from(resist) / 100.0).max(0.0)
+        })
+        .collect();
+    let all: f64 = part.iter().sum();
+    if s.target == SpellTarget::FullAttack {
+        all
+    } else {
+        all / part.len().max(1) as f64
+    }
+}
+
+/// What a character has done in this fight.
+#[derive(Default)]
+pub struct Round {
+    stabbed: bool,
+    opened: u8,
+    area: bool,
+}
+
+impl Round {
+    /// Whether an enemy in the ring has the spell on it.
+    fn hindered(&self, world: &World, spell: SpellNo) -> bool {
+        world.room_state[&RING]
+            .monsters
+            .iter()
+            .filter(|m| m.0 != 0)
+            .filter_map(|&m| world.active_monsters.peek(m))
+            .any(|m| m.spells.iter().any(|s| s.spell == spell))
+    }
+}
+
 /// Types a line, and forgets what the game said.
 pub fn say(world: &mut World, id: SessionId, line: &str) {
+    if WATCH.load(std::sync::atomic::Ordering::Relaxed) {
+        println!("  > {line}");
+    }
     execute_input(world, id, line, false);
     hush(world);
+}
+
+pub fn tick(w: &mut World) {
+    w.wall += 1;
+    on_fast_tick(w);
+    hush(w);
 }
 
 /// `--watch`: what the first of the party is told is printed.
