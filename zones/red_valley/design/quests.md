@@ -38,6 +38,6 @@
 | `sow` | Hanna Quince | the Duchess | 12 | 12,000 |
 | `kiln` | Ned Garrow | his wife's kiln put out | 13 | 15,000 |
 | `roses` | Amery, the gardener | the hedge cut back | 13 | 10,000 |
-| `silver` | Corbet Lisle | the silver counted, spoon by spoon. Can be done again | 14 | 14,000 |
-| `torcs` | Sib Crake, barrow robber | three torcs. Can be done again | 15 | 18,000 |
+| `silver` | Corbet Lisle | the silver counted, spoon by spoon. Can be done again, for 1,400 | 14 | 14,000 |
+| `torcs` | Sib Crake, barrow robber | three torcs. Can be done again, for 1,800 | 15 | 18,000 |
 | (the post) | Tam Corrie | nothing. He was nine. Needs `royal_city`'s letter, and gives `red_valley:post` | any | 3,000 |

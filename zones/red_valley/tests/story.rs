@@ -246,7 +246,7 @@ fn the_quests_on_the_side() {
             "vail_spoon",
             6,
             "Two Hundred and Four Spoons",
-            2_500,
+            1_400,
         ),
         (
             "robbers_camp",
@@ -254,7 +254,7 @@ fn the_quests_on_the_side() {
             "red_torc",
             3,
             "Trade",
-            4_000,
+            1_800,
         ),
     ] {
         starts(&mut z, id, room, line);

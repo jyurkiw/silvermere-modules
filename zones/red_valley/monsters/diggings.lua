@@ -13,7 +13,7 @@ M.GNAWER = beast {
     id = 'prop_gnawer', name = 'prop gnawer', genindex = BAND,
     desc = [[A rat as long as your arm, with orange teeth and sawdust in its whiskers. It isn't hungry. Its teeth
         grow, and pit props are the right hardness.]],
-    exp = 250, maxhp = 80, ac = 34, dr = 4, magicres = 40,
+    exp = 250, maxhp = 88, ac = 34, dr = 4, magicres = 40,
     attacks = {
         { name = 'gnaw', verb = 'gnaws', miss_verb = 'snaps at', pct = 75, accuracy = 95, min = 6, max = 19, energy = 1000 },
         { name = 'run', verb = 'runs up and bites', miss_verb = 'jumps at', pct = 25, accuracy = 95, min = 8, max = 25,

@@ -13,7 +13,7 @@ M.BURIED = beast {
     id = 'buried_villager', name = 'buried villager', genindex = BAND, undead = true,
     desc = [[Somebody in a nightshirt, red from head to foot, with clay where the eyes were. It's looking for something
         under the furniture. It'll look under you, if you're in the way.]],
-    exp = 350, maxhp = 108, ac = 31, dr = 2, magicres = 42, charmlvl = 999,
+    exp = 330, maxhp = 108, ac = 31, dr = 2, magicres = 42, charmlvl = 999,
     attacks = {
         { name = 'fists', verb = 'beats on', miss_verb = 'beats at', pct = 70, accuracy = 88, min = 8, max = 23,
           energy = 1000 },
@@ -43,7 +43,7 @@ M.SLUMP = beast {
     id = 'slump', name = 'slump', genindex = BAND + 2,
     desc = [[A heap of red clay in the shape of what it last fell on, which was a sideboard. It moves by falling over, and it's
         very good at it.]],
-    exp = 420, maxhp = 128, ac = 30, dr = 4, magicres = 45, charmlvl = 999,
+    exp = 390, maxhp = 128, ac = 30, dr = 4, magicres = 45, charmlvl = 999,
     attacks = {
         { name = 'fall', verb = 'falls on', miss_verb = 'falls just short of', pct = 100, accuracy = 74, min = 10,
           max = 27, energy = 1000 },

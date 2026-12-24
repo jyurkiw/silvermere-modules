@@ -9,7 +9,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.red_valley.zone')
 local guests = sm.require('packs.red_valley.monsters.guests')
-local dbg = sm.require('packs.debugger.debugger')
 
 local MAP = zone.map
 local function at(id) return { map = MAP, room = zone:room(id) } end
@@ -85,7 +84,6 @@ events.define{
         end },
     },
     finish = function(ev, how)
-        dbg.log('red_valley', 'supper', 'info', '%s: %d came', how, ev.data.came or 0)
         if how == 'won' then
             ev:say(at('front_steps'), 'The black door opens, and there\'s light, and a great noise of forks. "You\'re late," says somebody, "you\'re LATE, come IN." They wipe their feet, and go in one at a time, and the door '
                 .. 'shuts.', 'green')

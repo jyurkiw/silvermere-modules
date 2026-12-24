@@ -8,7 +8,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.red_valley.zone')
 local digs = sm.require('packs.red_valley.monsters.diggings')
-local dbg = sm.require('packs.debugger.debugger')
 
 local MAP = zone.map
 local WEST, EAST = zone:room('the_wet_place'), zone:room('the_long_props')
@@ -81,7 +80,6 @@ events.define{
         if ev.stage ~= 'shut' then return end
         both(ev, 'The last of it slides away, and there\'s a lantern on the far side, and a red face behind it, grinning.', 'green')
         about(ev, 'Somebody cheers, a long way in. The dust begins to settle.')
-        dbg.log('red_valley', 'fall', 'info', 'cleared: %s, %d dug', how, #ev:ranks())
         for _, r in ipairs(ev:ranks()) do
             local p = r.player
             if p and r.points >= M.NEEDS then

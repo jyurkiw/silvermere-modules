@@ -104,7 +104,7 @@ story:quest{
     bring = { { item = item('vail_spoon'), count = 6, text = 'silver spoons' } },
     done = 'Lisle breathes on each spoon, wipes it, and makes six small ticks. "Thank you," he says. "One hundred and ninety-eight."',
     pay = { exp = 14000, gold = 60 },
-    again = { exp = 2500, gold = 30, done = 'Lisle breathes on each spoon, wipes it, and makes six small ticks. He doesn\'t say how many are left. They seem to go back.' },
+    again = { exp = 1400, gold = 30, done = 'Lisle breathes on each spoon, wipes it, and makes six small ticks. He doesn\'t say how many are left. They seem to go back.' },
 }
 story:giver{ clause = 'red_valley_lisle_silver', quests = { 'silver' }, idle = '"In sixes," says Lisle, "when you happen on them."' }
 
@@ -118,7 +118,7 @@ story:quest{
     bring = { { item = item('red_torc'), count = 3, text = 'red gold torcs' } },
     done = 'Sib Crake bites one, and nods, and wipes it, and says sorry to it. "That\'s good red. You\'ve a trade, if you want one. It doesn\'t keep you warm."',
     pay = { exp = 18000, gold = 150 },
-    again = { exp = 4000, gold = 60, done = 'Sib Crake bites one, and nods. "Same again," she says.' },
+    again = { exp = 1800, gold = 60, done = 'Sib Crake bites one, and nods. "Same again," she says.' },
 }
 story:giver{ clause = 'red_valley_crake', quests = { 'torcs' }, idle = '"In threes," says Sib Crake.' }
 
