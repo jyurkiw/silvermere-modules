@@ -181,7 +181,10 @@ fn the_undershot_shuts_and_the_gate_comes_down_on_it() {
     rounds(&mut z.w, 1);
     assert_eq!(hp(&z, m), was - 20);
     let bea = enter(&mut z, "Bea", "chain_room", 28);
-    assert!(z.say(bea, "pull chain").contains("crash from under your feet"));
+    assert!(
+        z.say(bea, "pull chain")
+            .contains("crash from under your feet")
+    );
     assert!(z.seen(ids[0]).contains("cracks it like a plate"));
     assert_eq!(hp(&z, m), was - 20 - 260);
     // it can't shut under that

@@ -130,19 +130,52 @@ fn to_the_town(z: &mut Zones, id: SessionId) {
     kill(z, id, "the_lamplighter", 1);
     waits(z, id, "gammers_house", "gammer jory");
     give(z, id, "lamp_wick", 1);
-    pays(z, id, "gammers_house", "gammer jory", "The Lamplighter", 90_000);
+    pays(
+        z,
+        id,
+        "gammers_house",
+        "gammer jory",
+        "The Lamplighter",
+        90_000,
+    );
 
-    starts(z, id, "gammers_house", "gammer dowager", "What They Don't Wake");
+    starts(
+        z,
+        id,
+        "gammers_house",
+        "gammer dowager",
+        "What They Don't Wake",
+    );
     kill(z, id, "the_dowager", 1);
     give(z, id, "silver_bridle", 1);
-    pays(z, id, "gammers_house", "gammer dowager", "What They Don't Wake", 95_000);
+    pays(
+        z,
+        id,
+        "gammers_house",
+        "gammer dowager",
+        "What They Don't Wake",
+        95_000,
+    );
 
-    starts(z, id, "gammers_house", "gammer dravitt", "What the Bell Wants");
+    starts(
+        z,
+        id,
+        "gammers_house",
+        "gammer dravitt",
+        "What the Bell Wants",
+    );
     kill(z, id, "moll_dravitt", 1);
     waits(z, id, "pips_loft", "pip bell");
     give(z, id, "bell_clapper", 1);
     waits(z, id, "gammers_house", "gammer dravitt");
-    pays(z, id, "pips_loft", "pip bell", "What the Bell Wants", 120_000);
+    pays(
+        z,
+        id,
+        "pips_loft",
+        "pip bell",
+        "What the Bell Wants",
+        120_000,
+    );
     for thing in ["lamp_wick", "silver_bridle", "bell_clapper"] {
         assert_eq!(has(z, id, thing), 0, "{thing}");
     }
@@ -162,14 +195,24 @@ fn to_the_wheel(z: &mut Zones, id: SessionId) {
     waits(z, id, "porters_cell", "oswin book");
     assert!(does(z, id, "the_strongroom", "take the book").contains("lifts his finger"));
     assert!(z.say(id, "take book").contains("You've got it"));
-    assert!(z.say(id, "read register").contains("returned as not wanted. 500"));
+    assert!(
+        z.say(id, "read register")
+            .contains("returned as not wanted. 500")
+    );
     pays(z, id, "porters_cell", "oswin book", "The Register", 160_000);
     assert_eq!(has(z, id, "register"), 1);
 
     starts(z, id, "porters_cell", "oswin abbot", "Only the Sixty");
     kill(z, id, "abbot_sewell", 1);
     give(z, id, "sluice_key", 1);
-    pays(z, id, "porters_cell", "oswin abbot", "Only the Sixty", 185_000);
+    pays(
+        z,
+        id,
+        "porters_cell",
+        "oswin abbot",
+        "Only the Sixty",
+        185_000,
+    );
     assert_eq!(has(z, id, "sluice_key"), 1);
 
     starts(z, id, "porters_cell", "oswin sluice", "Like Silk");
@@ -200,13 +243,23 @@ fn the_story_from_nans_bell_to_the_names() {
     at(&mut z, id, "wats_wheel");
     crate::old_trade_road_raid::fire(&mut z.w, "medium_tick");
     let here = z.here(id);
-    assert_eq!(crate::sallow_mere_bosses::there(&z, here, "wat_at_rest").len(), 1);
+    assert_eq!(
+        crate::sallow_mere_bosses::there(&z, here, "wat_at_rest").len(),
+        1
+    );
     assert!(z.say(id, "ask wat bell").contains("I'd know Nan's"));
     let read = z.say(id, "read register");
     assert!(read.contains("He knows them all"), "{read}");
     assert!(read.contains("The names read: done"), "{read}");
     assert!(crate::sallow_mere_bosses::there(&z, here, "wat_at_rest").is_empty());
-    pays(&mut z, id, "landing", "nan wat", "Read Me the Names", 700_000);
+    pays(
+        &mut z,
+        id,
+        "landing",
+        "nan wat",
+        "Read Me the Names",
+        700_000,
+    );
     assert!(value::<bool>(
         &mut z.w,
         "sm.require('packs.realm.realm').has(sm.players()[1], 'sallow_mere:sluice')"
@@ -235,7 +288,14 @@ fn the_landing_and_the_stilts_want_things_too() {
         assert!(does(&mut z, id, "leech_pool", "wade").contains("small cool kiss"));
     }
     assert!(z.say(id, "wade in").contains("that's plenty"));
-    pays(&mut z, id, "leech_house", "hester leeches", "Volunteers", 40_000);
+    pays(
+        &mut z,
+        id,
+        "leech_house",
+        "hester leeches",
+        "Volunteers",
+        40_000,
+    );
     assert_eq!(has(&z, id, "leech_ring"), 1);
     // and as often as she likes, for a little
     give(&mut z, id, "mere_leech", 4);
@@ -254,29 +314,77 @@ fn the_landing_and_the_stilts_want_things_too() {
 
     starts(&mut z, id, "withys_yard", "perrin traps", "Five Red Rags");
     for room in ["trap_west", "trap_north", "trap_far", "trap_deep"] {
-        assert!(does(&mut z, id, room, "lift trap").contains("trap lifted: done"), "{room}");
+        assert!(
+            does(&mut z, id, room, "lift trap").contains("trap lifted: done"),
+            "{room}"
+        );
     }
     // the fourth had something on it
     let here = z.here(id);
-    assert_eq!(crate::sallow_mere_bosses::there(&z, here, "mud_wels").len(), 1);
+    assert_eq!(
+        crate::sallow_mere_bosses::there(&z, here, "mud_wels").len(),
+        1
+    );
     waits(&mut z, id, "withys_yard", "perrin traps");
     does(&mut z, id, "trap_east", "lift the trap");
-    pays(&mut z, id, "withys_yard", "perrin traps", "Five Red Rags", 60_000);
+    pays(
+        &mut z,
+        id,
+        "withys_yard",
+        "perrin traps",
+        "Five Red Rags",
+        60_000,
+    );
 
     assert!(does(&mut z, id, "nick_roof", "take boat").contains("somebody's letter"));
-    starts(&mut z, id, "net_loft", "minnow boats", "Who Lives Where You Are");
+    starts(
+        &mut z,
+        id,
+        "net_loft",
+        "minnow boats",
+        "Who Lives Where You Are",
+    );
     for room in ["nick_roof", "crab_point", "water_stair"] {
-        assert!(does(&mut z, id, room, "take boat").contains("fish it out"), "{room}");
-        assert!(z.say(id, "take boat").contains("You've had the one from here"));
+        assert!(
+            does(&mut z, id, room, "take boat").contains("fish it out"),
+            "{room}"
+        );
+        assert!(
+            z.say(id, "take boat")
+                .contains("You've had the one from here")
+        );
     }
     assert!(z.say(id, "read boat").contains("I LIVE ON POSTS"));
-    pays(&mut z, id, "net_loft", "minnow boats", "Who Lives Where You Are", 50_000);
+    pays(
+        &mut z,
+        id,
+        "net_loft",
+        "minnow boats",
+        "Who Lives Where You Are",
+        50_000,
+    );
 
-    starts(&mut z, id, "old_eft_pool", "six eggs", "Six, and Six, and Six");
+    starts(
+        &mut z,
+        id,
+        "old_eft_pool",
+        "six eggs",
+        "Six, and Six, and Six",
+    );
     for room in ["eggs_quay", "eggs_thorn", "eggs_pool"] {
-        assert!(does(&mut z, id, room, "take jar").contains("Six small faces"), "{room}");
+        assert!(
+            does(&mut z, id, room, "take jar").contains("Six small faces"),
+            "{room}"
+        );
     }
-    pays(&mut z, id, "old_eft_pool", "six eggs", "Six, and Six, and Six", 80_000);
+    pays(
+        &mut z,
+        id,
+        "old_eft_pool",
+        "six eggs",
+        "Six, and Six, and Six",
+        80_000,
+    );
     assert_eq!(has(&z, id, "six_spot_charm"), 1);
     lua::stop();
 }
@@ -286,16 +394,39 @@ fn the_holms_the_town_and_the_rock_want_things_too() {
     let mut z = load();
     let id = enter(&mut z, "Ann", "landing", 28);
 
-    starts(&mut z, id, "ensigns_cell", "ensign arrows", "Eleven Thousand Arrows");
+    starts(
+        &mut z,
+        id,
+        "ensigns_cell",
+        "ensign arrows",
+        "Eleven Thousand Arrows",
+    );
     kill(&mut z, id, "wet_trader", 12);
     give(&mut z, id, "kegs_ledger", 1);
-    pays(&mut z, id, "ensigns_cell", "ensign arrows", "Eleven Thousand Arrows", 90_000);
+    pays(
+        &mut z,
+        id,
+        "ensigns_cell",
+        "ensign arrows",
+        "Eleven Thousand Arrows",
+        90_000,
+    );
 
     starts(&mut z, id, "agnes_rock", "agnes light", "One Good Light");
     for room in ["false_light_near", "false_light_crab", "false_light_south"] {
-        assert!(does(&mut z, id, room, "douse light").contains("doused: done"), "{room}");
+        assert!(
+            does(&mut z, id, room, "douse light").contains("doused: done"),
+            "{room}"
+        );
     }
-    pays(&mut z, id, "agnes_rock", "agnes light", "One Good Light", 85_000);
+    pays(
+        &mut z,
+        id,
+        "agnes_rock",
+        "agnes light",
+        "One Good Light",
+        85_000,
+    );
 
     // Pip doesn't talk about her to somebody he doesn't know
     waits(&mut z, id, "pips_loft", "pip mother");
@@ -307,27 +438,77 @@ fn the_holms_the_town_and_the_rock_want_things_too() {
     pays(&mut z, id, "pips_loft", "pip town", "All's Well", 150_000);
     starts(&mut z, id, "pips_loft", "pip mother", "The Blue Door");
     assert!(does(&mut z, id, "the_blue_door", "take ribbon").contains("one pull"));
-    pays(&mut z, id, "pips_loft", "pip mother", "The Blue Door", 90_000);
+    pays(
+        &mut z,
+        id,
+        "pips_loft",
+        "pip mother",
+        "The Blue Door",
+        90_000,
+    );
 
-    starts(&mut z, id, "the_school", "crane roll", "Eighteen Small Coats");
+    starts(
+        &mut z,
+        id,
+        "the_school",
+        "crane roll",
+        "Eighteen Small Coats",
+    );
     give(&mut z, id, "slate", 4);
-    assert!(z.say(id, "call roll").contains("haven't got all the slates"));
+    assert!(
+        z.say(id, "call roll")
+            .contains("haven't got all the slates")
+    );
     give(&mut z, id, "slate", 1);
     assert!(z.say(id, "call the roll").contains("The roll called: done"));
-    pays(&mut z, id, "the_school", "crane roll", "Eighteen Small Coats", 125_000);
+    pays(
+        &mut z,
+        id,
+        "the_school",
+        "crane roll",
+        "Eighteen Small Coats",
+        125_000,
+    );
 
     waits(&mut z, id, "porters_cell", "oswin door");
     starts(&mut z, id, "pips_loft", "pip book", "The Register");
     does(&mut z, id, "the_strongroom", "take book");
-    pays(&mut z, id, "porters_cell", "oswin book", "The Register", 160_000);
+    pays(
+        &mut z,
+        id,
+        "porters_cell",
+        "oswin book",
+        "The Register",
+        160_000,
+    );
     starts(&mut z, id, "porters_cell", "oswin door", "Whoever Knocks");
     assert!(does(&mut z, id, "abbey_porch", "unbar door").contains("unbarred: done"));
     assert!(does(&mut z, id, "abbey_steps", "light lamp").contains("The lamp lit: done"));
-    pays(&mut z, id, "porters_cell", "oswin door", "Whoever Knocks", 120_000);
+    pays(
+        &mut z,
+        id,
+        "porters_cell",
+        "oswin door",
+        "Whoever Knocks",
+        120_000,
+    );
 
-    starts(&mut z, id, "coggs_shop", "adam pins", "Three Holes in a Beam");
+    starts(
+        &mut z,
+        id,
+        "coggs_shop",
+        "adam pins",
+        "Three Holes in a Beam",
+    );
     give(&mut z, id, "gate_pin", 2);
-    pays(&mut z, id, "coggs_shop", "adam pins", "Three Holes in a Beam", 145_000);
+    pays(
+        &mut z,
+        id,
+        "coggs_shop",
+        "adam pins",
+        "Three Holes in a Beam",
+        145_000,
+    );
     assert_eq!(has(&z, id, "coggs_belt"), 1);
     lua::stop();
 }

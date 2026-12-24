@@ -15,10 +15,7 @@ fn going(z: &mut Zones, id: &str) -> bool {
     ask(&mut z.w, &format!("EVENTS.running('{id}') ~= nil"))
 }
 fn low(z: &mut Zones) -> bool {
-    ask(
-        &mut z.w,
-        "sm.require('packs.sallow_mere.tide').low()",
-    )
+    ask(&mut z.w, "sm.require('packs.sallow_mere.tide').low()")
 }
 
 /// Kills every one of a kind there is, wherever it is.

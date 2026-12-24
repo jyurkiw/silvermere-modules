@@ -163,7 +163,11 @@ fn the_mere_breathes_and_the_ways_go_with_it() {
     assert!(told.contains("come out of it by a chimney"), "{told}");
     let up = z.here(id);
     assert_eq!(up.map, z.room("sallow_mere:landing").map);
-    assert!(z.w.rooms[&up].name == "A Chimney Stack" || z.w.rooms[&up].name.contains("oft") || z.w.rooms[&up].name.contains("Attic"));
+    assert!(
+        z.w.rooms[&up].name == "A Chimney Stack"
+            || z.w.rooms[&up].name.contains("oft")
+            || z.w.rooms[&up].name.contains("Attic")
+    );
     // the stairs are shut, the punts float, and the way back is never held
     z.go(id, "sallow_mere:school_loft");
     assert!(step(&mut z, id, "down").contains("a chair in it"));
@@ -180,14 +184,17 @@ fn the_mere_breathes_and_the_ways_go_with_it() {
     assert!(z.say(id, "read post").contains("over the lot"));
     z.go(id, "sallow_mere:town_hatch");
     assert!(z.say(id, "turn wheel").contains("goes up in its grooves"));
-    assert!(ask::<bool>(&mut z.w, "sm.require('packs.sallow_mere.tide').low()"));
+    assert!(ask::<bool>(
+        &mut z.w,
+        "sm.require('packs.sallow_mere.tide').low()"
+    ));
     assert!(z.say(id, "turn wheel").contains("as far as it'll go"));
     z.go(id, "sallow_mere:landing");
     assert!(z.say(id, "read post").contains("first nick"));
     lua::stop();
 }
 
-/// Whoever goes in by the bank or the balcony can always get out, and every place on the mere has a way in at either.
+/// The moot stair and the sluice-house door, without their keys and with.
 #[test]
 fn the_locks_want_their_keys() {
     let mut z = load();
