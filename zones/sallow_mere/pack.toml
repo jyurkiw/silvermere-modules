@@ -1,0 +1,13 @@
+name = "sallow_mere"
+version = "0.1.0"
+description = "The Sallow Mere: a sunk ferry, a marsh that breathes, and a town that went under in one night, for levels 20 to 28"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "debugger", source = "jyurkiw/silvermere-modules:tools/debugger" },
+  { name = "events", source = "jyurkiw/silvermere-modules:systems/events" },
+  { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
+  { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
+  { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+]
