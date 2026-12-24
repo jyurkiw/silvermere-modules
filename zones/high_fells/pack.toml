@@ -1,0 +1,21 @@
+name = "high_fells"
+version = "0.1.0"
+description = "The High Fells, levels 33-42: a gorge with no bridge, giants, griffons, and a dwarves' hold with nobody answering"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "debugger", source = "jyurkiw/silvermere-modules:tools/debugger" },
+  { name = "events", source = "jyurkiw/silvermere-modules:systems/events" },
+  { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
+  { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
+  { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+]
+
+[settings]
+lifting_minutes_min = 120   # minutes between two of the giants' raids on the pens, at least,
+lifting_minutes_max = 240   # and at most
+storm_minutes_min = 150     # between two storms
+storm_minutes_max = 300
+flight_minutes_min = 200    # and between two evenings when it flies
+flight_minutes_max = 420

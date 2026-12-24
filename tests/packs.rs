@@ -58,6 +58,14 @@ mod events_bands;
 mod feedback;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
+#[path = "../zones/high_fells/tests/events.rs"]
+mod high_fells_events;
+#[path = "../zones/high_fells/tests/mechanics.rs"]
+mod high_fells_mechanics;
+#[path = "../zones/high_fells/tests/story.rs"]
+mod high_fells_story;
+#[path = "../zones/high_fells/tests/zone.rs"]
+mod high_fells_zone;
 #[path = "../abilities/spells/invisibility/tests/spells.rs"]
 mod invis_spells;
 #[path = "../abilities/spells/invisibility/tests/world.rs"]
