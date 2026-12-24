@@ -12,11 +12,11 @@ local SAFE = { 'Protected' }
 c.zone:area{
     id = 'warrens', at = { 31, 46 }, z = 0,
     rows = {
-        'o-a-a   o l-a-a-A   o-a-l     a',
+        'o-a-a   o l-a-a-A   o-a-l     l',
         '    |   |     |         |     |',
         '  o a-l-a     a-a-l u-o a-a-B a',
         '  | |         | | |   | |     |',
-        'a-l-a o-a   o-a-o a-a-l-o a o-l',
+        'a-l-a o-l   o-a-o a-a-l-o l o-l',
         '    |   |       | |       |   |',
         'o o-a-l-a-a-l-a-c-c   a-u-a-a-a',
         '|   |   | | |   | |   |       |',
@@ -28,7 +28,7 @@ c.zone:area{
         '  | |   | |   | |   |       |',
         'a-a-l-a-a-a-a-l-a-a-a   o G a',
         '|     |             |   | | |',
-        'o H   o l u-o I a   l-a-a-l-a-a',
+        'o H   o l u-o I l   l-a-a-l-a-l',
         '  |   | |   | | |             |',
         'a-l-a-a-a   l-a-a-a-o   J     a',
         '        |         |     |     |',
@@ -38,11 +38,11 @@ c.zone:area{
         '    |     |         |   |     |',
         'o-o l o-o-a-a   o-o l-a-a-a-a-a',
         '| | |       |     |           |',
-        'a-a-a-a L-o-l-a-a-a-a-u   o M a',
+        'l-a-a-a L-o-l-a-a-a-a-u   o M a',
         '      |           |   |   | | |',
         'o   o-l-a-a-a   u-a o-a-l-a-a-a',
         '|           |     |       |   |',
-        'a-a-l-a-o-o-a-a-a-l-a-a-o-a-o-l',
+        'a-a-l-a-o-o-a-a-a-l-a-l-o-a-o-l',
     },
     legend = {
         a = { name = 'An Alley in the Warrens', spawn = c.hunt(4400, 4403), texts = {

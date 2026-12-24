@@ -1,4 +1,4 @@
--- The townspeople of no particular name (design/monsters.md, section 10): some in the quiet streets, some at home.
+-- The townspeople of no particular name (design/monsters.md, section 11): some in the quiet streets, some at home.
 -- Everybody has a reason why the gate is shut, and there are more reasons than people.
 
 local sm = sm or require('tools.mock_sm.mock_sm')

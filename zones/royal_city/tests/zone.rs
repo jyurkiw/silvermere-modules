@@ -105,3 +105,40 @@ fn the_city_holds_together() {
     assert!(texts * 3 >= rooms, "{texts} descriptions in {rooms} rooms");
     lua::stop();
 }
+
+#[test]
+fn it_banks_heals_sells_and_trains() {
+    let mut z = load();
+    let ann = z.enter("Ann", "royal_city:kings_counters", 30);
+    let p = crate::casting::plr(&mut z.w, ann);
+    (p.basstr, p.str, p.maxwgt) = (250, 250, 30_000);
+    p.coins.gold = 20_000;
+    z.say(ann, "deposit 500");
+    let seen = z.say(ann, "bankbook");
+    assert!(seen.contains("The King's Counters"), "{seen}");
+    for healer in ["barbers", "warrens_soup", "hospice"] {
+        z.go(ann, &format!("royal_city:{healer}"));
+        let p = crate::casting::plr(&mut z.w, ann);
+        (p.hp, p.coins.gold) = (p.maxhp - 100, 20_000);
+        let seen = z.say(ann, "buy healing");
+        let p = crate::casting::plr(&mut z.w, ann);
+        assert_eq!(p.hp, p.maxhp, "{healer}: {seen}");
+    }
+    for (room, item) in [
+        ("white_forge", "court plate"),
+        ("cutlers", "highcrown longsword"),
+        ("under_stair", "quiet jack"),
+        ("academy_store", "scholar's gown"),
+    ] {
+        z.go(ann, &format!("royal_city:{room}"));
+        let seen = z.say(ann, "list");
+        assert!(seen.contains(item), "{room}: {seen}");
+    }
+    let hall = z.room("royal_city:training_hall");
+    let hall = &z.w.shops[&z.w.room(hall).unwrap().shopnum];
+    assert_eq!(
+        (hall.minlevel, hall.maxlevel, hall.trainclass.0, hall.markup),
+        (26, 50, 0, 6000)
+    );
+    lua::stop();
+}

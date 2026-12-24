@@ -1,4 +1,4 @@
--- What's under the city (design/monsters.md, sections 7 and 9): the sewers, and the council's own cellars beneath the palace.
+-- What's under the city (design/monsters.md, sections 7 and 10): the sewers, and the council's own cellars beneath the palace.
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local make = sm.require('packs.royal_city.monsters.make')

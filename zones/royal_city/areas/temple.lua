@@ -12,7 +12,7 @@ local SAFE = { 'Protected' }
 c.zone:area{
     id = 'temple', at = { 46, 42 }, z = 0,
     rows = {
-        '      A     u     s     u   o C o',
+        '      A     u     t     u   o C o',
         '      |     |     |     |   | | |',
         '  s-s-t-s-s-s-t-s-s-s-t-s-s-s-s-t-s-s',
         '  |     | |         | |     |     | |',
@@ -32,17 +32,17 @@ c.zone:area{
         '  | | | | | | | | | | | | | | | | | |',
         '  z-z-z-z-z-z-z-z-z n-n-n-n-n-n-n R s',
         '      |       |     |     |     |   |',
-        '  v-V-v-v v-V-v-v   c-c-c-c-c-c-c   s',
+        '  v-V-v-V v-V-v-v   c-c-c-c-c-c-c   s',
         '  |     |       |   |     |     |   |',
-        '  V v-v v-V v-v T   c     U     c   s',
+        '  V V-v v-V V-v T   c     U     c   s',
         '  |   |   |   | |   |     |     |   |',
         '  v-v-V-v-v-V-v-v   c-W   h   a-c a-s',
         '    |           |   |           |   |',
-        '  V v-v Y v-v V-v   c         a-c a-s',
+        '  V v-V Y V-v V-v   c         a-c a-s',
         '  |     |   |   |   |           |   |',
         '  v-v-V-v-v-v-v-V   c-c-c-c-c-c-c   s',
         '  |                 | | | | | | |   |',
-        'v-v                 a a a Z a a a S-s',
+        'V-v                 a a a Z a a a S-t',
     },
     legend = {
         s = { name = 'Pilgrims\' Way', spawn = c.hunt(4500, 4503), texts = {

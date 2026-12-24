@@ -1,4 +1,4 @@
--- The council's cellars (design/sub_zones.md, section 11): under the palace, by a stair behind the Chancellor's chair. Everything the king wasn't told
+-- The council's cellars (design/sub_zones.md, section 10): under the palace, by a stair behind the Chancellor's chair. Everything the king wasn't told
 -- is down here, in boxes.
 
 local sm = sm or require('tools.mock_sm.mock_sm')

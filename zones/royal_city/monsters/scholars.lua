@@ -27,6 +27,7 @@ kind{ id = 'empty_armour', index = 4602, tier = 32, name = 'empty armour', gende
     arrive = '%s clanks in from %s.', death = 'The armour falls down in the right order, and the visor shuts.' }
 
 kind{ id = 'bound_librarian', index = 4603, tier = 32, name = 'bound librarian', gender = 'she', names = { 'leather-backed', 'gilt-edged', 'whispering' }, undead = true,
+    tune = { dmg = 1.2 },
     desc = [[She gave her life to the Library, and it was accepted. She's bound in calf down to the ankle, with her name on the spine. She puts a finger to her lips. It's paper.
         It has an edge.]],
     blows = { { 'slices', 'draws a paper finger across the air by', 80, 3 }, { 'slams shut on', 'opens wide at', 20, 1 } },
