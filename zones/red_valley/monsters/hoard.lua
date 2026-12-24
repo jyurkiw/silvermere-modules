@@ -58,4 +58,4 @@ sm.on('long_tick', function()
     end
 end)
 
-return { MOST = MOST }
+return { MOST = MOST, add = to_the_nest }

@@ -4,6 +4,7 @@
 --   a.wander(first, last, n)   a room where something of the band turns up now and then, n at most (1)
 --   a.lair(first, last, n)     a lair: n of them, there when somebody walks in
 --   a.home(who, n)             somebody who lives there, n of them (1), back 10 minutes after they're killed
+--   a.keeper(who)             the same, for a shop
 --   a.den(who, minutes)        one of its own, back that many minutes after its death
 --   a.NOTHING                  nobody is made here and nothing wanders in: the way between two sub-zones, a camp
 --   a.join(ctx, who, n, line)   in a boss's phase: n more come in, and the room's told the line
@@ -24,8 +25,12 @@ function M.lair(first, last, n, minutes)
 end
 
 function M.home(who, n)
-    return rb.lair{ type = 'arena-spawn', group = 'NPC', always = { who }, monsters = { who }, min = n or 1, max = n or 1,
-        per_round = n or 1, regendelay = 10 }
+    return rb.lair{ type = 'den', group = 'Lair', monsters = { who }, count = n or 1, delay = 10 }
+end
+
+-- a shop's room can't be a den
+function M.keeper(who)
+    return rb.lair{ type = 'arena-spawn', group = 'NPC', always = { who }, monsters = { who }, min = 1, max = 1, per_round = 1, regendelay = 10 }
 end
 
 function M.den(who, minutes)

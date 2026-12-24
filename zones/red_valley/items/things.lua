@@ -7,7 +7,8 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local wrap = sm.require('packs.red_valley.items.gear').wrap
 
 -- a plain thing to carry, as a hide is, and a key, which goes on the ring
-local THING, KEY = 486, 338
+-- (a key that turns a hundred times: the usual iron one is gone after the first)
+local THING, KEY = 486, 1124
 
 local function thing(id, name, desc, cost, weight)
     sm.define.item { id = id, like = THING, name = name, desc = wrap(desc), cost = cost or 0, currency = 'Gold', weight = weight or 5 }
@@ -39,7 +40,7 @@ thing('wagon_silver', 'handful of wagon silver', 'Buckles, harness rings and hal
 thing('clay_ring', 'ring in a lump of clay', 'It\'s a thin gold ring, and it\'s been on somebody\'s hand. Dolan would take it. You needn\'t tell him where you had it.', 9)
 
 -- keys, for the ring
-sm.define.item { id = 'house_key', like = KEY, name = 'key to Vail Manor', desc = wrap('An iron key as long as your hand, with a pear for a handle. It hasn\'t '
+sm.define.item { id = 'house_key', like = KEY, weight = 5, name = 'key to Vail Manor', desc = wrap('An iron key as long as your hand, with a pear for a handle. It hasn\'t '
     .. 'been turned in twenty-two years, but it has been oiled every Sunday.') }
-sm.define.item { id = 'seal_iron', like = KEY, name = 'iron seal', desc = wrap('A seal for pressing into wax, a pear tree over a shut gate, on a short iron '
+sm.define.item { id = 'seal_iron', like = KEY, weight = 5, name = 'iron seal', desc = wrap('A seal for pressing into wax, a pear tree over a shut gate, on a short iron '
     .. 'handle. There\'s red wax on it yet.') }

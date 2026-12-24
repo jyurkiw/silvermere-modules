@@ -112,7 +112,7 @@ zone:area {
             desc = [[A ring of scorched brick, twenty paces over, where the biggest kiln used to stand. It's about two feet to the left of where it was. There are jugs all round the edge, set out for a child's tea, and
               what's in them has boiled dry. There's a low wall to get behind.]],
             on = { tick = tells.boss {
-                kind = kinds.KILNWIFE, every = 5, word = 'duck', all = true, damage = { 18, 34 }, element = 'hot',
+                kind = kinds.KILNWIFE, every = 5, word = 'duck', all = true, damage = { 14, 26 }, element = 'fire',
                 warn = 'The Kilnwife takes a deep breath, and her door swings open. It\'s white in there. Everything above the wall is about to be cooked.',
                 safe = 'You duck behind the wall, and the fire goes over like a river.', others = '%s ducks.',
                 hit = 'The fire comes out of her door and all over you!',

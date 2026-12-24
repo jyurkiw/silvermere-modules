@@ -155,10 +155,10 @@ zone:area {
         '  r   K-s 2',
         '      |  \\|',
         '      P   C',
-        '          h',
+        '           ',
         '          Y',
     },
-    ways = { d = rb.door{ lock = 'locked', key = sm.id.item('house_key'), bonus = -40, open_steps = 12 }, h = rb.hidden_exit{ bonus = 10 } },
+    ways = { d = rb.door{ lock = 'locked', key = sm.id.item('house_key'), bonus = -40, open_steps = 12 } },
     legend = {
         p = { name = 'A Passage in Vail Manor', texts = PASSAGES, details = INDOORS, spawn = a.wander(H, H + 3) },
         r = { name = 'A Room in Vail Manor', texts = ROOMS, details = INDOORS, spawn = a.wander(H + 1, H + 3) },
@@ -191,7 +191,7 @@ zone:area {
                 warn = 'Mrs Harbottle looks at you, and reaches for the bell rope. It comes down right beside you. "Would somebody," she says, "see to this person?"',
                 room = 'Mrs Harbottle reaches past %s for the bell rope.',
                 safe = 'You cut the bell rope through. She pulls it, and gets a lapful.', others = '%s cuts the bell rope. In a moment there\'s another.',
-                hit = 'The bell rings, and a tray of hot fat comes out of the wall at you, very fast!', element = 'hot',
+                hit = 'The bell rings, and a tray of hot fat comes out of the wall at you, very fast!', element = 'fire',
                 phases = {
                     { at = 70, run = function(_, ctx)
                         a.join(ctx, kinds.FOOTMAN, 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
@@ -220,6 +220,8 @@ zone:area {
     links = {
         { 'front_steps', rb.W, 'gardens_5_1' }, { 'kitchen_yard', rb.W, 'gardens_10_6' }, { 'grand_stair', rb.U, 'stair_head' },
         { 'the_pantry', rb.D, 'cellar_foot' }, { 'coal_store', rb.D, 'coal_cellar' },
+        -- the hatch, hidden from the yard's side. Drawn, it'd be hidden from the side that's higher up the page
+        { 'kitchen_yard', rb.N, 'coal_store', exit = rb.hidden_exit{ bonus = 10 } },
     },
 }
 

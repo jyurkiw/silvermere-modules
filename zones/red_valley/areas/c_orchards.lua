@@ -96,7 +96,7 @@ zone:area {
             desc = [[The trees stop, and there's a pit of red mud as wide as a market square, trampled smooth, with a low bough hanging over it. Barrel staves are trodden into it, and cartwheels, and a
               crossbow, and a satin rosette the size of a plate.]],
             on = { tick = tells.boss {
-                kind = kinds.DUCHESS, every = 4, word = 'climb', damage = { 19, 34 },
+                kind = kinds.DUCHESS, every = 4, word = 'climb', damage = { 15, 28 },
                 warn = 'The Duchess paws the mud, puts her head down and comes for you like a barn. There\'s that bough.',
                 room = 'The Duchess puts her head down and comes for %s!',
                 safe = 'You\'re up on the bough with your knees round your ears, and she goes by underneath.', others = '%s goes up into the tree.',

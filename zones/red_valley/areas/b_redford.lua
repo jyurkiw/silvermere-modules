@@ -88,7 +88,7 @@ zone:area {
         w = { id = 'redford_wash', name = 'The Wash House Roof', spawn = a.NOTHING,
             desc = [[There's a spring in the wash house, and the clay didn't stop it: it comes up through the ventilator, warm, and the whole of Redford does its shirts here. A
               tin duck goes round in it.]] },
-        S = { id = 'redford_forge', name = 'The Hayloft Forge', room_type = 'Shop', shopnum = shops.SMITHY, spawn = a.home(people.SMITH),
+        S = { id = 'redford_forge', name = 'The Hayloft Forge', room_type = 'Shop', shopnum = shops.SMITHY, spawn = a.keeper(people.SMITH),
             desc = [[It was the loft over the stables, and you come in by the door they pitched the hay through. The anvil had to be dug up. There are blades along the beam, and
               mail on pegs, and a horse's halter with nothing in it that nobody has liked to take down.]] },
         H = { id = 'hale_attic', name = 'Goody Hale\'s Attic', spawn = a.home(people.HALE),

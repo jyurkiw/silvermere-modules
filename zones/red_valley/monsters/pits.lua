@@ -91,12 +91,12 @@ M.KILNWIFE = common.boss {
     id = 'kilnwife', name = 'Kilnwife', gender = 'she',
     desc = [[She was a kiln, round and as tall as a house, and Ned Garrow's wife used to talk to her. She has arms now. Her door's
         ajar, and it's white inside. She's humming, and she has something for you to get into.]],
-    exp = 15500, maxhp = 850, hpregen = 30, ac = 46, dr = 6, magicres = 55,
+    exp = 15500, maxhp = 780, hpregen = 30, ac = 42, dr = 4, magicres = 55,
     attacks = {
-        { name = 'arm', verb = 'cuffs', miss_verb = 'swings a brick arm at', pct = 65, accuracy = 86, min = 6, max = 17,
+        { name = 'arm', verb = 'cuffs', miss_verb = 'swings a brick arm at', pct = 65, accuracy = 86, min = 4, max = 13,
           energy = 400 },
-        { name = 'coals', verb = 'rakes hot coals over', miss_verb = 'rakes hot coals at', pct = 35, accuracy = 80, min = 5,
-          max = 15, energy = 330 },
+        { name = 'coals', verb = 'rakes hot coals over', miss_verb = 'rakes hot coals at', pct = 35, accuracy = 80, min = 4,
+          max = 11, energy = 330 },
     },
     items = { { item = sm.id.item('kiln_iron'), pct = 35 }, { item = sm.id.item('salamander_gloves'), pct = 35 },
         { item = sm.id.item('green_shard'), pct = 100 } },

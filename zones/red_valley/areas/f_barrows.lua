@@ -1,6 +1,6 @@
 -- The Red Barrows (design/sub_zones.md): a bald hill, three small graves, and the big one. Levels 14 to 16.
 --
--- The four rooms with a lamp are the `lamps` quest's (story/deeds.lua). The last door is the Dame's, and opens to her seal.
+-- The four rooms with a lamp are the `lamps` quest's (story/main.lua). The last door is the Dame's, and opens to her seal.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')

@@ -106,7 +106,7 @@ zone:area {
             desc = [[The biggest pot you've ever seen hangs over a fire of broken spokes. There's a ring of stones to sit on, and a ring of bones round that, and
               at the edge of the light a ring of eyes that goes out when you look at it.]] },
         H = { id = 'healer_tent', name = 'Ansa Reed\'s Tent', room_type = 'Shop', shopnum = shops.HEALER, flags = { 'Protected' },
-            spawn = a.home(people.HEALER),
+            spawn = a.keeper(people.HEALER),
             desc = [[It's a wagon hood on hazel poles, and it's the only thing in the camp that's white. She boils it. Bandages hang from a line, splints stand in a
               churn, and there are two cots, with a lump of the hill chocking up each short leg.]] },
         Z = { id = 'spoil_heap', name = 'The Spoil Heap', spawn = a.NOTHING,
@@ -115,7 +115,7 @@ zone:area {
         T = { id = 'camp_south', name = 'The Diggers\' Camp', spawn = a.NOTHING,
             desc = [[Shovels stand in a rack here by the hundred, worn down to all sizes, like a family. The track goes down between the huts to the south, and
               the ground shakes, very slightly, every time somebody in the hill drops something.]] },
-        S = { id = 'camp_store', name = 'Dolan\'s Counter', room_type = 'Shop', shopnum = shops.STORE, spawn = a.home(people.STOREMAN),
+        S = { id = 'camp_store', name = 'Dolan\'s Counter', room_type = 'Shop', shopnum = shops.STORE, spawn = a.keeper(people.STOREMAN),
             desc = [[A tailboard on two barrels makes a counter. Behind it is everything that ever fell off a wagon: hats, hinges, a crate of left boots, a church
               clock's hands. A card says NO QUESTIONS, and under it, NO CREDIT.]] },
         B = { id = 'bunk_house', name = 'The Bunks', flags = { 'Protected' }, spawn = a.NOTHING,

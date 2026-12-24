@@ -139,11 +139,11 @@ M.DUCHESS = common.boss {
     id = 'duchess', name = 'Duchess', gender = 'she',
     desc = [[She won the ribbon at Redford fair as a piglet, and she's still wearing it. She's as big as a hay wain. Every boar in
         the orchards is a son of hers, or a grandson, or both.]],
-    exp = 11000, maxhp = 780, hpregen = 25, ac = 42, dr = 5, magicres = 52,
+    exp = 11000, maxhp = 720, hpregen = 25, ac = 42, dr = 5, magicres = 52,
     attacks = {
-        { name = 'bite', verb = 'takes a bite out of', miss_verb = 'snaps at', pct = 60, accuracy = 82, min = 6, max = 16,
+        { name = 'bite', verb = 'takes a bite out of', miss_verb = 'snaps at', pct = 60, accuracy = 82, min = 5, max = 13,
           energy = 400 },
-        { name = 'roll', verb = 'rolls on', miss_verb = 'rolls towards', pct = 40, accuracy = 76, min = 6, max = 18,
+        { name = 'roll', verb = 'rolls on', miss_verb = 'rolls towards', pct = 40, accuracy = 76, min = 5, max = 14,
           energy = 500 },
     },
     items = { { item = sm.id.item('duchess_ribbon'), pct = 40 }, { item = sm.id.item('boar_hide_tunic'), pct = 40 } },
