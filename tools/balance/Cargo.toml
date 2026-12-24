@@ -12,13 +12,13 @@ publish = false
 
 # the commit the repository's Cargo.lock has: change both together
 [dependencies]
-silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
-silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "3a4f623893ef1c4253756ac257463c022daef78c" }
+silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
 anyhow = "1"
 tokio = { version = "1", features = ["rt"] }
 

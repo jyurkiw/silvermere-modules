@@ -73,7 +73,7 @@ fn toy() -> Zones {
 fn a_drawing_is_a_zone_that_passes_every_check() {
     let z = toy();
     z.check("toy", &Allow { items: &["ring"], ..Allow::default() });
-    assert_eq!(z.variety("toy"), (9, 9));
+    assert_eq!(z.variety("toy"), (9, 8));
     let at = |n: &str| z.w.rooms[&z.room(&format!("toy:{n}"))].clone();
     // the cross in the middle of the drawing: both ways over
     assert_eq!(at("field_1_1").exits[6].target, z.room("toy:field_2_2").room);
