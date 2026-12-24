@@ -16,11 +16,11 @@ M.SPINNER = kind{
     id = 'hollow_spinner', name = 'hollow spinner', genindex = 2200,
     desc = [[A grey spider with a body like a bolster and legs that take their time. It has a thread out behind it, and
         keeps one foot on it, as you'd keep a hand on a purse.]],
-    pays = 1300, maxhp = 190, ac = 46, dr = 2, magicres = 52,
+    pays = 1250, maxhp = 200, ac = 46, dr = 2, magicres = 52,
     attacks = {
-        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 92, min = 12, max = 32, energy = 500 },
-        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 92, min = 12, max = 32,
-          energy = 500, hitspell = spells.SPINNER_VENOM },
+        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 96, min = 24, max = 62, energy = 1000 },
+        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 96, min = 24, max = 62,
+          energy = 1000, hitspell = spells.SPINNER_VENOM },
     },
     items = { { item = things.GREY_THREAD, pct = 35 }, { item = gear.SILK_GLOVES, pct = 4 } },
     death = 'The hollow spinner folds up its legs, neatly, one after another.',

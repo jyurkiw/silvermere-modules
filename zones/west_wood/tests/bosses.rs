@@ -258,3 +258,26 @@ fn the_old_woman_goes_back() {
     assert!(there(&z, key, "alder_woman").is_empty());
     lua::stop();
 }
+
+// Everybody of a party who was sent for the map gets one off him, and nobody who wasn't.
+#[test]
+fn a_party_needs_one_rooker() {
+    let (mut z, key, _, ids) = fight("rookers_chair", "gib_rooker", &["Ann", "Bea", "Cat"]);
+    for (id, name) in [(ids[1], "bea"), (ids[2], "cat")] {
+        z.say(ids[0], &format!("invite {name}"));
+        z.say(id, "join ann");
+    }
+    for who in ["Ann", "Bea"] {
+        crate::old_trade_road_raid::run(
+            &mut z.w,
+            &format!(
+                "local s = sm.require('packs.west_wood.story.book').story for _, p in ipairs(sm.players()) do if p.name == '{who}' then s:start(p, 'rooker') end end"
+            ),
+        );
+    }
+    z.kill(ids[0], "west_wood:gib_rooker", 1);
+    assert_eq!(z.has(ids[1], "west_wood:verderers_map"), 1);
+    assert_eq!(z.has(ids[2], "west_wood:verderers_map"), 0);
+    assert!(z.w.room_state.contains_key(&key));
+    lua::stop();
+}

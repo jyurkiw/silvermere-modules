@@ -16,8 +16,8 @@ M.GREY_WOLF = kind{
     id = 'grey_wolf', name = 'grey wolf', genindex = 2100,
     desc = [[A long-legged wolf, thin in the flank and thick in the neck. It isn't looking at you. It's looking at where
         you'd run to.]],
-    pays = 950, maxhp = 170, ac = 42, dr = 2, magicres = 48, followpct = 80, group = 1200, grouprole = 'Follower', maxfollow = 4,
-    attacks = { blow('bite', 'bites', 'snaps at', 86, 9, 25) },
+    pays = 900, maxhp = 170, ac = 42, dr = 2, magicres = 48, followpct = 80, group = 1200, grouprole = 'Follower', maxfollow = 4,
+    attacks = { blow('bite', 'bites', 'snaps at', 88, 18, 48, 1) },
     items = { { item = things.WOLF_PELT, pct = 25 }, { item = gear.WOLFSKIN, pct = 3 } },
     death = 'The grey wolf turns to go home, and gets a yard.',
     names = { before = { 'lean', 'limping', 'yellow-eyed' }, keep = true },
@@ -28,7 +28,7 @@ M.HEATH_CAT = kind{
     desc = [[A cat as long as you are, the colour of dead bracken, with tufts on its ears. The tail twitches at the tip.
         Nothing else does.]],
     pays = 1050, maxhp = 165, ac = 48, dr = 2, magicres = 50, followpct = 20,
-    attacks = { blow('claw', 'claws', 'springs at', 90, 7, 21, 3) },
+    attacks = { blow('claw', 'claws', 'springs at', 94, 14, 32, 2) },
     items = { { item = gear.CATSKIN_GLOVES, pct = 4 } },
     death = 'The heath cat lies stretched out as if there were sun.',
     names = { before = { 'tawny', 'torn-eared', 'silent' }, keep = true },

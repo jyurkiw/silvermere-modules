@@ -16,8 +16,8 @@ M.NEIGHBOUR = kind{
     id = 'rooted_neighbour', name = 'rooted neighbour', genindex = 2300, gender = 'he',
     desc = [[A man in his nightshirt, with a holly tree. It went in at the foot and it's come out at the shoulder, and it's in
         berry. His eyes are shut. He nods to you, as one does.]],
-    pays = 1550, maxhp = 250, ac = 44, dr = 4, magicres = 52, followpct = 10,
-    attacks = { blow('limb', 'clubs', 'swings a limb at', 90, 14, 36) },
+    pays = 1450, maxhp = 250, ac = 44, dr = 4, magicres = 52, followpct = 10,
+    attacks = { blow('limb', 'clubs', 'swings a limb at', 100, 28, 68, 1) },
     cash = { silver = 50, gold = 8 },
     items = { { item = things.HOLLIN_KEY, pct = 20 }, { item = gear.HOLLY_CUDGEL, pct = 4 } },
     death = 'The rooted neighbour lies down, turns over, and pulls the leaves up to his chin.',
@@ -41,8 +41,8 @@ M.HOUND = kind{
     id = 'hollin_hound', name = 'hollin hound', genindex = 2302,
     desc = [[It was a sheepdog. Now it's mostly holly. It's going round and round you, close in, and always the same way, as
         though there were a gate somewhere it meant you to go through.]],
-    pays = 1350, maxhp = 190, ac = 50, dr = 3, magicres = 52, followpct = 70,
-    attacks = { blow('bite', 'bites', 'snaps at', 94, 11, 29) },
+    pays = 1250, maxhp = 190, ac = 50, dr = 3, magicres = 52, followpct = 70,
+    attacks = { blow('bite', 'bites', 'snaps at', 100, 22, 58, 1) },
     items = { { item = gear.HOUND_COLLAR, pct = 4 } },
     death = 'The hollin hound lies down with its chin on its paws, and looks up the street.',
     names = { before = { 'prickly', 'panting', 'old' }, keep = true },

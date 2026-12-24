@@ -17,8 +17,8 @@ M.THORNLING = kind{
     id = 'thornling', name = 'thornling', genindex = 2000,
     desc = [[A knot of bramble as high as your belt that has got up on four of its own stems. It has no face. It turns
         its thickest side towards you, and that does.]],
-    pays = 650, maxhp = 130, ac = 34, dr = 2, magicres = 48,
-    attacks = { blow('rake', 'rakes', 'rakes at', 78, 8, 24) },
+    pays = 600, maxhp = 130, ac = 34, dr = 2, magicres = 48,
+    attacks = { blow('rake', 'rakes', 'rakes at', 82, 18, 46, 1) },
     items = { { item = gear.THORN_BRACERS, pct = 4 } },
     death = 'The thornling comes undone, and it\'s only a heap of bramble.',
     names = { before = { 'ragged', 'flowering', 'thick' }, keep = true },
@@ -66,7 +66,7 @@ M.KERN_ARCHER = kind{
     desc = [[A young woman with a yew bow and four arrows. She was born in here. She has never seen a field, and she's
         never missed a dinner either.]],
     pays = 850, maxhp = 145, ac = 40, dr = 2, magicres = 48, alignment = 'evil',
-    attacks = { blow('arrow', 'puts an arrow into', 'looses an arrow at', 86, 9, 27) },
+    attacks = { blow('arrow', 'puts an arrow into', 'looses an arrow at', 90, 20, 54, 1) },
     cash = { silver = 40, gold = 5 },
     items = { { item = gear.KERN_BOW, pct = 3 }, { item = gear.KERN_BOOTS, pct = 4 } },
     death = 'The kern archer looks at the sky, what there is of it.',

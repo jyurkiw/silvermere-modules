@@ -29,8 +29,8 @@ M.STAG = kind{
     id = 'hawthorn_stag', name = 'hawthorn stag', genindex = 2501, gender = 'he', alignment = 'neutral',
     desc = [[A stag of fourteen points, and every point is in flower. Petals come off when he shakes his head. He was here first,
         and he's prepared to discuss it.]],
-    pays = 2000, maxhp = 265, ac = 50, dr = 3, magicres = 55,
-    attacks = { blow('antlers', 'catches you with his antlers and gores', 'sweeps his antlers at', 96, 15, 41) },
+    pays = 1900, maxhp = 265, ac = 50, dr = 3, magicres = 55,
+    attacks = { blow('antlers', 'catches you with his antlers and gores', 'sweeps his antlers at', 100, 30, 80, 1) },
     items = { { item = gear.ANTLER_KNIFE, pct = 4 }, { item = things.HAWTHORN_SPRAY, pct = 30 } },
     death = 'The hawthorn stag goes down on his knees in the petals.',
     names = { before = { 'white', 'watchful', 'scarred' }, keep = true },
@@ -53,8 +53,8 @@ M.WALKING_OAK = kind{
     id = 'walking_oak', name = 'walking oak',
     desc = [[It isn't a big oak. It takes a step while you're looking at the one next to it. There's a rope swing on the lowest
         bough.]],
-    pays = 3800, maxhp = 460, ac = 52, dr = 7, magicres = 55, charmlvl = 28, followpct = 0,
-    attacks = { blow('bough', 'brings a bough down on', 'swings a bough at', 100, 40, 96, 1) },
+    pays = 3800, maxhp = 400, ac = 52, dr = 7, magicres = 55, charmlvl = 28, followpct = 0,
+    attacks = { blow('bough', 'brings a bough down on', 'swings a bough at', 100, 34, 84, 1) },
     items = { { item = gear.OAKHEART_MAUL, pct = 7 }, { item = gear.BARK_GREAVES, pct = 8 } },
     death = 'The walking oak puts down its roots where it stands, and it\'s a tree.',
 }
