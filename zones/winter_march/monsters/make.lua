@@ -24,7 +24,7 @@ M.TIERS = {
 local RANK = {
     elite = { exp = 2, hp = 1.6, dmg = 1.25, gold = 3 },
     boss = { exp = 16, hp = 5.5, dmg = 1.7, gold = 20, hours = 1, regen = 60 },
-    lord = { exp = 60, hp = 13, dmg = 2.3, gold = 60, hours = 3, regen = 120 },
+    lord = { exp = 60, hp = 13, dmg = 2.1, gold = 60, hours = 3, regen = 120 },
 }
 
 local function round(n) return math.floor(n + 0.5) end

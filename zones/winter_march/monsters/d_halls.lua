@@ -29,7 +29,7 @@ kind{ id = 'hearth_wight', index = 6032, tier = 44, name = 'hearth-wight', names
 kind{ id = 'soot_wolf', index = 6033, tier = 44, name = 'soot-wolf', gender = 'she', names = { 'black', 'ember-eyed', 'mangy' },
     desc = [[They were white once. They've denned in the ashes for eleven generations and the cubs are born black. She leaves prints like burnt paper on the snow. She used to sleep across somebody's
         feet.]],
-    tune = { hp = 0.92, dmg = 1.06 }, poor = true,
+    tune = { hp = 0.92, dmg = 1.3, exp = 0.92 }, poor = true,
     blows = { { 'tears at', 'springs at', 70, 3 }, { 'hamstrings', 'circles behind', 30 } },
     drops = { { 'wolfskin_leggings', 3 } },
     death = 'The soot-wolf rolls over on her side, and leaves a black shape on the snow, like a door.' }

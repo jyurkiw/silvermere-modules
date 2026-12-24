@@ -48,7 +48,7 @@ kind{ id = 'trench_wight', index = 6054, tier = 46, name = 'trench-wight', names
 kind{ id = 'wall_serjeant', index = 6055, tier = 46, rank = 'elite', name = 'serjeant of the wall', names = { 'gravel-voiced', 'scarred', 'unblinking' }, undead = true,
     desc = [[She walks the wall from end to end, and back. She's done it something over a hundred thousand times. There's a groove. She sees that everybody's awake, and says something short to each. When
         she's gone by, they stand a bit straighter.]],
-    gender = 'she',
+    gender = 'she', tune = { dmg = 0.92 },
     blows = { { 'lays open', 'swings a broadsword at', 75 }, { 'raps a vine-stick across', 'raps a vine-stick at', 25, 4 } },
     drops = { { 'vine_stick', 5 }, { 'wall_cuirass', 5 }, { 'snapped_sword', 50 } },
     death = 'The serjeant looks along the wall, both ways, and falls. All down it, helmets turn.' }

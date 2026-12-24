@@ -15,7 +15,7 @@ kind{ id = 'nameless_pike', index = 6010, tier = 42, name = 'nameless pikeman', 
 kind{ id = 'nameless_bow', index = 6011, tier = 42, name = 'nameless archer', gender = 'she', names = { 'hollow-eyed', 'wandering', 'badgeless' }, undead = true,
     desc = [[Her fingers froze to the string, and she's been drawing it ever since. She has a sprig of something in her cap for luck. She looks at each of the standing men as she goes by, and says
         a name, with a question in it.]],
-    tune = { hp = 0.9, dmg = 1.06 },
+    tune = { hp = 0.9, dmg = 1.22 },
     blows = { { 'puts an arrow into', 'looses an arrow at', 100, 3 } },
     drops = { { 'archers_bracer', 3 }, { 'boot_chit', 14 }, { 'roll_leaf', 12 }, { 'unsent_letter', 18 } },
     death = 'The string goes, at last, with a small clear note. The archer looks at her hand, and falls.' }
@@ -23,7 +23,7 @@ kind{ id = 'nameless_bow', index = 6011, tier = 42, name = 'nameless archer', ge
 kind{ id = 'badge_crow', index = 6012, tier = 42, name = 'badge crow', gender = 'it', names = { 'bald', 'glittering', 'fat' },
     desc = [[As big as a goose, and not afraid of anybody. It took the badges off the dead men's coats because they shone, and a man who's lost his badge begins to lose the rest. It's got a brass
         lion in its beak now.]],
-    tune = { hp = 0.88, ac = 1.05, dmg = 0.98 }, poor = true,
+    tune = { hp = 0.88, ac = 1.05, dmg = 1.35, exp = 0.9 }, poor = true,
     blows = { { 'jabs at the eyes of', 'stoops at', 60, 3 }, { 'tears at', 'flaps in the face of', 40, 4 } },
     drops = { { 'brass_badge', 6 } },
     arrive = '%s comes down out of the white, from %s.',

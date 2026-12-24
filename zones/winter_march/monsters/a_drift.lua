@@ -6,7 +6,7 @@ local kind = sm.require('packs.winter_march.monsters.make').kind
 kind{ id = 'snow_tick', index = 6000, tier = 38, name = 'snow tick', gender = 'it', names = { 'pale', 'flat', 'patient' },
     desc = [[It's white, and as big as a cat, and so flat that you took it for a bit of the wall. It has waited up there since
         something warm last came by. There's a carter's button in its mouth.]],
-    tune = { hp = 0.95 }, poor = true,
+    tune = { hp = 0.95, dmg = 1.4, exp = 0.92 }, poor = true,
     blows = { { 'bores into', 'drops off the roof at', 100, 3 } },
     drops = { { 'tick_ring', 3 } },
     death = 'The snow tick lets go. It had more blood in it than you\'d have thought. Some of it was yours.' }
@@ -14,7 +14,7 @@ kind{ id = 'snow_tick', index = 6000, tier = 38, name = 'snow tick', gender = 'i
 kind{ id = 'pass_lynx', index = 6001, tier = 38, name = 'pass lynx', gender = 'she', names = { 'snow-blind', 'gaunt', 'silent' },
     desc = [[Her eyes are two white stones. She hunts by the breathing. When you hold yours she stops, with one foot up, and turns her
         ears about like somebody trying keys.]],
-    tune = { hp = 0.92, dmg = 1.08 }, poor = true,
+    tune = { hp = 0.92, dmg = 1.18, exp = 0.95 }, poor = true,
     blows = { { 'rakes', 'strikes just over the head of', 70, 3 }, { 'gets her teeth into', 'snaps at the breath of', 30 } },
     drops = { { 'lynx_boots', 3 } },
     death = 'The lynx lies down in the snow, and it\'s hard to see where she ends.' }

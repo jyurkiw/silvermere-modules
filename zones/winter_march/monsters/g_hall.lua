@@ -40,6 +40,7 @@ kind{ id = 'black_charger', index = 6063, tier = 48, name = 'black charger', gen
 kind{ id = 'colour_serjeant', index = 6064, tier = 48, rank = 'elite', name = 'colour-serjeant', names = { 'grizzled', 'enormous', 'hoarse' }, undead = true,
     desc = [[He has the black horse on a pole, and he's never let it touch the ground. He's holding it in the crook of one arm to leave the other free. You get the impression that he does this
         a good deal.]],
+    tune = { dmg = 0.94 },
     blows = { { 'splits', 'swings a poleaxe at', 70 }, { 'jabs the ferrule of the colours into', 'jabs the ferrule of the colours at', 30, 3 } },
     drops = { { 'colour_poleaxe', 5 }, { 'guard_greaves', 6 }, { 'black_horse_purse', 30 } },
     death = 'The colour-serjeant goes down by degrees, so as to lay the banner on a chair.' }

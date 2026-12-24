@@ -22,7 +22,7 @@ kind{ id = 'frost_bailiff', index = 6071, tier = 48, name = 'frost bailiff', nam
 kind{ id = 'white_stag', index = 6072, tier = 48, name = 'white stag', gender = 'he', names = { 'tall', 'ice-tined', 'ghost-white' },
     desc = [[There's ice on his antlers, a candelabra of it, and it chimes. He'd lead you a dance. There are people who followed one of these into the snow and never minded. He turns round, to
         see if you're coming, and puts his head down.]],
-    tune = { hp = 1.06, dmg = 1.03 }, poor = true,
+    tune = { hp = 1.02 }, poor = true,
     blows = { { 'gores', 'drives a rack of ice at', 65 }, { 'strikes', 'strikes out at', 35, 3 } },
     drops = { { 'stag_circlet', 3 } },
     arrive = '%s comes stepping out of the white, from %s.',
@@ -49,6 +49,7 @@ kind{ id = 'laid_guest', index = 6074, tier = 50, name = 'guest at the table', g
 kind{ id = 'hollow_knight', index = 6075, tier = 50, rank = 'elite', name = 'hollow knight', names = { 'towering', 'rusted', 'gilded' },
     desc = [[There have been people before you who went to put an end to him. They'd horses, and mottoes. This one's armour has NEVER ALONE engraved on the breast, in gold, and when it moves you can hear that
         there's nobody inside.]],
+    tune = { dmg = 0.87 },
     blows = { { 'brings a greatsword round on', 'swings a greatsword at', 75 }, { 'slams a hollow helm into', 'lowers a hollow helm at', 25, 3 } },
     drops = { { 'knights_greatsword', 5 }, { 'knights_helm', 5 }, { 'name_tape', 30 } },
     death = 'The armour comes down in a heap, a piece at a time. The visor falls open. There\'s a bit of ribbon tied inside.' }
@@ -56,6 +57,7 @@ kind{ id = 'hollow_knight', index = 6075, tier = 50, rank = 'elite', name = 'hol
 kind{ id = 'chamberlain', tier = 50, rank = 'boss', name = 'the Chamberlain', gender = 'it',
     desc = [[A suit of black livery, with silver lace, stands at the head of the table with a staff in one glove and a list in the other. There's no head. It has a very strong sense of what's done. It's
         been wanting a full table for four hundred years.]],
+    tune = { dmg = 0.92 },
     blows = { { 'brings a silver-shod staff down on', 'swings a silver-shod staff at', 60 }, { 'corrects', 'reaches to correct', 40, 3 } },
     drops = { { 'chamberlains_staff', 25 }, { 'chamberlains_livery', 25 }, { 'chamberlains_chain', 25 } },
     death = 'The livery sinks down behind the chair, and the staff knocks once on the floor. "Dinner," says somebody, a long way down the table, "is over."' }
@@ -90,7 +92,7 @@ kind{ id = 'cold_lady', index = 6082, tier = 50, name = 'lady of the cold', gend
 
 kind{ id = 'empty_champion', index = 6083, tier = 50, rank = 'elite', name = 'empty champion', gender = 'it', names = { 'horned', 'vast', 'slow' },
     desc = [[A giant's armour, and there's a giant's sword to go with it. In the open visor it's snowing. Every so often a face goes by in the snow, and looks out, and it's never the same one.]],
-    tune = { hp = 1.05 },
+    tune = { hp = 0.98, dmg = 0.85 },
     blows = { { 'brings down a sword like a gate on', 'swings a sword like a gate at', 80 }, { 'treads on', 'treads by', 20, 3 } },
     drops = { { 'champions_belt', 5 }, { 'ice_mail', 6 }, { 'crownsmans_sword', 6 } },
     death = 'The champion falls the way a tower does. The snow blows out of the visor, and a great many people seem to go by you, in a hurry.' }
