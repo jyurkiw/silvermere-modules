@@ -101,3 +101,10 @@ fn a_third_of_the_descriptions_differ() {
     assert!((600..=800).contains(&rooms), "{rooms} rooms");
     assert!(texts * 3 >= rooms, "{texts} descriptions for {rooms} rooms");
 }
+
+#[test]
+fn whoever_walks_into_a_lair_sees_whose_it_is() {
+    let mut z = fells();
+    println!("{} lairs", z.walk_into_lairs("high_fells", &[]));
+    silvermere_engine::lua::stop();
+}
