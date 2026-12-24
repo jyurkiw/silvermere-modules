@@ -25,7 +25,7 @@ const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... 
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
 balance walk  parties/classes.toml ...       nights on a loop, by party files (parties/README.md)
-              [--levels 8,10] [--nights 25] [--hours 8] [--threads 16] [--mudplay <folder>] [--out results]
+              [--loop <another>] [--levels 8,10] [--nights 25] [--hours 8] [--threads 16] [--mudplay <folder>] [--out results]
 balance walk  --loop <name> --party warrior+cleric         the same without a file; one night prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
@@ -482,6 +482,15 @@ fn walk_all(a: &Args, stock: &silvermere_engine::WorldSnapshot) -> anyhow::Resul
         });
     }
     for p in &mut plans {
+        // the same parties on another loop
+        if !a.path.is_empty() && a.path != p.path {
+            p.path.clone_from(&a.path);
+            p.name = format!(
+                "{} {}",
+                p.name,
+                p.path.replace(|c: char| !c.is_alphanumeric(), "-")
+            );
+        }
         p.levels = a.levels.clone().unwrap_or(p.levels.clone());
         p.nights = a.nights.unwrap_or(p.nights);
         p.hours = a.hours.unwrap_or(p.hours);

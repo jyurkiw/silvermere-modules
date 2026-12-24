@@ -6,12 +6,15 @@ One TOML file is one party, and as many changed copies of it as you like to comp
 export SILVERMERE_DB=C:/path/to/silvermere.db MUDPLAY=C:/path/to/MudPlay
 balance walk parties/classes.toml                       # all of it, on every core
 balance walk parties/classes.toml --levels 8 --nights 5 # a quick look
+balance walk parties/classes.toml --loop "Elder Grove Darkwood Ring Loop" --levels 14,16,18
 ```
 
 | File | What it asks |
 |---|---|
 | `classes.toml` | How does each default class do in a party of three? Warrior, Cleric and Warlock, with one of them swapped |
 | `armor.toml` | What is heavy armor worth? The same three, and only what one of them may wear changes |
+| `crowd.toml` | At how many monsters is an area spell worth its mana? |
+| `warlock.toml` | What is chainmail worth to a Warlock? |
 | `five.toml` | A full party with its finds, and a sample of what can be set |
 | `five-at-8.toml` | The same five two levels earlier, with the sword they had then |
 
@@ -51,6 +54,7 @@ Only `class` is needed. What you leave out follows [`defaults.toml`](../defaults
 | `armor = "plate"` | what if its class could wear this? `robes`, `padded`, `leather`, `chain`, `scale` or `plate` |
 | `backstab = false` | opens with a backstab, or doesn't |
 | `spells = "crowd"` | strikes by hand and saves its mana: spells at a crowd, and a bolt when the mana is full anyway. Or `"all"`, or `"none"` |
+| `crowd = 5` | the least monsters `spells = "crowd"` throws an area spell at |
 | `wait_for_mana = true` | the party stops for its mana |
 | `slow = true` | a leader carrying so much that it walks slowly |
 | `rest_below`, `rest_mana_below`, `heal_below`, `bless_above`, `run_below` | in percent, as in `[rules]` |

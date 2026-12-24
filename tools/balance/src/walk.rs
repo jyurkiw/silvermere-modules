@@ -88,6 +88,8 @@ pub struct Member {
     pub hunted: u32,
     /// backstabs made from hiding
     pub stabs: u32,
+    /// area spells begun
+    pub areas: u32,
     /// how much of what it can carry it carried, in percent, step by step
     load: (u64, u64),
 }
@@ -464,6 +466,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 }
                 if let Some(line) = a.hero.types(w, a.id, &list, &ids, &mut a.round) {
                     n.members[i].stabs += u32::from(line.starts_with("backstab"));
+                    n.members[i].areas += u32::from(a.round.area);
                     say(w, a.id, &line);
                 }
             }

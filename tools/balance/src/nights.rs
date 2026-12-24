@@ -328,7 +328,7 @@ fn tell(c: &Case, base: &Case) -> String {
             |f: &dyn Fn(&walk::Member) -> f64| mean(&ms.iter().map(|m| f(m)).collect::<Vec<_>>());
         let _ = writeln!(
             out,
-            "     {} {:<12} {:>8.0} xp, lasted {:>2} of {}, attacked {:>5.0}s, {:>4.0} stabs, load {:>2.0}%",
+            "     {} {:<12} {:>8.0} xp, lasted {:>2} of {}, attacked {:>5.0}s, {:>4.0} stabs, {:>3.0} area spells, load {:>2.0}%",
             if c.party.test == Some(i) { ">" } else { " " },
             ms[0].class,
             all(&|m| m.exp),
@@ -336,6 +336,7 @@ fn tell(c: &Case, base: &Case) -> String {
             ms.len(),
             all(&|m| f64::from(m.hunted)),
             all(&|m| f64::from(m.stabs)),
+            all(&|m| f64::from(m.areas)),
             all(&|m| m.load() as f64)
         );
     }
@@ -345,7 +346,7 @@ fn tell(c: &Case, base: &Case) -> String {
 fn csv(cases: &[Case], hours: f64) -> String {
     let mut out =
         "party,level,night,laps,kills,fighting,resting,walking,member,class,test,exp,gold,\
-                   hours,end,attacked,stabs,load\n"
+                   hours,end,attacked,stabs,areas,load\n"
             .to_string();
     for c in cases {
         for (k, n) in c.nights.iter().enumerate() {
@@ -355,7 +356,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                 });
                 let _ = writeln!(
                     out,
-                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{}",
+                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{}",
                     c.party.name,
                     c.level,
                     k + 1,
@@ -371,6 +372,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                     m.gold,
                     m.hunted,
                     m.stabs,
+                    m.areas,
                     m.load()
                 );
             }

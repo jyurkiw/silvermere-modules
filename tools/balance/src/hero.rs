@@ -119,6 +119,8 @@ pub struct Rules {
     pub heal_alone_below: i32,
     pub bless_above: i32,
     pub run_below: i32,
+    /// how many monsters are worth an area spell to whoever saves its mana
+    pub crowd: i32,
 }
 
 #[derive(Clone, Debug)]
@@ -956,7 +958,7 @@ impl Hero {
         }
         // an area spell is given up when one enemy is left
         let crowd = if play.save {
-            defaults().script.crowd
+            self.build.rules.crowd.max(1) as usize
         } else {
             2
         };
@@ -1148,7 +1150,7 @@ pub struct Round {
     opened: u8,
     /// throwing a bolt that brimming mana paid for
     bolt: bool,
-    area: bool,
+    pub area: bool,
 }
 
 impl Round {

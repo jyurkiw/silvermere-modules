@@ -37,7 +37,6 @@ pub struct Script {
     pub hang_up_below: i32,
     pub shield: bool,
     pub spare_weight: i32,
-    pub crowd: usize,
 }
 
 #[derive(Deserialize, Debug, Clone)]
@@ -133,6 +132,7 @@ pub struct Member {
     pub heal_below: Option<i32>,
     pub bless_above: Option<i32>,
     pub run_below: Option<i32>,
+    pub crowd: Option<i32>,
 }
 
 /// `out` replaced by each of `in`, or kept, and changed as the rest says.
@@ -417,6 +417,7 @@ fn build(w: &World, m: &Member, level: u16, many: bool) -> anyhow::Result<Build>
         (&mut r.heal_alone_below, m.heal_below),
         (&mut r.bless_above, m.bless_above),
         (&mut r.run_below, m.run_below),
+        (&mut r.crowd, m.crowd),
     ] {
         *to = set.unwrap_or(*to);
     }
