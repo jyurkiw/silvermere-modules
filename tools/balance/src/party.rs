@@ -16,11 +16,19 @@ use crate::hero::{self, Build, Gear, Hero, Order, Rules, class_has, usual};
 #[serde(deny_unknown_fields)]
 pub struct Defaults {
     pub night: Night,
+    pub realm: Realm,
     pub rules: Rules,
     pub script: Script,
     pub race: Races,
     pub stats: Stats,
     pub money: Money,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct Realm {
+    pub bosses: bool,
+    pub sells: Vec<String>,
 }
 
 #[derive(Deserialize, Debug, Clone)]

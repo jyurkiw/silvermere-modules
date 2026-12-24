@@ -399,7 +399,7 @@ fn main() -> anyhow::Result<()> {
         return walk_all(&a, &stock);
     }
     let dir = std::env::temp_dir().join(format!("silvermere-balance-{}", std::process::id()));
-    let mut l = load(&a.repo, &stock, &a.packs, &dir, 1)?;
+    let mut l = load(&a.repo, &stock, &a.packs, &dir, 1, true)?;
     let _ = std::fs::remove_dir_all(&dir);
     let w = &mut l.world;
     hush(w);

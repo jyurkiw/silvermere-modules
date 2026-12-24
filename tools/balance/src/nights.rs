@@ -70,7 +70,14 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
     let world = |hand: usize, seed: u64| -> anyhow::Result<Loaded> {
         let dir = format!("silvermere-balance-{}-{hand}", std::process::id());
         let dir = std::env::temp_dir().join(dir);
-        let mut l = load(o.repo, o.stock, &plan.packs, &dir, seed)?;
+        let mut l = load(
+            o.repo,
+            o.stock,
+            &plan.packs,
+            &dir,
+            seed,
+            crate::party::defaults().realm.bosses,
+        )?;
         let _ = std::fs::remove_dir_all(&dir);
         hush(&mut l.world);
         Ok(l)
@@ -318,12 +325,13 @@ fn tell(c: &Case, base: &Case) -> String {
     };
     let _ = writeln!(
         out,
-        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold ({:.1} for 1,000 xp), {:.1} laps, {:.1} trips to the bank ({:.0} min)",
+        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold ({:.1} for 1,000 xp; {:.0} of it loot), {:.1} laps, {:.1} trips to the bank ({:.0} min)",
         c.level,
         c.party.name,
         mean(&exp),
         of(|n| n.members.iter().map(|m| m.gold).sum()),
         of(|n| n.members.iter().map(|m| m.gold).sum()) * 1000.0 / mean(&exp).max(1.0),
+        of(|n| n.members.iter().map(|m| m.loot).sum()),
         of(|n| n.laps),
         of(|n| f64::from(n.trips)),
         of(|n| f64::from(n.banking) / 60.0)
@@ -353,7 +361,7 @@ fn tell(c: &Case, base: &Case) -> String {
 
 fn csv(cases: &[Case], hours: f64) -> String {
     let mut out =
-        "party,level,night,laps,kills,fighting,resting,walking,banking,member,class,test,exp,gold,\
+        "party,level,night,laps,kills,fighting,resting,walking,banking,member,class,test,exp,gold,loot,\
                    hours,end,attacked,stabs,areas,load,drops,raised\n"
             .to_string();
     for c in cases {
@@ -364,7 +372,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                 });
                 let _ = writeln!(
                     out,
-                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{},{},{}",
+                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{},{:.0},{:.2},{:.2},{up:.3},{end},{},{},{},{},{},{}",
                     c.party.name,
                     c.level,
                     k + 1,
@@ -379,6 +387,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                     c.party.test == Some(i),
                     m.exp,
                     m.gold,
+                    m.loot,
                     m.hunted,
                     m.stabs,
                     m.areas,

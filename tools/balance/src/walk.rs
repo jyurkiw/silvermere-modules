@@ -6,9 +6,11 @@ use std::collections::{HashMap, VecDeque};
 use std::path::Path;
 
 use anyhow::{Context, bail};
-use silvermere_engine::items::inventory::update_encumbrance;
+use silvermere_engine::items::inventory::{
+    max_weight, remove_item_from_inventory, update_encumbrance,
+};
 use silvermere_engine::{SessionId, World};
-use silvermere_rules::economy::coin_weight;
+use silvermere_rules::economy::{coin_weight, sell_price};
 use silvermere_types::enums::{Alignment, ExitType, RoomType, ShopType, SpellTarget};
 use silvermere_types::flags::{PlayerStatus, PlayerStatus2};
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
@@ -87,8 +89,12 @@ pub struct Night {
 pub struct Member {
     pub class: String,
     pub exp: f64,
-    /// in gold, all coins together
+    /// in gold: its coins, and what its loot sells for
     pub gold: f64,
+    /// of that, the loot
+    pub loot: f64,
+    /// what it carries to sell
+    haul: Vec<ItemNo>,
     /// when it was lost, where, and how
     pub lost: Option<(u32, RoomKey, &'static str)>,
     /// blows aimed at it, as monster-seconds spent on it
@@ -166,7 +172,7 @@ fn collect(w: &mut World, ids: &[SessionId], what: &str, mut n: u32) {
         let Some(who) = ids.iter().copied().min_by_key(|&i| p(i).encumpct) else {
             return;
         };
-        let most = silvermere_engine::items::inventory::max_weight(w, p(who));
+        let most = max_weight(w, p(who));
         let left = most * 66 / 100 - i32::from(p(who).wgt) - coin_weight(p(who).coins);
         // three coins weigh one; and the last one takes what nobody has room for
         let take = if left > 0 { n.min(left as u32 * 3) } else { n };
@@ -176,6 +182,55 @@ fn collect(w: &mut World, ids: &[SessionId], what: &str, mut n: u32) {
             return;
         }
     }
+}
+
+/// What a shop gives for a thing, in gold, to whoever of these has most Charm.
+fn worth(w: &World, ids: &[SessionId], item: ItemNo) -> f64 {
+    let charm = |&i: &SessionId| w.session(i).unwrap().player().unwrap().cha;
+    let best = ids.iter().map(charm).max().unwrap_or(0);
+    (w.items.get(&item)).map_or(0.0, |i| {
+        sell_price(i.cost as _, i.currency, best as _) as f64 / 100.0
+    })
+}
+
+/// Takes what's worth selling (`sells` in defaults.toml) from the floor, whoever has most room for
+/// it: who took what.
+fn loot(w: &mut World, ids: &[SessionId], here: RoomKey) -> Vec<(SessionId, ItemNo)> {
+    let sells = &defaults().realm.sells;
+    let mut out = vec![];
+    let lying: Vec<(ItemNo, i16)> = (w.room_state[&here].items.iter())
+        .filter(|i| i.item.0 != 0)
+        .map(|i| (i.item, i.count + 1))
+        .collect();
+    for (item, n) in lying {
+        let Some(kind) = w.items.get(&item) else {
+            continue;
+        };
+        let (name, weight) = (kind.name.clone(), i32::from(kind.weight));
+        if !sells.contains(&name) {
+            continue;
+        }
+        for _ in 0..n {
+            let p = |i: SessionId| w.session(i).unwrap().player().unwrap();
+            let who = ids.iter().copied().min_by_key(|&i| p(i).encumpct);
+            let Some(who) = who.filter(|&i| {
+                let has = i32::from(p(i).wgt) + coin_weight(p(i).coins);
+                has + weight <= max_weight(w, p(i)) * 66 / 100
+            }) else {
+                break;
+            };
+            let has = |w: &World| {
+                let all = &w.session(who).unwrap().player().unwrap().items;
+                all.iter().filter(|&&i| i == item).count()
+            };
+            let before = has(w);
+            say(w, who, &format!("get {name}"));
+            if has(w) > before {
+                out.push((who, item));
+            }
+        }
+    }
+    out
 }
 
 /// The loop with every room on it: between two that aren't side by side a client finds the shortest
@@ -480,7 +535,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             let hp = fit(w, id).0;
             let p = w.session(id).unwrap().player().unwrap();
             n.members[i].exp = f64::from(p.exp) - start[i];
-            n.members[i].gold = n.members[i].banked + purse(w, id);
+            n.members[i].gold = n.members[i].banked + purse(w, id) + n.members[i].loot;
             // a leader's client forgets its party when it drops, and doesn't invite it again: that
             // ends the night. Anybody else can be helped up, till it dies
             let down = p.hp <= 0;
@@ -710,6 +765,16 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                         collect(w, &ids, what, n);
                     }
                 }
+                for (who, item) in loot(w, &ids, here) {
+                    let i = all.iter().position(|a| a.id == who).unwrap();
+                    let gold = worth(w, &ids, item);
+                    n.members[i].loot += gold;
+                    n.members[i].haul.push(item);
+                    if log {
+                        let name = &w.items[&item].name;
+                        println!("{} {} takes {name}, {gold:.1} gold", clock(t), all[i].name);
+                    }
+                }
                 for a in &mut all {
                     a.round = Round::default();
                 }
@@ -807,7 +872,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 if laden
                     && !busy
                     && let Some((room, far)) = &bank
-                    && ids.iter().any(|&i| purse(w, i) > 0.0)
+                    && up
+                        .iter()
+                        .any(|&i| purse(w, all[i].id) > 0.0 || !n.members[i].haul.is_empty())
                 {
                     let rooms = 2 * far[step % len];
                     let pace = f64::from(n.walking) / step.max(1) as f64;
@@ -823,6 +890,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     for &i in &up {
                         let id = all[i].id;
                         n.members[i].banked += purse(w, id);
+                        for item in std::mem::take(&mut n.members[i].haul) {
+                            remove_item_from_inventory(w, id, item);
+                        }
                         let c = w.session_mut(id).unwrap().character.as_mut().unwrap();
                         c.coins = Default::default();
                         (c.map, c.room) = (room.map, room.room);

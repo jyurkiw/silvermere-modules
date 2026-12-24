@@ -15,7 +15,8 @@ A character walks a real loop in the real engine for hours of game time, with no
 - **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
 - **For each class and level:** the loop that earns it most in a night, and the average of its best five, so one lucky loop doesn't decide it.
 - **Same characters as before:** every class, every even level, shop gear, the same races.
-- **Gold too,** what the loop drops, since that's what holds a low level back.
+- **Gold too,** the coins a loop drops, since that's what holds a low level back. Of the rest only a short list of common things worth carrying is picked up and sold (`sells` in `defaults.toml`).
+- **No bosses.** On a busy realm they're always dead or camped, and the good chests are on somebody's timer. So a monster there's only one of is never there (`bosses` in `defaults.toml`).
 
 ## Money
 

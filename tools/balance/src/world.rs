@@ -79,14 +79,19 @@ fn copy_pack(from: &Path, to: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
+/// When every world begins, in Unix seconds.
+const START: i64 = 1_700_000_000;
+
 /// The stock world and `packs`, with all they depend on. `dir` is a folder of its own for them,
-/// and `seed` what its lairs are filled by.
+/// and `seed` what its lairs are filled by. Without `bosses`, every monster there's only one of,
+/// and a wait for, has just been killed by somebody else, and isn't back before anybody's night ends.
 pub fn load(
     repo: &Path,
     stock: &WorldSnapshot,
     packs: &[String],
     dir: &Path,
     seed: u64,
+    bosses: bool,
 ) -> anyhow::Result<Loaded> {
     let mut times = Vec::new();
     let mut clock = Instant::now();
@@ -143,16 +148,16 @@ pub fn load(
     if let Some(sw) = &scripted {
         script_world::apply(sw, &mut snapshot)?;
     }
+    if !bosses {
+        for m in &mut snapshot.monsters {
+            if m.maxalive == 1 && m.regenhrs > 0 {
+                (m.killed_at, m.regenhrs) = (START, u8::MAX);
+            }
+        }
+    }
     snapshot.rooms.push(ring_room());
     lap("lay them over the world", &mut times);
-    let mut world = World::load_seeded(
-        GameConfig::default(),
-        64,
-        snapshot,
-        1_700_000_000,
-        seed,
-        true,
-    )?;
+    let mut world = World::load_seeded(GameConfig::default(), 64, snapshot, START, seed, true)?;
     lap("build the world, its lairs filled", &mut times);
     let (mut kinds, mut rooms) = (Vec::new(), Vec::new());
     if let Some(sw) = &scripted {
