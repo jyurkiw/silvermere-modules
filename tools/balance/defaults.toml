@@ -23,6 +23,8 @@ hang_up_below = 0        # hit points: it hangs up, and is out until morning. 0 
 shield = true            # fighters carry one, with a one-handed weapon
 bank_at = 65             # percent of what they can carry: when everybody has this, they go to
                          # the bank. Over 66 they'd walk slowly
+skip = ["gigantic black ooze", "huge gruesome creation"]  # never fought: it walks on, as
+                         # MudPlay does
 spare_weight = 200       # room left for rope and coins, so nobody is slowed by accident
 
 # What a class fights as.

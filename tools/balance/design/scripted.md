@@ -58,6 +58,8 @@ Alone, everybody waits for their own mana.
 
 **The leader waits for whoever is held or knocked flat,** as a follower's client asks it to: the game puts a follower who can't move off the party's list. If it happens as the leader sets off, it goes back a room and invites them again, for two minutes at the most.
 
+**Some monsters are skipped.** The gigantic black ooze takes 40 off every blow and heals faster than a party hurts it, so a script that attacks it stands there all night. Nobody attacks what's on the `skip` list, nor rests or casts beside it: they walk on. It's MudPlay's own list.
+
 **Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
 
 **Fighters carry a shield** and a one-handed weapon where they can (`shield` in [defaults.toml](../defaults.toml)), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.

@@ -38,6 +38,7 @@ pub struct Script {
     pub shield: bool,
     pub spare_weight: i32,
     pub bank_at: i16,
+    pub skip: Vec<String>,
 }
 
 #[derive(Deserialize, Debug, Clone)]

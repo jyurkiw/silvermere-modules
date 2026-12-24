@@ -222,8 +222,20 @@ fn to_bank(w: &World, l: &Loop) -> Option<(RoomKey, Vec<u32>)> {
     Some((bank, all?))
 }
 
-/// What there is to fight in a room. Good folk are left alone.
+/// What there is to fight in a room. Good folk are left alone, and what isn't worth fighting.
 fn foes(w: &World, room: RoomKey) -> Vec<String> {
+    let mut all = alive(w, room);
+    all.retain(|m| !skipped(m));
+    all
+}
+
+/// A monster its client walks away from (`skip` in defaults.toml).
+fn skipped(name: &str) -> bool {
+    let skip = &defaults().script.skip;
+    skip.iter().any(|s| name.ends_with(s.as_str()))
+}
+
+fn alive(w: &World, room: RoomKey) -> Vec<String> {
     w.room_state.get(&room).map_or(vec![], |r| {
         r.monsters
             .iter()
@@ -654,6 +666,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     a.round = Round::default();
                 }
             }
+            // no place to stay, with something in it that nobody fights
+            let leave = alive(w, here).iter().any(|m| skipped(m));
             let low = up.iter().any(|&i| {
                 let f = fit(w, all[i].id);
                 f.0 < rules(i).rest_below || (awaited(i) && f.1 < rules(i).rest_mana_below)
@@ -662,7 +676,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 let f = fit(w, all[i].id);
                 f.0 >= script.rested && (!awaited(i) || f.1 >= script.rested)
             });
-            if low && !resting {
+            if leave {
+                resting = false;
+            } else if low && !resting {
                 (resting, asked) = (true, 0);
                 if log {
                     println!("{} rests at {}%", clock(t), fit(w, lead).0);
@@ -700,7 +716,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 let others: Vec<Option<(SessionId, &str)>> = (0..all.len())
                     .map(|i| up.contains(&i).then_some((all[i].id, all[i].name)))
                     .collect();
-                for &i in &up {
+                for &i in up.iter().filter(|_| !leave) {
                     let a = &mut all[i];
                     let p = w.session(a.id).unwrap().player().unwrap();
                     if p.delay > 0 {
