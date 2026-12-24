@@ -70,6 +70,8 @@ mod kensei_jutsu;
 mod kensei_mongoose;
 #[path = "../classes/kensei/tests/world.rs"]
 mod kensei_world;
+#[path = "../zones/high_fells/tests/zone.rs"]
+mod high_fells_zone;
 #[path = "../zones/newhaven_arena/tests/arena.rs"]
 mod newhaven_arena;
 #[path = "../zones/old_trade_road/tests/road.rs"]
