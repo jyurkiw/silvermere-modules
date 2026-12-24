@@ -84,7 +84,7 @@ c.zone:area{
             [[A row of plum trees has been planted by hand, crooked. ALDRIC AND CORVANE, says a slate, in a child's writing, OUR ORCARD.]],
             [[The box here's been clipped into soldiers, a company of them, with spears. They were facing the house.]],
             }, details = { 'Snip.', 'A window goes dark in the upper floor.', 'There\'s a glove in the hedge, and it\'s waving.', 'Something walks alongside, on the other side of the yew.' } },
-        L = { like = 'g', spawn = c.lair(4702, 4704, 3, 5) },
+        L = { like = 'g', spawn = c.lair(4702, 4704, 2, 5) },
         n = { name = 'The Long Gallery', spawn = c.hunt(4800, 4803), texts = {
             [[Kings hang along the gallery in gold frames, one after another. A few of the frames are empty. There are oily footprints on the carpet in front of those.]],
             [[Doors of white and gold stand at every tenth step. There's an ear painted by each, very small, at the height of the keyhole. It isn't painted.]],
@@ -95,7 +95,7 @@ c.zone:area{
             [[Candles stand along the wall in silver arms. Every third one's an arm. It turns to give you more light.]],
             }, details = { 'You\'d swear that the last picture was a fat man.', 'A bell rings, a long way off, and four doors shut.', 'A voice in the next room says that all\'s well.', 'It smells of varnish.',
             'Velvet feet go by, on the other side of the panel.' } },
-        N = { like = 'n', spawn = c.lair(4800, 4804, 3, 5) },
+        N = { like = 'n', spawn = c.lair(4800, 4804, 2, 5) },
         r = { name = 'A Courtier\'s Apartment', spawn = c.HOUSEHOLD, texts = {
             [[A lady-in-waiting has been waiting here since before the war. She's done the whole of the bed-hangings in cross-stitch. The last part says HELP, in a very pretty border.]],
             [[An old general plays with tin soldiers on a tray. He's got to the pass. He puts out a finger, and doesn't move anything.]],
@@ -103,7 +103,7 @@ c.zone:area{
             [[Two maids of honour share a room and a secret, and they stop talking when you come in. One's got straw in her hair. It's fresh straw.]],
             [[The king's old tutor lives here. He's eighty-nine. "He was never stupid," he tells you, before you've said a word. "He was obliging."]],
             } },
-        R = { name = 'A Council Apartment', spawn = c.lair(4801, 4804, 3, 5), texts = {
+        R = { name = 'A Council Apartment', spawn = c.lair(4801, 4804, 2, 5), texts = {
             [[Everything in the room is black, and new, and the drawers have been left open a finger's breadth, with a hair across each. You've broken one just by looking.]],
             [[A mirror hangs here, with a small room behind it, and a chair, and a cushion on the chair with a dent in it. The dent's warm.]],
             [[A conjuror's trunks are stacked against the wall. One's got a voice in it, saying, over and over, very softly, that all's well.]],
@@ -115,14 +115,14 @@ c.zone:area{
             [[A chute comes down through the ceiling for coal, or for linen. There's a scrap of paper caught in it: "I heard them again. I can't write it down, he's"]],
             [[Speaking tubes come out of the wall in a bunch, like a pipe organ. The labels say CHAPEL, BEDCHAMBER, BATH. Somebody's gone along and corked them. He's missed one.]],
             }, details = { 'A panel slides shut.', 'There\'s wire in a coil on the floor, very thin.', 'The dust\'s been swept, up the middle, by a train of velvet.', 'You smell almonds.' } },
-        x = { like = 'w', spawn = c.lair(4801, 4803, 3) },
+        x = { like = 'w', spawn = c.lair(4801, 4803, 2) },
         y = { name = 'The Palace Kitchens', spawn = c.hunt(4801, 4801, 1), texts = {
             [[Forty copper pans hang here, from a thimble to a bath, and you can see your face in all of them. There's somebody else's in the last.]],
             [[A spit long enough for an ox has got a quail on it. A boy's turning it, very fast, to keep warm.]],
             [[The scullery's a foot deep in feathers and suds. A girl's washing one plate. When it's clean she hides it.]],
             [[Barrels are ranged down the wall, with a rose on each, and the bung of one still wet. There's river weed on the hoops.]],
             } },
-        k = { name = 'The Guards\' Lodging', spawn = c.lair(4800, 4804, 3, 5), texts = {
+        k = { name = 'The Guards\' Lodging', spawn = c.lair(4800, 4804, 2, 5), texts = {
             [[Beds in rows, with the blankets boxed. On each there's a blue coat, folded, and a black sash. The sash is on top.]],
             [[The duty board's on the wall. THE KING, it says, MUST NOT: and then a list. It runs down on to the floor.]],
             } },
@@ -141,30 +141,30 @@ c.zone:area{
         U = N('throne', 'The Throne of Highcrown', [[Seven white steps go up to a plain wooden chair. The first king made it himself, and it rocks. Everything else in the room's gold. A window behind it has been painted black, and somebody's scratched a hole in the paint, low down, just big enough
               for one eye.]], { spawn = c.home('king_aldric') }),
         V = N('council_chamber', 'The Council Chamber', [[Five tall black chairs stand at a round black table. There's a sixth, much lower, for the king. A fire's burning, and has got letters in it. Behind the end chair a panel's been left on the latch, and a stair goes down.]],
-              { spawn = c.lair(4800, 4804, 4, 5) }),
+              { spawn = c.lair(4800, 4804, 3, 5) }),
         P = N('heralds_office', 'The Herald\'s Office', [[Trumpets hang on the wall, each in a bag. There's a stand with a book on it, and a very long list of the right way to say people's names. It's been twenty years since he had a new one. He's sharpened the
               pencil.]], { who = 'tobias_venn', flags = SAFE }),
         J = N('picture_room', 'The Keeper of Pictures', [[Frames lean ten deep around the walls. In all of them there's a landscape with a grey smear across the middle. She's tried a corner of one with a wet sponge. There's a gate under it, and it's open.]],
               { who = 'agnes_lisle', flags = SAFE }),
         f = N('great_kitchen', 'The Great Kitchen', [[A kitchen as big as a barn, with a fire at each end that you could walk into. On the long table there's a tureen with a lion on the lid, and a chair next to it. A mouse in a cage has the first spoonful.]],
               { who = 'martha_dunn', flags = SAFE }),
-        A = N('west_lodge', 'The Orangery Lodge', [[A gardener's lodge, with the door off. Shears hang in a row on the wall. There's a hook for every pair, and there's no pair on any of them.]], { spawn = c.lair(4703, 4703, 3) }),
+        A = N('west_lodge', 'The Orangery Lodge', [[A gardener's lodge, with the door off. Shears hang in a row on the wall. There's a hook for every pair, and there's no pair on any of them.]], { spawn = c.lair(4703, 4703, 2) }),
         B = N('kings_potting_shed', 'The King\'s Potting Shed', [[He comes here on Sundays, by himself. There's a very old coat on a nail, and a bench of seedlings, each with its label. They're plums. He's been trying to get one to go straight.]], { flags = SAFE }),
-        C = N('music_room', 'The Music Room', [[Forty chairs, and a harp with a dust sheet on it, shaped like a woman weeping. A hand comes out from under the sheet, and plays one note.]], { spawn = c.lair(4802, 4803, 3) }),
+        C = N('music_room', 'The Music Room', [[Forty chairs, and a harp with a dust sheet on it, shaped like a woman weeping. A hand comes out from under the sheet, and plays one note.]], { spawn = c.lair(4802, 4803, 2) }),
         E = N('map_room', 'The Map Room', [[A big table with a cloth over it. Under the cloth the whole realm's been modelled in clay, with a black horse at the pass. Somebody's stuck a pin through it. Somebody else has been in, since, and taken it
-              out.]], { spawn = c.lair(4800, 4803, 3) }),
+              out.]], { spawn = c.lair(4800, 4803, 2) }),
         F = N('chapel_royal', 'The Chapel Royal', [[A little gold chapel with one stall. The king prays here for the people of the city. The prayer's been written out for him, and it's been corrected, in another hand.]], { flags = SAFE }),
-        H = N('cabinet', 'The Cabinet of Curiosities', [[Shelves of wonders in jars: an orange, an ear of wheat, a horseshoe, some road. A card on the last one says GRAVEL, FROM BEYOND. DO NOT TOUCH.]], { spawn = c.lair(4801, 4803, 3) }),
+        H = N('cabinet', 'The Cabinet of Curiosities', [[Shelves of wonders in jars: an orange, an ear of wheat, a horseshoe, some road. A card on the last one says GRAVEL, FROM BEYOND. DO NOT TOUCH.]], { spawn = c.lair(4801, 4803, 2) }),
         I = N('buttery', 'The Porter\'s Buttery', [[A hatch with a shelf. Rope, torches and hard biscuit are given out from here to the palace's own people. The man at the hatch is asleep. You leave the money in the dish, like everybody else.]], { shop = 'palace_buttery', flags = SAFE }),
         K = N('petition_stone', 'The Petition Stone', [[A block of blue stone stands in the court, with a slot in the top worn as smooth as a mouth. ANY OF MINE MAY ASK, it says. A rook's nest has been built in the slot, and it's lined with paper.]], { flags = SAFE }),
-        M = N('sundial_lawn', 'The King\'s Oak', [[An oak stands in the middle of the lawn, hollow, big enough for two small boys. Letters are cut inside, A and C, and a crown over the wrong one.]], { spawn = c.lair(4703, 4703, 3) }),
+        M = N('sundial_lawn', 'The King\'s Oak', [[An oak stands in the middle of the lawn, hollow, big enough for two small boys. Letters are cut inside, A and C, and a crown over the wrong one.]], { spawn = c.lair(4703, 4703, 2) }),
         W = N('riding_school', 'The Riding School', [[A floor of tan bark under a wooden roof. A black saddle hangs on the end wall, by itself, with crape round it. There's a sugar lump on the pommel. It's fresh.]]),
         Y = N('tack_room', 'The Back Stair', [[A narrow stair between the stables and the servants' side, with a smell of polish and mice. The third step's loose. Letters used to be left under it, for somebody.]]),
-        Z = N('poisoners_closet', 'The Still Room', [[Jam used to be made in here. The shelves have small grey bottles on them, now, in order of how long each takes.]], { spawn = c.lair(4801, 4804, 3, 5) }),
+        Z = N('poisoners_closet', 'The Still Room', [[Jam used to be made in here. The shelves have small grey bottles on them, now, in order of how long each takes.]], { spawn = c.lair(4801, 4804, 2, 5) }),
         b = N('butlers_pantry', 'The Butler\'s Pantry', [[Silver in green baize, and a sink, and a trapdoor for the wine. It has a draught coming up round it that has no smell of wine. It smells of wax.]]),
         d = N('linen_room', 'The Linen Room', [[Sheets, from floor to ceiling, and lavender. A girl has been asleep in the pillowcases since Tuesday. She's not going back out there, she says, till he's stopped.]], { spawn = c.HOUSEHOLD }),
-        e = N('bell_board', 'The Board of Bells', [[A hundred bells on springs, one to a room. The king's has been wrapped in flannel, and the flannel has been sewn on.]], { spawn = c.lair(4801, 4803, 3) }),
-        i = N('ice_house', 'The Larder', [[Salmon lie here on blocks of ice, silver, all in a row, with grass still in their mouths. River weed, and a bit of green string. That's a ferryman's knot.]], { spawn = c.lair(4801, 4801, 3) }),
+        e = N('bell_board', 'The Board of Bells', [[A hundred bells on springs, one to a room. The king's has been wrapped in flannel, and the flannel has been sewn on.]], { spawn = c.lair(4801, 4803, 2) }),
+        i = N('ice_house', 'The Larder', [[Salmon lie here on blocks of ice, silver, all in a row, with grass still in their mouths. River weed, and a bit of green string. That's a ferryman's knot.]], { spawn = c.lair(4801, 4801, 2) }),
     },
     links = c.links('palace'),
 }

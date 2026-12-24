@@ -7,7 +7,7 @@ local kind, person = make.kind, make.person
 kind{ id = 'cutpurse', index = 4100, tier = 26, name = 'market cutpurse', gender = 'she', names = { 'slight', 'smiling', 'quick' },
     desc = [[She has a basket with a cloth on it, like everybody else, and a third hand coming out from under the cloth. The other
         two are holding knives.]],
-    tune = { hp = 0.9, dmg = 1.05, ac = 1.04 },
+    tune = { hp = 0.9, dmg = 1.25, ac = 1.04 },
     blows = { { 'cuts', 'flicks a knife at', 80, 3 }, { 'stabs', 'lunges at', 20, 2 } },
     drops = { { 'cutpurse_gloves', 4 } },
     death = 'The cutpurse drops, and eleven purses drop with her.' }
@@ -30,7 +30,7 @@ kind{ id = 'granary_rats', index = 4103, tier = 26, name = 'knot of rats', gende
     desc = [[Twenty rats, or perhaps thirty, all grown together at the tail, and fat as butter. They move like a carpet being
         shaken. Nobody else in the city is fat.]],
     tune = { hp = 1.05, dmg = 0.95 }, poor = true,
-    blows = { { 'swarms over', 'swarms at', 100, 4 } },
+    blows = { { 'swarms over', 'swarms at', 100, 2 } },
     arrive = '%s comes pouring in from %s.', death = 'The knot comes undone, and the rats that are left go off in twenty directions.' }
 
 kind{ id = 'granary_bailiff', index = 4104, tier = 28, rank = 'elite', name = 'granary bailiff', names = { 'red-faced', 'well-fed', 'grim' },

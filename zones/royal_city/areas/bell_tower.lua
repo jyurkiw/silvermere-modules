@@ -23,7 +23,7 @@ c.zone:area{
         B = N('belfry', 'The Belfry', [[The bells hang in a frame of oak, six of them, green and huge. Their names are on them. The tenor is called Homecoming. She's the biggest, and she's swaying a very little, and the wind's in the other
               quarter.]]),
         C = N('gargoyle_ledge', 'The Leads', [[You're out on the roof of the temple, among the pinnacles. All along the gutter are blocks where the gargoyles sat. Most of them are bare. There's a good deal of the city below, and it's all looking
-              away.]], { spawn = c.lair(4503, 4503, 3) }),
+              away.]], { spawn = c.lair(4503, 4503, 2) }),
     },
     links = c.links('bell_tower'),
 }

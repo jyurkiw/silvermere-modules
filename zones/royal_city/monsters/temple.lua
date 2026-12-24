@@ -24,6 +24,7 @@ kind{ id = 'hollow_mourner', index = 4501, tier = 30, name = 'hollow mourner', g
 kind{ id = 'false_penitent', index = 4502, tier = 30, name = 'false penitent', names = { 'barefoot', 'hooded', 'groaning' },
     desc = [[He goes on his knees from shrine to shrine, whipping himself, and misses every time. The whip has lead in it. He gets his takings from people who stop to
         be sorry for him.]],
+    tune = { dmg = 1.15 },
     blows = { { 'whips', 'cracks a leaded whip at', 80, 3 }, { 'headbutts', 'jerks his head at', 20, 1, 0.8 } },
     drops = { { 'penitents_robe', 4 } },
     death = 'The penitent falls on his face, and for once he means it.' }
@@ -60,7 +61,7 @@ kind{ id = 'ossuary_crawler', index = 4511, tier = 32, name = 'ossuary crawler',
     desc = [[The bones on the shelves were sorted by kind. Something has gone along and helped itself: a great many hands, for feet, and a long back made of
         jaws.]],
     tune = { hp = 1.08 }, poor = true,
-    blows = { { 'snatches at', 'snatches at the air by', 100, 4 } },
+    blows = { { 'snatches at', 'snatches at the air by', 100 } },
     arrive = '%s comes rattling in from %s.', death = 'The crawler falls into its parts. Some of the hands go on a little way.' }
 
 kind{ id = 'pall_wraith', index = 4512, tier = 32, name = 'pall wraith', gender = 'it', names = { 'black', 'cold', 'billowing' }, undead = true,

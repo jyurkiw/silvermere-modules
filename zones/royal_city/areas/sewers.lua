@@ -83,7 +83,7 @@ c.zone:area{
             'A pink ribbon goes by on the water.',
             'The echo comes back with a bit added.',
             'Iron boots walk past, overhead or underneath.' } },
-        k = { like = 's', spawn = c.lair(4900, 4903, 3) },
+        k = { like = 's', spawn = c.lair(4900, 4903, 2) },
         d = { name = 'The Great Drain', light = DARK, spawn = c.hunt(4900, 4902, 3), texts = {
             [[This is as big as a church, and older than the city, with a river running down it, thick and slow. There's a path along each side for a man with a lantern. It's been
               worn by something with no feet.]],
@@ -100,16 +100,16 @@ c.zone:area{
         W = N('foot_of_the_well', 'Under the Well', [[Daylight comes down the shaft, the size of a coin. An old wash-house drain opens beside it, wide enough for a man if he breathed in.
               The grating's off, and it's dry, and clear all the way. Somebody has cut TANS on the brick, and an arrow, up.]]),
         B = N('broken_sluice', 'The Broken Sluice', [[An oak sluice gate has been jammed half open with a tree trunk. There's a bag of bones hung on it, to mark whose it is. The water
-              shoots through underneath.]], { light = DARK, spawn = c.lair(4900, 4903, 4, 5) }),
+              shoots through underneath.]], { light = DARK, spawn = c.lair(4900, 4903, 3, 5) }),
         C = N('great_bend', 'Where the Drain Bends', [[The drain's roof was forty feet up. It's four, now. White fat has filled it from side to side, with a hollow down the middle like
               the inside of a bed. A chandelier hangs in it, upside down. The walls are breathing, about as fast as you'd do asleep.]],
               { light = DARK, spawn = c.den('mother_suet') }),
         E = N('tunnellers_camp', 'The Tunnellers\' Camp', [[Picks, props and a barrow, and a wall covered with sums. They've worked out how far they've come. It's three miles.
-              Somebody's scratched underneath that he can still hear the fish market.]], { light = DARK, spawn = c.lair(4902, 4902, 4) }),
+              Somebody's scratched underneath that he can still hear the fish market.]], { light = DARK, spawn = c.lair(4902, 4902, 3) }),
         F = N('outfall', 'The Outfall', [[The Great Drain falls into the river here, through a round iron grille as high as a house. One bar has been sawn through, by a patient man. The
-              river's just beyond. So's the shadow that goes up and down in it.]], { light = DARK, spawn = c.lair(4901, 4901, 3) }),
+              river's just beyond. So's the shadow that goes up and down in it.]], { light = DARK, spawn = c.lair(4901, 4901, 2) }),
         G = N('pearl_cistern', 'The Old Cistern', [[Forty pillars stand up to their waists in clear black water. It's from before the city. There's a face on each, and the water's worn
-              them all to the same expression.]], { light = DARK, spawn = c.lair(4901, 4903, 3, 5) }),
+              them all to the same expression.]], { light = DARK, spawn = c.lair(4901, 4903, 2, 5) }),
         H = N('lost_property', 'The Nightmen\'s Shelf', [[All the city's lost things come to rest on this ledge: spoons, rings, a christening mug, forty-one single gloves. They've been
               set out by the nightmen, with a card. PLEASE TAKE ONLY YOUR OWN.]]),
         V = N('under_the_fountain', 'Under the Fountain', [[A rope hangs down the shaft from the Market, with a loop at the end. The basin's drain comes in here, dry as a bone. A few

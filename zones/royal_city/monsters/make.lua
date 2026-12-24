@@ -12,11 +12,11 @@ local M = {}
 -- Of a common one, by the level it's for: exp a kill, hp, ac, magic resistance, dr, accuracy, damage a round, and the
 -- most gold it carries (design/realm/numbers.md)
 M.TIERS = {
-    [26] = { exp = 2800, hp = 290, ac = 53, mr = 62, dr = 3, acc = 102, dmg = 54, gold = 14 },
-    [28] = { exp = 3500, hp = 325, ac = 56, mr = 64, dr = 4, acc = 106, dmg = 62, gold = 18 },
-    [30] = { exp = 4200, hp = 365, ac = 57, mr = 66, dr = 5, acc = 109, dmg = 70, gold = 22 },
-    [32] = { exp = 4800, hp = 410, ac = 59, mr = 69, dr = 5, acc = 113, dmg = 78, gold = 28 },
-    [34] = { exp = 5500, hp = 450, ac = 61, mr = 72, dr = 6, acc = 117, dmg = 86, gold = 35 },
+    [26] = { exp = 2400, hp = 290, ac = 53, mr = 62, dr = 3, acc = 102, dmg = 54, gold = 14 },
+    [28] = { exp = 2800, hp = 325, ac = 56, mr = 64, dr = 4, acc = 106, dmg = 62, gold = 18 },
+    [30] = { exp = 3500, hp = 365, ac = 57, mr = 66, dr = 5, acc = 109, dmg = 70, gold = 22 },
+    [32] = { exp = 4000, hp = 410, ac = 59, mr = 69, dr = 5, acc = 113, dmg = 78, gold = 28 },
+    [34] = { exp = 4600, hp = 450, ac = 61, mr = 72, dr = 6, acc = 117, dmg = 86, gold = 35 },
 }
 -- what an elite, a sub-zone's boss and the zone's are of it, and the hours until a boss is back
 local RANK = {

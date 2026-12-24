@@ -35,7 +35,7 @@ c.zone:area{
             [[A garden's been made here in gutters, the whole length of a street, and it's all lettuces. A boy with a crossbow is guarding it from pigeons. He's
               hoping for one.]],
             }, details = { 'A whistle goes from roof to roof.', 'The plank gives, and thinks about it.', 'You can see the gate from here, and a line of road past it.', 'Real rooks sit along the ridge. They\'re not in charge.' } },
-        g = { like = 'r', spawn = c.lair(4400, 4404, 3) },
+        g = { like = 'r', spawn = c.lair(4400, 4404, 2) },
         A = N('rookery_ladder', 'A Ladder Down', [[A ladder's been let through a hole in the tiles. Its rungs are wrapped in felt. Below, somebody is coughing, and somebody's telling them to do it more quietly.]]),
         B = N('rookery_washing', 'The Drying Loft', [[A flat roof with washing lines on it, and a trapdoor. All the washing's black. Cloaks hang in a row, and turn round to look when the wind blows.]]),
         K = N('rookery_foot', 'The Top of the Stair', [[The stair ends in a gap you'd have to step across, three floors up. They call it the Toll. There's a cap on the far side, with some pennies in.]]),

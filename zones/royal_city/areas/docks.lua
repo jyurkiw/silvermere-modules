@@ -74,7 +74,7 @@ c.zone:area{
             'Somebody is being sick over a wall, or something is.',
             'An oar has been propped under a door handle from outside.',
             'A bell buoy clanks, where there\'s no buoy.' } },
-        [';'] = { like = ',', spawn = c.lair(4300, 4303, 3) },
+        [';'] = { like = ',', spawn = c.lair(4300, 4303, 2) },
         q = { name = 'The King\'s Quay', spawn = c.hunt(4300, 4303), texts = {
             [[The quay's broad and black, and slopes a little, to help things roll. Iron rings as big as cartwheels lie along the edge of it. Weed has grown
               through them.]],
@@ -93,7 +93,7 @@ c.zone:area{
             'The chain at the water gate groans, a long way off.',
             'Mooring ropes lead down into the water, and there\'s nothing on them.',
             'A hand has been drawn on the stone in tar, shut.' } },
-        k = { like = 'q', spawn = c.lair(4300, 4303, 3) },
+        k = { like = 'q', spawn = c.lair(4300, 4303, 2) },
         p = { name = 'A Rotten Pier', spawn = c.hunt(4301, 4303), texts = {
             [[The pier goes out on black legs over the water. Every third plank has gone. The ones that are left have been wedged from
               underneath.]],
@@ -101,7 +101,7 @@ c.zone:area{
             [[Posts stand up out of the water where the pier used to go on. There's a coat on each, buttoned.]],
             [[The rail's been broken outwards. A row of boots stands beside the gap, side by side, with a sock in each.]],
             }, details = { 'The boards are wet, and it hasn\'t rained.', 'Something bumps along underneath, from leg to leg.', 'A rope ladder goes down. It\'s taut.' } },
-        b = { name = 'A Moored Barge', spawn = c.lair(4300, 4304, 3, 5), texts = {
+        b = { name = 'A Moored Barge', spawn = c.lair(4300, 4304, 2, 5), texts = {
             [[The barge rides low, though the hold's marked EMPTY. The hatch has a new lock. A deck lamp hangs under a bucket, so that it only lights a circle
               the size of a plate.]],
             [[Sacks and barrels are lashed down under black canvas. There's a chart on the hatch with the river running on past the wall, and soundings, dated last
@@ -109,7 +109,7 @@ c.zone:area{
             [[A supper of beef and oranges has been laid out on a cask. The knives are stuck in the deck, in a ring, as if they'd been playing at
               something.]],
             } },
-        i = { name = 'Crane Island', spawn = c.lair(4301, 4303, 3), texts = {
+        i = { name = 'Crane Island', spawn = c.lair(4301, 4303, 2), texts = {
             [[A little island of stone in the pool, with a crane on it. The crane driver's hut has been filled to the window with pebbles, one for each
               day.]],
             [[Reeds have grown up between the stones here, and something has made a bed in them. It's a long bed. It goes all round the crane.]],
@@ -122,7 +122,7 @@ c.zone:area{
             [[Someone has painted the sea on all four walls, up to the height of a man's chin. The furniture's on legs.]],
             [[A family of nine sits round a barrel, eating one eel. It's been cut in nine, with a ruler.]],
             } },
-        u = { name = 'A Smugglers\' Store', spawn = c.lair(4300, 4304, 3, 5), texts = {
+        u = { name = 'A Smugglers\' Store', spawn = c.lair(4300, 4304, 2, 5), texts = {
             [[Tea, lace and white candles are stacked to the rafters, each marked with a rose. A tally on the door says what's owed on them, and to
               whom.]],
             [[This was a chapel hall. The benches have been pushed back for a heap of hams. Someone has turned the picture of the saint to the wall, so that he shan't
@@ -136,7 +136,7 @@ c.zone:area{
         C = N('drowned_chapel', 'The Chapel of the Drowned', [[The roof is a ship's keel, upside down. Names are cut into the ribs, with dates. Past a certain year they've stopped putting the ship, and only put
               "swimming".]], { flags = SAFE }),
         D = N('net_loft', 'A Net Loft', [[Nets hang in grey curtains, and you have to push through them. They've been weighted along the bottom with little lead men.]],
-              { spawn = c.lair(4300, 4302, 3) }),
+              { spawn = c.lair(4300, 4302, 2) }),
         E = N('tattooist', 'The Tattooist\'s', [[Anchors, hearts and ships are pinned up along the wall. The new ones are all of a door, standing open. She does two or three a
               week.]], { spawn = c.HOUSEHOLD }),
         F = N('eel_shop', 'Eels, Hot and Cold', [[There's a tank along one side with a lid, and bricks on the lid. The bricks are moving a little. The cook says that they're very
@@ -154,16 +154,16 @@ c.zone:area{
         M = N('harbour_reeve', 'The Harbour Reeve\'s', [[A round window looks up the river. Tide tables hang under it, still made up by hand each month. A chalkboard says ARRIVALS, and under that, very small, somebody has written
               seven little ticks.]], { who = 'moll_carver', flags = SAFE }),
         R = N('chain_house', 'The Chain House', [[A capstan for forty men, with the river chain wound on it. The last yards of it go out through a slot in the wall. The links there are bright. They're worn on the
-              outside.]], { spawn = c.lair(4301, 4304, 4, 5) }),
+              outside.]], { spawn = c.lair(4301, 4304, 3, 5) }),
         W = N('water_gate', 'The Water Gate', [[The river goes out here, under an arch as high as a house, through a gate of iron bars. The ledge is a yard wide. The chain comes out of the water, and over the stone,
               and back in. It's moving, and the river isn't.]], { spawn = c.den('old_chain') }),
         N = N('quay_chandlery', 'Quayside Chandlery', [[Everything for a voyage, from fish hooks to sea chests. A dusty path has been worn in front of the counter, and there's a clean one behind
               it.]], { who = 'chandler_oakes', shop = 'chandlery', flags = SAFE }),
         O = N('boat_shed', 'A Boat Shed', [[A boat is being built in here, thirty feet long. The door's eight. The man who's building it says that he'll think about that when he comes to it.]], { spawn = c.HOUSEHOLD }),
-        P = N('oyster_cellar', 'The Oyster Cellar', [[Shells crunch underfoot, a yard deep. They're fresh. A silver fork has been dropped among them, with a fish on the handle.]], { spawn = c.lair(4300, 4304, 3, 5) }),
+        P = N('oyster_cellar', 'The Oyster Cellar', [[Shells crunch underfoot, a yard deep. They're fresh. A silver fork has been dropped among them, with a fish on the handle.]], { spawn = c.lair(4300, 4304, 2, 5) }),
         S = N('pilots_hall', 'The Pilots\' Hall', [[Portraits of pilots go up the stairs. On the table there's a model of the river from the hills to the sea, with every shoal in it, and a small cork ship. It's been pushed as far as the
               sea.]]),
-        T = N('sugar_house', 'The Old Sugar House', [[The vats are dry. The walls are still sweet, though, and people have licked them clean up to the height of a tall man on a chair.]], { spawn = c.lair(4300, 4304, 3, 5) }),
+        T = N('sugar_house', 'The Old Sugar House', [[The vats are dry. The walls are still sweet, though, and people have licked them clean up to the height of a tall man on a chair.]], { spawn = c.lair(4300, 4304, 2, 5) }),
         V = N('mission_hall', 'The Seamen\'s Mission', [[Soup's given out here on Sundays, to seamen. Everybody in the queue has learned to say "aye". A map of the stars covers the ceiling, and has been
               kept up.]], { spawn = c.HOUSEHOLD }),
     },

@@ -52,7 +52,7 @@ c.zone:area{
             'Far up, a bell hums. It hasn\'t been struck.',
             'A voice is saying a list of names, and getting them wrong.',
             'A shoe lies in the passage, with a buckle, and with a foot.' } },
-        C = { like = 'c', spawn = c.lair(4510, 4512, 3) },
+        C = { like = 'c', spawn = c.lair(4510, 4512, 2) },
         o = { name = 'The Ossuary', light = -150, spawn = c.hunt(4510, 4512), texts = {
             [[The walls are bones, laid like bricks, with the ends out. A band of skulls runs round at eye height. It's all been done with great care, and there are gaps in it.]],
             [[Thigh bones are stacked on the left, and arms on the right. A barrow stands between them, half loaded. Something's been unloading it.]],
@@ -60,24 +60,24 @@ c.zone:area{
             [[Hands were kept in this bay. The shelves are all bare. The dust has been marked by a very great number of fingers, all going the same way.]],
             [[A chandelier hangs here made from one of every bone there is. It turns a little. A candle's burning in the middle of it.]],
             }, details = { 'Something rattles, like dice in a cup.', 'A jaw lies on the ground, and it\'s shut on a bit of cloth.', 'One of the skulls is wet.' } },
-        O = { like = 'o', spawn = c.lair(4510, 4512, 3) },
+        O = { like = 'o', spawn = c.lair(4510, 4512, 2) },
         g = { name = 'The Vaults of the Great', light = -150, spawn = c.hunt(4511, 4512), texts = {
             [[Dukes lie here behind iron grilles. They've been let keep their slabs and not their names. A hand has come out through one of the grilles, to feel for the plate.]],
             [[Black hangings cover the walls, with silver crowns on them. There's no wind down here. One of the hangings breathes in.]],
             [[Stone knights lie in two rows, with their swords on their chests. There are five on one side and four on the other. There's a clean place on the fifth slab, the shape of a
               man.]],
             }, details = { 'It smells of lilies.', 'Stone grinds on stone, slowly.', 'A small stone dog is lying in the passage, facing the wrong way.' } },
-        G = { like = 'g', spawn = c.lair(4511, 4514, 3, 5) },
+        G = { like = 'g', spawn = c.lair(4511, 4514, 2, 5) },
         A = N('nameless_vault', 'The Vault Without Names', [[A round chamber, very high. All the chiselled dust of four thousand stones has been swept in here, and it lies in a white drift. It moves, as if someone was turning over in their sleep. The
               echo gives you back your voice, but with one word gone.]], { light = -150, spawn = c.den('the_unnamed') }),
         B = N('queens_grave', 'The Founder\'s Grave', [[A plain grave under a plain arch. Nobody dared to touch this one. HELD THE DOOR, it says. The flagstones before it have been worn hollow, and there's a fresh dandelion.]]),
         D = N('plague_pit', 'The Clerk\'s Alcove', [[A desk, down here in the dark, with a stool. The register's open on it. Four thousand and eleven burials, it says. In the margin someone has written: four thousand of these are turnips.
-              Who are the eleven?]], { spawn = c.lair(4510, 4512, 3) }),
-        E = N('bone_scales', 'The Weighing Place', [[Great wooden scales hang from the roof, where the dead were weighed against a feather for show. Somebody has put a coin in the one pan, and it's gone down with a bump, and stayed.]], { spawn = c.lair(4510, 4514, 3, 5) }),
+              Who are the eleven?]], { spawn = c.lair(4510, 4512, 2) }),
+        E = N('bone_scales', 'The Weighing Place', [[Great wooden scales hang from the roof, where the dead were weighed against a feather for show. Somebody has put a coin in the one pan, and it's gone down with a bump, and stayed.]], { spawn = c.lair(4510, 4514, 2, 5) }),
         F = N('drummers_row', 'Drummers\' Row', [[Very small graves, in a line. These were drummer boys, from some war that people have forgotten. Each has a pair of sticks. They're all crossed the same way, but for one, that's still
-              rocking.]], { spawn = c.lair(4510, 4511, 4) }),
+              rocking.]], { spawn = c.lair(4510, 4511, 3) }),
         H = N('charnel_stair', 'The Blocked Stair', [[A stair goes up here into a fall of earth and roots. Coffin boards have been wedged across to hold it. You can hear a spade up there, and somebody whistling to himself.]]),
-        J = N('embalmers', 'The Embalmers\' Room', [[Stone tables with a runnel round the edge. Jars stand along the wall, with neat labels, and one of the labels says LUNCH. It isn't a joke. It's a surname.]], { spawn = c.lair(4510, 4512, 3) }),
+        J = N('embalmers', 'The Embalmers\' Room', [[Stone tables with a runnel round the edge. Jars stand along the wall, with neat labels, and one of the labels says LUNCH. It isn't a joke. It's a surname.]], { spawn = c.lair(4510, 4512, 2) }),
         K = N('crypt_foot', 'The Foot of the Crypt Stair', [[The stair from the temple comes down between pillars as fat as barrels. Coffins have been left here in a queue, waiting to be told where to go. Somebody's chalked numbers on
               them.]]),
     },

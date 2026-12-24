@@ -63,7 +63,7 @@ c.zone:area{
             'A black veil goes round the corner ahead.',
             'It smells of incense, and of the thing incense is for.',
             'Fresh earth has been trodden along the way.' } },
-        t = { like = 's', spawn = c.lair(4500, 4503, 3) },
+        t = { like = 's', spawn = c.lair(4500, 4503, 2) },
         ['.'] = { name = 'The Cypress Walk', spawn = c.FOLK, flags = SAFE, texts = {
             [[Two lines of black cypress lead up to the temple's west front. It's the quietest road in the city. Even the watch take their helmets off, and use them to
               sit on.]],
@@ -121,7 +121,7 @@ c.zone:area{
             [[There are candles in this house made of real wax. Everyone in the room has a finger to their lips.]],
             [[An undertaker's parlour, with a very cheerful undertaker. It was a good year, that year, he says. He never saw so many go out so light.]],
             } },
-        u = { name = 'A Shut Shrine', spawn = c.lair(4500, 4504, 3, 5), texts = {
+        u = { name = 'A Shut Shrine', spawn = c.lair(4500, 4504, 2, 5), texts = {
             [[The altar's been used as a carving table. Spades stand in the umbrella rack, all clean, and there's a list on the wall with rows and numbers. Each has got "STONES" against it.]],
             [[It was the shrine of somebody who helped with lost things. Lost things are heaped up to his knees: rings, plates, teeth, a small silver trumpet.]],
             [[Somebody has built a nest in here out of prayer books and lead. A row of stone eggs is standing on the sill. One has a crack in it.]],
@@ -135,13 +135,13 @@ c.zone:area{
             [[An older graveyard was here before. Bits of it have been stacked against the wall: angels, urns, a stone lamb. The names are off all of them.]],
             [[Clay's been thrown up in heaps along the row. A lantern burns down in a hole. Somebody swears, in it, in a tired way, and a turnip flies out.]],
             }, details = { 'A dark lantern shuts.', 'The ground sounds hollow.', 'Something\'s sitting on a tomb, that wasn\'t carved for it.', 'The mist lies here to the height of your knee, and there\'s a shape walking in it.', 'A row of flowers has been laid out along the path, all with their heads off.' } },
-        V = { like = 'v', spawn = c.lair(4500, 4503, 3) },
+        V = { like = 'v', spawn = c.lair(4500, 4503, 2) },
         O = N('west_doors', 'The West Doors', [[Bronze doors, four times as high as anybody. They show the city, and the hills, and a road with people on it, all coming in. The gate on them has a handle. It's bright from being
               touched.]], { flags = SAFE }),
         P = N('high_altar', 'The High Altar', [[Seven steps go up to a slab of white stone. A lamp hangs over it. It's never been let out, though it's been let get low. Each step has a name on it, and the last is Patience.]], { flags = SAFE }),
         Q = N('sanctuary', 'The Sanctuary', [[A heavy iron ring hangs on the door here, and whoever has hold of it can't be taken. There's a man holding it. He's got a cushion, and a book, and somebody brings him his dinner.]], { flags = SAFE }),
         R = N('sacristy', 'The Sacristy', [[Cupboards for cups, and cupboards for crosses, and all of them have been left open to show that they're empty. The Almoner has given a receipt for each. The receipts are kept in a gold box.]]),
-        S = N('crypt_stair', 'The Crypt Stair', [[A stair goes down between two stone hounds. Cold comes up it in slow breaths. A rope's been put across, with a sign on it: THE DEAD ARE NOT RECEIVING.]], { spawn = c.lair(4500, 4503, 3) }),
+        S = N('crypt_stair', 'The Crypt Stair', [[A stair goes down between two stone hounds. Cold comes up it in slow breaths. A rope's been put across, with a sign on it: THE DEAD ARE NOT RECEIVING.]], { spawn = c.lair(4500, 4503, 2) }),
         N = N('stone_fountain', 'The Fountain of the Four Winds', [[Four bronze faces blow into a basin. There's been no water since the wells got low. Each wind is looking the way that it came from, and pigeons used to stand on the North.]], { flags = SAFE }),
         L = N('hospice', 'The Hospice', [[Twenty beds, white as teeth. It smells of vinegar. A nun's holding up a baby to the window to show it the sun, and telling it what that is.]], { who = 'mother_alys', shop = 'hospice', flags = SAFE }),
         M = N('bell_tower', 'The Foot of the Bell Tower', [[Six ropes come down through the ceiling, each with a woollen grip, red, white and blue. They've been tied up out of reach. A stair goes round and round the wall. The ringers' beer jug is still on the
@@ -150,15 +150,15 @@ c.zone:area{
         h = N('cloister_garth', 'The Garth', [[The grass in the middle of the cloister has a bee skep on it, and a mulberry tree as old as the stones. A plank hatch has been let into the turf, with a new padlock. It's been smeared with mud.]]),
         U = N('chapter_house', 'The Chapter House', [[An eight-sided room, with a seat for every monk. There's a sack of money in each seat, sitting up. A table in the middle has got a pair of scales on it, a snack, and a list of men who are all still
               drawing their pay.]], { spawn = c.den('almoner_crewe') }),
-        W = N('warming_room', 'The Warming Room', [[The only fire that the monks were let have. There's an ox roasting on it. A rota on the wall says whose turn it is to look thin.]], { spawn = c.lair(4502, 4504, 3, 5) }),
+        W = N('warming_room', 'The Warming Room', [[The only fire that the monks were let have. There's an ox roasting on it. A rota on the wall says whose turn it is to look thin.]], { spawn = c.lair(4502, 4504, 2, 5) }),
         Z = N('ringing_cell', 'The Last Cell', [[This cell's door has been nailed up from outside, and forced from inside. The walls are covered with one sentence, in charcoal, over and over: THEY WERE NOT ILL. I SAW THEM GO. THEY WERE SINGING.]]),
-        T = N('dukes_tomb', 'The Duke\'s Mausoleum', [[A small marble house for one, with a door like a bank's. The Duke's been put outside, on the step, with his face to the wall. There's a camp bed inside.]], { spawn = c.lair(4500, 4504, 3, 5) }),
-        Y = N('open_grave', 'An Open Grave', [[This one's been dug a good deal deeper than the rest, by somebody who didn't believe it. He was right. The bottom's fallen in, and there's a vaulted roof underneath, with a hole in it.]], { spawn = c.lair(4500, 4503, 3) }),
+        T = N('dukes_tomb', 'The Duke\'s Mausoleum', [[A small marble house for one, with a door like a bank's. The Duke's been put outside, on the step, with his face to the wall. There's a camp bed inside.]], { spawn = c.lair(4500, 4504, 2, 5) }),
+        Y = N('open_grave', 'An Open Grave', [[This one's been dug a good deal deeper than the rest, by somebody who didn't believe it. He was right. The bottom's fallen in, and there's a vaulted roof underneath, with a hole in it.]], { spawn = c.lair(4500, 4503, 2) }),
         A = N('candlewright', 'The Candlewright\'s', [[The biggest candle in the city stands here, the height of a man. It's to be lit when the gate opens. The candlewright dusts it. He won't sell you the end off it.]], { spawn = c.HOUSEHOLD }),
         C = N('sextons_hut', 'The Sexton\'s Hut', [[Spades, ropes and a lantern, all in their places, and a stove with a kettle. A box stands on the table with its lid off. It's a coffin, child's size, and holds a turnip with a face drawn on it.]], { who = 'sister_ebba', flags = SAFE }),
         D = N('relic_shop', 'Relics', [[Fingers of saints, by the dozen. Business was so good at one time that some of them had thirty. They're chicken, mostly. The chicken would fetch more now.]], { spawn = c.HOUSEHOLD }),
         E = N('monumental_mason', 'The Monumental Mason', [[Half-cut headstones stand about the yard. He's an honest man, he says. He put PLAGUE because he was paid for six letters.]], { spawn = c.HOUSEHOLD }),
-        F = N('blind_chapel', 'The Chapel of the Blind', [[It's got no windows, and everything in it is meant to be touched. The walls are carved with a long procession. Halfway along, somebody's been at it with a file.]], { spawn = c.lair(4500, 4504, 3, 5) }),
+        F = N('blind_chapel', 'The Chapel of the Blind', [[It's got no windows, and everything in it is meant to be touched. The walls are carved with a long procession. Halfway along, somebody's been at it with a file.]], { spawn = c.lair(4500, 4504, 2, 5) }),
         G = N('incense_shop', 'The Incense Shop', [[Blue smoke lies in here in shelves. The owner floats up out of it from the waist, and asks if you'd like it holy or just strong.]], { spawn = c.HOUSEHOLD }),
         H = N('almshouse', 'The Almshouse', [[Six old soldiers live here, on a pension that comes to one between them. They take it in turns. All of them were ill, the night that the army marched. They don't like to be asked about it.]], { spawn = c.HOUSEHOLD }),
         I = N('choir_school', 'The Choir School', [[Twenty boys are singing a psalm about green hills. The master stops them. He says, with more feeling. One of them puts up his hand, and asks what one is.]], { spawn = c.HOUSEHOLD }),

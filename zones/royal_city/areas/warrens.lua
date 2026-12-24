@@ -72,7 +72,7 @@ c.zone:area{
             'A penny lies in the middle of the alley. It\'s on a thread.',
             'Drops fall from somewhere, and they\'re red. Someone\'s dyeing a skirt.',
             'A shape on the corner bows, and isn\'t there.' } },
-        l = { like = 'a', spawn = c.lair(4400, 4403, 3) },
+        l = { like = 'a', spawn = c.lair(4400, 4403, 2) },
         o = { name = 'A Room in the Warrens', spawn = c.HOUSEHOLD, texts = {
             [[Eleven people live in one room, and they've got it down to an art. Six are asleep. When you come in two get up to make space, and two get into the
               bed.]],
@@ -85,7 +85,7 @@ c.zone:area{
             [[A schoolmistress has nineteen pupils, and one slate. It goes round. The one who has it is writing WHAT IS A HORSE.]],
             [[The corner of the room's curtained off, with a bucket under a drip. The drip's got a ticket. It's let to the people next door.]],
             } },
-        u = { name = 'A Crows\' Roost', spawn = c.lair(4400, 4404, 3, 5), texts = {
+        u = { name = 'A Crows\' Roost', spawn = c.lair(4400, 4404, 2, 5), texts = {
             [[A long table with twelve cloaks on twelve chairs, a goose on a dish, and a chandelier. It was the Bishop's chandelier. The rest of the alley's having
               nettles.]],
             [[Ropes, grapples and soft boots are laid out in order on a rug. A plan of the Heights hangs over them. The houses that have paid are marked with a
@@ -102,23 +102,23 @@ c.zone:area{
               pie.]],
             } },
         A = N('gin_house', 'The Drunk and Sleeping', [[A gin house, with straw. You pay a penny for the gin and a penny for the straw. Those who can't stand have been leaned up in rows, by height, with their hats
-              on.]], { spawn = c.lair(4400, 4403, 4) }),
+              on.]], { spawn = c.lair(4400, 4403, 3) }),
         B = N('rag_shop', 'The Rag Shop', [[It's rags to the ceiling, sorted by how many times they've been sorted. An old man lies at the bottom, somewhere, and calls out prices.]], { spawn = c.HOUSEHOLD }),
         C = N('tansys_room', 'Tansy Rook\'s Room', [[One room, whitewashed, with a window that looks down on a wash-house and the mouth of a drain. A lamp stands on the sill. Beside it are twenty-two wicks, in a row, trimmed down to
               nothing.]], { who = 'tansy_rook', flags = SAFE }),
         D = N('lamp_well', 'The Dry Well', [[A stone well with an iron lid. The lid's been shoved off. There are rungs going down, and a rag tied to the first. The air that comes up is warm, and you'd rather it
-              wasn't.]], { spawn = c.lair(4400, 4403, 3) }),
+              wasn't.]], { spawn = c.lair(4400, 4403, 2) }),
         E = N('halters_yard', 'Halter\'s Yard', [[A scaffold fills the yard, clean and well kept, with a new rope on it and thirteen steps. Chairs have been set out in front. They're good chairs, all different. Somebody has been
               watering the geraniums.]], { spawn = c.den('jack_halter') }),
         F = N('fight_cellar', 'The Fight Cellar', [[A pit with a sand floor and rails round it. Names are chalked on the wall with odds against them, and the names are all animals but for one. It's "The Baker's Boy", and he's
-              favourite.]], { spawn = c.lair(4400, 4404, 4, 5) }),
+              favourite.]], { spawn = c.lair(4400, 4404, 3, 5) }),
         G = N('doctor_fens', 'Doctor Fen\'s', [[A scrubbed table under a skylight. A chart of the Warrens hangs on the wall with a pin in it for each cough. The pins are all along the line of the wells.]], { who = 'herbalist_fen', flags = SAFE }),
         H = N('warrens_soup', 'The Soup Kitchen', [[A shed with two tables. One's for soup and one is for stitches, and there's a queue at each. They keep them apart since the mistake.]], { who = 'soup_sister', shop = 'soup_kitchen', flags = SAFE }),
         I = N('under_stair', 'Under the Stair', [[The stair goes up to nothing. Under it is a curtain, and behind the curtain are a lot of things that belong to other people, very neatly put away.]], { who = 'fence_nib', shop = 'fence', flags = SAFE }),
         J = N('rooks_kitchen', 'Mother Rook\'s Kitchen', [[A stove as big as a cart, with a line of small socks over it, forty at least. There are children under the table and in the cupboards. The kettle's been on the boil since before the gate was
               shut.]], { who = 'mother_rook', flags = SAFE }),
         K = N('rookery_stair', 'The Rookery Stair', [[An outside stair goes up the end of a house, and past the top of it, on props. Feathers lie on every tread. Somebody has sawn halfway through the ninth, and chalked a small cross on it, for
-              friends.]], { spawn = c.lair(4400, 4404, 3, 5) }),
+              friends.]], { spawn = c.lair(4400, 4404, 2, 5) }),
         L = N('pocket_school', 'The School of Pockets', [[A coat hangs from the ceiling, sewn all over with little bells. A line of children wait their turn at it. The silence is remarkable.]], { spawn = c.HOUSEHOLD }),
         M = N('wall_born_house', 'The Wall-Born', [[Everyone in the house is under twenty-two. They have a picture of a cow, and are arguing about how big it would be. One of them's got his hand flat, a foot off the
               floor.]], { spawn = c.HOUSEHOLD }),

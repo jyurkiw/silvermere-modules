@@ -69,7 +69,7 @@ c.zone:area{
             'You can hear armour walking, one street over. It stops when you stop.',
             'A window goes blue, and there\'s a bang, and someone says "Sorry."',
             'SILENCE, says a sign. It\'s been bitten.' } },
-        t = { like = 's', spawn = c.lair(4600, 4602, 3) },
+        t = { like = 's', spawn = c.lair(4600, 4602, 2) },
         q = { name = 'The Quadrangle', spawn = c.FOLK, flags = SAFE, texts = {
             [[A lawn, as flat as a table, with a gravel walk about it. Only doctors may step on the grass. A row of students stands along the edge with their toes just
               touching.]],
@@ -100,7 +100,7 @@ c.zone:area{
             [[A stuffed bear holds the shelf-marks for Natural History. He's had a page pinned over his eyes. NO SUCH ANIMAL, it says.]],
             }, details = { 'Somebody says "Sssh," right by your ear.', 'Paper rustles, and it isn\'t paper that you can see.', 'There\'s ink on the ceiling, in the shape of paws.',
             'A little pearl-handled knife has been left in a spine.', 'Brass feet are walking about on the floor above.' } },
-        L = { like = 'l', spawn = c.lair(4600, 4604, 3, 5) },
+        L = { like = 'l', spawn = c.lair(4600, 4604, 2, 5) },
         o = { name = 'A Student\'s Lodging', spawn = c.HOUSEHOLD, texts = {
             [[Seven students share the room and one pair of good trousers. There's a list on the door. Thursday's have been called off, with regret.]],
             [[Every inch of wall has been written on, and then the ceiling, and he's started on the landlady's cat.]],
@@ -109,7 +109,7 @@ c.zone:area{
             [[There are twelve hats on the table, and a rabbit. He's getting there, he says. Yesterday it was twelve rabbits.]],
             [[The widow who keeps the lodgings has been to so many lectures through the floor that she's a doctor. It's on a card in the window. She does teeth, too.]],
             } },
-        u = { name = 'A Sealed Lecture Room', spawn = c.lair(4600, 4604, 3, 5), texts = {
+        u = { name = 'A Sealed Lecture Room', spawn = c.lair(4600, 4604, 2, 5), texts = {
             [[Benches go up in rings to the roof. Something's been drawn on the blackboard and then rubbed out, and then the board's been scraped, and then somebody has taken an
               axe to it.]],
             [[The furniture's all on the ceiling. It's been there long enough for there to be a carpet. The candles burn downwards.]],
@@ -150,19 +150,19 @@ c.zone:area{
         Q = N('debating_hall', 'The Debating Hall', [[Two rows of benches face each other. THIS HOUSE BELIEVES THERE IS AN OUTSIDE, says the paper on the door. The voting's in chalk: Ayes 3,
               Noes 211. The three have been sent down.]]),
         R = N('ink_yard', 'The Ink Maker\'s Yard', [[Oak galls steep in tubs. The ink-maker's arms are black to the shoulder. He'd like it known that what goes on in the library isn't the
-              fault of the ink. It's how it's been brought up.]], { spawn = c.lair(4600, 4600, 4) }),
+              fault of the ink. It's how it's been brought up.]], { spawn = c.lair(4600, 4600, 3) }),
         S = N('almanac_office', 'The Almanac Office', [[The almanac's made here, every year, with the tides in it for forty harbours. It's all worked out by sums. A boy's adding up a column.
               "High water at Silvermere," he says, "if there is one."]], { spawn = c.HOUSEHOLD }),
         T = N('wig_maker', 'The Wig Maker\'s', [[Rows of wooden heads look at you, in judges' wigs, doctors', and one on its own that's just a fringe. It's a good street for wigs. It's the
               experiments.]], { spawn = c.HOUSEHOLD }),
         U = N('duelling_court', 'The Duelling Court', [[A chalk line, a bucket and two marks to stand on. They use logic here first. There's a good deal of blood round the bucket, for
-              logic.]], { spawn = c.lair(4601, 4602, 3) }),
+              logic.]], { spawn = c.lair(4601, 4602, 2) }),
         V = N('cat_house', 'The House of Cats', [[An old professor's house. She draws cats. She's very good. All her frames are empty, and there are nineteen saucers on the floor.]],
-              { spawn = c.lair(4600, 4600, 4) }),
+              { spawn = c.lair(4600, 4600, 3) }),
         W = N('boundary_stone', 'The Edge of the World', [[A short street that ends at the city wall. A line of brass has been let into the ground by some geographer, and a plate: HERE IT STOPS.
               You can hear birds on the other side.]]),
         Y = N('unfinished_college', 'The Unfinished College', [[The Marshal gave money for a college here, for soldiers' children. It's got as far as the windows. The founder's name has been
-              knocked off the stone, and nettles have come up through the hall.]], { spawn = c.lair(4600, 4602, 3) }),
+              knocked off the stone, and nettles have come up through the hall.]], { spawn = c.lair(4600, 4602, 2) }),
         Z = N('model_room', 'The Model Room', [[A model of the city takes up the whole floor, every house and chimney, made to scale. The gate's got a handle. The model maker put it on last
               night, and he's been too frightened to come out.]], { spawn = c.HOUSEHOLD }),
     },

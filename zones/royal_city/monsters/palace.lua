@@ -30,8 +30,8 @@ kind{ id = 'court_conjuror', index = 4803, tier = 34, name = 'court conjuror', n
     desc = [[He does tricks at dinner, and the king laughs. He's done one trick for the council every night for twenty-two years. It's the one with a voice in the next room, saying that all's
         well.]],
     tune = { hp = 0.88 },
-    spells = { { spell = make.bolt('conjurors_doves', 'flight of doves', 'dovs', 'Hot', 42, 90, '%s throws a handkerchief at you, and it\'s burning doves, for %d damage!',
-        '%s throws a handkerchief at %s, and it\'s burning doves, for %d damage!'), pct = 45 } },
+    spells = { { spell = make.bolt('conjurors_doves', 'flight of doves', 'dovs', 'Hot', 36, 76, '%s throws a handkerchief at you, and it\'s burning doves, for %d damage!',
+        '%s throws a handkerchief at %s, and it\'s burning doves, for %d damage!'), pct = 32 } },
     blows = { { 'raps a wand on', 'waves a wand at', 100 } },
     drops = { { 'conjurors_hose', 4 } },
     death = 'The conjuror says, "And now, my last," and falls. A dove looks out of his sleeve.' }

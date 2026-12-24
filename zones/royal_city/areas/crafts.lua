@@ -77,7 +77,7 @@ c.zone:area{
             'A sack has been dropped. It\'s been bitten through from inside.',
             'You can hear a saw. It stops.',
             'Broken pot crunches underfoot, with a bit of a face on it.' } },
-        [';'] = { like = ',', spawn = c.lair(4200, 4203, 3) },
+        [';'] = { like = ',', spawn = c.lair(4200, 4203, 2) },
         o = { name = 'A Craftsman\'s House', spawn = c.HOUSEHOLD, texts = {
             [[There's a workbench where the table should be, and a table where the bed should be, and somebody asleep in the wood basket.]],
             [[Clocks cover the walls, and they've all been stopped at different times. It's so as not to be told, says the clockmaker's wife.]],
@@ -87,7 +87,7 @@ c.zone:area{
             [[A master mason's room, with everything in it built of stone, down to the pillows. He's been taken. It'll all still be here.]],
             [[An old woman's carving a spoon, with a pile of spoons on either side of her. You ask who they're for. "Spoons," she says.]],
             } },
-        u = { name = 'A Press House', spawn = c.lair(4200, 4204, 3, 5), texts = {
+        u = { name = 'A Press House', spawn = c.lair(4200, 4204, 2, 5), texts = {
             [[Chains have been let into the wall at the height of a wrist, a pair every yard. There's a mug for each. A ledger on a stand says who's gone, and
               what for.]],
             [[It was a drawing office. Big plans have been pinned up on the wall: a stair, a vault, and a door with seven locks. The bottom corner's been cut
@@ -138,7 +138,7 @@ c.zone:area{
               month.]], { spawn = c.HOUSEHOLD }),
         E = N('lock_shop', 'Arkwright\'s Locks', [[There are four hundred locks on the shop door, and it's standing open. A card says: IF YOU CAN SHUT IT, YOU MAY KEEP IT.]], { spawn = c.HOUSEHOLD }),
         F = N('bell_foundry', 'The Bellfounder\'s', [[A bell stands mouth down in the pit, with a crack in it as wide as your hand. It was for the new gate. I CALL WHEN IT OPENS, it says round the
-              rim.]], { spawn = c.lair(4200, 4203, 3) }),
+              rim.]], { spawn = c.lair(4200, 4203, 2) }),
         G = N('crafts_cooper', 'A Cooper\'s Yard', [[Hoops hang all up the wall in rings, from a thimble to a brewer's vat. A cat's going through them, one after another, for practice.]], { spawn = c.HOUSEHOLD }),
         H = N('guildmistress', 'The Guildmistress\'s Room', [[A plain room, with a vice on the desk. Forty-one leather aprons hang along the wall, on forty-one nails. Each has a name burned into the bib.]],
               { who = 'hild_arkwright', flags = SAFE }),
@@ -156,10 +156,10 @@ c.zone:area{
         P = N('tannery', 'The Tannery', [[Pits of brown water, with things in them. The smell has kept the press-gang out for years, and the tanners have eleven lodgers. You can't see
               them.]], { spawn = c.HOUSEHOLD }),
         Q = N('crafts_potter', 'A Master Potter\'s', [[Shelves of clay tongues have been set out here to dry, each with a word cut in it: CARRY. LIFT. MIND THE STEP. A whole tray of them has been smashed with a
-              mallet.]], { spawn = c.lair(4201, 4201, 3) }),
+              mallet.]], { spawn = c.lair(4201, 4201, 2) }),
         R = N('tinsmith', 'The Tinsmith\'s', [[Pots, pans, a tin moon, and a tin hat for a baby. The tinsmith taps all day. Three taps and two means that somebody's coming.]], { spawn = c.HOUSEHOLD }),
         W = N('wall_hollow', 'A Hollow in the Wall', [[Slag has melted its way into the bottom of the wall, and left a cave as smooth as the inside of a bottle. It's hot. The floor is heaped with chewed
-              iron.]], { spawn = c.lair(4202, 4203, 4) }),
+              iron.]], { spawn = c.lair(4202, 4203, 3) }),
     },
     links = c.links('crafts'),
 }

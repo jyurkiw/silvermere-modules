@@ -7,14 +7,14 @@ local kind, person = make.kind, make.person
 kind{ id = 'ink_familiar', index = 4600, tier = 32, name = 'ink familiar', gender = 'it', names = { 'blotted', 'spidery', 'dripping' },
     desc = [[It was a cat, in the margin of a book of hours. The page was cut and the cat got away. It's still only got one side. When it turns to face you, it's a line.]],
     tune = { hp = 0.88, ac = 1.06 }, poor = true,
-    blows = { { 'scratches', 'scratches at', 100, 4 } },
+    blows = { { 'scratches', 'scratches at', 100 } },
     arrive = '%s runs in from %s, like something spilt.', death = 'The familiar\'s a blot, with a tail.' }
 
 kind{ id = 'failed_student', index = 4601, tier = 32, name = 'failed student', names = { 'unshaven', 'muttering', 'burning-eyed' },
     desc = [[He has sat his last examination eleven times. He knows one spell. It wasn't on the paper. He's going to show somebody that he knows it.]],
-    tune = { hp = 0.93 },
-    spells = { { spell = make.bolt('students_bolt', 'wrong answer', 'wrng', 'Lightning', 34, 76, '%s gives you the wrong answer, in lightning, for %d damage!',
-        '%s gives %s the wrong answer, in lightning, for %d damage!'), pct = 45 } },
+    tune = { hp = 0.93, dmg = 0.95 },
+    spells = { { spell = make.bolt('students_bolt', 'wrong answer', 'wrng', 'Lightning', 24, 54, '%s gives you the wrong answer, in lightning, for %d damage!',
+        '%s gives %s the wrong answer, in lightning, for %d damage!'), pct = 30 } },
     blows = { { 'beats', 'swings a dictionary at', 100 } },
     drops = { { 'inkstained_gloves', 4 }, { 'thesis_page', 40 } },
     death = 'The student says, "Is that the time?" and drops his pen.' }
@@ -36,7 +36,7 @@ kind{ id = 'bound_librarian', index = 4603, tier = 32, name = 'bound librarian',
 kind{ id = 'page_wight', index = 4604, tier = 32, rank = 'elite', name = 'page-wight', gender = 'it', names = { 'rustling', 'tattered', 'many-leaved' }, undead = true,
     desc = [[All the pages that the Provost cut out were put in one box. In the dark they've come together into a tall man made of leaves, and he has things to say, and can't get
         them in order.]],
-    blows = { { 'flays', 'whirls round', 100, 4 } },
+    blows = { { 'flays', 'whirls round', 100, 3 } },
     drops = { { 'cut_page', 60 }, { 'thesis_page', 60 } },
     death = 'The wight blows apart, and it\'s snowing words.' }
 

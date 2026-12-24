@@ -68,7 +68,7 @@ kind{ id = 'hand_clerk', index = 4952, tier = 34, rank = 'elite', name = 'clerk 
     drops = { { 'marshals_letters', 50 }, { 'chancellors_robe', 1 } },
     death = 'The clerk falls among her papers. The top one says NO ACTION.' }
 
-kind{ id = 'chancellor_thane', tier = 34, rank = 'lord', name = 'Chancellor Osric Thane',
+kind{ id = 'chancellor_thane', tier = 34, rank = 'lord', tune = { dmg = 0.85 }, name = 'Chancellor Osric Thane',
     desc = [[He's very tall, all in black plate, and has a quiet voice. A chain of gold hands lies over it, each holding the next by the wrist. He was going to say so, he
         says. There was never a good moment.]],
     blows = { { 'brings the Closing Hand down on', 'swings the Closing Hand at', 70, 3 }, { 'closes a gauntlet on', 'reaches a gauntlet for', 30, 2, 0.9 } },

@@ -55,16 +55,16 @@ c.zone:area{
             'A small silver hand has been scratched on the merlon, shut.',
             'The mortar\'s loose, and you can see daylight between your feet.',
             'A rope end has been cut here, on the inside.' } },
-        p = { like = 'n', spawn = c.lair(4010, 4012, 3) },
+        p = { like = 'n', spawn = c.lair(4010, 4012, 2) },
         A = N('wall_stairhead', 'The Head of the Stair', [[The stair comes up through the walk under a small slate roof. A duty roster is nailed to the post. It has the
               same nine names on it for every watch, and they've been signed for by one hand.]]),
         B = N('wall_ladder', 'A Ladder on the Wall', [[The walk stops at a gap, where a tower was going to be. Somebody has roped a ladder to the edge. It has been let
               down from up here, and could be pulled up again.]]),
         C = N('kite_tower', 'The Kite Tower', [[The roof has fallen in, and the kites have done what they liked with the rest. The nest goes round the whole of the
-              tower. It's made of sashes, washing, somebody's hair, and a great many letters.]], { spawn = c.lair(4011, 4011, 4) }),
+              tower. It's made of sashes, washing, somebody's hair, and a great many letters.]], { spawn = c.lair(4011, 4011, 3) }),
         D = N('silver_tower', 'The Paymaster\'s Tower', [[A warm round room with a carpet. There's a chest under the window, and a ledger on a chain. Each sentry has a line,
               and every month he has two payments: a small one from the king, and a large one from a drawing of a hand.]],
-              { spawn = c.lair(4010, 4012, 4) }),
+              { spawn = c.lair(4010, 4012, 3) }),
         G = N('over_the_gate', 'Over the Gate', [[You're standing on top of the gate. The slots for boiling oil have been filled with earth, and planted with onions. A
               crank as tall as you are has rusted solid. Beyond the wall is the road, and all that sky.]]),
     },

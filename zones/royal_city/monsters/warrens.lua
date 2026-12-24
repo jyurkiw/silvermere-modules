@@ -7,7 +7,7 @@ local kind, person = make.kind, make.person
 kind{ id = 'crow_boy', index = 4400, tier = 30, name = 'crow boy', names = { 'lanky', 'sharp', 'grinning' },
     desc = [[He's seventeen, in a cloak of black feathers, with a sling and a razor. He was born after the wall was shut. He thinks that the wall's a good
         thing, on the whole. It keeps the customers in.]],
-    tune = { hp = 0.92, ac = 1.04, dmg = 1.03 },
+    tune = { hp = 0.92, ac = 1.04, dmg = 1.18 },
     blows = { { 'slashes', 'flicks a razor at', 75, 3 }, { 'slings a stone into', 'slings a stone at', 25, 1, 0.9 } },
     drops = { { 'crow_cloak', 4 } },
     death = 'The crow boy falls in a heap of feathers, and looks about twelve.' }
@@ -22,6 +22,7 @@ kind{ id = 'knife_sister', index = 4401, tier = 30, name = 'knife-sister', gende
 kind{ id = 'bone_picker', index = 4402, tier = 30, name = 'bone-picker', gender = 'it', names = { 'stooped', 'sniffing', 'long-fingered' },
     desc = [[It goes through what's thrown out. It's been doing it for so long, on its hands, in the dark, that its nails have grown into scoops and it doesn't
         stand up any more.]],
+    tune = { dmg = 1.15 },
     blows = { { 'rakes', 'rakes at', 70, 3 }, { 'bites', 'snaps at', 30, 2 } }, undead = true,
     drops = { { 'marrow_gland', 40 } }, poor = true,
     death = 'The bone-picker curls up on its side. Something small has started on it at once.' }
@@ -37,6 +38,7 @@ kind{ id = 'gin_bruiser', index = 4403, tier = 30, name = 'gin bruiser', names =
 kind{ id = 'crow_lieutenant', index = 4404, tier = 30, rank = 'elite', name = 'crow lieutenant', names = { 'hook-nosed', 'white-haired', 'elegant' },
     desc = [[The feathers on this one's cloak are real raven, and oiled. He has a ledger, and a cane, and there's a yard of steel in the cane. He bows
         first.]],
+    tune = { dmg = 1.15 },
     blows = { { 'runs a sword-cane into', 'lunges with a sword-cane at', 70, 3 }, { 'raps a cane across', 'swings a cane at', 30, 2, 0.8 } },
     drops = { { 'crow_ledger', 40 }, { 'crow_cloak', 8 } },
     death = 'The lieutenant falls, and tries to do it gracefully.' }
