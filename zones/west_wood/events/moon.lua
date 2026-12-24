@@ -1,5 +1,4 @@
--- The wolf moon (design/events.md, 2): something the wolves are afraid of comes off the heath with its pack, by three bands one behind the
--- other, for the verderer's lodge. Killed on the way, it's over. If it gets there the lodge isn't safe until it's killed, or half an hour's up.
+-- The wolf moon (design/events.md, 2): something the wolves are afraid of comes off the heath with its pack, in three bands, a minute apart, for the verderer's lodge. Killed on the way, it's over. If it gets there the lodge isn't safe until it's killed, or half an hour's up.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -11,6 +10,7 @@ sm.require('packs.west_wood.areas.wolf')
 local MAP = zone.map
 local WOLF, HUNGER = wolves.MOON_WOLF, wolves.WHITE_HUNGER
 local SAFE = { 'verderers_lodge', 'lodge_yard' }
+local PACKS = { { WOLF, WOLF, WOLF }, { WOLF, WOLF, WOLF }, { HUNGER, WOLF, WOLF } }      -- a minute apart
 local PAYS = 60      -- gold for whoever was in it, when it's won
 
 local function room(id) return { map = MAP, room = zone:room(id) } end
@@ -30,7 +30,12 @@ events.define{
         hunting = {
             enter = function(ev)
                 ev:say({ map = MAP }, 'Something howls that isn\'t a wolf. Every bird in the wood goes up at once.', 'red')
-                ev:line('hunt', { { WOLF, WOLF, WOLF }, { WOLF, WOLF, WOLF }, { HUNGER, WOLF, WOLF } }, { {}, {}, { last = true } })
+                ev.data.sent = 0
+            end,
+            tick = function(ev)
+                if ev.data.sent >= #PACKS or ev.stage_ticks < 1 + 2 * ev.data.sent then return end
+                ev.data.sent = ev.data.sent + 1
+                ev:band('hunt', PACKS[ev.data.sent], { last = ev.data.sent == #PACKS })
             end,
         },
         lodge = {

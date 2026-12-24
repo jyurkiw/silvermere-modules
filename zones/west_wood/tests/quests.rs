@@ -424,3 +424,29 @@ fn the_other_quests_of_the_wood() {
     );
     lua::stop();
 }
+
+// The letter's another zone's: here it's a stand-in, found by its name.
+#[test]
+fn jennet_gets_her_letter() {
+    let mut z = Zones::load_with(
+        &["west_wood", "old_trade_road"],
+        &[
+            ("test.lua", "sm.on('do', function() CODE() end)"),
+            (
+                "letter.lua",
+                "sm.define.item{ id = 'letter', like = 1100, name = 'letter to Jennet Pask', desc = { 'A letter.' } } LETTER = sm.id.item('letter')",
+            ),
+        ],
+    );
+    let id = enter(&mut z, "Ann", "west_wood:mill_loft", 18);
+    assert!(ask(&mut z, id, "mill_loft", "jennet letter").contains("who'd bring it"));
+    crate::old_trade_road_raid::run(&mut z.w, "sm.players()[1]:give(LETTER)");
+    let before = z.exp(id);
+    assert!(ask(&mut z, id, "mill_loft", "jennet letter").contains("By apple time"));
+    assert_eq!(z.exp(id) - before, 15_000);
+    assert_eq!(z.has(id, "west_wood:pasks_ring"), 1);
+    assert!(marks(&mut z, "Ann", &["letter", "post"]));
+    assert!(ask(&mut z, id, "mill_loft", "jennet letter").contains("in her apron"));
+    assert_eq!(z.exp(id) - before, 15_000);
+    lua::stop();
+}

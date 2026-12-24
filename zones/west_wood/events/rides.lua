@@ -13,7 +13,7 @@ sm.require('packs.west_wood.areas.rides')
 local MAP, HUB = zone.map, zone:room('seven_rides')
 
 -- the eight ways out of the fingerpost (the King's Ride has two), round by the right from the north. East is the way home, and moves like the rest
-local ARMS = { 'north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'northwest', 'west' }
+local ARMS = { 'north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest' }
 local PLACE = {}
 for i, dir in ipairs(ARMS) do PLACE[dir] = i end
 
@@ -28,20 +28,71 @@ local HOW_FAR = {
     'The fingerpost\'s where it was. But the grass in the clearing lies over in a ring, all one way, by the breadth of three rides.',
 }
 
-local through = false
-for _, dir in ipairs(ARMS) do
-    sm.exit.on('before_pass', { map = MAP, room = HUB, dir = dir }, function(_, who)
-        local ev = events.running('rides_move')
-        if through or not ev or not who or who.class == nil then return end
-        local to = M.goes(dir, ev.data.turn)
-        dbg.log('west_wood', 'rides', 'info', '%s left by the %s, and went %s', who.name, dir, to)
-        through = true
-        local ok, why = pcall(who.walk, who, to)
-        through = false
-        if not ok then error(why, 0) end
-        return false
+-- A walk can't be turned aside before it's made. So whoever goes down a ride that has moved has a moment to look at it (till the next medium
+-- tick, three seconds at the most), and is walked back out of it and down the right one, with their party behind them. Somebody who has run on
+-- by then has got away with it. `came` is who's in one: { [name] = the way they went }.
+local came = {}
+
+-- the first room of each, where they're drawn round the fingerpost (areas/rides.lua)
+local ARM = { north = 'rides_9_7', northeast = 'rides_10_7', east = 'rides_10_8', southeast = 'rides_10_9', south = 'rides_9_9',
+    southwest = 'rides_8_9', west = 'rides_8_8', northwest = 'rides_8_7' }
+local AT = {}
+for dir, id in pairs(ARM) do AT[dir] = zone:room(id) end
+
+local put = {}      -- { [name] = the room this has just walked them into }: its hook runs when the tick is over
+for dir, room in pairs(AT) do
+    sm.room.on('after_enter', { map = MAP, rooms = { room }, who = 'player' }, function(ctx, p)
+        if put[p.name] == room then put[p.name] = nil return end
+        if not events.running('rides_move') then return end
+        if ctx.from and ctx.from.map == MAP and ctx.from.room == HUB and ctx.how == 'walk' then came[p.name] = dir end
     end)
 end
+
+local late = {}     -- leaders who've waited a tick for the rest
+
+local function way_back(room)
+    for dir, e in pairs(sm.room.exits(MAP, room)) do if e.map == MAP and e.room == HUB then return dir end end
+end
+
+local function turn(p, dir, by)
+    local to = M.goes(dir, by)
+    for _, g in ipairs(p:group()) do g:tell('The ride swings round under you like a plank on a log.', 'yellow') put[g.name] = AT[to] end
+    if p:walk(way_back(AT[dir])) and p:walk(to) then
+        dbg.log('west_wood', 'rides', 'info', '%s left by the %s, and went %s', p.name, dir, to)
+    end
+end
+
+sm.on('medium_tick', function()
+    put = {}
+    if not next(came) then return end
+    local went, ev = came, events.running('rides_move')
+    came = {}
+    if not ev then return end
+    local behind = {}
+    -- leaders first, for they take the rest along
+    local function each(leaders)
+        for _, p in ipairs(sm.players()) do
+            local dir = went[p.name]
+            if dir and (p:group()[1].name == p.name) == leaders and p.map == MAP and p.room == AT[dir] then
+                went[p.name] = nil
+                -- those who follow are a moment behind
+                for _, g in ipairs(leaders and p:group() or {}) do
+                    if g.map == MAP and g.room == HUB and not late[p.name] then behind[p.name] = true end
+                end
+                if behind[p.name] then
+                    came[p.name] = dir
+                    goto next
+                end
+                for _, g in ipairs(p:group()) do if g.room == p.room and leaders then went[g.name] = nil end end
+                turn(p, dir, ev.data.turn)
+            end
+            ::next::
+        end
+    end
+    each(true)
+    each(false)
+    late = behind
+end)
 
 sm.room.on('after_enter', { map = MAP, rooms = { HUB }, who = 'player' }, function(_, p)
     local ev = events.running('rides_move')

@@ -14,7 +14,7 @@ local rb = kit.rb
 
 -- Asked, the wood stands open for as long as it takes a party to go in; after that it's shut again.
 local ASKED_FOR = 12       -- seconds
-local open_until = 0
+local open_until = -1
 
 zone:open_road{
     name = 'Where the Forest Closes', to = 'gap',
