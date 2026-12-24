@@ -38,7 +38,7 @@ function Fight:call(id, n)
     return came
 end
 
---- Hurts somebody for a share of their hit points, and says so. Returns what it did.
+--- Hurts somebody for a share of their hit points, and says so; with no `element` nothing resists it. Returns what it did.
 function Fight:hurt(p, share, element, line)
     local dealt = p:damage{ amount = math.max(1, math.floor(p.maxhp * share)), element = element }
     p:tell(line:format(dealt), 'red')

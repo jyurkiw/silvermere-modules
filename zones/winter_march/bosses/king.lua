@@ -108,8 +108,8 @@ local fighting = fight.on{ boss = 'hollow_king', room = 'the_seat', round = func
     if f:every(CALL_EVERY, 2) then
         local p = f:one()
         f.name, f.waits = p.name, WAITS
-        p:tell(('"%s," says the Hollow King, reading it off nothing. He looks round, politely. "Is there anybody here for %s?" You can\'t open your mouth.'):format(p.name, p.name), 'magenta')
-        f:tell(('"%s," says the Hollow King, reading it off nothing. He looks round, politely. "Is there anybody here for %s?"'):format(p.name, p.name), 'magenta', p)
+        p:tell(('"%s," says the Hollow King, reading it off nothing. He looks round, politely. "Is there anybody here for %s?" You can\'t open your mouth.'):format(p.name, p.name), 'cyan')
+        f:tell(('"%s," says the Hollow King, reading it off nothing. He looks round, politely. "Is there anybody here for %s?"'):format(p.name, p.name), 'cyan', p)
     elseif f:every(CALL_EVERY, 6) then
         f.coat = true
         f:tell('The Hollow King undoes a button. The light goes blue. It might be as well to stand close together.', 'yellow')

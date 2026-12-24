@@ -154,6 +154,14 @@ mod warden_gear;
 mod warden_rest;
 #[path = "../classes/warden/tests/tame.rs"]
 mod warden_tame;
+#[path = "../zones/winter_march/tests/bosses.rs"]
+mod winter_march_bosses;
+#[path = "../zones/winter_march/tests/events.rs"]
+mod winter_march_events;
+#[path = "../zones/winter_march/tests/quests.rs"]
+mod winter_march_quests;
+#[path = "../zones/winter_march/tests/zone.rs"]
+mod winter_march_zone;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/accretion_blade.rs"]
 mod wwe_accretion_blade;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/athame.rs"]
@@ -170,5 +178,3 @@ mod wwe_shock_strike;
 mod wwe_world;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/wyrmtongue.rs"]
 mod wwe_wyrmtongue;
-#[path = "../zones/winter_march/tests/zone.rs"]
-mod winter_march_zone;

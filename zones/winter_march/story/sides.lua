@@ -339,6 +339,12 @@ kit.on{ words = { 'put', 'post', 'push', 'give' }, room = 'bread_hatch', item = 
     story:deed(p, 'thanks', 'posted')
 end }
 kit.on{ words = { 'knock', 'open', 'push' }, room = 'bread_hatch', run = function(p)
+    -- lost, or there was no room for it
+    if book.on(p, 'thanks') and story:did(p, 'thanks', 'posted') and not book.holds(p, 'hatch_reply') then
+        p:tell('You knock. The hatch drops, as if somebody had been stood there. What you left behind is on the shelf. It\'s been polished.', 'cyan')
+        p:give(sm.id.item('hatch_reply'))
+        return
+    end
     p:say_room(('%s knocks on the stone door.'):format(p.name))
     if realm.has(p, 'high_fells:road') then return p:tell('You knock. There\'s a pause. Somebody knocks back, from the other side, in the same time. You know that knock. You\'ve done it yourself, from over there.') end
     p:tell('You knock. There\'s a pause, and then somebody knocks back. That\'s all. It\'s only polite.')

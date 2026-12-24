@@ -83,7 +83,7 @@ end
 
 local function stumble(p, line)
     p:tell(line, 'red')
-    p:damage{ amount = math.max(1, p.maxhp // 10), element = 'normal' }
+    p:damage{ amount = math.max(1, p.maxhp // 10) }
 end
 
 for n, name in ipairs(NAMES) do

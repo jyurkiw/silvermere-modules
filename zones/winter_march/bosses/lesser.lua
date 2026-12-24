@@ -36,7 +36,7 @@ local paying = fight.on{ boss = 'paymaster', room = 'pay_table', round = functio
         local p = f:named(f.asked)
         f.asked = nil
         if not p then return end
-        f:hurt(p, 0.3, 'normal', 'You see that you\'ve got the pen in your hand. You\'ve signed. It\'s for everything. It does %d damage to you.')
+        f:hurt(p, 0.3, nil, 'You see that you\'ve got the pen in your hand. You\'ve signed. It\'s for everything. It does %d damage to you.')
         f.m:heal(f.m.maxhp // 25)
         f:tell(('"Much obliged," says the Paymaster, and blots %s.'):format(p.name), 'yellow', p)
         return
@@ -170,7 +170,7 @@ fight.on{ boss = 'adjutant', room = 'outer_office', round = function(f)
     if f.listed then
         local p = f:named(f.listed)
         f.left = f.left - 1
-        if p then f:hurt(p, 0.09, 'normal', 'Every man in the room who\'s ever stood in a line turns to look at you. It does %d damage to you.') end
+        if p then f:hurt(p, 0.09, nil, 'Every man in the room who\'s ever stood in a line turns to look at you. It does %d damage to you.') end
         if f.left <= 0 or not p then
             f.listed = nil
             f.m:set_bonus(nil)

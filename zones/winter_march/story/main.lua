@@ -305,7 +305,7 @@ local GONE = {
 local function strike(p, line)
     STEPS[p.id] = nil
     p:tell(line, 'red')
-    p:damage{ amount = math.max(1, p.maxhp // 6), element = 'normal' }
+    p:damage{ amount = math.max(1, p.maxhp // 6) }
 end
 local function step(word, wants)
     for _, w in ipairs(word) do
