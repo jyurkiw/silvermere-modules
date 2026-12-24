@@ -3,6 +3,7 @@
 mod arena;
 mod hero;
 mod power;
+mod report;
 mod world;
 
 use std::path::PathBuf;
@@ -341,6 +342,9 @@ fn main() -> anyhow::Result<()> {
             quick: a.quick,
             check: a.cmd == "check",
         });
+    }
+    if a.cmd == "report" {
+        return report::run(&a.db, &a.out);
     }
     if a.cmd == "bench" {
         return bench(&a);

@@ -320,7 +320,6 @@ pub struct Hero {
     pub name: String,
     pub character: Character,
     pub gear: Vec<String>,
-    pub fixed: Vec<ItemNo>,
     /// the spells it has on it when the fight starts
     pub buffs: Vec<Spell>,
     /// at one enemy, and at all of them, most damage first
@@ -465,9 +464,6 @@ impl Hero {
                 let v = f64::from(i.mindmg + i.maxdmg);
                 slots.entry(1).or_default().push((v, i.number));
             } else if i.item_type == ItemType::Armour && i.worn != WornLocation::Nowhere {
-                if i.worn == WornLocation::OffHand && b.gear == Gear::Best {
-                    // after the weapon: only if a hand is free
-                }
                 let v = f64::from(i.ac) + 3.0 * f64::from(i.dr);
                 let place = match i.worn {
                     WornLocation::OffHand if b.gear == Gear::Shield => 0,
@@ -540,7 +536,7 @@ impl Hero {
                     && class.magery != Magery::None
                     && s.level > 0
                     && !s.shortnm.trim().is_empty()
-                    && (class.magery == Magery::Kai || taught.contains(&(s.number.0 as i16)))
+                    && (class.magery == Magery::Kai || taught.contains(&s.number.0))
                     && can_use_spell(s, &class, level, band).is_ok()
             })
             .cloned()
@@ -624,7 +620,6 @@ impl Hero {
             name: class.name.clone(),
             character: c,
             gear,
-            fixed: on.to_vec(),
             buffs: vec![],
             bolts,
             areas,

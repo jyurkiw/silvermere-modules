@@ -89,7 +89,7 @@ fn on_all<J: Sync, R: Send>(
                         let r = f(&mut arena, j);
                         done.lock().unwrap()[i] = Some(r);
                         let every = (jobs.len() / 10).max(1);
-                        if (i + 1) % every == 0 {
+                        if (i + 1).is_multiple_of(every) {
                             eprintln!(
                                 "  {what}: {} of {} after {:.0}s",
                                 i + 1,

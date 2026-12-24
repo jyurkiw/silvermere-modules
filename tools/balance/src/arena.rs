@@ -52,10 +52,10 @@ pub fn read(db: &Path) -> anyhow::Result<WorldSnapshot> {
         "sqlite://{}?mode=ro",
         db.display().to_string().replace('\\', "/")
     );
-    Ok(rt.block_on(async {
+    rt.block_on(async {
         let db = Db::connect(&url).await?;
         bridge::load_snapshot(&db).await
-    })?)
+    })
 }
 
 /// How likely each of a pool is to be the one picked, as the game picks (`spawn::pick`): the
