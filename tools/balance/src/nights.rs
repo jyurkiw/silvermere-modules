@@ -11,7 +11,7 @@ use silvermere_engine::{SeededRng, World, WorldSnapshot};
 use silvermere_types::enums::{Ability, SpellTarget};
 use silvermere_types::records::Spell;
 
-use crate::hero::{Hero, hush};
+use crate::hero::{Hero, hinders, hush};
 use crate::party::{Party, Plan, outfit};
 use crate::walk::{self, Night};
 use crate::world::{Loaded, load};
@@ -154,6 +154,15 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
             let to = gifts(h, &c.heroes);
             println!("L{:<3}{}: {} keeps up {to}", c.level, c.party.name, h.name);
         }
+        for h in (c.heroes.iter()).filter(|h| h.build.play.opener.is_some()) {
+            println!(
+                "L{:<3}{}: {} casts {}",
+                c.level,
+                c.party.name,
+                h.name,
+                opens(h)
+            );
+        }
     }
     for c in &cases {
         let base = (cases.iter()).find(|b| b.level == c.level && b.party.name == first);
@@ -227,6 +236,15 @@ fn gifts(h: &Hero, party: &[Hero]) -> String {
     to.join(", ")
 }
 
+/// What a hero hinders a crowd with.
+fn opens(h: &Hero) -> String {
+    let s = h
+        .hinders
+        .iter()
+        .find(|s| Some(s.number) == h.build.play.opener);
+    s.map_or("no hindering".into(), |s| format!("{} at a crowd", s.name))
+}
+
 /// Whoever has lasting spells tries some nights each way, and stays with what pays the party most,
 /// as a player would.
 fn tune(
@@ -240,10 +258,24 @@ fn tune(
     let secs = (plan.hours * 3600.0) as u32;
     let most = cases.iter().map(|c| c.heroes.len()).max().unwrap_or(0);
     // one place in the party after another, in all the parties at once
-    for i in 0..most {
+    // what it keeps up on them, and then what it hinders a crowd with
+    for turn in 0..most * 2 {
+        let i = turn / 2;
         let ways: Vec<Vec<Hero>> = on_all(o.threads, cases, |hand, c| {
             if i >= c.heroes.len() {
                 return Ok(vec![]);
+            }
+            if turn % 2 == 1 {
+                let h = &c.heroes[i];
+                let mut out = vec![h.clone()];
+                if c.heroes.len() > 1 {
+                    for s in hinders(h) {
+                        let mut one = h.clone();
+                        one.build.play.opener = Some(s);
+                        out.push(one);
+                    }
+                }
+                return Ok(out);
             }
             Ok(ways(&mut world(hand, 1)?.world, &c.heroes, i))
         })?;
@@ -272,13 +304,14 @@ fn tune(
             let own: Vec<_> = h.buffs.iter().map(|s| s.name.clone()).collect();
             let _ = writeln!(
                 said,
-                "L{} {}: {:.0} xp a night with {}'s {}; {}",
+                "L{} {}: {:.0} xp a night with {}'s {}; {}; {}",
                 cases[at].level,
                 cases[at].party.name,
                 sum / f64::from(TRIES),
                 h.name,
                 own.join(", "),
-                gifts(h, &party)
+                gifts(h, &party),
+                opens(h)
             );
             if sum > best[at] {
                 best[at] = sum;

@@ -22,6 +22,14 @@ pub struct Defaults {
     pub race: Races,
     pub stats: Stats,
     pub money: Money,
+    pub spells: Early,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct Early {
+    pub bless: Vec<String>,
+    pub hinder: Vec<String>,
 }
 
 #[derive(Deserialize, Debug, Clone)]

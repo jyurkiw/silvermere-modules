@@ -20,7 +20,7 @@ use silvermere_rules::regen::{class_stat, mana_regen};
 use silvermere_rules::spells::{LegalBand, can_use_spell};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{
-    Ability, ArmourType, ItemType, Magery, MessageLevel, SpellTarget, WornLocation,
+    Ability, ArmourType, ItemType, Magery, MessageLevel, SpellTarget, WeaponType, WornLocation,
 };
 use silvermere_types::flags::PlayerSettings;
 use silvermere_types::ids::{AccountId, ClassNo, ItemNo, RaceNo, RoomKey, SpellNo};
@@ -133,8 +133,8 @@ pub struct Build {
     pub order: Order,
     pub gear: Gear,
     pub play: Play,
-    /// the dearest thing it may buy, in gold: see [`shop`]
-    pub cap: i64,
+    /// the dearest thing it may buy of each [`Want`], in gold: see [`shop`]
+    pub caps: [i64; 4],
     /// weight kept free for what it carries besides
     pub spare: i32,
     /// wears this kind of armour, whatever its class's record says
@@ -209,7 +209,7 @@ pub fn build(c: &Class, race: RaceNo, level: u16) -> Build {
         order: usual_order(c),
         gear: Gear::Best,
         play: usual_play(c),
-        cap: 0,
+        caps: [0; 4],
         spare: 0,
         armour: None,
         found: vec![],
@@ -264,9 +264,49 @@ fn budget(world: &World, b: &Build, party: bool) -> i64 {
     (gold + (need(b.level) - need(known as u16)) / 1000.0 * m.per_1000_exp) as i64
 }
 
-/// Sets the dearest thing each may buy, one limit for them all, as high as their money goes: a
-/// character's own, or a party's one pot. Those whose best gear is cheap stop spending by
-/// themselves, and what they leave goes to whoever wears plate or reads scrolls.
+/// What gold goes on, in this order: spells that hurt and heal, armour for the body and legs, which
+/// stops the most, a weapon, and then all the rest.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Want {
+    Spells,
+    Body,
+    Weapon,
+    Rest,
+}
+
+const WANTS: [Want; 4] = [Want::Spells, Want::Body, Want::Weapon, Want::Rest];
+
+/// One of the lasting spells a caster buys as soon as it can (`[spells]` in defaults.toml).
+fn early(s: &Spell) -> bool {
+    let d = &defaults().spells;
+    d.bless.contains(&s.name) || d.hinder.contains(&s.name)
+}
+
+/// The spells a caster hinders a crowd with.
+pub fn hinders(h: &Hero) -> Vec<SpellNo> {
+    let all = h.hinders.iter().filter(|s| early(s));
+    all.map(|s| s.number).collect()
+}
+
+fn want(world: &World, i: &Item) -> Want {
+    match (i.item_type, i.worn) {
+        (ItemType::Weapon, _) => Want::Weapon,
+        (ItemType::Armour, WornLocation::Torso | WornLocation::Legs) => Want::Body,
+        (ItemType::Scroll, _) => {
+            let spell = ability(&i.abilities, Ability::LinkSpell).unwrap_or(0);
+            match world.spells.get(&SpellNo(spell)) {
+                Some(s) if s.duration == 0 || early(s) => Want::Spells,
+                _ => Want::Rest,
+            }
+        }
+        _ => Want::Rest,
+    }
+}
+
+/// Sets the dearest thing each may buy, as high as their money goes: a character's own, or a party's
+/// one pot. What they want most is paid for first, for everybody, and the next with what's left.
+/// Of each, there's one limit for them all: those whose best is cheap stop spending by themselves,
+/// and what they leave goes to whoever wears plate or reads scrolls.
 pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
     let many = party.len() > 1;
     let pot: i64 = party
@@ -276,30 +316,30 @@ pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
     let mut prices: Vec<i64> = prices(world, 50)
         .into_values()
         .filter(|&p| p <= pot)
+        .chain([0])
         .collect();
     prices.sort_unstable();
     prices.dedup();
-    let (mut lo, mut hi) = (0, prices.len());
-    while hi - lo > 1 {
-        let mid = (lo + hi) / 2;
-        let all: i64 = party
-            .iter()
-            .map(|b| {
-                let b = Build {
-                    cap: prices[mid],
-                    ..b.clone()
-                };
-                spent(world, &b)
-            })
-            .sum();
-        if all <= pot {
-            lo = mid;
-        } else {
-            hi = mid;
+    let mut caps = [0; WANTS.len()];
+    for k in 0..WANTS.len() {
+        let (mut lo, mut hi) = (0, prices.len());
+        while hi - lo > 1 {
+            let mid = (lo + hi) / 2;
+            caps[k] = prices[mid];
+            let mut all = 0;
+            for b in party.iter() {
+                all += spent(world, &Build { caps, ..b.clone() });
+            }
+            if all <= pot {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
         }
+        caps[k] = prices[lo];
     }
     for b in party {
-        b.cap = prices.get(lo).copied().unwrap_or(0);
+        b.caps = caps;
     }
 }
 
@@ -318,8 +358,8 @@ fn spent(world: &mut World, b: &Build) -> i64 {
 /// outgrown was paid for too.
 pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
     type Bought = BTreeMap<SpellNo, (String, u16, i64)>;
-    // class, race, charm, level and the dearest it can pay for
-    type Who = (u16, u16, u16, u16, i64);
+    // class, race, charm, level and the dearest it can pay for, of each kind of spell
+    type Who = (u16, u16, u16, u16, [i64; 2]);
     thread_local! {
         static KNOWN: RefCell<HashMap<Who, Bought>> = RefCell::default();
     }
@@ -328,17 +368,19 @@ pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
     }
     let price = prices(world, charm(world, b));
     // no dearer than the dearest there is
-    let cap = b.cap.min(price.values().copied().max().unwrap_or(0));
+    let dearest = price.values().copied().max().unwrap_or(0);
+    let caps = b.caps.map(|c| c.min(dearest));
     let mut bought = Bought::new();
     for level in 1..=b.level {
-        let key = (b.class.0, b.race.0, charm(world, b), level, cap);
+        let paid = [caps[Want::Spells as usize], caps[Want::Rest as usize]];
+        let key = (b.class.0, b.race.0, charm(world, b), level, paid);
         if let Some(known) = KNOWN.with_borrow(|k| k.get(&key).cloned()) {
             bought = known;
             continue;
         }
         let then = Build {
             level,
-            cap,
+            caps,
             ..b.clone()
         };
         let (h, keep) = Hero::unblessed(world, &then, &[]);
@@ -346,6 +388,7 @@ pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
             .chain(h.areas.iter().take(1))
             .chain(h.heals.iter().take(2))
             .chain(&keep)
+            .chain(h.hinders.iter().filter(|s| early(s)).take(1))
             .map(|s| s.number)
             .filter(|n| !bought.contains_key(n))
             .collect();
@@ -371,7 +414,8 @@ pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
 fn prices(world: &World, charm: u16) -> BTreeMap<ItemNo, i64> {
     let mut out = BTreeMap::new();
     for s in world.shops.values() {
-        for k in &s.stock {
+        // what never comes in only lies there when somebody has sold it
+        for k in (s.stock.iter()).filter(|k| k.maxqty > 0 && k.regennum > 0 && k.regenpct > 0) {
             if let Some(i) = world.items.get(&k.item) {
                 let copper = buy_price(i.cost as _, i.currency, s.markup, charm);
                 let p = copper.div_ceil(100) as i64;
@@ -403,8 +447,9 @@ fn goods(world: &World, b: &Build) -> Vec<Item> {
     };
     prices(world, charm(world, b))
         .into_iter()
-        .filter(|&(_, p)| p <= b.cap)
-        .filter_map(|(n, _)| world.items.get(&n))
+        .filter_map(|(n, p)| world.items.get(&n).map(|i| (i, p)))
+        .filter(|&(i, p)| p <= b.caps[want(world, i) as usize])
+        .map(|(i, _)| i)
         .filter(ok)
         .cloned()
         .collect()
@@ -641,7 +686,15 @@ impl Hero {
             }
             if i.item_type == ItemType::Weapon && i.speed > 0 {
                 let stab = i.abilities.iter().any(|a| a.0 == Ability::BackstabAv);
-                if b.gear == Gear::Bare || (b.gear == Gear::Stab && !stab) {
+                // who fights with a shield keeps a hand for it, bought or not
+                let both = matches!(
+                    i.wpntype,
+                    WeaponType::TwoHandBlunt | WeaponType::TwoHandSharp
+                );
+                if b.gear == Gear::Bare
+                    || (b.gear == Gear::Stab && !stab)
+                    || (b.gear == Gear::Shield && both)
+                {
                     continue;
                 }
                 let v = f64::from(i.mindmg + i.maxdmg);
@@ -717,7 +770,10 @@ impl Hero {
             .items
             .values()
             .filter(|i| i.item_type == ItemType::Scroll && i.limit == 0)
-            .filter(|i| price.get(&i.number).is_some_and(|&p| p <= b.cap))
+            .filter(|i| {
+                let cap = b.caps[want(world, i) as usize];
+                price.get(&i.number).is_some_and(|&p| p <= cap)
+            })
             .flat_map(|i| i.abilities.iter())
             .filter(|a| a.0 == Ability::LinkSpell)
             .map(|a| a.1)
@@ -995,6 +1051,7 @@ impl Hero {
                 });
             }
             if let Some(n) = play.opener
+                && (friends.len() < 2 || foes.len() >= r.crowd.max(1) as usize)
                 && round.opened < 3
                 && let Some(s) = self.hinders.iter().find(|s| s.number == n)
                 && s.mana <= me.mana

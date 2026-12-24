@@ -23,9 +23,12 @@ A character walks a real loop in the real engine for hours of game time, with no
 The first run let everybody buy any one thing up to a price for their level, which put full plate on a level 10 Warrior and gave casters their spells for nothing. Now each has **so much gold for gear and spells together**, at what the shops really ask: the item's cost, the shop's markup and the buyer's Charm, by the game's own sum.
 
 - **Alone,** a character has what it earned itself.
-- **A party has one pot,** and more a head. All its members shop under one price limit, raised until the pot is spent. Whoever is content with cheap leather stops there, and what they leave goes to the one in plate and those who need scrolls.
+- **A party has one pot,** and more a head.
+- **It's spent as a player spends it,** what matters most for everybody first: spells that hurt and heal, with one good blessing and one to hinder a crowd; then armour for the body and legs, which stops the most; then a weapon; then all the rest. Of each there's one price limit for the whole party, as high as what's left allows, so whoever is content with cheap leather leaves the money to the one in plate.
+- **Every spell on the way is paid for,** those outgrown too.
+- **Only what's really on sale:** no shop without a room, and nothing a shop never gets in again.
 
-What's known: nothing heavier than scale and chain at 6 or 7, and about 4,000 gold a head banked by a party of five at 11 to 13, its spells already bought. The rest of the scale is a guess, to be replaced by what the loops turn out to pay.
+How much there is comes from the loops themselves: the experience a level takes, times the coins a place pays for it. A party leaves Newhaven with little; the slums pay about 12 gold for 1,000 experience till they're empty at 6; most places after them pay 2 to 4, some nothing. The figures in `defaults.toml` are on the low side on purpose.
 
 ## The script
 

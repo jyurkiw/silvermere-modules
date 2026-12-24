@@ -427,7 +427,7 @@ fn main() -> anyhow::Result<()> {
             println!("class,level,exp,gold,spell,all");
             for n in w.classes.keys().copied().collect::<Vec<ClassNo>>() {
                 let mut b = usual(w, n, levels.iter().copied().max().unwrap_or(30));
-                b.cap = i64::MAX;
+                b.caps = [i64::MAX; 4];
                 let dear = w.classes[&n].exp + w.races[&b.race].exp;
                 let mut all = 0;
                 for (spell, level, gold) in hero::scrolls(w, &b) {

@@ -51,13 +51,21 @@ stealth_magic = "agi+hea+str+cast"
 magic = "str+hea+agi+cast"
 other = "str+hea+agi"
 
-# Gold a character has had to spend on gear and spells by a level, all told: on the low side, always.
-# Between two levels it grows evenly, and a party's is a head, in one pot. Known: scale and chain at 6
-# or 7, and about 4,000 a head banked at 12 by a party of five; somebody alone has a lot less.
-# After the last of them it's what the experience to get further brought in coins, by each class's own
-# table. Measured: 1.6 to 3 gold for 1,000 experience in most places, 7 in the orc barracks. What can
-# be sold isn't in it.
+# Gold a character has had to spend on gear and spells by a level, all told: on the low side, always,
+# and from coins alone. Between two levels it grows evenly, and a party's is a head, in one pot.
+# Measured: a party leaves Newhaven at 4 with little, and the slums pay about 12 gold for 1,000
+# experience until they're empty at 6. After the last of these it's what the experience to get
+# further brought in, by each class's own table: most places pay 2 to 4 for 1,000 (none in the sewers
+# or the Strange Mansion, 7 on the kobold king's loop and in the orc barracks).
+# It's spent in this order: spells that hurt and heal and the ones named below; armour for the body
+# and legs; a weapon; the rest.
 [money]
-alone = [[1, 15], [5, 70], [7, 150], [12, 2000]]
-party = [[1, 15], [5, 80], [7, 180], [12, 4000]]
+alone = [[1, 15], [4, 27], [6, 186]]
+party = [[1, 15], [4, 27], [6, 186]]
 per_1000_exp = 2.0
+
+# Lasting spells a caster wants as early as those that hurt and heal: one good blessing for the party,
+# and one to hinder the enemy, which it casts at a crowd.
+[spells]
+bless = ["chant", "song of valour"]
+hinder = ["flash", "stinking cloud"]

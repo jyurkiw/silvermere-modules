@@ -52,10 +52,18 @@ pub fn read(db: &Path) -> anyhow::Result<WorldSnapshot> {
         "sqlite://{}?mode=ro",
         db.display().to_string().replace('\\', "/")
     );
-    rt.block_on(async {
+    let mut s = rt.block_on(async {
         let db = Db::connect(&url).await?;
         bridge::load_snapshot(&db).await
-    })
+    })?;
+    // a shop with no room to it sells nothing to anybody, however cheap
+    let open: std::collections::BTreeSet<_> = s.rooms.iter().map(|r| r.shopnum).collect();
+    for shop in &mut s.shops {
+        if !open.contains(&shop.number) {
+            shop.stock.iter_mut().for_each(|k| k.maxqty = 0);
+        }
+    }
+    Ok(s)
 }
 
 /// How likely each of a pool is to be the one picked, as the game picks (`spawn::pick`): the
@@ -264,7 +272,7 @@ pub fn strip(mut s: WorldSnapshot, cfg: &GameConfig) -> WorldSnapshot {
 pub struct Arena {
     pub world: World,
     start: Live,
-    caps: BTreeMap<(silvermere_types::ids::ClassNo, u16, String), i64>,
+    caps: BTreeMap<(silvermere_types::ids::ClassNo, u16, String), [i64; 4]>,
 }
 
 /// Everything in a world that a fight changes, as it was before the first.
@@ -339,17 +347,17 @@ impl Arena {
         // its money, shared out once for each class, armour and level
         let class = &self.world.classes[&b.class];
         let key = (b.class, b.level, format!("{:?}", class.armour));
-        let cap = if let Some(&cap) = self.caps.get(&key) {
-            cap
+        let caps = if let Some(&caps) = self.caps.get(&key) {
+            caps
         } else {
             self.reset(seed);
             let mut alone = [crate::hero::usual(&self.world, b.class, b.level)];
             crate::hero::shop(&mut self.world, &mut alone, None);
-            self.caps.insert(key, alone[0].cap);
-            alone[0].cap
+            self.caps.insert(key, alone[0].caps);
+            alone[0].caps
         };
         self.reset(seed);
-        let b = crate::hero::Build { cap, ..b.clone() };
+        let b = crate::hero::Build { caps, ..b.clone() };
         Hero::new(&mut self.world, &b)
     }
 
