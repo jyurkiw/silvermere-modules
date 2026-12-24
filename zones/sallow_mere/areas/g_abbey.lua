@@ -61,8 +61,8 @@ zone:area{
     legend = {
         s = { id = 'abbey_steps', name = 'The Shut Door', spawn = kit.wild(3500, 3501, 1), desc = [[The door of Saint Orrin's is oak, twelve feet high, with a carving of the saint, holding out both arms. It's shut. There are marks on it, up to the height that a hand could
             reach, hundreds. In the bottom corner there's a wicket, on the latch.]] },
-        w = { id = 'water_stair', name = 'The Water Stair', spawn = kit.wild(3600, 3601, 1), desc = [[A narrow stair cut in the rock, for the abbey's fish. There's a ring to tie a punt to, and a basket on a rope, and in the basket is a card that says CARP, 6, AND NO CONVERSATION,
-            PLEASE, DURING LENT.]] },
+        w = { id = 'water_stair', name = 'The Water Stair', spawn = kit.wild(3600, 3601, 1), desc = [[A narrow stair cut in the rock, for the abbey's fish. There's a ring to tie a punt to, and a basket on a rope, and in the basket is a paper boat, and a card that says CARP, 6, AND NO CONVERSATION,
+            PLEASE.]] },
         d = { id = 'abbey_porch', name = 'Behind the Door', spawn = HOUSE, desc = [[Two bars as thick as your body lie across the great door in iron brackets. Behind you, and out there, somebody knocks. Two knocks, and not hard. The candles all lean towards it, and lean
             back.]] },
         O = { id = 'porters_cell', name = 'The Porter\'s Cell', flags = kit.SAFE, spawn = kit.person(people.OSWIN), desc = [[A bed, a brazier, a crucifix, and a string running out through the keyhole with a cork on. It's the one place on the Rock that smells of people. He's cut a line in the door-post for every

@@ -12,11 +12,11 @@ local M = {}
 -- Of a common one, by the level it's for: experience a kill, hit points, ac, magic resistance, dr, accuracy, damage a round, and the most
 -- gold it carries (design/realm/numbers.md)
 M.TIERS = {
-    [20] = { exp = 1500, hp = 215, ac = 45, mr = 55, dr = 3, acc = 92, dmg = 44, gold = 8 },
-    [22] = { exp = 2100, hp = 245, ac = 48, mr = 58, dr = 3, acc = 98, dmg = 49, gold = 10 },
+    [20] = { exp = 1250, hp = 215, ac = 45, mr = 55, dr = 3, acc = 92, dmg = 44, gold = 8 },
+    [22] = { exp = 2000, hp = 245, ac = 48, mr = 58, dr = 3, acc = 98, dmg = 49, gold = 10 },
     [24] = { exp = 2700, hp = 285, ac = 51, mr = 61, dr = 4, acc = 102, dmg = 56, gold = 14 },
     [26] = { exp = 3100, hp = 320, ac = 54, mr = 64, dr = 4, acc = 105, dmg = 62, gold = 18 },
-    [28] = { exp = 3700, hp = 355, ac = 57, mr = 67, dr = 5, acc = 109, dmg = 70, gold = 22 },
+    [28] = { exp = 3700, hp = 345, ac = 57, mr = 67, dr = 5, acc = 109, dmg = 63, gold = 22 },
 }
 -- what an elite, a sub-zone's boss and the zone's are of it, and the hours until a boss is back
 local RANK = {
@@ -27,11 +27,12 @@ local RANK = {
 
 local function round(n) return math.floor(n + 0.5) end
 
--- `blows`: { verb, how it misses, percent, blows a round, share of the damage, spell = n }, the third to fifth 100, 2 and 1 when left out
-local function attacks(blows, dmg, acc)
+-- `blows`: { verb, how it misses, percent, blows a round, share of the damage, spell = n }, the third to fifth 100, one (two for a
+-- ranked one) and 1 when left out. A common one's round is one blow: a warrior's armour takes the same off each, and shrugs off three small ones
+local function attacks(blows, dmg, acc, each)
     local out = {}
     for i, b in ipairs(blows) do
-        local n = b[4] or 2
+        local n = b[4] or each
         local mean = dmg / n * (b[5] or 1)
         out[i] = { name = 'blow' .. i, verb = b[1], miss_verb = b[2], pct = b[3] or 100, accuracy = acc,
             min = round(mean * 0.55), max = round(mean * 1.45), energy = 1000 // n, hitspell = b.spell }
@@ -55,7 +56,7 @@ function M.kind(t)
         montype = t.index and 'Group13' or 'Lair', genindex = t.index or 0,
         followpct = rank.hours and 0 or t.follow or 35, maxalive = rank.hours and 1 or nil,
         charmlvl = t.rank and 999 or 34, charmres = 85, undead = t.undead, regenhrs = rank.hours,
-        attacks = attacks(t.blows, of('dmg'), round(of('acc'))), spells = t.spells,
+        attacks = attacks(t.blows, of('dmg'), round(of('acc')), t.rank and 2 or 1), spells = t.spells,
         cash = t.poor and {} or { gold = round(of('gold')), silver = 20 }, items = drops,
         arrive = t.arrive or (t.names and '%s comes in from %s.' or 'From %s, %s comes in.'), death = t.death,
         names = t.names and { before = t.names, keep = true } or nil,

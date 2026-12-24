@@ -30,7 +30,7 @@ M.SHADE = kind{ id = 'choir_shade', name = 'choir shade', index = 3601, tier = 2
 M.SAINT = kind{ id = 'stone_saint', name = 'stone saint', index = 3602, tier = 26, tune = { exp = 1.12, hp = 1.05, dr = 2, mr = 0.85, dmg = 1.05 }, poor = true, follow = 10,
     desc = [[It stood in a niche for three hundred years with one hand up. On that night it saw the people on the causeway, and it got down to let them in. It was too slow. It
         doesn't know what else to be angry with.]],
-    blows = { { 'brings a stone hand down on', 'swings a stone hand at', 100, 1 } },
+    blows = { { 'brings a stone hand down on', 'swings a stone hand at' } },
     drops = { { gear.SAINTS_HAND, 3 }, { gear.SAINTS_FOOT, 3 } }, names = { 'noseless', 'crowned', 'weathered' },
     death = 'The stone saint goes back to being stone, in several places.' }
 
@@ -66,7 +66,7 @@ M.HAG = kind{ id = 'weed_hag', name = 'weed hag', index = 3701, tier = 28, gende
 M.BLIND_CRAB = kind{ id = 'blind_crab', name = 'blind crab', index = 3702, tier = 28, tune = { exp = 1.05, hp = 1.05, dr = 1.6, mr = 0.9 }, poor = true, follow = 20,
     desc = [[It's a crayfish, the size of a bull calf, and it's as white as a candle. It hasn't got eyes. It has feelers as long as whips, and has just put one of them, very
         lightly, on your face.]],
-    blows = { { 'shuts a claw on', 'clacks at', 100, 2 } },
+    blows = { { 'shuts a claw on', 'clacks at' } },
     drops = { { gear.BLIND_CLAW, 4 }, { things.CRAB_MEAT, 20 } }, names = { 'white', 'long-clawed', 'dripping' },
     death = 'The blind crab feels all round itself for whatever it was, and stops.' }
 

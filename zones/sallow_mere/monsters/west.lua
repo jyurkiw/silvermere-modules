@@ -23,14 +23,14 @@ M.EEL = kind{ id = 'ditch_eel', name = 'ditch eel', index = 3000, tier = 20, tun
 M.BULLOCK = kind{ id = 'bog_bullock', name = 'bog bullock', index = 3001, tier = 20, gender = 'he', tune = { exp = 1.05, hp = 1.2, ac = 0.9 }, poor = true,
     desc = [[A red bullock, wet to the shoulder, with moss in his coat and one horn grown round into his eye. Nobody has called him in for twenty-two winters.
         He has stopped expecting it.]],
-    blows = { { 'gores', 'charges at', 100, 1 } },
+    blows = { { 'gores', 'charges at' } },
     drops = { { things.BOG_HORN, 20 }, { gear.BULLOCK_HIDE, 4 } }, names = { 'red', 'shaggy', 'one-eyed' },
     death = 'The bog bullock goes down on his knees, and then the rest of him does.' }
 
 M.MUDLARK = kind{ id = 'mudlark', name = 'mudlark', index = 3002, tier = 20, gender = 'he', alignment = 'evil', tune = { exp = 1.05, gold = 1.6 },
     desc = [[He's grey to the hair with mud, and he goes along bent over, feeling with his feet. There's a sack on his back that clinks. He has found that things come out of
         the living a good deal easier than out of the ground.]],
-    blows = { { 'stabs', 'jabs at', 100, 3 } },
+    blows = { { 'stabs', 'jabs at' } },
     drops = { { things.WET_SPOONS, 15 }, { gear.MUDLARK_GLOVES, 4 }, { gear.FOUND_RING, 2 } }, names = { 'thin', 'whistling', 'barefoot' },
     death = 'The mudlark goes face down, and his sack rings like a dropped tray.' }
 
@@ -53,7 +53,7 @@ M.LANTERN = kind{ id = 'lantern_man', name = 'lantern-man', index = 3100, tier =
 M.BUMP = kind{ id = 'butterbump', name = 'butterbump', index = 3101, tier = 22, tune = { exp = 0.9, dmg = 1.05 }, poor = true, follow = 10,
     desc = [[A bird the height of a tall man, streaked brown and yellow, with its beak pointed at the sky, so that it should look like reeds. It does. Both its eyes are
         looking at you round the sides of its neck.]],
-    blows = { { 'spears', 'stabs at', 100, 1 } },
+    blows = { { 'spears', 'stabs at' } },
     drops = { { things.BUMP_QUILL, 22 }, { gear.BUMP_FEATHER, 4 } },
     death = 'The butterbump folds up like a dropped tent, and booms.' }
 
@@ -66,7 +66,7 @@ M.SPEARMAN = kind{ id = 'eft_spearman', name = 'eft spearman', index = 3102, tie
 
 M.NETTER = kind{ id = 'eft_netter', name = 'eft netter', index = 3103, tier = 22, gender = 'she', tune = { hp = 1.08, dmg = 0.95 },
     desc = [[An eft with a net over her arm, weighted with six stones. She swings it round her head a turn or two, for the look of the thing. The stones hum.]],
-    blows = { { 'swings six stones into', 'casts her net at', 100, 2 } },
+    blows = { { 'swings six stones into', 'casts her net at' } },
     drops = { { things.EFT_CREST, 16 }, { gear.EFT_NET, 4 } }, names = { 'broad', 'patient', 'striped' },
     death = 'The eft netter goes down in her own net.' }
 
@@ -95,7 +95,7 @@ M.WELS = kind{ id = 'mud_wels', name = 'mud wels', index = 3200, tier = 24, tune
 
 M.ELVERS = kind{ id = 'elver_knot', name = 'elver knot', index = 3201, tier = 24, tune = { exp = 0.85, hp = 0.8, ac = 1.1, dmg = 0.95 }, poor = true, follow = 20,
     desc = [[Ten thousand glass eels, each no longer than a needle, all going the same way. It's as high as your chest. You can see the far bank through it, bent.]],
-    blows = { { 'pours over', 'pours past', 100, 4 } },
+    blows = { { 'pours over', 'pours past' } },
     drops = { { gear.ELVER_RING, 3 } },
     death = 'The elver knot falls, all at once, with a noise like rain, and is only wet.' }
 

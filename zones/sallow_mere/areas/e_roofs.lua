@@ -95,8 +95,8 @@ local roofs = zone:area{
             strings, out of the wet, and turns: coats, swords, a stuffed bear. It's the only shop in the world that's shut if it's windy. There's a coil of rope for customers.]] },
         T = { id = 'town_hatch', name = 'The Town Hatch', spawn = ROOF, desc = [[A brick turret stands up out of the water, with an iron door, and TOWN HATCH on it, and BY ORDER. Inside's a hand-wheel, painted red, as wide as your arms. A plate says:
             TO LET HER DOWN, TURN. Below, under the paint, it says, MAY WANT TWO. There's grease on the spindle.]] },
-        N = { id = 'nick_roof', name = 'The Post by the Chandler\'s', spawn = ROOF, desc = [[An oak post's been lashed to the chandler's chimney, and goes down past the gutter, with nicks in it. There's a bucket on a string, and a tin cup, and a shelf with
-            nine left boots on it, all found, all labelled.]] },
+        N = { id = 'nick_roof', name = 'The Post by the Chandler\'s', spawn = ROOF, desc = [[An oak post's been lashed to the chandler's chimney, and goes down past the gutter, with nicks in it. There's a bucket on a string, and a tin cup. The gutter's
+            full of what floats: corks, feathers, a paper boat.]] },
         H = { id = 'abbey_stage', name = 'The Vicar\'s Balcony', spawn = ROOF, desc = [[It's a stone balcony, very handsome, and a punt's tied up to it. Out to the northeast is the rock, with Saint Orrin's on the top, black, with one light going round. He'll have sat here with
             his tea and envied it.]] },
         K = { id = 'east_stage', name = 'The Last Roof in Sallow', spawn = ROOF, desc = [[The town stops. This was the lock-keeper's, and his punt's still tied to his chimney. East, over the race, is a long bank with a big square house

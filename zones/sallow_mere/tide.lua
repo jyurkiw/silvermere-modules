@@ -130,6 +130,8 @@ end
 
 local NICKS = { 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth' }
 
+M.on_post = nil        -- called with a player who has read one (story/west.lua)
+
 --- Eight nicks go under one after another between a fall and the next rise.
 function M.post(p)
     local now, left = phase()
@@ -143,6 +145,7 @@ function M.post(p)
         local n = math.min(8, 8 * (M.LOW - left) // M.LOW + 1)
         p:tell(('It\'s wet up to the %s nick, and the water\'s creeping. Beside the eighth somebody has carved a man, swimming.'):format(NICKS[n]))
     end
+    if M.on_post then M.on_post(p) end
 end
 
 return M

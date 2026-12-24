@@ -132,6 +132,8 @@ mod realm_zones;
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]
 mod room_command_room;
+#[path = "../zones/sallow_mere/tests/zone.rs"]
+mod sallow_mere_zone;
 #[path = "../classes/sohei/tests/definitions.rs"]
 mod sohei_definitions;
 #[path = "../classes/sohei/tests/forms.rs"]

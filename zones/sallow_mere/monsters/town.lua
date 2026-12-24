@@ -23,14 +23,14 @@ M.TRADER = kind{ id = 'wet_trader', name = 'wet trader', index = 3300, tier = 24
 
 M.ARCHER = kind{ id = 'holm_archer', name = 'holm archer', index = 3301, tier = 24, gender = 'she', alignment = 'evil', tune = { hp = 0.85, dmg = 1.1, ac = 0.95 }, follow = 20,
     desc = [[She keeps the lookout, with a tarred bow and a pocketful of sunflower seeds. She spits out a husk, and holds up a thumb to see how far off you are. It isn't far.]],
-    blows = { { 'shoots', 'shoots at', 100, 2 } },
+    blows = { { 'shoots', 'shoots at' } },
     drops = { { gear.HOLM_CROSSBOW, 4 }, { gear.TRADER_SEABOOTS, 3 }, { things.DRY_TEA, 10 } }, names = { 'freckled', 'one-eared', 'bored' },
     death = 'The holm archer looks at her thumb again. It\'s a good deal closer.' }
 
 M.CRAB = kind{ id = 'holm_crab', name = 'holm crab', index = 3302, tier = 24, tune = { hp = 1.05, ac = 1.05, dr = 1.6, mr = 0.9, dmg = 0.95 }, poor = true, follow = 25,
     desc = [[A crab with a back the size of a cartwheel, and grass growing on it. That's why you took it for part of the island. It has mittens of brown fur on its claws,
         and somebody's hat.]],
-    blows = { { 'nips', 'clacks at', 60, 2 }, { 'gets a claw round', 'clacks at', 40, 2 } },
+    blows = { { 'nips', 'clacks at', 60, 1 }, { 'gets a claw round', 'clacks at', 40, 1 } },
     drops = { { things.CRAB_MEAT, 20 }, { gear.CRAB_PLATE, 2 }, { gear.CRAB_GAUNTLETS, 3 } }, names = { 'mossy', 'enormous', 'sideways' },
     death = 'The holm crab lets itself down, folds everything in, and is an island again.' }
 
@@ -60,7 +60,7 @@ M.THIEF = kind{ id = 'slate_thief', name = 'slate thief', index = 3400, tier = 2
 M.GULLS = kind{ id = 'mob_of_gulls', name = 'mob of gulls', index = 3401, tier = 24, tune = { exp = 0.9, hp = 0.8, ac = 1.1 }, poor = true,
     desc = [[Black-backed gulls, forty or so, each as big as a goose. They nest in the chimneys. They've had men off these roofs before now, by going for the eyes, and then it's
         only a matter of waiting.]],
-    blows = { { 'peck at', 'swoop at', 100, 4 } }, arrive = 'From %s, a %s comes in, screaming.',
+    blows = { { 'peck at', 'swoop at' } }, arrive = 'From %s, a %s comes in, screaming.',
     drops = { { gear.GULL_CLOAK, 3 } },
     death = 'The mob of gulls goes up like a burst pillow, and comes down as nine gulls and a lot of feathers.' }
 
@@ -82,7 +82,7 @@ M.FOREMAN = kind{ id = 'lead_foreman', name = 'lead-gang foreman', tier = 24, ra
 M.TOWNSMAN = kind{ id = 'drowned_townsman', name = 'drowned townsman', index = 3500, tier = 26, gender = 'he', undead = true,
     desc = [[He's in his shirt, with one boot on and the other in his hand. He goes from door to door, trying the latches. When he sees you his whole face opens, because he thinks that
         you've come with the cart.]],
-    blows = { { 'clings to', 'reaches for', 70, 2 }, { 'strikes, with his boot,', 'swings a boot at', 30, 2 } },
+    blows = { { 'clings to', 'reaches for', 70, 1 }, { 'strikes, with his boot,', 'swings a boot at', 30, 1 } },
     drops = { { things.SLATE, 7 }, { things.GRAVE_PENNY, 18 }, { gear.NIGHT_SLIPPERS, 3 } }, names = { 'barefoot', 'grey', 'weeping' },
     death = 'The drowned townsman sits down on a step, and puts on the other boot.' }
 
@@ -96,7 +96,7 @@ M.GOODWIFE = kind{ id = 'drowned_goodwife', name = 'drowned goodwife', index = 3
 M.CONGER = kind{ id = 'street_conger', name = 'street conger', index = 3502, tier = 26, tune = { exp = 1.02, hp = 1.05, dmg = 1.05 }, poor = true, follow = 20,
     desc = [[It's a conger, as grey as the cobbles, coming out of a cellar grating a yard at a time. When the water goes down it lies along the gutter and waits. The end
         that bites isn't always the one that you're looking at.]],
-    blows = { { 'bites', 'strikes at', 100, 1 } },
+    blows = { { 'bites', 'strikes at' } },
     drops = { { gear.CONGER_GREAVES, 3 }, { things.EEL_SKIN, 25 } }, names = { 'huge', 'pale-eyed', 'grey' },
     death = 'The street conger slides back down the grating, and gets stuck halfway.' }
 

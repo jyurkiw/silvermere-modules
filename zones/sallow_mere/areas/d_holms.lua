@@ -108,8 +108,8 @@ zone:area{
             details = { 'Clack, says something.', 'All the stones here have been turned over, lately.', 'There\'s a mitten.', 'A seal looks at you with its head on one side.',
                 'It\'s slippery, and then it\'s not, and then it moves.', 'Foam blows across it in lumps.' } },
         ['3'] = { like = 'c', name = 'Grassy Stones', spawn = kit.lair(3302, 3302, 2) },
-        W = { id = 'crab_point', name = 'Crab Point', spawn = kit.lair(3302, 3302, 3), desc = [[The island comes to an end in a heap of enormous boulders, all green on the top, all the same shape. A real one has a real tree on. You count them. You
-            count again. It would be as well to know which one's the real one.]] },
+        W = { id = 'crab_point', name = 'Crab Point', spawn = kit.lair(3302, 3302, 3), desc = [[The island comes to an end in a heap of enormous boulders, all green on the top, all the same shape. A real one has a real tree on. You
+            count them again. A paper boat has come ashore in between the last two, just where you'd have to reach.]] },
         L = { id = 'false_light_crab', name = 'A Light on the Crab Holm', spawn = kit.lair(3300, 3302, 2), desc = FALSE .. [[Below it is the prettiest little cove, with a beach of white sand, and a reef
             across the mouth like a jaw. Seven stern-boards have been nailed up along the bank, with names on: Patience, Two Friends, Home.]] },
         A = { id = 'agnes_rock', name = 'Agnes\'s Rock', flags = kit.SAFE, spawn = kit.person(people.AGNES), desc = [[A rock, with an upturned boat on it for a house. There's a stovepipe, a geranium, a rope to hold on by, and one lantern, and you could eat your dinner off

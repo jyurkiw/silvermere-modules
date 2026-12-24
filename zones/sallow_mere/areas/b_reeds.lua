@@ -30,7 +30,7 @@ zone:area{
         '|     |     |     |',
         's-s   t-s-t-s-s   s-s',
         '|  \\ /  |      \\ /  |\\',
-        's   s   l-2 l   t   J s-t-t-s-t-s-t-E',
+        's   s   l-2-l   t   J s-t-t-s-t-s-t-E',
         '|      /  |      \\   /      |   |',
         'r-1   2   l-l     r-1     r-r   r',
         '   \\ /       \\   /  |     |  \\ /',
