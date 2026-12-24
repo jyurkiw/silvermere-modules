@@ -21,7 +21,7 @@ kind{ id = 'egg_thief', index = 5401, tier = 37, name = 'giant egg-thief', names
 
 kind{ id = 'storm_crows', index = 5402, tier = 37, name = 'pack of storm crows', gender = 'it', names = { 'whirling', 'wet' },
     desc = [[Sixty or so, going round and round one another like leaves in a yard. Every so often a spark jumps from beak to beak. They like the ledge. They like it with nobody on it.]],
-    tune = { hp = 0.88, ac = 1.06, dmg = 0.78 }, poor = true,
+    tune = { hp = 0.88, ac = 1.06, dmg = 0.86 }, poor = true,
     spells = { { spell = make.bolt('crow_spark', 'spark', 'hfcr', 'Lightning', 28, 66, '%s passes you a %s, for %d damage!', '%s passes a %s to %s, for %s damage!'), pct = 40 } },
     blows = { { 'peck at', 'whirl round', 100, 4 } },
     arrive = '%s blows in from %s.', death = 'The crows go off in sixty directions, and it rains, but only here.' }

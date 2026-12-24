@@ -16,7 +16,7 @@ story:quest{
     waiting = '"Five of the glands," says Wenna, "and don\'t squeeze."',
     bring = { item('drake_gland', 5, 'fire glands') },
     done = 'Wenna drops them in a pot, one, two, three, four, five, and shuts the lid and sits on it. There\'s a thump. "There," she says. "That\'s everybody\'s eyebrows until Easter."',
-    pay = { exp = 250000, gold = 80 },
+    pay = { exp = 250000, gold = 55 },
     again = { exp = 20000, gold = 30, done = 'Wenna sits on the lid, with a book. "Same again whenever you like," she says. Thump.' },
 }
 story:giver{ clause = 'high_fells_wenna', quests = { 'salve' }, idle = '"Five at a time," says Wenna.' }
@@ -29,7 +29,7 @@ story:quest{
     waiting = '"Five buckles," says Colm.',
     bring = { item('giants_buckle', 5, 'giants\' buckles') },
     done = 'Colm nails them up in a row, and stands back. The cows look at them too. "It\'s a start," he says. "I lost forty-nine."',
-    pay = { exp = 300000, gold = 100 },
+    pay = { exp = 300000, gold = 70 },
     again = { exp = 25000, gold = 40, done = 'Bang, bang, bang, bang, bang. "I\'ll need a longer wall," says Colm.' },
 }
 story:giver{ clause = 'high_fells_colm', quests = { 'buckles' }, idle = '"Five a time," says Colm.' }
@@ -42,7 +42,7 @@ story:quest{
     waiting = '"It\'s up by the gap," says Odd, "at the top of the pasture. It goes tonk."',
     bring = { item('calf_bell', 1, 'Pancake\'s bell') },
     done = 'Odd ties it back on, with his tongue out. It takes him four goes, with those fingers. Tonk. "You won\'t TELL," he says. He\'s crying a good deal. You get out from under it. "I put the ribbon on myself."',
-    pay = { exp = 350000, gold = 60 },
+    pay = { exp = 350000, gold = 40 },
 }
 words.find{ room = 'scree_gap', what = { 'bell' }, item = 'calf_bell', may = on('calf'), line = 'You pick the bell out of the stones. Tonk.', no = 'It\'s a cow\'s. She might come back for it.' }
 story:giver{ clause = 'high_fells_odd_calf', quests = { 'calf' }, idle = '"What calf?" says Odd, and winks. It\'s like a barn door.' }
@@ -55,7 +55,7 @@ story:quest{
     waiting = '"Orm," says Old Bera, "and Meg, and the wives, and Drum. You needn\'t say anything. They won\'t."',
     places = { see('orm', 'orms_stone', 'Orm, the newest stone'), see('meg', 'singers_stone', 'Hollow Meg'), see('wives', 'the_wives', 'The three wives'), see('drum', 'the_liar', 'Uncle Drum, the liar') },
     done = { '"How was he?" says Old Bera. You say that he had his chin on his fist. "He always does that," she says. "It means that he\'s asleep."', 'The wren brings you a hazelnut. It\'s had to go some way for it.' },
-    pay = { exp = 350000, gold = 50 },
+    pay = { exp = 350000, gold = 35 },
 }
 story:giver{ clause = 'high_fells_bera_names', quests = { 'names' }, idle = '"They liked you," says Old Bera. A cloud goes by. "Not Drum."' }
 
@@ -67,7 +67,7 @@ story:quest{
     waiting = '"Six feathers, to a hole," says Fenn.',
     bring = { item('griffon_feather', 6, 'griffon feathers') },
     done = 'Fenn lays them out by size, and tells you whose sisters they\'d have been. Then she says thank you to them, one at a time, and threads a needle.',
-    pay = { exp = 400000, gold = 90 },
+    pay = { exp = 400000, gold = 60 },
     again = { exp = 30000, gold = 40, done = 'There\'s another hole. "That\'s Boswell," says Fenn. "He\'s sorry."' },
 }
 story:giver{ clause = 'high_fells_fenn', quests = { 'feathers' }, idle = '"Six to a hole," says Fenn.' }
@@ -81,7 +81,7 @@ story:quest{
     bring = { item('griffon_egg', 1, 'a griffon\'s egg') },
     done = { 'Fenn puts her ear to it, and holds up one finger. She puts it down in the straw in the middle of the heap, and the heap closes over it.',
         'It takes about a minute. There\'s a tap, and a crack, and something wet and furious puts its head out and bites the first thing that it sees. That\'s you. "Oh, you\'re LUCKY," says Fenn. "That\'s for life."' },
-    pay = { exp = 500000, gold = 80, items = items('keepers_ring') },
+    pay = { exp = 500000, gold = 55, items = items('keepers_ring') },
 }
 story:giver{ clause = 'high_fells_fenn_egg', quests = { 'egg' }, idle = '"She\'s eaten a boot," says Fenn. She\'s proud of it. "She asks after you."' }
 
@@ -94,7 +94,7 @@ story:quest{
     bring = { item('fell_steel', 1, 'a bar of fell steel') },
     done = { 'Jess Stote flicks it with a nail, and holds it by her ear, and she goes on holding it.', '"Did you see him?" she says. "He\'d a burn on his chin like a horseshoe." You think of all of those faces. You did. He\'d kept a place on his left. "Well, then," says Jess, and hits you with a tin tray, quite '
         .. 'gently. "Well, THEN."' },
-    pay = { exp = 600000, gold = 200 },
+    pay = { exp = 600000, gold = 135 },
 }
 story:giver{ clause = 'high_fells_jess', quests = { 'steel' }, idle = '"I\'ve waited this long," says Jess. "I might get my hair done."' }
 
@@ -106,7 +106,7 @@ story:quest{
     waiting = '"Eight\'s one end of the row," says Nib.',
     bring = { item('miners_lamp', 8, 'miners\' lamps') },
     done = 'Nib reads the bottoms. "Hob. Little Hob. Mrs Tolley! She wasn\'t even a miner, she liked the hat." He trims them, and fills them, and hangs them up, and doesn\'t light them. "That\'s for them to do," he says.',
-    pay = { exp = 600000, gold = 100 },
+    pay = { exp = 600000, gold = 70 },
     again = { exp = 60000, gold = 60, done = 'Nib hangs them along the row, and stands on the stool to get the last one straight. He knew all of them. He tells you something about each.' },
 }
 story:giver{ clause = 'high_fells_nib_lamps', quests = { 'lamps' }, idle = '"Eight at a time," says Nib, "or I lose count."' }
@@ -121,7 +121,7 @@ story:quest{
     bring = { item('piece_queen', 1, 'the grey giantess'), item('piece_smith', 1, 'the steel smith'), item('piece_cook', 1, 'the steel cook'), item('piece_king', 1, 'the grey giant') },
     done = { 'Nib sets them out, and takes away the radish. "You start," he says.', 'It goes on for an hour. You see it at about the same time that he sees that you\'ve seen it. You move your last piece up next to his, in the middle, and he claps.', '"You\'re the first one who ever," says Nib. "Here. You keep the odd one. '
         .. 'There\'s always an odd one."' },
-    pay = { exp = 700000, gold = 100, items = items('miners_chessman') },
+    pay = { exp = 700000, gold = 70, items = items('miners_chessman') },
 }
 words.find{ room = 'school_corner', what = { 'giantess', 'queen', 'piece' }, item = 'piece_queen', may = on('game'), line = 'You lift her off the floor. The arch stays up. She looks as if she\'d expected no less.', no = 'She\'s watching the arch. You leave her to it.' }
 words.find{ room = 'armoury_end', what = { 'dwarf', 'smith', 'piece' }, item = 'piece_smith', may = on('game'), line = 'You get two fingers in under the glass, where a giant couldn\'t, and hook him out.', no = 'He\'s the last one in there. It\'d be a shame, with nowhere to put him.' }
@@ -138,7 +138,7 @@ story:quest{
     waiting = '"A cask with a ribbon," says Odd, "and I\'ve given you the cheese, that\'s the smell. Up to my grandad, and SING. I\'d come, but I only know how it goes loud."',
     deeds = { { id = 'sung', text = 'The rent paid, and the song sung' } },
     done = { '"Did he say anything?" says Odd. You tell him about the hand. He\'s quiet for the longest that you\'ve known him to be.', '"He\'ll have got to the END of it," says Odd. "The think. That\'s what they do, when they get to the end. They put their hand flat." He picks up his knitting, and puts it down. "It was only a cheese."' },
-    pay = { exp = 700000, gold = 150 },
+    pay = { exp = 700000, gold = 100 },
 }
 words.find{ room = 'rent_cellar', what = { 'cask', 'barrel' }, item = 'old_cask', may = on('rent'), line = 'You fold back the blanket, and get the last cask up on your shoulder. It gives a glug, like somebody turning over.', no = 'THE HILL\'S, it says. It\'s not yours, and you aren\'t the hill\'s.' }
 words.on{ word = 'sing', room = 'orms_stone', what = { 'song', 'rent' }, bare = true, run = function(p)

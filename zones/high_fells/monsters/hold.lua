@@ -21,14 +21,14 @@ kind{ id = 'broken_sleeper', index = 5501, tier = 39, name = 'broken sleeper', g
 
 kind{ id = 'door_dog', index = 5502, tier = 39, name = 'door dog', gender = 'it', names = { 'granite', 'basalt', 'worn-nosed' },
     desc = [[Dwarves like a dog by the door and don't like the hair. This one was carved, and told. They meant it to stop giants, and nobody has told it that you aren't one.]],
-    tune = { hp = 0.95, ac = 1.05, dr = 1.4, dmg = 1.02 }, poor = true, follow = 60,
+    tune = { hp = 0.95, ac = 1.05, dr = 1.4, dmg = 1.15 }, poor = true, follow = 60,
     blows = { { 'bites', 'snaps at', 100, 3 } },
     drops = { { 'dog_collar_iron', 3 } },
     arrive = '%s comes in from %s, clicking.', death = 'The door dog lies down across the threshold, in two pieces, and is a good dog.' }
 
 kind{ id = 'hearth_ghast', index = 5503, tier = 39, name = 'hearth ghast', gender = 'it', names = { 'guttering', 'soot-winged' }, undead = true,
     desc = [[When three hundred fires are let go out in a week, something's left in the chimneys. It has a warm red middle and long black sleeves. It would like to be lit. You'd burn.]],
-    tune = { hp = 0.88, dmg = 0.74 }, poor = true,
+    tune = { hp = 0.88, dmg = 0.69 }, poor = true,
     spells = { { spell = make.bolt('ghasts_breath', 'back-draught', 'hfbd', 'Hot', 36, 82, '%s breathes a %s over you, for %d damage!', '%s breathes a %s over %s, for %s damage!'), pct = 45 } },
     blows = { { 'smothers', 'reaches its sleeves for', 100 } },
     drops = { { 'soot_robe', 3 }, { 'cold_ember', 25 } },

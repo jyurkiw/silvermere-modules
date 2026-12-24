@@ -20,7 +20,7 @@ M.TIERS = {
     [35] = { exp = 5200, hp = 440, ac = 61, mr = 72, dr = 6, acc = 118, dmg = 80, gold = 33 },
     [37] = { exp = 5800, hp = 470, ac = 62, mr = 74, dr = 6, acc = 122, dmg = 86, gold = 40 },
     [39] = { exp = 6400, hp = 500, ac = 63, mr = 76, dr = 6, acc = 126, dmg = 94, gold = 48 },
-    [41] = { exp = 7200, hp = 560, ac = 65, mr = 78, dr = 7, acc = 131, dmg = 106, gold = 60 },
+    [41] = { exp = 6600, hp = 560, ac = 65, mr = 78, dr = 7, acc = 131, dmg = 106, gold = 60 },
 }
 -- what an elite, a sub-zone's boss and the zone's own are of it, and the hours until a boss is back
 local RANK = {

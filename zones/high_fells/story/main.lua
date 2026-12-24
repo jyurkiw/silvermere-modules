@@ -32,7 +32,7 @@ story:quest{
     deeds = { { id = 'tied', text = 'A line tied to the far stump' } },
     done = { '"It HOLDS!" Dagna has hold of the line with both hands, and she\'s leaning on it, and laughing. "Twenty-two years. You just RIDE it, now, whenever you want. I\'ll wind."',
         'She wipes her nose on her wrist. "What\'s it like? Are there still people? Is there a horse on the windowsill?"' },
-    pay = { exp = 250000, gold = 60, items = items('dagnas_gloves') },
+    pay = { exp = 250000, gold = 40, items = items('dagnas_gloves') },
 }
 
 story:quest{
@@ -48,7 +48,7 @@ story:quest{
     done = { 'NINE\'s on the rollers, dripping, and she\'s gone along the row and taken away the jar with the flower.',
         '"The others aren\'t down there. I\'ve been over every yard of it. Somebody\'s carried them off, over that side. Keep the lewis." She looks across. "There\'s a man in the tollhouse. He was THERE. He saw her do it. My father '
             .. 'would never let me shout over and ask. Will you? RAFE, his name is."' },
-    pay = { exp = 350000, gold = 70 },
+    pay = { exp = 350000, gold = 50 },
 }
 
 -- ---------------------------------------------------------------- Rafe Tollen, who saw it, and Odd
@@ -68,7 +68,7 @@ story:quest{
         '"That\'s dated the week before," he says. He counts on his fingers. "No. He\'d have to have known that she would. He\'d have to have TOLD her." He sits down on the cash box.',
         '"She said, are you clear. She said, go in, Rafe, and get your girl away from the window." It\'s a while before he goes on. "There\'s a small giant, up the drove road, ODD. He told Colm that his aunt\'s got a white stone with a number on. You\'d want to be '
             .. 'quick. She\'s making cheese with it."' },
-    pay = { exp = 400000, gold = 80, items = items('toll_badge') },
+    pay = { exp = 400000, gold = 55, items = items('toll_badge') },
 }
 story:giver{ clause = 'high_fells_rafe', quests = { 'toll' }, idle = '"I\'ve got the last day\'s takings here," says Rafe. "I don\'t know as I\'ll send it to him, now. I might ask him for a receipt."' }
 
@@ -85,7 +85,7 @@ story:quest{
             .. 'the RENT."',
         '"There\'s one in the circles. It turned up in the middle of the old kings, after the bridge. Skarn had it put there, so as they\'d have something to trip on. You\'d better ask my gran about that. BERA. She\'s mostly awake."',
         'He\'s knitted you something. There are bees in it.' },
-    pay = { exp = 500000, gold = 90, items = items('odds_scarf') },
+    pay = { exp = 500000, gold = 60, items = items('odds_scarf') },
 }
 story:giver{ clause = 'high_fells_odd', quests = { 'press' }, idle = '"Gran likes it if you bring her a pie," says Odd. "And there\'s the RENT, and there\'s my CALF, only I\'m not to say about the calf."' }
 
@@ -104,7 +104,7 @@ story:quest{
     done = { 'Old Bera\'s lips go, for a good time. "Twelve," she says. A wrinkle runs all down one side of her, and some moss drops off. It\'s a smile.',
         '"That\'s the bridge girl\'s," she says, "that stone. She sat up here with us, that last night. An hour, by the moon. She had her pin. She said, Bera, how do you SIT? I said, what for? She said that it might be a long winter."',
         '"You go UP. There\'s a white one in a nest. The bird people have a book, where they put who goes by. MARIT, she\'s sensible. Take the wren\'s feather. He says so."' },
-    pay = { exp = 600000, gold = 100, items = items('wren_brooch') },
+    pay = { exp = 600000, gold = 70, items = items('wren_brooch') },
 }
 story:giver{ clause = 'high_fells_bera', quests = { 'thirteen' }, idle = 'You wait. The wren goes off, and comes back with a spider. "No," says Old Bera, at last. "It\'s gone."' }
 
@@ -122,7 +122,7 @@ story:quest{
     deeds = { { id = 'stone', text = 'The lewis set in stone thirty' } },
     done = { '"They put it down on the shelf as if it were a sleeping child," says Marit. "Boswell got stroked. He\'s been unbearable." She pushes a chair out for you with her foot. It\'s one of the dusted ones.',
         '"That\'s four. Your girl wants twenty-one, and I know where that is. I watched them drag it. It\'s in the giants\' king\'s hall, under his feet, and the only way into that is up through the HOLD. Before that, though, you talk to old TOBIT."' },
-    pay = { exp = 700000, gold = 110, items = items('keepers_cloak') },
+    pay = { exp = 700000, gold = 75, items = items('keepers_cloak') },
 }
 story:giver{ clause = 'high_fells_marit', quests = { 'keepers' }, idle = '"There\'s a chair for you," says Marit. "You\'ll have noticed that we\'ve a few."' }
 
@@ -137,7 +137,7 @@ story:quest{
     done = { 'Tobit finds the page by feel. "There," he says. "ONE DWARF, F., OLD. THIS SIDE. I put that. They all said she\'d gone down with it, and I thought, well, I\'m nobody. But I put it."',
         '"She went home. And then it was lamps, up to the spring, every night, going NORTH. And they came back quicker, so they were lighter. They took something up that road, to somebody, and they\'d nobody up there but the pass."',
         'He shuts it, and keeps his hand on it. "Then no lamps. I\'ve looked every night. There\'s a HOLD full of folk in there, and not one of us went and KNOCKED. There\'s a bit of smoke, though, now and then. It\'s about enough for one kettle."' },
-    pay = { exp = 750000, gold = 110, items = items('watch_glass') },
+    pay = { exp = 750000, gold = 75, items = items('watch_glass') },
 }
 words.find{ room = 'old_watch_hole', what = { 'log', 'book' }, item = 'watch_log', may = on('seen'),
     line = 'You unhook the string, and the book comes down into your hands, heavy with rain. There\'s a pencil in it, for a marker.', no = 'It\'s the keepers\', and it\'s hung there for somebody to come back to.' }
@@ -150,7 +150,7 @@ story:quest{
     objectives = { kill('kettil', 1, 'Warden Kettil relieved', 'warden_kettil') },
     done = { '"You came in by the DOOR?" says Nib. He\'s dropped the ladle. "Then Kettil\'s. Oh. He used to give me his crusts." He picks up the ladle, and washes it. "He was only woken up wrong. It was the hammers. They hit them, to see."',
         '"There\'s three hundred and eleven of us. I\'ve got it written up. I\'m the one. It\'s only that nobody\'s come." He\'s put a bowl in front of you, and a spoon, and he\'s straightened the spoon. "What day is it? No, don\'t. Eat it while it\'s hot."' },
-    pay = { exp = 850000, gold = 120 },
+    pay = { exp = 850000, gold = 80 },
 }
 story:giver{ clause = 'high_fells_tobit', quests = { 'seen' }, starts = { 'door' }, idle = '"One traveller," says Tobit, writing. "Good boots. All well."' }
 
@@ -166,7 +166,7 @@ story:quest{
     done = { 'Nib reads it standing up. He reads it slowly, with his lips. When he gets to the end he goes back to the beginning, and the soup boils over, and he doesn\'t see.',
         '"They were HUNGRY," he says. "That\'s all it was. That\'s all that was coming down the road. It was big lads with no dinner. And they\'d told us that it was a, and they\'d told THEM, I suppose, that we. And she just had it baked."',
         '"She\'d broken her own bridge for it. And then she\'d gone and looked through the hatch." He dries the book with his apron. "I\'m glad it was that. I did think we might\'ve been careless."' },
-    pay = { exp = 900000, gold = 130, items = items('hearth_mittens') },
+    pay = { exp = 900000, gold = 90, items = items('hearth_mittens') },
 }
 words.find{ room = 'bread_store', what = { 'book', 'ledger' }, item = 'bread_book', may = on('bread'),
     line = 'You take hold of the ledger, and the chain comes out of the desk with it. It\'s made of paper, painted. A child did that.', no = 'It\'s all sums, and somebody\'s chained it up. You leave it for whoever it belongs to.' }
@@ -182,7 +182,7 @@ story:quest{
     places = { see('hearth', 'long_sit', 'The hearth of the Long Sit') },
     done = { 'Nib counts on his fingers while you tell him. He asks after eleven of them by name. You hadn\'t thought that you\'d looked so closely, but you find that you know.',
         '"And her? She\'s by the gate, on her own. She\'s holding it shut. She said that nobody\'s to have the pin off her but one person. She said that she\'d know when she HEARD it." He looks at you. "I\'ve tried mine. I\'ve tried everyone\'s that I know."' },
-    pay = { exp = 1000000, gold = 150, items = items('nibs_apron') },
+    pay = { exp = 1000000, gold = 100, items = items('nibs_apron') },
 }
 
 story:quest{
@@ -195,7 +195,7 @@ story:quest{
     done = { '"They knocked BACK?" Nib sits down on the coal. After a bit you find that you\'re sitting on the coal as well.',
         '"I thought it was only me," he says.',
         'He gets up, and blows his nose, and puts another log on, and moves the pot over, and gets down a bigger pot.' },
-    pay = { exp = 900000, gold = 120 },
+    pay = { exp = 900000, gold = 80 },
 }
 
 story:quest{
@@ -211,7 +211,7 @@ story:quest{
     done = { 'TWENTY-ONE\'s on the rollers. The whole row\'s there, and there isn\'t a jar left in it. Dagna\'s holding the last of the flowers, and she doesn\'t seem to know what to do with them.',
         'You tell her. You tell her who\'s sitting by a gate with her chin up, and what it was that made her open her hand.',
         'Dagna doesn\'t say anything at all. She goes and looks over the edge for a time. Then she comes back, and rolls up her sleeves.' },
-    pay = { exp = 2000000, gold = 200, items = items('deepdelve_signet') },
+    pay = { exp = 2000000, gold = 135, items = items('deepdelve_signet') },
 }
 story:giver{ clause = 'high_fells_nib', quests = { 'bread', 'sitting', 'north' }, ends = { 'door' }, starts = { 'king' },
     idle = 'Nib puts out three hundred and eleven bowls, and looks at them, and gets one more. "There\'s you," he says.' }
@@ -234,7 +234,7 @@ story:quest{
     done = { 'Dagna walks out on it. She goes to the middle, and jumps, twice, as hard as she can. It doesn\'t so much as notice.',
         'There\'s a man on the far side in a blue coat, with a pike. He\'s got a cash box under his arm. He looks at the bridge, and at the gate, and at the box. Then he opens the gate, and puts his hat on straight, and holds it.',
         '"TWOPENCE," Rafe Tollen shouts over, and his voice cracks in the middle. "No! No. Go on. Go on over!" A cow walks out on to the bridge. She\'s got a bell. All the rest are behind her.' },
-    pay = { exp = 3500000, gold = 300 }, mark = 'bridge',
+    pay = { exp = 3500000, gold = 205 }, mark = 'bridge',
     on_finish = function(p) p:tell('From the end of the road, northwest is a bridge again.', 'yellow') end,
 }
 words.on{ word = 'drive', room = 'shelf_stair', item = 'bridge_pin', what = { 'pin', 'iron' }, run = function(p)
@@ -260,7 +260,7 @@ story:quest{
         '"It\'s a hair proud," says the old one.',
         '"It is NOT," says Dagna.',
         'Neither of them looks round. But the old one holds something out to you, sideways, without a word, and it\'s warm from her hand.' },
-    pay = { exp = 1000000, gold = 150, items = items('fell_steel') },
+    pay = { exp = 1000000, gold = 100, items = items('fell_steel') },
 }
 words.on{ word = 'break', room = 'long_sit', item = 'first_loaf', what = { 'loaf', 'bread' }, run = function(p)
     if story:state(p, 'loaf') ~= 'active' then return false end

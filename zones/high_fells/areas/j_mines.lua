@@ -95,15 +95,15 @@ zone:area {
         '          y              ',
     },
     legend = {
-        u = { name = 'The Deep', texts = DEEPS, details = DIP, light = -250, spawn = c.hunt(5600, 5603) },
+        u = { name = 'The Deep', texts = DEEPS, details = DIP, light = -200, spawn = c.hunt(5600, 5603) },
         U = { like = 'u', spawn = c.lair(5600, 5609, 2) },
-        l = { name = 'The Lamp Road', light = -250, texts = {
+        l = { name = 'The Lamp Road', light = -200, texts = {
             [[Dwarves have been here. The floor's flat, and there are iron posts, for lamps, one to every ten paces. The hooks have all been bent straight, as if something had pulled the lamps off them with its mouth.]],
             [[It's darker here than it ought to be. You bring your light up close to your face, and there's the light, and there's your hand, and there's nothing in between to say that they belong to the same person.]],
             [[A stone dwarf stands on the road, by himself, with his arm up. He's holding out a lamp that isn't there. He'd come to see what was the matter with the others.]] }, details = DIP, spawn = c.lair(5603, 5603, 2) },
         L = { like = 'l', spawn = c.lair(5601, 5603, 3) },
         Z = N('lamp_eaters_hall', 'Where the Lamps Went', [[Your light comes in with you as far as the door. It stops there. You go on. There's a floor, by the feel, and there's a hum, like a great many small flames a long way in. Someone's cut words by the door, for fingers: LIGHT IT ANYWAY.]],
-            { light = -250, spawn = c.den('lamp_eater') }),
+            { light = -200, spawn = c.den('lamp_eater') }),
         a = { name = 'The Way In', light = -120, texts = {
             [[There are coats here, on pegs, hundreds of them, in families. They've hung up their hats. Under the pegs are the boots, laced together in pairs, so as not to have an argument about it after.]],
             [[A long table, with a cloth, and on it are all the things that you wouldn't want in your pocket if you were sitting for a while: keys, pipes, a mouse in a box. The mouse is stone, too. She's curled up. She's comfortable.]],

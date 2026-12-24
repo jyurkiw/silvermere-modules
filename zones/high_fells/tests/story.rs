@@ -402,3 +402,31 @@ fn they_have_heard_of_the_neighbours() {
     assert!(talk(&mut z, id, marit, "sprig").contains("a green bit"));
     lua::stop();
 }
+
+#[test]
+fn a_letter_thats_late() {
+    let mut z = Zones::load_with(
+        &["high_fells", "old_trade_road"],
+        &[
+            (
+                "packs/zz/pack.toml",
+                "name = \"zz\"\nversion = \"1.0.0\"\ndescription = \"x\"\nrequires = \">=1\"\norigin = \"x\"\n",
+            ),
+            (
+                "packs/zz/zz.lua",
+                "sm.define.item{ id = 'letter', like = 486, name = 'old letter', desc = 'x', tags = { 'post_high_fells' } }",
+            ),
+        ],
+    );
+    let id = enter(&mut z, "Ann", &fell("winch"), 33);
+    assert!(
+        ask(&mut z, id, "winch", "dagna_deepdelve", "dagna", "letter").contains("Nobody writes")
+    );
+    z.give(id, "zz:letter", 1);
+    let before = z.exp(id);
+    assert!(ask(&mut z, id, "winch", "dagna_deepdelve", "dagna", "letter").contains("her writing"));
+    assert_eq!(z.exp(id) - before, 60_000);
+    assert_eq!(z.has(id, "zz:letter"), 0);
+    assert!(ask(&mut z, id, "winch", "dagna_deepdelve", "dagna", "letter").contains("pinned up"));
+    lua::stop();
+}

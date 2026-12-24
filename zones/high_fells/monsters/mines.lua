@@ -7,7 +7,7 @@ local kind = make.kind
 
 kind{ id = 'blind_crawler', index = 5600, tier = 39, name = 'blind crawler', gender = 'it', names = { 'pallid', 'tapping', 'damp' },
     desc = [[It's a thing like a prawn, as long as a cart, and it's never needed eyes. It taps. It tapped the wall, and the roof, and a boot, and now it's tapping quicker.]],
-    tune = { hp = 0.96, ac = 1.05 }, poor = true, follow = 55,
+    tune = { hp = 0.96, ac = 1.05, dmg = 1.15 }, poor = true, follow = 55,
     blows = { { 'nips', 'snaps a claw at', 70, 3 }, { 'spears', 'jabs a feeler at', 30, 2, 1.1 } },
     drops = { { 'crawler_shell', 30 }, { 'crawlershell_greaves', 3 } },
     arrive = '%s taps its way in from %s.', death = 'The crawler taps once or twice more, slower, and gets no answer.' }
