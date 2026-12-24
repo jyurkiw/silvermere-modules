@@ -165,7 +165,14 @@ fn the_bosses_tricks_and_their_answers() {
 
     // the king, and the stone under his feet: two get it out in half the time
     let m = fight(&mut z, "skarns_throne", "king_skarn", &[ann, bob]);
-    dodged(&mut z, ann, "lifts one foot", "brace", "come down on your feet", 185);
+    dodged(
+        &mut z,
+        ann,
+        "lifts one foot",
+        "brace",
+        "come down on your feet",
+        185,
+    );
     set_pct(&mut z, m, 74);
     until(&mut z, ann, "still chewing");
     assert!(count(&z, "skarns_throne", "kings_man") >= 2);

@@ -95,10 +95,7 @@ fn the_main_story_goes_through_from_the_winch_to_the_loaf() {
     assert!(z.say(id, "ride").contains("a line across"));
     begins(&mut z, id, DAGNA, "work");
     assert_eq!(z.has(id, "high_fells:ball_of_line"), 1);
-    assert!(
-        z.say(id, "sit chair")
-            .contains("Your feet find a rock")
-    );
+    assert!(z.say(id, "sit chair").contains("Your feet find a rock"));
     assert_eq!(z.here(id), z.room("high_fells:chair_foot"));
     z.go(id, "high_fells:far_wall");
     z.say(id, "pull chain");
@@ -241,11 +238,29 @@ fn everybody_elses_troubles_are_paid_and_paid_again() {
     let id = enter(&mut z, "Ann", "high_fells:winch", 42);
     const FENN: (&str, &str, &str) = ("the_mews", "fenn", "fenn");
     for Side(who, word, bring, exp, again) in [
-        Side(("wennas_porch", "sister_wenna", "wenna"), "salve", &[("drake_gland", 5)], 250_000, 20_000),
-        Side(("the_pens", "colm_drover", "colm"), "bounty", &[("giants_buckle", 5)], 300_000, 25_000),
+        Side(
+            ("wennas_porch", "sister_wenna", "wenna"),
+            "salve",
+            &[("drake_gland", 5)],
+            250_000,
+            20_000,
+        ),
+        Side(
+            ("the_pens", "colm_drover", "colm"),
+            "bounty",
+            &[("giants_buckle", 5)],
+            300_000,
+            25_000,
+        ),
         Side(FENN, "feather", &[("griffon_feather", 6)], 400_000, 30_000),
         Side(FENN, "egg", &[("griffon_egg", 1)], 500_000, 0),
-        Side(("stotes_cart", "jess_stote", "jess"), "steel", &[("fell_steel", 1)], 600_000, 0),
+        Side(
+            ("stotes_cart", "jess_stote", "jess"),
+            "steel",
+            &[("fell_steel", 1)],
+            600_000,
+            0,
+        ),
     ] {
         begins(&mut z, id, who, word);
         for (item, n) in bring {
@@ -357,8 +372,16 @@ fn they_have_heard_of_the_neighbours() {
     let people = [
         (DAGNA, "only questions", "four abreast"),
         (("tollhouse", "rafe_tollen", "rafe"), "by arrow", "Relieved"),
-        (("old_beras_seat", "old_bera", "bera"), "To what", "Two hundred boots"),
-        (("keepers_hall", "marit_wray", "marit"), "mutton", "the pass is open"),
+        (
+            ("old_beras_seat", "old_bera", "bera"),
+            "To what",
+            "Two hundred boots",
+        ),
+        (
+            ("keepers_hall", "marit_wray", "marit"),
+            "mutton",
+            "the pass is open",
+        ),
         (NIB, "where things go", "gone HOME"),
     ];
     for (who, not, _) in people {

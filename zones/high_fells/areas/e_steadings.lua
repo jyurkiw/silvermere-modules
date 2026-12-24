@@ -87,7 +87,7 @@ zone:area {
         h = { name = 'The Farmhouse', texts = HOUSE, details = { 'A clock ticks, about once for your every six.', 'Somebody upstairs turns over in bed.', 'A cat looks round a table leg. It\'s the right size for the table.' }, spawn = c.lair(5203, 5203, 2) },
         H = { like = 'h', spawn = c.lair(5200, 5203, 2) },
         c = { name = 'The Cold Steading', texts = COLD, details = { 'Nettles have come up through the hearth.', 'It isn\'t a sad place, exactly. It\'s finished.', 'A door swings, and thinks better of it.' }, spawn = c.hunt(5205) },
-        C = { like = 'c', spawn = c.lair(5205, 5205, 3) },
+        C = { like = 'c', spawn = c.lair(5205, 5205, 2) },
         n = N('orms_mothers', 'The Swept Hearth', [[One room of the cold steading has been kept. The floor's swept. There's a chair by the hearth, with a dent in the cushion, and a pair of knitting needles stuck in the wall like spears. The wool on them's yellow.]]),
         A = N('drove_foot', 'The Foot of the Drove', [[The walls begin here, and there's a sign nailed across them, in letters as long as your arm: NO. Someone's added underneath it in charcoal, at about the level of your knee, PLEASE.]]),
         Z = N('odds_hut', 'Odd\'s Hut', [[It's a shed, by giants' notions, and he has to come in on his knees. He's made it nice. There's a rug, and a calf on the rug, and a window cut low down, at the height of somebody who might come to visit.]],

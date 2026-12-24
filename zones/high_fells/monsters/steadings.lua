@@ -14,7 +14,7 @@ kind{ id = 'byreman', index = 5200, tier = 35, name = 'giant byreman', names = {
 
 kind{ id = 'byre_hound', index = 5201, tier = 35, name = 'byre hound', gender = 'it', names = { 'brindled', 'drooling', 'chained' },
     desc = [[It's bred for turning bulls. The collar's a cartwheel tyre. It wants you to go into the corner of the field and stay there, and it won't ask twice.]],
-    tune = { hp = 0.92, dmg = 1.04 }, poor = true, follow = 75,
+    tune = { hp = 1.0, dmg = 1.3 }, poor = true, follow = 75,
     blows = { { 'bites', 'snaps at', 80, 3 }, { 'bowls over', 'charges at', 20, 1, 0.9 } },
     drops = { { 'tyre_collar', 3 } },
     arrive = '%s comes round you from %s.', death = 'The hound rolls over. A bell stops ringing, up at the house.' }

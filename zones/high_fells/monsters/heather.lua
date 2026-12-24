@@ -22,7 +22,7 @@ kind{ id = 'heath_drake', index = 5101, tier = 33, name = 'heath drake', gender 
 
 kind{ id = 'ash_herd', index = 5102, tier = 35, name = 'ash shepherd', names = { 'black', 'whistling', 'crumbling' }, undead = true,
     desc = [[He was out with the flock on the wrong evening, and he's kept his shape, crook and all, in cinders. He whistles. The dog that comes is cinders too, and only the front half.]],
-    tune = { hp = 0.92, ac = 0.98 },
+    tune = { hp = 0.97, ac = 0.98, dmg = 1.12 },
     blows = { { 'hooks', 'reaches a crook for', 60 }, { 'sets a burning hand on', 'puts out a burning hand to', 40, 2, 1.1 } },
     drops = { { 'shepherds_crook', 3 }, { 'sheep_bell', 25 } },
     arrive = '%s walks in from %s, and the heather smokes behind him.', death = 'The shepherd falls into a heap, and the wind takes it. The whistle goes on a bit longer.' }

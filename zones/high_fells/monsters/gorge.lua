@@ -22,7 +22,7 @@ kind{ id = 'cliff_hag', index = 5001, tier = 33, name = 'cliff hag', gender = 's
 
 kind{ id = 'ice_adder', index = 5002, tier = 33, name = 'ice adder', gender = 'it', names = { 'grey', 'blue-lipped', 'patient' },
     desc = [[It's as long as a rope and as cold as the river, and it lies in the shallows with its back out, being stepping stones.]],
-    tune = { hp = 0.92, ac = 1.05, dmg = 1.03 }, poor = true, follow = 60,
+    tune = { hp = 0.92, ac = 1.05, dmg = 1.25 }, poor = true, follow = 60,
     blows = { { 'strikes', 'strikes at', 65, 3 }, { 'winds round and squeezes', 'throws a coil at', 35, 2, 1.1 } },
     drops = { { 'adder_skin', 35 }, { 'adderskin_gloves', 3 } },
     arrive = '%s pours in from %s.', death = 'The adder lets go of itself, a loop at a time, and the river takes it.' }

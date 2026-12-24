@@ -98,7 +98,10 @@ fn the_storm_is_sung_in_and_stopped() {
         half_minutes(&mut z.w, 1);
         told += &z.seen(id);
     }
-    assert!(told.contains("taste of pennies") && told.contains("exactly where"), "{told}");
+    assert!(
+        told.contains("taste of pennies") && told.contains("exactly where"),
+        "{told}"
+    );
     let hp = plr(&mut z.w, id).hp;
     z.go(id, "high_fells:winch");
     half_minutes(&mut z.w, 3);

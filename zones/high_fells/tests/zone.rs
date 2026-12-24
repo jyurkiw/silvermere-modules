@@ -51,7 +51,9 @@ pub fn walk(z: &mut Zones, id: SessionId, way: &str) -> bool {
 #[test]
 fn everything_leads_somewhere_and_comes_from_somewhere() {
     let z = fells();
-    z.check("high_fells", &Allow {
+    z.check(
+        "high_fells",
+        &Allow {
             // the events'
             kinds: &[
                 "cinder_thing",
@@ -87,7 +89,8 @@ fn everything_leads_somewhere_and_comes_from_somewhere() {
                 "wren_brooch",
             ],
             ..Allow::default()
-        });
+        },
+    );
 }
 
 #[test]
