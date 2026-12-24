@@ -10,7 +10,7 @@ use silvermere_engine::items::inventory::update_encumbrance;
 use silvermere_engine::{SessionId, World};
 use silvermere_rules::economy::coin_weight;
 use silvermere_types::enums::{Alignment, ExitType, RoomType, ShopType, SpellTarget};
-use silvermere_types::flags::PlayerStatus;
+use silvermere_types::flags::{PlayerStatus, PlayerStatus2};
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 use silvermere_types::records::Spell;
 
@@ -126,6 +126,9 @@ struct Walker<'a> {
     down: bool,
     lives: i16,
 }
+
+/// How long a leader's client goes back for somebody who couldn't follow, in seconds.
+const COME_BACK: u32 = 120;
 
 const NAMES: [&str; 6] = ["Ada", "Bert", "Cleo", "Dora", "Egon", "Flora"];
 
@@ -430,7 +433,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 None
             } else if hp < script.hang_up_below {
                 Some("hung up")
-            } else if i > 0 && t - all[i].with > 15 {
+            } else if i > 0 && t - all[i].with > COME_BACK {
                 Some("left behind")
             } else if i > 0 && hp < rules(i).run_below && !foes(w, there).is_empty() {
                 Some("ran")
@@ -487,6 +490,15 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             let there = room_of(w, f);
             if !aided && let Some(&i) = ids.iter().find(|&&i| room_of(w, i) == there) {
                 say(w, i, &format!("aid {name}"));
+            }
+        }
+        // somebody who couldn't follow is off the list: together again, it's invited again
+        for &i in up.iter().filter(|&&i| i > 0) {
+            let id = all[i].id;
+            let follows = w.session(id).unwrap().party.leader == Some(lead);
+            if !follows && up[0] == 0 && going.is_none() && room_of(w, id) == here && t % 3 == 0 {
+                say(w, lead, &format!("invite {}", NAMES[i]));
+                say(w, id, &format!("join {}", NAMES[0]));
             }
         }
         let friends: Vec<SessionId> = ids.iter().chain(&fallen).copied().collect();
@@ -550,6 +562,22 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 && let Some(i) = up.iter().find(|&&i| all[i].name == m.following)
             {
                 n.members[*i].hunted += 1;
+            }
+        }
+
+        // the leader goes back a room for whoever is still in it
+        let back = l.rooms[(step + len - 1) % len];
+        let behind = |i: usize| t - all[i].with > 3 && room_of(w, all[i].id) == back;
+        if going.is_none()
+            && fleeing == 0
+            && step > 0
+            && list.is_empty()
+            && fallen.iter().all(|&f| room_of(w, f) != here)
+            && up.iter().any(|&i| i > 0 && behind(i))
+        {
+            fleeing = 1;
+            if log {
+                println!("{} goes back for somebody", clock(t));
             }
         }
 
@@ -740,7 +768,12 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 }
                 let to = l.rooms[(step + 1) % len];
                 // it waits for the others, as a leader's client does
-                let busy = busy || ids.iter().any(|&i| room_of(w, i) != here);
+                // and for whoever is held or knocked flat: they can't follow, and would be off the list
+                let stuck = |i: SessionId| {
+                    let s = w.session(i).unwrap().player().unwrap().status2;
+                    s.contains(PlayerStatus2::HELD) || s.contains(PlayerStatus2::KNOCKEDDOWN)
+                };
+                let busy = busy || ids.iter().any(|&i| room_of(w, i) != here || stuck(i));
                 if !busy && let Some((d, kind)) = way(w, here, to) {
                     // a locked door is bashed till it gives, as a leader's client does
                     let shut = matches!(kind, ExitType::Door | ExitType::Gate)
