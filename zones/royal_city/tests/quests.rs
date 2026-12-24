@@ -37,7 +37,7 @@ pub fn walk(z: &mut Zones, id: SessionId, dir: i16) -> String {
 
 /// A quest: who gives it and the word for it, what's killed, seen and brought, and its pay in
 /// thousands.
-struct Quest(
+pub struct Quest(
     &'static str,
     &'static str,
     &'static str,
@@ -48,7 +48,7 @@ struct Quest(
     i64,
 );
 
-const SEALS: [Quest; 9] = [
+pub const SEALS: [Quest; 9] = [
     Quest(
         "gatehouse",
         "quill",
@@ -140,7 +140,7 @@ const SEALS: [Quest; 9] = [
         150,
     ),
 ];
-const KING: [Quest; 2] = [
+pub const KING: [Quest; 2] = [
     Quest(
         "throne",
         "king_aldric",
@@ -366,7 +366,7 @@ const KITCHEN: Quest = Quest(
 );
 
 /// Plays it through, and checks the experience it pays. What it pays for besides is the test's.
-fn play(z: &mut Zones, id: SessionId, q: &Quest) -> String {
+pub fn play(z: &mut Zones, id: SessionId, q: &Quest) -> String {
     let Quest(room, who, name, word, kills, places, brings, pay) = q;
     // the pay of the last one, in gold, is a weight
     plr(&mut z.w, id).coins = Default::default();
@@ -392,7 +392,7 @@ fn play(z: &mut Zones, id: SessionId, q: &Quest) -> String {
 }
 
 /// A character who may be given any amount of experience: the game stops it at two levels ahead.
-fn hero(z: &mut Zones, name: &str, room: &str) -> SessionId {
+pub fn hero(z: &mut Zones, name: &str, room: &str) -> SessionId {
     let id = z.enter(name, &city(room), 40);
     let p = plr(&mut z.w, id);
     (p.basstr, p.str, p.maxwgt) = (250, 250, 30_000);

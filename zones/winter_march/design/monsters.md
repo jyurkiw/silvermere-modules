@@ -176,7 +176,7 @@ Ten fights is few: a cell can be out by a quarter.
 ## What to make of it
 
 - **The stock's own fair hour** (numbers.md) is 169,000 for a warrior at 40 and 87,000 at 45; for a mage 199,000, 216,000 and 183,000 at 40, 45 and 50. Mages are about where they should be, mostly from a tenth under to a fifth over, and up to a half over
-  on what's soft. Warriors are about right at 40, and from 45 on they earn 120,000 to 190,000 here, one and a half times the stock's middle or more, and twice at the most. The stock's 45 is a dip, and ours goes on level through it.
+  on what's soft. Warriors are about right at 40, and from 45 on they earn 120,000 to 190,000 here, one and a half times the stock's middle or more, and up to two and a half times on the softest kinds. The stock's 45 is a dip, and ours goes on level through it.
 - **What came out badly.** From the Long Walls on, a lair of two is an even fight or worse for anybody alone, and a lair of three is lost; three together win it four times in five. An elite there is a hard fight for one warrior, who loses the
   hollow knight four times in five at 48. The hollow coat pays a mage of 48 far too well, one at a time (362,000 an hour, and 205,000 at 50). The Chamberlain beats three people half the time.
 - **A boss is for three,** and nobody alone has beaten one. **The Hollow King** beat a party of six half the time and of eight three in eight, with no script. He's for a full party. The scripts add a good deal to that for one that stands

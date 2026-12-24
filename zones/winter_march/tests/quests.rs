@@ -76,7 +76,7 @@ fn kill(z: &mut Zones, id: SessionId, kinds: &[(&str, u32)]) {
 }
 
 /// The last asking: it's finished, and pays so many thousands.
-fn paid(
+pub fn paid(
     z: &mut Zones,
     id: SessionId,
     who: (&str, &str, &str, &str),
@@ -93,7 +93,7 @@ fn paid(
     seen
 }
 
-fn begun(z: &mut Zones, id: SessionId, who: (&str, &str, &str, &str), name: &str) -> String {
+pub fn begun(z: &mut Zones, id: SessionId, who: (&str, &str, &str, &str), name: &str) -> String {
     let seen = ask(z, id, who.0, who.1, who.2, who.3);
     assert!(
         seen.contains(&format!("Quest started: {name}")),
@@ -104,13 +104,13 @@ fn begun(z: &mut Zones, id: SessionId, who: (&str, &str, &str, &str), name: &str
     seen
 }
 
-const ORLA: (&str, &str, &str) = ("north_porch", "orla", "orla");
+pub const ORLA: (&str, &str, &str) = ("north_porch", "orla", "orla");
 const YSOLDE: (&str, &str, &str) = ("still_place", "ysolde", "ysolde");
 const RAGNA: (&str, &str, &str) = ("half_hall", "ragna", "ragna");
-const FINCH: (&str, &str, &str) = ("wills_place", "will_finch", "finch");
+pub const FINCH: (&str, &str, &str) = ("wills_place", "will_finch", "finch");
 const BRANNOCK: (&str, &str, &str) = ("drill_barn", "brannock", "brannock");
 const PHILIPPA: (&str, &str, &str) = ("hospice_chapel", "philippa", "philippa");
-const ASH: (&str, &str, &str) = ("marshals_room", "ash", "ash");
+pub const ASH: (&str, &str, &str) = ("marshals_room", "ash", "ash");
 const KIT: (&str, &str, &str) = ("north_window", "kit_ludd", "kit");
 const MARGET: (&str, &str, &str) = ("refectory", "marget", "marget");
 const JONAS: (&str, &str, &str) = ("vestry", "jonas", "jonas");
@@ -119,7 +119,7 @@ const DAVY: (&str, &str, &str) = ("pontoons", "davy", "davy");
 const BESS: (&str, &str, &str) = ("cold_forge", "bess", "bess");
 const COAT: (&str, &str, &str) = ("coats_cottage", "the_coat", "coat");
 
-fn of(
+pub fn of(
     who: (&'static str, &'static str, &'static str),
     word: &'static str,
 ) -> (&'static str, &'static str, &'static str, &'static str) {
@@ -127,7 +127,7 @@ fn of(
 }
 
 /// The story as far as the answer, which there's more than one way to come by.
-fn as_far_as_the_answer(z: &mut Zones, ann: SessionId) {
+pub fn as_far_as_the_answer(z: &mut Zones, ann: SessionId) {
     // the snow
     begun(z, ann, of(ORLA, "bread"), "Bread for Four Thousand");
     kill(z, ann, &[("snow_tick", 6), ("snowed_carter", 6)]);
@@ -195,7 +195,9 @@ fn as_far_as_the_answer(z: &mut Zones, ann: SessionId) {
     kill(z, ann, &[("marshals_own", 14), ("adjutant", 1)]);
     assert_eq!(z.has(ann, &march("day_book")), 1, "it was on him");
     paid(z, ann, of(FINCH, "adjutant"), "No Post Today", 2500);
-    begun(z, ann, of(ORLA, "answer"), "An Answer");
+    // asked once: with the king's letter on them already, a second asking pays
+    let seen = ask(z, ann, ORLA.0, ORLA.1, ORLA.2, "answer");
+    assert!(seen.contains("Quest started: An Answer"), "{seen}");
 }
 
 /// Everybody's name, and the player's own.
@@ -211,7 +213,7 @@ fn signed_by_all(z: &mut Zones, ann: SessionId) {
 }
 
 /// From the Marshal's door to the end.
-fn as_far_as_the_end(z: &mut Zones, ann: SessionId) {
+pub fn as_far_as_the_end(z: &mut Zones, ann: SessionId) {
     begun(z, ann, of(ASH, "answer"), "Here");
     kill(z, ann, &[("hollow_coat", 8), ("crownsman", 8)]);
     kill(z, ann, &[("hollow_king", 1)]);
