@@ -1,6 +1,6 @@
 # The Shut Wood: its quests
 
-Eighteen, and a letter. Eleven people have something to say, and an ASK word in capitals always leads to the next. What each pays is once only, except Mother Pym's ears.
+Seventeen, and a letter. Eight people give them, and an ASK word in capitals always leads to the next. What each pays is once only, except Mother Pym's ears.
 
 **The main story**
 
