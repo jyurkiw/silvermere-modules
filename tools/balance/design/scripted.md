@@ -35,15 +35,18 @@ It plays as MudPlay does with its settings as they come:
 
 ## Stealth
 
-The first run gave a stealth class one backstab a fight, then a plain fight. A script does better, so each stealth class is played three ways, and the best at each level is kept:
+A stealth class's value is set by the way scripts reliably play it:
 
 1. **Plain:** no sneaking.
 2. **Backstab first:** sneak from room to room, open each fight with a backstab, and finish it.
-3. **Hit and run:** where there are two monsters or more, backstab, step out, sneak back in and do it again. If it's followed three times, it stands and fights. MudPlay has this as an option, off to begin with.
 
-The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
+Both are tried, and the better at each level is kept. The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
 
-The report shows all three, so it also says what hit and run is worth.
+**Hit and run is a side test, and never sets a value.** That's to backstab, step out, sneak back in and do it again. Scripts have an option for it, but it's very flaky outside the Newhaven arena, and in a party it's far harder and seldom of use. A class priced for it would be priced for something most of its players can't do.
+
+So it's run once for each stealth class, alone, and shown on a line of its own. In the engine it goes without a hitch, so what it shows is **the most it could be worth**, not what a script would get.
+
+In the party test, stealth classes open with a backstab when the party walks in, and then fight.
 
 ## Fair value
 
@@ -66,6 +69,6 @@ Each step ends with something to look at:
 
 1. **One character, one loop.** The Warrior on a loop you know. Check: the lap, the rests and the experience an hour look like what you'd see at the keys.
 2. **The whole script, on every core.** Check: the same answer on 1 thread and on 16.
-3. **Stealth's three ways.**
+3. **Stealth:** backstab first, and then hit and run as a side test.
 4. **The full run and its report.** Its length is measured in step 2: walking real rooms is slower than a fight in the ring. If a full run won't fit in a night, each class tries every loop briefly and only its best dozen at length.
 5. **Parties.**
