@@ -149,6 +149,9 @@ sm.command{ word = 'ask', min = 3, run = function(p, words)
     if who ~= 'pell' and who ~= 'aldous' and who ~= 'wizard' then return false end
     for i = 2, #words do
         local topic = ABOUT[(words[i]:lower():gsub('[^%w]', ''))]
+        if words[i]:lower():match('^edmund') and sm.saved(p).edmund then
+            return kit.tell(p, { 'You tell him. Pell doesn\'t make a remark. It\'s the first time that you\'ve known him not to.', '"He was only going up to have a look," says Aldous Pell. "He took my good scarf. He\'s... is he warm?"' })
+        end
         if topic then return kit.tell(p, TALK[topic]) end
     end
     return false
