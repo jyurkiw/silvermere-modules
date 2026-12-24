@@ -538,8 +538,14 @@ fn a_den_fills_as_a_player_walks_in() {
     let key = RoomKey::new(global("MAP_N") as u32, id("NOOK"));
     let who = druid(&mut w, "Ayla", 5);
     assert!(walk(&mut w, who, UP));
+    crate::casting::lines(&mut w, who);
     assert!(walk(&mut w, who, NORTH));
+    // the room as it's shown on the way in has them, and nobody "arrives" after it
+    let seen = crate::casting::lines(&mut w, who).join("\n");
+    assert!(seen.contains("Also here:"), "{seen}");
     rooms::run_queued(&mut w);
+    let after = crate::casting::lines(&mut w, who).join("\n");
+    assert_eq!(after, "", "all said before");
     let here = w.room_state[&key].monsters;
     let n = here.iter().filter(|m| m.0 != 0).count();
     assert!(

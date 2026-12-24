@@ -55,3 +55,10 @@ fn the_wood_holds_together() {
     println!("{:?}", z.variety(PACK));
     lua::stop();
 }
+
+#[test]
+fn whoever_walks_into_a_lair_sees_whose_it_is() {
+    let mut z = load();
+    println!("{} lairs", z.walk_into_lairs("west_wood", &[]));
+    silvermere_engine::lua::stop();
+}

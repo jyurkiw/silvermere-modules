@@ -168,3 +168,31 @@ fn it_shows_in_the_yard_from_the_overlook_and_on_the_slate() {
     }
     lua::stop();
 }
+
+/// The squad's hook is the bridge's alone: with it at full strength the zone's other lairs still
+/// fill, of both kinds. (It was once every room's, so they stood empty from the first walk over
+/// the bridge until the server restarted.)
+#[test]
+fn a_full_squad_on_the_bridge_stops_no_other_lair() {
+    let (mut w, id) = quiet();
+    let bridge = named("western_bridge");
+    put(&mut w, id, bridge);
+    for _ in 0..3 {
+        rooms::tick(&mut w);
+    }
+    assert_eq!(monsters(&w, bridge).len(), 3, "the squad is whole");
+    for lair in [
+        "army_camp_gate",
+        "orc_hole_1",
+        "olgam_farmstead_farmhouse_master_bedroom",
+    ] {
+        let room = named(lair);
+        put(&mut w, id, room);
+        rooms::run_queued(&mut w);
+        for _ in 0..3 {
+            rooms::tick(&mut w);
+        }
+        assert!(!monsters(&w, room).is_empty(), "{lair} stands empty");
+    }
+    lua::stop();
+}
