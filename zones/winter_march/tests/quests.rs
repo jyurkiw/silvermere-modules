@@ -3,6 +3,7 @@
 
 use crate::casting::plr;
 use crate::realm_zones::Zones;
+use crate::winter_march_bosses::the_field_answers;
 use crate::winter_march_zone::{PACK, beats, load};
 use silvermere_engine::SessionId;
 use silvermere_engine::lua;
@@ -302,6 +303,7 @@ fn the_kings_letter_does_as_well() {
     say(&mut z, ann, "drop marshal's sword");
     z.go(ann, &march("north_porch"));
     assert!(ask(&mut z, ann, ASH.0, ASH.1, ASH.2, "sword").contains("second time"));
+    the_field_answers(&mut z, ann);
     as_far_as_the_end(&mut z, ann);
     assert!(say(&mut z, ann, "hasmark winter_march:answer").contains("it has\n"));
     assert!(say(&mut z, ann, "hasmark winter_march:thaw").contains("it has\n"));

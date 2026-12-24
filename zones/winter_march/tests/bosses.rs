@@ -201,7 +201,7 @@ fn somebody_answers_for_you_on_the_hill() {
     // into the coat, and pulled out of it, and not
     set_pct(&mut z, m, 33);
     until(&mut z, ann, "Two of the nearest");
-    assert_eq!(count(&z, "the_seat", "crownsman") >= 2, true);
+    assert!(count(&z, "the_seat", "crownsman") >= 2);
     until(&mut z, ann, "puts");
     assert_eq!(z.w.monster_bonuses[&m].bonus.ac, -18);
     set_pct(&mut z, m, 28);
@@ -216,4 +216,16 @@ fn somebody_answers_for_you_on_the_hill() {
     assert_eq!(lost(&mut z, ann), 40);
     assert!(pct(&z, m) > 20);
     lua::stop();
+}
+
+/// The last call, with somebody there who has given the Marshal his letter.
+pub fn the_field_answers(z: &mut Zones, ann: SessionId) {
+    let m = fight(z, "the_seat", "hollow_king", &[ann]);
+    set_pct(z, m, 14);
+    let seen = until(z, ann, "Somebody CAME?");
+    assert!(seen.contains("\"HERE,\" says somebody"), "{seen}");
+    assert_eq!(lost(z, ann), 0);
+    assert_eq!(z.w.monster_bonuses[&m].bonus.damage_pct, -60);
+    assert!(pct(z, m) < 15);
+    silvermere_engine::monsters::owned::despawn(&mut z.w, m);
 }
