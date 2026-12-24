@@ -4,6 +4,7 @@
 
 use crate::realm_zones::{Allow, Zones};
 use silvermere_engine::lua;
+use silvermere_types::enums::ShopType;
 
 const PACK: &str = "royal_city";
 
@@ -117,6 +118,10 @@ fn it_banks_heals_sells_and_trains() {
     let seen = z.say(ann, "bankbook");
     assert!(seen.contains("The King's Counters"), "{seen}");
     for healer in ["barbers", "warrens_soup", "hospice"] {
+        let room = z.room(&format!("royal_city:{healer}"));
+        let shop = z.w.room(room).unwrap().shopnum;
+        // the stock world here has a blank for the temple (4) that they're made like
+        z.w.shops.get_mut(&shop).unwrap().shop_type = ShopType::Hospital;
         z.go(ann, &format!("royal_city:{healer}"));
         let p = crate::casting::plr(&mut z.w, ann);
         (p.hp, p.coins.gold) = (p.maxhp - 100, 20_000);
