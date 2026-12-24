@@ -41,5 +41,5 @@ walk back to Redford with a list of the dead, and find that one of them is stand
 |---|---|
 | `red_valley:stars` | Pell has his stars back |
 | `red_valley:vail` | the end of the story. The character carries the Dame's **seal** (`red_valley:vail_seal`), which Mother Alder's people know |
-| `royal_city:letter_red_valley` | the undelivered letter: for **Goody Hale** in Redford, from a son who was a clerk in Highcrown. Harmless without that pack |
+| `red_valley:post` | the undelivered letter, which is `royal_city`'s: for **Tam Corrie,** from his brother Jem, who was driving the first of the twelve wagons. Found by its tag, `post_red_valley`, so nothing happens without that pack |
 | `winter_march:answer` | Tam Corrie, Brother Marl, Lisle and Pell each have a line for whoever brought it |

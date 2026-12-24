@@ -40,4 +40,4 @@
 | `roses` | Amery, the gardener | the hedge cut back | 13 | 10,000 |
 | `silver` | Corbet Lisle | the silver counted, spoon by spoon. Can be done again | 14 | 14,000 |
 | `torcs` | Sib Crake, barrow robber | three torcs. Can be done again | 15 | 18,000 |
-| `letter` | Goody Hale | nothing. She has stopped asking. Needs `royal_city` | 10 | 3,000 |
+| (the post) | Tam Corrie | nothing. He was nine. Needs `royal_city`'s letter, and gives `red_valley:post` | any | 3,000 |
