@@ -97,6 +97,9 @@ pub struct Member {
     pub stabs: u32,
     /// area spells begun
     pub areas: u32,
+    /// how often it dropped, and how often it got up again
+    pub drops: u32,
+    pub raised: u32,
     /// of its gold, what's in the bank
     banked: f64,
     /// how much of what it can carry it carried, in percent, step by step
@@ -119,6 +122,9 @@ struct Walker<'a> {
     with: u32,
     /// it takes itself to be sneaking
     hidden: bool,
+    /// on the ground, but alive
+    down: bool,
+    lives: i16,
 }
 
 const NAMES: [&str; 6] = ["Ada", "Bert", "Cleo", "Dora", "Egon", "Flora"];
@@ -346,6 +352,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             foes: 0,
             with: 0,
             hidden: false,
+            down: false,
+            lives: w.session(id).unwrap().player().unwrap().lives,
         });
     }
     let lead = all[0].id;
@@ -410,8 +418,16 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             let p = w.session(id).unwrap().player().unwrap();
             n.members[i].exp = f64::from(p.exp) - start[i];
             n.members[i].gold = n.members[i].banked + purse(w, id);
-            let how = if p.hp <= 0 {
+            // a leader's client forgets its party when it drops, and doesn't invite it again: that
+            // ends the night. Anybody else can be helped up, till it dies
+            let down = p.hp <= 0;
+            let died = p.lives != all[i].lives;
+            let how = if died {
+                Some("died")
+            } else if down && i == 0 {
                 Some("fell")
+            } else if down {
+                None
             } else if hp < script.hang_up_below {
                 Some("hung up")
             } else if i > 0 && t - all[i].with > 15 {
@@ -421,6 +437,22 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             } else {
                 None
             };
+            if down != all[i].down && !died {
+                all[i].down = down;
+                if down {
+                    n.members[i].drops += 1;
+                } else {
+                    // up again, and off the party's list
+                    n.members[i].raised += 1;
+                    all[i].hidden = false;
+                    say(w, lead, &format!("invite {}", NAMES[i]));
+                    say(w, id, &format!("join {}", NAMES[0]));
+                }
+                if log {
+                    let what = if down { "drops" } else { "is up again" };
+                    println!("{} {} {what}", clock(t), NAMES[i]);
+                }
+            }
             if let Some(how) = how {
                 n.members[i].lost = Some((t, there, how));
                 if log {
@@ -440,9 +472,24 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
         }
         let here = room_of(w, lead);
         let up: Vec<usize> = (0..all.len())
-            .filter(|&i| n.members[i].lost.is_none())
+            .filter(|&i| n.members[i].lost.is_none() && !all[i].down)
+            .collect();
+        let fallen: Vec<SessionId> = (0..all.len())
+            .filter(|&i| n.members[i].lost.is_none() && all[i].down)
+            .map(|i| all[i].id)
             .collect();
         let ids: Vec<SessionId> = up.iter().map(|&i| all[i].id).collect();
+
+        // whoever is beside somebody on the ground stops the bleeding, fight or no fight
+        for &f in &fallen {
+            let p = w.session(f).unwrap().player().unwrap();
+            let (aided, name) = (p.aided != 0, p.firstname.clone());
+            let there = room_of(w, f);
+            if !aided && let Some(&i) = ids.iter().find(|&&i| room_of(w, i) == there) {
+                say(w, i, &format!("aid {name}"));
+            }
+        }
+        let friends: Vec<SessionId> = ids.iter().chain(&fallen).copied().collect();
 
         // a step made, or not
         if let Some((to, since)) = going {
@@ -555,7 +602,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 if !p.status.contains(PlayerStatus::SNEAKING) {
                     a.round.seen();
                 }
-                if let Some(line) = a.hero.types(w, a.id, &list, &ids, &mut a.round) {
+                if let Some(line) = a.hero.types(w, a.id, &list, &friends, &mut a.round) {
                     n.members[i].stabs += u32::from(line.starts_with("backstab"));
                     n.members[i].areas += u32::from(a.round.area);
                     say(w, a.id, &line);
@@ -572,7 +619,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     (c.copper, "copper"),
                 ] {
                     if n > 0 {
-                        collect(w, &ids, what, n as u32);
+                        collect(w, &ids, what, n);
                     }
                 }
                 for a in &mut all {
@@ -593,12 +640,26 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     println!("{} rests at {}%", clock(t), fit(w, lead).0);
                 }
             }
+            // nobody goes on while somebody is on the ground: they rest, and heal it by name
+            let wait = !fallen.is_empty();
             if resting && full {
                 resting = false;
             }
-            if resting {
+            if resting || wait {
                 n.resting += 1;
-                for &i in &ids {
+                let mut casts = Vec::new();
+                for &i in &up {
+                    let p = w.session(all[i].id).unwrap().player().unwrap();
+                    if wait
+                        && p.delay == 0
+                        && t % 5 == 0
+                        && let Some(line) = all[i].hero.raises(w, all[i].id, &friends)
+                    {
+                        say(w, all[i].id, &line);
+                        casts.push(all[i].id);
+                    }
+                }
+                for &i in ids.iter().filter(|i| !casts.contains(i)) {
                     let p = w.session(i).unwrap().player().unwrap();
                     if !p.status.contains(PlayerStatus::RESTING) && asked.is_multiple_of(5) {
                         say(w, i, "rest");
@@ -703,6 +764,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
     n.laps = step as f64 / len as f64;
     for i in 0..all.len() {
         if n.members[i].lost.is_none() {
+            if all[i].down {
+                n.members[i].lost = Some((secs, room_of(w, all[i].id), "down"));
+            }
             all[i].hero.leave(w, all[i].id);
         }
     }

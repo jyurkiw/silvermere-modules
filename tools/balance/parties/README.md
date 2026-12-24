@@ -16,6 +16,7 @@ balance walk parties/classes.toml --loop "Elder Grove Darkwood Ring Loop" --leve
 | `crowd.toml` | At how many monsters is an area spell worth its mana? |
 | `warlock.toml` | What is chainmail worth to a Warlock? |
 | `level20.toml` | What is the attack spell of level 20 worth to a caster? |
+| `four.toml` | Does the tool agree with a party that was really played in the Elder Grove? |
 | `five.toml` | A full party with its finds, and a sample of what can be set |
 | `five-at-8.toml` | The same five two levels earlier, with the sword they had then |
 

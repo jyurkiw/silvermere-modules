@@ -695,6 +695,14 @@ impl Hero {
             })
             .cloned()
             .collect();
+        // a pack may keep a power from a class: a Kensei has its own, and not the Mystic's
+        if class.magery == Magery::Kai {
+            let id = enter(world, "Testa", RING.room.0, MessageLevel::Low);
+            world.session_mut(id).unwrap().character = Some(c.clone());
+            book.retain(|s| silvermere_engine::lua::learns_power(world, id, s.number));
+            world.sessions.remove(&id);
+            world.ids.free(id);
+        }
         book.sort_by_key(|s| (s.level, s.number));
         let mut by_word: BTreeMap<String, Spell> = BTreeMap::new();
         for s in book {
@@ -922,6 +930,10 @@ impl Hero {
                 .filter_map(|&f| world.session(f)?.player())
                 .filter(|p| p.hp > 0)
                 .min_by_key(|p| part(p))?;
+            // somebody on the ground first: off the party's list, but a spell by name lands
+            if let Some(line) = self.raises(world, id, friends) {
+                return Some(line);
+            }
             let r = &self.build.rules;
             let line = if friends.len() > 1 {
                 r.heal_below
@@ -1002,6 +1014,25 @@ impl Hero {
             return None;
         }
         Some(format!("{} {foe}", play.word))
+    }
+
+    /// The heal it casts by name on a friend who is down, if there's one and it has the mana.
+    pub fn raises(&self, world: &World, id: SessionId, friends: &[SessionId]) -> Option<String> {
+        let me = world.session(id)?.player()?;
+        let down = friends
+            .iter()
+            .filter_map(|&f| world.session(f)?.player())
+            .filter(|p| p.hp <= 0 && (p.map, p.room) == (me.map, me.room))
+            .max_by_key(|p| p.hp)?;
+        let by_name = |s: &&Spell| {
+            s.mana <= me.mana
+                && !matches!(
+                    s.target,
+                    SpellTarget::OnSelf | SpellTarget::FullParty | SpellTarget::DivParty
+                )
+        };
+        let s = self.heals.iter().find(by_name)?;
+        Some(format!("{} {}", s.shortnm, down.firstname))
     }
 
     /// The mana that comes back by itself every 30 seconds.

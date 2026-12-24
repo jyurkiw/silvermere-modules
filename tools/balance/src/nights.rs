@@ -330,12 +330,14 @@ fn tell(c: &Case, base: &Case) -> String {
             |f: &dyn Fn(&walk::Member) -> f64| mean(&ms.iter().map(|m| f(m)).collect::<Vec<_>>());
         let _ = writeln!(
             out,
-            "     {} {:<12} {:>8.0} xp, lasted {:>2} of {}, attacked {:>5.0}s, {:>4.0} stabs, {:>3.0} area spells, load {:>2.0}%",
+            "     {} {:<12} {:>8.0} xp, lasted {:>2} of {}, dropped {:.1} (got up {:.1}), attacked {:>5.0}s, {:>4.0} stabs, {:>3.0} area spells, load {:>2.0}%",
             if c.party.test == Some(i) { ">" } else { " " },
             ms[0].class,
             all(&|m| m.exp),
             ms.iter().filter(|m| m.lost.is_none()).count(),
             ms.len(),
+            all(&|m| f64::from(m.drops)),
+            all(&|m| f64::from(m.raised)),
             all(&|m| f64::from(m.hunted)),
             all(&|m| f64::from(m.stabs)),
             all(&|m| f64::from(m.areas)),
@@ -348,7 +350,7 @@ fn tell(c: &Case, base: &Case) -> String {
 fn csv(cases: &[Case], hours: f64) -> String {
     let mut out =
         "party,level,night,laps,kills,fighting,resting,walking,banking,member,class,test,exp,gold,\
-                   hours,end,attacked,stabs,areas,load\n"
+                   hours,end,attacked,stabs,areas,load,drops,raised\n"
             .to_string();
     for c in cases {
         for (k, n) in c.nights.iter().enumerate() {
@@ -358,7 +360,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                 });
                 let _ = writeln!(
                     out,
-                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{}",
+                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{},{},{}",
                     c.party.name,
                     c.level,
                     k + 1,
@@ -376,7 +378,9 @@ fn csv(cases: &[Case], hours: f64) -> String {
                     m.hunted,
                     m.stabs,
                     m.areas,
-                    m.load()
+                    m.load(),
+                    m.drops,
+                    m.raised
                 );
             }
         }

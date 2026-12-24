@@ -19,7 +19,7 @@ run_below = 0            # hit points: 0 is never, MudPlay's own is 20
 
 [script]
 rested = 95              # it rests until everybody has this much of both
-hang_up_below = 5        # hit points: it hangs up, and is out until morning
+hang_up_below = 0        # hit points: it hangs up, and is out until morning. 0 is never
 shield = true            # fighters carry one, with a one-handed weapon
 bank_at = 65             # percent of what they can carry: when everybody has this, they go to
                          # the bank. Over 66 they'd walk slowly
