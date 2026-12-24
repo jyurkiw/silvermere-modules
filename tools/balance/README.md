@@ -40,7 +40,7 @@ The first full run: [design/results.md](design/results.md). What's next, classes
 
 Any class, made from its own record: `--party warrior`, `--party 'mage+priest'`.
 
-- **Race:** Halfling for a class with stealth, Human for one with spells, and Half-Orc for the rest.
+- **Race:** Halfling for a class with stealth, Human for one with spells, and Half-Orc for the rest ([defaults.toml](defaults.toml)).
 - **Stats** go up level by level, and are never taken back. Hit points are half of what each level could have given.
 - **Gear:** in each place, what makes the best fighter of what stock shops sell, that isn't limited or cursed, that their class and level may use, they can pay for along with their spells ([money](design/scripted.md#money)) and leaves them light enough to fight.
 - **Spells:** those there's a scroll of, or a Kai class's powers. Lasting ones are up when the fight starts.
@@ -50,10 +50,14 @@ Any class, made from its own record: `--party warrior`, `--party 'mage+priest'`.
 ## A night on a loop
 
 ```sh
-balance walk --loop "Caverns Under Black House" --mudplay ../MudPlay --party warrior+cleric+warlock --levels 7 --trials 20
+export MUDPLAY=C:/path/to/MudPlay
+balance walk parties/classes.toml          # every default class in a party of three
+balance walk --loop "Caverns Under Black House" --party warrior+cleric --levels 7 --nights 1
 ```
 
-Eight hours of a MudPlay loop in the real rooms, played as a script plays it: laps, experience, gold, and who was lost when. With `--trials 1` it prints what happens as it goes.
+Eight hours of a MudPlay loop in the real rooms, played as a script plays it: laps, experience, gold, and who was lost when. Parties are files, and comparing them is what they're for: [parties/README.md](parties/README.md). A single night prints what happens as it goes.
+
+What the tests take for granted (money at a level, race, stats, when to rest) is in [defaults.toml](defaults.toml). Some of it is a guess, and marked: correct it there.
 
 ## Keeping it right
 

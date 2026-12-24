@@ -1,0 +1,43 @@
+# What the tests take for granted when a party file doesn't say (parties/README.md). Correct it
+# here: it's read each time the tool runs. "guess" marks what nobody has measured yet.
+
+[night]
+hours = 8
+nights = 25
+
+# How a script plays, in percent. MudPlay's own settings, but for running: most people turn that
+# off. Any of these can also be set for one member of a party.
+[rules]
+rest_below = 60          # hit points: the party stops to rest
+rest_mana_below = 30
+heal_below = 70          # a healer heals whoever is under this, in a party
+heal_alone_below = 50    # and itself, alone
+bless_above = 70         # mana: lasting spells are cast again only above this
+run_below = 0            # hit points: 0 is never, MudPlay's own is 20
+
+[script]
+rested = 95              # it rests until everybody has this much of both
+hang_up_below = 5        # hit points: it hangs up, and is out until morning
+shield = true            # fighters carry one, with a one-handed weapon
+spare_weight = 200       # room left for rope and coins, so nobody is slowed by accident
+
+# What a class fights as.
+[race]
+stealth = "Halfling"
+magic = "Human"
+other = "Half-Orc"       # no magic, or Kai
+
+# Where stat points go, ten at a time round the list. "cast" is the stat its spells come from.
+[stats]
+caster = "cast+hea+agi"
+stealth = "agi+hea+str"
+stealth_magic = "agi+hea+str+cast"
+magic = "str+hea+agi+cast"
+other = "str+hea+agi"
+
+# Gold a character has had to spend on gear and spells by a level, all told. Between two levels it
+# grows evenly. A party's is a head, in one pot. Known: scale and chain at 6 or 7, and about 4,000 a
+# head banked at 12 by five who had bought their spells. The rest is a guess.
+[money]
+alone = [[1, 15], [5, 70], [7, 150], [10, 900], [12, 2000], [20, 25000], [30, 150000], [40, 600000]]
+party = [[1, 15], [5, 80], [7, 180], [10, 2200], [12, 5500], [20, 60000], [30, 300000], [40, 1000000]]

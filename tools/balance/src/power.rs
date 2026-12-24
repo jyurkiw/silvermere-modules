@@ -13,7 +13,7 @@ use anyhow::Context;
 use silvermere_engine::WorldSnapshot;
 use silvermere_types::enums::{Ability, ArmourType, Magery};
 use silvermere_types::ids::{ClassNo, SpellNo};
-use silvermere_types::records::Class;
+use silvermere_types::records::{Class, Race};
 
 use crate::arena::{Arena, Lair, lairs, read, strip};
 use crate::hero::{
@@ -217,16 +217,19 @@ fn orders(c: &Class, e: &Entry) -> Vec<Order> {
     out
 }
 
-fn build(c: &Class, level: u16, order: &Order, gear: Gear, play: &Play) -> Build {
+fn build<'a>(
+    races: impl IntoIterator<Item = &'a Race>,
+    c: &Class,
+    level: u16,
+    order: &Order,
+    gear: Gear,
+    play: &Play,
+) -> Build {
     Build {
-        class: c.number,
-        race: race_of(c),
-        level,
         order: order.clone(),
         gear,
         play: play.clone(),
-        cap: 0,
-        spare: 0,
+        ..crate::hero::build(c, race_of(races, c), level)
     }
 }
 
@@ -241,7 +244,14 @@ fn best_play(
     quick: bool,
 ) -> Build {
     let (n, tries) = if quick { (16, 6) } else { (40, 16) };
-    let usual = build(c, level, order, Gear::Best, &usual_play(c));
+    let usual = build(
+        a.world.races.values(),
+        c,
+        level,
+        order,
+        Gear::Best,
+        &usual_play(c),
+    );
     let hero = a.hero(&usual);
     let panel = panel(a, &hero, all, n);
     let mut best = (score(a, &hero, &panel, tries), hero);
@@ -280,7 +290,7 @@ fn best_play(
                 stab,
                 ..best.1.build.play.clone()
             };
-            let b = build(c, level, order, gear, &play);
+            let b = build(a.world.races.values(), c, level, order, gear, &play);
             if b.gear == best.1.build.gear && b.play == best.1.build.play {
                 continue;
             }
@@ -356,7 +366,14 @@ fn read_play(line: &str, s: &WorldSnapshot, es: &[Entry]) -> Option<(String, Bui
         opener: (opener != 0).then_some(SpellNo(opener)),
     };
     let order = Order::parse(f[2])?;
-    let b = build(c, f[1].parse().ok()?, &order, Gear::parse(f[3])?, &play);
+    let b = build(
+        &s.races,
+        c,
+        f[1].parse().ok()?,
+        &order,
+        Gear::parse(f[3])?,
+        &play,
+    );
     Some((e.key.clone(), b))
 }
 
@@ -499,7 +516,14 @@ pub fn run(o: &Opts) -> anyhow::Result<()> {
             .iter()
             .map(|(e, l)| {
                 let c = class(e);
-                build(c, *l, &usual_order(c), Gear::Best, &usual_play(c))
+                build(
+                    &world.races,
+                    c,
+                    *l,
+                    &usual_order(c),
+                    Gear::Best,
+                    &usual_play(c),
+                )
             })
             .collect();
         for pass in 1..=2 {
@@ -741,7 +765,14 @@ fn check(o: &Opts, world: &Arc<WorldSnapshot>, all: &[Lair], es: &[Entry]) -> an
         on_all("check", threads, world, jobs, |a, (e, l)| {
             as_entry(a, e, |a| {
                 let c = class(e);
-                let b = build(c, 24, &usual_order(c), Gear::Best, &usual_play(c));
+                let b = build(
+                    &world.races,
+                    c,
+                    24,
+                    &usual_order(c),
+                    Gear::Best,
+                    &usual_play(c),
+                );
                 let h = a.hero(&b);
                 (0..6)
                     .map(|k| a.fight(&h, &all[*l], seed(REAL, 24, *l, k), k % 2 == 0))

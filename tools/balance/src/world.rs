@@ -8,8 +8,7 @@ use std::time::Instant;
 
 use anyhow::{Context, bail};
 use silvermere::config::ScriptsCfg;
-use silvermere::{bridge, script_world};
-use silvermere_db::Db;
+use silvermere::script_world;
 use silvermere_engine::world::blank;
 use silvermere_engine::{World, WorldSnapshot};
 use silvermere_script::Kind;
@@ -80,26 +79,22 @@ fn copy_pack(from: &Path, to: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// The stock world and `packs`, with all they depend on.
-pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Result<Loaded> {
+/// The stock world and `packs`, with all they depend on. `dir` is a folder of its own for them,
+/// and `seed` what its lairs are filled by.
+pub fn load(
+    repo: &Path,
+    stock: &WorldSnapshot,
+    packs: &[String],
+    dir: &Path,
+    seed: u64,
+) -> anyhow::Result<Loaded> {
     let mut times = Vec::new();
     let mut clock = Instant::now();
     let mut lap = |what: &'static str, times: &mut Vec<(&'static str, f64)>| {
         times.push((what, clock.elapsed().as_secs_f64()));
         clock = Instant::now();
     };
-    let rt = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()?;
-    let url = format!(
-        "sqlite://{}?mode=ro",
-        db.display().to_string().replace('\\', "/")
-    );
-    let mut snapshot: WorldSnapshot = rt.block_on(async {
-        let db = Db::connect(&url).await?;
-        bridge::load_snapshot(&db).await
-    })?;
-    lap("read the stock database", &mut times);
+    let mut snapshot = stock.clone();
 
     // the packs asked for and theirs, copied as `scripts install` puts them
     let all: Vec<(Manifest, PathBuf)> = pack_dirs(repo)
@@ -150,7 +145,14 @@ pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Res
     }
     snapshot.rooms.push(ring_room());
     lap("lay them over the world", &mut times);
-    let mut world = World::load(GameConfig::default(), 64, snapshot, 1_700_000_000)?;
+    let mut world = World::load_seeded(
+        GameConfig::default(),
+        64,
+        snapshot,
+        1_700_000_000,
+        seed,
+        true,
+    )?;
     lap("build the world, its lairs filled", &mut times);
     let (mut kinds, mut rooms) = (Vec::new(), Vec::new());
     if let Some(sw) = &scripted {

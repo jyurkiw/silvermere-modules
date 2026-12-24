@@ -33,7 +33,7 @@ It plays as MudPlay does with its settings as they come, but for running:
 | | |
 |---|---|
 | Rest | below 60% hit points or 30% mana, until 95% |
-| Run | never: everybody fights until they drop. `--run 20` turns MudPlay's own setting on |
+| Run | never: everybody fights until they drop. `run_below = 20` turns MudPlay's own setting on |
 | Heal | in a fight below 70%, a bigger one below 40% |
 | Keep lasting spells up | while mana is above 70% |
 | Sneak | between rooms, if the class can |
@@ -43,7 +43,7 @@ It plays as MudPlay does with its settings as they come, but for running:
 
 **Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
 
-**Fighters carry a shield** and a one-handed weapon where they can (`--shield`), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
+**Fighters carry a shield** and a one-handed weapon where they can (`shield` in [defaults.toml](../defaults.toml)), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
 
 ## When it goes wrong
 
@@ -64,7 +64,7 @@ A stealth class's value is set by the way scripts reliably play it:
 
 Both are tried, and the better at each level is kept. The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
 
-**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `--slow` loads the leader to just past that line.
+**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `slow = true` loads the leader to just past that line.
 
 It still didn't pay there. Three stealth classes with a slow leader earned about 15% less in a night, and lost no fewer people; one Thief in a party of five made no clear difference. Time spent walking earns nothing. So gear leaves room for rope and coins, and going slowly is only ever tried on purpose. Harder loops may answer differently.
 
@@ -86,6 +86,8 @@ Built after the solo run, on the same loops and script. A party fights **tougher
 - **What a class is worth to a party:** the same party with that class in one place, against the others that could fill it. Each class is tried as leader and as follower, for a class can be poor at one and very good at the other.
 
 That may move the heavy armour classes up again: alone, armour's lead has nearly gone by level 50, but alone nobody has to stand in front.
+
+**The party for comparing classes is three:** Warrior, Cleric and Warlock. Alone, in twos and in threes is how most people play; five takes a lot of organizing. One of the three is swapped for the class under test, in the place it would take: Witchunter, Paladin or Ranger for the Warrior; Priest, Missionary or Druid for the Cleric; and for the Warlock every other default class, the Druid again among them ([parties/classes.toml](../parties/classes.toml)).
 
 ## Fair value
 

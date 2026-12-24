@@ -20,6 +20,8 @@ silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "
 silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
 silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
 anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
 tokio = { version = "1", features = ["rt"] }
 
 [profile.dev]

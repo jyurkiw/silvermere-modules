@@ -10,14 +10,9 @@ use silvermere_types::flags::PlayerStatus;
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 
 use crate::hero::{Hero, Round, ask, hush, say, tick};
+use crate::party::defaults;
 
-/// How a night is played, in percent: MudPlay's settings as they come, but for running. Most people
-/// turn that off, since what runs from a party seldom finds its way back.
-const REST: i32 = 60;
-const REST_MANA: i32 = 30;
-const RESTED: i32 = 95;
-const HANG: i32 = 5;
-const KEEP_UP: i32 = 70;
+/// How far somebody runs.
 const RUN_ROOMS: usize = 2;
 /// A lantern's light, held all night: it costs 2 gold and nobody goes down there without one.
 const LANTERN: i16 = 175;
@@ -230,18 +225,11 @@ pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
     Ok(odd)
 }
 
-/// `secs` of a loop. The first of the party leads. Under `run` percent of its hit points somebody
-/// runs (0: never). `slow`: the leader carries so much that it walks slowly. `log` prints what happens.
-pub fn night(
-    w: &mut World,
-    l: &Loop,
-    party: &[Hero],
-    secs: u32,
-    run: i32,
-    slow: bool,
-    log: bool,
-) -> Night {
+/// `secs` of a loop. The first of the party leads. `log` prints what happens.
+pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> Night {
     let mut n = Night::default();
+    let script = &defaults().script;
+    let rules = |i: usize| &party[i].build.rules;
     let mut all: Vec<Walker> = Vec::new();
     let needs = tools(w, l);
     for (i, hero) in party.iter().enumerate() {
@@ -271,7 +259,7 @@ pub fn night(
         });
     }
     let lead = all[0].id;
-    if slow {
+    if party[0].build.slow {
         let p = w.session(lead).unwrap().player().unwrap();
         let most = silvermere_engine::items::inventory::max_weight(w, p);
         // the first step past two thirds, and room for the coins
@@ -315,11 +303,11 @@ pub fn night(
             n.members[i].gold = purse(w, id);
             let how = if p.hp <= 0 {
                 Some("fell")
-            } else if hp < HANG {
+            } else if hp < script.hang_up_below {
                 Some("hung up")
             } else if i > 0 && t - all[i].with > 15 {
                 Some("left behind")
-            } else if i > 0 && hp < run && !foes(w, there).is_empty() {
+            } else if i > 0 && hp < rules(i).run_below && !foes(w, there).is_empty() {
                 Some("ran")
             } else {
                 None
@@ -419,7 +407,9 @@ pub fn night(
                     }
                 }
             }
-        } else if fleeing > 0 || (!list.is_empty() && fit(w, lead).0 < run && step > 0) {
+        } else if fleeing > 0
+            || (!list.is_empty() && fit(w, lead).0 < rules(0).run_below && step > 0)
+        {
             // back the way it came
             if fleeing == 0 {
                 fleeing = RUN_ROOMS;
@@ -486,13 +476,13 @@ pub fn night(
                     a.round = Round::default();
                 }
             }
-            let low = ids.iter().any(|&i| {
-                let f = fit(w, i);
-                f.0 < REST || f.1 < REST_MANA
+            let low = up.iter().any(|&i| {
+                let f = fit(w, all[i].id);
+                f.0 < rules(i).rest_below || f.1 < rules(i).rest_mana_below
             });
             let full = ids.iter().all(|&i| {
                 let f = fit(w, i);
-                f.0 >= RESTED && f.1 >= RESTED
+                f.0 >= script.rested && f.1 >= script.rested
             });
             if low && !resting {
                 (resting, asked) = (true, 0);
@@ -529,7 +519,7 @@ pub fn night(
                         .buffs
                         .iter()
                         .find(|s| !p.spells.contains(&s.number) && s.mana <= p.mana);
-                    if mana >= KEEP_UP
+                    if mana >= rules(i).bless_above
                         && let Some(s) = off
                         && t % 5 == 0
                     {

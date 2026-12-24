@@ -344,7 +344,7 @@ impl Arena {
         } else {
             self.reset(seed);
             let mut alone = [crate::hero::usual(&self.world, b.class, b.level)];
-            crate::hero::shop(&mut self.world, &mut alone);
+            crate::hero::shop(&mut self.world, &mut alone, None);
             self.caps.insert(key, alone[0].cap);
             alone[0].cap
         };

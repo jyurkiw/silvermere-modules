@@ -211,6 +211,7 @@ name = "balance"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "serde",
  "silvermere",
  "silvermere-db",
  "silvermere-engine",
@@ -219,6 +220,7 @@ dependencies = [
  "silvermere-testkit",
  "silvermere-types",
  "tokio",
+ "toml 1.2.3+spec-1.1.0",
 ]
 
 [[package]]
