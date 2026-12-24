@@ -38,7 +38,7 @@ fn going(z: &mut Zones, id: &str) -> bool {
 /// Kills every one of a kind there is, wherever it is.
 fn end_them(z: &mut Zones, id: SessionId, kind: &str) -> usize {
     let mut n = 0;
-    let rooms: Vec<_> = z.w.room_state.iter().map(|(k, _)| *k).collect();
+    let rooms: Vec<_> = z.w.room_state.keys().copied().collect();
     for r in rooms {
         for m in there(z, r, kind) {
             silvermere_engine::movement::move_user::set_user_location(&mut z.w, id, r, true);
