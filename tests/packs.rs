@@ -142,6 +142,14 @@ mod red_valley_zone;
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]
 mod room_command_room;
+#[path = "../zones/royal_city/tests/bosses.rs"]
+mod royal_city_bosses;
+#[path = "../zones/royal_city/tests/events.rs"]
+mod royal_city_events;
+#[path = "../zones/royal_city/tests/quests.rs"]
+mod royal_city_quests;
+#[path = "../zones/royal_city/tests/zone.rs"]
+mod royal_city_zone;
 #[path = "../classes/sohei/tests/definitions.rs"]
 mod sohei_definitions;
 #[path = "../classes/sohei/tests/forms.rs"]
@@ -164,6 +172,14 @@ mod warden_gear;
 mod warden_rest;
 #[path = "../classes/warden/tests/tame.rs"]
 mod warden_tame;
+#[path = "../zones/west_wood/tests/bosses.rs"]
+mod west_wood_bosses;
+#[path = "../zones/west_wood/tests/events.rs"]
+mod west_wood_events;
+#[path = "../zones/west_wood/tests/quests.rs"]
+mod west_wood_quests;
+#[path = "../zones/west_wood/tests/zone.rs"]
+mod west_wood_zone;
 #[path = "../zones/winter_march/tests/bosses.rs"]
 mod winter_march_bosses;
 #[path = "../zones/winter_march/tests/events.rs"]

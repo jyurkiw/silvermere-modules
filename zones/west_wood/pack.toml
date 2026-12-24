@@ -1,0 +1,15 @@
+name = "west_wood"
+version = "0.1.0"
+description = "The Shut Wood: the forest that closed on the west road out of Fourways, for levels 15 to 22"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "debugger", source = "jyurkiw/silvermere-modules:tools/debugger" },
+  { name = "events", source = "jyurkiw/silvermere-modules:systems/events" },
+  { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
+  { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
+  { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+]
+
+# design/story.md
