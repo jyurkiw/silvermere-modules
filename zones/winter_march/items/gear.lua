@@ -127,7 +127,7 @@ item('riders_boots', 'black rider\'s boots', SABATONS, 46, { ac = 82, dr = 20, c
 item('charger_barding', 'charger\'s breast-strap', BALDRIC, 46, { ac = 19, cost = 8500, abilities = { AlterHp = 18 } },
     'Black leather with a steel horse on it, rearing. It\'s warm on the one side, as if from something breathing.')
 item('clerks_sleeves', 'clerk\'s oversleeves', BRACERS, 46, { ac = 16, dr = 8, cost = 8000, abilities = { Mana = 16 } },
-    'Black cotton with elastic at the elbow, to save the cuffs. The ink on them is still trying to spell something.')
+    'Black cotton with tapes at the elbow, to save the cuffs. The ink on them is still trying to spell something.')
 item('coat_of_nobody', 'coat of nobody', TUNIC, 46, { ac = 152, cost = 12000, abilities = { ColdDefence = 8 } },
     'A good plain coat. When you do it up it settles about you with a sort of sigh.')
 item('white_gloves', 'bailiff\'s white gloves', SILK_GLOVES, 46, { ac = 42, cost = 8500, abilities = { Mana = 10 } },

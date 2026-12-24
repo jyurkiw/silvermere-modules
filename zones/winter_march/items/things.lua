@@ -49,7 +49,7 @@ thing('hearth_ember', 'live ember', { 'A coal the size of a walnut, in a twist o
 thing('half_stave', 'half a stave', { 'Half of a split ash stick, as long as your forearm. The', 'letters on it have been cut in two down their middles.' }, {
     'It\'s the left half. If you\'ve the other you could read it. You can tell that there were three words, and that they meant them.' })
 thing('whole_stave', 'the mended stave', { 'Two halves of an ash stick, bound together with a plait of', 'white hair.' }, { 'WE WILL SEND.' })
-thing('heart_of_ice', 'heart of ice', { 'A knot of clear ice as big as a fist. It ticks.' })
+thing('heart_of_ice', 'heart of ice', { 'A knot of clear ice as big as a fist. It ticks.' }, nil, { cost = 250, currency = 'Gold' })
 thing('measuring_rod', 'measuring rod', { 'A brass rod marked off in inches, with A. THWAITE and a', 'year on it. It has moved four inches.' })
 thing('blue_salt', 'lump of blue salt', { 'It\'s as blue as a jay, and bitter, and then sweet.' })
 

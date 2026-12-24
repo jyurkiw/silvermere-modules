@@ -46,7 +46,7 @@ kind{ id = 'colour_serjeant', index = 6064, tier = 48, rank = 'elite', name = 'c
 
 kind{ id = 'adjutant', tier = 48, rank = 'boss', name = 'Adjutant Sefton Grey', undead = true,
     desc = [[A slight, neat, grey man with a book under his arm. He looks after everything. He looks after the Marshal most of all. He'd have you know that the Marshal isn't to be disturbed, and he
-        has a pistol-crossbow in the hand under the book.]],
+        has a little crossbow in the hand under the book.]],
     blows = { { 'shoots a bolt into', 'shoots a bolt at', 45 }, { 'opens the arm of', 'flicks a paper-knife at', 55, 4 } },
     drops = { { 'adjutants_knife', 25 }, { 'adjutants_coat', 25 }, { 'adjutants_robe', 25 }, { 'adjutants_plate', 25 } },
     death = '"He\'ll want his fire made up at six," says Sefton Grey. He tries to write it down.' }

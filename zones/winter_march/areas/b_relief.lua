@@ -90,7 +90,7 @@ kit.area{
         L = N('drill_barn', 'The Drill Barn', [[A long barn with a beaten floor. Two lines of footprints have been painted down the middle, left and right, and HAY is written in the left ones, STRAW in the right. A mirror's been hung at the end, so that you can see what he sees.]], { flags = SAFE,
               trainer = sm.id.trainer('relief_drill'), who = 'brannock' }),
     },
-    links = { { 'hospice_yard', rb.S, 'drift_head' }, { 'tower_foot', rb.U, 'tower_top' } },
+    links = { { 'hospice_yard', rb.S, 'drift_head' }, { 'north_gate', rb.N, 'field_edge' }, { 'tower_foot', rb.U, 'tower_top' } },
 }
 
 kit.area{
