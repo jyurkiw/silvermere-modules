@@ -18,8 +18,8 @@ M.SPINNER = kind{
         keeps one foot on it, as you'd keep a hand on a purse.]],
     pays = 1250, maxhp = 200, ac = 46, dr = 2, magicres = 52,
     attacks = {
-        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 96, min = 24, max = 62, energy = 1000 },
-        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 96, min = 24, max = 62,
+        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 96, min = 22, max = 56, energy = 1000 },
+        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 96, min = 22, max = 56,
           energy = 1000, hitspell = spells.SPINNER_VENOM },
     },
     items = { { item = things.GREY_THREAD, pct = 35 }, { item = gear.SILK_GLOVES, pct = 4 } },
@@ -69,10 +69,10 @@ M.THRUM = make.boss{
     id = 'thrum', name = 'the Thrum', gender = 'she',
     desc = [[The hum in the walls is her. She fills the middle of the web, grey and soft, as big as a cottage, with a great
         many hands. Every thread in the hollows comes in here, and she has hold of all of them.]],
-    pays = 34000, maxhp = 1400, ac = 48, dr = 4, magicres = 58,
+    pays = 34000, maxhp = 1100, ac = 48, dr = 4, magicres = 58,
     attacks = {
-        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 80, accuracy = 102, min = 20, max = 50, energy = 500 },
-        { name = 'fang', verb = 'sinks her fangs into', miss_verb = 'strikes at', pct = 20, accuracy = 102, min = 20, max = 50,
+        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 80, accuracy = 100, min = 16, max = 38, energy = 500 },
+        { name = 'fang', verb = 'sinks her fangs into', miss_verb = 'strikes at', pct = 20, accuracy = 100, min = 16, max = 38,
           energy = 500, hitspell = spells.SPINNER_VENOM },
     },
     items = { { item = things.THRUM_SHUTTLE, pct = 100 }, { item = gear.THRUM_ROBES, pct = 35 }, { item = gear.THRUM_CORD, pct = 35 } },

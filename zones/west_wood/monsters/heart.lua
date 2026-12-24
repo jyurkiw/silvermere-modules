@@ -51,8 +51,8 @@ M.ELDEST = kind{
     id = 'eldest_asker', name = 'eldest asker', gender = 'she',
     desc = [[She came in with Mother Alder, the first night. She's rooted to the knee, and she has no voice left at all. Her lips
         still move, exactly in time with something you can feel through the ground.]],
-    pays = 4800, maxhp = 470, ac = 50, dr = 4, magicres = 68, charmlvl = 30, followpct = 0,
-    attacks = { blow('staff', 'strikes', 'swings a staff at', 102, 16, 40) },
+    pays = 4800, maxhp = 400, ac = 50, dr = 4, magicres = 68, charmlvl = 30, followpct = 0,
+    attacks = { blow('staff', 'strikes', 'swings a staff at', 102, 14, 34) },
     spells = { { spell = spells.BARBED_WORD, pct = 60 } },
     cash = { gold = 35 },
     items = { { item = gear.ASKERS_ROBE, pct = 8 }, { item = gear.HAWTHORN_CIRCLET, pct = 8 }, { item = things.OAK_TOKEN, pct = 100 } },

@@ -153,20 +153,20 @@ fn the_thrums_silk_is_cut_or_struggled_out_of() {
 fn the_reeve_is_only_hurt_while_the_bell_rings() {
     let (mut z, key, m, ids) = fight("reeves_hall", "reeve", &["Ann", "Bea"]);
     let hurt = |z: &mut Zones| {
-        set_hp(z, m, 1700);
+        set_hp(z, m, 1200);
         rounds(&mut z.w, 1);
-        set_hp(z, m, 1500);
+        set_hp(z, m, 1000);
         rounds(&mut z.w, 1);
         hp(z, m)
     };
-    assert_eq!(hurt(&mut z), 1650);
+    assert_eq!(hurt(&mut z), 1150);
     z.go(ids[1], "west_wood:the_belfry");
     assert!(z.say(ids[1], "ring the bell").contains("the bell speaks"));
     assert!(z.say(ids[1], "ring bell").contains("still swinging"));
-    assert_eq!(hurt(&mut z), 1500);
+    assert_eq!(hurt(&mut z), 1000);
     assert!(z.seen(ids[0]).contains("puts down his pen"));
     z.w.wall += 60;
-    assert_eq!(hurt(&mut z), 1650);
+    assert_eq!(hurt(&mut z), 1150);
     let _ = key;
     lua::stop();
 }

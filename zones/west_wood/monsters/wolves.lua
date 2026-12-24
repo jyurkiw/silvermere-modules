@@ -70,8 +70,8 @@ M.GREY_DAM = make.boss{
     id = 'grey_dam', name = 'the Grey Dam', gender = 'she',
     desc = [[A she-wolf as tall as a pony, and old, with a grey face and a coat full of scars that have been licked clean. She
         has whelps behind her. She's never far from them, and they're never far from her.]],
-    pays = 26000, maxhp = 1150, ac = 50, dr = 4, magicres = 55,
-    attacks = { blow('bite', 'closes her jaws on', 'lunges at', 100, 18, 46) },
+    pays = 26000, maxhp = 950, ac = 50, dr = 4, magicres = 55,
+    attacks = { blow('bite', 'closes her jaws on', 'lunges at', 100, 16, 38) },
     items = { { item = things.DAM_COLLAR, pct = 100 }, { item = gear.DAMS_TOOTH, pct = 35 }, { item = gear.GREY_MANTLE, pct = 35 } },
     cash = { gold = 60 },
     death = 'The Grey Dam lies down across the mouth of the den, as she always has.',

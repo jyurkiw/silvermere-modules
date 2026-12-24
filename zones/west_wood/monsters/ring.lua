@@ -63,11 +63,11 @@ M.FATHER_YEW = make.boss{
     id = 'father_yew', name = 'Father Yew', gender = 'he',
     desc = [[A very old druid with a very straight back, in a robe the red of yew wood. He's done the listening for all of them
         for twenty-two years, and there's a root in his ear. "Hush," he says, not to you.]],
-    pays = 52000, maxhp = 1750, ac = 54, dr = 4, magicres = 70,
+    pays = 52000, maxhp = 1350, ac = 54, dr = 4, magicres = 70,
     attacks = {
-        { name = 'staff', verb = 'strikes', miss_verb = 'swings a staff at', pct = 85, accuracy = 106, min = 18, max = 46, energy = 500 },
-        { name = 'needles', verb = 'drives a fistful of needles into', miss_verb = 'swings a staff at', pct = 15, accuracy = 106,
-          min = 18, max = 46, energy = 500, hitspell = spells.YEW_STING },
+        { name = 'staff', verb = 'strikes', miss_verb = 'swings a staff at', pct = 85, accuracy = 104, min = 15, max = 37, energy = 500 },
+        { name = 'needles', verb = 'drives a fistful of needles into', miss_verb = 'swings a staff at', pct = 15, accuracy = 104,
+          min = 15, max = 37, energy = 500, hitspell = spells.YEW_STING },
     },
     spells = { { spell = spells.BARBED_WORD, pct = 45 } },
     items = { { item = things.YEW_CUP, pct = 100 }, { item = gear.YEW_BOW, pct = 30 }, { item = gear.YEW_SICKLE, pct = 30 } },

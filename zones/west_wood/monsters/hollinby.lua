@@ -17,7 +17,7 @@ M.NEIGHBOUR = kind{
     desc = [[A man in his nightshirt, with a holly tree. It went in at the foot and it's come out at the shoulder, and it's in
         berry. His eyes are shut. He nods to you, as one does.]],
     pays = 1450, maxhp = 250, ac = 44, dr = 4, magicres = 52, followpct = 10,
-    attacks = { blow('limb', 'clubs', 'swings a limb at', 100, 28, 68, 1) },
+    attacks = { blow('limb', 'clubs', 'swings a limb at', 98, 26, 62, 1) },
     cash = { silver = 50, gold = 8 },
     items = { { item = things.HOLLIN_KEY, pct = 20 }, { item = gear.HOLLY_CUDGEL, pct = 4 } },
     death = 'The rooted neighbour lies down, turns over, and pulls the leaves up to his chin.',
@@ -42,7 +42,7 @@ M.HOUND = kind{
     desc = [[It was a sheepdog. Now it's mostly holly. It's going round and round you, close in, and always the same way, as
         though there were a gate somewhere it meant you to go through.]],
     pays = 1250, maxhp = 190, ac = 50, dr = 3, magicres = 52, followpct = 70,
-    attacks = { blow('bite', 'bites', 'snaps at', 100, 22, 58, 1) },
+    attacks = { blow('bite', 'bites', 'snaps at', 98, 20, 52, 1) },
     items = { { item = gear.HOUND_COLLAR, pct = 4 } },
     death = 'The hollin hound lies down with its chin on its paws, and looks up the street.',
     names = { before = { 'prickly', 'panting', 'old' }, keep = true },
@@ -63,8 +63,8 @@ M.REEVE = make.boss{
     id = 'reeve', name = 'the Reeve of Hollinby', gender = 'he',
     desc = [[He's sitting behind his table with a pen, and the oak has grown up through the chair, and through him, and through
         the roof. He's counting the village. He's been one short for twenty-two years, and he looks up at you.]],
-    pays = 42000, maxhp = 1700, ac = 58, dr = 9, magicres = 60,
-    attacks = { blow('bough', 'brings a bough down on', 'brings a bough down at', 104, 22, 54) },
+    pays = 42000, maxhp = 1300, ac = 52, dr = 6, magicres = 60,
+    attacks = { blow('bough', 'brings a bough down on', 'brings a bough down at', 102, 17, 41) },
     items = { { item = things.REEVES_BOOK, pct = 100 }, { item = gear.REEVES_STAFF, pct = 35 }, { item = gear.OAK_PLATE, pct = 35 } },
     cash = { gold = 110 },
     death = 'The Reeve writes down one more, looks at the sum, and puts the cap on the ink.',
