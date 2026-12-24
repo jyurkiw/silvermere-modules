@@ -115,9 +115,9 @@ M.DICKON = person{
         .. 'I don\'t want to."',
     answers = {
         { 'RIGHT', '"I could have had these knots off days ago. But where\'d I go? The rides have all moved. Mine used to come out '
-            .. 'by the sled way, and now it doesn\'t come out."' },
+            .. 'by the sled way, and now it doesn\'t come out."', clause = 'west_wood_dickon' },
         { 'AMOS', '"He had his axe in his hand. I said put it down. He\'s under the big OAK, up the Gallows Ride. ROOKER never touched '
-            .. 'him. It was the oak."' },
+            .. 'him. It was the oak."', clause = 'west_wood_dickon' },
         { 'OAK', '"Don\'t stand under it. I\'m not joking."' },
         { 'WILL', '"Wilkin went after the SMOKE. He saw a chimney going, over west. There\'s no chimneys over west. There\'s nobody '
             .. 'there."' },
@@ -139,7 +139,7 @@ M.MAUD = person{
         .. 'PALE is down, and you\'ll have met the WOLVES. Sit, if you like. The kettle\'s on."',
     answers = {
         { 'PALE', 'Maud turns back a page of the ledger.', clause = 'west_wood_maud' },
-        { 'MAP', 'Maud turns back a page of the ledger.', clause = 'west_wood_maud' },
+        { 'MAP', 'Maud looks at the pale patch on the wall.', clause = 'west_wood_maud_map' },
         { 'WOLVES', 'Maud turns over a page of the ledger, and it takes her a while.', clause = 'west_wood_maud' },
         { 'TOKENS', 'Maud gets up, and takes down another book. It\'s thinner.', clause = 'west_wood_maud' },
         { 'ORDER', '"I had one. \'The verderers to be clear of the wood by dusk.\' By dusk! It came at noon the next day. The boy who '
@@ -227,8 +227,9 @@ M.ORME = person{
         { 'REEVE', '"Aubrey Stott. He was a good reeve and a bad neighbour. He can\'t abide anybody missing. You\'d have to have somebody '
             .. 'up here pulling this, to get a word in."' },
         { 'JENNET', '"She\'s held that wheel for twenty-two years," says Orme. "I\'ve only sat here."' },
-        { 'BOY', '"The king\'s rider? He\'d a letter for the druids, and another for the marshal, and he was crying so hard that he gave me '
-            .. 'the wrong one to hold. It had the crown on it. I never read it. I\'ve had twenty-two years to be sorry for that."' },
+        { 'BOY', '"The king\'s rider? He went up to the druids with a letter, and he was crying so hard that he\'d lost his hat. He came by '
+            .. 'again that last night with one from HER, going home, as fast as he could ride. I called out good night. I expect that '
+            .. 'he got through. I\'ve always liked to think so."' },
         { 'ALDER', '"I can feel her. It\'s all one root, you know, once you\'re in it. She\'s so tired. Would you tell her that Hollinby '
             .. 'doesn\'t, well. Tell her we slept very well."' },
     },
@@ -253,8 +254,8 @@ M.ELDER = person{
             .. 'done. Then you say THANK you, and you stop. That\'s all the mystery there is."' },
         { 'THANK', '"Nobody\'s ever said it to her," says Sister Elder.' },
         { 'LETTER', '"It had a crown on it. The boy read it out, because he\'d been told to. \'Close the road, and keep it closed until '
-            .. 'I send word.\' She asked him what the WORD was. He didn\'t know. He\'d not been told there\'d be a question."' },
-        { 'WORD', '"There isn\'t one. That\'s what I think. I think somebody forgot. I said so in the ring, and YEW stopped speaking to '
+            .. 'I send word.\' She asked him what the WORD was, and he didn\'t know. So she wrote it down, and he said that he\'d go and ask."' },
+        { 'WORD', '"He never came back. She thinks that he\'s on his way. I think somebody forgot. I said so in the ring, and YEW stopped speaking to '
             .. 'me."' },
         { 'YEW', '"He hears marching. He\'s had his ear to it for twenty-two years, and he says that they\'re just the other side. If she '
             .. 'stops they\'ll come through, four thousand of them, and none of them breathing. He might be right. He\'s often '

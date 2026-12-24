@@ -27,9 +27,9 @@ zone:area{
         '  |  \\ /   \\  |  /   \\',
         '  3   3 R   6-L-y   J 7',
         '  |   | |     |     | |',
-        '  c S c H   W-1-O   I b K',
+        '  c S c H   W-g-O   I b K',
         '  | | | |   |   |   | | |',
-        'B-1-s-s-1-s-s-s-s-s-s-1-s-G',
+        'B-1-s-s-1-s-s-s-1-s-s-1-s-G',
         '   \\  |   |   |   | | | |',
         '    r 2   r-2 2   m a 2 a',
         '    |     |       | |   |',
@@ -72,8 +72,10 @@ zone:area{
         W = { id = 'village_well', name = 'The Village Well', spawn = STREET, light = DIM, desc = [[The well has a
             tiled roof and a good chain. There's no water in it that you can hear. Roots have gone down over the lip
             on every side, thick as a man's leg, like people looking in. With those, and the chain, you could climb.]] },
-        g = { name = 'The Green', spawn = STREET, light = DIM, desc = [[The village green has a chestnut, and a seat
-            round it. It was the only tree in the place, once. It's the only one now that looks surprised.]] },
+        g = { id = 'the_green', name = 'The Green', spawn = kit.lair(2300, 2302, 3), light = DIM, desc = [[The green
+            has a chestnut, and a seat round it. It was the only tree in the place, once. A lad is asleep on the seat,
+            black to the eyes with charcoal, with red wool round his wrist. He's not been here long. It's only up to
+            his knees.]] },
         O = { id = 'the_stocks', name = 'The Stocks', spawn = STREET, light = DIM, desc = [[The stocks have put out
             leaves. There's a board by them for notices, and just one on it: MEETING SUNDAY AFTER CHURCH about the
             SOLDIERS and who is to PAY FOR THE GEESE. A. Stott, Reeve.]] },

@@ -46,10 +46,10 @@ thing('heartrot', 'fist of heartrot', [[Wood, once. It's white, wet and stringy,
 thing('army_token', 'soldier\'s token', [[A lead disc on a cord, stamped with a black horse, and on the back a name and a village. The royal army gives a man two. One's
     for whoever finds him.]])
 thing('dispatch_bag', 'dispatch bag', [[A royal courier's bag, sealed in red wax with a black horse. The strap's been cut through from in front. Water has had
-    everything in it but one oilskin packet, and that's marked: BY HAND. FOR AN ANSWER.]])
+    everything in it but one oilskin packet, and that's marked: ALDRIC. BY HAND. WAIT FOR AN ANSWER.]])
 thing('oak_token', 'oak-apple', 'A hard brown gall on a loop of wool. The druids wear one for every year they\'ve been listened to.')
-thing('yew_cup', 'silver cup', [[A plain silver cup, black with age. There's a seal pressed in the wax round the foot: a tower with a crack down it, and the letter
-    V.]])
+thing('yew_cup', 'silver cup', [[A plain silver cup, black with age. There's a seal pressed in the wax round the foot: a pear tree, over a gate, and the gate's
+    shut.]])
 thing('alder_sprig', 'green alder sprig', [[Three leaves and a cone, broken off clean. The cut end's gone red. It stays green, whatever you do with it.]])
 
 return M

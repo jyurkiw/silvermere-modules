@@ -11,7 +11,7 @@ pub fn load() -> Zones {
 }
 
 /// What only an event or a boss brings.
-const SCRIPTED: &[&str] = &["alder_sucker", "dam_whelp", "moon_wolf", "white_hunger"];
+const SCRIPTED: &[&str] = &["alder_sucker", "alder_woman", "dam_whelp", "moon_wolf", "white_hunger"];
 
 /// What only a quest, a thing in a room or the end of the story gives.
 const PAID: &[&str] = &[
