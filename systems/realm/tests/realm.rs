@@ -3,6 +3,7 @@
 
 use crate::realm_zones::{Allow, Zones};
 use silvermere_engine::lua;
+use silvermere_engine::movement::move_user::move_user;
 
 const TOML: &str = "name = \"toy\"\nversion = \"1.0.0\"\ndescription = \"x\"\nrequires = \">=1\"\norigin = \"x\"\n\
     depends = [{ name = \"realm\", source = \"x\" }, { name = \"old_trade_road\", source = \"x\" }]\n";
@@ -45,7 +46,8 @@ z:area{ id = 'field', at = { 1, -1 },
   ways = { h = rb.hidden_exit{ bonus = 50 } },
   links = { { 'pond', rb.D, 'bed' } } }
 z:area{ id = 'under', at = { 4, -4 }, z = -1, rows = { 'B' },
-  legend = { B = { id = 'bed', name = 'The Bed of the Pond', desc = 'It\'s cold and black, and the mud takes your boots to the ankle and thinks about the rest of you.' } },
+  legend = { B = { id = 'bed', name = 'The Bed of the Pond', desc = 'It\'s cold and black, and the mud takes your boots to the ankle and thinks about the rest of you.',
+    spawn = rb.lair{ type = 'arena-spawn', group = 'NPC', always = { MILLER }, monsters = { MILLER }, min = 1, max = 1, regendelay = 10 } } },
   links = { { 'bed', rb.U, 'pond' } } }
 local story = realm.story('toy')
 story:quest{ key = 'eels', name = 'The Eels', description = 'Kill eels.', level = 10, not_yet = '"Grow a bit."',
@@ -95,6 +97,18 @@ fn a_drawing_is_a_zone_that_passes_every_check() {
     assert_eq!(z.w.rooms[&last].name, "The Way Through");
     assert_eq!(z.w.rooms[&last].exits[6].target, z.room("toy:gate").room);
     assert_eq!(at("gate").exits[5].target, last.room);
+    lua::stop();
+}
+
+#[test]
+fn whoever_is_always_in_a_room_is_there_as_a_player_walks_in() {
+    let mut z = toy();
+    let ann = z.enter("Ann", "toy:pond", 10);
+    z.seen(ann);
+    // 9 is down
+    assert!(move_user(&mut z.w, ann, 9, 0));
+    let seen = z.seen(ann);
+    assert!(seen.contains("Also here: miller"), "{seen}");
     lua::stop();
 }
 

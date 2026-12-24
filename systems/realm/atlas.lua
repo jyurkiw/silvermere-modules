@@ -111,6 +111,18 @@ end
 local WAYS = { ['-'] = true, ['|'] = true, ['/'] = true, ['\\'] = true, X = true }
 
 -- What a legend's kind says, with what it's like.
+-- Whoever is always in a room (an 'arena-spawn' lair's `always`: a shop's keeper) is there as a player walks in, before
+-- they're shown it. Commons brings them with the next combat round, and till then the shop looks shut.
+local function keep(map, room, arena)
+    sm.room.on('before_enter', { map = map, rooms = { room }, who = 'player' }, function()
+        local here = {}
+        for _, m in ipairs(sm.room.monsters(map, room)) do here[m.number] = true end
+        for _, kind in ipairs(arena.always) do
+            if not here[kind] then sm.room.spawn(map, room, { monster = kind, no_delay = not arena.delay }) end
+        end
+    end)
+end
+
 local function kind_of(area, legend, c)
     local k = legend[c] or fail('%s: the legend has no %q', area, c)
     if not k.like then return k end
@@ -258,6 +270,10 @@ function Zone:area(o)
         rb.link(g, self.first, rb.BACK[self.apex.dir], self.last)
     end
     rb.define(g, { pack = self.pack, map = self.map })
+    for _, cell in ipairs(order) do
+        local arena = cell.kind.spawn and cell.kind.spawn.arena
+        if arena and arena.always then keep(self.map, self:room(cell.id), arena) end
+    end
     local out = { id = {}, ids = {}, by = by }
     for _, cell in ipairs(order) do
         out.id[cell.cx .. ',' .. cell.cy] = cell.id

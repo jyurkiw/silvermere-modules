@@ -19,7 +19,7 @@ use silvermere_engine::combat::kill_monster::check_kill_monster_with;
 use silvermere_engine::commands::input::execute_input;
 use silvermere_engine::lua::{self, ScriptSetup, rooms};
 use silvermere_engine::monsters::generate::{Reason, Request, generate_monster};
-use silvermere_engine::movement::move_user::set_user_location;
+use silvermere_engine::movement::move_user::{MoveType, move_user, set_user_location};
 use silvermere_engine::player_session::AccountRef;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SeededRng, SessionId, World};
@@ -334,6 +334,77 @@ impl Zones {
 
     pub fn exp(&mut self, id: SessionId) -> i64 {
         plr(&mut self.w, id).exp as i64
+    }
+
+    /// Walks into every lair of a pack's, the game's own kind and the dens, from the room next to it,
+    /// and gives how many there are. Whoever lives there is in the room as it's shown: a lair that
+    /// fills after that looks empty to somebody passing through. `but` are the rooms that are empty
+    /// on purpose till something's done, and are to be.
+    pub fn walk_into_lairs(&mut self, pack: &str, but: &[&str]) -> usize {
+        let mine = self.rooms_of(pack);
+        let lairs: Vec<RoomKey> = mine
+            .keys()
+            .copied()
+            .filter(|k| {
+                let r = &self.w.rooms[k];
+                // a den's room isn't of the type Lair: a script fills it
+                let own = (r.minlevel > 0 && r.maxlevel > 0) || r.genmonster.0 != 0;
+                let den = self
+                    .defs
+                    .lairs
+                    .iter()
+                    .any(|l| (l.map, l.room) == (k.map.0, k.room.0));
+                den || r.room_type == RoomType::Lair && own
+            })
+            .collect();
+        assert!(!lairs.is_empty(), "{pack} has no lairs");
+        let id = self.enter("Walker", &format!("{pack}:{}", mine[&lairs[0]]), 1);
+        let mut wrong = Vec::new();
+        for &lair in &lairs {
+            let name = &mine[&lair];
+            // any room with an exit to it, one that can be walked if there is one
+            let doors: Vec<(RoomKey, usize)> = self
+                .w
+                .rooms
+                .iter()
+                .flat_map(|(k, r)| r.exits.iter().enumerate().map(move |(d, e)| (*k, d, e)))
+                .filter(|(k, _, e)| target(*k, e) == Some(lair))
+                .map(|(k, d, _)| (k, d))
+                .collect();
+            let mut seen = None;
+            for (from, dir) in doors {
+                // as they were at the start: nobody has been here
+                set_user_location(&mut self.w, id, from, false);
+                rooms::run_queued(&mut self.w);
+                let p = plr(&mut self.w, id);
+                (p.hp, p.delay) = (30_000, 0);
+                self.seen(id);
+                if move_user(&mut self.w, id, dir as i16, MoveType::Walk.code())
+                    && self.here(id) == lair
+                {
+                    seen = Some(self.seen(id));
+                    break;
+                }
+            }
+            // behind a door, or a word: put there, which shows them nothing
+            let walked = seen.is_some();
+            let seen = seen.unwrap_or_else(|| self.go(id, &format!("{pack}:{name}")));
+            // and where it's too dark to see who, that they're there has to do
+            let blind = !walked || seen.contains("too dark") || seen.contains("very dark");
+            let held = self.w.room_state[&lair].monsters.iter().any(|m| m.0 != 0);
+            let empty = !(seen.contains("Also here:") || blind && held);
+            if empty != but.contains(&&**name) {
+                wrong.push(format!("{name}: {seen}"));
+            }
+        }
+        assert!(
+            wrong.is_empty(),
+            "{pack}: {} of {} lairs look wrong on the way in\n{}",
+            wrong.len(),
+            lairs.len(),
+            wrong.join("\n")
+        );
+        lairs.len()
     }
 
     // ---------------------------------------------------------------- the checks
