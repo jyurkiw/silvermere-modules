@@ -565,12 +565,16 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 // it waits for the others, as a leader's client does
                 let busy = busy || ids.iter().any(|&i| room_of(w, i) != here);
                 if !busy && let Some((d, kind)) = way(w, here, to) {
-                    if matches!(kind, ExitType::Door | ExitType::Gate) {
-                        say(w, lead, &format!("open {}", word(d)));
+                    // a locked door is bashed till it gives, as a leader's client does
+                    let shut = matches!(kind, ExitType::Door | ExitType::Gate)
+                        && ask(w, lead, &format!("open {}", word(d))).contains("is locked");
+                    if shut {
+                        say(w, lead, &format!("bash {}", word(d)));
+                    } else {
+                        let line = typed(w, here, d, kind);
+                        say(w, lead, &line);
+                        going = Some((to, t));
                     }
-                    let line = typed(w, here, d, kind);
-                    say(w, lead, &line);
-                    going = Some((to, t));
                 }
             }
         }
