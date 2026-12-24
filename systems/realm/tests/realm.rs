@@ -113,6 +113,13 @@ fn whoever_is_always_in_a_room_is_there_as_a_player_walks_in() {
 }
 
 #[test]
+fn a_walk_into_every_lair_finds_somebody_in_each() {
+    // the den at the gate, and the miller's
+    assert_eq!(toy().walk_into_lairs("toy", &[]), 2);
+    lua::stop();
+}
+
+#[test]
 fn a_drawing_that_is_wrong_stops_the_load() {
     for (from, to, why) in [
         ("at = { 1, -1 }", "at = { 1, 1 }", "outside the wedge"),
