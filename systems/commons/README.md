@@ -554,7 +554,7 @@ rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
 #### Dens
 
 `rooms.lair { type = 'den', ... }` is a lair that's different each time. When a player walks in it
-draws how many there are, and which. They're all there at once, and it draws again some minutes after the
+draws how many there are, and which. They're all there at once, before the player is shown the room, and it draws again some minutes after the
 last of them is dead.
 
 | Field | What it is |
