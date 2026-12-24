@@ -136,6 +136,16 @@ mod quest_tracker;
 mod realm;
 #[path = "../systems/realm/tests/zones.rs"]
 mod realm_zones;
+#[path = "../zones/red_valley/tests/events.rs"]
+mod red_valley_events;
+#[path = "../zones/red_valley/tests/mechanics.rs"]
+mod red_valley_mechanics;
+#[path = "../zones/red_valley/tests/stars.rs"]
+mod red_valley_stars;
+#[path = "../zones/red_valley/tests/story.rs"]
+mod red_valley_story;
+#[path = "../zones/red_valley/tests/zone.rs"]
+mod red_valley_zone;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]
