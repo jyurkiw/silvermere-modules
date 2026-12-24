@@ -64,6 +64,10 @@ A stealth class's value is set by the way scripts reliably play it:
 
 Both are tried, and the better at each level is kept. The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
 
+**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `--slow` loads the leader to just past that line.
+
+It still didn't pay there. Three stealth classes with a slow leader earned about 15% less in a night, and lost no fewer people; one Thief in a party of five made no clear difference. Time spent walking earns nothing. So gear leaves room for rope and coins, and going slowly is only ever tried on purpose. Harder loops may answer differently.
+
 **Hit and run is a side test, and never sets a value.** That's to backstab, step out, sneak back in and do it again. Scripts have an option for it, but it's very flaky outside the Newhaven arena, and in a party it's far harder and seldom of use. A class priced for it would be priced for something most of its players can't do.
 
 So it's run once for each stealth class, alone, and shown on a line of its own. In the engine it goes without a hitch, so what it shows is **the most it could be worth**, not what a script would get.

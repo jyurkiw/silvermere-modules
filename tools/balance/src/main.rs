@@ -22,7 +22,7 @@ const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... 
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
 balance walk  --loop <name> --mudplay <folder> [--party warrior] [--levels 7] [--hours 8] [--trials 8]
-                                            [--shield] [--run 20] [--wear mage=plate,warrior=padded]
+                                            [--shield] [--slow] [--run 20] [--wear mage=plate,warrior=padded]
                                             nights on a MudPlay loop; one trial prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
@@ -50,6 +50,7 @@ struct Args {
     hours: f64,
     run: i32,
     shield: bool,
+    slow: bool,
     wear: Vec<String>,
     repo: PathBuf,
     db: PathBuf,
@@ -74,6 +75,7 @@ fn args() -> anyhow::Result<Args> {
         hours: 8.0,
         run: 0,
         shield: false,
+        slow: false,
         wear: vec![],
         repo: ".".into(),
         db: std::env::var("SILVERMERE_DB").unwrap_or_default().into(),
@@ -83,6 +85,10 @@ fn args() -> anyhow::Result<Args> {
     while let Some(k) = it.next() {
         if k == "--watch" {
             hero::WATCH.store(true, std::sync::atomic::Ordering::Relaxed);
+            continue;
+        }
+        if k == "--slow" {
+            a.slow = true;
             continue;
         }
         if k == "--shield" {
@@ -348,13 +354,20 @@ fn row(what: &str, level: u16, party: &[String], t: &Tally, travel: u32, xp_one:
 }
 
 /// A party, their money shared out. `shield`: its fighters carry one, with a one-handed weapon.
-fn outfit(w: &mut World, party: &[String], level: u16, shield: bool) -> anyhow::Result<Vec<Hero>> {
+fn outfit(
+    w: &mut World,
+    party: &[String],
+    level: u16,
+    shield: bool,
+    spare: i32,
+) -> anyhow::Result<Vec<Hero>> {
     let mut b = party
         .iter()
         .map(|p| Ok(usual(w, class_named(w, p)?, level)))
         .collect::<anyhow::Result<Vec<_>>>()?;
     // a caster's hands are for its spells, and a stealth class's for its stab
     for b in &mut b {
+        b.spare = spare;
         if shield && !b.play.magic && !b.play.stab {
             b.gear = hero::Gear::Shield;
         }
@@ -434,7 +447,7 @@ fn main() -> anyhow::Result<()> {
             }
             for &level in &a.levels {
                 for party in &a.parties {
-                    let heroes = outfit(w, party, level, a.shield)?;
+                    let heroes = outfit(w, party, level, a.shield, 200)?;
                     for h in &heroes {
                         println!("  {}", h.describe());
                     }
@@ -447,6 +460,7 @@ fn main() -> anyhow::Result<()> {
                             &heroes,
                             (a.hours * 3600.0) as u32,
                             a.run,
+                            a.slow,
                             a.trials == 1,
                         );
                         println!(
@@ -462,12 +476,14 @@ fn main() -> anyhow::Result<()> {
                         );
                         for m in &n.members {
                             println!(
-                                "    {:<12} {:>8.0} xp ({:>6.0}/h)  {:>6.0} gold  hunted {:>5}s  {}",
+                                "    {:<12} {:>8.0} xp ({:>6.0}/h)  {:>6.0} gold  hunted {:>5}s  {:>4} stabs  load {:>2}%  {}",
                                 m.class,
                                 m.exp,
                                 m.exp / a.hours,
                                 m.gold,
                                 m.hunted,
+                                m.stabs,
+                                m.load(),
                                 m.lost.map_or("lasted".into(), |(t, r, how)| format!(
                                     "{how} after {:.1}h at {}/{}",
                                     f64::from(t) / 3600.0,
@@ -501,7 +517,7 @@ fn main() -> anyhow::Result<()> {
             }
             for &level in &a.levels {
                 for party in &a.parties {
-                    let heroes = outfit(w, party, level, a.shield)?;
+                    let heroes = outfit(w, party, level, a.shield, 0)?;
                     let heroes: Vec<&Hero> = heroes.iter().collect();
                     for (what, ms) in &fights {
                         let xp: f64 = ms

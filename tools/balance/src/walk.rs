@@ -9,7 +9,7 @@ use silvermere_types::enums::{Alignment, ExitType};
 use silvermere_types::flags::PlayerStatus;
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 
-use crate::hero::{Hero, Round, hush, say, tick};
+use crate::hero::{Hero, Round, ask, hush, say, tick};
 
 /// How a night is played, in percent: MudPlay's settings as they come, but for running. Most people
 /// turn that off, since what runs from a party seldom finds its way back.
@@ -21,6 +21,9 @@ const KEEP_UP: i32 = 70;
 const RUN_ROOMS: usize = 2;
 /// A lantern's light, held all night: it costs 2 gold and nobody goes down there without one.
 const LANTERN: i16 = 175;
+
+/// Rope and grapple: 84 to carry, and no use in a fight.
+const ROPE: ItemNo = ItemNo(191);
 
 pub struct Loop {
     pub name: String,
@@ -87,6 +90,16 @@ pub struct Member {
     pub lost: Option<(u32, RoomKey, &'static str)>,
     /// blows aimed at it, as monster-seconds spent on it
     pub hunted: u32,
+    /// backstabs made from hiding
+    pub stabs: u32,
+    /// how much of what it can carry it carried, in percent, step by step
+    load: (u64, u64),
+}
+
+impl Member {
+    pub fn load(&self) -> u64 {
+        self.load.0 / self.load.1.max(1)
+    }
 }
 
 struct Walker<'a> {
@@ -97,6 +110,8 @@ struct Walker<'a> {
     foes: usize,
     /// when it was last beside the leader
     with: u32,
+    /// it takes itself to be sneaking
+    hidden: bool,
 }
 
 const NAMES: [&str; 6] = ["Ada", "Bert", "Cleo", "Dora", "Egon", "Flora"];
@@ -186,6 +201,17 @@ fn typed(w: &World, from: RoomKey, d: usize, kind: ExitType) -> String {
     word(d).into()
 }
 
+/// A try at sneaking, by somebody who can and doesn't take itself to be at it already.
+fn sneak(w: &mut World, a: &mut Walker) -> bool {
+    let p = w.session(a.id).unwrap().player().unwrap();
+    if !a.hero.build.play.stab || a.hidden || p.delay > 0 {
+        return false;
+    }
+    let said = ask(w, a.id, "sneak");
+    a.hidden = said.contains("Attempting to sneak") && !said.contains("don't think");
+    true
+}
+
 /// Checks a loop can be walked, and says what's odd on the way.
 pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
     let mut odd = Vec::new();
@@ -205,8 +231,16 @@ pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
 }
 
 /// `secs` of a loop. The first of the party leads. Under `run` percent of its hit points somebody
-/// runs (0: never). `log` prints what happens.
-pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: bool) -> Night {
+/// runs (0: never). `slow`: the leader carries so much that it walks slowly. `log` prints what happens.
+pub fn night(
+    w: &mut World,
+    l: &Loop,
+    party: &[Hero],
+    secs: u32,
+    run: i32,
+    slow: bool,
+    log: bool,
+) -> Night {
     let mut n = Night::default();
     let mut all: Vec<Walker> = Vec::new();
     let needs = tools(w, l);
@@ -233,9 +267,20 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
             name: NAMES[i],
             foes: 0,
             with: 0,
+            hidden: false,
         });
     }
     let lead = all[0].id;
+    if slow {
+        let p = w.session(lead).unwrap().player().unwrap();
+        let most = silvermere_engine::items::inventory::max_weight(w, p);
+        // the first step past two thirds, and room for the coins
+        let short = most * 70 / 100 - i32::from(p.wgt);
+        let each = i32::from(w.items[&ROPE].weight).max(1);
+        for _ in 0..(short.max(0) + each - 1) / each {
+            silvermere_engine::items::inventory::add_item_to_inventory(w, lead, ROPE, -1);
+        }
+    }
     for f in &all[1..] {
         say(w, lead, &format!("invite {}", f.name));
         say(w, f.id, &format!("join {}", NAMES[0]));
@@ -322,8 +367,14 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
                 } else {
                     step += 1;
                 }
-                for a in &mut all {
+                for &i in &up {
+                    let a = &mut all[i];
                     a.round = Round::default();
+                    let p = w.session(a.id).unwrap().player().unwrap();
+                    // the game says so to somebody who walks in unseen
+                    a.hidden = p.status.contains(PlayerStatus::SNEAKING);
+                    let load = &mut n.members[i].load;
+                    *load = (load.0 + p.encumpct.max(0) as u64, load.1 + 1);
                 }
             } else if t - since > 8 {
                 going = None;
@@ -360,6 +411,14 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
 
         if going.is_some() {
             n.walking += 1;
+            // the slower the leader walks, the more tries those behind have
+            if list.is_empty() {
+                for &i in &up[1..] {
+                    if room_of(w, all[i].id) == here {
+                        sneak(w, &mut all[i]);
+                    }
+                }
+            }
         } else if fleeing > 0 || (!list.is_empty() && fit(w, lead).0 < run && step > 0) {
             // back the way it came
             if fleeing == 0 {
@@ -392,7 +451,13 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
                 if room_of(w, a.id) != here {
                     continue;
                 }
+                a.hidden = false;
+                let p = w.session(a.id).unwrap().player().unwrap();
+                if !p.status.contains(PlayerStatus::SNEAKING) {
+                    a.round.seen();
+                }
                 if let Some(line) = a.hero.types(w, a.id, &list, &ids, &mut a.round) {
+                    n.members[i].stabs += u32::from(line.starts_with("backstab"));
                     say(w, a.id, &line);
                 }
             }
@@ -406,8 +471,15 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
                     (c.silver, "silver"),
                     (c.copper, "copper"),
                 ] {
-                    if n > 0 {
-                        say(w, lead, &format!("get {n} {what}"));
+                    // whoever has most room: coins are heavy
+                    let who = ids
+                        .iter()
+                        .copied()
+                        .min_by_key(|&i| w.session(i).unwrap().player().unwrap().encumpct);
+                    if n > 0
+                        && let Some(who) = who
+                    {
+                        say(w, who, &format!("get {n} {what}"));
                     }
                 }
                 for a in &mut all {
@@ -444,10 +516,11 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
                 n.walking += 1;
                 let mut busy = false;
                 for &i in &up {
-                    let a = &all[i];
+                    let a = &mut all[i];
                     let p = w.session(a.id).unwrap().player().unwrap();
                     if p.delay > 0 {
-                        busy = true;
+                        // the leader goes at its own pace: it can't see who's still hiding
+                        busy |= i == 0;
                         continue;
                     }
                     let (_, mana) = fit(w, a.id);
@@ -462,8 +535,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: 
                     {
                         busy = true;
                         say(w, a.id, &s.shortnm);
-                    } else if a.hero.build.play.stab && !p.status.contains(PlayerStatus::SNEAKING) {
-                        say(w, a.id, "sneak");
+                    } else if sneak(w, a) {
+                        busy |= i == 0;
                     }
                 }
                 let to = l.rooms[(step + 1) % len];

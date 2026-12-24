@@ -116,6 +116,8 @@ pub struct Build {
     pub play: Play,
     /// the dearest thing it may buy, in gold: see [`shop`]
     pub cap: i64,
+    /// weight kept free for what it carries besides
+    pub spare: i32,
 }
 
 pub fn class_has(c: &Class, a: Ability) -> bool {
@@ -164,6 +166,7 @@ pub fn usual(world: &World, class: ClassNo, level: u16) -> Build {
         gear: Gear::Best,
         play: usual_play(c),
         cap: 0,
+        spare: 0,
     }
 }
 
@@ -439,7 +442,7 @@ fn made(world: &mut World, b: &Build, items: &[ItemNo]) -> Option<(Character, Ve
         .iter()
         .all(|l| l.ends_with(": worn") || l.ends_with(": wielded"));
     // over two thirds of what it can carry, it would be too slow to fight
-    let light = i32::from(m.character.wgt) * 3
+    let light = (i32::from(m.character.wgt) + b.spare) * 3
         <= silvermere_engine::items::inventory::max_weight(world, &m.character) * 2;
     (on && light).then_some((m.character, m.items))
 }
@@ -1019,6 +1022,11 @@ pub struct Round {
 }
 
 impl Round {
+    /// It wasn't hidden as the fight began: no backstab.
+    pub fn seen(&mut self) {
+        self.stabbed = true;
+    }
+
     /// Whether an enemy in the ring has the spell on it.
     fn hindered(&self, world: &World, room: RoomKey, spell: SpellNo) -> bool {
         world.room_state[&room]
@@ -1037,6 +1045,14 @@ pub fn say(world: &mut World, id: SessionId, line: &str) {
     }
     execute_input(world, id, line, false);
     hush(world);
+}
+
+/// Types a line, and reads the answer.
+pub fn ask(world: &mut World, id: SessionId, line: &str) -> String {
+    execute_input(world, id, line, false);
+    let said = silvermere_testkit::fixtures::casting::lines(world, id).join("\n");
+    hush(world);
+    said
 }
 
 pub fn tick(w: &mut World) {
