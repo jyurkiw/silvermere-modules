@@ -18,8 +18,8 @@ M.SPINNER = kind{
         keeps one foot on it, as you'd keep a hand on a purse.]],
     pays = 1250, maxhp = 200, ac = 46, dr = 2, magicres = 52,
     attacks = {
-        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 96, min = 22, max = 56, energy = 1000 },
-        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 96, min = 22, max = 56,
+        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 85, accuracy = 93, min = 22, max = 56, energy = 1000 },
+        { name = 'fang', verb = 'sinks its fangs into', miss_verb = 'strikes at', pct = 15, accuracy = 93, min = 22, max = 56,
           energy = 1000, hitspell = spells.SPINNER_VENOM },
     },
     items = { { item = things.GREY_THREAD, pct = 35 }, { item = gear.SILK_GLOVES, pct = 4 } },
@@ -32,7 +32,7 @@ M.SILK_BOUND = kind{
     desc = [[Somebody has been wound from head to foot in grey silk, a long time ago, and emptied. It's walking. There's a
         thread from the back of its neck, and it goes up into the trees.]],
     pays = 1450, maxhp = 260, ac = 40, dr = 4, magicres = 50, followpct = 10,
-    attacks = { blow('arms', 'clubs', 'swings both arms at', 86, 28, 68, 1) },
+    attacks = { blow('arms', 'clubs', 'swings both arms at', 86, 24, 58, 1) },
     items = { { item = things.GREY_THREAD, pct = 35 }, { item = gear.SILK_SASH, pct = 4 }, { item = things.ARMY_TOKEN, pct = 12 } },
     cash = { silver = 60, gold = 8 },
     death = 'The thread goes slack. What was in the silk wouldn\'t fill a hat.',

@@ -33,4 +33,4 @@ A hearth with anything at it for two minutes in all goes out. LIGHT THE HEARTH, 
 
 First after 80 to 180 minutes, then every three and a half to six hours.
 
-Events don't pay experience except by their kills. An hour of any is worth less than an hour's hunting, but for the Hunger's fang.
+Events pay no experience but what their kills do: 600 to 1,100 for the common ones, and the four leaders between 3,000 and 14,000.

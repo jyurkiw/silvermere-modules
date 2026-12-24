@@ -153,20 +153,20 @@ fn the_thrums_silk_is_cut_or_struggled_out_of() {
 fn the_reeve_is_only_hurt_while_the_bell_rings() {
     let (mut z, key, m, ids) = fight("reeves_hall", "reeve", &["Ann", "Bea"]);
     let hurt = |z: &mut Zones| {
-        set_hp(z, m, 1200);
+        set_hp(z, m, 1300);
         rounds(&mut z.w, 1);
-        set_hp(z, m, 1000);
+        set_hp(z, m, 1100);
         rounds(&mut z.w, 1);
         hp(z, m)
     };
-    assert_eq!(hurt(&mut z), 1150);
+    assert_eq!(hurt(&mut z), 1250);
     z.go(ids[1], "west_wood:the_belfry");
     assert!(z.say(ids[1], "ring the bell").contains("the bell speaks"));
     assert!(z.say(ids[1], "ring bell").contains("still swinging"));
-    assert_eq!(hurt(&mut z), 1000);
+    assert_eq!(hurt(&mut z), 1100);
     assert!(z.seen(ids[0]).contains("puts down his pen"));
     z.w.wall += 60;
-    assert_eq!(hurt(&mut z), 1150);
+    assert_eq!(hurt(&mut z), 1250);
     let _ = key;
     lua::stop();
 }
@@ -200,7 +200,7 @@ fn father_yew_drinks_the_askers() {
     rounds(&mut z.w, 5);
     assert_eq!(there(&z, key, "asker").len(), 2);
     assert_eq!(hp(&z, m), 1240);
-    set_hp(&mut z, m, 700);
+    set_hp(&mut z, m, 600);
     rounds(&mut z.w, 1);
     assert_eq!(there(&z, key, "asker").len(), 4);
     lua::stop();
