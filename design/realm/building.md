@@ -48,6 +48,7 @@ Files load in path order, and a `sm.require` runs what's needed sooner.
 
 ## Checked by
 
+- **`Zones::load(&["<pack>"])`** loads a zone and what it depends on, in the server's order.
 - `Zones::check` in [systems/realm/tests/zones.rs](../../systems/realm/tests/zones.rs): every way leads back, no room out of reach, every monster and item somewhere, and text that fits.
 - **Every quest walked** from its giver to its pay, in a test, and the main story in one go.
 - **Every event** started, won and lost.
@@ -63,6 +64,8 @@ Measured on a synthetic zone of up to 9,600 rooms, over the stock world:
 |---|---|
 | **Loading** | 9,600 rooms add about 1 second in all to a start. Six zones of 1,000 are nothing to worry about |
 | **A file** | 10 million instructions as it loads: 800 rooms fit. More has not been tried |
+| **The very first start** | each new name is given its number then, and that's slow: about 15 seconds for the Red Valley and Highcrown together, and more with more zones. The numbers are kept in `ids.lock`, so it's the once. A test pays it every time it loads a zone |
+| **Numbers** | a server has 10,000 for messages and 10,000 for texts, over all its packs. An attack takes three messages, and an ASK answer a text |
 | **A hook** | 100,000 instructions for most, 10,000 for those in a blow, 1 million for a room's tick and events |
 | **Monsters acting** | 300 are kept in the engine's active list at once, near players. Lairs elsewhere hold still, as stock's 3,100 do |
 | **A room** | 15 monsters |

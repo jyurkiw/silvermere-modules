@@ -141,7 +141,7 @@ The bridge holds five: one engineer always, and the rest three soldiers to each 
 
 ### `spawns.den{ ... }`
 
-A lair that's drawn anew each time: how many, and which. It fills all at once when a player walks in, and again `delay` minutes after the last of its monsters is dead. Called at load.
+A lair that's drawn anew each time: how many, and which. It fills all at once as a player walks in, before they're shown the room, and again `delay` minutes after the last of its monsters is dead. Called at load.
 
 | Field | What it is |
 |---|---|

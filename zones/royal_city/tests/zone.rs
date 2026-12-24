@@ -147,3 +147,10 @@ fn it_banks_heals_sells_and_trains() {
     );
     lua::stop();
 }
+
+#[test]
+fn whoever_walks_into_a_lair_sees_whose_it_is() {
+    let mut z = load();
+    println!("{} lairs", z.walk_into_lairs("royal_city", &[]));
+    silvermere_engine::lua::stop();
+}
