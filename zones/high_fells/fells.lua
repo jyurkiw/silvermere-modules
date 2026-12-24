@@ -108,13 +108,12 @@ local JOINS = {
     { 'kings_stair', 'behind_the_gate', rb.U, 'kings_hall', 'stair_head' },
 }
 
-local DRAWN = { shelf = true, bridge = true, gorge = true, undercut = true, ladder_low = true, ladder_high = true, farside = true } -- TEMP
 function M.links(area)
     local out = {}
-    for _, j in ipairs(JOINS) do if DRAWN[j[1]] and DRAWN[j[4]] then
+    for _, j in ipairs(JOINS) do
         if j[1] == area then out[#out + 1] = { j[2], j[3], j[5], exit = j[6] } end
         if j[4] == area then out[#out + 1] = { j[5], rb.BACK[j[3]], j[2], exit = j[7] } end
-    end end
+    end
     return out
 end
 
