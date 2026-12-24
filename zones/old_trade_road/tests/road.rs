@@ -93,7 +93,7 @@ const FOURWAYS: [(&str, &str); 8] = [
 ];
 
 /// The trade caravan's files, `caravan/<name>.lua`.
-const CARAVAN: [(&str, &str); 5] = [
+const CARAVAN: [(&str, &str); 8] = [
     ("caravan", include_str!("../caravan/caravan.lua")),
     (
         "caravan_monsters",
@@ -102,9 +102,31 @@ const CARAVAN: [(&str, &str); 5] = [
     ("sides", include_str!("../caravan/sides.lua")),
     ("spill", include_str!("../caravan/spill.lua")),
     ("burning", include_str!("../caravan/burning.lua")),
+    ("goods", include_str!("../caravan/goods.lua")),
+    ("prizes", include_str!("../caravan/prizes.lua")),
+    ("shop", include_str!("../caravan/shop.lua")),
 ];
-/// What a wagon of it spills.
-pub const GOOD_SHELF: [i32; 9] = [1169, 1361, 686, 1229, 727, 733, 728, 752, 1228];
+
+/// The caravan's three shelves, as goods.lua has them: each thing's number and price.
+pub fn shelves() -> [Vec<(i32, u32)>; 3] {
+    let mut out: [Vec<(i32, u32)>; 3] = Default::default();
+    let mut shelf = 0;
+    for line in include_str!("../caravan/goods.lua").lines().map(str::trim) {
+        if line.starts_with("{ name = ") {
+            shelf += 1;
+        } else if let Some((n, rest)) = line.strip_prefix('[').and_then(|l| l.split_once("] = { "))
+        {
+            let price = rest.split(',').next().unwrap();
+            out[shelf - 1].push((n.parse().unwrap(), price.parse().unwrap()));
+        }
+    }
+    out
+}
+
+/// What the caravan's prizes are made like.
+const PRIZES_LIKE: [i32; 11] = [
+    64, 685, 1440, 1455, 1458, 1484, 1495, 1526, 1676, 1808, 1835,
+];
 
 const ROAD_NORTH: &str = include_str!("../road_north.lua");
 const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
@@ -251,7 +273,8 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         let number = ShopNo(n);
         w.shops.insert(number, shop(number, kind));
     }
-    for n in CAMP_GOODS.into_iter().chain(GOOD_SHELF) {
+    let goods = shelves().into_iter().flatten().map(|x| x.0);
+    for n in CAMP_GOODS.into_iter().chain(goods).chain(PRIZES_LIKE) {
         let number = silvermere_types::ids::ItemNo(n);
         let mut item = blank::clear_item(number);
         item.name = format!("goods {n}");

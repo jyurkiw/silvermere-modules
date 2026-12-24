@@ -8,13 +8,13 @@
 --
 -- With no wagon left it's lost. #debug spawn event trade_caravan starts one.
 --
--- For what's still to be built, each function here does what's done until then, and can be replaced:
+-- Each of these can be replaced. The first two are shop.lua's:
 --
 --   M.loaded(ev, wagon)   a wagon is about to leave the yard: `wagon` is its entry in ev.data.wagons
 --   M.opened(ev)          the caravan is in the park, and nobody else is coming
 --   M.closed(ev)          the hour is over. Now: the event ends
 --
--- ev.data.wagons has an entry for each wagon that set out: { n, merchants = how many it set out with }. In the park,
+-- ev.data.wagons has an entry for each wagon that set out: { n, merchants = how many it set out with, goods }. In the park,
 -- ev.data.park is what got there: { { n, map, room, merchants = { kinds } }, ... }, and a wagon's merchants may all be
 -- dead. ev.data.all_wagons is true if it set out with four and all of them did, and ev.data.all_merchants if all eight
 -- merchants did as well.
