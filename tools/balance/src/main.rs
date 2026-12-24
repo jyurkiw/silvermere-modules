@@ -22,7 +22,7 @@ const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... 
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
 balance walk  --loop <name> --mudplay <folder> [--party warrior] [--levels 7] [--hours 8] [--trials 8]
-                                            [--shield] [--run 20]
+                                            [--shield] [--run 20] [--wear mage=plate,warrior=padded]
                                             nights on a MudPlay loop; one trial prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
@@ -50,6 +50,7 @@ struct Args {
     hours: f64,
     run: i32,
     shield: bool,
+    wear: Vec<String>,
     repo: PathBuf,
     db: PathBuf,
 }
@@ -73,6 +74,7 @@ fn args() -> anyhow::Result<Args> {
         hours: 8.0,
         run: 0,
         shield: false,
+        wear: vec![],
         repo: ".".into(),
         db: std::env::var("SILVERMERE_DB").unwrap_or_default().into(),
     };
@@ -112,6 +114,7 @@ fn args() -> anyhow::Result<Args> {
             "--out" => a.out = v.into(),
             "--loop" => a.path = v,
             "--mudplay" => a.mudplay = v.into(),
+            "--wear" => a.wear = list(&v),
             "--run" => a.run = v.parse()?,
             "--hours" => a.hours = v.parse()?,
             "--threads" => a.threads = v.parse()?,
@@ -413,6 +416,17 @@ fn main() -> anyhow::Result<()> {
             }
         }
         "walk" => {
+            for x in &a.wear {
+                let (who, what) = x.split_once('=').context("--wear <class>=<armour>")?;
+                let n = class_named(w, who)?;
+                use silvermere_types::enums::ArmourType as T;
+                w.classes.get_mut(&n).unwrap().armour = match what {
+                    "plate" => T::Platemail,
+                    "chain" => T::Chainmail,
+                    "padded" => T::Padded,
+                    _ => bail!("{what}? plate, chain or padded"),
+                };
+            }
             let path = walk::read_loop(&a.mudplay, &a.path)?;
             println!("{}: {} steps", path.name, path.rooms.len());
             for o in walk::check(w, &path)? {
