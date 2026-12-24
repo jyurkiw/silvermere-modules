@@ -158,6 +158,14 @@ mod royal_city_events;
 mod royal_city_quests;
 #[path = "../zones/royal_city/tests/zone.rs"]
 mod royal_city_zone;
+#[path = "../zones/sallow_mere/tests/bosses.rs"]
+mod sallow_mere_bosses;
+#[path = "../zones/sallow_mere/tests/events.rs"]
+mod sallow_mere_events;
+#[path = "../zones/sallow_mere/tests/quests.rs"]
+mod sallow_mere_quests;
+#[path = "../zones/sallow_mere/tests/zone.rs"]
+mod sallow_mere_zone;
 #[path = "../classes/sohei/tests/definitions.rs"]
 mod sohei_definitions;
 #[path = "../classes/sohei/tests/forms.rs"]
