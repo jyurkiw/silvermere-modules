@@ -7,6 +7,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
+local realm = sm.require('packs.realm.realm')
 local tide = sm.require('packs.sallow_mere.tide')
 local people = sm.require('packs.sallow_mere.monsters.people')
 local kinds = sm.require('packs.sallow_mere.monsters.west')
@@ -26,6 +27,10 @@ zone:open_road{
     via = { to = 'sallow_mere:sunk_ferry', on = { before_pass = function(_, p)
         if p.number then return false end
         if tight() then return end
+        if realm.has(p, 'sallow_mere:sluice') then
+            p:tell('There\'s a raft on the rope now, two church doors and some barrels, tied up where you\'ll find it. You pull yourself over, dry to the knee.')
+            return
+        end
         return 'You go down three steps, and it\'s at your chest, and pulling. The rope\'s lying slack along the bottom. You come back up.'
     end } },
 }

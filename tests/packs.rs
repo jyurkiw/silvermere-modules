@@ -132,6 +132,12 @@ mod realm_zones;
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]
 mod room_command_room;
+#[path = "../zones/sallow_mere/tests/bosses.rs"]
+mod sallow_mere_bosses;
+#[path = "../zones/sallow_mere/tests/events.rs"]
+mod sallow_mere_events;
+#[path = "../zones/sallow_mere/tests/quests.rs"]
+mod sallow_mere_quests;
 #[path = "../zones/sallow_mere/tests/zone.rs"]
 mod sallow_mere_zone;
 #[path = "../classes/sohei/tests/definitions.rs"]
