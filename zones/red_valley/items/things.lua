@@ -1,6 +1,6 @@
 -- What the quests ask for and what's found on the way: papers, tokens, keys, and three silver stars. None of it is sold in a shop.
 --
--- What a paper says is told by story/papers.lua, when it's READ.
+-- What a paper says is in story/papers.lua, for when it's READ.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -32,8 +32,6 @@ thing('wall_rubbing', 'rubbing of a wall', 'A roll of paper, black all over with
 -- the others'
 thing('tally_stick', 'carter\'s tally stick', 'A hazel stick with a notch for every trip between Highcrown and Redford, forty-one of them, and a little bird cut at the '
     .. 'end where a forty-second would go.')
-thing('sows_ear', 'sow\'s ear', 'It\'s the size of a tablecloth, and it has a ribbon hole in it.', 5, 60)
-thing('queens_sting', 'queen\'s sting', 'A black sting as long as a dagger. It\'s still pumping.', 5)
 thing('vail_spoon', 'silver spoon', 'A tablespoon with a pear tree on the handle. There were two hundred and four in the set.', 6)
 thing('red_torc', 'red gold torc', 'A twisted ring of red gold, for the neck of somebody with a bigger neck than yours. It\'s cold, and it stays cold.', 15, 20)
 thing('green_shard', 'green-glazed shard', 'A bit of a jug, with a green on it that nobody makes now.', 8)

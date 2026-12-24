@@ -194,12 +194,10 @@ zone:area {
                 hit = 'The bell rings, and a tray of hot fat comes out of the wall at you, very fast!', element = 'hot',
                 phases = {
                     { at = 70, run = function(_, ctx)
-                        for _ = 1, 2 do sm.spawn{ kind = kinds.FOOTMAN, map = ctx.room.map, room = ctx.room.room } end
-                        sm.room.tell(ctx.room.map, ctx.room.room, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.', 'red')
+                        a.join(ctx, kinds.FOOTMAN, 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
                     end },
                     { at = 35, run = function(_, ctx)
-                        for _ = 1, 2 do sm.spawn{ kind = kinds.MAID, map = ctx.room.map, room = ctx.room.room } end
-                        sm.room.tell(ctx.room.map, ctx.room.room, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.', 'red')
+                        a.join(ctx, kinds.MAID, 2, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.')
                     end },
                 },
             } } },

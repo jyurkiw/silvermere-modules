@@ -265,7 +265,7 @@ zone:area {
             desc = [[The road comes into a round hall that nobody built. The walls are packed as smooth as a pot, by hand, and the prints of the hand are as long as you are. Earth's
               heaped up on every side but the middle, and the middle has been slept in.]],
             on = { tick = tells.boss {
-                kind = kinds.MOULD, every = 4, word = 'jump', damage = { 18, 34 },
+                kind = kinds.MOULD, every = 4, word = 'jump', damage = { 14, 26 },
                 warn = 'The ground humps up in a line, and the line\'s running straight for your feet!',
                 room = 'The ground humps up in a line that runs straight at %s!',
                 safe = 'You jump, and the cobbles you were standing on go down a hole.', others = '%s jumps.',

@@ -112,13 +112,12 @@ zone:area {
             desc = [[A ring of scorched brick, twenty paces over, where the biggest kiln used to stand. It's about two feet to the left of where it was. There are jugs all round the edge, set out for a child's tea, and
               what's in them has boiled dry. There's a low wall to get behind.]],
             on = { tick = tells.boss {
-                kind = kinds.KILNWIFE, every = 5, word = 'duck', all = true, damage = { 28, 52 }, element = 'hot',
+                kind = kinds.KILNWIFE, every = 5, word = 'duck', all = true, damage = { 18, 34 }, element = 'hot',
                 warn = 'The Kilnwife takes a deep breath, and her door swings open. It\'s white in there. Everything above the wall is about to be cooked.',
                 safe = 'You duck behind the wall, and the fire goes over like a river.', others = '%s ducks.',
                 hit = 'The fire comes out of her door and all over you!',
                 phases = { { at = 50, run = function(_, ctx)
-                    for _ = 1, 2 do sm.spawn{ kind = kinds.KILN_IMP, map = ctx.room.map, room = ctx.room.room } end
-                    sm.room.tell(ctx.room.map, ctx.room.room, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.', 'red')
+                    a.join(ctx, kinds.KILN_IMP, 2, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.')
                 end } },
             } } },
         M = { id = 'drying_shed', name = 'The Drying Shed', spawn = a.lair(D, D, 3),

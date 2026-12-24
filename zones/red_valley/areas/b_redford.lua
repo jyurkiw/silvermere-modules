@@ -171,7 +171,7 @@ zone:area {
         '  h K-.-h',
         '  |/|  \\',
         'T-.-.-. .-2',
-        '  |  \\|  \\|',
+        '  | |\\|  \\|',
         '  1 h .-.-.',
         '  |   |   |\\',
         '  .-.-m h-. h',
@@ -226,7 +226,7 @@ zone:area {
             desc = [[A long room with the king's arms on the wall and a table under them. There's a candle, a slate and a strong box with a slot in the lid. The slate has every house in Redford
               on it, and what each owes, with twenty-two years of interest. It's all been added up correctly.]],
             on = { tick = tells.boss {
-                kind = kinds.REEVE, every = 5, word = 'pay', damage = { 22, 40 },
+                kind = kinds.REEVE, every = 5, word = 'pay', damage = { 15, 28 },
                 warn = 'The Reeve runs a finger down the slate, stops at your name, and holds out his hand. "Outstanding," he says.',
                 room = 'The Reeve runs a finger down the slate, and holds his hand out to %s.',
                 safe = 'You put five gold crowns in the hand. The Reeve looks about for his pen.', others = '%s pays up.',

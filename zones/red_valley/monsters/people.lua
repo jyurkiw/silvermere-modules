@@ -43,6 +43,7 @@ M.CORRIE = person {
         { 'REDFORD', '"My mother\'s sister lived in Redford, and my BROTHER was bringing a wagon down to her." He looks at the hill. "I was nine. That\'s how I '
             .. 'came to be digging."' },
         { 'VAIL', '"The Dame? Dead, they say. Or she\'s shut up in that house. She never sent us so much as a spade."' },
+        { 'ANSWER', 'Corrie takes his cap off, and looks in it.', clause = 'red_valley_answer_corrie' },
         { 'PROP', '"Oak, from the old wagons. When there\'s no more wagons there\'s no more tunnel."' },
     },
 }
@@ -128,6 +129,7 @@ M.MARL = person {
         { 'MANY', '"I couldn\'t tell you which. My eyes. And every time I ask somebody they say another."' },
         { 'SUPPER', '"The night it fell, there was a supper at the manor. That\'s why there\'s anybody left. I\'d a chapter to finish, so I was in my '
             .. 'tower. I\'ve sometimes wondered what I\'d have done with the ending."' },
+        { 'ANSWER', 'Marl looks up.', clause = 'red_valley_answer_marl' },
         { 'REEVE', '"Still collecting. Don\'t argue with him, he\'s got it all written down. PAY him, and he has to look for his pen."' },
         { 'WREN', '"Dabney\'s girl. She was three hours old. They dug her out of a drawer on the third day, bawling. I baptised her with my hat."' },
         { 'VAIL', '"Dame Hesper sat in the front pew and never slept. I can\'t say that of anybody since."' },
@@ -259,6 +261,7 @@ M.LISLE = person {
         { 'BOY', '"He did as he was told. He said supper, and pie. That\'s what he\'d been told."' },
         { 'HOUSE', '"Mrs HARBOTTLE has the house in hand. I shouldn\'t disturb her. It\'s the evening of the supper, you see. It has been for some time."' },
         { 'HARBOTTLE', '"Forty years with the family. If she rings, they come. I\'d not let her ring."' },
+        { 'ANSWER', 'Lisle turns back a good many pages.', clause = 'red_valley_answer_lisle' },
         { 'GARDEN', '"AMERY has let it get away from him. He was always too fond of it."' },
         { 'AMERY', '"By the roses. He passed on in the third winter, and I don\'t believe he\'s noticed."' },
     },

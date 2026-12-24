@@ -6,6 +6,7 @@
 --   a.home(who, n)             somebody who lives there, n of them (1), back 10 minutes after they're killed
 --   a.den(who, minutes)        one of its own, back that many minutes after its death
 --   a.NOTHING                  nobody is made here and nothing wanders in: the way between two sub-zones, a camp
+--   a.join(ctx, who, n, line)   in a boss's phase: n more come in, and the room's told the line
 --   a.reads(usage, ways)       READ, for a room with something written in it
 
 -- load sm if not the server for testing
@@ -32,6 +33,12 @@ function M.den(who, minutes)
 end
 
 M.NOTHING = rb.spawn_group{ group = 'Lair', minlevel = 0, maxlevel = 0 }
+
+function M.join(ctx, who, n, line)
+    local map, room = ctx.room.map, ctx.room.room
+    for _ = 1, n do sm.room.spawn(map, room, { monster = who, no_delay = true, crowd = true }) end
+    sm.room.tell(map, room, line, 'red')
+end
 
 function M.reads(usage, ways)
     local out = {}
