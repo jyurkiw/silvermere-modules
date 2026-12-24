@@ -250,3 +250,31 @@ fn the_coal_hatch_is_found_by_searching() {
     assert_eq!(z.here(id), z.room(&rv("kitchen_yard")));
     lua::stop();
 }
+
+#[test]
+fn jackdaws_take_gold_and_drop_it_when_they_fall() {
+    let mut z = valley();
+    let id = enter(&mut z, "Ann", &rv("old_jacks_tree"), 12);
+    plr(&mut z.w, id).coins.gold = 50;
+    let here = z.here(id);
+    let m = z.spawn(here, &rv("mob_of_jackdaws"));
+    let mut all = String::new();
+    for _ in 0..600 {
+        z.w.active_monsters.peek_mut(m).unwrap().energy = 1000;
+        silvermere_engine::monsters::combat_ai::do_monster_combat(&mut z.w);
+        round(&mut z);
+        plr(&mut z.w, id).hp = 30_000;
+        all += &z.seen(id);
+        if plr(&mut z.w, id).coins.gold <= 47 {
+            break;
+        }
+    }
+    let left = plr(&mut z.w, id).coins.gold;
+    assert!(left <= 47 && all.contains("in its beak"), "{left}");
+    let before = z.w.room_state[&here].coins.gold;
+    z.w.active_monsters.peek_mut(m).unwrap().hp = 0;
+    assert!(check_kill_monster_with(&mut z.w, m, Some(id), None));
+    rooms::run_queued(&mut z.w);
+    assert!(z.w.room_state[&here].coins.gold - before >= 50 - left);
+    lua::stop();
+}
