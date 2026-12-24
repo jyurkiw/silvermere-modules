@@ -16,10 +16,11 @@ fn city(name: &str) -> String {
 pub fn ask(z: &mut Zones, id: SessionId, room: &str, who: &str, name: &str, word: &str) -> String {
     z.go(id, &city(room));
     let (key, kind) = (z.room(&city(room)), z.kind(&city(who)));
-    let there = z.w.room_state[&key]
-        .monsters
-        .iter()
-        .any(|m| z.w.active_monsters.peek(*m).is_some_and(|a| a.knownnum == kind));
+    let there = z.w.room_state[&key].monsters.iter().any(|m| {
+        z.w.active_monsters
+            .peek(*m)
+            .is_some_and(|a| a.knownnum == kind)
+    });
     if !there {
         z.spawn(key, &city(who));
     }
@@ -27,7 +28,7 @@ pub fn ask(z: &mut Zones, id: SessionId, room: &str, who: &str, name: &str, word
 }
 
 /// A step that way, in the engine's order (n, s, e, w, ne, nw, se, sw), and what they saw.
-fn walk(z: &mut Zones, id: SessionId, dir: i16) -> String {
+pub fn walk(z: &mut Zones, id: SessionId, dir: i16) -> String {
     z.seen(id);
     move_user(&mut z.w, id, dir, 0);
     rooms::run_queued(&mut z.w);
@@ -48,42 +49,321 @@ struct Quest(
 );
 
 const SEALS: [Quest; 9] = [
-    Quest("gatehouse", "quill", "quill", "post", &[("tollman", 11), ("toll_sergeant", 1)], &["sorting_house"], &[("sorting_key", 1)], 120),
-    Quest("weigh_house", "joan_tully", "tully", "seal", &[("measure_man", 12)], &["granary_floor"], &[("false_weight", 4)], 170),
-    Quest("guildmistress", "hild_arkwright", "hild", "seal", &[("press_ganger", 14)], &[], &[("press_list", 1)], 200),
-    Quest("harbour_reeve", "moll_carver", "moll", "seal", &[("night_lighterman", 14)], &["chain_house"], &[("bill_of_lading", 1)], 230),
-    Quest("sextons_hut", "sister_ebba", "ebba", "seal", &[("grave_robber", 10), ("restless_conscript", 8)], &["plague_pit"], &[("coffin_plate", 3)], 260),
-    Quest("kings_archive", "piers_lorimer", "piers", "seal", &[("bound_librarian", 8), ("ink_familiar", 8)], &["provosts_study"], &[("cut_page", 1)], 300),
-    Quest("rooks_kitchen", "mother_rook", "rook", "seals", &[("crow_boy", 8), ("knife_sister", 8)], &["rookery_foot"], &[("crow_ledger", 1)], 320),
-    Quest("penhallow_parlour", "isaura_penhallow", "isaura", "seal", &[("masked_footman", 18)], &["verrel_hall"], &[("verrel_book", 1)], 360),
-    Quest("heralds_office", "tobias_venn", "tobias", "petition", &[("council_halberdier", 12)], &[], &[], 150),
+    Quest(
+        "gatehouse",
+        "quill",
+        "quill",
+        "post",
+        &[("tollman", 11), ("toll_sergeant", 1)],
+        &["sorting_house"],
+        &[("sorting_key", 1)],
+        120,
+    ),
+    Quest(
+        "weigh_house",
+        "joan_tully",
+        "tully",
+        "seal",
+        &[("measure_man", 12)],
+        &["granary_floor"],
+        &[("false_weight", 4)],
+        170,
+    ),
+    Quest(
+        "guildmistress",
+        "hild_arkwright",
+        "hild",
+        "seal",
+        &[("press_ganger", 14)],
+        &[],
+        &[("press_list", 1)],
+        200,
+    ),
+    Quest(
+        "harbour_reeve",
+        "moll_carver",
+        "moll",
+        "seal",
+        &[("night_lighterman", 14)],
+        &["chain_house"],
+        &[("bill_of_lading", 1)],
+        230,
+    ),
+    Quest(
+        "sextons_hut",
+        "sister_ebba",
+        "ebba",
+        "seal",
+        &[("grave_robber", 10), ("restless_conscript", 8)],
+        &["plague_pit"],
+        &[("coffin_plate", 3)],
+        260,
+    ),
+    Quest(
+        "kings_archive",
+        "piers_lorimer",
+        "piers",
+        "seal",
+        &[("bound_librarian", 8), ("ink_familiar", 8)],
+        &["provosts_study"],
+        &[("cut_page", 1)],
+        300,
+    ),
+    Quest(
+        "rooks_kitchen",
+        "mother_rook",
+        "rook",
+        "seals",
+        &[("crow_boy", 8), ("knife_sister", 8)],
+        &["rookery_foot"],
+        &[("crow_ledger", 1)],
+        320,
+    ),
+    Quest(
+        "penhallow_parlour",
+        "isaura_penhallow",
+        "isaura",
+        "seal",
+        &[("masked_footman", 18)],
+        &["verrel_hall"],
+        &[("verrel_book", 1)],
+        360,
+    ),
+    Quest(
+        "heralds_office",
+        "tobias_venn",
+        "tobias",
+        "petition",
+        &[("council_halberdier", 12)],
+        &[],
+        &[],
+        150,
+    ),
 ];
 const KING: [Quest; 2] = [
-    Quest("throne", "king_aldric", "aldric", "mud", &[("cellar_guard", 11), ("hand_clerk", 1)], &["marshals_box", "five_chairs"], &[("marshals_letters", 1)], 1100),
-    Quest("throne", "king_aldric", "aldric", "council", &[("chancellor_thane", 1)], &[], &[("gate_handle", 1)], 450),
+    Quest(
+        "throne",
+        "king_aldric",
+        "aldric",
+        "mud",
+        &[("cellar_guard", 11), ("hand_clerk", 1)],
+        &["marshals_box", "five_chairs"],
+        &[("marshals_letters", 1)],
+        1100,
+    ),
+    Quest(
+        "throne",
+        "king_aldric",
+        "aldric",
+        "council",
+        &[("chancellor_thane", 1)],
+        &[],
+        &[("gate_handle", 1)],
+        450,
+    ),
 ];
 const OTHERS: [Quest; 19] = [
-    Quest("guard_room", "bram_colley", "bram", "strake", &[("hob_strake", 1)], &[], &[], 120),
-    Quest("dog_house", "hepsy_marl", "hepsy", "dogs", &[("ward_mastiff", 10)], &[], &[("mastiff_collar", 5)], 90),
-    Quest("oddies_bakery", "wat_oddie", "wat", "flour", &[("bread_runner", 10)], &[], &[("flour_sack", 5)], 100),
-    Quest("clerk_market", "percival_rudge", "percival", "fine", &[("factor_mould", 1)], &[], &[], 130),
-    Quest("nell_strands", "nell_strand", "nell", "pennies", &[("drowned_man", 12)], &[], &[("river_penny", 6)], 110),
-    Quest("reeds_shed", "abel_reed", "abel", "bite", &[("old_chain", 1)], &[], &[], 170),
-    Quest("toymakers", "ned_fettle", "ned", "clay", &[("clay_journeyman", 12)], &[], &[("clay_tongue", 5)], 110),
-    Quest("toymakers", "ned_fettle", "ned", "piece", &[("masters_piece", 1)], &[], &[], 160),
-    Quest("rooks_kitchen", "mother_rook", "rook", "stove", &[("jack_halter", 1)], &[], &[], 210),
-    Quest("doctor_fens", "herbalist_fen", "fen", "cough", &[("bone_picker", 12)], &[], &[("marrow_gland", 4)], 120),
-    Quest("sextons_hut", "sister_ebba", "ebba", "almoner", &[("almoner_crewe", 1)], &[], &[], 200),
-    Quest("bell_tower", "luke_amory", "luke", "roof", &[("temple_gargoyle", 12)], &["gargoyle_ledge"], &[], 120),
-    Quest("kings_archive", "piers_lorimer", "piers", "index", &[("the_index", 1)], &[], &[], 210),
-    Quest("warrenders_room", "tib_warrender", "tib", "thesis", &[("failed_student", 8), ("ink_familiar", 8)], &[], &[("thesis_page", 6)], 130),
-    Quest("nightmens_hut", "gil_sparrow", "gil", "fat", &[("suet_ghast", 14)], &["broken_sluice"], &[], 130),
-    Quest("nightmens_hut", "gil_sparrow", "gil", "mother", &[("mother_suet", 1)], &[], &[], 180),
-    Quest("penhallow_parlour", "isaura_penhallow", "isaura", "verrel", &[("maud_verrel", 1)], &[], &[], 230),
-    Quest("gardeners_ladder", "silas_thorne", "silas", "hedge", &[("topiary_beast", 14)], &["hedge_heart"], &[], 150),
-    Quest("picture_room", "agnes_lisle", "agnes", "stairs", &[("portrait_shade", 14)], &["queens_room"], &[], 160),
+    Quest(
+        "guard_room",
+        "bram_colley",
+        "bram",
+        "strake",
+        &[("hob_strake", 1)],
+        &[],
+        &[],
+        120,
+    ),
+    Quest(
+        "dog_house",
+        "hepsy_marl",
+        "hepsy",
+        "dogs",
+        &[("ward_mastiff", 10)],
+        &[],
+        &[("mastiff_collar", 5)],
+        90,
+    ),
+    Quest(
+        "oddies_bakery",
+        "wat_oddie",
+        "wat",
+        "flour",
+        &[("bread_runner", 10)],
+        &[],
+        &[("flour_sack", 5)],
+        100,
+    ),
+    Quest(
+        "clerk_market",
+        "percival_rudge",
+        "percival",
+        "fine",
+        &[("factor_mould", 1)],
+        &[],
+        &[],
+        130,
+    ),
+    Quest(
+        "nell_strands",
+        "nell_strand",
+        "nell",
+        "pennies",
+        &[("drowned_man", 12)],
+        &[],
+        &[("river_penny", 6)],
+        110,
+    ),
+    Quest(
+        "reeds_shed",
+        "abel_reed",
+        "abel",
+        "bite",
+        &[("old_chain", 1)],
+        &[],
+        &[],
+        170,
+    ),
+    Quest(
+        "toymakers",
+        "ned_fettle",
+        "ned",
+        "clay",
+        &[("clay_journeyman", 12)],
+        &[],
+        &[("clay_tongue", 5)],
+        110,
+    ),
+    Quest(
+        "toymakers",
+        "ned_fettle",
+        "ned",
+        "piece",
+        &[("masters_piece", 1)],
+        &[],
+        &[],
+        160,
+    ),
+    Quest(
+        "rooks_kitchen",
+        "mother_rook",
+        "rook",
+        "stove",
+        &[("jack_halter", 1)],
+        &[],
+        &[],
+        210,
+    ),
+    Quest(
+        "doctor_fens",
+        "herbalist_fen",
+        "fen",
+        "cough",
+        &[("bone_picker", 12)],
+        &[],
+        &[("marrow_gland", 4)],
+        120,
+    ),
+    Quest(
+        "sextons_hut",
+        "sister_ebba",
+        "ebba",
+        "almoner",
+        &[("almoner_crewe", 1)],
+        &[],
+        &[],
+        200,
+    ),
+    Quest(
+        "bell_tower",
+        "luke_amory",
+        "luke",
+        "roof",
+        &[("temple_gargoyle", 12)],
+        &["gargoyle_ledge"],
+        &[],
+        120,
+    ),
+    Quest(
+        "kings_archive",
+        "piers_lorimer",
+        "piers",
+        "index",
+        &[("the_index", 1)],
+        &[],
+        &[],
+        210,
+    ),
+    Quest(
+        "warrenders_room",
+        "tib_warrender",
+        "tib",
+        "thesis",
+        &[("failed_student", 8), ("ink_familiar", 8)],
+        &[],
+        &[("thesis_page", 6)],
+        130,
+    ),
+    Quest(
+        "nightmens_hut",
+        "gil_sparrow",
+        "gil",
+        "fat",
+        &[("suet_ghast", 14)],
+        &["broken_sluice"],
+        &[],
+        130,
+    ),
+    Quest(
+        "nightmens_hut",
+        "gil_sparrow",
+        "gil",
+        "mother",
+        &[("mother_suet", 1)],
+        &[],
+        &[],
+        180,
+    ),
+    Quest(
+        "penhallow_parlour",
+        "isaura_penhallow",
+        "isaura",
+        "verrel",
+        &[("maud_verrel", 1)],
+        &[],
+        &[],
+        230,
+    ),
+    Quest(
+        "gardeners_ladder",
+        "silas_thorne",
+        "silas",
+        "hedge",
+        &[("topiary_beast", 14)],
+        &["hedge_heart"],
+        &[],
+        150,
+    ),
+    Quest(
+        "picture_room",
+        "agnes_lisle",
+        "agnes",
+        "stairs",
+        &[("portrait_shade", 14)],
+        &["queens_room"],
+        &[],
+        160,
+    ),
 ];
-const KITCHEN: Quest = Quest("great_kitchen", "martha_dunn", "martha", "soup", &[("silent_page", 12)], &["poisoners_closet"], &[("poison_vial", 4)], 160);
+const KITCHEN: Quest = Quest(
+    "great_kitchen",
+    "martha_dunn",
+    "martha",
+    "soup",
+    &[("silent_page", 12)],
+    &["poisoners_closet"],
+    &[("poison_vial", 4)],
+    160,
+);
 
 /// Plays it through, and checks the experience it pays. What it pays for besides is the test's.
 fn play(z: &mut Zones, id: SessionId, q: &Quest) -> String {
@@ -135,7 +415,10 @@ fn the_gate_opens_for_the_post() {
     assert!(seen.contains("nothing on this side"), "{seen}");
     let seen = z.say(ann, "knock");
     assert!(seen.contains("only for post"), "{seen}");
-    assert!(z.say(ann, "post letters").contains("nothing to put through"));
+    assert!(
+        z.say(ann, "post letters")
+            .contains("nothing to put through")
+    );
     // the letters are under the stone, and say what to do with them
     z.go(ann, stone);
     assert!(z.say(ann, "lift stone").contains("bundle"));
@@ -184,8 +467,14 @@ fn the_eight_seals_the_king_and_everybody_else() {
         play(&mut z, ann, q);
         exp += q.7;
     }
-    for ward in ["market", "crafts", "docks", "temple", "scholars", "warrens", "heights"] {
-        assert_eq!(z.has(ann, &format!("royal_city:seal_{ward}")), 0, "{ward}'s is given in");
+    for ward in [
+        "market", "crafts", "docks", "temple", "scholars", "warrens", "heights",
+    ] {
+        assert_eq!(
+            z.has(ann, &format!("royal_city:seal_{ward}")),
+            0,
+            "{ward}'s is given in"
+        );
     }
     z.go(ann, "royal_city:last_antechamber");
     let door = z.room("royal_city:last_antechamber");
@@ -200,7 +489,10 @@ fn the_eight_seals_the_king_and_everybody_else() {
     assert_eq!(z.has(ann, "royal_city:lion_signet"), 1);
     // no Winter March, so there's nobody to take an answer to
     let seen = ask(&mut z, ann, "throne", "king_aldric", "aldric", "answer");
-    assert!(seen.contains("The pass is shut") && !seen.contains("Quest started"), "{seen}");
+    assert!(
+        seen.contains("The pass is shut") && !seen.contains("Quest started"),
+        "{seen}"
+    );
     assert_eq!(z.has(ann, "royal_city:kings_answer"), 0);
     for q in OTHERS.iter().chain([&KITCHEN]) {
         play(&mut z, ann, q);
@@ -208,7 +500,10 @@ fn the_eight_seals_the_king_and_everybody_else() {
     }
     // the post: only this city's letter, with no other zone installed
     let seen = ask(&mut z, ann, "gatehouse", "quill", "quill", "letters");
-    assert!(seen.contains("Quest started: The Undelivered Post"), "{seen}");
+    assert!(
+        seen.contains("Quest started: The Undelivered Post"),
+        "{seen}"
+    );
     assert_eq!(z.has(ann, "royal_city:letter_royal_city"), 1);
     assert_eq!(z.has(ann, "royal_city:letter_red_valley"), 0);
     assert!(z.say(ann, "read letter").contains("Leave the lamp"));
@@ -273,7 +568,11 @@ fn the_king_answers_his_marshal() {
     assert_eq!(z.exp(ann) - before, 9_000_000);
     // a letter for each zone that's there
     ask(&mut z, ann, "gatehouse", "quill", "quill", "letters");
-    assert_eq!(z.has(ann, "royal_city:letter_winter_march"), 0, "that one has come");
+    assert_eq!(
+        z.has(ann, "royal_city:letter_winter_march"),
+        0,
+        "that one has come"
+    );
     assert_eq!(z.has(ann, "royal_city:letter_royal_city"), 1);
     lua::stop();
 }

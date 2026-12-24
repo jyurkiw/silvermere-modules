@@ -15,11 +15,11 @@ fn fight(z: &mut Zones, room: &str, boss: &str, who: &[SessionId]) -> ActiveMons
         plr(&mut z.w, id).hp = 30_000;
     }
     let kind = z.kind(&format!("royal_city:{boss}"));
-    let there = z.w.room_state[&key]
-        .monsters
-        .iter()
-        .copied()
-        .find(|m| z.w.active_monsters.peek(*m).is_some_and(|a| a.knownnum == kind));
+    let there = z.w.room_state[&key].monsters.iter().copied().find(|m| {
+        z.w.active_monsters
+            .peek(*m)
+            .is_some_and(|a| a.knownnum == kind)
+    });
     let m = there.unwrap_or_else(|| z.spawn(key, &format!("royal_city:{boss}")));
     set_pct(z, m, 97);
     m
@@ -69,7 +69,11 @@ fn count(z: &Zones, room: &str, kind: &str) -> usize {
     z.w.room_state[&key]
         .monsters
         .iter()
-        .filter(|m| z.w.active_monsters.peek(**m).is_some_and(|a| a.knownnum == kind))
+        .filter(|m| {
+            z.w.active_monsters
+                .peek(**m)
+                .is_some_and(|a| a.knownnum == kind)
+        })
         .count()
 }
 

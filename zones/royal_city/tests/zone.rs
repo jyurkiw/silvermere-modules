@@ -12,7 +12,8 @@ const INSIDE_THE_WALLS: usize = 1623;
 
 pub fn allow() -> Allow<'static> {
     Allow {
-        kinds: &[],
+        // those who only come with an event
+        kinds: &["agitator", "called_dead", "called_serjeant", "hired_rioter"],
         // a quest's pay, its letters, and the seals
         items: &[
             "porters_cape",
@@ -34,6 +35,7 @@ pub fn allow() -> Allow<'static> {
             "seal_scholars",
             "seal_temple",
             "seal_warrens",
+            "thursday_loaf",
         ],
         ..Allow::default()
     }
@@ -93,7 +95,10 @@ fn the_city_holds_together() {
     z.check(PACK, &allow());
     let (inside, under) = counted(&z);
     println!("{inside} rooms inside the walls, {under} under them");
-    assert!(inside >= INSIDE_THE_WALLS, "{inside} rooms inside the walls");
+    assert!(
+        inside >= INSIDE_THE_WALLS,
+        "{inside} rooms inside the walls"
+    );
     assert!((200..=400).contains(&under), "{under} rooms under the city");
     let (rooms, texts) = z.variety(PACK);
     println!("{texts} descriptions in {rooms} rooms");
