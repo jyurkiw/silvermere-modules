@@ -7,11 +7,24 @@ pub const PACK: &str = "west_wood";
 
 /// The road has to be there before it can be opened, and the harness loads from the end of its list.
 pub fn load() -> Zones {
-    Zones::load(&[PACK, "old_trade_road"])
+    // and a hook of the tests' own, for old_trade_road_raid's `run` and `ask`
+    Zones::load_with(
+        &[PACK, "old_trade_road"],
+        &[("test.lua", "sm.on('do', function() CODE() end)")],
+    )
 }
 
 /// What only an event or a boss brings.
-const SCRIPTED: &[&str] = &["alder_sucker", "alder_woman", "dam_whelp", "moon_wolf", "white_hunger"];
+const SCRIPTED: &[&str] = &[
+    "alder_sucker",
+    "alder_woman",
+    "dam_whelp",
+    "green_beadle",
+    "moon_wolf",
+    "night_bramble",
+    "waywarden",
+    "white_hunger",
+];
 
 /// What only a quest, a thing in a room or the end of the story gives.
 const PAID: &[&str] = &[
