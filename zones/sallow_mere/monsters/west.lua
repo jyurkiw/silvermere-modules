@@ -55,7 +55,7 @@ M.BUMP = kind{ id = 'butterbump', name = 'butterbump', index = 3101, tier = 22, 
         looking at you round the sides of its neck.]],
     blows = { { 'spears', 'stabs at', 100, 1 } },
     drops = { { things.BUMP_QUILL, 22 }, { gear.BUMP_FEATHER, 4 } },
-    death = 'The butterbump folds up like a dropped umbrella, and booms.' }
+    death = 'The butterbump folds up like a dropped tent, and booms.' }
 
 M.SPEARMAN = kind{ id = 'eft_spearman', name = 'eft spearman', index = 3102, tier = 22, gender = 'he',
     desc = [[A newt as tall as you, on his hind legs, black with an orange belly and a ragged crest from nose to tail. He has a spear set with pike's teeth. His lips move:
