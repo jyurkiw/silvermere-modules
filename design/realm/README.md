@@ -1,6 +1,6 @@
 # The realm past Fourways (design)
 
-**Status: the design and its shared parts are here; the zones are built on it, one pull request each.**
+**Status: all six zones are built. Each has its own design, with what was measured, in its `design/` folder. Nobody has played them yet.**
 
 Six roads leave Fourways and stop. This is where they go: six zones, a pack each, that take a character from the end of the
 [old trade road](../../zones/old_trade_road/design/old_trade_road.md), about level 10, to level 50.
@@ -68,7 +68,7 @@ mark ([realm](../../systems/realm/README.md)): a word another zone can ask for. 
 **The king's quest.** Aldric, in his throne room, gives it once a character has shown him what his council is: carry his answer to Corvane Ash, in the
 Winter March, and come back with the marshal's sword. What the answer says, the player reads for themselves. The marshal, answered, stands down. The Hollow King, who had
 an army as long as nobody wrote, doesn't care for it. That's the last fight, for a party. The king pays when the sword is laid in front of him, and he pays more for each of
-the other five closings the character has put right.
+the four closings before the pass that the character has put right.
 
 **The undelivered post.** A thread through all six. The letters rotting under a stone on the northeast road are twenty-two years of post that couldn't get in. Porter
 Quill sorts them, and there's one for somebody in each zone. Each pays a little when it's handed over, and every one is worth reading.
@@ -116,5 +116,16 @@ The southwest is the old trade road's own. A test walks every road and finds tha
 ## Sizes
 
 The city of Silvermere is **541 rooms,** counted from the fountain through every way on its map, its slums, shops and mansion included, and its sewers, crypts, river and fields
-left out. Highcrown is to be at least three times that inside its walls: **1,623.** The other zones are 450 to 1,000. The stock game's own maps are 1,500 to 3,500,
+left out. Highcrown is to be at least three times that inside its walls: **1,623.** The other zones were to be 450 to 1,000. The stock game's own maps are 1,500 to 3,500,
 at five to twenty rooms a description. Ours are smaller, with more in them.
+
+As built:
+
+| Zone | Rooms |
+|---|---|
+| Red Valley | 592 |
+| Shut Wood | 607 |
+| Sallow Mere | 746 |
+| Highcrown | 2,243, of which 1,874 are inside the walls |
+| High Fells | 717 |
+| Winter March | 1,037 |

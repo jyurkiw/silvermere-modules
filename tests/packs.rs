@@ -134,6 +134,8 @@ mod pets_fighting;
 mod quest_tracker;
 #[path = "../systems/realm/tests/realm.rs"]
 mod realm;
+#[path = "../systems/realm/tests/together.rs"]
+mod realm_together;
 #[path = "../systems/realm/tests/zones.rs"]
 mod realm_zones;
 #[path = "../zones/red_valley/tests/events.rs"]
