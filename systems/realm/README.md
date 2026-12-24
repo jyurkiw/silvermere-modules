@@ -100,4 +100,5 @@ The quests and marks are kept by the [quest tracker](../quest_tracker), so a ser
 ## Tests
 
 [tests/realm.rs](tests/realm.rs) draws a small zone and plays its quests. [tests/zones.rs](tests/zones.rs) has the checks every zone's tests call: every way
-leads back, no room out of reach, no monster or item that isn't there to be found.
+leads back, no room out of reach, no monster or item that isn't there to be found. `walk_into_lairs` walks into each lair, and whoever lives
+there must be in the room as it's shown: in an area drawn here that goes for a shop's keeper too (an `arena-spawn` lair's `always`).

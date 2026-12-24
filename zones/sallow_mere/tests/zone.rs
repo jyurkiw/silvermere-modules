@@ -212,3 +212,10 @@ fn the_locks_want_their_keys() {
     assert!(!at(&z, id, "sluice_door"));
     lua::stop();
 }
+
+#[test]
+fn whoever_walks_into_a_lair_sees_whose_it_is() {
+    let mut z = load();
+    println!("{} lairs", z.walk_into_lairs("sallow_mere", &[]));
+    silvermere_engine::lua::stop();
+}
