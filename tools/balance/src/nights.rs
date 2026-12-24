@@ -318,11 +318,12 @@ fn tell(c: &Case, base: &Case) -> String {
     };
     let _ = writeln!(
         out,
-        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold, {:.1} laps, {:.1} trips to the bank ({:.0} min)",
+        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold ({:.1} for 1,000 xp), {:.1} laps, {:.1} trips to the bank ({:.0} min)",
         c.level,
         c.party.name,
         mean(&exp),
         of(|n| n.members.iter().map(|m| m.gold).sum()),
+        of(|n| n.members.iter().map(|m| m.gold).sum()) * 1000.0 / mean(&exp).max(1.0),
         of(|n| n.laps),
         of(|n| f64::from(n.trips)),
         of(|n| f64::from(n.banking) / 60.0)

@@ -2,7 +2,8 @@
 //! spent as a player would, it wears the best that level's money buys, knows the spells it could
 //! have learned, and plays by one set of plain rules. Nothing here names a class.
 
-use std::collections::BTreeMap;
+use std::cell::RefCell;
+use std::collections::{BTreeMap, HashMap};
 
 use silvermere_engine::combat::player_fighter_side;
 use silvermere_engine::commands::input::execute_input;
@@ -309,26 +310,58 @@ fn spent(world: &mut World, b: &Build) -> i64 {
     let gear: i64 = (on.iter().filter(|n| !b.found.contains(n)))
         .map(|n| price[n])
         .sum();
-    // of its spells, those it would use: nobody reads every scroll
-    let (h, keep) = Hero::unblessed(world, b, &on);
-    let used: Vec<SpellNo> = (h.bolts.iter().take(2))
-        .chain(h.areas.iter().take(1))
-        .chain(h.heals.iter().take(2))
-        .chain(&keep)
-        .map(|s| s.number)
-        .collect();
-    let mut scrolls: BTreeMap<SpellNo, i64> = BTreeMap::new();
-    if world.classes[&b.class].magery != Magery::Kai {
+    gear + scrolls(world, b).iter().map(|s| s.2).sum::<i64>()
+}
+
+/// The scrolls a character has bought by its level: name, the level it bought it, and the price.
+/// Those it would use at each level on the way, for nobody reads every scroll, and what it has
+/// outgrown was paid for too.
+pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
+    type Bought = BTreeMap<SpellNo, (String, u16, i64)>;
+    thread_local! {
+        static KNOWN: RefCell<HashMap<(u16, u16, u16, u16, i64), Bought>> = RefCell::default();
+    }
+    if matches!(world.classes[&b.class].magery, Magery::None | Magery::Kai) {
+        return vec![];
+    }
+    let price = prices(world, charm(world, b));
+    // no dearer than the dearest there is
+    let cap = b.cap.min(price.values().copied().max().unwrap_or(0));
+    let mut bought = Bought::new();
+    for level in 1..=b.level {
+        let key = (b.class.0, b.race.0, charm(world, b), level, cap);
+        if let Some(known) = KNOWN.with_borrow(|k| k.get(&key).cloned()) {
+            bought = known;
+            continue;
+        }
+        let then = Build {
+            level,
+            cap,
+            ..b.clone()
+        };
+        let (h, keep) = Hero::unblessed(world, &then, &[]);
+        let used: Vec<SpellNo> = (h.bolts.iter().take(2))
+            .chain(h.areas.iter().take(1))
+            .chain(h.heals.iter().take(2))
+            .chain(&keep)
+            .map(|s| s.number)
+            .filter(|n| !bought.contains_key(n))
+            .collect();
         for (n, &p) in &price {
             for a in &world.items[n].abilities {
-                if a.0 == Ability::LinkSpell && used.contains(&SpellNo(a.1)) {
-                    let e = scrolls.entry(SpellNo(a.1)).or_insert(p);
-                    *e = p.min(*e);
+                let spell = SpellNo(a.1);
+                if a.0 == Ability::LinkSpell && used.contains(&spell) {
+                    let name = world.spells[&spell].name.clone();
+                    let e = bought.entry(spell).or_insert((name, level, p));
+                    e.2 = p.min(e.2);
                 }
             }
         }
+        KNOWN.with_borrow_mut(|k| k.insert(key, bought.clone()));
     }
-    gear + scrolls.values().sum::<i64>()
+    let mut out: Vec<_> = bought.into_values().collect();
+    out.sort_by_key(|s| s.1);
+    out
 }
 
 /// What each thing in a shop costs somebody of that charm, in gold, by the game's own sum: where

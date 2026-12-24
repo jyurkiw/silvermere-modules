@@ -13,6 +13,7 @@ balance hero  --levels 10,20                         # who fights: what they wea
 balance fight --pack red_valley --levels 10,13,16 --monster mud_eel --monster 'mud_eel*3' --monster 'reeve+mud_eel*2'
 balance fight --pack red_valley --levels 14 --party warrior+mage+priest --monster dame_vail
 balance fight --levels 10 --monster 224 --trials 1 --watch      # and what the first of them sees
+balance spells --levels 30                           # what each class spends on scrolls by a level
 balance stock --levels 20                            # every monster a stock lair makes, alone
 balance load  --pack red_valley,west_wood            # how long a start takes, rooms, monsters alive
 ```

@@ -14,6 +14,7 @@ use std::path::PathBuf;
 use anyhow::{Context, bail};
 use silvermere_engine::monsters::generate::{Reason, Request, generate_monster};
 use silvermere_engine::{SeededRng, SessionId, World};
+use silvermere_rules::progression::exp_needed_for_level;
 use silvermere_types::ids::{ActiveMonsterId, ClassNo, MonsterNo};
 
 use hero::{Hero, Round, hush, say, tick, usual};
@@ -420,6 +421,20 @@ fn main() -> anyhow::Result<()> {
                     "{p}: {} rooms, {kinds} kinds of monster, {there} alive at the start",
                     rooms.len()
                 );
+            }
+        }
+        "spells" => {
+            println!("class,level,exp,gold,spell,all");
+            for n in w.classes.keys().copied().collect::<Vec<ClassNo>>() {
+                let mut b = usual(w, n, levels.iter().copied().max().unwrap_or(30));
+                b.cap = i64::MAX;
+                let dear = w.classes[&n].exp + w.races[&b.race].exp;
+                let mut all = 0;
+                for (spell, level, gold) in hero::scrolls(w, &b) {
+                    all += gold;
+                    let exp = exp_needed_for_level(level, dear);
+                    println!("{},{level},{exp},{gold},{spell},{all}", w.classes[&n].name);
+                }
             }
         }
         "hero" => {
