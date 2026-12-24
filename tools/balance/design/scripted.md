@@ -28,12 +28,12 @@ What's known: nothing heavier than scale and chain at 6 or 7, and about 4,000 go
 
 ## The script
 
-It plays as MudPlay does with its settings as they come:
+It plays as MudPlay does with its settings as they come, but for running:
 
 | | |
 |---|---|
 | Rest | below 60% hit points or 30% mana, until 95% |
-| Run | below 20% hit points: two rooms back the way it came |
+| Run | never: everybody fights until they drop. `--run 20` turns MudPlay's own setting on |
 | Heal | in a fight below 70%, a bigger one below 40% |
 | Keep lasting spells up | while mana is above 70% |
 | Sneak | between rooms, if the class can |
@@ -41,7 +41,9 @@ It plays as MudPlay does with its settings as they come:
 
 **Two settings are chosen for each class** by trying them: what it attacks with, and the most monsters it will take on in one room. A script's owner would set those. Everything else is the same for everybody.
 
-**Running away is in,** though it wasn't in the first test. There, winning was the measure and running only blurred it. A script really does run, and it costs time, which is the measure here.
+**Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
+
+**Fighters carry a shield** and a one-handed weapon where they can (`--shield`), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
 
 ## When it goes wrong
 
@@ -49,9 +51,9 @@ It plays as MudPlay does with its settings as they come:
 
 - **A run is a night:** eight hours. A character who dies or hangs up is out until morning, and earns nothing for the hours that are left.
 - **Alone, that's the end of the run.** One death at two in the morning costs six hours, so a loop that pays well and kills now and then is priced by what it does to a night.
-- **In a party, a follower who falls, hangs up or runs is lost to the party.** Nobody goes back for them, nobody invites them again, and the rest carry on short of a member.
+- **In a party, a follower who falls or hangs up is lost to the party.** Nobody goes back for them, nobody invites them again, and the rest carry on short of a member.
 
-Running and resting alone, and then going on with the loop, is ordinary play that a client does manage, so that stays.
+Resting, and then going on with the loop, is ordinary play that a client does manage, so that stays.
 
 ## Stealth
 

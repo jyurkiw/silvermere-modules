@@ -22,6 +22,7 @@ const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... 
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
 balance walk  --loop <name> --mudplay <folder> [--party warrior] [--levels 7] [--hours 8] [--trials 8]
+                                            [--shield] [--run 20]
                                             nights on a MudPlay loop; one trial prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
@@ -47,6 +48,8 @@ struct Args {
     path: String,
     mudplay: PathBuf,
     hours: f64,
+    run: i32,
+    shield: bool,
     repo: PathBuf,
     db: PathBuf,
 }
@@ -68,6 +71,8 @@ fn args() -> anyhow::Result<Args> {
         path: String::new(),
         mudplay: std::env::var("MUDPLAY").unwrap_or_default().into(),
         hours: 8.0,
+        run: 0,
+        shield: false,
         repo: ".".into(),
         db: std::env::var("SILVERMERE_DB").unwrap_or_default().into(),
     };
@@ -76,6 +81,10 @@ fn args() -> anyhow::Result<Args> {
     while let Some(k) = it.next() {
         if k == "--watch" {
             hero::WATCH.store(true, std::sync::atomic::Ordering::Relaxed);
+            continue;
+        }
+        if k == "--shield" {
+            a.shield = true;
             continue;
         }
         if k == "--quick" {
@@ -103,6 +112,7 @@ fn args() -> anyhow::Result<Args> {
             "--out" => a.out = v.into(),
             "--loop" => a.path = v,
             "--mudplay" => a.mudplay = v.into(),
+            "--run" => a.run = v.parse()?,
             "--hours" => a.hours = v.parse()?,
             "--threads" => a.threads = v.parse()?,
             "--repo" => a.repo = v.into(),
@@ -334,12 +344,18 @@ fn row(what: &str, level: u16, party: &[String], t: &Tally, travel: u32, xp_one:
     );
 }
 
-/// A party, their money shared out.
-fn outfit(w: &mut World, party: &[String], level: u16) -> anyhow::Result<Vec<Hero>> {
+/// A party, their money shared out. `shield`: its fighters carry one, with a one-handed weapon.
+fn outfit(w: &mut World, party: &[String], level: u16, shield: bool) -> anyhow::Result<Vec<Hero>> {
     let mut b = party
         .iter()
         .map(|p| Ok(usual(w, class_named(w, p)?, level)))
         .collect::<anyhow::Result<Vec<_>>>()?;
+    // a caster's hands are for its spells, and a stealth class's for its stab
+    for b in &mut b {
+        if shield && !b.play.magic && !b.play.stab {
+            b.gear = hero::Gear::Shield;
+        }
+    }
     hero::shop(w, &mut b);
     Ok(b.iter().map(|b| Hero::new(w, b)).collect())
 }
@@ -404,7 +420,7 @@ fn main() -> anyhow::Result<()> {
             }
             for &level in &a.levels {
                 for party in &a.parties {
-                    let heroes = outfit(w, party, level)?;
+                    let heroes = outfit(w, party, level, a.shield)?;
                     for h in &heroes {
                         println!("  {}", h.describe());
                     }
@@ -416,6 +432,7 @@ fn main() -> anyhow::Result<()> {
                             &path,
                             &heroes,
                             (a.hours * 3600.0) as u32,
+                            a.run,
                             a.trials == 1,
                         );
                         println!(
@@ -470,7 +487,7 @@ fn main() -> anyhow::Result<()> {
             }
             for &level in &a.levels {
                 for party in &a.parties {
-                    let heroes = outfit(w, party, level)?;
+                    let heroes = outfit(w, party, level, a.shield)?;
                     let heroes: Vec<&Hero> = heroes.iter().collect();
                     for (what, ms) in &fights {
                         let xp: f64 = ms

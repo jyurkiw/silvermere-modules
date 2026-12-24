@@ -11,11 +11,11 @@ use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 
 use crate::hero::{Hero, Round, hush, say, tick};
 
-/// MudPlay's settings as they come, in percent.
+/// How a night is played, in percent: MudPlay's settings as they come, but for running. Most people
+/// turn that off, since what runs from a party seldom finds its way back.
 const REST: i32 = 60;
 const REST_MANA: i32 = 30;
 const RESTED: i32 = 95;
-const RUN: i32 = 20;
 const HANG: i32 = 5;
 const KEEP_UP: i32 = 70;
 const RUN_ROOMS: usize = 2;
@@ -204,8 +204,9 @@ pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
     Ok(odd)
 }
 
-/// `secs` of a loop. The first of the party leads. `log` prints what happens.
-pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> Night {
+/// `secs` of a loop. The first of the party leads. Under `run` percent of its hit points somebody
+/// runs (0: never). `log` prints what happens.
+pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, run: i32, log: bool) -> Night {
     let mut n = Night::default();
     let mut all: Vec<Walker> = Vec::new();
     let needs = tools(w, l);
@@ -273,7 +274,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 Some("hung up")
             } else if i > 0 && t - all[i].with > 15 {
                 Some("left behind")
-            } else if i > 0 && hp < RUN && !foes(w, there).is_empty() {
+            } else if i > 0 && hp < run && !foes(w, there).is_empty() {
                 Some("ran")
             } else {
                 None
@@ -359,7 +360,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
 
         if going.is_some() {
             n.walking += 1;
-        } else if fleeing > 0 || (!list.is_empty() && fit(w, lead).0 < RUN && step > 0) {
+        } else if fleeing > 0 || (!list.is_empty() && fit(w, lead).0 < run && step > 0) {
             // back the way it came
             if fleeing == 0 {
                 fleeing = RUN_ROOMS;
