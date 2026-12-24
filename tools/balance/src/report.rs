@@ -219,9 +219,10 @@ fn need(level: f64, total: f64) -> f64 {
 }
 
 /// The fair experience value (with the race's) of each class at each level: what makes it as
-/// strong as the middle class that has earned the same. `None` where the middle was never that
-/// strong or weak in the levels fought.
-fn fair(classes: &[&Class], levels: &[f64], power: &[Vec<f64>]) -> Vec<Vec<Option<f64>>> {
+/// strong as the middle class that has earned the same. The middle is of `classes`; `power` may
+/// have more lines than that. Where the middle was never that strong in the levels fought, it's
+/// an estimate, and `false`.
+fn fair(classes: &[&Class], levels: &[f64], power: &[Vec<f64>]) -> Vec<Vec<(f64, bool)>> {
     let lines: Vec<(Vec<f64>, &Vec<f64>)> = classes
         .iter()
         .zip(power)
@@ -253,10 +254,19 @@ fn fair(classes: &[&Class], levels: &[f64], power: &[Vec<f64>]) -> Vec<Vec<Optio
                 .zip(p)
                 .map(|(&l, &v)| {
                     if v < mid[0] || v > mid[400] {
-                        return None;
+                        // stronger or weaker than the middle ever was: go on along its line,
+                        // for leaving these out would hide the biggest differences
+                        let (a, b) = if v < mid[0] { (0, 80) } else { (320, 400) };
+                        let slope = (mid[b] - mid[a]) / (xs[b] - xs[a]);
+                        let x = if v < mid[0] {
+                            xs[0] + (v - mid[0]) / slope
+                        } else {
+                            xs[400] + (v - mid[400]) / slope
+                        };
+                        return (((x - need(l, 0.0)).exp() - 1.0) * 100.0, false);
                     }
                     let i = mid.partition_point(|m| *m < v).min(400);
-                    Some(((xs[i] - need(l, 0.0)).exp() - 1.0) * 100.0)
+                    (((xs[i] - need(l, 0.0)).exp() - 1.0) * 100.0, true)
                 })
                 .collect()
         })
@@ -264,12 +274,12 @@ fn fair(classes: &[&Class], levels: &[f64], power: &[Vec<f64>]) -> Vec<Vec<Optio
 }
 
 /// One value for the climb: the middle of the levels from 10 up, by proportion.
-fn overall(levels: &[f64], v: &[Option<f64>]) -> f64 {
+fn overall(levels: &[f64], v: &[(f64, bool)]) -> f64 {
     let logs = levels
         .iter()
         .zip(v)
         .filter(|(l, _)| **l >= 10.0)
-        .filter_map(|(_, v)| v.map(|v| (100.0 + v).max(1.0).ln()))
+        .map(|(_, v)| (100.0 + v.0).max(1.0).ln())
         .collect();
     median(logs).exp() - 100.0
 }
@@ -381,11 +391,11 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         .collect();
     let stocks: Vec<&Class> = classes.iter().filter(|c| c.stock).collect();
     let smoothed: Vec<Vec<f64>> = power.iter().map(|p| smooth(&xs, p)).collect();
-    let fairs = fair(&stocks, &xs, &smoothed[..n_stock]);
+    let fairs = fair(&stocks, &xs, &smoothed);
 
     // the margins: the same again with the lairs drawn afresh
     let mut dice = SeededRng::new(17);
-    let mut again: Vec<Vec<f64>> = vec![Vec::new(); n_stock];
+    let mut again: Vec<Vec<f64>> = vec![Vec::new(); classes.len()];
     let mut power_again: Vec<Vec<Vec<f64>>> = vec![vec![Vec::new(); levels.len()]; classes.len()];
     let draws: Vec<Vec<usize>> = (0..DRAWS)
         .map(|_| {
@@ -426,7 +436,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         hands.into_iter().flat_map(|h| h.join().unwrap()).collect()
     });
     for r in &results {
-        let s: Vec<Vec<f64>> = r[..n_stock].iter().map(|p| smooth(&xs, p)).collect();
+        let s: Vec<Vec<f64>> = r.iter().map(|p| smooth(&xs, p)).collect();
         for (c, f) in fair(&stocks, &xs, &s).iter().enumerate() {
             again[c].push(overall(&xs, f));
         }
@@ -476,7 +486,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         })
         .collect();
     // the time a level takes goes by its value over its pay
-    let by_time: Vec<Vec<Option<f64>>> = (0..n_stock)
+    let by_time: Vec<Vec<(f64, bool)>> = (0..classes.len())
         .map(|c| {
             (0..levels.len())
                 .map(|i| {
@@ -485,7 +495,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
                             .map(|k| (100.0 + classes[k].total) / pay[k][i])
                             .collect(),
                     );
-                    Some(mid * pay[c][i] - 100.0)
+                    (mid * pay[c][i] - 100.0, true)
                 })
                 .collect()
         })
@@ -508,7 +518,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         time: f64,
         word: &'static str,
     }
-    let verdicts: Vec<Verdict> = (0..n_stock)
+    let verdicts: Vec<Verdict> = (0..classes.len())
         .map(|c| {
             let race = classes[c].total - classes[c].exp;
             let (lo, hi) = range(&again[c]);
@@ -577,7 +587,11 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         md += &format!(
             "| {}{} | {} | {} | **{}** | {} to {} | {} | {} |\n",
             classes[c].key,
-            if classes[c].party { " \\*" } else { "" },
+            if classes[c].party && classes[c].stock {
+                " \\*"
+            } else {
+                ""
+            },
             classes[c].race,
             v.now,
             round5(v.fair),
@@ -602,10 +616,14 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         all_c(),
     );
     table(
-        "Fair value by level",
+        "Fair value by level (? is an estimate, past what the middle class reached)",
         &|c, i| {
             let race = classes[c].total - classes[c].exp;
-            fairs[c][i].map_or("-".into(), |v| round5(v - race).to_string())
+            format!(
+                "{}{}",
+                round5(fairs[c][i].0 - race),
+                if fairs[c][i].1 { "" } else { " ?" }
+            )
         },
         st(),
     );
@@ -676,10 +694,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         if c < n_stock {
             let v = &verdicts[c];
             let race = classes[c].total - classes[c].exp;
-            let f: Vec<f64> = fairs[c]
-                .iter()
-                .map(|x| x.map_or(f64::NAN, |x| x - race))
-                .collect();
+            let f: Vec<f64> = fairs[c].iter().map(|x| x.0 - race).collect();
             let names = |v: &[String]| {
                 format!(
                     "[{}]",

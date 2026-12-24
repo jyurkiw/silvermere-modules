@@ -34,7 +34,7 @@ balance report                     # results/report.html, and results/summary.md
 balance lairs                      # the opponents, easiest first
 ```
 
-`--threads` leaves some cores for you. `results/` stays on your machine: it names stock monsters.
+The first full run: [design/results.md](design/results.md). `--threads` leaves some cores for you. `results/` stays on your machine: it names stock monsters.
 
 ## Who fights
 
