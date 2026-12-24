@@ -318,8 +318,10 @@ fn spent(world: &mut World, b: &Build) -> i64 {
 /// outgrown was paid for too.
 pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
     type Bought = BTreeMap<SpellNo, (String, u16, i64)>;
+    // class, race, charm, level and the dearest it can pay for
+    type Who = (u16, u16, u16, u16, i64);
     thread_local! {
-        static KNOWN: RefCell<HashMap<(u16, u16, u16, u16, i64), Bought>> = RefCell::default();
+        static KNOWN: RefCell<HashMap<Who, Bought>> = RefCell::default();
     }
     if matches!(world.classes[&b.class].magery, Magery::None | Magery::Kai) {
         return vec![];
