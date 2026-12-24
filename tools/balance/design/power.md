@@ -1,6 +1,6 @@
 # What is a class worth? (design)
 
-**Status: for approval. Nothing here is built.**
+**Status: approved. Being built, step by step (the end of this page).**
 
 The question is which classes' experience values are too high, and which are too low. To answer it, every class fights the stock game's lairs, alone, at every even level. How hard a lair it can beat is its **power**, and its power against what its levels cost says what its experience value should be.
 
@@ -40,12 +40,15 @@ Experience needed grows by about a quarter a level up to 25, then by only 15%. S
 
 **Every stock class, 1 to 15,** at levels 2, 4, 6 ... 50, alone.
 
-| Classes | Races |
-|---|---|
-| Warrior, Witchunter, Paladin, Cleric, Priest, Warlock, Mage, Druid | Human, Half-Orc and Halfling |
-| Missionary, Ninja, Thief, Bard, Gypsy, Ranger, Mystic: the stealth classes | Halfling, the cheapest race with stealth. Nobody plays a stealthy Human or Half-Orc. |
+| Class | Race | Stock classes |
+|---|---|---|
+| Has stealth | Halfling, the cheapest race with stealth | Missionary, Ninja, Thief, Bard, Gypsy, Ranger, Mystic |
+| Has spells | Human | Paladin, Cleric, Priest, Warlock, Mage, Druid |
+| Has no magic, or has Kai | Half-Orc | Warrior, Witchunter |
 
-That's 31 builds at 25 levels: 775 points. Since three races fight in eight classes, what a race is worth can be told apart from what a class is.
+The first rule that fits is the one that counts: the Mystic has Kai, but stealth too, so it's a Halfling. A pack's class goes by the same rules, which makes the Kensei and the Sohei Half-Orcs. Human and Half-Orc add nothing to a class's experience value, and Halfling adds 25.
+
+That's 15 builds at 25 levels: 375 points. Any other race can be asked for.
 
 **Stats.** Each class starts from a hand-written order of milestones: strength for heavy armour, agility for criticals and stealth, the casting stat for casters, health for everybody. Points are spent level by level and never taken back, as in the game. Then the tool tries moving points about at a few levels, and keeps what wins more. It reports where that differs from the milestones.
 
@@ -57,7 +60,7 @@ That's 31 builds at 25 levels: 775 points. Since three races fight in eight clas
 
 ### How they play
 
-- **Basic:** one set of rules for any class. Open with a backstab if you can hide, heal when low, use the hardest attack there's mana for, and otherwise swing. It's built from the class's record, so a new class needs no new code.
+- **Basic:** one set of rules for any class. Open with a backstab if you can hide, heal when low, use the hardest attack there's mana for (an area spell when there's more than one to hit), and otherwise swing. It's built from the class's record, so a new class needs no new code.
 - **Practised:** a short playbook in the class's own pack, for one that needs its powers used well. A class without one is measured with the basic rules, and marked so.
 
 The stock classes are measured with the basic rules. A class whose play the rules get wrong is a fault in the rules, to mend before its number is believed.
@@ -105,7 +108,7 @@ Three experiments, each on the same characters, lairs and seeds with one thing c
 
 - **Everything runs locally, on every core.** Each thread has a world of its own.
 - **The same answer every time.** A fight's seed comes from who fights what and which try it is, never from the thread, so 1 thread and 16 give the same numbers.
-- **Speed:** 16 copies of today's tool did about 1,070 fights a second on the Ryzen 7 9800X3D. At about 10,000 fights a point, the full run would take about two hours. Harder fights last longer, so it may be more. A quick run, five levels and fewer fights, is for trying things out.
+- **Speed:** 16 copies of today's tool did about 1,070 fights a second on the Ryzen 7 9800X3D. At about 10,000 fights a point, the full run would take about an hour. Harder fights last longer, so it may be more. A quick run, five levels and fewer fights, is for trying things out.
 - **It can be stopped and carried on.** Each point is saved as it's done, and only what changed is run again.
 - **Results stay on your machine.** They name stock monsters and their numbers, which this repository doesn't publish. Only the classes' own totals are committed.
 
@@ -113,7 +116,7 @@ The report is one page to open in a browser: each class's power by level, power 
 
 ## What it can't say
 
-- **What a class is worth in a party.** Priests and other healers will look weak here. A low number for them isn't a reason to change them until parties are measured too.
+- **What a class is worth in a party.** Priests will look weak here, and so will Mages, who do much better in a group: they can save their mana for the big area spells. Both are marked **party basis** in the report, and their numbers aren't a reason to change them until there's a test for parties too.
 - **What stealth is worth outside a fight:** getting past monsters, robbing and scouting.
 - **What a clever player does.** The basic rules are plain, and plain rules flatter simple classes such as the Warrior. That matters for the very hunch being tested, so a result against casters should be checked with a playbook before anybody acts on it.
 
