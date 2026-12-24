@@ -172,3 +172,10 @@ const LETTER: &str = r#"
 sm.define.item{ id = 'test_letter', like = 486, name = 'test letter', weight = 1, cost = 0, limit = 0,
     abilities = {}, tags = { 'kings_answer' } }
 "#;
+
+#[test]
+fn whoever_walks_into_a_lair_sees_whose_it_is() {
+    let mut z = load();
+    println!("{} lairs", z.walk_into_lairs("winter_march", &[]));
+    silvermere_engine::lua::stop();
+}

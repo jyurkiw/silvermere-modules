@@ -40,7 +40,8 @@
 --
 --   sm.define.room{ id = 'orc_hole_1', ..., maxlevel = 0, maxmonsters = 5 }
 --
--- A den is empty until a player walks in, and then holds a whole lair at once. It draws again
+-- A den is empty until a player walks in, and holds a whole lair by the time they see the room, as the
+-- game's own lairs do. It draws again
 -- when every monster it made is dead, wherever they died, and `delay` minutes have passed: with a
 -- player standing in it, on the next round after that. Others in the room don't count.
 --
@@ -290,7 +291,9 @@ function M.den(t)
     mine[m.id] = nil
     if not next(mine) then ready = sm.now() + spec.delay * 60 end
   end)
-  sm.room.on('after_enter', { map = t.map, rooms = { t.room }, who = 'player' }, fill)
+  -- before the player is in, as the game fills its own lairs: they're shown with the room. After it,
+  -- the room looks empty to somebody passing through
+  sm.room.on('before_enter', { map = t.map, rooms = { t.room }, who = 'player' }, fill)
   sm.room.on('tick', { map = t.map, rooms = { t.room }, who = 'player' }, fill)
 end
 

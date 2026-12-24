@@ -1,0 +1,18 @@
+name = "red_valley"
+version = "0.1.0"
+description = "The Red Valley, levels 10-16: orchards, clay pits and an empty manor behind a landslide, and the level 11 training quest"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "events", source = "jyurkiw/silvermere-modules:systems/events" },
+  { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
+  { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
+  { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+]
+
+[settings]
+slide_minutes_min = 100   # minutes between two falls in the cutting, at least,
+slide_minutes_max = 200   # and at most
+supper_minutes_min = 150  # and between two of the nights the dead go up to supper
+supper_minutes_max = 300

@@ -97,7 +97,7 @@ function M.ready()
     YARD_ROOM, OVERLOOK = sm.id.room('army_camp_wagon_yard', MAP), sm.id.room('goatpath_overlook', MAP)
     local bridge = sm.id.room('western_bridge', MAP)
     -- the squad's lair makes four; the room refuses the ones there's no bread for
-    sm.room.on('before_spawn', { map = MAP, room = bridge }, function(ctx)
+    sm.room.on('before_spawn', { map = MAP, rooms = { bridge } }, function(ctx)
         if ctx.reason == 'script' and #sm.room.monsters(MAP, bridge) >= M.squad() then ctx.refuse = true end
     end)
 end
