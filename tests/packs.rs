@@ -172,6 +172,14 @@ mod warden_gear;
 mod warden_rest;
 #[path = "../classes/warden/tests/tame.rs"]
 mod warden_tame;
+#[path = "../zones/west_wood/tests/bosses.rs"]
+mod west_wood_bosses;
+#[path = "../zones/west_wood/tests/events.rs"]
+mod west_wood_events;
+#[path = "../zones/west_wood/tests/quests.rs"]
+mod west_wood_quests;
+#[path = "../zones/west_wood/tests/zone.rs"]
+mod west_wood_zone;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/accretion_blade.rs"]
 mod wwe_accretion_blade;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/athame.rs"]
