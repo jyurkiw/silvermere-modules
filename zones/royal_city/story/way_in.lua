@@ -26,8 +26,8 @@ zone:open_road{
         and no bell. Low down on the left there's a line in the oak too straight to be a crack. A plate of paler wood shows where
         something round was chiselled off.]],
     via = { to = 'royal_city:gate_passage', on = {
-        before_pass = function(ctx, p)
-            if ctx.who.kind ~= 'player' then return false end
+        before_pass = function(_, p)
+            if p.number then return false end      -- a monster
             if known(p) or sm.now() < open_until then return end
             return 'The gate is shut, and there\'s nothing on this side to open it by.'
         end,

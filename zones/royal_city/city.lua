@@ -29,9 +29,9 @@ function M.hunt(lo, hi, n)
     return rb.spawn_group{ group = M.HUNTED, minlevel = lo, maxlevel = hi, maxmonsters = n or 2, regendelay = 3 }
 end
 
--- One monster with a room of its own: a boss, an elite.
-function M.den(kind, delay)
-    return rb.lair{ group = M.HUNTED, genmonster = sm.id.monster(kind), maxmonsters = 1, regendelay = delay or 5 }
+-- A boss's room; `group` for a kind that isn't one, and wanders.
+function M.den(kind, delay, group)
+    return rb.lair{ group = group or 'Lair', genmonster = sm.id.monster(kind), maxmonsters = 1, regendelay = delay or 5 }
 end
 
 -- Townspeople of no particular name (monsters/folk.lua) in the streets and houses that are quiet.
@@ -118,19 +118,16 @@ local JOINS = {
     { 'palace', 'great_stair', rb.U, 'apartments', 'royal_landing' },
 }
 
--- the areas drawn so far (TEMPORARY)
-local BUILT = { gate_ward = true, wall_walk = true, market = true, docks = true, crafts = true, warrens = true, rookery = true, temple = true, bell_tower = true, catacombs = true, sewers = true, scholars = true, observatory = true }
-
 --- An area's ways out to the others, for its `links`.
 function M.links(area)
     local out = {}
-    for _, j in ipairs(JOINS) do if BUILT[j[1]] and BUILT[j[4]] then
+    for _, j in ipairs(JOINS) do
         local from, to = j[2], j[5]
         if type(from) == 'table' then from = M.cell(j[1], from[1], from[2]) end
         if type(to) == 'table' then to = M.cell(j[4], to[1], to[2]) end
         if j[1] == area then out[#out + 1] = { from, j[3], to } end
         if j[4] == area then out[#out + 1] = { to, rb.BACK[j[3]], from } end
-    end end
+    end
     return out
 end
 

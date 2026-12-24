@@ -52,7 +52,9 @@ function M.kind(t)
         gender = t.gender or 'he', alignment = t.alignment or 'chaotic evil',
         level = 10, exp = round(of('exp') / 10), maxhp = round(of('hp')), hpregen = rank.regen or 12, energy = 1000,
         ac = round(of('ac')), dr = round(of('dr')), magicres = round(of('mr')), bsdefense = t.rank and 60 or 30,
-        montype = t.script and 'Lair' or 'Group13', genindex = t.index or 0, followpct = t.follow or 40,
+        -- a boss is of the type that never wanders, so it stays in the room its tricks belong to (story/bosses.lua)
+        montype = (t.script or rank.hours) and 'Lair' or 'Group13', genindex = t.index or 0,
+        followpct = rank.hours and 0 or t.follow or 40,
         charmlvl = t.rank and 999 or 40, charmres = 90, undead = t.undead, regenhrs = rank.hours,
         attacks = attacks(t.blows, of('dmg'), round(of('acc'))), spells = t.spells,
         cash = t.poor and {} or { gold = round(of('gold')), silver = 20 },

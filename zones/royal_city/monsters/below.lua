@@ -72,7 +72,7 @@ kind{ id = 'chancellor_thane', tier = 34, rank = 'lord', name = 'Chancellor Osri
     desc = [[He's very tall, all in black plate, and has a quiet voice. A chain of gold hands lies over it, each holding the next by the wrist. He was going to say so, he
         says. There was never a good moment.]],
     blows = { { 'brings the Closing Hand down on', 'swings the Closing Hand at', 70, 3 }, { 'closes a gauntlet on', 'reaches a gauntlet for', 30, 2, 0.9 } },
-    drops = { { 'chancellors_chain', 100 }, { 'chancellors_blade', 30 }, { 'chancellors_plate', 25 }, { 'chancellors_robe', 25 } },
+    drops = { { 'chancellors_chain', 100 }, { 'gate_handle', 100 }, { 'chancellors_blade', 30 }, { 'chancellors_plate', 25 }, { 'chancellors_robe', 25 } },
     greeting = '"I kept a city alive," says the Chancellor. "What have you kept?"',
     death = 'The Chancellor falls to his knees. The gold hands let go, one at a time, all the way round.' }
 

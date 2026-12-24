@@ -30,7 +30,7 @@ story:quest{
             .. 'do away with it, and I never reminded them. I keep the Gate\'s seal. You have it. Go and see Joan Tully at the Weigh House, up '
             .. 'in the Market."',
     },
-    pay = { exp = 120000, gold = 60 }, mark = 'post',
+    pay = { exp = 120000, gold = 60 }, mark = 'gate',
 }
 story:giver{ clause = 'royal_city_quill', quests = { 'post' },
     idle = '"The Weigh House, the Guildhall, the Harbour Reeve," says the porter, counting on his fingers. "The Temple, the Archive, the Warrens, '
