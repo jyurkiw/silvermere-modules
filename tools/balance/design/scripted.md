@@ -41,6 +41,17 @@ It plays as MudPlay does with its settings as they come, but for running:
 
 **Two settings are chosen for each class** by trying them: what it attacks with, and the most monsters it will take on in one room. A script's owner would set those. Everything else is the same for everybody.
 
+**Mana, in a party.** This is how somebody who plays such a party does it:
+
+- The party stops for a **healer's** mana, and nobody else's.
+- **A mage strikes by hand** and saves its mana for blessings and for area spells at three or more. When its mana is within a tick of full, it throws a bolt: the tick would be lost.
+- **A druid** heals and fights with spells, both, so its party stops a lot. It's better off alone.
+- **Blessings go on whoever they help,** as far as the mana that comes back pays for them.
+
+It matters: at level 12 on the first loop, a party whose mage throws all it has and is waited for earns a third less.
+
+Alone, everybody waits for their own mana.
+
 **Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
 
 **Fighters carry a shield** and a one-handed weapon where they can (`shield` in [defaults.toml](../defaults.toml)), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.

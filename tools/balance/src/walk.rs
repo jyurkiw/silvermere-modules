@@ -5,9 +5,10 @@ use std::path::Path;
 
 use anyhow::{Context, bail};
 use silvermere_engine::{SessionId, World};
-use silvermere_types::enums::{Alignment, ExitType};
+use silvermere_types::enums::{Alignment, ExitType, SpellTarget};
 use silvermere_types::flags::PlayerStatus;
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
+use silvermere_types::records::Spell;
 
 use crate::hero::{Hero, Round, ask, hush, say, tick};
 use crate::party::defaults;
@@ -207,6 +208,20 @@ fn sneak(w: &mut World, a: &mut Walker) -> bool {
     true
 }
 
+/// Who has lost a spell this one keeps up on others, and which.
+fn lacking<'a>(
+    w: &World,
+    h: &'a Hero,
+    mana: i16,
+    others: &[Option<(SessionId, &'a str)>],
+) -> Option<(&'a str, &'a Spell)> {
+    (h.gifts.iter()).find_map(|(i, s)| {
+        let (id, name) = others[*i]?;
+        let has = w.session(id)?.player()?.spells.contains(&s.number);
+        (!has && s.mana <= mana).then_some((name, s))
+    })
+}
+
 /// Checks a loop can be walked, and says what's odd on the way.
 pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
     let mut odd = Vec::new();
@@ -230,6 +245,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
     let mut n = Night::default();
     let script = &defaults().script;
     let rules = |i: usize| &party[i].build.rules;
+    let awaited = |i: usize| party[i].build.awaited;
     let mut all: Vec<Walker> = Vec::new();
     let needs = tools(w, l);
     for (i, hero) in party.iter().enumerate() {
@@ -478,11 +494,11 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             }
             let low = up.iter().any(|&i| {
                 let f = fit(w, all[i].id);
-                f.0 < rules(i).rest_below || f.1 < rules(i).rest_mana_below
+                f.0 < rules(i).rest_below || (awaited(i) && f.1 < rules(i).rest_mana_below)
             });
-            let full = ids.iter().all(|&i| {
-                let f = fit(w, i);
-                f.0 >= script.rested && f.1 >= script.rested
+            let full = up.iter().all(|&i| {
+                let f = fit(w, all[i].id);
+                f.0 >= script.rested && (!awaited(i) || f.1 >= script.rested)
             });
             if low && !resting {
                 (resting, asked) = (true, 0);
@@ -505,6 +521,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             } else {
                 n.walking += 1;
                 let mut busy = false;
+                let others: Vec<Option<(SessionId, &str)>> = (0..all.len())
+                    .map(|i| up.contains(&i).then_some((all[i].id, all[i].name)))
+                    .collect();
                 for &i in &up {
                     let a = &mut all[i];
                     let p = w.session(a.id).unwrap().player().unwrap();
@@ -525,6 +544,16 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     {
                         busy = true;
                         say(w, a.id, &s.shortnm);
+                    } else if mana >= rules(i).bless_above
+                        && t % 5 == 0
+                        && let Some((to, s)) = lacking(w, &party[i], p.mana, &others)
+                    {
+                        busy = true;
+                        let line = match s.target {
+                            SpellTarget::FullParty | SpellTarget::DivParty => s.shortnm.clone(),
+                            _ => format!("{} {to}", s.shortnm),
+                        };
+                        say(w, a.id, &line);
                     } else if sneak(w, a) {
                         busy |= i == 0;
                     }

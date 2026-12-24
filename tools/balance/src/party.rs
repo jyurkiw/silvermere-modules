@@ -37,6 +37,7 @@ pub struct Script {
     pub hang_up_below: i32,
     pub shield: bool,
     pub spare_weight: i32,
+    pub crowd: usize,
 }
 
 #[derive(Deserialize, Debug, Clone)]
@@ -100,6 +101,15 @@ pub enum Thing {
     Name(String),
 }
 
+/// How it fights with spells: with all it has, only at a crowd, or never.
+#[derive(Deserialize, Debug, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum Spells {
+    All,
+    Crowd,
+    None,
+}
+
 /// What may be set for a member. All of it may be left out but the class.
 #[derive(Deserialize, Debug, Clone, Default)]
 #[serde(deny_unknown_fields)]
@@ -115,7 +125,8 @@ pub struct Member {
     #[serde(alias = "armour")]
     pub armor: Option<String>,
     pub backstab: Option<bool>,
-    pub spells: Option<bool>,
+    pub spells: Option<Spells>,
+    pub wait_for_mana: Option<bool>,
     pub slow: Option<bool>,
     pub rest_below: Option<i32>,
     pub rest_mana_below: Option<i32>,
@@ -357,7 +368,7 @@ fn armor_named(name: &str) -> anyhow::Result<ArmourType> {
     })
 }
 
-fn build(w: &World, m: &Member, level: u16) -> anyhow::Result<Build> {
+fn build(w: &World, m: &Member, level: u16, many: bool) -> anyhow::Result<Build> {
     let class = class_named(w, m.class.as_deref().unwrap_or_default())?;
     let level = match m.level {
         Some(l) if l <= 0 => (i32::from(level) + l).max(1) as u16,
@@ -380,8 +391,13 @@ fn build(w: &World, m: &Member, level: u16) -> anyhow::Result<Build> {
         ensure!(can || !s, "backstab: neither its class nor its race can");
         b.play.stab = s;
     }
+    // in a party a mage strikes by hand and saves its mana; a healer's is what the party stops for
+    let heals = hero::healer(&w.classes[&class]);
+    b.play.save = many && b.play.magic && !heals;
+    b.awaited = m.wait_for_mana.unwrap_or(!many || heals);
     if let Some(s) = m.spells {
-        b.play.magic = s;
+        b.play.magic = s != Spells::None;
+        b.play.save = s == Spells::Crowd;
     }
     // a caster's hands are for its spells, and a stealth class's for its stab
     if m.shield
@@ -441,7 +457,7 @@ pub fn outfit(w: &mut World, p: &Party, level: u16) -> anyhow::Result<Vec<Hero>>
     let mut bs = Vec::new();
     for m in &p.members {
         let what = || format!("{} in {}", m.class.as_deref().unwrap_or("?"), p.name);
-        let b = build(w, m, level).with_context(what)?;
+        let b = build(w, m, level, p.members.len() > 1).with_context(what)?;
         cannot(w, &b).with_context(what)?;
         bs.push(b);
     }

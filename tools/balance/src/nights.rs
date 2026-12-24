@@ -7,7 +7,9 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use anyhow::Context;
-use silvermere_engine::{SeededRng, WorldSnapshot};
+use silvermere_engine::{SeededRng, World, WorldSnapshot};
+use silvermere_types::enums::{Ability, SpellTarget};
+use silvermere_types::records::Spell;
 
 use crate::hero::{Hero, hush};
 use crate::party::{Party, Plan, outfit};
@@ -98,7 +100,10 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         })
     })?;
     let start = std::time::Instant::now();
-    tune(&mut cases, plan, o, &path, &world)?;
+    let tried = tune(&mut cases, plan, o, &path, &world)?;
+    std::fs::create_dir_all(o.out)?;
+    let name = plan.name.replace(' ', "-");
+    std::fs::write(o.out.join(format!("tried-{name}.txt")), tried)?;
     // each character once, and not again in every party it's in
     let mut said = std::collections::BTreeSet::new();
     for h in cases.iter().flat_map(|c| &c.heroes) {
@@ -135,13 +140,16 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
     );
     let first = plan.parties[0].name.as_str();
     for c in &cases {
+        for h in c.heroes.iter().filter(|h| !h.gifts.is_empty()) {
+            let to = gifts(h, &c.heroes);
+            println!("L{:<3}{}: {} keeps up {to}", c.level, c.party.name, h.name);
+        }
+    }
+    for c in &cases {
         let base = (cases.iter()).find(|b| b.level == c.level && b.party.name == first);
         print!("{}", tell(c, base.unwrap_or(c)));
     }
-    std::fs::create_dir_all(o.out)?;
-    let file = o
-        .out
-        .join(format!("nights-{}.csv", plan.name.replace(' ', "-")));
+    let file = o.out.join(format!("nights-{name}.csv"));
     std::fs::write(&file, csv(&cases, plan.hours)).with_context(|| file.display().to_string())?;
     println!("\nevery night: {}", file.display());
     Ok(())
@@ -151,32 +159,90 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
 const TRIES: u32 = 8;
 const TRY_SEED: u64 = 10_000;
 
-/// Some lasting spells cost so much mana that the whole party sits and waits for it. Whoever has a
-/// dear one tries some nights without, and stays with what pays the party more: a player would.
+/// The ways a member could use its mana for lasting spells: all it can keep on itself, only what
+/// costs under a quarter of the mana that comes back, and that with blessings for the others, until
+/// all that comes back is spent.
+fn ways(w: &mut World, party: &[Hero], i: usize) -> Vec<Hero> {
+    let h = &party[i];
+    let mut out = vec![h.clone()];
+    let mut cheap = h.clone();
+    cheap.buffs.retain(|s| h.upkeep(w, s) < 0.25);
+    if cheap.buffs.len() < h.buffs.len() {
+        out.push(cheap);
+    }
+    let mut could: Vec<(f64, f64, usize, Spell)> = Vec::new();
+    for s in &h.lasting {
+        let all = matches!(s.target, SpellTarget::FullParty | SpellTarget::DivParty);
+        let cost = h.upkeep(w, s);
+        for (k, other) in party.iter().enumerate() {
+            if k != i
+                && let Some(g) = h.helps(w, other, s)
+            {
+                could.push((g, if all { cost / 2.0 } else { cost }, k, s.clone()));
+            }
+        }
+    }
+    // two spells of one kind: the better is there already
+    let ends = |s: &Spell, t: &Spell| {
+        (s.abilities.iter()).any(|a| a.0 == Ability::RemoveSpell && a.1 == t.number.0)
+    };
+    let own = out[out.len() - 1].clone();
+    let spent: f64 = own.buffs.iter().map(|s| h.upkeep(w, s)).sum();
+    // the most help for the mana, with what its own leave; or the strongest first, before its own
+    for strongest in [false, true] {
+        could.sort_by(|a, b| {
+            let v = |x: &(f64, f64, usize, Spell)| if strongest { x.0 } else { x.0 / x.1 };
+            v(b).total_cmp(&v(a)).then(a.2.cmp(&b.2))
+        });
+        let mut one = own.clone();
+        let mut left = if strongest { 1.0 } else { 1.0 - spent };
+        for (_, cost, to, s) in &could {
+            if *cost <= left && !one.gifts.iter().any(|(t, g)| t == to && ends(s, g)) {
+                left -= cost;
+                one.gifts.push((*to, s.clone()));
+            }
+        }
+        let kept = |h: &Hero| -> Vec<_> { h.gifts.iter().map(|g| (g.0, g.1.number)).collect() };
+        if !one.gifts.is_empty() && out.iter().all(|o| kept(o) != kept(&one)) {
+            out.push(one);
+        }
+    }
+    out
+}
+
+fn gifts(h: &Hero, party: &[Hero]) -> String {
+    let to: Vec<String> = (h.gifts.iter())
+        .map(|(i, s)| format!("{} on {}", s.name, party[*i].name))
+        .collect();
+    to.join(", ")
+}
+
+/// Whoever has lasting spells tries some nights each way, and stays with what pays the party most,
+/// as a player would.
 fn tune(
     cases: &mut [Case],
     plan: &Plan,
     o: &Opts,
     path: &walk::Loop,
     world: &(impl Fn(usize, u64) -> anyhow::Result<Loaded> + Sync),
-) -> anyhow::Result<()> {
+) -> anyhow::Result<String> {
+    let mut said = String::new();
     let secs = (plan.hours * 3600.0) as u32;
-    let w = &world(0, 1)?.world;
     let most = cases.iter().map(|c| c.heroes.len()).max().unwrap_or(0);
     // one place in the party after another, in all the parties at once
     for i in 0..most {
+        let ways: Vec<Vec<Hero>> = on_all(o.threads, cases, |hand, c| {
+            if i >= c.heroes.len() {
+                return Ok(vec![]);
+            }
+            Ok(ways(&mut world(hand, 1)?.world, &c.heroes, i))
+        })?;
         let mut trials: Vec<(usize, Vec<Hero>)> = Vec::new();
-        for (at, c) in cases.iter().enumerate() {
-            let Some(h) = c.heroes.get(i) else { continue };
-            let cheap: Vec<_> = (h.buffs.iter())
-                .filter(|s| !h.dear(w, s))
-                .cloned()
-                .collect();
-            if cheap.len() < h.buffs.len() {
-                let mut without = c.heroes.clone();
-                without[i].buffs = cheap;
-                trials.push((at, c.heroes.clone()));
-                trials.push((at, without));
+        for (at, ways) in ways.iter().enumerate().filter(|x| x.1.len() > 1) {
+            for h in ways {
+                let mut party = cases[at].heroes.clone();
+                party[i] = h.clone();
+                trials.push((at, party));
             }
         }
         let jobs: Vec<(usize, u32)> = (0..trials.len())
@@ -189,16 +255,28 @@ fn tune(
             let n = walk::night(&mut l.world, path, &trials[t].1, secs, false);
             Ok(n.members.iter().map(|m| m.exp).sum::<f64>())
         })?;
-        let sums: Vec<f64> = (paid.chunks(TRIES as usize))
-            .map(|c| c.iter().sum())
-            .collect();
-        for (pair, sum) in trials.chunks(2).zip(sums.chunks(2)) {
-            if sum[1] > sum[0] {
-                cases[pair[0].0].heroes = pair[1].1.clone();
+        let mut best = vec![f64::MIN; cases.len()];
+        for ((at, party), paid) in trials.into_iter().zip(paid.chunks(TRIES as usize)) {
+            let sum: f64 = paid.iter().sum();
+            let h = &party[i];
+            let own: Vec<_> = h.buffs.iter().map(|s| s.name.clone()).collect();
+            let _ = writeln!(
+                said,
+                "L{} {}: {:.0} xp a night with {}'s {}; {}",
+                cases[at].level,
+                cases[at].party.name,
+                sum / f64::from(TRIES),
+                h.name,
+                own.join(", "),
+                gifts(h, &party)
+            );
+            if sum > best[at] {
+                best[at] = sum;
+                cases[at].heroes = party;
             }
         }
     }
-    Ok(())
+    Ok(said)
 }
 
 fn mean(v: &[f64]) -> f64 {

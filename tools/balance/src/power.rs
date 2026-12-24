@@ -363,6 +363,7 @@ fn read_play(line: &str, s: &WorldSnapshot, es: &[Entry]) -> Option<(String, Bui
         word: f[4].into(),
         stab: f[5] == "true",
         magic: f[6] == "true",
+        save: false,
         opener: (opener != 0).then_some(SpellNo(opener)),
     };
     let order = Order::parse(f[2])?;

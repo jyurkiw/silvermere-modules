@@ -49,7 +49,9 @@ Only `class` is needed. What you leave out follows [`defaults.toml`](../defaults
 | `wears = ["bone charm"]` | more finds. The rest is bought, as usual |
 | `shield = true` | a shield, and a weapon that leaves a hand for it |
 | `armor = "plate"` | what if its class could wear this? `robes`, `padded`, `leather`, `chain`, `scale` or `plate` |
-| `backstab`, `spells` | `true` or `false`: opens with a backstab; fights with spells |
+| `backstab = false` | opens with a backstab, or doesn't |
+| `spells = "crowd"` | strikes by hand and saves its mana: spells at a crowd, and a bolt when the mana is full anyway. Or `"all"`, or `"none"` |
+| `wait_for_mana = true` | the party stops for its mana |
 | `slow = true` | a leader carrying so much that it walks slowly |
 | `rest_below`, `rest_mana_below`, `heal_below`, `bless_above`, `run_below` | in percent, as in `[rules]` |
 
@@ -61,6 +63,6 @@ A name or a setting that's misspelled stops the run and is named.
 
 For each level and party: experience a night for them all together, how that compares with the party as it stands, gold and laps; and for each member its experience, how many nights it lasted, how long it was attacked, and its backstabs. `>` marks whoever is under test. Every single night is in `results/nights-<name>.csv`.
 
-Some lasting spells cost so much mana that the whole party would sit and wait for it all night. So whoever has one that takes a quarter or more of the mana that comes back tries eight nights with it and eight without, on dice of their own, and plays the nights that count in the way that paid the party more.
+Whoever has lasting spells first tries eight nights each way, on dice of their own: all of them on itself, only the cheap ones, and those with blessings for the others. It plays the nights that count in the way that paid the party most. What it tried is in `results/tried-<name>.txt`.
 
 Each night has a world of its own, and night 7 starts from the same dice for every party. So the same command gives the same answer again, whatever `--threads` says.

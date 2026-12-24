@@ -91,6 +91,8 @@ pub struct Play {
     pub stab: bool,
     /// throws spells while there's mana
     pub magic: bool,
+    /// but only at a crowd, and strikes by hand otherwise: its mana is for that and for blessings
+    pub save: bool,
     /// casts this on the enemy first
     pub opener: Option<SpellNo>,
 }
@@ -101,6 +103,7 @@ impl Default for Play {
             word: "attack".into(),
             stab: false,
             magic: false,
+            save: false,
             opener: None,
         }
     }
@@ -136,6 +139,8 @@ pub struct Build {
     pub found: Vec<ItemNo>,
     /// carries so much, when it leads, that it walks slowly
     pub slow: bool,
+    /// the party stops for its mana
+    pub awaited: bool,
     pub rules: Rules,
 }
 
@@ -159,6 +164,11 @@ pub fn race_of<'a>(races: impl IntoIterator<Item = &'a Race>, c: &Class) -> Race
     found
         .unwrap_or_else(|| panic!("[race] in defaults.toml: no race `{name}`"))
         .number
+}
+
+/// Whether a party counts on it for healing.
+pub fn healer(c: &Class) -> bool {
+    c.magelvl >= 2 && matches!(c.magery, Magery::Priest | Magery::Druid)
 }
 
 fn cast_stat(c: &Class) -> Option<usize> {
@@ -200,6 +210,7 @@ pub fn build(c: &Class, race: RaceNo, level: u16) -> Build {
         armour: None,
         found: vec![],
         slow: false,
+        awaited: true,
         rules: defaults().rules.clone(),
     }
 }
@@ -431,6 +442,10 @@ pub struct Hero {
     pub gear: Vec<String>,
     /// the spells it has on it when the fight starts
     pub buffs: Vec<Spell>,
+    /// what it keeps up on others: whose place in the party, and the spell
+    pub gifts: Vec<(usize, Spell)>,
+    /// lasting spells it could cast on others
+    pub lasting: Vec<Spell>,
     /// at one enemy, and at all of them, most damage first
     pub bolts: Vec<Spell>,
     pub areas: Vec<Spell>,
@@ -758,6 +773,12 @@ impl Hero {
             character: c,
             gear,
             buffs: vec![],
+            gifts: vec![],
+            lasting: keep
+                .iter()
+                .filter(|s| s.target != T::OnSelf)
+                .cloned()
+                .collect(),
             bolts,
             areas,
             heals,
@@ -934,11 +955,18 @@ impl Hero {
             }
         }
         // an area spell is given up when one enemy is left
-        let again = round.area && foes.len() == 1;
+        let crowd = if play.save {
+            defaults().script.crowd
+        } else {
+            2
+        };
+        // who saves its mana throws a bolt when it's within a tick of full: the tick would be lost
+        let brims = i32::from(me.mana) + self.back(world) >= i32::from(me.maxmana);
+        let again = round.area && foes.len() < crowd || round.bolt && !brims;
         if fights && !again {
             return None;
         }
-        round.area = false;
+        (round.area, round.bolt) = (false, false);
         if play.magic && can {
             // what it does in a round to everybody it hits, for a spell it can throw four times;
             // or else the strongest it can throw at all
@@ -947,9 +975,11 @@ impl Hero {
                 let on = suits(world, room, s, n);
                 strength(s, self.build.level) * f64::from(casts) * on
             };
-            let mut list: Vec<(f64, &Spell, bool)> =
-                self.bolts.iter().map(|s| (does(s, 1), s, false)).collect();
-            if foes.len() > 1 {
+            let mut list: Vec<(f64, &Spell, bool)> = Vec::new();
+            if !play.save || brims {
+                list.extend(self.bolts.iter().map(|s| (does(s, 1), s, false)));
+            }
+            if foes.len() >= crowd {
                 list.extend(self.areas.iter().map(|s| (does(s, foes.len()), s, true)));
             }
             let best = |times: i16| {
@@ -957,8 +987,8 @@ impl Hero {
                     .filter(|x| x.0 > 0.0 && x.1.mana.saturating_mul(times) <= me.mana)
                     .max_by(|a, b| a.0.total_cmp(&b.0).then(b.1.number.cmp(&a.1.number)))
             };
-            if let Some(&(_, s, area)) = best(4).or_else(|| best(1)) {
-                round.area = area;
+            if let Some(&(_, s, area)) = best(if play.save { 1 } else { 4 }).or_else(|| best(1)) {
+                (round.area, round.bolt) = (area, play.save && !area);
                 return Some(if area {
                     s.shortnm.clone()
                 } else {
@@ -972,17 +1002,60 @@ impl Hero {
         Some(format!("{} {foe}", play.word))
     }
 
-    /// Whether keeping a spell up takes a quarter or more of the mana that comes back by itself.
-    pub fn dear(&self, w: &World, s: &Spell) -> bool {
+    /// The mana that comes back by itself every 30 seconds.
+    fn back(&self, w: &World) -> i32 {
         let c = &self.character;
         let class = &w.classes[&c.class];
         let stat = class_stat(class.magery, c.intel, c.wil, c.cha);
-        let back = mana_regen(class.magery, stat, c.level, class.magelvl, c.manarate);
+        mana_regen(class.magery, stat, c.level, class.magelvl, c.manarate)
+    }
+
+    /// The part of the mana that comes back by itself that keeping a spell up takes.
+    pub fn upkeep(&self, w: &World, s: &Spell) -> f64 {
+        let c = &self.character;
         let slot = c.spells.iter().position(|n| *n == s.number);
-        let rounds = slot.map_or(s.duration, |i| c.spellrnds[i].max(s.duration));
+        let level = match s.levelcap {
+            1.. => i32::from(s.levelcap).min(i32::from(self.build.level)),
+            _ => i32::from(self.build.level),
+        };
+        let grows = i32::from(s.durinc) * level / i32::from(s.durlvls).max(1);
+        let rounds = slot.map_or(i32::from(s.duration) + grows, |i| i32::from(c.spellrnds[i]));
         // spell rounds are 3 seconds, and mana comes back every 30
         let per_minute = f64::from(s.mana) * 20.0 / f64::from(rounds.max(1));
-        per_minute * 4.0 >= f64::from(back * 2)
+        per_minute / f64::from((self.back(w) * 2).max(1))
+    }
+
+    /// How much better a spell of this one makes `other`, or `None` if it does nothing for it.
+    pub fn helps(&self, world: &mut World, other: &Self, s: &Spell) -> Option<f64> {
+        let (me, it) = (self.enter(world, "Testa"), other.enter(world, "Testb"));
+        let class = world.classes[&other.build.class].clone();
+        let before = worth(world, it, &other.character, &class);
+        let line = if matches!(s.target, SpellTarget::FullParty | SpellTarget::DivParty) {
+            say(world, me, "invite Testb");
+            say(world, it, "join Testa");
+            s.shortnm.clone()
+        } else {
+            format!("{} Testb", s.shortnm)
+        };
+        let mut gain = None;
+        for _ in 0..40 {
+            let p = world.session_mut(me).unwrap().character.as_mut().unwrap();
+            p.mana = p.maxmana as i16;
+            say(world, me, &line);
+            let p = world.session(it).unwrap().player().unwrap();
+            if p.spells.contains(&s.number) {
+                let mut c = p.clone();
+                recalculate(world, &mut c, CalcMode::Refill);
+                gain = Some(worth(world, it, &c, &class) - before);
+                break;
+            }
+            for _ in 0..5 {
+                tick(world);
+            }
+        }
+        self.leave(world, me);
+        other.leave(world, it);
+        gain.filter(|&g| g > 0.01)
     }
 
     pub fn describe(&self) -> String {
@@ -1073,6 +1146,8 @@ fn suits(world: &World, room: RoomKey, s: &Spell, n: usize) -> f64 {
 pub struct Round {
     stabbed: bool,
     opened: u8,
+    /// throwing a bolt that brimming mana paid for
+    bolt: bool,
     area: bool,
 }
 
