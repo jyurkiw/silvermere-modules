@@ -30,13 +30,13 @@ zone:area {
           one it says NOT THIS ONE.]]),
         Y = N('stone_row', 'The Numbered Stones', [[Great white blocks stand on rollers all along the shelf, each cut like a slice of cake. There's a number on the underside of every one, in the same firm hand. They go from one
           to forty-one, with some gaps, and in each of the gaps there's a jar with a flower in it.]], { flags = SAFE,
-            commands = c.reads('stones', { 'One to eight. Ten to thirteen. Fifteen to twenty. Twenty-two. Twenty-four to twenty-nine. Thirty-one to forty-one.', 'You go along the row again. That\'s five she hasn\'t got: '
-                .. 'nine, fourteen, twenty-one, twenty-three and thirty.', 'Twenty-one would be the middle one.' }) }),
+            reads = { 'stones', { 'One to eight. Ten to thirteen. Fifteen to twenty. Twenty-two. Twenty-four to twenty-nine. Thirty-one to forty-one.', 'You go along the row again. That\'s five she hasn\'t got: '
+                .. 'nine, fourteen, twenty-one, twenty-three and thirty.', 'Twenty-one would be the middle one.' } } }),
         S = N('stone_yard', 'The Stone-Yard', [[A bridge stands here, right across the yard, and it comes up to your knee. It's made of forty-one blocks of soap. There's a little cart on top of it with a mouse in the shafts, asleep. Under the
           third stone from the left there's a hole, and a matchstick next to it.]], { flags = SAFE }),
         W = N('winch', 'The Winch', [[A windlass as big as a mill wheel is bolted to the rock, with a handle on each side of it and rope as thick as your arm. A chair hangs from the hook, out over nothing. It's a kitchen chair. It's got a
           cushion. A slate says SIT, and under that, HOLD ON.]], { who = 'dagna_deepdelve',
-            commands = c.reads('slate', { 'SIT, says the slate. HOLD ON. And on the back, for those who go round behind it to look: RING WHEN YOU WANT TO COME UP.' }) }),
+            reads = { 'slate', { 'SIT, says the slate. HOLD ON. And on the back, for those who go round behind it to look: RING WHEN YOU WANT TO COME UP.' } } }),
         C = N('sail_barrel', 'Under the Sail', [[An old brown sail has been slung between two rocks to keep off the wind, and mended until there's more mend than sail. A barrel stands under it, for sitting on, and a pot of needles is on the
           boil. It isn't comfortable. It's very clean.]], { who = 'corm_haddow', shop = 'corms_barrel', flags = SAFE }),
         H = N('dagnas_hut', 'Dagna\'s Hut', [[One room, and a stove. The four beds are for whoever's here. Every wall has the same drawing on it, an arch, a hundred times over, from when she was very small up to now. In the early ones there's

@@ -23,7 +23,7 @@ zone:area {
           side as well now, on a pole, but nobody over there could see it for the tollhouse.]], { flags = SAFE }),
         l = N('masons_door', 'The Masons\' Door', [[A low iron door stands open in the side of a bank, with the top of a ladder behind it. NO THROUGH ROAD, it says, on the inside. There's a wheelbarrow growing cabbages.]]),
         T = N('tollhouse', 'The Tollhouse', [[It's a square white house with a gate across the front, and the gate's been painted this spring. A table of tolls hangs by it. The king on it's twenty-two years younger. He has a fine moustache, which was put on
-          afterwards by a child.]], { who = 'rafe_tollen', flags = SAFE, commands = c.reads('table', { 'Foot or hoof, twopence a leg. A cart, sixpence. A giant, by arrangement.', 'A dog, nothing. A goose, a halfpenny, and it must walk.' }) }),
+          afterwards by a child.]], { who = 'rafe_tollen', flags = SAFE, reads = { 'table', { 'Foot or hoof, twopence a leg. A cart, sixpence. A giant, by arrangement.', 'A dog, nothing. A goose, a halfpenny, and it must walk.' } } }),
         C = N('far_cross', 'The Turning Place', [[Carts used to turn here to wait for the bridge. Eleven of them still are. They've had roofs put on, and chimneys, and a street has happened between them, about thirty feet long. Someone's sweeping it.]]),
         M = N('stotes_cart', 'Jess Stote\'s Cart', [[The side of a cart lets down on chains to make a counter. Grey mail hangs from the hood, hundreds of small rings, and it moves when there isn't any wind. A sign says that credit's for people with a bridge to
           go home over.]], { who = 'jess_stote', shop = 'stotes_cart', flags = SAFE }),

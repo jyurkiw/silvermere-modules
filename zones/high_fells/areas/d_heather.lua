@@ -38,7 +38,7 @@ local ROCKS = {
     [[Two rocks make a gate, and the path squeezes through. There's grey hair on both sides of it, at the height of your belt. On the left it's as high as your chin.]],
 }
 
-zone:area {
+return zone:area {
     id = 'heather', at = { -17, 17 },
     rows = {
         '        h-h-A-h-b    ',

@@ -37,6 +37,7 @@ thing('fell_steel', 'bar of fell steel', 'A foot of grey steel with an arch stam
 -- ---------------------------------------------------------------- the main story's
 
 thing('ball_of_line', 'ball of tarred line', 'Eighty yards of thin black line with a lead weight on the end. The other end\'s round the winch.')
+thing('lewis', 'iron lewis', 'Three iron wedges on a ring. You drop them in the hole in a stone, the straight one last, and pull, and the harder you pull the tighter they hold. There\'s B.D. on it.', 0, 30)
 thing('proclamation', 'king\'s proclamation', 'A sheet of stiff paper with four nail holes, a lion on the top, and rain down the middle. It can be READ.')
 thing('watch_log', 'keeper\'s log', 'A fat book with a string through it, swollen with weather. Twenty years of cloud. It can be READ.')
 thing('bread_book', 'bread book', 'The quartermaster\'s ledger, bound in flour sack. It can be READ.')

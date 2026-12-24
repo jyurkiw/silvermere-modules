@@ -4,14 +4,15 @@
 --   c.lair(first, last, n)     a lair: n of them (2), there when somebody walks in
 --   c.den(kind, minutes)       a boss's room
 --   c.home(who)                somebody who lives there
---   c.named(id, name, desc, more)   a room of its own; more.who lives there, more.shop is what's sold, the rest are the room's fields
---   c.reads(what, lines)       READ something that's in the room
+--   c.named(id, name, desc, more)   a room of its own; more.who lives there, more.shop is what's sold, more.reads = { what, lines }
+--                              is something to READ there, and the rest are the room's fields
 --   c.links(area)              the ways out of an area, for its `links`
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
+local words = sm.require('packs.high_fells.story.words')
 sm.require('packs.high_fells.items.shops')
 
 local M = { zone = sm.require('packs.high_fells.zone'), rb = rb }
@@ -40,7 +41,14 @@ function M.named(id, name, desc, more)
     local spec = { id = id, name = name, desc = desc }
     for k, v in pairs(more or {}) do spec[k] = v end
     local who, shop = spec.who, spec.shop
-    spec.who, spec.shop = nil, nil
+    if spec.reads then
+        local what, lines = spec.reads[1], spec.reads[2]
+        words.on{ word = 'read', room = id, what = { what }, run = function(p)
+            p:say_room(p.name .. ' stops to read.')
+            for _, line in ipairs(lines) do p:tell(line) end
+        end }
+    end
+    spec.who, spec.shop, spec.reads = nil, nil, nil
     if shop then
         spec.room_type, spec.shopnum = 'Shop', sm.id.shop(shop)
         if who then spec.mongroup, spec.genmonster, spec.maxmonsters, spec.regendelay = NPC, sm.id.monster(who), 1, 10 end
@@ -50,10 +58,6 @@ function M.named(id, name, desc, more)
         spec.spawn = M.NOTHING
     end
     return spec
-end
-
-function M.reads(what, lines)
-    return { read = { usage = 'Read what?', ways = { [what] = { you = lines, room = '%s stops to read.' } } } }
 end
 
 -- ---------------------------------------------------------------- from one area to the next
