@@ -72,6 +72,7 @@ None yet.
 | [events](systems/events) | World events: things that happen on their own, in stages, over the game's long tick (30 seconds), for other packs to define. They start by the clock or by chance once players are on, go on after a restart, and always end. An event can send out bands of monsters that walk a route over several maps, and set kinds at war with each other, whose fights go on with nobody there. `SYS EVENTS` shows and runs them, and `#debug spawn event` tries one out. Needs `debugger`, and silvermere-lua's pull requests #143 to #150. |
 | [pets](systems/pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13). |
 | [quest_tracker](systems/quest_tracker) | Quests for quest packs: a pack defines its quests and kill objectives, the tracker counts kills for the players a quest credits and tells them their progress (`Orcs slain at the orc hole: 4/10`), and the pack starts, checks and finishes them and gives the rewards ([tutorial](book/src/tutorials/quests.md)). Keeps everything in its own pack tables, so it needs `[scripts.tables]` on PostgreSQL, and silvermere-lua's pack tables (its PRs #98-#112). |
+| [realm](systems/realm) | What the zones past Fourways share: a zone drawn as text on one grid none of them can leave or overlap on, and a story told in quests with a person who gives and pays them. Installed alone it changes nothing. The zones' plan is [design/realm](design/realm). With commons and quest_tracker. |
 | [rng_guard](systems/rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
 
 ### Tools
@@ -127,6 +128,7 @@ silvermere scripts install jyurkiw/silvermere-modules:systems/commons
 silvermere scripts install jyurkiw/silvermere-modules:systems/events   # with debugger
 silvermere scripts install jyurkiw/silvermere-modules:systems/pets
 silvermere scripts install jyurkiw/silvermere-modules:systems/quest_tracker   # pack tables on PostgreSQL
+silvermere scripts install jyurkiw/silvermere-modules:systems/realm   # with commons, quest_tracker
 silvermere scripts install jyurkiw/silvermere-modules:systems/rng_guard
 ```
 
@@ -168,6 +170,9 @@ silvermere-types = { path = "../silvermere-lua/crates/silvermere-types" }
 ```
 
 A new test file goes in the list in `tests/packs.rs`, with its path from the repository's top (`#[path = "../classes/armsman/tests/engine.rs"]`). The tests need no stock game files: the fixtures are records built in code.
+
+[tools/balance](tools/balance) is a crate of its own, outside these tests and CI. It fights a zone's monsters against warriors, mages and parties in the real engine, over your own
+stock database.
 
 ## A pack's manifest
 

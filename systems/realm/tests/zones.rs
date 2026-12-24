@@ -31,7 +31,15 @@ use silvermere_types::enums::{ExitType, MessageLevel, RoomType, ShopType};
 use silvermere_types::ids::{AccountId, ItemNo, MapId, MonsterNo, RoomKey, ShopNo, SpellNo};
 
 const DIRS: [&str; 10] = [
-    "north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "up",
+    "north",
+    "south",
+    "east",
+    "west",
+    "northeast",
+    "northwest",
+    "southeast",
+    "southwest",
+    "up",
     "down",
 ];
 const BACK: [usize; 10] = [1, 0, 3, 2, 7, 6, 5, 4, 9, 8];
@@ -78,7 +86,14 @@ fn pack_dirs() -> BTreeMap<String, PathBuf> {
     }
     let mut out = BTreeMap::new();
     for top in [
-        "abilities", "classes", "items", "monsters", "quests", "systems", "tools", "zones",
+        "abilities",
+        "classes",
+        "items",
+        "monsters",
+        "quests",
+        "systems",
+        "tools",
+        "zones",
     ] {
         if root().join(top).is_dir() {
             walk(&root().join(top), 2, &mut out);
@@ -132,14 +147,19 @@ impl Zones {
                     .map(|e| e.path())
                     .collect();
                 sql.sort();
-                let sql: Vec<String> =
-                    sql.iter().map(|p| std::fs::read_to_string(p).unwrap()).collect();
+                let sql: Vec<String> = sql
+                    .iter()
+                    .map(|p| std::fs::read_to_string(p).unwrap())
+                    .collect();
                 let sql: Vec<&str> = sql.iter().map(String::as_str).collect();
                 silvermere_testkit::pack_stores::install(&mut w, &toml, &sql).unwrap();
             }
         }
         sources.extend(w.pack_stores.at_start_sources());
-        sources.extend(more.iter().map(|(f, t)| ((*f).to_string(), (*t).to_string())));
+        sources.extend(
+            more.iter()
+                .map(|(f, t)| ((*f).to_string(), (*t).to_string())),
+        );
         w.script_setup = Some(Arc::new(ScriptSetup {
             sources,
             // a server's own allowance, not the smaller one of a bare test
@@ -149,7 +169,12 @@ impl Zones {
         let defs = crate::support::definitions(&w);
         let lock = w.script_setup.as_ref().unwrap().lock.clone();
         lua::start(&mut w).unwrap_or_else(|e| panic!("{e}"));
-        Zones { w, defs, lock, accounts: 100 }
+        Zones {
+            w,
+            defs,
+            lock,
+            accounts: 100,
+        }
     }
 
     fn number(&self, kind: Kind, name: &str) -> i64 {
@@ -221,7 +246,10 @@ impl Zones {
 
     pub fn here(&self, id: SessionId) -> RoomKey {
         let p = self.w.session(id).unwrap().player().unwrap();
-        RoomKey { map: p.map, room: p.room }
+        RoomKey {
+            map: p.map,
+            room: p.room,
+        }
     }
 
     /// What they've been told since the last time, without colours.
@@ -272,7 +300,12 @@ impl Zones {
         let item = self.item(item);
         for _ in 0..n {
             assert!(
-                silvermere_engine::items::inventory::add_item_to_inventory(&mut self.w, id, item, -2),
+                silvermere_engine::items::inventory::add_item_to_inventory(
+                    &mut self.w,
+                    id,
+                    item,
+                    -2
+                ),
                 "no room in the pack"
             );
         }
@@ -298,7 +331,12 @@ impl Zones {
         self.check_texts(pack, &mut wrong);
         self.check_kinds(pack, allow, &mut wrong);
         self.check_items(pack, allow, &mut wrong);
-        assert!(wrong.is_empty(), "{pack}: {} wrong\n{}", wrong.len(), wrong.join("\n"));
+        assert!(
+            wrong.is_empty(),
+            "{pack}: {} wrong\n{}",
+            wrong.len(),
+            wrong.join("\n")
+        );
     }
 
     fn check_ways(&self, pack: &str, allow: &Allow, wrong: &mut Vec<String>) {
@@ -308,7 +346,10 @@ impl Zones {
         }
         let mut out: BTreeMap<RoomKey, Vec<RoomKey>> = BTreeMap::new();
         for (from, to) in allow.ways {
-            let (from, to) = (self.room(&format!("{pack}:{from}")), self.room(&format!("{pack}:{to}")));
+            let (from, to) = (
+                self.room(&format!("{pack}:{from}")),
+                self.room(&format!("{pack}:{to}")),
+            );
             out.entry(from).or_default().push(to);
         }
         let mut entries = BTreeSet::new();
@@ -365,7 +406,9 @@ impl Zones {
 
     fn check_texts(&self, pack: &str, wrong: &mut Vec<String>) {
         for (key, name) in self.rooms_of(pack) {
-            let Some(r) = self.w.rooms.get(&key) else { continue };
+            let Some(r) = self.w.rooms.get(&key) else {
+                continue;
+            };
             let text = r.desc.join(" ");
             if r.name.trim().is_empty() || text.trim().len() < 60 {
                 wrong.push(format!("{name}: no name, or next to no description"));
@@ -374,7 +417,9 @@ impl Zones {
                 wrong.push(format!("{name}: a letter outside ASCII"));
             }
             if text.to_lowercase().contains("imperial") {
-                wrong.push(format!("{name}: the army and the court are royal, never imperial"));
+                wrong.push(format!(
+                    "{name}: the army and the court are royal, never imperial"
+                ));
             }
         }
     }
@@ -395,9 +440,7 @@ impl Zones {
         for (name, n) in self.names(Kind::Monster, pack) {
             let m = &self.w.monsters[&MonsterNo(n as i32)];
             let banded = bands.iter().any(|&(group, min, max)| {
-                group == m.montype.code() as i16
-                    && max > 0
-                    && (min..=max).contains(&(m.genindex as i16))
+                group == m.montype.code() as i16 && max > 0 && (min..=max).contains(&m.genindex)
             });
             if !banded && !there.contains(&n) && !allow.kinds.contains(&&*name) {
                 wrong.push(format!("monster {name} is nowhere"));
@@ -441,7 +484,10 @@ impl Zones {
     /// Of a pack's rooms, how many there are and how many different descriptions they have.
     pub fn variety(&self, pack: &str) -> (usize, usize) {
         let rooms = self.rooms_of(pack);
-        let texts: BTreeSet<_> = rooms.keys().map(|k| self.w.rooms[k].desc.join(" ")).collect();
+        let texts: BTreeSet<_> = rooms
+            .keys()
+            .map(|k| self.w.rooms[k].desc.join(" "))
+            .collect();
         (rooms.len(), texts.len())
     }
 }
@@ -451,8 +497,15 @@ fn target(from: RoomKey, e: &silvermere_types::records::Exit) -> Option<RoomKey>
     if e.target.0 == 0 {
         return None;
     }
-    let map = if e.kind == ExitType::MapChange { MapId(e.par1) } else { from.map };
-    Some(RoomKey { map, room: e.target })
+    let map = if e.kind == ExitType::MapChange {
+        MapId(e.par1)
+    } else {
+        from.map
+    };
+    Some(RoomKey {
+        map,
+        room: e.target,
+    })
 }
 
 /// The stock world, with a blank stand-in for every number a pack may name.
@@ -482,7 +535,11 @@ fn stock() -> World {
         s.monsters.push(m);
     }
     for n in 1..=182 {
-        let kind = if n == 8 { ShopType::Bank } else { ShopType::Specific };
+        let kind = if n == 8 {
+            ShopType::Bank
+        } else {
+            ShopType::Specific
+        };
         s.shops.push(crate::old_trade_road::shop(ShopNo(n), kind));
     }
     let have: BTreeSet<_> = s.rooms.iter().map(|r| r.key).collect();

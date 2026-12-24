@@ -100,7 +100,10 @@ fn foes(w: &World, kinds: &[(String, MonsterNo)], text: &str) -> anyhow::Result<
                 .map(|k| k.1)
         };
         let by_name = || {
-            let mut m = w.monsters.values().filter(|m| m.name.eq_ignore_ascii_case(name));
+            let mut m = w
+                .monsters
+                .values()
+                .filter(|m| m.name.eq_ignore_ascii_case(name));
             m.next().map(|m| m.number)
         };
         let number = name.parse().ok().map(MonsterNo);
@@ -127,14 +130,22 @@ struct Tally {
 }
 
 fn alive(w: &World, ms: &[ActiveMonsterId]) -> Vec<ActiveMonsterId> {
-    ms.iter().copied().filter(|&m| w.active_monsters.peek(m).is_some_and(|m| m.hp > 0)).collect()
+    ms.iter()
+        .copied()
+        .filter(|&m| w.active_monsters.peek(m).is_some_and(|m| m.hp > 0))
+        .collect()
 }
 
 fn hp(w: &World, id: SessionId) -> (i32, i32, i32, i32) {
     let p = w.session(id).unwrap().player().unwrap();
     let here = p.map == RING.map;
     let hp = if here { i32::from(p.hp) } else { 0 };
-    (hp, i32::from(p.maxhp), i32::from(p.mana), i32::from(p.maxmana))
+    (
+        hp,
+        i32::from(p.maxhp),
+        i32::from(p.mana),
+        i32::from(p.maxmana),
+    )
 }
 
 fn tick(w: &mut World) {
@@ -144,7 +155,12 @@ fn tick(w: &mut World) {
 }
 
 fn clear_ring(w: &mut World) {
-    let there: Vec<_> = w.room_state[&RING].monsters.iter().copied().filter(|m| m.0 != 0).collect();
+    let there: Vec<_> = w.room_state[&RING]
+        .monsters
+        .iter()
+        .copied()
+        .filter(|m| m.0 != 0)
+        .collect();
     for m in there {
         silvermere_engine::lua::with_script_rng(w, |w| {
             silvermere_engine::monsters::owned::despawn(w, m);
@@ -163,7 +179,11 @@ fn clear_ring(w: &mut World) {
 fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel: u32) -> Tally {
     let mut t = Tally::default();
     const NAMES: [&str; 6] = ["Ada", "Bea", "Cora", "Dina", "Edda", "Fay"];
-    let ids: Vec<SessionId> = party.iter().zip(NAMES).map(|(h, n)| h.enter(w, n)).collect();
+    let ids: Vec<SessionId> = party
+        .iter()
+        .zip(NAMES)
+        .map(|(h, n)| h.enter(w, n))
+        .collect();
     for trial in 0..trials {
         w.rng = SeededRng::new(u64::from(trial) * 7919 + 17);
         // what they keep on themselves
@@ -281,11 +301,19 @@ fn row(what: &str, level: u16, party: &[Who], t: &Tally, travel: u32, xp_one: f6
     let n = f64::from(t.won.max(1));
     let who: String = party.iter().map(|w| format!("{w:?}").remove(0)).collect();
     let hour = (t.secs + t.rest + f64::from(t.won * travel)) / 3600.0;
-    let per = if t.won > 0 { t.exp / hour / party.len() as f64 } else { 0.0 };
+    let per = if t.won > 0 {
+        t.exp / hour / party.len() as f64
+    } else {
+        0.0
+    };
     println!(
         "{what:<34} L{level:<3}{who:<6} won {:>3}%{} {:>5.0}s  hp lost {:>3.0}% (worst {:>3.0}%)  rest {:>4.0}s  {:>7.0} xp  {:>8.0} xp/h each",
         t.won * 100 / t.fights.max(1),
-        if t.stuck > 0 { format!(" ({} unfinished)", t.stuck) } else { String::new() },
+        if t.stuck > 0 {
+            format!(" ({} unfinished)", t.stuck)
+        } else {
+            String::new()
+        },
         t.secs / n,
         t.lost / n * 100.0,
         t.worst * 100.0,
@@ -316,7 +344,10 @@ fn main() -> anyhow::Result<()> {
                     .iter()
                     .map(|r| w.room_state[r].monsters.iter().filter(|m| m.0 != 0).count())
                     .sum();
-                println!("{p}: {} rooms, {kinds} kinds of monster, {there} alive at the start", rooms.len());
+                println!(
+                    "{p}: {} rooms, {kinds} kinds of monster, {there} alive at the start",
+                    rooms.len()
+                );
             }
         }
         "hero" => {
@@ -358,14 +389,21 @@ fn main() -> anyhow::Result<()> {
 fn stock_lairs(w: &World) -> Vec<(String, Vec<MonsterNo>)> {
     use silvermere_types::enums::RoomType;
     let mut out = std::collections::BTreeMap::new();
-    for r in w.rooms.values().filter(|r| r.room_type == RoomType::Lair && r.maxlevel > 0) {
+    for r in w
+        .rooms
+        .values()
+        .filter(|r| r.room_type == RoomType::Lair && r.maxlevel > 0)
+    {
         for m in w.monsters.values() {
             if m.montype.code() as i16 == r.mongroup
                 && (r.minlevel..=r.maxlevel).contains(&m.genindex)
                 && m.regenhrs == 0
                 && m.exp > 0
             {
-                out.insert(m.number, format!("{} #{} ({} hp)", m.name, m.number.0, m.maxhp));
+                out.insert(
+                    m.number,
+                    format!("{} #{} ({} hp)", m.name, m.number.0, m.maxhp),
+                );
             }
         }
     }

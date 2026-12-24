@@ -2,14 +2,14 @@
 
 ## Names and numbers
 
-| Pack | Road | genindex | Follower groups | Shelf of `Group13` |
-|---|---|---|---|---|
-| `red_valley` | `southeast_road` | 1000-1999 | 1100-1199 | yes |
-| `west_wood` | `west_road` | 2000-2999 | 1200-1299 | yes |
-| `sallow_mere` | `east_road` | 3000-3999 | 1300-1399 | yes |
-| `royal_city` | `northeast_road` | 4000-4999 | 1400-1499 | yes |
-| `high_fells` | `northwest_road` | 5000-5999 | 1500-1599 | yes |
-| `winter_march` | `pass_road` | 6000-6999 | 1600-1699 | yes |
+| Pack | Road | genindex | Follower groups |
+|---|---|---|---|
+| `red_valley` | `southeast_road` | 1000-1999 | 1100-1199 |
+| `west_wood` | `west_road` | 2000-2999 | 1200-1299 |
+| `sallow_mere` | `east_road` | 3000-3999 | 1300-1399 |
+| `royal_city` | `northeast_road` | 4000-4999 | 1400-1499 |
+| `high_fells` | `northwest_road` | 5000-5999 | 1500-1599 |
+| `winter_march` | `pass_road` | 6000-6999 | 1600-1699 |
 
 - **Spawning:** monsters that rooms make by themselves are `montype = 'Group13'`, which no stock monster or room uses, with a `genindex` of the zone's own. A room's `minlevel` and `maxlevel` are the band of genindex it
   makes, not levels. Give each kind or each family its own number: wolves 2100, alphas 2101, and a room with 2100-2101 makes both. A room needs `maxmonsters` too, or it makes nothing.
@@ -62,7 +62,7 @@ Measured on a synthetic zone of up to 9,600 rooms, over the stock world:
 | | |
 |---|---|
 | **Loading** | 9,600 rooms add about 1 second in all to a start. Six zones of 1,000 are nothing to worry about |
-| **A file** | 10 million instructions as it loads: 800 rooms fit. More hasn't been tried |
+| **A file** | 10 million instructions as it loads: 800 rooms fit. More has not been tried |
 | **A hook** | 100,000 instructions for most, 10,000 for those in a blow, 1 million for a room's tick and events |
 | **Monsters acting** | 300 are kept in the engine's active list at once, near players. Lairs elsewhere hold still, as stock's 3,100 do |
 | **A room** | 15 monsters |

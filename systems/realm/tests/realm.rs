@@ -72,12 +72,24 @@ fn toy() -> Zones {
 #[test]
 fn a_drawing_is_a_zone_that_passes_every_check() {
     let z = toy();
-    z.check("toy", &Allow { items: &["ring"], ..Allow::default() });
+    z.check(
+        "toy",
+        &Allow {
+            items: &["ring"],
+            ..Allow::default()
+        },
+    );
     assert_eq!(z.variety("toy"), (9, 8));
     let at = |n: &str| z.w.rooms[&z.room(&format!("toy:{n}"))].clone();
     // the cross in the middle of the drawing: both ways over
-    assert_eq!(at("field_1_1").exits[6].target, z.room("toy:field_2_2").room);
-    assert_eq!(at("field_2_1").exits[7].target, z.room("toy:field_1_2").room);
+    assert_eq!(
+        at("field_1_1").exits[6].target,
+        z.room("toy:field_2_2").room
+    );
+    assert_eq!(
+        at("field_2_1").exits[7].target,
+        z.room("toy:field_1_2").room
+    );
     // the road leads on, in its own direction, and back
     let last = z.room("old_trade_road:southeast_road_20");
     assert_eq!(z.w.rooms[&last].name, "The Way Through");
@@ -91,7 +103,11 @@ fn a_drawing_that_is_wrong_stops_the_load() {
     for (from, to, why) in [
         ("at = { 1, -1 }", "at = { 1, 1 }", "outside the wedge"),
         ("'  .-.-.'", "'  .-.- '", "leads to no room"),
-        ("at = { 4, -4 }, z = -1", "at = { 4, -4 }, z = 0", "on top of"),
+        (
+            "at = { 4, -4 }, z = -1",
+            "at = { 4, -4 }, z = 0",
+            "on top of",
+        ),
     ] {
         let bad = TOY.replace(from, to);
         assert_ne!(bad, TOY);
@@ -118,7 +134,10 @@ fn a_quest_is_given_done_paid_and_followed_by_the_next() {
     assert!(z.say(ann, "ask miller weir").contains("Grow a bit"));
     crate::casting::plr(&mut z.w, ann).level = 10;
     let seen = z.say(ann, "ask miller weir");
-    assert!(seen.contains("Look at the pond") && seen.contains("Quest started"), "{seen}");
+    assert!(
+        seen.contains("Look at the pond") && seen.contains("Quest started"),
+        "{seen}"
+    );
     let seen = z.kill(ann, "toy:eel", 3);
     assert!(seen.contains("Mud eels killed: done"), "{seen}");
     assert!(z.say(ann, "ask miller weir").contains("Well?"));
@@ -134,7 +153,10 @@ fn a_quest_is_given_done_paid_and_followed_by_the_next() {
     // the next, which takes a deed
     assert!(z.say(ann, "ask miller weir").contains("a letter"));
     z.say(ann, "readit");
-    assert!(z.say(ann, "ask miller weir").contains("Quest complete: What Next"));
+    assert!(
+        z.say(ann, "ask miller weir")
+            .contains("Quest complete: What Next")
+    );
     assert!(z.say(ann, "ask miller weir").contains("Mind the eels"));
     // and the eels again, for less
     z.give(ann, "toy:tooth", 1);
@@ -149,26 +171,53 @@ fn the_roads_are_where_the_old_trade_road_has_them() {
     // walked from the crossroads: atlas.lua's numbers are the rooms' places
     let z = Zones::load(&["realm", "old_trade_road"]);
     let atlas = include_str!("../atlas.lua");
-    let step = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)];
+    let step = [
+        (0, 1),
+        (0, -1),
+        (1, 0),
+        (-1, 0),
+        (1, 1),
+        (-1, 1),
+        (1, -1),
+        (-1, -1),
+    ];
     let start = z.room("old_trade_road:fourways_crossroads");
     let mut at = std::collections::BTreeMap::from([(start, (0i32, 0i32))]);
     let mut todo = vec![start];
     while let Some(k) = todo.pop() {
         let (x, y) = at[&k];
         for (d, e) in z.w.rooms[&k].exits.iter().take(8).enumerate() {
-            let to = silvermere_types::ids::RoomKey { map: k.map, room: e.target };
-            if e.target.0 != 0 && e.kind != silvermere_types::enums::ExitType::MapChange && !at.contains_key(&to) {
+            let to = silvermere_types::ids::RoomKey {
+                map: k.map,
+                room: e.target,
+            };
+            if e.target.0 != 0
+                && e.kind != silvermere_types::enums::ExitType::MapChange
+                && !at.contains_key(&to)
+            {
                 at.insert(to, (x + step[d].0, y + step[d].1));
                 todo.push(to);
             }
         }
     }
     let mut wedges = Vec::new();
-    for road in ["southeast", "west", "east", "northeast", "northwest", "pass"] {
+    for road in [
+        "southeast",
+        "west",
+        "east",
+        "northeast",
+        "northwest",
+        "pass",
+    ] {
         let (x, y) = at[&z.room(&format!("old_trade_road:{road}_road_20"))];
-        let line = atlas.lines().find(|l| l.trim_start().starts_with(&format!("{road}_road = {{")));
+        let line = atlas
+            .lines()
+            .find(|l| l.trim_start().starts_with(&format!("{road}_road = {{")));
         let line = line.unwrap();
-        assert!(line.contains(&format!("x = {x}, y = {y},")), "{road}: {x},{y}, not {line}");
+        assert!(
+            line.contains(&format!("x = {x}, y = {y},")),
+            "{road}: {x},{y}, not {line}"
+        );
         let (dx, dy) = match road {
             "southeast" => (1, -1),
             "west" => (-1, 0),
@@ -201,7 +250,10 @@ fn the_roads_are_where_the_old_trade_road_has_them() {
     assert!(inside.is_empty(), "{inside:?}");
     for x in -300..=300 {
         for y in -300..=300 {
-            assert!(wedges.iter().filter(|w| within(w, x, y)).count() < 2, "{x},{y}");
+            assert!(
+                wedges.iter().filter(|w| within(w, x, y)).count() < 2,
+                "{x},{y}"
+            );
         }
     }
     lua::stop();

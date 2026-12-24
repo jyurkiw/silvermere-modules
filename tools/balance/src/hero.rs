@@ -11,7 +11,7 @@ use silvermere_engine::{SessionId, World};
 use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Ability, ItemType, Magery, MessageLevel, SpellTarget, WornLocation};
-use silvermere_types::flags::{PlayerSettings};
+use silvermere_types::flags::PlayerSettings;
 use silvermere_types::ids::{AccountId, ClassNo, ItemNo, RaceNo, SpellNo};
 use silvermere_types::records::{Character, Item, Spell};
 
@@ -216,7 +216,10 @@ impl Hero {
                 && i.ac + i.dr > 0
             {
                 let v = f64::from(i.ac) + 3.0 * f64::from(i.dr);
-                slots.entry(i.worn.code() as u8).or_default().push((v, i.number));
+                slots
+                    .entry(i.worn.code() as u8)
+                    .or_default()
+                    .push((v, i.number));
             }
         }
         for (_, mut list) in slots.into_iter().rev() {
@@ -341,7 +344,13 @@ impl Hero {
     }
 
     pub fn restore(&self, world: &mut World, id: SessionId) {
-        let name = world.session(id).unwrap().player().unwrap().firstname.clone();
+        let name = world
+            .session(id)
+            .unwrap()
+            .player()
+            .unwrap()
+            .firstname
+            .clone();
         let mut c = self.character.clone();
         c.firstname = name.clone();
         c.userid = name.to_ascii_uppercase();

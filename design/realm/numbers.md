@@ -2,6 +2,8 @@
 
 Measured with [tools/balance](../../tools/balance): real rounds of the engine, no client. A human warrior and mage of each level, in the best that shops sell within a purse of that level, fought every
 monster a stock lair makes, one at a time, six times each. Hit points are half of the highest rolls.
+The tables were measured on silvermere-lua's commit 3a4f623. Levels 10, 20, 32 and 45 were run again on e105fa16: of the rows below, most came within a tenth, and the *hard* ones, which rest on five to ten
+monsters, moved more.
 
 ## The stock game's own
 

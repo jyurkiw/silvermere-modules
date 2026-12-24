@@ -81,7 +81,10 @@ pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Res
     let rt = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
-    let url = format!("sqlite://{}?mode=ro", db.display().to_string().replace('\\', "/"));
+    let url = format!(
+        "sqlite://{}?mode=ro",
+        db.display().to_string().replace('\\', "/")
+    );
     let mut snapshot: WorldSnapshot = rt.block_on(async {
         let db = Db::connect(&url).await?;
         bridge::load_snapshot(&db).await
@@ -93,8 +96,7 @@ pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Res
         .into_iter()
         .map(|d| {
             let text = std::fs::read_to_string(d.join("pack.toml"))?;
-            let m = Manifest::parse(&text)
-                .map_err(|e| anyhow::anyhow!("{}: {e}", d.display()))?;
+            let m = Manifest::parse(&text).map_err(|e| anyhow::anyhow!("{}: {e}", d.display()))?;
             Ok((m, d))
         })
         .collect::<anyhow::Result<_>>()?;
