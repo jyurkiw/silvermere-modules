@@ -10,9 +10,9 @@ local kinds = sm.require('packs.west_wood.monsters.wolves')
 local rb = kit.rb
 
 local WOLVES, CRAG = kit.wild(2100, 2100, 2), kit.wild(2101, 2102, 1)
-local PACK = kit.lair(2100, 2100, 3)
+local PACK = kit.lair(2100, 2100, 2)
 local CATS = kit.lair(2101, 2102, 2)
-local LEADER = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF }, 4)
+local LEADER = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF }, 2)
 
 zone:area{
     id = 'wolf', at = { -50, 18 }, z = 0,
@@ -148,7 +148,7 @@ zone:area{
                 corner. It smells of milk and blood, about equally.]],
             [[The passage bends here, and there's a grey light at the end. Something in there is breathing, and it
                 takes much too long over it.]] } },
-        ['4'] = { like = 'e', spawn = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF, kinds.WOLF_WIFE }, 4) },
+        ['4'] = { like = 'e', spawn = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF, kinds.WOLF_WIFE }, 3) },
         F = { id = 'wolf_wifes_fire', name = 'The Wolf-wives\' Fire', spawn = kit.lair(2102, 2102, 3), light = -100, desc = [[There's
             a fire here, and a pot, and a row of wolfskins on pegs. There's one peg empty. A mirror hangs by it, so
             that you can see whether you've got it on straight.]] },

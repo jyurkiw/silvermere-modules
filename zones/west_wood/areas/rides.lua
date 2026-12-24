@@ -11,8 +11,8 @@ local ROOKER = sm.require('packs.west_wood.monsters.rooker')
 local rb = kit.rb
 
 local WILD, MIXED = kit.wild(2000, 2002, 2), kit.wild(2000, 2011, 1)
-local THORNS, KERNS = kit.lair(2000, 2002, 3), kit.lair(2010, 2011, 3)
-local ELITE = kit.elite(kinds.KERN_REEVE, { kinds.WOODKERN, kinds.KERN_ARCHER }, 3)
+local THORNS, KERNS = kit.lair(2000, 2002, 3), kit.lair(2010, 2011, 2)
+local ELITE = kit.elite(kinds.KERN_REEVE, { kinds.WOODKERN, kinds.KERN_ARCHER }, 2)
 local DIM = -50
 
 local area = zone:area{

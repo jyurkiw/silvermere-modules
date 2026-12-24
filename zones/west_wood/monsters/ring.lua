@@ -30,7 +30,7 @@ M.STAG = kind{
     desc = [[A stag of fourteen points, and every point is in flower. Petals come off when he shakes his head. He was here first,
         and he's prepared to discuss it.]],
     pays = 1900, maxhp = 265, ac = 50, dr = 3, magicres = 55,
-    attacks = { blow('antlers', 'catches you with his antlers and gores', 'sweeps his antlers at', 100, 30, 80, 1) },
+    attacks = { blow('antlers', 'catches you with his antlers and gores', 'sweeps his antlers at', 100, 27, 71, 1) },
     items = { { item = gear.ANTLER_KNIFE, pct = 4 }, { item = things.HAWTHORN_SPRAY, pct = 30 } },
     death = 'The hawthorn stag goes down on his knees in the petals.',
     names = { before = { 'white', 'watchful', 'scarred' }, keep = true },

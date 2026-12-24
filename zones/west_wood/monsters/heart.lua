@@ -16,7 +16,7 @@ M.WARD = kind{
     id = 'alder_ward', name = 'alder ward', genindex = 2600,
     desc = [[An alder that stands like somebody at a door. Where it's been cut the wood has gone from white to red, as alder
         does, and it has been cut a good deal.]],
-    pays = 2450, maxhp = 290, ac = 50, dr = 5, magicres = 58, followpct = 10,
+    pays = 2200, maxhp = 290, ac = 50, dr = 5, magicres = 58, followpct = 10,
     attacks = { blow('limb', 'strikes', 'swings a limb at', 98, 17, 43) },
     items = { { item = gear.ALDER_SHIELD, pct = 4 }, { item = things.RED_CHIP, pct = 25 } },
     death = 'The alder ward splits, red as meat inside, and is only a tree somebody has cut down.',
