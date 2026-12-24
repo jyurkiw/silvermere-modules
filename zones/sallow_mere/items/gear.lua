@@ -145,6 +145,13 @@ item('gull_cloak', CLOAK, 'gull-wing cloak', 24, 2200, [[White and black, and it
 item('thief_line', BELT, 'slate thief\'s line', 24, 2000, [[Sixty feet of thin cord and a hook, wound about the waist.]], { ac = 14, dr = 1 }, { Thievery = 4, AlterHp = 4 })
 item('lead_boots', SABATONS, 'lead-soled boots', 24, 2300, [[Two pounds of lead a foot. He walked about on the bottom in these, before he had to.]], { ac = 70, dr = 17 })
 
+item('blackback_bill', AXE, 'the Black-Back\'s bill', 25, 7000, [[Yellow, two feet long, with a red spot near the end. It goes through a church roof, and has.]],
+    { mindmg = 9, maxdmg = 24, speed = 1600, accuracy = 9 }, { Quality = 3 })
+item('blackback_hood', HOOD, 'the Black-Back\'s down', 25, 5400, [[A hood of white down, so thick that you can only hear what you want to.]], { ac = 44, dr = 4 },
+    { Mana = 16, Magical = 1, ColdDefence = 10 })
+item('blackback_egg', COLLAR, 'half an eggshell', 25, 5600, [[Brown, with black spots, and hard as a plate. It hangs round your neck like a gorget. The other half's walking about somewhere.]],
+    { ac = 17, dr = 3 }, { AlterHp = 8 })
+
 -- ---------------------------------------------------------------- the streets, 24 to 27
 
 item('sunday_shawl', CLOAK, 'Sunday shawl', 25, 2300, [[Black lace, never quite dry. It was put on in a hurry over a nightgown.]], { ac = 23 }, { Mana = 10 })

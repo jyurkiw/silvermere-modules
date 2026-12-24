@@ -1,6 +1,6 @@
 # The Sallow Mere: its items
 
-95 things to wear or wield, and 25 that are for a quest, for reading or for selling. Each is `like` a plain stock item of its kind, whose class limits it keeps, with its own numbers against
+98 things to wear or wield, and 25 that are for a quest, for reading or for selling. Each is `like` a plain stock item of its kind, whose class limits it keeps, with its own numbers against
 the best a stock shop sells at its level: a common drop is a little under that, a boss's a little over. The level is the least a character needs to use it. Worth is in gold, before the shop's own.
 
 They drop at 2 to 4% from common monsters, 6 to 10% from elites and 30 to 40% from bosses. The three from the end are given once, one of them to a character, and are the best of their kind here.
@@ -66,6 +66,9 @@ The Salvage at the landing buys and sells; so do Withy's Yard on the Stilts and 
 | attic gown | robes | 25 | ac 10.3; mana 8 | 2600 | sold: The High Shop |
 | attic hose | legs, cloth | 25 | ac 2.6 | 1200 | sold: The High Shop |
 | attic gloves | hands, cloth | 25 | ac 2.6; mana 4 | 900 | sold: The High Shop |
+| the Black-Back's bill | axe | 25 | 9-24, speed 1600; accuracy 9; quality 3 | 7000 | the Black-Back, 35% |
+| the Black-Back's down | head, leather | 25 | ac 4.4, dr 0.4; cold defence 10; magical 1; mana 16 | 5400 | the Black-Back, 35% |
+| half an eggshell | neck | 25 | ac 1.7, dr 0.3; alter hp 8 | 5600 | the Black-Back, 30% |
 | Sunday shawl | back | 25 | ac 2.3; mana 10 | 2300 | drowned goodwife, 3% |
 | wet slippers | feet, cloth | 25 | ac 2.5; mana rate 3 | 1100 | drowned townsman, 3% |
 | conger-ring greaves | legs, plate | 25 | ac 10.1, dr 2.2 | 5000 | street conger, 3% |

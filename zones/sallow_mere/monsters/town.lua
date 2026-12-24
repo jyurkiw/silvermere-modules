@@ -77,6 +77,13 @@ M.FOREMAN = kind{ id = 'lead_foreman', name = 'lead-gang foreman', tier = 24, ra
     drops = { { things.ROOF_LEAD, 100 }, { gear.THIEF_LINE, 9 }, { gear.GUTTER_COIF, 6 }, { gear.SLATERS_HAMMER, 9 } },
     death = 'The lead-gang foreman goes through a roof that he took the lead off himself.' }
 
+M.BLACKBACK = kind{ id = 'the_black_back', name = 'the Black-Back', tier = 24, rank = 'boss', gender = 'she', tune = { ac = 1.05, hp = 0.95 }, poor = true,
+    desc = [[She's a gull. She's the size of a hay cart, with a yellow bill and a red spot on it, and an eye like a dinner plate. The roof's hers. So is the town, and the sky, and whatever you've
+        got in your bag. She puts her head on one side.]],
+    blows = { { 'stabs', 'stabs at' } },
+    drops = { { gear.BLACKBACK_BILL, 35 }, { gear.BLACKBACK_HOOD, 35 }, { gear.BLACKBACK_EGG, 30 } },
+    death = 'The Black-Back sits down on the ridge, and folds up, wing by wing. Every gull in Sallow gets up at once, and nobody says anything.' }
+
 -- ---------------------------------------------------------------- the streets, 24 to 27
 
 M.TOWNSMAN = kind{ id = 'drowned_townsman', name = 'drowned townsman', index = 3500, tier = 26, gender = 'he', undead = true,

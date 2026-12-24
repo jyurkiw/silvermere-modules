@@ -265,7 +265,7 @@ r-1     r-2-r-2-c-r   1     1-G     r-1
                     c           2-Q
 ```
 
-`c` A Chimney Stack; `2` A Gulls' Roost, a lair; `H` The Vicar's Balcony; `p` On the Planks; `1` A Stripped Roof, a lair; `r` The Ridges; `X` The School Loft; `F` The Corn Exchange, an elite and company; `S` The School Roof; `M` The Roof of the Moot Hall; `P` Pip's Loft; `G` The High Shop; `T` The Town Hatch; `E` The Attic of the Three Eels; `N` The Post by the Chandler's; `K` The Last Roof in Sallow; `R` The Loft in Tanner's Row; `Q` The Malthouse Roof.
+`c` A Chimney Stack; `2` A Gulls' Roost, a lair; `H` The Vicar's Balcony; `p` On the Planks; `1` A Stripped Roof, a lair; `r` The Ridges; `X` The School Loft; `F` The Corn Exchange, an elite and company; `S` The School Roof; `M` The Roof of the Moot Hall, **a boss**; `P` Pip's Loft; `G` The High Shop; `T` The Town Hatch; `E` The Attic of the Three Eels; `N` The Post by the Chandler's; `K` The Last Roof in Sallow; `R` The Loft in Tanner's Row; `Q` The Malthouse Roof.
 
 Leads on: `school_stage` west to `north_water_6_2`; `abbey_stage` north to `abbey_water_0_2`; `east_stage` east to `mill_race`; `south_stage` south to `south_water_3_0`; `school_loft` down to `the_school`; `eels_attic` down to `the_three_eels`; `tanners_loft` down to `tanners_shop`.
 

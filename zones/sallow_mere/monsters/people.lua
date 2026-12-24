@@ -228,6 +228,7 @@ M.PIP = person{
         { 'BOOK', 'Pip looks down the chimney.', clause = 'sallow_mere_pip' },
         { 'ABBOT', 'Pip looks north, where the light is.', clause = 'sallow_mere_pip' },
         { 'MOTHER', 'Pip turns the boathook over and over.', clause = 'sallow_mere_pip_mother' },
+        { 'GULL', '"The big one? She\'s only got the one trick," says Pip. "I was nine. I lived under that BELL for a week."' },
         { 'GROUND', '"Is it true that it doesn\'t move at all? How do you know that you\'re awake?"' },
         { 'DOWNSTAIRS', '"I don\'t go. They\'re people, and I don\'t know what to say to them. The BELLMAN goes round. He\'s got a word he likes to hear, about '
             .. 'what time it is. They say you just look at the CLOCK."' },

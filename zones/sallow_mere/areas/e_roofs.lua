@@ -87,8 +87,9 @@ local roofs = zone:area{
             the rungs white, to be seen from below, in a hurry, in the dark.]] },
         F = { id = 'foremans_roof', name = 'The Corn Exchange', spawn = kit.elite(kinds.FOREMAN, { kinds.THIEF }, 3), desc = [[It had a dome, all lead, and they're three-quarters of the way round it. The gang's got a brazier going and a crane up. The plans are spread on a drawing board, held
             down with somebody's silver. MOOT HALL, it says, next, and there's a tick by everything before it.]] },
-        M = { id = 'moot_roof', name = 'The Roof of the Moot Hall', spawn = ROOF, desc = [[It's the highest roof in Sallow. The clock's under your feet, and you have to hang over to see it: both hands straight up. Behind it's the bell, as big as a hut, green,
-            with its mouth open. You look up into it. There isn't anything there to ring it with.]] },
+        M = { id = 'moot_roof', name = 'The Roof of the Moot Hall', spawn = kit.boss(kinds.BLACKBACK), desc = [[It's the highest roof in Sallow, and it's white from end to end. The clock's under your feet, both hands straight up.
+            Behind it hangs the bell, as big as a hut, a yard off the slates, with nothing in its mouth to ring it. That isn't white: there's a clean dry patch under it, and scratched on the
+            inside, at about the height of a boy, five short lines, and "MISSED".]] },
         P = { id = 'pips_loft', name = 'Pip\'s Loft', flags = kit.SAFE, spawn = kit.person(people.PIP), desc = [[It was the pigeon loft, and there are still some, and they pay rent. It has a stove, a bed that hangs from ropes, and a carpet up on the wall, because he'd heard that you
             have them. In one corner there's a cradle made out of a drum. He's kept a hen in it.]] },
         G = { id = 'the_high_shop', name = 'The High Shop', flags = kit.SAFE, room_type = 'Shop', shopnum = shops.HIGH_SHOP, spawn = kit.person(people.GULL), desc = [[A greenhouse, on a flat roof, with a counter. Everything hangs from the iron on

@@ -106,6 +106,27 @@ fn the_dowager_takes_whoever_isnt_holding_on() {
 }
 
 #[test]
+fn the_black_back_comes_down_on_whoever_isnt_under_the_bell() {
+    let (mut z, _, ids) = fight("moot_roof", "the_black_back", &["Ann", "Bea"]);
+    assert!(
+        z.say(ids[0], "hide under bell")
+            .contains("You come out again")
+    );
+    until(&mut z, ids[0], "till she's a speck");
+    assert!(
+        z.say(ids[0], "get under the bell")
+            .contains("under the lip")
+    );
+    let before = (their_hp(&mut z, ids[0]), their_hp(&mut z, ids[1]));
+    rounds(&mut z.w, 1);
+    assert!(z.seen(ids[0]).contains("one enormous word"));
+    assert_eq!(their_hp(&mut z, ids[0]), before.0);
+    let lost = before.1 - their_hp(&mut z, ids[1]);
+    assert!((65..=100).contains(&lost), "{lost}");
+    lua::stop();
+}
+
+#[test]
 fn moll_dravitts_fire_is_rolled_out_or_doused() {
     let (mut z, m, ids) = fight("molls_room", "moll_dravitt", &["Ann"]);
     until(&mut z, ids[0], "You're alight!");
