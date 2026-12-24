@@ -157,6 +157,10 @@ The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells
 
 **Silver** is 2 more damage a blow to anything the game counts as undead, before its armour takes its share.
 
+**The post's smithy** sells plain metal weapons, the rapier and saber among them (the tower's second floor holds 20 things and has no room
+for them), and at Silvermere's prices. Its armour is chainmail, light plate and plate, none of it in stock to start with: each piece has one
+chance in ten every four hours of being on its peg, one at most. The other shops of the post are dearer than the city's.
+
 **Bows:**
 
 | | Stock | Glowing (level 10) | Fey-oak (level 20) |
@@ -392,7 +396,7 @@ what I'd do now so it fits:
 1. Engine: taking coins, and dropping them.
 2. Ambushes that pay, for the supply wagon at once.
 3. The bridge, the road, and the post with its people. No services. **Built.**
-4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy waits on an engine change.
+4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy too.
 5. The six roads out, the war bands and the patrols. **Built.**
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%. **Built.**
 7. The shops in the park, the prize, and the way to Khazarad.
