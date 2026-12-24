@@ -112,7 +112,7 @@ local JOINS = {
 }
 
 -- the areas drawn so far (TEMPORARY)
-local BUILT = { gate_ward = true, wall_walk = true }
+local BUILT = { gate_ward = true, wall_walk = true, market = true, docks = true, crafts = true }
 
 --- An area's ways out to the others, for its `links`.
 function M.links(area)
