@@ -92,6 +92,16 @@ sm.define.shop{ id = 'camp_store', name = 'Camp Store', like = 3,
 - **`like = 3`** starts from stock shop 3: how it deals and what it adds to a price, not its goods.
 - **`stock = 60`** is the most the shelf holds.
 - **`restock = 120, by = 10, chance = 50`**: every 120 minutes there's a 50% chance of 10 more.
+- **`start = 0`** is how many are there the first time, from 0 to `stock`. Left out, the shelf is full at every server start.
+
+A shelf with a `start` keeps its count over a restart, as the game's own shelves do, and `start` isn't used again. So this one begins empty, and gets an axe now and then:
+
+```lua
+sm.define.shop{ id = 'smithy', name = 'Smithy', like = 3,
+  items = { { item = 175, stock = 1, restock = 240, chance = 10, start = 0 } } }
+```
+
+> Give a `restock` time with it. A shelf without one is topped up at every start and in the daily cleanup, so with the usual `chance` of 100 an empty one is full before anybody sees it.
 
 What a shop sells to whom, or when, is for the [`can_buy` hook](../hooks.md).
 

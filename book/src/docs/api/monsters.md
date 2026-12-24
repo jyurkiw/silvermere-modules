@@ -23,6 +23,8 @@ The handle for a live monster's id, `m.id`. Ids are used again once a monster is
 | `hpregen` | Hit points it heals every 30 seconds |
 | `ac`, `dr` | Armour and damage resistance |
 | `map`, `room` | Where it is |
+| `undead` | `true` for an undead kind, else `false` |
+| `cash` | The coins it carries, `{ copper = 25, silver = 3, gold = 0, platinum = 0, runic = 0 }`. A copy, so changing it changes nothing. In `monster_loot` they've dropped already, and it still says how many |
 | `spawn_room` | The room on its map it was made in, wherever it is now |
 | `down` | `true` while it's knocked down |
 | `pinned` | `true` while it's [pinned](#mpin-and-munpin) |
@@ -156,6 +158,22 @@ Walks it through an exit, by the rules it would follow on its own.
 ### `m:drop(item)`
 
 Leaves an item on the floor of its room. **Returns** `true`, or `false` when it couldn't. **Tier:** Action. In `monster_loot`, this is how to add to a kill's drops.
+
+### `m:drop{ gold = 5, silver = 2 }`
+
+Leaves coins on the floor of its room, with any there already: `copper`, `silver`, `gold`, `platinum` and `runic`, whole numbers.
+
+- **Returns** `true`, or `false` when the monster is gone.
+- **Tier:** Action. Nothing is said to anyone.
+
+```lua
+-- a thief leaves twice the gold it carried
+sm.on('monster_loot', function(m)
+  if m.number == sm.id.monster('orc_thief') then m:drop{ gold = m.cash.gold } end
+end)
+```
+
+`monster_loot` runs for a kill in a fight nobody sees as well, with `nil` for the killer.
 
 ### `m:set_display_name(name)`
 

@@ -181,12 +181,18 @@ M.TANNER = person {
 
 M.SMITH = person {
     id = 'smith', name = 'post smith',
-    desc = [[A young woman with burned eyebrows, turning out arrowheads two at a time without looking at either.]],
+    desc = [[A young woman with burned eyebrows, turning out arrowheads two at a time without looking at either.
+        Half a breastplate waits on the bench behind her.]],
     gender = 'she', maxhp = 150,
     attacks = blow('hammer', 'hammers', 'swings a hammer at', 10, 26),
     death = 'The smith falls, and the hammer goes on ringing on the floor.',
-    greeting = '"Forty a day," says the smith. "They shoot them, we shoot them back. I must have made some of these '
-        .. 'four times."',
+    greeting = '"Blades are on the wall," says the smith. "ARROWHEADS come first. PLATE is for when they don\'t."',
+    answers = {
+        { 'ARROWHEADS', '"Forty a day. They shoot them, we shoot them back. I must have made some of these four '
+            .. 'times."' },
+        { 'PLATE', '"A piece at a time, between barrels. If it\'s on a peg it\'s for sale. If it isn\'t, it\'s on '
+            .. 'somebody."' },
+    },
 }
 
 M.STOREKEEPER = person {

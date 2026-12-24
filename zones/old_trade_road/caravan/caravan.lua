@@ -8,13 +8,13 @@
 --
 -- With no wagon left it's lost. #debug spawn event trade_caravan starts one.
 --
--- For what's still to be built, each function here does what's done until then, and can be replaced:
+-- Each of these can be replaced. The first two are shop.lua's:
 --
 --   M.loaded(ev, wagon)   a wagon is about to leave the yard: `wagon` is its entry in ev.data.wagons
 --   M.opened(ev)          the caravan is in the park, and nobody else is coming
 --   M.closed(ev)          the hour is over. Now: the event ends
 --
--- ev.data.wagons has an entry for each wagon that set out: { n, merchants = how many it set out with }. In the park,
+-- ev.data.wagons has an entry for each wagon that set out: { n, merchants = how many it set out with, goods }. In the park,
 -- ev.data.park is what got there: { { n, map, room, merchants = { kinds } }, ... }, and a wagon's merchants may all be
 -- dead. ev.data.all_wagons is true if it set out with four and all of them did, and ev.data.all_merchants if all eight
 -- merchants did as well.
@@ -23,6 +23,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local dbg = sm.require('packs.debugger.debugger')
+local ambush = sm.require('packs.old_trade_road.ambush')
 local people = sm.require('packs.old_trade_road.caravan.caravan_monsters')
 local sides = sm.require('packs.old_trade_road.caravan.sides')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
@@ -110,7 +111,7 @@ local function let_go(band)
     for _, m in ipairs(band:monsters()) do
         standing[#standing + 1] = { id = m.id, kind = m.number, ticks = M.STANDS }
     end
-    band:release()
+    ambush.release(band)
 end
 
 sm.on('long_tick', function()
@@ -220,8 +221,8 @@ local function draw_places(ev, band)
     return places
 end
 
--- A pack comes out at each wagon, in the room it's in.
-local function ambush(ev, front)
+-- A pack comes out at each wagon, in the room it's in. They pay more than the road's own (ambush.lua).
+local function come_out(ev, front)
     local who = front.at < step_of(front, BRIDGE) and HORDE or TRIBES
     local size = M.PLAN[#ev.data.wagons].pack
     for _, band in ipairs(wagons(ev)) do
@@ -230,8 +231,7 @@ local function ambush(ev, front)
             local list = {}
             for i = 1, ev.small and size[1] or between(size) do list[i] = any(who) end
             sm.room.tell(map, room, who.line, 'yellow')
-            -- what comes out of an ambush pays more: that's to be said of this band's monsters, here
-            local pack = ev:band('pack', list, nil, { map = map, room = room })
+            local pack = ambush.band(ev, 'pack', list, nil, { map = map, room = room })
             dbg.log('events', ev.id, 'info', 'pack of %d comes out at wagon %d, at %d/%d',
                 pack and #pack:monsters() or 0, band.data.wagon, map, room)
         end
@@ -248,7 +248,7 @@ local function step(ev, band)
     local places, front = ev.data.places, wagons(ev)[1]
     if front == band and places and places[1] and band.line and band.at >= places[1] then
         table.remove(places, 1)
-        ambush(ev, band)
+        come_out(ev, band)
     end
 end
 

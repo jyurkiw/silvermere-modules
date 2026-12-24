@@ -155,8 +155,11 @@ The Blue Tower already has the glowing broadsword, the fine silvery broadsword a
 
 The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells today. The game spells it *sabre*, and I'd keep that.
 
-**As built,** the silvered weapons don't yet hurt the undead any more than others do: a script can't ask whether a monster is undead. They're
-tagged `silvered`, ready for it.
+**Silver** is 2 more damage a blow to anything the game counts as undead, before its armour takes its share.
+
+**The post's smithy** sells plain metal weapons, the rapier and saber among them (the tower's second floor holds 20 things and has no room
+for them), and at Silvermere's prices. Its armour is chainmail, light plate and plate, none of it in stock to start with: each piece has one
+chance in ten every four hours of being on its peg, one at most. The other shops of the post are dearer than the city's.
 
 **Bows:**
 
@@ -298,7 +301,7 @@ Each wagon that arrives with a merchant alive parks in a Park room of its own ar
 **What they bring:** weapons, armour and worn things that aren't limited, and that a shop sells or a monster drops somewhere. **Nothing any quest gives or
 asks for:** that's for earning. That leaves about 100 things of level 15 and up.
 
-| Shelf | For levels | Chance, each thing | Price, *proposed* |
+| Shelf | For levels | Chance, each thing | Price |
 |---|---|---|---|
 | **Good** | 15 to 25 | 60% | 5 to 30 platinum |
 | **Better** | 30 to 40 | 33% | 50 platinum to 2 runic |
@@ -308,8 +311,13 @@ asks for:** that's for earning. That leaves about 100 things of level 15 and up.
 
 - **Something for everyone.** Each wagon always has a weapon, a piece of armour, and something a caster would want.
 - **I set the prices, by level and strength.** The game's own are no guide.
-- ***Best* is a short list,** nine things: the lunar chainmail, the ethereal sabre, the platinum gauntlets and a few more. Nearly everything else at that level
+- ***Best* is a short list,** eight things: the lunar chainmail, the ethereal sabre, the platinum gauntlets and a few more. Nearly everything else at that level
   belongs to a quest.
+
+- **Not on any shelf:** a cursed thing, or one the nightly cleanup takes away.
+- **A merchant who died on the way sells nothing.** A wagon with one of its two left has the first 5 of its 10, and one with none is no shop.
+- **How it's done:** a stock shop has the same shelf and prices for good, so these are the pack's own LIST, BUY and LOOK, in the wagon's room while it's there. No
+  room is changed. The lists and prices are in `caravan/goods.lua`.
 
 ### The prize
 
@@ -325,7 +333,7 @@ asks for:** that's for earning. That leaves about 100 things of level 15 and up.
 - **How rare:** three caravans in ten have four wagons, so one in seven at the very best. That's one in five days, if nobody ever loses a merchant.
 
 **What it is:** like a limited item that a **boss drops,** with every number a few points lower, and a name and description of its own. Nothing says what
-it's a copy of. No item that any quest gives or asks for is copied. Twelve to start with, such as:
+it's a copy of. No item that any quest gives or asks for is copied. Twelve to start with:
 
 | Sold as | Damage | Speed | Accuracy | After | Which has | Dropped by |
 |---|---|---|---|---|---|---|
@@ -335,14 +343,17 @@ it's a copy of. No item that any quest gives or asks for is copied. Twelve to st
 | **cinderblade** | 16-37 | 2250 | 0 | hellblade | 18-40, 2200, 0 | Devil Fiend Malivek |
 | **wyrmtooth blade** | 11-32 | 2050 | 8 | dragonfang ninjato | 13-35, 2000, 10 | Shadow Master |
 | **headsman's axe** | 17-68 | 4050 | 0 | mithril executioner's axe | 19-72, 4000, 0 | Bloody Executioner |
+| **emberfall hammer** | 12-40 | 2550 | 8 | brimstone hammer | 14-43, 2500, 10 | Dreadlord of Blood |
 
 | Sold as | Armour | After | Which has | Dropped by |
 |---|---|---|---|---|
 | **thunderhead corselet** | 365/152 | stormmetal corselet | 380/160 | storm giant commander |
 | **duskmail corselet** | 325/142 | shadowy corselet | 340/150 | Lord Feyr |
 | **stargazer's helm** | 113/46 | star helm | 120/50 | Dreadlord of Blood |
+| **claret doublet** | 275/42 | scarlet doublet | 290/45 | Ozrinom the Vampire Lord |
+| **ravensilk robes** | 140/0 | black dragon robes | 150/0 | Shadow Master |
 
-- **Whatever else the first one does** (resistances, stats, extra damage) is a few points lower too. A power that can't be lowered is left off.
+- **Whatever else the first one does** (resistances, stats, extra damage) is a few points lower too. A power that can't be lowered is left off. What's bad about it stays, but for a curse: the first of three of them can't be put down again, and these can.
 - **They aren't limited.** They're rare because of what it takes.
 
 ## 6. When somebody attacks them
@@ -351,8 +362,9 @@ Players may, and some will. It shouldn't be the cheap way to a runic sword:
 
 - **A killed wagon spills 1 to 3 things from the *Good* shelf,** as ordinary items on the ground. The rest burns. Nothing dearer is ever spilled.
 - **A merchant** drops a purse of 20 to 60 gold. **A guard** drops the sword and mail they wear, one time in four.
-- **It makes you an outlaw by degrees,** as attacking any good person in the city does: 10 evil points, and at 40 you're an outlaw. The game counts them as
-  the attack starts, not for the kill, and only on somebody who isn't after you already. They all are after the first, so it's about 10 for a room, not for each of them.
+- **It makes you an outlaw by degrees,** as attacking any good person in the city does: 10 evil points, and at 40 you're an outlaw. The game counts them only as
+  an attack starts, on somebody who isn't after you already, and they all are after the first. So **each one killed is 10 more:** a merchant, a guard or a wagon, for
+  whoever killed it. The game stops counting past 300.
 - **A merchant's purse** is an item. USE PURSE has the gold in it.
 - **It's the same whoever kills them.** So a pack that wins leaves the same things lying there.
 
@@ -383,20 +395,20 @@ what I'd do now so it fits:
 | A wagon that's a monster, ambushes | built, for the supply wagon |
 | **Guards who step in front** | against a player, the engine has it. Between monsters, **new in `events`,** which picks who hits whom |
 | **Several wagons in a line** | **new in `events`** |
-| **Taking a player's money** | **new in the engine:** scripts can give coins, but not take them. The park shops need it, since their stock changes while the server runs |
-| **Coins from an ambush** | **new in the engine:** a script can drop an item, but not coins |
+| **Taking a player's money** | `p:take{ gold = 5 }`, new in the engine for this: it pays as a shop does, and makes change |
+| **Coins from an ambush** | `m:drop{ gold = 5 }`, new in the engine. `ambush.lua` pays them, the supply wagon's ambushers too |
 | **Burning wagon,** the damage each round | a script |
-| **Drops from a fight nobody sees** | **to check** |
+| **Drops from a fight nobody sees** | they fall as any others do, and `monster_loot` runs with no killer |
 
 **The build order,** each a pull request:
 
 1. Engine: taking coins, and dropping them.
 2. Ambushes that pay, for the supply wagon at once.
 3. The bridge, the road, and the post with its people. No services. **Built.**
-4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy waits on an engine change.
+4. The new weapons, bows and armour, and the tower with its shops and trainer. **Built.** The smithy too.
 5. The six roads out, the war bands and the patrols. **Built.**
 6. The caravan as far as the park, its enemies, and the burning wagons. Measure the 70%. **Built.**
-7. The shops in the park, the prize, and the way to Khazarad.
+7. The shops in the park, and the prize. **Built.** Then the way to Khazarad.
 8. `#debug spawn event trade_caravan`, `debug.md`, and a chapter in the book.
 
 **Room on the server:** about 60 monsters at once at worst, 24 of them the caravan itself, and up to 24 more for the siege. The raid needs 75.
