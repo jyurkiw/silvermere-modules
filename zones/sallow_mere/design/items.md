@@ -1,6 +1,6 @@
 # The Sallow Mere: its items
 
-98 things to wear or wield, and 25 that are for a quest, for reading or for selling. Each is `like` a plain stock item of its kind, whose class limits it keeps, with its own numbers against
+98 things to wear or wield, and 27 that are for a quest, for reading or for selling. Each is `like` a plain stock item of its kind, whose class limits it keeps, with its own numbers against
 the best a stock shop sells at its level: a common drop is a little under that, a boss's a little over. The level is the least a character needs to use it. Worth is in gold, before the shop's own.
 
 They drop at 2 to 4% from common monsters, 6 to 10% from elites and 30 to 40% from bosses. The three from the end are given once, one of them to a character, and are the best of their kind here.

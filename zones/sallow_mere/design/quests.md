@@ -1,6 +1,6 @@
 # The Sallow Mere: its quests
 
-Twenty-one, and a letter. Eleven people give them, and an ASK word in capitals always leads to the next. What each pays is once only, except where it says "again".
+Twenty-one, and a letter. Fourteen people give them, and an ASK word in capitals always leads to the next. What each pays is once only, except where it says "again".
 
 **The main story**
 
