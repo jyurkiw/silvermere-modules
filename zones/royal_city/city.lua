@@ -38,19 +38,24 @@ end
 M.FOLK = rb.spawn_group{ group = M.PEOPLE, minlevel = 4990, maxlevel = 4993, maxmonsters = 1, regendelay = 6 }
 M.HOUSEHOLD = rb.lair{ group = M.PEOPLE, minlevel = 4992, maxlevel = 4995, maxmonsters = 1, regendelay = 10 }
 
+-- Where somebody with a name lives.
+function M.home(who)
+    return rb.lair{ group = M.PEOPLE, genmonster = sm.id.monster(who), maxmonsters = 1, regendelay = 10 }
+end
+
 --- A room with a name of its own. `more.who` lives there, `more.shop` is what's sold; the rest are the room's fields.
 function M.named(id, name, desc, more)
     local spec = { id = id, name = name, desc = desc }
     for k, v in pairs(more or {}) do spec[k] = v end
     local who, shop = spec.who, spec.shop
     spec.who, spec.shop = nil, nil
-    if shop then
-        spec.room_type, spec.shopnum = 'Shop', sm.id.shop(shop)
+    if shop or spec.trainer then
+        if shop then spec.room_type, spec.shopnum = 'Shop', sm.id.shop(shop) end
         if who then
             spec.mongroup, spec.genmonster, spec.maxmonsters, spec.regendelay = NPC, sm.id.monster(who), 1, 10
         end
     elseif who then
-        spec.spawn = rb.lair{ group = M.PEOPLE, genmonster = sm.id.monster(who), maxmonsters = 1, regendelay = 10 }
+        spec.spawn = M.home(who)
     end
     return spec
 end
@@ -98,6 +103,8 @@ local JOINS = {
     { 'warrens', { 36, 46 }, rb.N, 'scholars', { 36, 47 } },
     { 'warrens', 'lamp_well', rb.D, 'sewers', 'foot_of_the_well' },
     { 'warrens', 'rookery_stair', rb.U, 'rookery', 'rookery_foot' },
+    { 'warrens', { 44, 36 }, rb.U, 'rookery', 'rookery_ladder' },
+    { 'warrens', { 42, 41 }, rb.U, 'rookery', 'rookery_washing' },
     { 'temple', { 55, 42 }, rb.NW, 'heights', { 54, 43 } },
     { 'temple', 'crypt_stair', rb.D, 'catacombs', 'crypt_foot' },
     { 'temple', 'open_grave', rb.D, 'catacombs', { 50, 29 } },
@@ -112,7 +119,7 @@ local JOINS = {
 }
 
 -- the areas drawn so far (TEMPORARY)
-local BUILT = { gate_ward = true, wall_walk = true, market = true, docks = true, crafts = true }
+local BUILT = { gate_ward = true, wall_walk = true, market = true, docks = true, crafts = true, warrens = true, rookery = true, temple = true, bell_tower = true, catacombs = true, sewers = true, scholars = true, observatory = true }
 
 --- An area's ways out to the others, for its `links`.
 function M.links(area)
