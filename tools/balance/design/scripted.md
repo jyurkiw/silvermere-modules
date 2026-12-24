@@ -1,6 +1,6 @@
 # What each class is worth to a script
 
-**Status: a design, to be approved. Nothing here is built.**
+**Status: approved. Step 1, one party on one loop, is built** (`balance walk`).
 
 Nobody plays purely by hand any more. A client walks a loop, fights what's there, rests when it's hurt, and does it for hours. So a class is worth what it earns **an hour, on a loop, played by a script**, and that's the number its experience value should follow.
 
@@ -15,6 +15,16 @@ A character walks a real loop in the real engine for hours of game time, with no
 - **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
 - **For each class and level:** the loop that earns it most in a night, and the average of its best five, so one lucky loop doesn't decide it.
 - **Same characters as before:** every class, every even level, shop gear, the same races.
+- **Gold too,** what the loop drops, since that's what holds a low level back.
+
+## Money
+
+The first run let everybody buy any one thing up to a price for their level, which put full plate on a level 10 Warrior and gave casters their spells for nothing. Now each has **so much gold for gear and spells together**, at what the shops really ask: the item's cost, the shop's markup and the buyer's Charm, by the game's own sum.
+
+- **Alone,** a character has what it earned itself.
+- **A party has one pot,** and more a head. All its members shop under one price limit, raised until the pot is spent. Whoever is content with cheap leather stops there, and what they leave goes to the one in plate and those who need scrolls.
+
+What's known: nothing heavier than scale and chain at 6 or 7, and about 4,000 gold a head banked by a party of five at 11 to 13, its spells already bought. The rest of the scale is a guess, to be replaced by what the loops turn out to pay.
 
 ## The script
 

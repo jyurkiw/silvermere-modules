@@ -8,6 +8,7 @@ How it's measured: [power.md](power.md). Made by `balance power` and `balance re
 - **The lead is early.** It's largest at level 10 and has nearly gone by 50.
 - **Mages are too cheap too,** even alone: average at 20, the strongest class from the thirties on.
 - **Missionaries, Gypsies and Rangers cost too much** by both measures.
+- **Early levels are too kind to heavy armour.** Everybody could buy any one thing up to 1,000 gold at 10, so the Warrior had full plate sooner than most can pay for it. Money is counted properly since ([scripted.md](scripted.md)), and this will be run again.
 - **Not measured:** parties (\*), bosses, gear that isn't sold in shops, what stealth and picking locks are worth outside a fight, and running away. Everybody fights by the same plain rules, which flatters the simple classes.
 
 41.0 million fights: 15 classes at 25 levels against 669 mixes of monsters.

@@ -42,10 +42,18 @@ Any class, made from its own record: `--party warrior`, `--party 'mage+priest'`.
 
 - **Race:** Halfling for a class with stealth, Human for one with spells, and Half-Orc for the rest.
 - **Stats** go up level by level, and are never taken back. Hit points are half of what each level could have given.
-- **Gear:** in each place, what makes the best fighter of what stock shops sell, that isn't limited or cursed, that their class and level may use, fits the purse (1,000 gold a piece at 10, 4,000 at 15, 15,000 at 20, 60,000 at 30 and 250,000 at 40) and leaves them light enough to fight.
+- **Gear:** in each place, what makes the best fighter of what stock shops sell, that isn't limited or cursed, that their class and level may use, they can pay for along with their spells ([money](design/scripted.md#money)) and leaves them light enough to fight.
 - **Spells:** those there's a scroll of, or a Kai class's powers. Lasting ones are up when the fight starts.
 - **In a fight:** a class with stealth hides once and backstabs, anybody heals when under half (in a party, whoever is under 70%), and a caster throws the most damage it can afford.
 - The first to fall ends the fight, as lost. Nobody runs, drinks or steps out to rest, so a careful player does better.
+
+## A night on a loop
+
+```sh
+balance walk --loop "Caverns Under Black House" --mudplay ../MudPlay --party warrior+cleric+warlock --levels 7 --trials 20
+```
+
+Eight hours of a MudPlay loop in the real rooms, played as a script plays it: laps, experience, gold, and who was lost when. With `--trials 1` it prints what happens as it goes.
 
 ## Keeping it right
 

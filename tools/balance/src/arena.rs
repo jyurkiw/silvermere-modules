@@ -264,6 +264,7 @@ pub fn strip(mut s: WorldSnapshot, cfg: &GameConfig) -> WorldSnapshot {
 pub struct Arena {
     pub world: World,
     start: Live,
+    caps: BTreeMap<(silvermere_types::ids::ClassNo, u16, String), i64>,
 }
 
 /// Everything in a world that a fight changes, as it was before the first.
@@ -277,6 +278,8 @@ struct Live {
     spawn: silvermere_engine::monsters::SpawnState,
     occupied: Vec<silvermere_engine::world::OccRoom>,
     restock: Vec<silvermere_engine::shops::RestockNode>,
+    shops: BTreeMap<silvermere_types::ids::ShopNo, silvermere_types::records::Shop>,
+    display: silvermere_engine::display::DisplayGlobals,
 }
 
 impl Live {
@@ -291,6 +294,8 @@ impl Live {
             spawn: w.spawn.clone(),
             occupied: w.occupied.clone(),
             restock: w.restock.clone(),
+            shops: w.shops.clone(),
+            display: w.display.clone(),
         }
     }
 }
@@ -321,13 +326,31 @@ impl Arena {
         silvermere_engine::lua::start(&mut world).map_err(|e| anyhow::anyhow!("{e}"))?;
         crate::hero::hush(&mut world);
         let start = Live::of(&world);
-        Ok(Self { world, start })
+        Ok(Self {
+            world,
+            start,
+            caps: BTreeMap::new(),
+        })
     }
 
     /// A character, made in a clean world too: its lasting spells roll dice.
     pub fn hero(&mut self, b: &crate::hero::Build) -> Hero {
-        self.reset(u64::from(b.level) * 7919 + b.class.0 as u64);
-        Hero::new(&mut self.world, b)
+        let seed = u64::from(b.level) * 7919 + b.class.0 as u64;
+        // its money, shared out once for each class, armour and level
+        let class = &self.world.classes[&b.class];
+        let key = (b.class, b.level, format!("{:?}", class.armour));
+        let cap = if let Some(&cap) = self.caps.get(&key) {
+            cap
+        } else {
+            self.reset(seed);
+            let mut alone = [crate::hero::usual(&self.world, b.class, b.level)];
+            crate::hero::shop(&mut self.world, &mut alone);
+            self.caps.insert(key, alone[0].cap);
+            alone[0].cap
+        };
+        self.reset(seed);
+        let b = crate::hero::Build { cap, ..b.clone() };
+        Hero::new(&mut self.world, &b)
     }
 
     /// Everything as it was before the first fight.
@@ -342,6 +365,14 @@ impl Arena {
         w.spawn = was.spawn.clone();
         w.occupied = was.occupied.clone();
         w.restock = was.restock.clone();
+        // a shelf that isn't full rolls dice in a long fight
+        for (n, s) in &mut w.shops {
+            for (now, then) in s.stock.iter_mut().zip(&was.shops[n].stock) {
+                now.qty = then.qty;
+            }
+        }
+        w.display = was.display.clone();
+        w.topten = Default::default();
         // the big tables only when a fight has changed them, which few do
         for (n, m) in &mut w.monsters {
             let k = &was.monsters[n];

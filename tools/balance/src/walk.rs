@@ -1,0 +1,494 @@
+//! A night on a loop, played as a script plays it (design/scripted.md): the real rooms of the
+//! stock world, their real lairs, and nobody at the keys.
+
+use std::path::Path;
+
+use anyhow::{Context, bail};
+use silvermere_engine::{SessionId, World};
+use silvermere_types::enums::{Alignment, ExitType};
+use silvermere_types::flags::PlayerStatus;
+use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
+
+use crate::hero::{Hero, Round, hush, say, tick};
+
+/// MudPlay's settings as they come, in percent.
+const REST: i32 = 60;
+const REST_MANA: i32 = 30;
+const RESTED: i32 = 95;
+const RUN: i32 = 20;
+const HANG: i32 = 5;
+const KEEP_UP: i32 = 70;
+const RUN_ROOMS: usize = 2;
+/// A lantern's light, held all night: it costs 2 gold and nobody goes down there without one.
+const LANTERN: i16 = 175;
+
+pub struct Loop {
+    pub name: String,
+    pub rooms: Vec<RoomKey>,
+}
+
+/// A MudPlay loop, found by its name under its folder of stock loops.
+pub fn read_loop(mudplay: &Path, name: &str) -> anyhow::Result<Loop> {
+    let at = mudplay.join("Defaults/nav-seed/stock/Loops");
+    let mut dirs = vec![at.clone()];
+    while let Some(d) = dirs.pop() {
+        let list = std::fs::read_dir(&d).with_context(|| d.display().to_string())?;
+        for p in list.flatten().map(|e| e.path()) {
+            if p.is_dir() {
+                dirs.push(p);
+            } else if p.extension().is_some_and(|e| e == "loop")
+                && p.file_stem()
+                    .is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case(name))
+            {
+                return Ok(Loop {
+                    name: p.file_stem().unwrap().to_string_lossy().into(),
+                    rooms: waypoints(&std::fs::read_to_string(&p)?)?,
+                });
+            }
+        }
+    }
+    bail!("no stock loop is called `{name}` under {}", at.display())
+}
+
+/// The rooms of a loop's file, in order: each `"Room": "map/room"`. One with a command of its
+/// own isn't played.
+fn waypoints(text: &str) -> anyhow::Result<Vec<RoomKey>> {
+    let mut out = Vec::new();
+    for l in text.lines().map(str::trim) {
+        if let Some(v) = l.strip_prefix("\"Room\":") {
+            let v = v.trim().trim_matches(|c| c == '"' || c == ',');
+            let (m, r) = v.split_once('/').context("a room")?;
+            out.push(RoomKey::new(m.parse()?, r.parse()?));
+        } else if l.starts_with("\"Command\": \"") {
+            bail!("this loop types commands between rooms: not built yet");
+        }
+    }
+    Ok(out)
+}
+
+#[derive(Default, Clone, Debug)]
+pub struct Night {
+    pub laps: f64,
+    pub kills: u32,
+    pub fighting: u32,
+    pub resting: u32,
+    pub walking: u32,
+    pub runs: u32,
+    pub members: Vec<Member>,
+}
+
+#[derive(Default, Clone, Debug)]
+pub struct Member {
+    pub class: String,
+    pub exp: f64,
+    /// in gold, all coins together
+    pub gold: f64,
+    /// when it was lost, where, and how
+    pub lost: Option<(u32, RoomKey, &'static str)>,
+    /// blows aimed at it, as monster-seconds spent on it
+    pub hunted: u32,
+}
+
+struct Walker<'a> {
+    hero: &'a Hero,
+    id: SessionId,
+    round: Round,
+    name: &'static str,
+    foes: usize,
+    /// when it was last beside the leader
+    with: u32,
+}
+
+const NAMES: [&str; 6] = ["Ada", "Bert", "Cleo", "Dora", "Egon", "Flora"];
+
+fn room_of(w: &World, id: SessionId) -> RoomKey {
+    let p = w.session(id).unwrap().player().unwrap();
+    RoomKey {
+        map: p.map,
+        room: p.room,
+    }
+}
+
+fn part(now: i32, max: i32) -> i32 {
+    if max <= 0 { 100 } else { now * 100 / max }
+}
+
+/// Hit points and mana, in percent.
+fn fit(w: &World, id: SessionId) -> (i32, i32) {
+    let p = w.session(id).unwrap().player().unwrap();
+    let mana = part(i32::from(p.mana), i32::from(p.maxmana));
+    (part(i32::from(p.hp), i32::from(p.maxhp)), mana)
+}
+
+fn purse(w: &World, id: SessionId) -> f64 {
+    let c = w.session(id).unwrap().player().unwrap().coins;
+    f64::from(c.copper) / 100.0
+        + f64::from(c.silver) / 10.0
+        + f64::from(c.gold)
+        + f64::from(c.platinum) * 100.0
+}
+
+/// What there is to fight in a room. Good folk are left alone.
+fn foes(w: &World, room: RoomKey) -> Vec<String> {
+    w.room_state.get(&room).map_or(vec![], |r| {
+        r.monsters
+            .iter()
+            .filter(|m| m.0 != 0)
+            .filter_map(|&m| w.active_monsters.peek(m))
+            .filter(|m| m.hp > 0 && !matches!(m.alignment, Alignment::Good | Alignment::LawfulGood))
+            .map(|m| m.name.clone())
+            .collect()
+    })
+}
+
+/// The way from a room to the next: its number and what's typed.
+fn way(w: &World, from: RoomKey, to: RoomKey) -> Option<(usize, ExitType)> {
+    let r = w.room(from)?;
+    r.exits.iter().enumerate().find_map(|(d, e)| {
+        let map = match e.kind {
+            ExitType::MapChange => MapId(e.par1 as _),
+            _ => from.map,
+        };
+        let there = RoomKey {
+            map,
+            room: RoomId(e.target.0),
+        };
+        (e.target.0 != 0 && there == to).then_some((d, e.kind))
+    })
+}
+
+fn word(d: usize) -> &'static str {
+    ["n", "s", "e", "w", "ne", "nw", "se", "sw", "u", "d"][d]
+}
+
+/// What everybody must carry to get round, such as a rope to climb with.
+fn tools(w: &World, l: &Loop) -> Vec<ItemNo> {
+    let mut out: Vec<ItemNo> = (0..l.rooms.len())
+        .filter_map(|i| {
+            let (a, b) = (l.rooms[i], l.rooms[(i + 1) % l.rooms.len()]);
+            let (d, k) = way(w, a, b)?;
+            (k == ExitType::Item).then(|| ItemNo(w.room(a).unwrap().exits[d].par1 as _))
+        })
+        .collect();
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// What's typed to go a way: a direction, or the words an exit wants.
+fn typed(w: &World, from: RoomKey, d: usize, kind: ExitType) -> String {
+    if kind == ExitType::Text {
+        let n = MessageNo(w.room(from).unwrap().exits[d].par1 as _);
+        if let Some(m) = w.messages.get(&n) {
+            return m.msgs[0].clone();
+        }
+    }
+    word(d).into()
+}
+
+/// Checks a loop can be walked, and says what's odd on the way.
+pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
+    let mut odd = Vec::new();
+    for i in 0..l.rooms.len() {
+        let (a, b) = (l.rooms[i], l.rooms[(i + 1) % l.rooms.len()]);
+        match way(w, a, b) {
+            None => bail!("{}: no way from {a:?} to {b:?}", l.name),
+            Some((d, k)) if k != ExitType::Normal && k != ExitType::MapChange => {
+                odd.push(format!("{a:?} {} is {k:?}", word(d)));
+            }
+            _ => {}
+        }
+    }
+    odd.sort();
+    odd.dedup();
+    Ok(odd)
+}
+
+/// `secs` of a loop. The first of the party leads. `log` prints what happens.
+pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> Night {
+    let mut n = Night::default();
+    let mut all: Vec<Walker> = Vec::new();
+    let needs = tools(w, l);
+    for (i, hero) in party.iter().enumerate() {
+        let id = hero.enter(w, NAMES[i]);
+        let c = w.session_mut(id).unwrap().character.as_mut().unwrap();
+        (c.map, c.room) = (l.rooms[0].map, l.rooms[0].room);
+        // followers find the way by the rooms the leader has been in
+        (c.trailmaps[0], c.trailrooms[0]) = (c.map, c.room);
+        c.light = c.light.saturating_add(LANTERN);
+        c.lighttime = i16::MAX;
+        c.coins = Default::default();
+        for &item in &needs {
+            silvermere_engine::items::inventory::add_item_to_inventory(w, id, item, -1);
+        }
+        n.members.push(Member {
+            class: hero.name.clone(),
+            ..Member::default()
+        });
+        all.push(Walker {
+            hero,
+            id,
+            round: Round::default(),
+            name: NAMES[i],
+            foes: 0,
+            with: 0,
+        });
+    }
+    let lead = all[0].id;
+    for f in &all[1..] {
+        say(w, lead, &format!("invite {}", f.name));
+        say(w, f.id, &format!("join {}", NAMES[0]));
+    }
+    let start: Vec<f64> = all
+        .iter()
+        .map(|a| f64::from(w.session(a.id).unwrap().player().unwrap().exp))
+        .collect();
+    hush(w);
+
+    let len = l.rooms.len();
+    // how many steps of the loop have been made, and the step it's trying to make
+    let (mut step, mut going): (usize, Option<(RoomKey, u32)>) = (0, None);
+    let (mut resting, mut fleeing, mut asked) = (false, 0usize, 0u32);
+    let mut fought = false;
+    let clock = |s: u32| format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60);
+    for t in 0..secs {
+        // who's still here
+        let beside = room_of(w, lead);
+        for i in 0..all.len() {
+            if n.members[i].lost.is_some() {
+                continue;
+            }
+            let id = all[i].id;
+            let there = room_of(w, id);
+            if there == beside {
+                all[i].with = t;
+            }
+            let hp = fit(w, id).0;
+            let p = w.session(id).unwrap().player().unwrap();
+            n.members[i].exp = f64::from(p.exp) - start[i];
+            n.members[i].gold = purse(w, id);
+            let how = if p.hp <= 0 {
+                Some("fell")
+            } else if hp < HANG {
+                Some("hung up")
+            } else if i > 0 && t - all[i].with > 15 {
+                Some("left behind")
+            } else if i > 0 && hp < RUN && !foes(w, there).is_empty() {
+                Some("ran")
+            } else {
+                None
+            };
+            if let Some(how) = how {
+                n.members[i].lost = Some((t, there, how));
+                if log {
+                    println!(
+                        "{} {} {how} at {}/{}",
+                        clock(t),
+                        all[i].name,
+                        there.map.0,
+                        there.room.0
+                    );
+                }
+                all[i].hero.leave(w, id);
+            }
+        }
+        if n.members[0].lost.is_some() {
+            break;
+        }
+        let here = room_of(w, lead);
+        let up: Vec<usize> = (0..all.len())
+            .filter(|&i| n.members[i].lost.is_none())
+            .collect();
+        let ids: Vec<SessionId> = up.iter().map(|&i| all[i].id).collect();
+
+        // a step made, or not
+        if let Some((to, since)) = going {
+            if here == to {
+                going = None;
+                // words are typed by each: following only goes for a direction
+                for &i in &up {
+                    let a = &all[i];
+                    let from = room_of(w, a.id);
+                    if from != here
+                        && let Some((d, ExitType::Text)) = way(w, from, here)
+                    {
+                        let line = typed(w, from, d, ExitType::Text);
+                        say(w, a.id, &line);
+                    }
+                }
+                if fleeing > 0 {
+                    fleeing -= 1;
+                } else {
+                    step += 1;
+                }
+                for a in &mut all {
+                    a.round = Round::default();
+                }
+            } else if t - since > 8 {
+                going = None;
+            }
+        }
+        let list = foes(w, here);
+        let was = all[0].foes;
+        if log && list.len() > was {
+            let (hp, mana) = fit(w, lead);
+            println!(
+                "{} {}/{} meets {} (hp {hp}%, mana {mana}%)",
+                clock(t),
+                here.map.0,
+                here.room.0,
+                list.join(", ")
+            );
+        }
+        if list.len() < was && going.is_none() {
+            n.kills += (was - list.len()) as u32;
+        }
+        all[0].foes = list.len();
+        for m in w
+            .room_state
+            .get(&here)
+            .map_or(vec![], |r| r.monsters.to_vec())
+        {
+            if m.0 != 0
+                && let Some(m) = w.active_monsters.peek(m)
+                && let Some(i) = up.iter().find(|&&i| all[i].name == m.following)
+            {
+                n.members[*i].hunted += 1;
+            }
+        }
+
+        if going.is_some() {
+            n.walking += 1;
+        } else if fleeing > 0 || (!list.is_empty() && fit(w, lead).0 < RUN && step > 0) {
+            // back the way it came
+            if fleeing == 0 {
+                fleeing = RUN_ROOMS;
+                n.runs += 1;
+                if log {
+                    println!("{} runs, hp {}%", clock(t), fit(w, lead).0);
+                }
+                say(w, lead, "break");
+            }
+            if step == 0 {
+                fleeing = 0;
+            } else {
+                let to = l.rooms[(step - 1) % len];
+                if let Some((d, kind)) = way(w, here, to) {
+                    let line = typed(w, here, d, kind);
+                    say(w, lead, &line);
+                    step -= 1;
+                    going = Some((to, t));
+                } else {
+                    fleeing = 0;
+                }
+            }
+            n.walking += 1;
+        } else if !list.is_empty() {
+            (resting, fought) = (false, true);
+            n.fighting += 1;
+            for &i in &up {
+                let a = &mut all[i];
+                if room_of(w, a.id) != here {
+                    continue;
+                }
+                if let Some(line) = a.hero.types(w, a.id, &list, &ids, &mut a.round) {
+                    say(w, a.id, &line);
+                }
+            }
+        } else {
+            if fought {
+                fought = false;
+                let c = w.room_state[&here].coins;
+                for (n, what) in [
+                    (c.platinum, "platinum"),
+                    (c.gold, "gold"),
+                    (c.silver, "silver"),
+                    (c.copper, "copper"),
+                ] {
+                    if n > 0 {
+                        say(w, lead, &format!("get {n} {what}"));
+                    }
+                }
+                for a in &mut all {
+                    a.round = Round::default();
+                }
+            }
+            let low = ids.iter().any(|&i| {
+                let f = fit(w, i);
+                f.0 < REST || f.1 < REST_MANA
+            });
+            let full = ids.iter().all(|&i| {
+                let f = fit(w, i);
+                f.0 >= RESTED && f.1 >= RESTED
+            });
+            if low && !resting {
+                (resting, asked) = (true, 0);
+                if log {
+                    println!("{} rests at {}%", clock(t), fit(w, lead).0);
+                }
+            }
+            if resting && full {
+                resting = false;
+            }
+            if resting {
+                n.resting += 1;
+                for &i in &ids {
+                    let p = w.session(i).unwrap().player().unwrap();
+                    if !p.status.contains(PlayerStatus::RESTING) && asked.is_multiple_of(5) {
+                        say(w, i, "rest");
+                    }
+                }
+                asked += 1;
+            } else {
+                n.walking += 1;
+                let mut busy = false;
+                for &i in &up {
+                    let a = &all[i];
+                    let p = w.session(a.id).unwrap().player().unwrap();
+                    if p.delay > 0 {
+                        busy = true;
+                        continue;
+                    }
+                    let (_, mana) = fit(w, a.id);
+                    let off = a
+                        .hero
+                        .buffs
+                        .iter()
+                        .find(|s| !p.spells.contains(&s.number) && s.mana <= p.mana);
+                    if mana >= KEEP_UP
+                        && let Some(s) = off
+                        && t % 5 == 0
+                    {
+                        busy = true;
+                        say(w, a.id, &s.shortnm);
+                    } else if a.hero.build.play.stab && !p.status.contains(PlayerStatus::SNEAKING) {
+                        say(w, a.id, "sneak");
+                    }
+                }
+                let to = l.rooms[(step + 1) % len];
+                // it waits for the others, as a leader's client does
+                let busy = busy || ids.iter().any(|&i| room_of(w, i) != here);
+                if !busy && let Some((d, kind)) = way(w, here, to) {
+                    if matches!(kind, ExitType::Door | ExitType::Gate) {
+                        say(w, lead, &format!("open {}", word(d)));
+                    }
+                    let line = typed(w, here, d, kind);
+                    say(w, lead, &line);
+                    going = Some((to, t));
+                }
+            }
+        }
+        if w.wall % 60 == 0 {
+            // the lairs' minutes
+            w.set_wall(w.wall);
+        }
+        tick(w);
+    }
+    n.laps = step as f64 / len as f64;
+    for i in 0..all.len() {
+        if n.members[i].lost.is_none() {
+            all[i].hero.leave(w, all[i].id);
+        }
+    }
+    n
+}

@@ -12,12 +12,13 @@ use silvermere_engine::player_session::AccountRef;
 use silvermere_engine::scheduler::on_fast_tick;
 use silvermere_engine::{SessionId, World};
 use silvermere_rules::combat::{AlignGroup, Move, dodge_chance, effective_crit, hit_chance};
+use silvermere_rules::economy::buy_price;
 use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
 use silvermere_rules::spells::{LegalBand, can_use_spell};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Ability, ItemType, Magery, MessageLevel, SpellTarget, WornLocation};
 use silvermere_types::flags::PlayerSettings;
-use silvermere_types::ids::{AccountId, ClassNo, ItemNo, RaceNo, SpellNo};
+use silvermere_types::ids::{AccountId, ClassNo, ItemNo, RaceNo, RoomKey, SpellNo};
 use silvermere_types::records::{Character, Class, Item, Race, Spell};
 
 use crate::world::RING;
@@ -113,6 +114,8 @@ pub struct Build {
     pub order: Order,
     pub gear: Gear,
     pub play: Play,
+    /// the dearest thing it may buy, in gold: see [`shop`]
+    pub cap: i64,
 }
 
 pub fn class_has(c: &Class, a: Ability) -> bool {
@@ -160,6 +163,7 @@ pub fn usual(world: &World, class: ClassNo, level: u16) -> Build {
         order: usual_order(c),
         gear: Gear::Best,
         play: usual_play(c),
+        cap: 0,
     }
 }
 
@@ -185,64 +189,146 @@ pub fn usual_order(c: &Class) -> Order {
     Order { first, deep: false }
 }
 
-/// What a character of a level has to spend on one thing, in gold.
-fn purse(level: u16) -> i64 {
+/// What a character of a level has had to spend on gear and spells, in gold, all told: alone, or
+/// for each member of a party. Known: scale and chain at 6 or 7, and about 4,000 a head banked at
+/// 12 by a party of five that had bought its spells. Alone it's a lot less. The rest is a guess
+/// until there's a night's income to go by at every level.
+fn budget(level: u16, party: bool) -> i64 {
     // between two of these it grows evenly, so no level is a cliff
-    const AT: [(f64, f64); 7] = [
-        (1.0, 100.0),
-        (5.0, 250.0),
-        (10.0, 1_000.0),
-        (15.0, 4_000.0),
-        (20.0, 15_000.0),
-        (30.0, 60_000.0),
-        (40.0, 250_000.0),
+    const ALONE: [(f64, f64); 8] = [
+        (1.0, 15.0),
+        (5.0, 70.0),
+        (7.0, 150.0),
+        (10.0, 900.0),
+        (12.0, 2_000.0),
+        (20.0, 25_000.0),
+        (30.0, 150_000.0),
+        (40.0, 600_000.0),
     ];
+    const PARTY: [(f64, f64); 8] = [
+        (1.0, 15.0),
+        (5.0, 80.0),
+        (7.0, 180.0),
+        (10.0, 2_200.0),
+        (12.0, 5_500.0),
+        (20.0, 60_000.0),
+        (30.0, 300_000.0),
+        (40.0, 1_000_000.0),
+    ];
+    let at = if party { PARTY } else { ALONE };
     let l = f64::from(level);
-    for w in AT.windows(2) {
+    for w in at.windows(2) {
         let ((a, ga), (b, gb)) = (w[0], w[1]);
         if l <= b {
             let t = ((l - a) / (b - a)).max(0.0);
             return (ga.ln() + t * (gb.ln() - ga.ln())).exp().round() as i64;
         }
     }
-    250_000
+    at[7].1 as i64
+}
+
+/// Sets the dearest thing each may buy, one limit for them all, as high as their money goes: a
+/// character's own, or a party's one pot. Those whose best gear is cheap stop spending by
+/// themselves, and what they leave goes to whoever wears plate or reads scrolls.
+pub fn shop(world: &mut World, party: &mut [Build]) {
+    let level = party[0].level;
+    let pot = budget(level, party.len() > 1) * party.len() as i64;
+    let mut prices: Vec<i64> = prices(world, 50)
+        .into_values()
+        .filter(|&p| p <= pot)
+        .collect();
+    prices.sort_unstable();
+    prices.dedup();
+    let (mut lo, mut hi) = (0, prices.len());
+    while hi - lo > 1 {
+        let mid = (lo + hi) / 2;
+        let all: i64 = party
+            .iter()
+            .map(|b| {
+                let b = Build {
+                    cap: prices[mid],
+                    ..b.clone()
+                };
+                spent(world, &b)
+            })
+            .sum();
+        if all <= pot {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    for b in party {
+        b.cap = prices.get(lo).copied().unwrap_or(0);
+    }
+}
+
+/// What a character's gear and spells cost it.
+fn spent(world: &mut World, b: &Build) -> i64 {
+    let price = prices(world, charm(world, b));
+    let on = Hero::dress(world, b);
+    let gear: i64 = on.iter().map(|n| price[n]).sum();
+    // of its spells, those it would use: nobody reads every scroll
+    let (h, keep) = Hero::unblessed(world, b, &on);
+    let used: Vec<SpellNo> = (h.bolts.iter().take(2))
+        .chain(h.areas.iter().take(1))
+        .chain(h.heals.iter().take(2))
+        .chain(&keep)
+        .map(|s| s.number)
+        .collect();
+    let mut scrolls: BTreeMap<SpellNo, i64> = BTreeMap::new();
+    if world.classes[&b.class].magery != Magery::Kai {
+        for (n, &p) in &price {
+            for a in &world.items[n].abilities {
+                if a.0 == Ability::LinkSpell && used.contains(&SpellNo(a.1)) {
+                    let e = scrolls.entry(SpellNo(a.1)).or_insert(p);
+                    *e = p.min(*e);
+                }
+            }
+        }
+    }
+    gear + scrolls.values().sum::<i64>()
+}
+
+/// What each thing in a shop costs somebody of that charm, in gold, by the game's own sum: where
+/// it's cheapest, that shop's markup on it.
+fn prices(world: &World, charm: u16) -> BTreeMap<ItemNo, i64> {
+    let mut out = BTreeMap::new();
+    for s in world.shops.values() {
+        for k in &s.stock {
+            if let Some(i) = world.items.get(&k.item) {
+                let copper = buy_price(i.cost as _, i.currency, s.markup, charm);
+                let p = copper.div_ceil(100) as i64;
+                let e = out.entry(k.item).or_insert(p);
+                *e = p.min(*e);
+            }
+        }
+    }
+    out
+}
+
+fn charm(world: &World, b: &Build) -> u16 {
+    stats(&world.races[&b.race], &b.order, b.level)[5]
 }
 
 fn ability(slots: &[(Ability, i16)], a: Ability) -> Option<i16> {
     slots.iter().find(|s| s.0 == a).map(|s| s.1)
 }
 
-fn gold(i: &Item) -> i64 {
-    use silvermere_types::enums::Currency::*;
-    let per = match i.currency {
-        Copper => return i64::from(i.cost) / 100,
-        Silver => return i64::from(i.cost) / 10,
-        Gold => 1,
-        Platinum => 100,
-        _ => 10_000,
-    };
-    i64::from(i.cost) * per
-}
-
 /// Things a level can own: in a shop; never a limited or a cursed one.
-fn goods(world: &World, level: u16) -> Vec<Item> {
-    let mut have: Vec<ItemNo> = Vec::new();
-    for s in world.shops.values() {
-        have.extend(s.stock.iter().map(|k| k.item));
-    }
+fn goods(world: &World, b: &Build) -> Vec<Item> {
     let ok = |i: &&Item| {
         i.limit == 0
-            && gold(i) <= purse(level)
-            && ability(&i.abilities, Ability::MinLevel).unwrap_or(0) <= level as i16
+            && ability(&i.abilities, Ability::MinLevel).unwrap_or(0) <= b.level as i16
             && !i
                 .abilities
                 .iter()
                 .any(|a| matches!(a.0, Ability::Cursed | Ability::MajorCurse))
     };
-    have.sort();
-    have.dedup();
-    have.iter()
-        .filter_map(|n| world.items.get(n))
+    prices(world, charm(world, b))
+        .into_iter()
+        .filter(|&(_, p)| p <= b.cap)
+        .filter_map(|(n, _)| world.items.get(&n))
         .filter(ok)
         .cloned()
         .collect()
@@ -455,7 +541,7 @@ impl Hero {
         let class = world.classes[&b.class].clone();
         let id = enter(world, "Testa", RING.room.0, MessageLevel::Low);
         let mut slots: BTreeMap<u8, Vec<(f64, ItemNo)>> = BTreeMap::new();
-        for i in goods(world, b.level) {
+        for i in goods(world, b) {
             if i.item_type == ItemType::Weapon && i.speed > 0 {
                 let stab = i.abilities.iter().any(|a| a.0 == Ability::BackstabAv);
                 if b.gear == Gear::Bare || (b.gear == Gear::Stab && !stab) {
@@ -511,6 +597,14 @@ impl Hero {
     }
 
     pub fn with(world: &mut World, b: &Build, on: &[ItemNo]) -> Self {
+        let class = world.classes[&b.class].clone();
+        let (mut hero, keep) = Self::unblessed(world, b, on);
+        hero.keep_up(world, &class, &keep);
+        hero
+    }
+
+    /// Before its lasting spells are cast, and those it could cast.
+    fn unblessed(world: &mut World, b: &Build, on: &[ItemNo]) -> (Self, Vec<Spell>) {
         let level = b.level;
         let class = world.classes[&b.class].clone();
         let (mut c, lines) = made(world, b, on).expect("a character");
@@ -520,10 +614,13 @@ impl Hero {
             .collect();
         let band = LegalBand::of_evil(c.evil);
         // what somebody can learn: a Kai class its powers, the others what there's a scroll of
+        // that they can pay for
+        let price = prices(world, charm(world, b));
         let taught: std::collections::BTreeSet<i16> = world
             .items
             .values()
             .filter(|i| i.item_type == ItemType::Scroll && i.limit == 0)
+            .filter(|i| price.get(&i.number).is_some_and(|&p| p <= b.cap))
             .flat_map(|i| i.abilities.iter())
             .filter(|a| a.0 == Ability::LinkSpell)
             .map(|a| a.1)
@@ -615,7 +712,7 @@ impl Hero {
             })
             .cloned()
             .collect();
-        let mut hero = Self {
+        let hero = Self {
             build: b.clone(),
             name: class.name.clone(),
             character: c,
@@ -626,8 +723,7 @@ impl Hero {
             heals,
             hinders,
         };
-        hero.keep_up(world, &class, &keep);
-        hero
+        (hero, keep)
     }
 
     /// Casts what it can keep on itself, in the engine, and stays with what makes it better: a
@@ -745,6 +841,10 @@ impl Hero {
         let me = world.session(id)?.player()?;
         let play = &self.build.play;
         let foe = foes.first()?;
+        let room = RoomKey {
+            map: me.map,
+            room: me.room,
+        };
         let can = me.settings.contains(PlayerSettings::CANCAST);
         let fights = silvermere_engine::combat::autocombat::is_inside_autocombat(world, id);
         // the blow from hiding comes first of all
@@ -778,7 +878,7 @@ impl Hero {
                 && round.opened < 3
                 && let Some(s) = self.hinders.iter().find(|s| s.number == n)
                 && s.mana <= me.mana
-                && !round.hindered(world, s.number)
+                && !round.hindered(world, room, s.number)
             {
                 round.opened += 1;
                 return Some(if s.target == SpellTarget::FullAttack {
@@ -799,7 +899,7 @@ impl Hero {
             // or else the strongest it can throw at all
             let does = |s: &Spell, n: usize| {
                 let casts = (1000 / i32::from(s.energy.max(200) as i16)).max(1);
-                let on = suits(world, s, n);
+                let on = suits(world, room, s, n);
                 strength(s, self.build.level) * f64::from(casts) * on
             };
             let mut list: Vec<(f64, &Spell, bool)> =
@@ -869,7 +969,7 @@ impl Hero {
 /// How much of a spell gets through to what's in the ring, as anybody knows who has met them: some
 /// spells do nothing to the living, or the dead, and fire little to a red dragon. For an area
 /// spell that hits each in full, added up; otherwise of the first (`n` is 1), or their mean.
-fn suits(world: &World, s: &Spell, n: usize) -> f64 {
+fn suits(world: &World, room: RoomKey, s: &Spell, n: usize) -> f64 {
     use silvermere_types::enums::Element;
     let of = |a: Ability, m: &silvermere_types::records::KnownMonster| {
         m.abilities.iter().find(|x| x.0 == a).map(|x| x.1)
@@ -883,7 +983,7 @@ fn suits(world: &World, s: &Spell, n: usize) -> f64 {
         Element::Lightning => Some(Ability::ResistLightning),
         _ => None,
     };
-    let part: Vec<f64> = world.room_state[&RING]
+    let part: Vec<f64> = world.room_state[&room]
         .monsters
         .iter()
         .filter(|m| m.0 != 0)
@@ -920,8 +1020,8 @@ pub struct Round {
 
 impl Round {
     /// Whether an enemy in the ring has the spell on it.
-    fn hindered(&self, world: &World, spell: SpellNo) -> bool {
-        world.room_state[&RING]
+    fn hindered(&self, world: &World, room: RoomKey, spell: SpellNo) -> bool {
+        world.room_state[&room]
             .monsters
             .iter()
             .filter(|m| m.0 != 0)
