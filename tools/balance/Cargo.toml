@@ -1,0 +1,27 @@
+# Fights in the real engine, with no network client: how characters of a level do against a
+# pack's monsters, or the stock game's (README.md). A crate of its own, so the repository's tests
+# don't build the server's database code. It reads your own stock database, and changes nothing.
+[package]
+name = "balance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+publish = false
+
+[workspace]
+
+# the commit the repository's Cargo.lock has: change both together
+[dependencies]
+silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+anyhow = "1"
+tokio = { version = "1", features = ["rt"] }
+
+[profile.dev]
+opt-level = 2
+debug = 0

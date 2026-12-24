@@ -1,0 +1,33 @@
+# balance
+
+Fights in silvermere's real engine, without a server or a client: how a warrior, a mage or a party of a level does against a pack's monsters, or the stock game's. It's how the zones past Fourways are balanced
+([design/realm/numbers.md](../../design/realm/numbers.md)).
+
+It reads **your own** stock database, read only, and copies the packs to a temporary folder. It writes nothing else. No stock data is in this repository, so it isn't part of the repository's tests or CI: it's a crate of its own.
+
+```sh
+cd tools/balance && cargo build            # some minutes, the first time
+export SILVERMERE_DB=C:/path/to/silvermere.db
+
+balance hero  --levels 10,20                         # who fights: what they wear, and the spells they use
+balance fight --pack red_valley --levels 10,13,16 --monster mud_eel --monster 'mud_eel*3' --monster 'reeve+mud_eel*2'
+balance fight --pack red_valley --levels 14 --party warrior+mage+priest --monster dame_vail
+balance fight --levels 10 --monster 224 --trials 1 --watch      # and what the first of them sees
+balance stock --levels 20                            # every monster a stock lair makes, alone
+balance load  --pack red_valley,west_wood            # how long a start takes, rooms, monsters alive
+```
+
+(`cargo run --` does for `balance`. `--repo` names another checkout. `--trials` is 20 when left out, `--travel` the seconds between two fights.)
+
+A line is: the monster, level and party (W, M, P), how many fights were won, how long a won one took, the hit points it cost, the rest it took to get back to 85% (and 75% of the mana), what it pays, and experience an hour for each.
+
+## Who fights
+
+- A human whose points went where the class wants them, with the engine's own character maker. Hit points are half of what each level could have given.
+- **Gear:** in each place the best thing a stock shop sells, that isn't limited, their class and level may use and fits a purse of 1,000 gold at 10, 4,000 at 15, 15,000 at 20, 60,000 at 30 and 250,000 at 40.
+- **A warrior** attacks. **A mage** keeps blur, armour and a shield up, and casts the hardest bolt there's mana for four of. **A priest** heals whoever is under 60%, and fights.
+- The first to fall ends the fight, as lost. Nobody runs, drinks or steps out to rest, so a careful player does better.
+
+## Keeping it right
+
+Its `Cargo.toml` names the commit of silvermere-lua the repository's `Cargo.lock` has. Change both together.

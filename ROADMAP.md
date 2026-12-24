@@ -125,6 +125,11 @@ Four designs that belong together, built but for the camp's shops, and not yet p
 army's [encampment](zones/old_trade_road/design/army_camp.md) with its supply wagon, and the
 [old goatpath](zones/old_trade_road/design/goatpath.md) with [the raid on Silvermere](zones/old_trade_road/design/raid.md).
 
+## The realm past Fourways
+
+Six zones, one for each road out of Fourways, from level 10 to 50: the [design](design/realm/README.md) and its shared parts, [realm](systems/realm) and
+[tools/balance](tools/balance), come first, and then a pack for each zone.
+
 ## Classes in design
 
 | Class | Status | Design |

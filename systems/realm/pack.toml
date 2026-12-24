@@ -1,0 +1,9 @@
+name = "realm"
+version = "0.1.0"
+description = "The realm past Fourways: maps drawn as text on one shared grid, and quests with a story, for the zone packs"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
+]
