@@ -10,8 +10,8 @@ local kinds = sm.require('packs.west_wood.monsters.hollows')
 local rb = kit.rb
 
 local WILD, SPUN = kit.wild(2200, 2202, 1), kit.wild(2200, 2202, 2)
-local SPINNERS, CAUGHT = kit.lair(2200, 2200, 3), kit.lair(2201, 2202, 3)
-local WEAVER = kit.elite(kinds.DAUGHTER, { kinds.SPINNER, kinds.SILK_BOUND }, 3)
+local SPINNERS, CAUGHT = kit.lair(2200, 2200, 2), kit.lair(2201, 2202, 2)
+local WEAVER = kit.elite(kinds.DAUGHTER, { kinds.SPINNER, kinds.SILK_BOUND }, 2)
 local DIM, DARK = -100, -200
 
 zone:area{
@@ -146,7 +146,7 @@ zone:area{
             details = { 'Something runs along the other side of the wall, keeping up.',
             'The hum changes, as if it had heard you.', 'It\'s warm.',
             'You put your hand on the wall, and it takes some getting back.' } },
-        ['1'] = { like = 'u', spawn = kit.lair(2200, 2201, 3) },
+        ['1'] = { like = 'u', spawn = kit.lair(2200, 2201, 2) },
         ['2'] = { like = 'u', name = 'A Weaver\'s Cell', spawn = WEAVER },
         C = { id = 'the_larder', name = 'The Larder', spawn = kit.lair(2201, 2201, 3), light = DARK, desc = [[They've
             been stood along the walls in order, oldest at the back. The nearest are in blue army coats, twenty or so,

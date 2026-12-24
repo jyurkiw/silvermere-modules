@@ -55,10 +55,10 @@ M.DAUGHTER = kind{
     id = 'thrums_daughter', name = 'weaving spinner', gender = 'she',
     desc = [[She's the size of a calf, black, and she's working. The pattern goes on between her front feet the whole time she's
         looking at you. It has people in it.]],
-    pays = 2700, maxhp = 340, ac = 50, dr = 3, magicres = 55, charmlvl = 27,
+    pays = 2700, maxhp = 320, ac = 50, dr = 3, magicres = 55, charmlvl = 27,
     attacks = {
-        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 80, accuracy = 98, min = 16, max = 42, energy = 500 },
-        { name = 'fang', verb = 'sinks her fangs into', miss_verb = 'strikes at', pct = 20, accuracy = 98, min = 16, max = 42,
+        { name = 'bite', verb = 'bites', miss_verb = 'strikes at', pct = 80, accuracy = 98, min = 14, max = 35, energy = 500 },
+        { name = 'fang', verb = 'sinks her fangs into', miss_verb = 'strikes at', pct = 20, accuracy = 98, min = 14, max = 35,
           energy = 500, hitspell = spells.SPINNER_VENOM },
     },
     items = { { item = things.GREY_THREAD, pct = 100 }, { item = gear.SILK_ROBES, pct = 8 }, { item = gear.SILK_GLOVES, pct = 8 } },

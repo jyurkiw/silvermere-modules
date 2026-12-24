@@ -60,8 +60,8 @@ M.CAP_ELDER = kind{
     id = 'cap_elder', name = 'crowned cap-man',
     desc = [[Taller than the rest, with a cap like a table and a second one growing out of it. The others lean towards this
         one.]],
-    pays = 3400, maxhp = 410, ac = 46, dr = 5, magicres = 58, charmlvl = 27, followpct = 0,
-    attacks = { blow('fist', 'pounds', 'swings at', 98, 18, 46) },
+    pays = 3400, maxhp = 370, ac = 46, dr = 5, magicres = 58, charmlvl = 27, followpct = 0,
+    attacks = { blow('fist', 'pounds', 'swings at', 98, 15, 38) },
     items = { { item = things.HONEY_CAP, pct = 100 }, { item = gear.CAP_SHIELD, pct = 10 }, { item = gear.FOXFIRE_ROD, pct = 8 } },
     death = 'The crowned cap-man leans a little further, and further, and goes over.',
 }

@@ -10,8 +10,8 @@ local kinds = sm.require('packs.west_wood.monsters.ring')
 local rb = kit.rb
 
 local WILD, OAKS = kit.wild(2500, 2502, 1), kit.wild(2501, 2502, 2)
-local ASKERS = kit.lair(2500, 2500, 3)
-local OAK = kit.elite(kinds.WALKING_OAK, { kinds.MISTLETOE }, 3)
+local ASKERS = kit.lair(2500, 2500, 2)
+local OAK = kit.elite(kinds.WALKING_OAK, { kinds.MISTLETOE }, 2)
 local DIM = -50
 
 zone:area{
@@ -69,7 +69,7 @@ zone:area{
                 There's a bowl of water by him, full, and a green skin on it. He hasn't had time.]],
             [[Moss has covered the stone, and the druid beside it, and it hasn't troubled to go round. You see two
                 eyes open in the green. They look at you as you'd look at a clock.]] } },
-        ['5'] = { like = 'n', spawn = kit.lair(2500, 2502, 4) },
+        ['5'] = { like = 'n', spawn = kit.lair(2500, 2502, 2) },
         A = { id = 'the_ring', name = 'The Middle of the Ring', spawn = ASKERS, light = 0, desc = [[Eight tall stones
             stand round you, and here is the ninth, flat, and low, with a hollow in it that has been sat in. Nobody's
             in it. A cup has stood beside it long enough to leave a ring. They've left the place for her exactly as it
@@ -87,7 +87,7 @@ zone:area{
             details = { 'There\'s a rope swing on one, going gently.',
             'White petals lie on the moss, and there\'s no hawthorn near.', 'Something laughs, upside down.',
             'You\'d swear there were five of those.', 'The mutter carries even here.' } },
-        ['2'] = { like = 'o', spawn = kit.lair(2501, 2502, 3) },
+        ['2'] = { like = 'o', spawn = kit.lair(2501, 2502, 2) },
         ['3'] = { like = 'o', spawn = OAK },
         H = { id = 'heath_gate', name = 'The Heath Gate', spawn = OAKS, light = DIM, desc = [[The heather stops at a
             line of oaks, just as if it had been told. Wolf prints come up to the line in hundreds, and not one goes
@@ -103,7 +103,7 @@ zone:area{
                 with two hollows in it. The hollows are very deep.]],
             [[A robe hangs in the thorn. It's empty. There are roots coming out of the bottom of it, going down into
                 the ground, and a pair of sandals set tidily to one side.]] } },
-        ['1'] = { like = 'b', spawn = kit.lair(2500, 2501, 3) },
+        ['1'] = { like = 'b', spawn = kit.lair(2500, 2501, 2) },
         y = { name = 'The Yews', spawn = kit.wild(2500, 2502, 2), light = -100, texts = {
             [[It's black under the yews, and nothing grows, and nothing makes a noise. The needles take your footsteps
                 and don't give them back. The mutter stops at the edge. It's quiet in here so that somebody can hear.]],

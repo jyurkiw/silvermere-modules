@@ -9,8 +9,8 @@ local kinds = sm.require('packs.west_wood.monsters.heart')
 local rb = kit.rb
 
 local CARR, SHORE, WAY = kit.wild(2600, 2601, 1), kit.wild(2601, 2602, 1), kit.wild(2600, 2602, 2)
-local STAND = kit.lair(2600, 2601, 3)
-local ELDEST = kit.elite(kinds.ELDEST, { kinds.WARD, kinds.CARR_WIFE }, 3)
+local STAND = kit.lair(2600, 2601, 2)
+local ELDEST = kit.elite(kinds.ELDEST, { kinds.WARD, kinds.CARR_WIFE }, 2)
 local DIM = -50
 
 zone:area{
@@ -66,7 +66,7 @@ zone:area{
                 both sides. You look up to see, and it isn't.]],
             [[Dead leaves have washed up here in a bank, higher than your knee, oak, ash, thorn, elm, one of
                 everything. It's the wrong side of the lake for the wind.]] } },
-        ['2'] = { like = 'l', spawn = kit.lair(2601, 2602, 3) },
+        ['2'] = { like = 'l', spawn = kit.lair(2601, 2602, 2) },
         F = { id = 'root_causeway', name = 'The East Causeway', spawn = STAND, light = 0, desc = [[A root as wide as a
             road comes in across the water and up the beach. There are nail heads in it, hundreds, each with a scrap
             of paper under it. They're all the same: PLEASE. They were written by different people. The ink's all run.]] },

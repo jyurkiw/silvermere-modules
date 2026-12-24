@@ -10,8 +10,8 @@ local kinds = sm.require('packs.west_wood.monsters.hollinby')
 local rb = kit.rb
 
 local WILD, STREET = kit.wild(2300, 2302, 1), kit.wild(2300, 2302, 2)
-local ABED, HOUNDS = kit.lair(2300, 2301, 3), kit.lair(2302, 2302, 3)
-local WARDENS = kit.elite(kinds.CHURCHWARDEN, { kinds.NEIGHBOUR, kinds.GOODWIFE }, 3)
+local ABED, HOUNDS = kit.lair(2300, 2301, 2), kit.lair(2302, 2302, 2)
+local WARDENS = kit.elite(kinds.CHURCHWARDEN, { kinds.NEIGHBOUR, kinds.GOODWIFE }, 2)
 local DIM = -50
 
 zone:area{
@@ -64,7 +64,7 @@ zone:area{
             details = { 'A door closes, further up.', 'Somebody\'s humming, in time with a broom.',
             'All the weathercocks point in.', 'You smell bread. There isn\'t any bread.',
                 'A curtain moves.', 'Someone\'s chalked a hopscotch, and the holly has gone round it.' } },
-        ['1'] = { like = 's', name = 'Hollinby Street', spawn = kit.lair(2300, 2302, 3) },
+        ['1'] = { like = 's', name = 'Hollinby Street', spawn = kit.lair(2300, 2302, 2) },
         B = { id = 'west_end', name = 'The West End', spawn = STREET, light = DIM, desc = [[The last house in the
             street has a bench outside, facing the sunset, and there are two people on it, holding hands. It takes a
             good look to see which hand is whose. A path leaves the road to the northwest. The road doesn't notice,
@@ -107,7 +107,7 @@ zone:area{
                 dinner. A spade leans in there, bright with use.]],
             [[Here's a row of small ones, with a wooden lamb to each, and a new coat of white paint. The paint's still
                 wet.]] } },
-        ['6'] = { like = 'y', spawn = kit.lair(2300, 2302, 3) },
+        ['6'] = { like = 'y', spawn = kit.lair(2300, 2302, 2) },
         b = { name = 'Back Lane', spawn = WILD, light = DIM, texts = {
             [[It's a lane between back gates, with nettles, and a cat. The cat's real. She walks along a wall, stops
                 to look at something behind you, and goes on, faster.]],
@@ -126,7 +126,7 @@ zone:area{
                 looking at you.]],
             [[A stile, and a path over the crofts. A man has stopped on top of the stile with one leg over, and an
                 elm's grown up under the other.]] } },
-        ['3'] = { like = 'c', spawn = kit.lair(2300, 2302, 3) },
+        ['3'] = { like = 'c', spawn = kit.lair(2300, 2302, 2) },
         m = { name = 'Mill Lane', spawn = WILD, light = DIM, texts = {
             [[You can hear water, and something wooden that knocks, over and over, quite cheerfully. The trees lean
                 away from the sound on both sides of the lane.]],
@@ -148,7 +148,7 @@ zone:area{
                 are wood too, down to the nails. You can't tell whether they always were.]],
             [[A cart stands with one wheel off. The wheelwright's under it, on his back. Ferns have come up all round
                 him, and he's got a mallet in his hand. It moves.]] } },
-        ['8'] = { like = 'r', spawn = kit.lair(2300, 2302, 3) },
+        ['8'] = { like = 'r', spawn = kit.lair(2300, 2302, 2) },
         a = { name = 'The Bee Garth', spawn = WILD, light = DIM, texts = {
             [[Apple trees, and under them straw hives on stools, in rows, and every one alive. The noise is like a big
                 soft bell. The bees are the only people in Hollinby who've gone out to work.]],
@@ -156,7 +156,7 @@ zone:area{
                 long time ago, for somebody else's funeral.]],
             [[The apples have come down and nobody has picked them up, and they've come up as apple trees. There's a
                 smock on the grass with a ladder through it.]] } },
-        ['4'] = { like = 'a', spawn = kit.lair(2300, 2301, 3) },
+        ['4'] = { like = 'a', spawn = kit.lair(2300, 2301, 2) },
         A = { id = 'eldest_hive', name = 'The Eldest Hive', spawn = WILD, light = DIM, desc = [[This hive's as big as
             a dog kennel, and black with age, with a little tiled roof of its own. You're supposed to TELL THE BEES,
             when anything happens. A marriage, or a death. They take it very badly if they aren't told, and nobody's

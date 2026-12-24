@@ -10,7 +10,7 @@ local rb = kit.rb
 
 local TUNNEL, HALL, ROAD, WET = kit.wild(2400, 2401, 1), kit.wild(2400, 2401, 2), kit.wild(2403, 2403, 1), kit.wild(2402, 2402, 1)
 local DARK, GLOW = -200, -50
-local ELDER = kit.elite(kinds.CAP_ELDER, { kinds.CAP_MAN, kinds.BOOTLACE }, 4)
+local ELDER = kit.elite(kinds.CAP_ELDER, { kinds.CAP_MAN, kinds.BOOTLACE }, 2)
 
 zone:area{
     id = 'roots', at = { -55, 5 }, z = -1,
@@ -73,7 +73,7 @@ zone:area{
             'A mole goes by, fast, in the direction you\'ve come from.',
             'There\'s a soldier\'s button in the mud, blue thread and all.',
             'Something\'s moving in the wall. It\'s in no hurry.' } },
-        ['5'] = { like = 't', spawn = kit.lair(2400, 2401, 3) },
+        ['5'] = { like = 't', spawn = kit.lair(2400, 2401, 2) },
         f = { name = 'A Foxfire Hall', spawn = HALL, light = GLOW, detail_pct = 60, texts = {
             [[It's light in here, a drowned blue-green light, and it comes off the walls. Shelves of fungus go up out
                 of sight, all lit, with the edges dripping. It's the finest thing you've seen in the wood. It's also
@@ -87,7 +87,7 @@ zone:area{
             details = { 'One of the caps is wearing a hat.', 'The light goes round the hall in a slow wave.',
             'Nothing in here has a shadow.', 'They all lean one way. It\'s west.',
             'It smells sweet, and then it doesn\'t.' } },
-        ['1'] = { like = 'f', spawn = kit.lair(2400, 2401, 4) },
+        ['1'] = { like = 'f', spawn = kit.lair(2400, 2401, 2) },
         G = { id = 'congregation', name = 'The Congregation', spawn = ELDER, light = GLOW, desc = [[The hall widens
             into a sort of a church. Cap-men stand in it, in ranks, forty or fifty, all leaning together towards the
             southwest, and swaying. Most are only fungus. You'd need to touch each of them to find out which.]] },
@@ -103,7 +103,7 @@ zone:area{
             details = { 'Someone\'s whistling to a team, a long way along.', 'A hat floats past.',
             'You hear feet, and count them, and they\'re not yours.', 'The water\'s very cold.',
             'A hand comes up out of the ditch, feels about, and finds its stick.' } },
-        ['2'] = { like = 'd', spawn = kit.lair(2403, 2403, 3) },
+        ['2'] = { like = 'd', spawn = kit.lair(2403, 2403, 2) },
         F = { id = 'where_it_went', name = 'Where It Went Down', spawn = kit.lair(2403, 2403, 2), light = DARK, desc = [[The
             road comes down out of solid earth here at the slope of a roof. Hoof marks go all down it, sliding.
             Whoever was driving kept them on the road, right to the bottom, and that's as good a piece of driving as
@@ -124,7 +124,7 @@ zone:area{
             details = { 'Drip.', 'A white shape goes over your foot, for a long time.',
             'You can hear the hum, faintly, from the south.',
             'Your light finds a ring of small round marks on the rock, like cups.' } },
-        ['4'] = { like = 'c', spawn = kit.lair(2402, 2402, 3) },
+        ['4'] = { like = 'c', spawn = kit.lair(2402, 2402, 2) },
         E = { id = 'silk_door', name = 'The Silk Door', spawn = WET, light = DARK, desc = [[Grey silk closes the cave
             to the south, from wall to wall, with a slit down the middle. It's hung with small bells of dew. On this
             side somebody has cut a mark in the rock, an arrow, and under it: NOT THAT WAY.]] },
@@ -138,7 +138,7 @@ zone:area{
                 strings. The cords go on ahead of you, into the good wood.]],
             [[The cords all run the same way, southwest, and they're all thicker at that end. Now and then a swelling
                 goes along one, slowly, like a mouse down a snake.]] } },
-        ['3'] = { like = 'b', spawn = kit.lair(2400, 2401, 4) },
+        ['3'] = { like = 'b', spawn = kit.lair(2400, 2401, 2) },
         ['6'] = { like = 'b', spawn = ELDER },
         B = { id = 'kings_door', name = 'Before the King', spawn = kit.wild(2400, 2400, 1), light = DARK, desc = [[A
             royal soldier's sitting against the wall, dead a good while. There's a wet rag tied over his nose and
@@ -172,7 +172,7 @@ zone:area{
                 and past that the long bones, all pointing downstream.]],
             [[There's a beach here, black sand, and drag marks on it. A dozen men got out of the water at this place,
                 and sat in a circle. They're still in it.]] } },
-        ['1'] = { like = 'z', spawn = kit.elite(kinds.CAP_ELDER, { kinds.DROVER, kinds.LAMPREY }, 4) },
+        ['1'] = { like = 'z', spawn = kit.elite(kinds.CAP_ELDER, { kinds.DROVER, kinds.LAMPREY }, 2) },
         D = { id = 'the_dry_end', name = 'The Dry End', spawn = kit.lair(2403, 2403, 4), light = DARK, desc = [[The
             cave ends in a dry shelf, with a wall across it made of saddles. A courier's horse lies behind it. So does
             the courier, with his back to the rock, and one arm through the strap of a bag that isn't there. He's put
