@@ -13,6 +13,7 @@ use silvermere_engine::scheduler::on_fast_tick;
 use silvermere_engine::{SessionId, World};
 use silvermere_rules::combat::{AlignGroup, Move, dodge_chance, effective_crit, hit_chance};
 use silvermere_rules::economy::buy_price;
+use silvermere_rules::progression::exp_needed_for_level;
 use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
 use silvermere_rules::regen::{class_stat, mana_regen};
 use silvermere_rules::spells::{LegalBand, can_use_spell};
@@ -243,19 +244,23 @@ pub fn usual_order(c: &Class) -> Order {
 
 /// What a character of a level has had to spend on gear and spells, in gold, all told: alone, or
 /// for each member of a party (`[money]` in defaults.toml).
-fn budget(level: u16, party: bool) -> i64 {
+fn budget(world: &World, b: &Build, party: bool) -> i64 {
     let m = &defaults().money;
     let at = if party { &m.party } else { &m.alone };
-    let l = f64::from(level);
+    let l = f64::from(b.level);
     // between two of these it grows evenly, so no level is a cliff
     for w in at.windows(2) {
-        let ((a, ga), (b, gb)) = (w[0], w[1]);
-        if l <= b {
-            let t = ((l - a) / (b - a)).max(0.0);
+        let ((a, ga), (z, gb)) = (w[0], w[1]);
+        if l <= z {
+            let t = ((l - a) / (z - a)).max(0.0);
             return (ga.ln() + t * (gb.ln() - ga.ln())).exp().round() as i64;
         }
     }
-    at[at.len() - 1].1 as i64
+    // and past them, what it earned on the way: a class that needs more experience has more
+    let (known, gold) = at[at.len() - 1];
+    let dear = world.classes[&b.class].exp + world.races[&b.race].exp;
+    let need = |level: u16| exp_needed_for_level(level, dear) as f64;
+    (gold + (need(b.level) - need(known as u16)) / 1000.0 * m.per_1000_exp) as i64
 }
 
 /// Sets the dearest thing each may buy, one limit for them all, as high as their money goes: a
@@ -265,7 +270,7 @@ pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
     let many = party.len() > 1;
     let pot: i64 = party
         .iter()
-        .map(|b| money.unwrap_or_else(|| budget(b.level, many)))
+        .map(|b| money.unwrap_or_else(|| budget(world, b, many)))
         .sum();
     let mut prices: Vec<i64> = prices(world, 50)
         .into_values()

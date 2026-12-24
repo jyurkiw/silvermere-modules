@@ -64,6 +64,7 @@ pub struct Stats {
 pub struct Money {
     pub alone: Vec<(f64, f64)>,
     pub party: Vec<(f64, f64)>,
+    pub per_1000_exp: f64,
 }
 
 static DEFAULTS: OnceLock<Defaults> = OnceLock::new();

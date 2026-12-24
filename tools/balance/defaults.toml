@@ -41,9 +41,13 @@ stealth_magic = "agi+hea+str+cast"
 magic = "str+hea+agi+cast"
 other = "str+hea+agi"
 
-# Gold a character has had to spend on gear and spells by a level, all told. Between two levels it
-# grows evenly. A party's is a head, in one pot. Known: scale and chain at 6 or 7, and about 4,000 a
-# head banked at 12 by five who had bought their spells. The rest is a guess.
+# Gold a character has had to spend on gear and spells by a level, all told: on the low side, always.
+# Between two levels it grows evenly, and a party's is a head, in one pot. Known: scale and chain at 6
+# or 7, and about 4,000 a head banked at 12 by a party of five; somebody alone has a lot less.
+# After the last of them it's what the experience to get further brought in coins, by each class's own
+# table. Measured: 1.6 to 3 gold for 1,000 experience in most places, 7 in the orc barracks. What can
+# be sold isn't in it.
 [money]
-alone = [[1, 15], [5, 70], [7, 150], [10, 900], [12, 2000], [20, 25000], [30, 150000], [40, 600000]]
-party = [[1, 15], [5, 80], [7, 180], [10, 2200], [12, 5500], [20, 60000], [30, 300000], [40, 1000000]]
+alone = [[1, 15], [5, 70], [7, 150], [12, 2000]]
+party = [[1, 15], [5, 80], [7, 180], [12, 4000]]
+per_1000_exp = 2.0
