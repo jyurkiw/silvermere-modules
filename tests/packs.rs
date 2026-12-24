@@ -120,6 +120,10 @@ mod pets_core;
 mod pets_fighting;
 #[path = "../systems/quest_tracker/tests/tracker.rs"]
 mod quest_tracker;
+#[path = "../systems/realm/tests/realm.rs"]
+mod realm;
+#[path = "../systems/realm/tests/zones.rs"]
+mod realm_zones;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]
