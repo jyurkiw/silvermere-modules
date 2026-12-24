@@ -196,6 +196,14 @@ mod west_wood_events;
 mod west_wood_quests;
 #[path = "../zones/west_wood/tests/zone.rs"]
 mod west_wood_zone;
+#[path = "../zones/winter_march/tests/bosses.rs"]
+mod winter_march_bosses;
+#[path = "../zones/winter_march/tests/events.rs"]
+mod winter_march_events;
+#[path = "../zones/winter_march/tests/quests.rs"]
+mod winter_march_quests;
+#[path = "../zones/winter_march/tests/zone.rs"]
+mod winter_march_zone;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/accretion_blade.rs"]
 mod wwe_accretion_blade;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/athame.rs"]
