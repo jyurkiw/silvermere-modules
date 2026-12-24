@@ -170,3 +170,5 @@ mod wwe_shock_strike;
 mod wwe_world;
 #[path = "../abilities/spells/warlock_weapon_enchants/tests/wyrmtongue.rs"]
 mod wwe_wyrmtongue;
+#[path = "../zones/winter_march/tests/zone.rs"]
+mod winter_march_zone;
