@@ -64,7 +64,7 @@ sm.command{ word = 'readit', run = function(p) story:deed(p, 'next', 'letter') e
 
 fn toy() -> Zones {
     Zones::load_with(
-        &["realm", "old_trade_road"],
+        &["old_trade_road", "realm"],
         &[("packs/toy/pack.toml", TOML), ("packs/toy/toy.lua", TOY)],
     )
 }
@@ -113,7 +113,7 @@ fn a_drawing_that_is_wrong_stops_the_load() {
         assert_ne!(bad, TOY);
         let got = std::panic::catch_unwind(|| {
             Zones::load_with(
-                &["realm", "old_trade_road"],
+                &["old_trade_road", "realm"],
                 &[("packs/toy/pack.toml", TOML), ("packs/toy/toy.lua", &bad)],
             );
         });

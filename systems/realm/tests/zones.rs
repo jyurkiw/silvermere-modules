@@ -118,6 +118,25 @@ fn lua_files(dir: &Path, base: &str, out: &mut Vec<(String, String)>) {
     }
 }
 
+/// The packs with all they depend on, each after what it depends on, as the server runs them.
+fn in_order(
+    packs: &[String],
+    dirs: &BTreeMap<String, PathBuf>,
+    have: &mut BTreeSet<String>,
+    out: &mut Vec<(Manifest, String)>,
+) {
+    for p in packs {
+        if have.insert(p.clone()) {
+            let dir = dirs.get(p).unwrap_or_else(|| panic!("no pack {p}"));
+            let toml = std::fs::read_to_string(dir.join("pack.toml")).unwrap();
+            let m = Manifest::parse(&toml).unwrap();
+            let needs: Vec<String> = m.depends.iter().map(|d| d.name().to_string()).collect();
+            in_order(&needs, dirs, have, out);
+            out.push((m, toml));
+        }
+    }
+}
+
 impl Zones {
     /// The packs and all they depend on, defined and started.
     pub fn load(packs: &[&str]) -> Zones {
@@ -128,18 +147,13 @@ impl Zones {
     pub fn load_with(packs: &[&str], more: &[(&str, &str)]) -> Zones {
         let mut w = stock();
         let dirs = pack_dirs();
-        let mut want: Vec<String> = packs.iter().map(|p| (*p).to_string()).collect();
-        let mut have = BTreeSet::new();
+        let packs: Vec<String> = packs.iter().map(|p| (*p).to_string()).collect();
+        let (mut have, mut order) = (BTreeSet::new(), Vec::new());
+        in_order(&packs, &dirs, &mut have, &mut order);
         let mut sources = Vec::new();
-        while let Some(p) = want.pop() {
-            if !have.insert(p.clone()) {
-                continue;
-            }
-            let dir = dirs.get(&p).unwrap_or_else(|| panic!("no pack {p}"));
-            let toml = std::fs::read_to_string(dir.join("pack.toml")).unwrap();
-            let m = Manifest::parse(&toml).unwrap();
-            want.extend(m.depends.iter().map(|d| d.name().to_string()));
-            lua_files(dir, &format!("packs/{p}"), &mut sources);
+        for (m, toml) in order {
+            let dir = &dirs[&m.name];
+            lua_files(dir, &format!("packs/{}", m.name), &mut sources);
             if m.tables.is_some() {
                 let mut sql: Vec<_> = std::fs::read_dir(dir.join("migrations/postgres"))
                     .unwrap()
