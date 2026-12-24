@@ -13,7 +13,7 @@ A character walks a real loop in the real engine for hours of game time, with no
 - **The loops:** MudPlay comes with 194 for the stock game, from 2 to 647 steps. The tool reads them from a MudPlay folder on your machine; none are copied into this repository.
 - **The rooms are the real ones,** with their real lairs and respawn times, so an empty lap costs time, and a class that kills faster than a loop refills gains nothing from it.
 - **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
-- **For each class and level:** the best loop it can run safely, and the average of its best five, so one lucky loop doesn't decide it.
+- **For each class and level:** the loop that earns it most in a night, and the average of its best five, so one lucky loop doesn't decide it.
 - **Same characters as before:** every class, every even level, shop gear, the same races.
 
 ## The script
@@ -33,6 +33,16 @@ It plays as MudPlay does with its settings as they come:
 
 **Running away is in,** though it wasn't in the first test. There, winning was the measure and running only blurred it. A script really does run, and it costs time, which is the measure here.
 
+## When it goes wrong
+
+**Nothing recovers by itself.** Clients are poor at putting a run right once something has failed, and it's the player who does it. So the test gives the script no help it wouldn't have:
+
+- **A run is a night:** eight hours. A character who dies or hangs up is out until morning, and earns nothing for the hours that are left.
+- **Alone, that's the end of the run.** One death at two in the morning costs six hours, so a loop that pays well and kills now and then is priced by what it does to a night.
+- **In a party, a follower who falls, hangs up or runs is lost to the party.** Nobody goes back for them, nobody invites them again, and the rest carry on short of a member.
+
+Running and resting alone, and then going on with the loop, is ordinary play that a client does manage, so that stays.
+
 ## Stealth
 
 A stealth class's value is set by the way scripts reliably play it:
@@ -48,12 +58,12 @@ So it's run once for each stealth class, alone, and shown on a line of its own. 
 
 ## Parties
 
-Built after the solo run, on the same loops and script. A party fights **tougher monsters** than any of its members would alone, so it's sent on harder loops, and its best safe ones are found the same way.
+Built after the solo run, on the same loops and script. A party fights **tougher monsters** than any of its members would alone, so it's sent on harder loops, and its best ones are found the same way.
 
 **The leader is the party's weak point.** Followers walk in a moment after the leader. In that moment there's nobody else to attack, and a monster that has gone for somebody tends to stay on them. So the leader takes the first of it, often from several monsters at once. This is in the engine already, and the test keeps it: followers really follow, and nobody is put in the room together.
 
-- **When the leader goes, the run is over.** A leader who dies or hangs up ends it. A follower who does is left behind, and the rest go on without them.
-- **So a run is a night:** eight hours, or until the leader is lost. What's measured is the experience **each member** earned in the night, not only the party's: somebody who drops at two in the morning earns nothing after it. Also how often the leader lasted, and how many followers were left.
+- **When the leader goes, the run is over.** A leader who dies or hangs up ends it. A follower who does is left behind, and the rest go on without them, weaker from then on.
+- **What's measured** is the experience each member earned in the night, not only the party's: somebody who drops at two in the morning earns nothing after it. Also how often the leader lasted, and how many followers were left.
 - **Who leads is part of the test.** Each party is led by each of its members in turn. The usual leader is a heavy armour class that needs a lot of experience, such as a Paladin. It stays up longest, so it's the one whose night isn't cut short, and it needs that most. The test shows how much of a high experience value that makes up for, in nights to the next level for each member.
 - **The morning after counts, on a line of its own.** Somebody has to go and fetch those who fell, by hand, for it can't be scripted. So for each night the report says how many there were to fetch, how far away, and whether the leader could win the fights on the way alone. It isn't turned into experience an hour, for that would be putting a price on a person's morning. A party that earns a little less and has nobody to fetch may well be the better one, and the report puts the two side by side.
 - **Nobody hits and runs.** Stepping out splits the party, and whoever is left gets everything's attention. Stealth classes open with a backstab as the party walks in, and then fight.
@@ -65,7 +75,7 @@ That may move the heavy armour classes up again: alone, armour's lead has nearly
 
 **The value that makes a class level as fast as the middle class.** It's worked out at each level, and overall from 10 to 50, with margins.
 
-- **A loop is safe** at no more than one death in ten hours.
+- **An hour is an hour of the night,** those after a death included. So there's no line to draw between safe loops and others: a dangerous one costs what it costs.
 - **Strength is a check.** Where it says something very different, the report says so and nobody should change a value before knowing why.
 - **Mages, Priests and Druids** are still marked **party basis** until there's a test for parties.
 
