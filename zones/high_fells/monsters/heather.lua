@@ -7,7 +7,7 @@ local kind = make.kind
 
 kind{ id = 'fell_wolf', index = 5100, tier = 33, name = 'fell wolf', gender = 'it', names = { 'singed', 'rangy', 'yellow-eyed' },
     desc = [[It's up to your chest, and grey, with one side burned bald and shiny. It runs with its head turned, so as to keep an eye on the sky.]],
-    tune = { hp = 0.95, dmg = 1.03 }, poor = true, follow = 75,
+    tune = { hp = 0.95, dmg = 1.13 }, poor = true, follow = 75,
     blows = { { 'tears at', 'snaps at', 75, 3 }, { 'drags down', 'springs at', 25, 1, 0.9 } },
     drops = { { 'wolf_pelt', 25 } },
     arrive = '%s lopes in from %s.', death = 'The wolf lies down in the heather, still looking up.' }

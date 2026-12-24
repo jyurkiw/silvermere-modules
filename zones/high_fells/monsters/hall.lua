@@ -56,7 +56,7 @@ kind{ id = 'scalded_thing', index = 5790, tier = 41, name = 'scalded thing', gen
 
 -- fifteen of its own levels, and nobody's quest
 kind{ id = 'scathe', tier = 41, rank = 'lord', name = 'Scathe', gender = 'she',
-    tune = { exp = 1.7, hp = 1.6, dmg = 1.2, ac = 1.12, dr = 1.6, acc = 1.08 }, poor = true,
+    tune = { exp = 1.45, hp = 1.2, dmg = 1.1, ac = 1.1, dr = 1.5, acc = 1.05 }, poor = true,
     desc = [[What you took for the far bank opens an eye. She's the red of the inside of a kiln. There's no end to her that you can see from here. She doesn't get up. She's deciding if it's worth it.]],
     blows = { { 'bites', 'closes her jaws on the place that isn\'t', 45 }, { 'rakes', 'draws a claw through the water at', 40, 3 }, { 'lashes', 'brings her tail round over', 15, 1, 1 } },
     drops = { { 'tarn_glass', 100 }, { 'scathes_tooth', 40 }, { 'scathes_scale', 40 }, { 'scathehide_robe', 40 }, { 'warm_stone', 40 }, { 'fell_steel', 100 } },
