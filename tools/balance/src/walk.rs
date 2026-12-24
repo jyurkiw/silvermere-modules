@@ -1,11 +1,15 @@
 //! A night on a loop, played as a script plays it (design/scripted.md): the real rooms of the
 //! stock world, their real lairs, and nobody at the keys.
 
+use std::collections::hash_map::Entry;
+use std::collections::{HashMap, VecDeque};
 use std::path::Path;
 
 use anyhow::{Context, bail};
+use silvermere_engine::items::inventory::update_encumbrance;
 use silvermere_engine::{SessionId, World};
-use silvermere_types::enums::{Alignment, ExitType, SpellTarget};
+use silvermere_rules::economy::coin_weight;
+use silvermere_types::enums::{Alignment, ExitType, RoomType, ShopType, SpellTarget};
 use silvermere_types::flags::PlayerStatus;
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 use silvermere_types::records::Spell;
@@ -73,6 +77,9 @@ pub struct Night {
     pub resting: u32,
     pub walking: u32,
     pub runs: u32,
+    /// trips to the bank, and the seconds they took
+    pub trips: u32,
+    pub banking: u32,
     pub members: Vec<Member>,
 }
 
@@ -90,6 +97,8 @@ pub struct Member {
     pub stabs: u32,
     /// area spells begun
     pub areas: u32,
+    /// of its gold, what's in the bank
+    banked: f64,
     /// how much of what it can carry it carried, in percent, step by step
     load: (u64, u64),
 }
@@ -139,6 +148,69 @@ fn purse(w: &World, id: SessionId) -> f64 {
         + f64::from(c.silver) / 10.0
         + f64::from(c.gold)
         + f64::from(c.platinum) * 100.0
+}
+
+/// Takes coins from the floor, each time by whoever has most room for them: they're heavy.
+fn collect(w: &mut World, ids: &[SessionId], what: &str, mut n: u32) {
+    for _ in 0..ids.len() {
+        let p = |i: SessionId| w.session(i).unwrap().player().unwrap();
+        let Some(who) = ids.iter().copied().min_by_key(|&i| p(i).encumpct) else {
+            return;
+        };
+        let most = silvermere_engine::items::inventory::max_weight(w, p(who));
+        let left = most * 66 / 100 - i32::from(p(who).wgt) - coin_weight(p(who).coins);
+        // three coins weigh one; and the last one takes what nobody has room for
+        let take = if left > 0 { n.min(left as u32 * 3) } else { n };
+        say(w, who, &format!("get {take} {what}"));
+        n -= take;
+        if n == 0 {
+            return;
+        }
+    }
+}
+
+/// How many rooms it is to a bank from each room of a loop, by ways anybody can go, and one bank.
+fn to_bank(w: &World, l: &Loop) -> Option<(RoomKey, Vec<u32>)> {
+    use ExitType as E;
+    let mut back: HashMap<RoomKey, Vec<RoomKey>> = HashMap::new();
+    let mut dist: HashMap<RoomKey, u32> = HashMap::new();
+    let mut next = VecDeque::new();
+    for r in w.rooms.values() {
+        let here = r.key;
+        let bank = |s: &silvermere_types::records::Shop| s.shop_type == ShopType::Bank;
+        if r.room_type == RoomType::Shop && w.shops.get(&r.shopnum).is_some_and(bank) {
+            dist.insert(here, 0);
+            next.push_back(here);
+        }
+        for e in &r.exits {
+            let map = match e.kind {
+                E::MapChange => MapId(e.par1 as _),
+                E::Normal | E::Door | E::Gate | E::Text | E::Item | E::Hidden | E::Toll => {
+                    r.key.map
+                }
+                _ => continue,
+            };
+            if e.target.0 != 0 {
+                let there = RoomKey {
+                    map,
+                    room: RoomId(e.target.0),
+                };
+                back.entry(there).or_default().push(here);
+            }
+        }
+    }
+    let bank = next.iter().copied().min()?;
+    while let Some(r) = next.pop_front() {
+        let d = dist[&r] + 1;
+        for &from in back.get(&r).into_iter().flatten() {
+            if let Entry::Vacant(v) = dist.entry(from) {
+                v.insert(d);
+                next.push_back(from);
+            }
+        }
+    }
+    let all: Option<Vec<u32>> = l.rooms.iter().map(|r| dist.get(r).copied()).collect();
+    Some((bank, all?))
 }
 
 /// What there is to fight in a room. Good folk are left alone.
@@ -303,7 +375,26 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
     let (mut resting, mut fleeing, mut asked) = (false, 0usize, 0u32);
     let mut fought = false;
     let clock = |s: u32| format!("{}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60);
+    // on the way to the bank and back, and how much longer
+    let (mut away, mut from) = (0u32, l.rooms[0]);
+    let bank = to_bank(w, l);
     for t in 0..secs {
+        if away > 0 {
+            away -= 1;
+            n.banking += 1;
+            if away == 0 {
+                for a in &all {
+                    if let Some(c) = w.session_mut(a.id).and_then(|s| s.character.as_mut()) {
+                        (c.map, c.room) = (from.map, from.room);
+                    }
+                }
+            }
+            if w.wall % 60 == 0 {
+                w.set_wall(w.wall);
+            }
+            tick(w);
+            continue;
+        }
         // who's still here
         let beside = room_of(w, lead);
         for i in 0..all.len() {
@@ -318,7 +409,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             let hp = fit(w, id).0;
             let p = w.session(id).unwrap().player().unwrap();
             n.members[i].exp = f64::from(p.exp) - start[i];
-            n.members[i].gold = purse(w, id);
+            n.members[i].gold = n.members[i].banked + purse(w, id);
             let how = if p.hp <= 0 {
                 Some("fell")
             } else if hp < script.hang_up_below {
@@ -480,15 +571,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     (c.silver, "silver"),
                     (c.copper, "copper"),
                 ] {
-                    // whoever has most room: coins are heavy
-                    let who = ids
-                        .iter()
-                        .copied()
-                        .min_by_key(|&i| w.session(i).unwrap().player().unwrap().encumpct);
-                    if n > 0
-                        && let Some(who) = who
-                    {
-                        say(w, who, &format!("get {n} {what}"));
+                    if n > 0 {
+                        collect(w, &ids, what, n as u32);
                     }
                 }
                 for a in &mut all {
@@ -560,6 +644,38 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     } else if sneak(w, a) {
                         busy |= i == 0;
                     }
+                }
+                // with everybody just under a heavy load, they take their coins to the bank: the way
+                // there and back at their own pace, without what they might meet on it
+                let laden = up.iter().all(|&i| {
+                    let p = w.session(all[i].id).unwrap().player().unwrap();
+                    p.encumpct >= script.bank_at || (i == 0 && party[0].build.slow)
+                });
+                if laden
+                    && !busy
+                    && let Some((room, far)) = &bank
+                    && ids.iter().any(|&i| purse(w, i) > 0.0)
+                {
+                    let rooms = 2 * far[step % len];
+                    let pace = f64::from(n.walking) / step.max(1) as f64;
+                    away = (f64::from(rooms) * pace.clamp(1.0, 4.0)).ceil().max(1.0) as u32;
+                    from = here;
+                    n.trips += 1;
+                    if log {
+                        println!(
+                            "{} goes to the bank, {rooms} rooms there and back, {away} seconds",
+                            clock(t)
+                        );
+                    }
+                    for &i in &up {
+                        let id = all[i].id;
+                        n.members[i].banked += purse(w, id);
+                        let c = w.session_mut(id).unwrap().character.as_mut().unwrap();
+                        c.coins = Default::default();
+                        (c.map, c.room) = (room.map, room.room);
+                        update_encumbrance(w, id);
+                    }
+                    continue;
                 }
                 let to = l.rooms[(step + 1) % len];
                 // it waits for the others, as a leader's client does

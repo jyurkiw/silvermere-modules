@@ -315,12 +315,14 @@ fn tell(c: &Case, base: &Case) -> String {
     };
     let _ = writeln!(
         out,
-        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold, {:.1} laps",
+        "L{:<3}{}: {:.0} xp a night, {against}; {:.0} gold, {:.1} laps, {:.1} trips to the bank ({:.0} min)",
         c.level,
         c.party.name,
         mean(&exp),
         of(|n| n.members.iter().map(|m| m.gold).sum()),
-        of(|n| n.laps)
+        of(|n| n.laps),
+        of(|n| f64::from(n.trips)),
+        of(|n| f64::from(n.banking) / 60.0)
     );
     for i in 0..c.heroes.len() {
         let ms: Vec<_> = c.nights.iter().map(|n| &n.members[i]).collect();
@@ -345,7 +347,7 @@ fn tell(c: &Case, base: &Case) -> String {
 
 fn csv(cases: &[Case], hours: f64) -> String {
     let mut out =
-        "party,level,night,laps,kills,fighting,resting,walking,member,class,test,exp,gold,\
+        "party,level,night,laps,kills,fighting,resting,walking,banking,member,class,test,exp,gold,\
                    hours,end,attacked,stabs,areas,load\n"
             .to_string();
     for c in cases {
@@ -356,7 +358,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                 });
                 let _ = writeln!(
                     out,
-                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{}",
+                    "\"{}\",{},{},{:.2},{},{},{},{},{},{},{},{},{:.0},{:.2},{up:.3},{end},{},{},{},{}",
                     c.party.name,
                     c.level,
                     k + 1,
@@ -365,6 +367,7 @@ fn csv(cases: &[Case], hours: f64) -> String {
                     n.fighting,
                     n.resting,
                     n.walking,
+                    n.banking,
                     i + 1,
                     m.class,
                     c.party.test == Some(i),

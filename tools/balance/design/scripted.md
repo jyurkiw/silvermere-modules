@@ -52,6 +52,8 @@ It matters: at level 12 on the first loop, a party whose mage throws all it has 
 
 Alone, everybody waits for their own mana.
 
+**Coins are heavy,** three of them as much as one of anything else, and over two thirds of what they can carry a party walks slowly. So whoever has most room picks them up, and when everybody is just under a heavy load they go to the bank (`bank_at` in defaults.toml). It takes them as long as the way there and back is at their own pace, by ways anybody can go. What they might meet on it is left out.
+
 **Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
 
 **Fighters carry a shield** and a one-handed weapon where they can (`shield` in [defaults.toml](../defaults.toml)), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.

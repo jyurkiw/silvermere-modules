@@ -37,6 +37,7 @@ pub struct Script {
     pub hang_up_below: i32,
     pub shield: bool,
     pub spare_weight: i32,
+    pub bank_at: i16,
 }
 
 #[derive(Deserialize, Debug, Clone)]
