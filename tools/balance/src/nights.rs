@@ -75,7 +75,10 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         hush(&mut l.world);
         Ok(l)
     };
-    let odd = walk::check(&world(0, 1)?.world, &path)?;
+    let first = world(0, 1)?;
+    let path = walk::joined(&first.world, path);
+    let odd = walk::check(&first.world, &path)?;
+    drop(first);
     println!(
         "{}: {}, {} steps; {} nights of {} hours each",
         plan.name,

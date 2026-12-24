@@ -178,6 +178,54 @@ fn collect(w: &mut World, ids: &[SessionId], what: &str, mut n: u32) {
     }
 }
 
+/// The loop with every room on it: between two that aren't side by side a client finds the shortest
+/// way, by exits anybody can take.
+pub fn joined(w: &World, l: Loop) -> Loop {
+    use ExitType as E;
+    let mut rooms = Vec::new();
+    for (i, &a) in l.rooms.iter().enumerate() {
+        rooms.push(a);
+        let b = l.rooms[(i + 1) % l.rooms.len()];
+        if a == b || way(w, a, b).is_some() {
+            continue;
+        }
+        let mut from: HashMap<RoomKey, RoomKey> = HashMap::from([(a, a)]);
+        let mut next = VecDeque::from([a]);
+        while let Some(r) = next.pop_front() {
+            if r == b {
+                break;
+            }
+            for e in w.room(r).iter().flat_map(|x| &x.exits) {
+                let map = match e.kind {
+                    E::MapChange => MapId(e.par1 as _),
+                    E::Normal | E::Door | E::Gate | E::Text | E::Item => r.map,
+                    _ => continue,
+                };
+                let to = RoomKey {
+                    map,
+                    room: RoomId(e.target.0),
+                };
+                if e.target.0 != 0 && !from.contains_key(&to) {
+                    from.insert(to, r);
+                    next.push_back(to);
+                }
+            }
+        }
+        let mut back = Vec::new();
+        let mut at = b;
+        while let Some(&f) = from.get(&at) {
+            if f == a || f == at {
+                break;
+            }
+            back.push(f);
+            at = f;
+        }
+        rooms.extend(back.into_iter().rev());
+    }
+    rooms.dedup();
+    Loop { rooms, ..l }
+}
+
 /// How many rooms it is to a bank from each room of a loop, by ways anybody can go, and one bank.
 fn to_bank(w: &World, l: &Loop) -> Option<(RoomKey, Vec<u32>)> {
     use ExitType as E;
