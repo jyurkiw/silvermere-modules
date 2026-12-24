@@ -46,7 +46,19 @@ Both are tried, and the better at each level is kept. The stab may be made with 
 
 So it's run once for each stealth class, alone, and shown on a line of its own. In the engine it goes without a hitch, so what it shows is **the most it could be worth**, not what a script would get.
 
-In the party test, stealth classes open with a backstab when the party walks in, and then fight.
+## Parties
+
+Built after the solo run, on the same loops and script. A party fights **tougher monsters** than any of its members would alone, so it's sent on harder loops, and its best safe ones are found the same way.
+
+**The leader is the party's weak point.** Followers walk in a moment after the leader. In that moment there's nobody else to attack, and a monster that has gone for somebody tends to stay on them. So the leader takes the first of it, often from several monsters at once. This is in the engine already, and the test keeps it: followers really follow, and nobody is put in the room together.
+
+- **When the leader goes, the run is over.** A leader who dies or hangs up ends it. A follower who does is left behind, and the rest go on without them.
+- **So a run is a night:** eight hours, or until the leader is lost. What's measured is the experience the party earned in the whole night, how often the leader lasted it, and how many followers were left.
+- **Who leads is part of the test.** Each party is led by each of its members in turn. The usual leader is the toughest one in heavy armour, and this shows what that's worth, in experience a night.
+- **Nobody hits and runs.** Stepping out splits the party, and whoever is left gets everything's attention. Stealth classes open with a backstab as the party walks in, and then fight.
+- **What a class is worth to a party:** the same party with that class in one place, against the others that could fill it. Each class is tried as leader and as follower, for a class can be poor at one and very good at the other.
+
+That may move the heavy armour classes up again: alone, armour's lead has nearly gone by level 50, but alone nobody has to stand in front.
 
 ## Fair value
 
@@ -59,7 +71,7 @@ In the party test, stealth classes open with a backstab when the party walks in,
 ## What it can't say
 
 - **What a careful person does by hand.** [handplay.md](handplay.md) says how to test that.
-- **Parties,** which come next, since scripts run those too: a leader on a loop, with followers.
+- **How a party splits its experience and gear** between people who want different things.
 - **Bosses, and gear no shop sells.**
 - **Other players on the same loop.**
 
@@ -71,4 +83,4 @@ Each step ends with something to look at:
 2. **The whole script, on every core.** Check: the same answer on 1 thread and on 16.
 3. **Stealth:** backstab first, and then hit and run as a side test.
 4. **The full run and its report.** Its length is measured in step 2: walking real rooms is slower than a fight in the ring. If a full run won't fit in a night, each class tries every loop briefly and only its best dozen at length.
-5. **Parties.**
+5. **Parties.** Check first that a leader is attacked more than the followers, as at the keys.
