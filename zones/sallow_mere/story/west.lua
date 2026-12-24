@@ -150,7 +150,7 @@ book.act{ words = { { 'wade', 3 } }, bare = true, things = { pool = true, ['in']
     p:tell('You take your boots off, and wade in, and stand, and think about something nice. After a bit there\'s a small cool kiss on the back of your knee.')
     p:say_room(p.name .. ' stands in the pool, looking noble.')
     p:give(things.MERE_LEECH)
-    p:damage{ amount = math.random(12, 25), what = 'leech', min_hp = 1 }
+    p:damage{ amount = math.random(12, 25) }
 end }
 
 -- ---------------------------------------------------------------- Barnaby's box

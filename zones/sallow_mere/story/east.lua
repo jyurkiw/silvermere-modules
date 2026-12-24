@@ -68,7 +68,7 @@ story:quest{
 }
 
 story:giver{ clause = 'sallow_mere_nan', quests = { 'bell' }, starts = { 'reeds' }, ends = { 'wat' }, idle = book.news{
-    { 'winter_march:answer', '"They\'ve gone home?" says Nan. "All those? Then he\'ll be—" and she stops, and goes and puts the big pair of boots by the stove.' },
+    { 'winter_march:answer', '"They\'ve gone home?" says Nan. "All those? Then he\'ll be ..." She stops, and goes and puts the big pair of boots by the stove.' },
     { 'royal_city:letters', '"There\'s post," says Nan. "Regular. I\'ve told them that they can leave it on the bench. I read it going over."' },
     { 'sallow_mere:sluice', '"She\'s coming up," says Nan. "The ferry. We\'ve got forty barrels under her. He built her to float, she just wanted asking."' },
     { '"Go by the stones," says Nan, "and look at the POST before you go anywhere that\'s got a doorstep. I\'ll be here. You\'ll hear me."' },
