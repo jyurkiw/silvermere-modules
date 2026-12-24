@@ -97,6 +97,8 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
             nights: vec![],
         })
     })?;
+    let start = std::time::Instant::now();
+    tune(&mut cases, plan, o, &path, &world)?;
     // each character once, and not again in every party it's in
     let mut said = std::collections::BTreeSet::new();
     for h in cases.iter().flat_map(|c| &c.heroes) {
@@ -110,7 +112,6 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
     let jobs: Vec<(usize, u32)> = (0..cases.len())
         .flat_map(|c| (0..plan.nights).map(move |n| (c, n)))
         .collect();
-    let start = std::time::Instant::now();
     let secs = (plan.hours * 3600.0) as u32;
     let nights = on_all(o.threads, &jobs, |hand, &(c, n)| {
         let mut l = world(hand, u64::from(n) + 1)?;
@@ -127,7 +128,7 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         cases[*c].nights.push(n);
     }
     println!(
-        "{} nights in {:.0}s on {} threads\n",
+        "{} nights, and those to choose spells by, in {:.0}s on {} threads\n",
         jobs.len(),
         start.elapsed().as_secs_f64(),
         o.threads
@@ -143,6 +144,60 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         .join(format!("nights-{}.csv", plan.name.replace(' ', "-")));
     std::fs::write(&file, csv(&cases, plan.hours)).with_context(|| file.display().to_string())?;
     println!("\nevery night: {}", file.display());
+    Ok(())
+}
+
+/// Nights to choose by, and where their dice begin: not the ones that count.
+const TRIES: u32 = 8;
+const TRY_SEED: u64 = 10_000;
+
+/// Some lasting spells cost so much mana that the whole party sits and waits for it. Whoever has a
+/// dear one tries some nights without, and stays with what pays the party more: a player would.
+fn tune(
+    cases: &mut [Case],
+    plan: &Plan,
+    o: &Opts,
+    path: &walk::Loop,
+    world: &(impl Fn(usize, u64) -> anyhow::Result<Loaded> + Sync),
+) -> anyhow::Result<()> {
+    let secs = (plan.hours * 3600.0) as u32;
+    let w = &world(0, 1)?.world;
+    let most = cases.iter().map(|c| c.heroes.len()).max().unwrap_or(0);
+    // one place in the party after another, in all the parties at once
+    for i in 0..most {
+        let mut trials: Vec<(usize, Vec<Hero>)> = Vec::new();
+        for (at, c) in cases.iter().enumerate() {
+            let Some(h) = c.heroes.get(i) else { continue };
+            let cheap: Vec<_> = (h.buffs.iter())
+                .filter(|s| !h.dear(w, s))
+                .cloned()
+                .collect();
+            if cheap.len() < h.buffs.len() {
+                let mut without = c.heroes.clone();
+                without[i].buffs = cheap;
+                trials.push((at, c.heroes.clone()));
+                trials.push((at, without));
+            }
+        }
+        let jobs: Vec<(usize, u32)> = (0..trials.len())
+            .flat_map(|t| (0..TRIES).map(move |n| (t, n)))
+            .collect();
+        let paid = on_all(o.threads, &jobs, |hand, &(t, n)| {
+            let seed = TRY_SEED + u64::from(n);
+            let mut l = world(hand, seed)?;
+            l.world.rng = SeededRng::new(seed);
+            let n = walk::night(&mut l.world, path, &trials[t].1, secs, false);
+            Ok(n.members.iter().map(|m| m.exp).sum::<f64>())
+        })?;
+        let sums: Vec<f64> = (paid.chunks(TRIES as usize))
+            .map(|c| c.iter().sum())
+            .collect();
+        for (pair, sum) in trials.chunks(2).zip(sums.chunks(2)) {
+            if sum[1] > sum[0] {
+                cases[pair[0].0].heroes = pair[1].1.clone();
+            }
+        }
+    }
     Ok(())
 }
 

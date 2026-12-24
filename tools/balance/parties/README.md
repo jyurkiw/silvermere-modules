@@ -13,6 +13,7 @@ balance walk parties/classes.toml --levels 8 --nights 5 # a quick look
 | `classes.toml` | How does each default class do in a party of three? Warrior, Cleric and Warlock, with one of them swapped |
 | `armor.toml` | What is heavy armor worth? The same three, and only what one of them may wear changes |
 | `five.toml` | A full party with its finds, and a sample of what can be set |
+| `five-at-8.toml` | The same five two levels earlier, with the sword they had then |
 
 ## The file
 
@@ -59,5 +60,7 @@ A name or a setting that's misspelled stops the run and is named.
 ## What comes out
 
 For each level and party: experience a night for them all together, how that compares with the party as it stands, gold and laps; and for each member its experience, how many nights it lasted, how long it was attacked, and its backstabs. `>` marks whoever is under test. Every single night is in `results/nights-<name>.csv`.
+
+Some lasting spells cost so much mana that the whole party would sit and wait for it all night. So whoever has one that takes a quarter or more of the mana that comes back tries eight nights with it and eight without, on dice of their own, and plays the nights that count in the way that paid the party more.
 
 Each night has a world of its own, and night 7 starts from the same dice for every party. So the same command gives the same answer again, whatever `--threads` says.

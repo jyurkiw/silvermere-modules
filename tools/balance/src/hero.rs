@@ -14,6 +14,7 @@ use silvermere_engine::{SessionId, World};
 use silvermere_rules::combat::{AlignGroup, Move, dodge_chance, effective_crit, hit_chance};
 use silvermere_rules::economy::buy_price;
 use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
+use silvermere_rules::regen::{class_stat, mana_regen};
 use silvermere_rules::spells::{LegalBand, can_use_spell};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{
@@ -969,6 +970,19 @@ impl Hero {
             return None;
         }
         Some(format!("{} {foe}", play.word))
+    }
+
+    /// Whether keeping a spell up takes a quarter or more of the mana that comes back by itself.
+    pub fn dear(&self, w: &World, s: &Spell) -> bool {
+        let c = &self.character;
+        let class = &w.classes[&c.class];
+        let stat = class_stat(class.magery, c.intel, c.wil, c.cha);
+        let back = mana_regen(class.magery, stat, c.level, class.magelvl, c.manarate);
+        let slot = c.spells.iter().position(|n| *n == s.number);
+        let rounds = slot.map_or(s.duration, |i| c.spellrnds[i].max(s.duration));
+        // spell rounds are 3 seconds, and mana comes back every 30
+        let per_minute = f64::from(s.mana) * 20.0 / f64::from(rounds.max(1));
+        per_minute * 4.0 >= f64::from(back * 2)
     }
 
     pub fn describe(&self) -> String {
