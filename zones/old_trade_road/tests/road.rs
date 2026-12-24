@@ -414,6 +414,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 ("army_camp", include_str!("../army_camp.lua")),
                 ("supplies", include_str!("../supplies.lua")),
                 ("goatpath_quest", include_str!("../goatpath_quest.lua")),
+                ("ambush", include_str!("../ambush.lua")),
                 ("wagon/wagon", include_str!("../wagon/wagon.lua")),
                 (
                     "wagon/wagon_monsters",

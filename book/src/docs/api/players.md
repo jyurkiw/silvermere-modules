@@ -130,6 +130,22 @@ end }
 
 It counts first because `p:take(PELT, 3)` from a player with two would take both. `PELT` is an item number the pack looked up earlier.
 
+### `p:take{ gold = 5, silver = 2 }`
+
+Charges a price, as a shop does: any of `copper`, `silver`, `gold`, `platinum` and `runic`, whole numbers. It's the *value* that's taken. Whatever coins they have pay for it, the dearest first, and a coin is broken when they need change.
+
+- **Returns** `true` and the coins handed over, listed as a shop lists them (`'1 platinum piece, 2 gold crowns'`), or `false` when their purse isn't worth that much. Then nothing is taken.
+- A price past what a purse can count, 4,294 runic, is an error.
+- **Tier:** Action. Nothing is said to the player.
+
+```lua
+sm.command{ word = 'toll', run = function(p)
+  local paid, coins = p:take{ gold = 5 }
+  if not paid then p:tell('The keeper looks at your purse, and then at the river.') return end
+  p:tell('You hand over ' .. coins .. '.')
+end }
+```
+
 ### `p:add_exp(amount)`
 
 Experience, as a kill gives it: the `You gain N experience.` line, their gang's share, and nothing for a player who must train first.

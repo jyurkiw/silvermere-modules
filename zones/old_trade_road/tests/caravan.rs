@@ -322,6 +322,21 @@ fn packs_come_out_at_every_wagon() {
     }
     let said = ask::<usize>(&mut w, &format!("#{EVENT}:bands('pack')"));
     assert_eq!(said, 3);
+    // what comes out of an ambush pays three times its coins, and 2 gold (ambush.lua)
+    let out: i32 = ask(
+        &mut w,
+        &format!("{EVENT}:bands('pack')[1]:monsters()[1].id"),
+    );
+    let out = ActiveMonsterId(out);
+    let mon = w.active_monsters.peek_mut(out).unwrap();
+    mon.cash = silvermere_types::records::Coins {
+        gold: 1,
+        ..Default::default()
+    };
+    let room = RoomKey::new(mon.map.0, mon.room.0);
+    w.room_state.get_mut(&room).unwrap().coins = Default::default();
+    kill(&mut w, id, out);
+    assert_eq!(w.room_state[&room].coins.gold, 5);
     lua::stop();
 }
 

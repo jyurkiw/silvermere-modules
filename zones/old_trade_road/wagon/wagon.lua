@@ -7,13 +7,14 @@
 --
 -- In, the camp has one more of supplies; lost, one less (supplies.lua). Whoever kills somebody who has come for it
 -- is credited, and their group with them. The driver pays them when an ambush is beaten, and the quartermaster twice
--- as much when the wagon is in.
+-- as much when the wagon is in. The goblins of an ambush leave more coins than the road's do (ambush.lua).
 --
 -- It has no clock yet: #debug spawn event supply_wagon starts one.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
+local ambush = sm.require('packs.old_trade_road.ambush')
 local kinds = sm.require('packs.old_trade_road.wagon.wagon_monsters')
 local supplies = sm.require('packs.old_trade_road.supplies')
 local raid = sm.require('packs.old_trade_road.raid.raid')
@@ -92,7 +93,7 @@ local function step(ev, band)
             local list = {}
             for i = 1, math.random(M.LEAST, M.MOST) do list[i] = kinds.AMBUSHER end
             ev:say(place.at, place.line, 'yellow')
-            ev:band('ambush', list, nil, place.at)
+            ambush.band(ev, 'ambush', list, nil, place.at)
             return
         end
     end
@@ -126,7 +127,7 @@ local function finish(ev, how)
             .. 'while, and rubs out a line on her slate.')
     end
     -- the goblins that did it stay for whoever comes
-    for _, band in ipairs(ev:bands('ambush')) do band:release() end
+    for _, band in ipairs(ev:bands('ambush')) do ambush.release(band) end
 end
 
 local ENEMIES = { kinds.AMBUSHER, table.unpack(raid.RAIDER_KINDS) }
