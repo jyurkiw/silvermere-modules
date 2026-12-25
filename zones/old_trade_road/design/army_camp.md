@@ -50,7 +50,7 @@ a name, a text and a sentry of its own, as the road's first plan has them.
 | **Infirmary** | a healer | healing for coin, and cure poison |
 | **Field Chapel** | the chaplain | |
 | **Stockade** | an orc prisoner | talks, a little: the first hint of the goatpath |
-| **Command Pavilion** | the commander | quests, and a map to READ |
+| **Command Pavilion** | the commander | quests, and a map to READ; Old Forde's quest ends with her ([forde_quest.md](forde_quest.md)) |
 
 **The prisoner's hint:** *"Gate. Hah. Goats don't use gate."*
 

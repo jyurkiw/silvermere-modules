@@ -96,6 +96,8 @@ mod old_trade_road_caravan_shop;
 mod old_trade_road_farm;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]
 mod old_trade_road_farmstead;
+#[path = "../zones/old_trade_road/tests/forde.rs"]
+mod old_trade_road_forde;
 #[path = "../zones/old_trade_road/tests/fourways.rs"]
 mod old_trade_road_fourways;
 #[path = "../zones/old_trade_road/tests/fourways_roads.rs"]

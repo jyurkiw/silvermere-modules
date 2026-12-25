@@ -30,5 +30,8 @@ return monsters.build_monster {
     answers = {
         { 'BRIDGE', 'The engineer sighs. "Three weeks to shore it up, if the timber comes. Six if it doesn\'t."' },
         { 'REPAIRS', 'The engineer taps his ledger. "Pilings first, then the deck. Nobody crosses with a cart till then."' },
+        -- Old Forde's quest: bridge_fight.lua and forde_quest.lua
+        { 'DANGER', 'The engineer glances up the road to the north.', clause = 'old_trade_road_engineer_danger' },
+        { 'COMMAND', 'The engineer wipes his hands on his apron.', clause = 'old_trade_road_engineer_command' },
     },
 }
