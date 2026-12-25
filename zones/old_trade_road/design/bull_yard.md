@@ -11,7 +11,7 @@ been tried by a real party yet.
 ## The Old Bull
 
 - He spawns where he always did (cell 6,4), 15 minutes after he's killed.
-- He's made for a party of 8 to work the pasture with him in it: his heaviest blow does 26, and good armour turns
+- He's made for a party of 8 to work the pasture with him in it: his heaviest blow does 33, and good armour turns
   many of them. He pays 450 experience.
 - Every medium tick (3 seconds) he has a 50% chance to take one step, in a random direction
   that stays in the field. The gate isn't one. He goes on with nobody near.
