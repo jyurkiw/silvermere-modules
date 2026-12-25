@@ -9,9 +9,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use anyhow::Context;
 use silvermere_engine::{SeededRng, World, WorldSnapshot};
 use silvermere_types::enums::{Ability, SpellTarget};
+use silvermere_types::ids::SpellNo;
 use silvermere_types::records::Spell;
 
-use crate::hero::{Hero, hinders, hush};
+use crate::hero::{Hero, bard, hinders, hush, lifts};
 use crate::party::{Party, Plan, outfit};
 use crate::walk::{self, Night};
 use crate::world::{Loaded, load};
@@ -123,7 +124,7 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         Ok(Case {
             party,
             level,
-            heroes: outfit(&mut world(hand, 1)?.world, party, level, &[])?,
+            heroes: outfit(&mut world(hand, 1)?.world, party, level, &[], &[])?,
             nights: vec![],
         })
     })?;
@@ -201,6 +202,12 @@ const TRY_SEED: u64 = 10_000;
 /// all that comes back is spent.
 fn ways(w: &mut World, party: &[Hero], i: usize) -> Vec<Hero> {
     let h = &party[i];
+    if party.len() > 1 && bard(&w.classes[&h.build.class]) {
+        let sets = songs(w, party, i);
+        if !sets.is_empty() {
+            return sets;
+        }
+    }
     let mut out = vec![h.clone()];
     let mut cheap = h.clone();
     cheap.buffs.retain(|s| h.upkeep(w, s) < 0.25);
@@ -242,6 +249,92 @@ fn ways(w: &mut World, party: &[Hero], i: usize) -> Vec<Hero> {
         let kept = |h: &Hero| -> Vec<_> { h.gifts.iter().map(|g| (g.0, g.1.number)).collect() };
         if !one.gifts.is_empty() && out.iter().all(|o| kept(o) != kept(&one)) {
             out.push(one);
+        }
+    }
+    out
+}
+
+/// Always sung.
+const FIRST: &str = "song of valour";
+
+/// What a bard could sing: valour, and three, four or five more, each for everybody it helps. The most
+/// help first. The songs for one at a time go to everybody they help, or to the leader alone. It sings at
+/// least three beside valour however late it is with them, and more while the mana comes back they take.
+fn songs(w: &mut World, party: &[Hero], i: usize) -> Vec<Hero> {
+    let h = party[i].bare(w);
+    // the help, the mana, the song and for whom
+    let mut could: Vec<(f64, f64, Spell, Vec<usize>)> = Vec::new();
+    for s in h.lasting.clone() {
+        let mut help = vec![];
+        for (k, other) in party.iter().enumerate() {
+            let other = other.bare(w);
+            if let Some(g) = h.helps(w, &other, &s) {
+                help.push((k, g));
+            }
+        }
+        if help.is_empty() && s.name != FIRST {
+            continue;
+        }
+        let all = matches!(s.target, SpellTarget::FullParty | SpellTarget::DivParty);
+        let casts = if all { 1 } else { help.len() };
+        could.push((
+            help.iter().map(|x| x.1).sum(),
+            h.upkeep(w, &s) * casts as f64,
+            s,
+            if all {
+                (0..party.len()).collect()
+            } else {
+                help.iter().map(|x| x.0).collect()
+            },
+        ));
+    }
+    let ends = |s: &Spell, t: &Spell| {
+        (s.abilities.iter()).any(|a| a.0 == Ability::RemoveSpell && a.1 == t.number.0)
+    };
+    let mut out: Vec<Hero> = Vec::new();
+    let mut had: Vec<Vec<(usize, SpellNo)>> = Vec::new();
+    let first = |s: &Spell| s.name == FIRST;
+    could.sort_by(|a, b| {
+        (first(&b.2).cmp(&first(&a.2)))
+            .then(b.0.total_cmp(&a.0))
+            .then(a.2.number.cmp(&b.2.number))
+    });
+    for lead in [false, true] {
+        let could: Vec<_> = (could.iter())
+            .map(|(help, cost, s, whom)| {
+                let one =
+                    lead && !matches!(s.target, SpellTarget::FullParty | SpellTarget::DivParty);
+                match one {
+                    true => (help, cost / whom.len() as f64, s, vec![0]),
+                    false => (help, *cost, s, whom.clone()),
+                }
+            })
+            .collect();
+        for more in 3..=5 {
+            let (mut sung, mut spent): (Vec<&Spell>, f64) = (vec![], 0.0);
+            let mut one = h.clone();
+            for (_, cost, s, whom) in &could {
+                let clash = sung.iter().any(|t| ends(s, t) || ends(t, s));
+                if sung.len() > more || clash || (sung.len() > 3 && spent + cost > 1.0) {
+                    continue;
+                }
+                sung.push(s);
+                spent += cost;
+                for &k in whom {
+                    if k == i {
+                        one.buffs.push((*s).clone());
+                    } else {
+                        one.gifts.push((k, (*s).clone()));
+                    }
+                }
+            }
+            let mut set: Vec<_> = one.gifts.iter().map(|g| (g.0, g.1.number)).collect();
+            set.extend(one.buffs.iter().map(|s| (i, s.number)));
+            set.sort_unstable();
+            if !had.contains(&set) {
+                had.push(set);
+                out.push(one);
+            }
         }
     }
     out
@@ -318,7 +411,7 @@ fn tune(
             }
             let mut tough: Vec<bool> = c.heroes.iter().map(|h| h.build.tough).collect();
             tough[i] = true;
-            let party = outfit(&mut world(hand, 1)?.world, c.party, c.level, &tough)?;
+            let party = outfit(&mut world(hand, 1)?.world, c.party, c.level, &tough, &[])?;
             let same = party.iter().zip(&c.heroes).all(|(a, b)| a.gear == b.gear);
             Ok((!same).then_some(party))
         })?;
@@ -366,7 +459,12 @@ fn tune(
             Ok(ways(&mut world(hand, 1)?.world, &c.heroes, i))
         })?;
         let mut trials: Vec<(usize, Vec<Hero>)> = Vec::new();
-        for (at, ways) in ways.iter().enumerate().filter(|x| x.1.len() > 1) {
+        for (at, ways) in ways.iter().enumerate() {
+            // with nothing to choose between, that's the way it goes
+            if let [one] = &ways[..] {
+                cases[at].heroes[i] = one.clone();
+                continue;
+            }
             for h in ways {
                 let mut party = cases[at].heroes.clone();
                 party[i] = h.clone();
@@ -388,7 +486,98 @@ fn tune(
             );
         })?;
     }
+    // last, dressed for the songs that make a load lighter: by those it sings already, or with might on
+    // the leader in place of the last of its songs
+    let other: Vec<Vec<Vec<Hero>>> = on_all(o.threads, cases, |hand, c| {
+        let sings = |h: &Hero| {
+            let l = &h.lasting;
+            l.iter().any(|s| s.name == FIRST) && c.heroes.len() > 1
+        };
+        let Some(i) = c.heroes.iter().position(sings) else {
+            return Ok(vec![]);
+        };
+        let mut out = vec![];
+        for might in [false, true] {
+            let mut party = c.heroes.clone();
+            if might && !strong(&mut party, i) {
+                continue;
+            }
+            let lift: Vec<i32> = (0..party.len())
+                .map(|k| {
+                    let on: Vec<&Spell> = if k == i {
+                        party[i].buffs.iter().collect()
+                    } else {
+                        let to = party[i].gifts.iter().filter(|g| g.0 == k);
+                        to.map(|g| &g.1).collect()
+                    };
+                    let bare = &party[k].character;
+                    on.iter()
+                        .map(|s| lifts(s, party[i].build.level, bare))
+                        .sum()
+                })
+                .collect();
+            let tough: Vec<bool> = party.iter().map(|h| h.build.tough).collect();
+            let new = outfit(&mut world(hand, 1)?.world, c.party, c.level, &tough, &lift)?;
+            for (h, n) in party.iter_mut().zip(new) {
+                let (buffs, gifts) = (h.buffs.clone(), h.gifts.clone());
+                let play = h.build.play.clone();
+                *h = n;
+                (h.buffs, h.gifts, h.build.play) = (buffs, gifts, play);
+            }
+            if might || party.iter().zip(&c.heroes).any(|(a, b)| a.gear != b.gear) {
+                out.push(party);
+            }
+        }
+        Ok(out)
+    })?;
+    let mut trials: Vec<(usize, Vec<Hero>)> = Vec::new();
+    for (at, parties) in other.into_iter().enumerate() {
+        if !parties.is_empty() {
+            trials.push((at, cases[at].heroes.clone()));
+        }
+        trials.extend(parties.into_iter().map(|p| (at, p)));
+    }
+    settle(cases, trials, o, path, secs, world, |c, party, paid| {
+        let lift: Vec<_> = party.iter().map(|h| h.build.lift.to_string()).collect();
+        let _ = writeln!(
+            said,
+            "L{} {}: {paid:.0} xp a night dressed for {}% more; the leader in {}",
+            c.level,
+            c.party.name,
+            lift.join("/"),
+            party[0].gear.join(", ")
+        );
+    })?;
     Ok(said)
+}
+
+/// Puts the song of might on the leader, in place of the last song but valour. `false` if it's there, or
+/// can't be.
+fn strong(party: &mut [Hero], i: usize) -> bool {
+    let h = &mut party[i];
+    let Some(might) = h
+        .lasting
+        .iter()
+        .find(|s| s.name == "song of might")
+        .cloned()
+    else {
+        return false;
+    };
+    if i == 0 || h.gifts.iter().any(|g| g.0 == 0 && g.1 == might) {
+        return false;
+    }
+    let ends = |s: &Spell| {
+        let one = |s: &Spell, t: &Spell| {
+            (s.abilities.iter()).any(|a| a.0 == Ability::RemoveSpell && a.1 == t.number.0)
+        };
+        one(s, &might) || one(&might, s)
+    };
+    let last = h.gifts.last().map(|g| g.1.number);
+    let goes = |s: &Spell| s.name != FIRST && (Some(s.number) == last || ends(s));
+    h.buffs.retain(|s| !goes(s));
+    h.gifts.retain(|g| !goes(&g.1));
+    h.gifts.push((0, might));
+    true
 }
 
 fn mean(v: &[f64]) -> f64 {

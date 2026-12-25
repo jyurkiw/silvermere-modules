@@ -67,5 +67,7 @@ per_1000_exp = 2.0
 # Lasting spells a caster wants as early as those that hurt and heal: one good blessing for the party,
 # and one to hinder the enemy, which it casts at a crowd.
 [spells]
-bless = ["chant", "song of valour"]
-hinder = ["flash", "stinking cloud"]
+# A bard's is more than one: valour, and a few others beside it for the whole party.
+bless = ["chant", "song of valour", "song of might", "song of agility", "song of life",
+         "song of heroism", "song of force", "song of swiftness", "song of battle"]
+hinder = ["flash", "stinking cloud", "song of misfortune", "song of futility", "song of hopelessness"]

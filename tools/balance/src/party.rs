@@ -478,13 +478,20 @@ fn cannot(w: &mut World, b: &Build) -> anyhow::Result<()> {
 }
 
 /// The party at a level, dressed: their money is in one pot. `tough`: who of them goes for the most
-/// armour ([`Build::tough`]).
-pub fn outfit(w: &mut World, p: &Party, level: u16, tough: &[bool]) -> anyhow::Result<Vec<Hero>> {
+/// armour ([`Build::tough`]). `lift`: what a song adds to what each can carry ([`Build::lift`]).
+pub fn outfit(
+    w: &mut World,
+    p: &Party,
+    level: u16,
+    tough: &[bool],
+    lift: &[i32],
+) -> anyhow::Result<Vec<Hero>> {
     let mut bs = Vec::new();
     for m in &p.members {
         let what = || format!("{} in {}", m.class.as_deref().unwrap_or("?"), p.name);
         let mut b = build(w, m, level, p.members.len() > 1).with_context(what)?;
         b.tough = tough.get(bs.len()).is_some_and(|&t| t);
+        b.lift = lift.get(bs.len()).copied().unwrap_or(0);
         cannot(w, &b).with_context(what)?;
         bs.push(b);
     }

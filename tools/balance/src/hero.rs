@@ -149,6 +149,8 @@ pub struct Build {
     pub awaited: bool,
     /// wears the armour that stops most, and not what makes the best fighter of it alone
     pub tough: bool,
+    /// how much more it can carry, in percent, by a song a friend keeps on it: it dresses for that
+    pub lift: i32,
     pub rules: Rules,
 }
 
@@ -177,6 +179,11 @@ pub fn race_of<'a>(races: impl IntoIterator<Item = &'a Race>, c: &Class) -> Race
 /// Whether a party counts on it for healing.
 pub fn healer(c: &Class) -> bool {
     c.magelvl >= 2 && matches!(c.magery, Magery::Priest | Magery::Druid)
+}
+
+/// Whether its magic is songs: for the party, and not for the enemy.
+pub fn bard(c: &Class) -> bool {
+    c.magery == Magery::Bard
 }
 
 fn cast_stat(c: &Class) -> Option<usize> {
@@ -220,6 +227,7 @@ pub fn build(c: &Class, race: RaceNo, level: u16) -> Build {
         slow: false,
         awaited: true,
         tough: false,
+        lift: 0,
         rules: defaults().rules.clone(),
     }
 }
@@ -415,12 +423,15 @@ pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
             ..b.clone()
         };
         let (h, keep) = Hero::unblessed(world, &then, &[]);
-        let used: Vec<SpellNo> = (h.bolts.iter().take(2))
-            .chain(h.areas.iter().take(1))
+        // a bard sings for its party, and never buys a song that only hurts
+        let sings = bard(&world.classes[&b.class]);
+        let hurts = usize::from(!sings);
+        let used: Vec<SpellNo> = (h.bolts.iter().take(2 * hurts))
+            .chain(h.areas.iter().take(hurts))
             .chain(h.heals.iter().take(2))
             .chain(h.cures.iter().take(1))
             .chain(&keep)
-            .chain(h.hinders.iter().filter(|s| early(s)).take(1))
+            .chain((h.hinders.iter().filter(|s| early(s))).take(if sings { 3 } else { 1 }))
             .map(|s| s.number)
             .filter(|n| !bought.contains_key(n))
             .collect();
@@ -603,8 +614,29 @@ fn made(world: &mut World, b: &Build, items: &[ItemNo]) -> Option<(Character, Ve
         .all(|l| l.ends_with(": worn") || l.ends_with(": wielded"));
     // over two thirds of what it can carry, it would be too slow to fight
     let light = (i32::from(m.character.wgt) + b.spare) * 3
-        <= silvermere_engine::items::inventory::max_weight(world, &m.character) * 2;
+        <= silvermere_engine::items::inventory::max_weight(world, &m.character) * (100 + b.lift)
+            / 100
+            * 2;
     (on && light).then_some((m.character, m.items))
+}
+
+/// How much more, in percent, somebody can carry with this spell on: the game's 48 for each point of
+/// strength, and 36 more above 100.
+pub fn lifts(s: &Spell, by: u16, c: &Character) -> i32 {
+    let does = |a: Ability| {
+        let v = s.abilities.iter().find(|x| x.0 == a)?.1;
+        Some(if v == 0 {
+            strength(s, by) as i32
+        } else {
+            i32::from(v)
+        })
+    };
+    let holds = |s: i32| s * 48 + (s - 100).max(0) * 36;
+    let now = i32::from(c.str);
+    let more = does(Ability::Strength).map_or(0, |v| {
+        (holds(now + v) - holds(now)) * 100 / holds(now).max(1)
+    });
+    more + does(Ability::Encumbrance).unwrap_or(0)
 }
 
 /// What a spell does at `level`, on average.
@@ -910,7 +942,7 @@ impl Hero {
             .iter()
             .filter(|s| {
                 sure(s)
-                    && s.duration > 0
+                    && (s.duration > 0 || s.durinc > 0)
                     && matches!(s.target, T::MonsterOrSingle | T::FullAttack | T::Any)
                     && !has(s, Ability::Enslave)
             })
@@ -1222,6 +1254,16 @@ impl Hero {
         // spell rounds are 3 seconds, and mana comes back every 30
         let per_minute = f64::from(s.mana) * 20.0 / f64::from(rounds.max(1));
         per_minute / f64::from((self.back(w) * 2).max(1))
+    }
+
+    /// The same, with no lasting spell on it.
+    pub fn bare(&self, world: &World) -> Self {
+        let mut one = self.clone();
+        one.character.spells = [SpellNo(0); 10];
+        recalculate(world, &mut one.character, CalcMode::Refill);
+        one.buffs.clear();
+        one.gifts.clear();
+        one
     }
 
     /// How much better a spell of this one makes `other`, or `None` if it does nothing for it.
