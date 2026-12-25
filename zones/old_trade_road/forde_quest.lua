@@ -157,12 +157,28 @@ end
 
 local OFFER = '"I want to make you an honorary knight of the realm," she says, "if you ACCEPT THE HONOR."'
 
+-- She gives a cloak: at the knighting, and to any knight without one after that. It's worth
+-- nothing, so the nightly cleanup takes the ones left lying about.
+local function give_cloak(p)
+    if p:give(M.CLOAK) == 'floor' then
+        p:tell('She holds out a knightly cloak. You can\'t carry it, and it falls at your feet.', 'yellow')
+    else
+        p:tell('She gives you a knightly cloak.', 'yellow')
+    end
+end
+
 sm.clause('old_trade_road_captain_service', function(p)
     local data = M.stage(p) == 'done' and quests.data(p, M.KEY)
     if not data or p.room ~= PAVILION then
         p:tell('"Of service? Everybody in this camp is of service. Show me what you\'re worth first."')
     elseif data.knighted then
-        p:tell('"You are one already. There\'s only the one cloak."')
+        if M.has(p, M.CLOAK) then
+            p:tell('"You\'re a knight of the realm already," she says. "And you have the cloak to show for it."')
+        else
+            p:tell('"You\'re a knight of the realm already," she says. "Where\'s your cloak? Try to keep hold of '
+                .. 'this one."')
+            give_cloak(p)
+        end
     else
         note(p, 'offered')
         p:tell(OFFER)
@@ -219,11 +235,7 @@ sm.command {
         p:tell('The commander draws her sword and touches it to each of your shoulders. "Rise, knight of '
             .. 'the realm."')
         p:say_room(p.name .. ' is made a knight of the realm.')
-        if p:give(M.CLOAK) == 'floor' then
-            p:tell('She holds out a knightly cloak. You can\'t carry it, and it falls at your feet.', 'yellow')
-        else
-            p:tell('She gives you a knightly cloak.', 'yellow')
-        end
+        give_cloak(p)
     end,
 }
 

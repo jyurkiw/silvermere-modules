@@ -64,6 +64,8 @@ It's a joke reward. Nothing a player reads beforehand says why.
   over..."
 - HAND FORDE CAPE (or CLOAK, or KNIGHTLY CLOAK), carried or worn: he takes it, gives a plain
   greatcloak and 1000 experience. "There. Brown. Nothing ever charged at brown."
+- A knight without a cloak, worn or carried, gets another with ASK CAPTAIN SERVICE, as often as it's lost.
+- It's worth nothing, so the game's nightly cleanup deletes one left on the ground. The emblem is the same.
 - Without it: "What cape? Go and find it, then HAND it over."
 - A second cloak afterwards still draws the bulls and starts nothing.
 
