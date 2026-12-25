@@ -16,7 +16,7 @@ use silvermere_types::flags::{PlayerStatus, PlayerStatus2};
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 use silvermere_types::records::Spell;
 
-use crate::hero::{Hero, Round, ask, hush, say, tick};
+use crate::hero::{Hero, Round, ask, hush, say, take_kills, tick};
 use crate::party::defaults;
 
 /// How far somebody runs.
@@ -101,6 +101,9 @@ pub struct Member {
     pub hunted: u32,
     /// backstabs made from hiding
     pub stabs: u32,
+    /// killing blows, and those that were the backstab itself
+    pub finished: u32,
+    pub finished_by_stab: u32,
     /// area spells begun
     pub areas: u32,
     /// how often it dropped, and how often it got up again
@@ -504,6 +507,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
     // on the way to the bank and back, and how much longer
     let (mut away, mut from) = (0u32, l.rooms[0]);
     let bank = to_bank(w, l);
+    take_kills();
     for t in 0..secs {
         if away > 0 {
             away -= 1;
@@ -953,7 +957,10 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
         tick(w);
     }
     n.laps = step as f64 / len as f64;
+    let kills = take_kills();
     for i in 0..all.len() {
+        (n.members[i].finished, n.members[i].finished_by_stab) =
+            kills.get(&all[i].id).copied().unwrap_or_default();
         if n.members[i].lost.is_none() {
             if all[i].down {
                 n.members[i].lost = Some((secs, room_of(w, all[i].id), "down"));

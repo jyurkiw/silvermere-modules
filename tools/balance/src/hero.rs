@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, HashMap};
 
 use silvermere_engine::combat::player_fighter_side;
 use silvermere_engine::commands::input::execute_input;
+use silvermere_engine::output::Item as Told;
 use silvermere_engine::player::make::{CharacterSpec, make_character};
 use silvermere_engine::player::secondary::{CalcMode, recalculate};
 use silvermere_engine::player_session::AccountRef;
@@ -19,6 +20,7 @@ use silvermere_rules::progression::{cp_cost, cp_gain_for_level};
 use silvermere_rules::regen::{class_stat, mana_regen};
 use silvermere_rules::spells::{LegalBand, can_use_spell};
 use silvermere_testkit::fixtures::base::enter;
+use silvermere_text::Msg;
 use silvermere_types::enums::{
     Ability, ArmourType, ItemType, Magery, MessageLevel, SpellTarget, WeaponType, WornLocation,
 };
@@ -1391,6 +1393,33 @@ pub fn tick(w: &mut World) {
 /// `--watch`: what the first of the party is told is printed.
 pub static WATCH: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+thread_local! {
+    /// Killing blows since [`take_kills`], and how many of them were the backstab itself.
+    static KILLS: RefCell<HashMap<SessionId, (u32, u32)>> = RefCell::default();
+}
+
+/// Only the one who lands the killing blow is told of the coins.
+fn count_kills(id: SessionId, told: &[Told]) {
+    let mut stab = false;
+    for t in told {
+        let Told::Msg { msg, .. } = t else { continue };
+        match &**msg {
+            Msg::CombatYouHit { verb, .. } => stab = verb.starts_with("surprise"),
+            Msg::CoinsDropStart => KILLS.with_borrow_mut(|k| {
+                let k = k.entry(id).or_default();
+                *k = (k.0 + 1, k.1 + u32::from(stab));
+                stab = false;
+            }),
+            _ => {}
+        }
+    }
+}
+
+/// Everybody's killing blows on this thread since the last time, and those by backstab.
+pub fn take_kills() -> HashMap<SessionId, (u32, u32)> {
+    KILLS.take()
+}
+
 pub fn hush(world: &mut World) {
     let watch = WATCH.load(std::sync::atomic::Ordering::Relaxed);
     for (n, id) in world.session_ids().into_iter().enumerate() {
@@ -1400,6 +1429,7 @@ pub fn hush(world: &mut World) {
             }
         }
         if let Some(s) = world.session_mut(id) {
+            count_kills(id, s.output.items());
             s.output.clear();
         }
     }
