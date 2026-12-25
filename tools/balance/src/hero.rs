@@ -574,6 +574,8 @@ pub struct Hero {
     pub buffs: Vec<Spell>,
     /// what it keeps up on others: whose place in the party, and the spell
     pub gifts: Vec<(usize, Spell)>,
+    /// of what it keeps up, what the leader is dressed for: that never runs out
+    pub vital: Vec<Spell>,
     /// lasting spells it could cast on others
     pub lasting: Vec<Spell>,
     /// at one enemy, and at all of them, most damage first
@@ -618,6 +620,26 @@ fn made(world: &mut World, b: &Build, items: &[ItemNo]) -> Option<(Character, Ve
             / 100
             * 2;
     (on && light).then_some((m.character, m.items))
+}
+
+/// Whether it can be cast again on somebody who still has it. One that only raises stats can't be: the
+/// game takes the mana, and it fails.
+pub fn renews(s: &Spell) -> bool {
+    use Ability as A;
+    (s.abilities.iter()).any(|a| {
+        !matches!(
+            a.0,
+            A::None
+                | A::Strength
+                | A::Intellect
+                | A::Wisdom
+                | A::Agility
+                | A::Health
+                | A::Charm
+                | A::DescMsg
+                | A::RemoveSpell
+        )
+    })
 }
 
 /// How much more, in percent, somebody can carry with this spell on: the game's 48 for each point of
@@ -968,6 +990,7 @@ impl Hero {
             gear,
             buffs: vec![],
             gifts: vec![],
+            vital: vec![],
             lasting: keep
                 .iter()
                 .filter(|s| s.target != T::OnSelf)
@@ -1143,7 +1166,7 @@ impl Hero {
                 && (friends.len() < 2 || foes.len() >= r.crowd.max(1) as usize)
                 && round.opened < 3
                 && let Some(s) = self.hinders.iter().find(|s| s.number == n)
-                && s.mana <= me.mana
+                && s.mana.saturating_add(self.floor()) <= me.mana
                 && !round.hindered(world, room, s.number)
             {
                 round.opened += 1;
@@ -1254,6 +1277,12 @@ impl Hero {
         // spell rounds are 3 seconds, and mana comes back every 30
         let per_minute = f64::from(s.mana) * 20.0 / f64::from(rounds.max(1));
         per_minute / f64::from((self.back(w) * 2).max(1))
+    }
+
+    /// The mana it keeps back, whatever else goes without: every song the leader is dressed for, twice,
+    /// for one may fail.
+    pub fn floor(&self) -> i16 {
+        self.vital.iter().map(|s| s.mana).sum::<i16>() * 2
     }
 
     /// The same, with no lasting spell on it.

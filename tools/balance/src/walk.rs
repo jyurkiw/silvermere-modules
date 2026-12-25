@@ -16,7 +16,7 @@ use silvermere_types::flags::{PlayerStatus, PlayerStatus2};
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 use silvermere_types::records::Spell;
 
-use crate::hero::{Hero, Round, ask, hush, say, take_kills, tick};
+use crate::hero::{Hero, Round, ask, hush, renews, say, take_kills, tick};
 use crate::party::defaults;
 
 /// How far somebody runs.
@@ -81,6 +81,8 @@ pub struct Night {
     pub runs: u32,
     /// trips to the bank, and the seconds they took
     pub trips: u32,
+    /// seconds without a song the leader is dressed for
+    pub bare: u32,
     pub banking: u32,
     pub members: Vec<Member>,
 }
@@ -441,6 +443,9 @@ pub fn check(w: &World, l: &Loop) -> anyhow::Result<Vec<String>> {
     Ok(odd)
 }
 
+/// A song that can be is sung again when it has this many rounds left, of three seconds.
+const EARLY: i16 = 10;
+
 /// `secs` of a loop. The first of the party leads. `log` prints what happens.
 pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> Night {
     let mut n = Night::default();
@@ -700,6 +705,39 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
             }
         }
 
+        // what the leader is dressed for never runs out: renewed before its time, or, if it can't be, the
+        // moment it ends, in a fight too
+        let mut bare = false;
+        for &i in &up {
+            let hero = all[i].hero;
+            let p = w.session(all[i].id).unwrap().player().unwrap();
+            if hero.vital.is_empty() || room_of(w, all[i].id) != room_of(w, lead) {
+                continue;
+            }
+            let on = w.session(lead).unwrap().player().unwrap();
+            let due =
+                hero.vital
+                    .iter()
+                    .find(|s| match on.spells.iter().position(|n| *n == s.number) {
+                        Some(k) => renews(s) && on.spellrnds[k] <= EARLY,
+                        None => true,
+                    });
+            if let Some(s) = due {
+                bare |= !on.spells.contains(&s.number);
+                if s.mana > p.mana {
+                    continue;
+                }
+                if t % 3 == 0 && p.delay == 0 {
+                    let line = match s.target {
+                        SpellTarget::FullParty | SpellTarget::DivParty => s.shortnm.clone(),
+                        _ => format!("{} {}", s.shortnm, NAMES[0]),
+                    };
+                    say(w, all[i].id, &line);
+                }
+            }
+        }
+
+        n.bare += u32::from(bare);
         if going.is_some() {
             n.walking += 1;
             // the slower the leader walks, the more tries those behind have
@@ -830,7 +868,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 asked += 1;
             } else {
                 n.walking += 1;
-                let mut busy = false;
+                // it doesn't take a step while a song it's dressed for is off
+                let mut busy = bare;
                 let others: Vec<Option<(SessionId, &str)>> = (0..all.len())
                     .map(|i| up.contains(&i).then_some((all[i].id, all[i].name)))
                     .collect();
@@ -843,11 +882,9 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                         continue;
                     }
                     let (_, mana) = fit(w, a.id);
-                    let off = a
-                        .hero
-                        .buffs
-                        .iter()
-                        .find(|s| !p.spells.contains(&s.number) && s.mana <= p.mana);
+                    let off = a.hero.buffs.iter().find(|s| {
+                        !p.spells.contains(&s.number) && s.mana + a.hero.floor() <= p.mana
+                    });
                     if t % 5 == 0
                         && let Some(line) = a.hero.cures(w, a.id, &friends)
                     {
@@ -861,7 +898,8 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                         say(w, a.id, &s.shortnm);
                     } else if mana >= rules(i).bless_above
                         && t % 5 == 0
-                        && let Some((to, s)) = lacking(w, &party[i], p.mana, &others)
+                        && let Some((to, s)) =
+                            lacking(w, &party[i], p.mana - party[i].floor(), &others)
                     {
                         busy = true;
                         let line = match s.target {

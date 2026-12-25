@@ -502,20 +502,17 @@ fn tune(
             if might && !strong(&mut party, i) {
                 continue;
             }
-            let lift: Vec<i32> = (0..party.len())
-                .map(|k| {
-                    let on: Vec<&Spell> = if k == i {
-                        party[i].buffs.iter().collect()
-                    } else {
-                        let to = party[i].gifts.iter().filter(|g| g.0 == k);
-                        to.map(|g| &g.1).collect()
-                    };
-                    let bare = &party[k].character;
-                    on.iter()
-                        .map(|s| lifts(s, party[i].build.level, bare))
-                        .sum()
-                })
+            // the leader alone: how fast it walks is how fast they all do
+            let level = party[i].build.level;
+            let on = &party[0].character;
+            let vital: Vec<Spell> = (party[i].gifts.iter())
+                .filter(|g| i > 0 && g.0 == 0 && lifts(&g.1, level, on) > 0)
+                .map(|g| g.1.clone())
                 .collect();
+            if vital.is_empty() {
+                continue;
+            }
+            let lift = vec![vital.iter().map(|s| lifts(s, level, on)).sum()];
             let tough: Vec<bool> = party.iter().map(|h| h.build.tough).collect();
             let new = outfit(&mut world(hand, 1)?.world, c.party, c.level, &tough, &lift)?;
             for (h, n) in party.iter_mut().zip(new) {
@@ -524,6 +521,7 @@ fn tune(
                 *h = n;
                 (h.buffs, h.gifts, h.build.play) = (buffs, gifts, play);
             }
+            party[i].vital = vital;
             if might || party.iter().zip(&c.heroes).any(|(a, b)| a.gear != b.gear) {
                 out.push(party);
             }
@@ -627,6 +625,14 @@ fn tell(c: &Case, base: &Case) -> String {
         of(|n| f64::from(n.trips)),
         of(|n| f64::from(n.banking) / 60.0)
     );
+    if c.heroes.iter().any(|h| !h.vital.is_empty()) {
+        let _ = writeln!(
+            out,
+            "       the leader is dressed for {}% more, and was without the song {:.0} seconds a night",
+            c.heroes[0].build.lift,
+            of(|n| f64::from(n.bare))
+        );
+    }
     for i in 0..c.heroes.len() {
         let ms: Vec<_> = c.nights.iter().map(|n| &n.members[i]).collect();
         let all =
