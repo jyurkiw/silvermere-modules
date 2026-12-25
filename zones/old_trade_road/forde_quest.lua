@@ -162,7 +162,7 @@ sm.clause('old_trade_road_captain_service', function(p)
     if not data or p.room ~= PAVILION then
         p:tell('"Of service? Everybody in this camp is of service. Show me what you\'re worth first."')
     elseif data.knighted then
-        p:tell('"You have been, Sir. There\'s only the one cloak."')
+        p:tell('"You are one already. There\'s only the one cloak."')
     else
         note(p, 'offered')
         p:tell(OFFER)
