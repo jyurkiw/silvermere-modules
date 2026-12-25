@@ -304,15 +304,41 @@ fn want(world: &World, i: &Item) -> Want {
 }
 
 /// Sets the dearest thing each may buy, as high as their money goes: a character's own, or a party's
-/// one pot. What they want most is paid for first, for everybody, and the next with what's left.
-/// Of each, there's one limit for them all: those whose best is cheap stop spending by themselves,
-/// and what they leave goes to whoever wears plate or reads scrolls.
+/// one pot. They shop level by level on the way up, and keep what they have: armour bought at 6 isn't
+/// handed back at 8 to pay for a scroll. Whatever money is new goes on what they want most first, for
+/// everybody, and then on the next.
 pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
-    let many = party.len() > 1;
-    let pot: i64 = party
-        .iter()
-        .map(|b| money.unwrap_or_else(|| budget(world, b, many)))
-        .sum();
+    let top = party.iter().map(|b| b.level).max().unwrap_or(1);
+    let mut caps = [0; WANTS.len()];
+    for level in 1..=top {
+        let mut then: Vec<Build> = party.to_vec();
+        for b in &mut then {
+            // one who is behind the others was behind them then
+            b.level = (b.level + level).saturating_sub(top).max(1);
+        }
+        // a purse of its own is what they have in the end, and no more than that on the way
+        let pot: i64 = (then.iter())
+            .map(|b| {
+                let by_now = budget(world, b, then.len() > 1);
+                money.map_or(by_now, |m| if level == top { m } else { m.min(by_now) })
+            })
+            .sum();
+        caps = spend(world, &then, pot, caps);
+    }
+    for b in party {
+        b.caps = caps;
+    }
+}
+
+/// How dear a party buys with all it has had, when it bought as dear as `caps` before. Of each want
+/// there's one limit for them all: those whose best is cheap stop spending by themselves, and what they
+/// leave goes to whoever wears plate or reads scrolls.
+fn spend(
+    world: &mut World,
+    party: &[Build],
+    pot: i64,
+    mut caps: [i64; WANTS.len()],
+) -> [i64; WANTS.len()] {
     let mut prices: Vec<i64> = prices(world, 50)
         .into_values()
         .filter(|&p| p <= pot)
@@ -320,14 +346,16 @@ pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
         .collect();
     prices.sort_unstable();
     prices.dedup();
-    let mut caps = [0; WANTS.len()];
     for k in 0..WANTS.len() {
-        let (mut lo, mut hi) = (0, prices.len());
+        let had = caps[k];
+        let dearer: Vec<i64> = prices.iter().copied().filter(|&p| p > had).collect();
+        // the dearest of them they can pay for, or what they had
+        let (mut lo, mut hi) = (0, dearer.len() + 1);
         while hi - lo > 1 {
             let mid = (lo + hi) / 2;
-            caps[k] = prices[mid];
+            caps[k] = dearer[mid - 1];
             let mut all = 0;
-            for b in party.iter() {
+            for b in party {
                 all += spent(world, &Build { caps, ..b.clone() });
             }
             if all <= pot {
@@ -336,11 +364,9 @@ pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
                 hi = mid;
             }
         }
-        caps[k] = prices[lo];
+        caps[k] = if lo == 0 { had } else { dearer[lo - 1] };
     }
-    for b in party {
-        b.caps = caps;
-    }
+    caps
 }
 
 /// What a character's gear and spells cost it.
