@@ -537,7 +537,7 @@ fn the_emblem_goes_to_the_commander_who_makes_a_knight() {
     assert_eq!(carried(&mut w, id, cloak), 1);
     assert!(say(&mut w, id, "accept the honor").contains("Once is all there is"));
     assert_eq!(carried(&mut w, id, cloak), 1);
-    assert!(say(&mut w, id, "ask captain service").contains("You have been"));
+    assert!(say(&mut w, id, "ask captain service").contains("You are one already"));
     assert_eq!(plr(&mut w, id).exp - exp, 1000);
     let c = w.items[&ItemNo(cloak)].clone();
     assert_eq!(c.cost, 0);
