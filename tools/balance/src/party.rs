@@ -477,17 +477,42 @@ fn cannot(w: &mut World, b: &Build) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// The party at a level, dressed: their money is in one pot.
-pub fn outfit(w: &mut World, p: &Party, level: u16) -> anyhow::Result<Vec<Hero>> {
+/// The party at a level, dressed: their money is in one pot. `tough`: who of them goes for the most
+/// armour ([`Build::tough`]).
+pub fn outfit(w: &mut World, p: &Party, level: u16, tough: &[bool]) -> anyhow::Result<Vec<Hero>> {
     let mut bs = Vec::new();
     for m in &p.members {
         let what = || format!("{} in {}", m.class.as_deref().unwrap_or("?"), p.name);
-        let b = build(w, m, level, p.members.len() > 1).with_context(what)?;
+        let mut b = build(w, m, level, p.members.len() > 1).with_context(what)?;
+        b.tough = tough.get(bs.len()).is_some_and(|&t| t);
         cannot(w, &b).with_context(what)?;
         bs.push(b);
     }
     hero::shop(w, &mut bs, p.money);
-    Ok(bs.iter().map(|b| Hero::new(w, b)).collect())
+    let mut heroes: Vec<Hero> = bs.iter().map(|b| Hero::new(w, b)).collect();
+    // it counts on one of them for healing, the best at it. Another who can heal is there for something
+    // else: nobody stops for its mana, and it saves that as a mage does
+    let heals = |h: &Hero| {
+        let of = h.heals.iter().map(|s| hero::strength(s, h.build.level));
+        of.fold(0.0, f64::max)
+    };
+    let does = |w: &World, h: &Hero| hero::healer(&w.classes[&h.build.class]);
+    let most = (0..heroes.len())
+        .filter(|&i| does(w, &heroes[i]))
+        .max_by(|&i, &j| {
+            heals(&heroes[i])
+                .total_cmp(&heals(&heroes[j]))
+                .then(j.cmp(&i))
+        });
+    for (i, (h, m)) in heroes.iter_mut().zip(&p.members).enumerate() {
+        if p.members.len() > 1 && does(w, h) && Some(i) != most {
+            h.build.awaited = m.wait_for_mana.unwrap_or(false);
+            if m.spells.is_none() {
+                h.build.play.save = h.build.play.magic;
+            }
+        }
+    }
+    Ok(heroes)
 }
 
 #[cfg(test)]

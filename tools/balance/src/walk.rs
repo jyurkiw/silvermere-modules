@@ -906,6 +906,24 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                     }
                     continue;
                 }
+                // with no bank to walk to, whoever is that laden leaves coins lying: the small ones, and
+                // if that isn't enough, all of them
+                if bank.is_none() {
+                    for &i in &up {
+                        let id = all[i].id;
+                        for all_of_them in [false, true] {
+                            let c = w.session_mut(id).unwrap().character.as_mut().unwrap();
+                            if c.encumpct < script.bank_at {
+                                break;
+                            }
+                            (c.coins.copper, c.coins.silver) = Default::default();
+                            if all_of_them {
+                                c.coins = Default::default();
+                            }
+                            update_encumbrance(w, id);
+                        }
+                    }
+                }
                 let to = l.rooms[(step + 1) % len];
                 // it waits for the others, as a leader's client does
                 // and for whoever is held or knocked flat: they can't follow, and would be off the list

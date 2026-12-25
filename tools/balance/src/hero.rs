@@ -145,6 +145,8 @@ pub struct Build {
     pub slow: bool,
     /// the party stops for its mana
     pub awaited: bool,
+    /// wears the armour that stops most, and not what makes the best fighter of it alone
+    pub tough: bool,
     pub rules: Rules,
 }
 
@@ -215,6 +217,7 @@ pub fn build(c: &Class, race: RaceNo, level: u16) -> Build {
         found: vec![],
         slow: false,
         awaited: true,
+        tough: false,
         rules: defaults().rules.clone(),
     }
 }
@@ -745,6 +748,21 @@ impl Hero {
         let mut best = worth(world, id, &start.0, &class);
         for (place, mut list) in slots {
             list.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+            if b.tough && place > 1 && list[0].0 > 0.0 {
+                // the most armour it can carry
+                for (v, n) in list {
+                    let mut with = on.clone();
+                    with.push(n);
+                    if v > 0.0
+                        && let Some((c, _)) = made(world, b, &with)
+                    {
+                        best = worth(world, id, &c, &class);
+                        on = with;
+                        break;
+                    }
+                }
+                continue;
+            }
             let mut found: Option<(f64, ItemNo)> = None;
             let mut tried = 0;
             for (_, n) in list {

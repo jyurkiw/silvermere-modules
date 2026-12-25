@@ -123,7 +123,7 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         Ok(Case {
             party,
             level,
-            heroes: outfit(&mut world(hand, 1)?.world, party, level)?,
+            heroes: outfit(&mut world(hand, 1)?.world, party, level, &[])?,
             nights: vec![],
         })
     })?;
@@ -263,6 +263,39 @@ fn opens(h: &Hero) -> String {
     s.map_or("no hindering".into(), |s| format!("{} at a crowd", s.name))
 }
 
+/// Plays some nights with each of these parties, for the case it's named by, and leaves every case with
+/// the one that was paid the most.
+fn settle(
+    cases: &mut [Case],
+    trials: Vec<(usize, Vec<Hero>)>,
+    o: &Opts,
+    path: &walk::Loop,
+    secs: u32,
+    world: &(impl Fn(usize, u64) -> anyhow::Result<Loaded> + Sync),
+    mut say: impl FnMut(&Case, &[Hero], f64),
+) -> anyhow::Result<()> {
+    let jobs: Vec<(usize, u32)> = (0..trials.len())
+        .flat_map(|t| (0..TRIES).map(move |n| (t, n)))
+        .collect();
+    let paid = on_all(o.threads, &jobs, |hand, &(t, n)| {
+        let seed = TRY_SEED + u64::from(n);
+        let mut l = world(hand, seed)?;
+        l.world.rng = SeededRng::new(seed);
+        let n = walk::night(&mut l.world, path, &trials[t].1, secs, false);
+        Ok(n.members.iter().map(|m| m.exp).sum::<f64>())
+    })?;
+    let mut best = vec![f64::MIN; cases.len()];
+    for ((at, party), paid) in trials.into_iter().zip(paid.chunks(TRIES as usize)) {
+        let sum: f64 = paid.iter().sum();
+        say(&cases[at], &party, sum / f64::from(TRIES));
+        if sum > best[at] {
+            best[at] = sum;
+            cases[at].heroes = party;
+        }
+    }
+    Ok(())
+}
+
 /// Whoever has lasting spells tries some nights each way, and stays with what pays the party most,
 /// as a player would.
 fn tune(
@@ -276,6 +309,41 @@ fn tune(
     let secs = (plan.hours * 3600.0) as u32;
     let most = cases.iter().map(|c| c.heroes.len()).max().unwrap_or(0);
     // one place in the party after another, in all the parties at once
+    // first what it wears: the best fighter's clothes, or the most armour. Their money is in one pot,
+    // so everybody is dressed again
+    for i in 0..most {
+        let other: Vec<Option<Vec<Hero>>> = on_all(o.threads, cases, |hand, c| {
+            if i >= c.heroes.len() {
+                return Ok(None);
+            }
+            let mut tough: Vec<bool> = c.heroes.iter().map(|h| h.build.tough).collect();
+            tough[i] = true;
+            let party = outfit(&mut world(hand, 1)?.world, c.party, c.level, &tough)?;
+            let same = party.iter().zip(&c.heroes).all(|(a, b)| a.gear == b.gear);
+            Ok((!same).then_some(party))
+        })?;
+        let mut trials: Vec<(usize, Vec<Hero>)> = Vec::new();
+        for (at, party) in other.into_iter().enumerate() {
+            if let Some(party) = party {
+                trials.push((at, cases[at].heroes.clone()));
+                trials.push((at, party));
+            }
+        }
+        settle(cases, trials, o, path, secs, world, |c, party, paid| {
+            let _ = writeln!(
+                said,
+                "L{} {}: {paid:.0} xp a night with {} in {}",
+                c.level,
+                c.party.name,
+                party[i].name,
+                if party[i].build.tough {
+                    "the most armour"
+                } else {
+                    "the usual"
+                },
+            );
+        })?;
+    }
     // what it keeps up on them, and then what it hinders a crowd with
     for turn in 0..most * 2 {
         let i = turn / 2;
@@ -305,37 +373,20 @@ fn tune(
                 trials.push((at, party));
             }
         }
-        let jobs: Vec<(usize, u32)> = (0..trials.len())
-            .flat_map(|t| (0..TRIES).map(move |n| (t, n)))
-            .collect();
-        let paid = on_all(o.threads, &jobs, |hand, &(t, n)| {
-            let seed = TRY_SEED + u64::from(n);
-            let mut l = world(hand, seed)?;
-            l.world.rng = SeededRng::new(seed);
-            let n = walk::night(&mut l.world, path, &trials[t].1, secs, false);
-            Ok(n.members.iter().map(|m| m.exp).sum::<f64>())
-        })?;
-        let mut best = vec![f64::MIN; cases.len()];
-        for ((at, party), paid) in trials.into_iter().zip(paid.chunks(TRIES as usize)) {
-            let sum: f64 = paid.iter().sum();
+        settle(cases, trials, o, path, secs, world, |c, party, paid| {
             let h = &party[i];
             let own: Vec<_> = h.buffs.iter().map(|s| s.name.clone()).collect();
             let _ = writeln!(
                 said,
-                "L{} {}: {:.0} xp a night with {}'s {}; {}; {}",
-                cases[at].level,
-                cases[at].party.name,
-                sum / f64::from(TRIES),
+                "L{} {}: {paid:.0} xp a night with {}'s {}; {}; {}",
+                c.level,
+                c.party.name,
                 h.name,
                 own.join(", "),
-                gifts(h, &party),
+                gifts(h, party),
                 opens(h)
             );
-            if sum > best[at] {
-                best[at] = sum;
-                cases[at].heroes = party;
-            }
-        }
+        })?;
     }
     Ok(said)
 }
