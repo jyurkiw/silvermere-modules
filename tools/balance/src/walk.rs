@@ -807,11 +807,12 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 let mut casts = Vec::new();
                 for &i in &up {
                     let p = w.session(all[i].id).unwrap().player().unwrap();
-                    if wait
-                        && p.delay == 0
-                        && t % 5 == 0
-                        && let Some(line) = all[i].hero.raises(w, all[i].id, &friends)
-                    {
+                    if p.delay > 0 || t % 5 != 0 {
+                        continue;
+                    }
+                    let (hero, id) = (&all[i].hero, all[i].id);
+                    let raises = wait.then(|| hero.raises(w, id, &friends)).flatten();
+                    if let Some(line) = raises.or_else(|| hero.cures(w, id, &friends)) {
                         say(w, all[i].id, &line);
                         casts.push(all[i].id);
                     }
@@ -843,7 +844,12 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                         .buffs
                         .iter()
                         .find(|s| !p.spells.contains(&s.number) && s.mana <= p.mana);
-                    if mana >= rules(i).bless_above
+                    if t % 5 == 0
+                        && let Some(line) = a.hero.cures(w, a.id, &friends)
+                    {
+                        busy = true;
+                        say(w, a.id, &line);
+                    } else if mana >= rules(i).bless_above
                         && let Some(s) = off
                         && t % 5 == 0
                     {

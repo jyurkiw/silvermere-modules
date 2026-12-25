@@ -48,6 +48,7 @@ It plays as MudPlay does with its settings as they come, but for running:
 **Mana, in a party.** This is how somebody who plays such a party does it:
 
 - The party stops for a **healer's** mana, and nobody else's.
+- **Poison** is cured between fights by whoever has a spell for it. Nobody can rest while poisoned, so without one a poisonous place is far worse than it looks.
 - **A mage strikes by hand** and saves its mana for blessings and for area spells at four or more. When its mana is within a tick of full, it throws a bolt: the tick would be lost.
 - **A druid** heals and fights with spells, both, so its party stops a lot. It's better off alone.
 - **Blessings go on whoever they help,** as far as the mana that comes back pays for them.

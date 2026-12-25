@@ -387,6 +387,7 @@ pub fn scrolls(world: &mut World, b: &Build) -> Vec<(String, u16, i64)> {
         let used: Vec<SpellNo> = (h.bolts.iter().take(2))
             .chain(h.areas.iter().take(1))
             .chain(h.heals.iter().take(2))
+            .chain(h.cures.iter().take(1))
             .chain(&keep)
             .chain(h.hinders.iter().filter(|s| early(s)).take(1))
             .map(|s| s.number)
@@ -537,6 +538,8 @@ pub struct Hero {
     pub bolts: Vec<Spell>,
     pub areas: Vec<Spell>,
     pub heals: Vec<Spell>,
+    /// what ends a poison, the cheapest first
+    pub cures: Vec<Spell>,
     /// what it could open with, to hinder an enemy
     pub hinders: Vec<Spell>,
 }
@@ -850,6 +853,13 @@ impl Hero {
                 && has(s, Ability::Heal)
                 && strength(s, level) > 0.0
         });
+        let mut cures = pick(&|s| {
+            sure(s)
+                && s.duration == 0
+                && matches!(s.target, T::SelfOrSingle | T::Any)
+                && has(s, Ability::CurePoison)
+        });
+        cures.sort_by_key(|s| s.mana);
         let hinders: Vec<Spell> = book
             .iter()
             .filter(|s| {
@@ -888,6 +898,7 @@ impl Hero {
             bolts,
             areas,
             heals,
+            cures,
             hinders,
         };
         (hero, keep)
@@ -1130,6 +1141,18 @@ impl Hero {
         };
         let s = self.heals.iter().find(by_name)?;
         Some(format!("{} {}", s.shortnm, down.firstname))
+    }
+
+    /// The cure it casts on a friend who is poisoned, between fights.
+    pub fn cures(&self, world: &World, id: SessionId, friends: &[SessionId]) -> Option<String> {
+        let me = world.session(id)?.player()?;
+        let s = self.cures.iter().find(|s| s.mana <= me.mana)?;
+        let sick = friends
+            .iter()
+            .filter_map(|&f| world.session(f)?.player())
+            .filter(|p| p.poison > 0 && p.hp > 0 && (p.map, p.room) == (me.map, me.room))
+            .max_by_key(|p| p.poison)?;
+        Some(format!("{} {}", s.shortnm, sick.firstname))
     }
 
     /// The mana that comes back by itself every 30 seconds.
