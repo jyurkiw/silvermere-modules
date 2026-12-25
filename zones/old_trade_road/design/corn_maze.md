@@ -400,28 +400,31 @@ The orc war-shaman's fight without the chain lightning.
 
 ## 10. The goblins and the scarecrows
 
-Everything but the tribesman is for characters of level 11 to 13. The yardstick is the bandits
-around Leo the Quick in the bandit keep.
+They're for characters of level 10 to 12: the zone ends here. Their numbers come from nights of 3 hours played by a
+script, a Warrior, a Cleric and a Warlock in one section without the Bull ([1.0-balance-pass.md](1.0-balance-pass.md)):
+the leader should last about 20 nights of 25 at 10, and everybody 25 of 25 at 12.
 
 **The rest of the farm is meant to be much easier:** on par with the slums, or just above them,
 perhaps the southern slums. That's work of its own, and none of the maze's numbers or coins go there.
 
-| | Hit points | Armour | Attacks | Damage a round* | Experience |
-|---|---|---|---|---|---|
-| **goblin tribesman** (as on the farm) | 45 | 14 / 1 | 2 of 2-9 | 1 | 75 |
-| **goblin huntsman** (the maze's) | 65 | 25 / 1 | 2 of 3-13 | 8 | 150 |
-| **goblin rustler** (the maze's) | 90 | 32 / 2 | 2 of 5-16 | 10 | 225 |
-| **goblin warlock** | 60 | 20 / 1 | 1 of 3-12, and lightning bolt | 6 | 175 |
-| **scarecrow** | 200 | 10 / 0 | 2 of 3-10, criticals | 14 | 450 |
-| *stock bandit* | 55 | 20 / 1 | 2 of 3-12 | 8 | 125 |
-| *stock warlock bandit* | 60 | 20 / 1 | 1 of 3-12, and smite | 4 | 125 |
-| *stock bandit leader* | 100 | 40 / 2 | 1 of 4-18 | 7 | 275 |
+A kill pays the experience on a monster's sheet times its level, which is what's given here.
 
-\* On armour 35, misses counted.
+| | Hit points | Armour | Attacks | Accuracy | Experience |
+|---|---|---|---|---|---|
+| **goblin tribesman** (the maze's) | 45 | 22 / 1 | 2 of 4-13 | 75 | 84 |
+| **goblin huntsman** (the maze's) | 65 | 32 / 1 | 2 of 6-18 | 95 | 168 |
+| **goblin rustler** (the maze's) | 90 | 40 / 3 | 2 of 8-23 | 105 | 252 |
+| **goblin warlock** | 60 | 20 / 1 | 1 of 4-15, and lightning bolt | 84 | 196 |
+| **scarecrow** | 200 | 10 / 0 | 2 of 3-10, criticals | 75 | 450 |
+| *stock bandit* | 55 | 20 / 1 | 2 of 3-12 | | 125 |
+| *stock warlock bandit* | 60 | 20 / 1 | 1 of 3-12, and smite | | 125 |
+| *stock bandit leader* | 100 | 40 / 2 | 1 of 4-18 | | 275 |
 
 - **The names stay the same.** The maze's tribesman, huntsman and rustler are separate monsters from
-  the farm's, called the same. The tribesman is a plain copy but for his coins.
-- **Coins:** every goblin in the maze drops up to 3 gold in place of copper and silver. Goblins on the
+  the farm's, called the same.
+- **They hit hard and don't last long.** More hit points instead made every fight longer, so a party of 10 was hurt more
+  and earned less.
+- **Coins:** every goblin in the maze drops up to 2 gold in place of copper and silver. Goblins on the
   rest of the farm keep the coins they have.
 - **They follow** 60% of the time (the tribesman his usual 40%), and now and then stroll out of their
   camp.
@@ -440,7 +443,7 @@ perhaps the southern slums. That's work of its own, and none of the maze's numbe
 
 ### The goblin warlock
 
-- **Lightning bolt,** a 10% chance each round: 16 to 32 damage, changed by magic resistance as the
+- **Lightning bolt,** a 17% chance each round: 16 to 32 damage, changed by magic resistance as the
   stock spells are (50 changes nothing, and in the stock game anyone under 50 takes half). That's the
   mage's own bolt at about level 10. A monster's listed spell is cast at level 0, which would make
   the stock one much weaker, so the pack has its own copy under the same name.
@@ -631,7 +634,7 @@ no goblins helping against the Bull, and no scarecrows joining in there.
 ### Risks
 
 - **The numbers** rest on guessed characters. They're to be played before they're called done.
-- **Easy goblins to farm:** 3 gold a goblin is more than a bandit's 1. Worth watching.
+- **Easy goblins to farm:** 2 gold a goblin is more than a bandit's 1. Worth watching.
 - **Losing him.** Finding a secret path is a dice roll. A party that fails it walks out, round the
   lane and in at another corner. That's part of the maze, but it may feel long.
 - **Hard to see coming:** his trample does up to 85, and he wanders. That can kill a level 12 mage in
