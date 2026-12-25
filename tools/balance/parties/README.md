@@ -29,6 +29,8 @@ levels = [6, 8, 10]
 nights = 25                          # may be left out, as may all below
 hours = 8
 packs = ["war_mage"]                 # for a class or a thing of a pack
+# rooms = ["old_trade_road:larder"]  # a loop through a pack's own rooms, as `pack:room id`; the way
+                                     # between two is found, and `loop` is then only its name
 money = 900                          # gold a head
 
 [[member]]                           # one for each; the first one leads

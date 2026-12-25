@@ -170,6 +170,8 @@ struct File {
     name: Option<String>,
     #[serde(rename = "loop")]
     path: String,
+    #[serde(default)]
+    rooms: Vec<String>,
     levels: Vec<u16>,
     hours: Option<f64>,
     nights: Option<u32>,
@@ -186,6 +188,8 @@ struct File {
 pub struct Plan {
     pub name: String,
     pub path: String,
+    /// a loop of its own, room by room, by the names packs give them; `path` is what it's called
+    pub rooms: Vec<String>,
     pub levels: Vec<u16>,
     pub hours: f64,
     pub nights: u32,
@@ -303,6 +307,7 @@ fn parse(text: &str, stem: &str) -> anyhow::Result<Plan> {
     Ok(Plan {
         name: f.name.unwrap_or_else(|| stem.to_string()),
         path: f.path,
+        rooms: f.rooms,
         levels: f.levels,
         hours: f.hours.unwrap_or(d.hours),
         nights: f.nights.unwrap_or(d.nights),

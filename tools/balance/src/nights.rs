@@ -66,7 +66,11 @@ struct Case<'a> {
 }
 
 pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
-    let path = walk::read_loop(o.mudplay, &plan.path)?;
+    let stock = if plan.rooms.is_empty() {
+        Some(walk::read_loop(o.mudplay, &plan.path)?)
+    } else {
+        None
+    };
     let world = |hand: usize, seed: u64| -> anyhow::Result<Loaded> {
         let dir = format!("silvermere-balance-{}-{hand}", std::process::id());
         let dir = std::env::temp_dir().join(dir);
@@ -83,6 +87,20 @@ pub fn run(plan: &Plan, o: &Opts) -> anyhow::Result<()> {
         Ok(l)
     };
     let first = world(0, 1)?;
+    let path = match stock {
+        Some(l) => l,
+        // a loop through a pack's own rooms
+        None => walk::Loop {
+            name: plan.path.clone(),
+            rooms: (plan.rooms.iter())
+                .map(|n| {
+                    let at = first.rooms.iter().find(|r| r.0 == *n);
+                    at.map(|r| r.1)
+                        .with_context(|| format!("no pack here has a room `{n}`"))
+                })
+                .collect::<anyhow::Result<_>>()?,
+        },
+    };
     let path = walk::joined(&first.world, path);
     let odd = walk::check(&first.world, &path)?;
     drop(first);

@@ -489,6 +489,7 @@ fn walk_all(a: &Args, stock: &silvermere_engine::WorldSnapshot) -> anyhow::Resul
         plans.push(party::Plan {
             name: "line".into(),
             path: a.path.clone(),
+            rooms: vec![],
             levels: vec![10],
             hours: night.hours,
             nights: night.nights,
@@ -500,6 +501,7 @@ fn walk_all(a: &Args, stock: &silvermere_engine::WorldSnapshot) -> anyhow::Resul
         // the same parties on another loop
         if !a.path.is_empty() && a.path != p.path {
             p.path.clone_from(&a.path);
+            p.rooms.clear();
             p.name = format!(
                 "{} {}",
                 p.name,
