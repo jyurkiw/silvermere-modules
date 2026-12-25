@@ -15,7 +15,7 @@ M.bull = monsters.build_monster {
         thrums with the low growl of a beast deeply angered. The ground trembles faintly where it stamps, its horns jagged
         as broken glass.]],
     gender = 'it', alignment = 'chaotic evil',
-    level = 1, exp = 450, maxhp = 240, hpregen = 30, energy = 1000,
+    level = 1, exp = 450, maxhp = 180, hpregen = 30, energy = 1000,
     ac = 45, dr = 2, magicres = 60, bsdefense = 0,
     montype = 'Lair', followpct = 0,
     attacks = {

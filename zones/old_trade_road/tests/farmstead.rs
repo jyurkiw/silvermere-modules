@@ -457,7 +457,7 @@ fn the_bulls_are_the_farms_hardest_monsters() {
     for (name, stats, attacks) in [
         (
             "Old Bull",
-            (240, 45, 2, 60, 450),
+            (180, 45, 2, 60, 450),
             [
                 (40, 80, 4, 12, 350),
                 (80, 85, 8, 26, 800),
