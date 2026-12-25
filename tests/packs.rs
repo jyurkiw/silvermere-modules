@@ -148,6 +148,8 @@ mod red_valley_stars;
 mod red_valley_story;
 #[path = "../zones/red_valley/tests/zone.rs"]
 mod red_valley_zone;
+#[path = "../systems/renew_buffs/tests/renew.rs"]
+mod renew_buffs;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]

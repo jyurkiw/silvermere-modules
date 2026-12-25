@@ -1,0 +1,5 @@
+name = "renew_buffs"
+version = "0.1.0"
+description = "Every buff can be cast again before it runs out: the stock game renews most, but refuses the ones that raise a stat or maximum hit points and takes the mana anyway"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
