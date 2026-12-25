@@ -710,7 +710,9 @@ fn the_old_bull_wants_the_red_cloak_over_the_goblins() {
     let mut b = String::new();
     for _ in 0..40 {
         for id in [ayla, bran] {
-            plr(&mut w, id).hp = 20_000;
+            let p = plr(&mut w, id);
+            // the attackers are counted anew every round
+            (p.hp, p.attackers) = (20_000, 0);
         }
         w.active_monsters.peek_mut(bull).unwrap().energy = 1000;
         do_monster_combat(&mut w);

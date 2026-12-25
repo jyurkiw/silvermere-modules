@@ -11,7 +11,7 @@ return monsters.build_monster {
     id = 'giant_poison_toad', name = 'giant poison toad',
     desc = [[A mottled green toad the size of a wild dog. Its skin glistens with a yellow slime,
         and its wide mouth hangs open over a row of needle teeth.]],
-    gender = 'it', alignment = 'neutral',
+    gender = 'it', alignment = 'chaotic evil',  -- it starts fights, which a neutral one doesn't
     level = 2, exp = 40, maxhp = 44, hpregen = 4, energy = 1000,
     ac = 14, dr = 1, magicres = 40, bsdefense = 0,
     montype = 'Wanderer',

@@ -71,7 +71,7 @@ local function ground_floor(road)
         grid_addendum_list = {
             ['0,1'] = [[A ladder is nailed to the west wall, and its rungs are streaked white with bird droppings.]],
             ['2,1'] = [[Something has been dragged along here, and up over the boards of a stall.]],
-            ['4,0'] = [[A grindstone stands in the corner with a sickle still lying across it.]],
+            ['4,0'] = [[A grindstone stands in the corner, its wheel worn hollow by scythes and sickles.]],
             ['4,2'] = [[Feed sacks are heaped against the wall, and every one has been gnawed open at the bottom.]],
             ['5,0'] = [[A cart stands here on three wheels, half loaded with somebody's furniture.]],
             ['5,2'] = [[Pitchforks and rakes hang in a neat row on the wall, with one gap in the middle.]],

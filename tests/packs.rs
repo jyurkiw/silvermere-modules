@@ -106,6 +106,8 @@ mod old_trade_road_fourways_roads;
 mod old_trade_road_fourways_siege;
 #[path = "../zones/old_trade_road/tests/fourways_tower.rs"]
 mod old_trade_road_fourways_tower;
+#[path = "../zones/old_trade_road/tests/ghost.rs"]
+mod old_trade_road_ghost;
 #[path = "../zones/old_trade_road/tests/goatpath.rs"]
 mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/goatpath_quest.rs"]

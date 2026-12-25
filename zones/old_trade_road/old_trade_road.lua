@@ -300,6 +300,7 @@ sm.require('packs.old_trade_road.army_services').ready()
 sm.require('packs.old_trade_road.forde_quest').ready()
 sm.require('packs.old_trade_road.bridge_fight').ready()
 sm.require('packs.old_trade_road.knightly_cloak')
+sm.require('packs.old_trade_road.farm.girl')
 sm.require('packs.old_trade_road.raid.raid')
 sm.require('packs.old_trade_road.wagon.wagon')
 
