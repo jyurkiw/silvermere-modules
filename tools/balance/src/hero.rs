@@ -622,10 +622,14 @@ fn made(world: &mut World, b: &Build, items: &[ItemNo]) -> Option<(Character, Ve
     (on && light).then_some((m.character, m.items))
 }
 
-/// Whether it can be cast again on somebody who still has it. One that only raises stats can't be: the
-/// game takes the mana, and it fails.
-pub fn renews(s: &Spell) -> bool {
+/// Whether it can be cast again on somebody who still has it. In the stock game one that only raises
+/// stats can't be: it takes the mana, and fails. The renew_buffs pack changes that.
+pub fn renews(w: &World, s: &Spell) -> bool {
     use Ability as A;
+    let pack = |x: &(String, String)| x.0.contains("renew_buffs");
+    if (w.script_setup.as_ref()).is_some_and(|p| p.sources.iter().any(pack)) {
+        return true;
+    }
     (s.abilities.iter()).any(|a| {
         !matches!(
             a.0,

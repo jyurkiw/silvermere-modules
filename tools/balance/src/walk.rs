@@ -719,7 +719,7 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 hero.vital
                     .iter()
                     .find(|s| match on.spells.iter().position(|n| *n == s.number) {
-                        Some(k) => renews(s) && on.spellrnds[k] <= EARLY,
+                        Some(k) => renews(w, s) && on.spellrnds[k] <= EARLY,
                         None => true,
                     });
             if let Some(s) = due {
