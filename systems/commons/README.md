@@ -844,11 +844,11 @@ clause: the game shows the answer's text, then runs the clause with the player w
 Clause names are shared by every pack, so start yours with your pack's name.
 
 ```lua
-sm.clause('old_trade_road_forde_dogs', function(p)
-    p:tell('"Why are we still talking?"')
+sm.clause('old_trade_road_forde_that', function(p)
+    p:tell('"That what? Speak up."')
 end)
 -- in build_monster's answers:
-{ 'DOGS', 'Old Forde scratches his beard.', clause = 'old_trade_road_forde_dogs' },
+{ 'THAT', 'Old Forde eyes you.', clause = 'old_trade_road_forde_that' },
 ```
 
 ```lua

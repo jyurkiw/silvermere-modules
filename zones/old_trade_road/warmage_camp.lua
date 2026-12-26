@@ -30,7 +30,7 @@ local function add_camp(road)
           trees. A handful of patched canvas tents huddle around a smouldering cookfire, and robed
           figures move quietly between them. A large tent marked with a red cross stands to the
           south, while a smaller, ramshackle tent leans to the west.]],
-        -- Old Forde, on his crate at the camp's edge (the test quest's giver for now)
+        -- Old Forde, on his crate at the camp's edge
         spawn = camp_npc(OLD_FORDE),
     })
     rb.side_room(road, 'warmage_camp', rb.S, {

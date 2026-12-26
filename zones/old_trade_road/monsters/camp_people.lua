@@ -247,6 +247,8 @@ M.CAPTAIN = person {
         { 'ORCS', 'The captain looks up from the map.', clause = 'old_trade_road_captain_orcs' },
         { 'BANNER', '"The black horse. Whoever carries it is why they fight together. TURN IN BANNER here and I\'ll '
             .. 'see that the whole army knows your name."' },
+        -- Old Forde's quest: forde_quest.lua
+        { 'SERVICE', 'The captain straightens up from the map.', clause = 'old_trade_road_captain_service' },
         { 'RUNNER', '"From the sheriff\'s office to this tent. An hour, for a good one."' },
         { 'HORNS', '"My sergeant hears them. She turns out the guard, and nobody comes by. I don\'t like it '
             .. 'either."' },

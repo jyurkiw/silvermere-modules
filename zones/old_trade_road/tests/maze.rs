@@ -200,7 +200,7 @@ fn reached(
     seen
 }
 
-fn sysop(w: &mut World) -> SessionId {
+pub fn sysop(w: &mut World) -> SessionId {
     let id = enter(w, "Tyrone", GATE.room.0, MessageLevel::Low);
     w.session_mut(id).unwrap().flags.sysop = true;
     lines(w, id);
@@ -1215,7 +1215,7 @@ fn neighbours(a: &str, b: &str) -> bool {
 }
 
 /// A maze with the Bull in it, and Ayla standing beside him.
-fn bullring() -> (World, SessionId, ActiveMonsterId) {
+pub fn bullring() -> (World, SessionId, ActiveMonsterId) {
     let mut w = maze();
     later(&mut w);
     let (m, key) = bull(&w);
@@ -1226,7 +1226,7 @@ fn bullring() -> (World, SessionId, ActiveMonsterId) {
 }
 
 /// Rounds of him and her until he staggers off, she and he both kept alive. How many it took.
-fn fight(w: &mut World, id: SessionId, m: ActiveMonsterId) -> u32 {
+pub fn fight(w: &mut World, id: SessionId, m: ActiveMonsterId) -> u32 {
     lines(w, id);
     for n in 1..100 {
         session_hp(w, id, 20_000);
@@ -1298,7 +1298,7 @@ fn every_five_to_ten_minutes_he_moves_to_a_section_beside_his() {
 }
 
 /// Whether he's staggering off, as a sysop is told.
-fn staggering(w: &mut World, ops: SessionId) -> bool {
+pub fn staggering(w: &mut World, ops: SessionId) -> bool {
     let map = say(w, ops, "sys otr corn-maze");
     assert!(map.contains("B the Bull is at"), "{map}");
     map.contains(", staggering to ")
