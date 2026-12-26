@@ -438,7 +438,7 @@ fn the_pasture_is_twelve_rooms_by_eight_and_holds_the_old_bull() {
     let r = w.room(lair).unwrap();
     assert_eq!(
         (r.room_type, r.maxmonsters, r.regendelay),
-        (RoomType::Lair, 1, 2)
+        (RoomType::Lair, 1, 15)
     );
     // walk in on him
     let id = ayla(&mut w, farm("bull_yard_6_3"));
@@ -457,11 +457,11 @@ fn the_bulls_are_the_farms_hardest_monsters() {
     for (name, stats, attacks) in [
         (
             "Old Bull",
-            (240, 45, 2, 60, 1200),
+            (240, 45, 2, 60, 450),
             [
-                (40, 140, 4, 16, 350),
-                (80, 170, 12, 70, 800),
-                (100, 110, 4, 12, 200),
+                (40, 89, 4, 15, 350),
+                (80, 94, 9, 33, 800),
+                (100, 84, 4, 12, 200),
             ],
         ),
         (
