@@ -150,6 +150,10 @@ mod red_valley_stars;
 mod red_valley_story;
 #[path = "../zones/red_valley/tests/zone.rs"]
 mod red_valley_zone;
+#[path = "../reference/tests.rs"]
+mod reference;
+#[path = "../reference/generate.rs"]
+mod reference_generate;
 #[path = "../races/rimeborn/tests/race.rs"]
 mod rimeborn_race;
 #[path = "../systems/rng_guard/tests/guard.rs"]

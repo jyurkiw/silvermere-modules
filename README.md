@@ -28,7 +28,7 @@ A pack is a self-contained whole, so it often holds more than its folder's kind:
 
 Put a pack where someone would look for its main thing. Use underscores in pack names (`war_mage`, not `war-mage`): the folder's name is the pack's name.
 
-`skills/` holds agent skills for working here, `book/` the documentation, `tests/` the test binary every pack's tests run in, and `tools/zonemap.py` draws a zone before you write it.
+`skills/` holds agent skills for working here, `book/` the documentation, `reference/` the full function reference both the book's pages and the agents' files are written from ([how](reference/README.md)), `tests/` the test binary every pack's tests run in, and `tools/zonemap.py` draws a zone before you write it.
 
 ## The packs
 
