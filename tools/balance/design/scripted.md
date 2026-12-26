@@ -1,6 +1,6 @@
 # What each class is worth to a script
 
-**Status: a design, to be approved. Nothing here is built.**
+**Status: approved. Step 1, one party on one loop, is built** (`balance walk`).
 
 Nobody plays purely by hand any more. A client walks a loop, fights what's there, rests when it's hurt, and does it for hours. So a class is worth what it earns **an hour, on a loop, played by a script**, and that's the number its experience value should follow.
 
@@ -15,15 +15,25 @@ A character walks a real loop in the real engine for hours of game time, with no
 - **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
 - **For each class and level:** the loop that earns it most in a night, and the average of its best five, so one lucky loop doesn't decide it.
 - **Same characters as before:** every class, every even level, shop gear, the same races.
+- **Gold too,** what the loop drops, since that's what holds a low level back.
+
+## Money
+
+The first run let everybody buy any one thing up to a price for their level, which put full plate on a level 10 Warrior and gave casters their spells for nothing. Now each has **so much gold for gear and spells together**, at what the shops really ask: the item's cost, the shop's markup and the buyer's Charm, by the game's own sum.
+
+- **Alone,** a character has what it earned itself.
+- **A party has one pot,** and more a head. All its members shop under one price limit, raised until the pot is spent. Whoever is content with cheap leather stops there, and what they leave goes to the one in plate and those who need scrolls.
+
+What's known: nothing heavier than scale and chain at 6 or 7, and about 4,000 gold a head banked by a party of five at 11 to 13, its spells already bought. The rest of the scale is a guess, to be replaced by what the loops turn out to pay.
 
 ## The script
 
-It plays as MudPlay does with its settings as they come:
+It plays as MudPlay does with its settings as they come, but for running:
 
 | | |
 |---|---|
 | Rest | below 60% hit points or 30% mana, until 95% |
-| Run | below 20% hit points: two rooms back the way it came |
+| Run | never: everybody fights until they drop. `--run 20` turns MudPlay's own setting on |
 | Heal | in a fight below 70%, a bigger one below 40% |
 | Keep lasting spells up | while mana is above 70% |
 | Sneak | between rooms, if the class can |
@@ -31,7 +41,9 @@ It plays as MudPlay does with its settings as they come:
 
 **Two settings are chosen for each class** by trying them: what it attacks with, and the most monsters it will take on in one room. A script's owner would set those. Everything else is the same for everybody.
 
-**Running away is in,** though it wasn't in the first test. There, winning was the measure and running only blurred it. A script really does run, and it costs time, which is the measure here.
+**Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
+
+**Fighters carry a shield** and a one-handed weapon where they can (`--shield`), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
 
 ## When it goes wrong
 
@@ -39,9 +51,9 @@ It plays as MudPlay does with its settings as they come:
 
 - **A run is a night:** eight hours. A character who dies or hangs up is out until morning, and earns nothing for the hours that are left.
 - **Alone, that's the end of the run.** One death at two in the morning costs six hours, so a loop that pays well and kills now and then is priced by what it does to a night.
-- **In a party, a follower who falls, hangs up or runs is lost to the party.** Nobody goes back for them, nobody invites them again, and the rest carry on short of a member.
+- **In a party, a follower who falls or hangs up is lost to the party.** Nobody goes back for them, nobody invites them again, and the rest carry on short of a member.
 
-Running and resting alone, and then going on with the loop, is ordinary play that a client does manage, so that stays.
+Resting, and then going on with the loop, is ordinary play that a client does manage, so that stays.
 
 ## Stealth
 
@@ -51,6 +63,10 @@ A stealth class's value is set by the way scripts reliably play it:
 2. **Backstab first:** sneak from room to room, open each fight with a backstab, and finish it.
 
 Both are tried, and the better at each level is kept. The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
+
+**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `--slow` loads the leader to just past that line.
+
+It still didn't pay there. Three stealth classes with a slow leader earned about 15% less in a night, and lost no fewer people; one Thief in a party of five made no clear difference. Time spent walking earns nothing. So gear leaves room for rope and coins, and going slowly is only ever tried on purpose. Harder loops may answer differently.
 
 **Hit and run is a side test, and never sets a value.** That's to backstab, step out, sneak back in and do it again. Scripts have an option for it, but it's very flaky outside the Newhaven arena, and in a party it's far harder and seldom of use. A class priced for it would be priced for something most of its players can't do.
 

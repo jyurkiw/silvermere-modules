@@ -4,6 +4,7 @@ mod arena;
 mod hero;
 mod power;
 mod report;
+mod walk;
 mod world;
 
 use std::path::PathBuf;
@@ -20,6 +21,9 @@ const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... 
               [--party warrior,mage;warrior+mage+priest] [--pack <name>] [--trials 30] [--travel 20]
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
+balance walk  --loop <name> --mudplay <folder> [--party warrior] [--levels 7] [--hours 8] [--trials 8]
+                                            [--shield] [--slow] [--run 20] [--wear mage=plate,warrior=padded]
+                                            nights on a MudPlay loop; one trial prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
   --repo <folder>  this repository (the folder you're in)
@@ -41,6 +45,13 @@ struct Args {
     out: PathBuf,
     threads: usize,
     quick: bool,
+    path: String,
+    mudplay: PathBuf,
+    hours: f64,
+    run: i32,
+    shield: bool,
+    slow: bool,
+    wear: Vec<String>,
     repo: PathBuf,
     db: PathBuf,
 }
@@ -59,6 +70,13 @@ fn args() -> anyhow::Result<Args> {
         out: "results".into(),
         threads: std::thread::available_parallelism().map_or(4, usize::from),
         quick: false,
+        path: String::new(),
+        mudplay: std::env::var("MUDPLAY").unwrap_or_default().into(),
+        hours: 8.0,
+        run: 0,
+        shield: false,
+        slow: false,
+        wear: vec![],
         repo: ".".into(),
         db: std::env::var("SILVERMERE_DB").unwrap_or_default().into(),
     };
@@ -67,6 +85,14 @@ fn args() -> anyhow::Result<Args> {
     while let Some(k) = it.next() {
         if k == "--watch" {
             hero::WATCH.store(true, std::sync::atomic::Ordering::Relaxed);
+            continue;
+        }
+        if k == "--slow" {
+            a.slow = true;
+            continue;
+        }
+        if k == "--shield" {
+            a.shield = true;
             continue;
         }
         if k == "--quick" {
@@ -92,6 +118,11 @@ fn args() -> anyhow::Result<Args> {
             "--lair" => a.lair = Some(v.parse()?),
             "--step" => a.step = v.parse()?,
             "--out" => a.out = v.into(),
+            "--loop" => a.path = v,
+            "--mudplay" => a.mudplay = v.into(),
+            "--wear" => a.wear = list(&v),
+            "--run" => a.run = v.parse()?,
+            "--hours" => a.hours = v.parse()?,
             "--threads" => a.threads = v.parse()?,
             "--repo" => a.repo = v.into(),
             "--db" => a.db = v.into(),
@@ -322,6 +353,29 @@ fn row(what: &str, level: u16, party: &[String], t: &Tally, travel: u32, xp_one:
     );
 }
 
+/// A party, their money shared out. `shield`: its fighters carry one, with a one-handed weapon.
+fn outfit(
+    w: &mut World,
+    party: &[String],
+    level: u16,
+    shield: bool,
+    spare: i32,
+) -> anyhow::Result<Vec<Hero>> {
+    let mut b = party
+        .iter()
+        .map(|p| Ok(usual(w, class_named(w, p)?, level)))
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    // a caster's hands are for its spells, and a stealth class's for its stab
+    for b in &mut b {
+        b.spare = spare;
+        if shield && !b.play.magic && !b.play.stab {
+            b.gear = hero::Gear::Shield;
+        }
+    }
+    hero::shop(w, &mut b);
+    Ok(b.iter().map(|b| Hero::new(w, b)).collect())
+}
+
 fn main() -> anyhow::Result<()> {
     let a = args()?;
     if a.cmd == "lairs" {
@@ -374,11 +428,81 @@ fn main() -> anyhow::Result<()> {
                 );
             }
         }
+        "walk" => {
+            for x in &a.wear {
+                let (who, what) = x.split_once('=').context("--wear <class>=<armour>")?;
+                let n = class_named(w, who)?;
+                use silvermere_types::enums::ArmourType as T;
+                w.classes.get_mut(&n).unwrap().armour = match what {
+                    "plate" => T::Platemail,
+                    "chain" => T::Chainmail,
+                    "padded" => T::Padded,
+                    _ => bail!("{what}? plate, chain or padded"),
+                };
+            }
+            let path = walk::read_loop(&a.mudplay, &a.path)?;
+            println!("{}: {} steps", path.name, path.rooms.len());
+            for o in walk::check(w, &path)? {
+                println!("  {o}");
+            }
+            for &level in &a.levels {
+                for party in &a.parties {
+                    let heroes = outfit(w, party, level, a.shield, 200)?;
+                    for h in &heroes {
+                        println!("  {}", h.describe());
+                    }
+                    for t in 0..a.trials {
+                        w.rng = silvermere_engine::SeededRng::new(u64::from(t) + 1);
+                        let clock = std::time::Instant::now();
+                        let n = walk::night(
+                            w,
+                            &path,
+                            &heroes,
+                            (a.hours * 3600.0) as u32,
+                            a.run,
+                            a.slow,
+                            a.trials == 1,
+                        );
+                        println!(
+                            "L{level} night {}: {:.1} laps, {} kills, {} runs; fighting {}, resting {}, walking {} min ({:.1}s real)",
+                            t + 1,
+                            n.laps,
+                            n.kills,
+                            n.runs,
+                            n.fighting / 60,
+                            n.resting / 60,
+                            n.walking / 60,
+                            clock.elapsed().as_secs_f64()
+                        );
+                        for m in &n.members {
+                            println!(
+                                "    {:<12} {:>8.0} xp ({:>6.0}/h)  {:>6.0} gold  hunted {:>5}s  {:>4} stabs  load {:>2}%  {}",
+                                m.class,
+                                m.exp,
+                                m.exp / a.hours,
+                                m.gold,
+                                m.hunted,
+                                m.stabs,
+                                m.load(),
+                                m.lost.map_or("lasted".into(), |(t, r, how)| format!(
+                                    "{how} after {:.1}h at {}/{}",
+                                    f64::from(t) / 3600.0,
+                                    r.map.0,
+                                    r.room.0
+                                ))
+                            );
+                        }
+                    }
+                }
+            }
+        }
         "hero" => {
             for &level in &a.levels {
                 let all: Vec<ClassNo> = w.classes.keys().copied().collect();
                 for n in all {
-                    let b = usual(w, n, level);
+                    let mut b = [usual(w, n, level)];
+                    hero::shop(w, &mut b);
+                    let [b] = b;
                     println!("{}", Hero::new(w, &b).describe());
                 }
             }
@@ -393,14 +517,7 @@ fn main() -> anyhow::Result<()> {
             }
             for &level in &a.levels {
                 for party in &a.parties {
-                    let heroes: Vec<Hero> = party
-                        .iter()
-                        .map(|p| {
-                            let n = class_named(w, p)?;
-                            let b = usual(w, n, level);
-                            Ok(Hero::new(w, &b))
-                        })
-                        .collect::<anyhow::Result<_>>()?;
+                    let heroes = outfit(w, party, level, a.shield, 0)?;
                     let heroes: Vec<&Hero> = heroes.iter().collect();
                     for (what, ms) in &fights {
                         let xp: f64 = ms
@@ -454,7 +571,9 @@ fn bench(a: &Args) -> anyhow::Result<()> {
     for p in &a.parties {
         for &level in &a.levels {
             let n = class_named(&ar.world, &p[0])?;
-            let b = usual(&ar.world, n, level);
+            let mut b = [usual(&ar.world, n, level)];
+            hero::shop(&mut ar.world, &mut b);
+            let [b] = b;
             let t = std::time::Instant::now();
             let h = Hero::new(&mut ar.world, &b);
             println!(

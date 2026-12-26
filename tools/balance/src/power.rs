@@ -225,6 +225,8 @@ fn build(c: &Class, level: u16, order: &Order, gear: Gear, play: &Play) -> Build
         order: order.clone(),
         gear,
         play: play.clone(),
+        cap: 0,
+        spare: 0,
     }
 }
 
