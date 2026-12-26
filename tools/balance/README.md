@@ -21,6 +21,8 @@ balance load  --pack red_valley,west_wood            # how long a start takes, r
 
 A line is: the monster, level and party (W, M, P), how many fights were won, how long a won one took, the hit points it cost, the rest it took to get back to 85% (and 75% of the mana), what it pays, and experience an hour for each.
 
+What comes next, measuring what each class is worth: [design/power.md](design/power.md).
+
 ## Who fights
 
 - A human whose points went where the class wants them, with the engine's own character maker. Hit points are half of what each level could have given.
