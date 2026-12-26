@@ -64,7 +64,7 @@ impl Order {
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
 pub enum Gear {
-    /// the weapon that does the most, then the rest
+    /// the weapon that does the most (its backstab counted, for who opens with one), then the rest
     Best,
     /// a weapon made for backstabbing
     Stab,
@@ -328,6 +328,11 @@ pub fn shop(world: &mut World, party: &mut [Build], money: Option<i64>) {
         for b in &mut then {
             // one who is behind the others was behind them then
             b.level = (b.level + level).saturating_sub(top).max(1);
+            // nor could it use yet what it found later
+            let level = b.level as i16;
+            b.found.retain(|n| {
+                ability(&world.items[n].abilities, Ability::MinLevel).unwrap_or(0) <= level
+            });
         }
         // a purse of its own is what they have in the end, and no more than that on the way
         let pot: i64 = (then.iter())
@@ -749,6 +754,30 @@ fn worth(world: &World, id: SessionId, c: &Character, class: &Class) -> f64 {
     v + 0.02 * f64::from(c.shield.max(0)) + 0.001 * f64::from(c.healrate)
 }
 
+/// The part of a fight a backstab is: a monster lasts a party about three rounds, and the stab
+/// takes the first.
+const STAB: f64 = 1.0 / 3.0;
+
+/// What a weapon adds for one who opens with a backstab: the damage of a whole fight, stab
+/// and all, against that of the plain blows [`worth`] counts.
+fn stab_worth(world: &World, id: SessionId, c: &Character) -> f64 {
+    let plain = sheet(world, id, c, Move::Attack).hurts;
+    let f = player_fighter_side(
+        world,
+        id,
+        c,
+        Move::Backstab,
+        Move::Backstab,
+        AlignGroup::Neutral,
+    )
+    .unwrap_or_default();
+    // an enemy defends against a stab with half its armour and half its perception
+    let foe_dv = (10.0 + 1.1 * f64::from(c.level)) as i32 / 2;
+    let hit = f64::from(hit_chance(f.av, 0, foe_dv, 0, true)) / 100.0;
+    let stab = hit * f64::from(f.mindmg + f.maxdmg) / 2.0;
+    ((1.0 - STAB) + STAB * stab / plain).ln()
+}
+
 /// A shorter spell is not worth keeping up.
 const LASTS: i16 = 20;
 
@@ -805,7 +834,15 @@ impl Hero {
         }
         let mut on: Vec<ItemNo> = b.found.clone();
         let start = made(world, b, &on).expect("a character");
-        let mut best = worth(world, id, &start.0, &class);
+        let value = |world: &World, c: &Character| {
+            let stab = if b.play.stab {
+                stab_worth(world, id, c)
+            } else {
+                0.0
+            };
+            worth(world, id, c, &class) + stab
+        };
+        let mut best = value(world, &start.0);
         for (place, mut list) in slots {
             list.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
             if b.tough && place > 1 && list[0].0 > 0.0 {
@@ -816,7 +853,7 @@ impl Hero {
                     if v > 0.0
                         && let Some((c, _)) = made(world, b, &with)
                     {
-                        best = worth(world, id, &c, &class);
+                        best = value(world, &c);
                         on = with;
                         break;
                     }
@@ -831,12 +868,13 @@ impl Hero {
                 let Some((c, _)) = made(world, b, &with) else {
                     continue;
                 };
-                let v = worth(world, id, &c, &class);
+                let v = value(world, &c);
                 if found.is_none_or(|f| v > f.0) {
                     found = Some((v, n));
                 }
                 tried += 1;
-                if tried >= 14 {
+                // every weapon: a light one may stab better than a heavy one
+                if place > 1 && tried >= 14 {
                     break;
                 }
             }
@@ -1196,7 +1234,7 @@ impl Hero {
         (round.area, round.bolt) = (false, false);
         if play.magic && can {
             // what it does in a round to everybody it hits, for a spell it can throw four times;
-            // or else the strongest it can throw at all
+            // or else, and always when alone, the strongest it can throw at all
             let does = |s: &Spell, n: usize| {
                 let casts = (1000 / i32::from(s.energy.max(200) as i16)).max(1);
                 let on = suits(world, room, s, n);
@@ -1214,7 +1252,9 @@ impl Hero {
                     .filter(|x| x.0 > 0.0 && x.1.mana.saturating_mul(times) <= me.mana)
                     .max_by(|a, b| a.0.total_cmp(&b.0).then(b.1.number.cmp(&a.1.number)))
             };
-            if let Some(&(_, s, area)) = best(if play.save { 1 } else { 4 }).or_else(|| best(1)) {
+            if let Some(&(_, s, area)) =
+                best(if play.save || friends.len() < 2 { 1 } else { 4 }).or_else(|| best(1))
+            {
                 (round.area, round.bolt) = (area, play.save && !area);
                 return Some(if area {
                     s.shortnm.clone()
@@ -1281,6 +1321,11 @@ impl Hero {
         // spell rounds are 3 seconds, and mana comes back every 30
         let per_minute = f64::from(s.mana) * 20.0 / f64::from(rounds.max(1));
         per_minute / f64::from((self.back(w) * 2).max(1))
+    }
+
+    /// Whether it lives by its spells and has no mana for any that hurt.
+    pub fn dry(&self, mana: i16) -> bool {
+        self.build.play.magic && !self.bolts.is_empty() && self.bolts.iter().all(|s| s.mana > mana)
     }
 
     /// The mana it keeps back, whatever else goes without: every song the leader is dressed for, twice,

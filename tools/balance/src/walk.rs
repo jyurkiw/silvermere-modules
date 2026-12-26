@@ -6,12 +6,13 @@ use std::collections::{HashMap, VecDeque};
 use std::path::Path;
 
 use anyhow::{Context, bail};
+use silvermere_engine::commands::rest::has_ability;
 use silvermere_engine::items::inventory::{
     max_weight, remove_item_from_inventory, update_encumbrance,
 };
 use silvermere_engine::{SessionId, World};
 use silvermere_rules::economy::{coin_weight, sell_price};
-use silvermere_types::enums::{Alignment, ExitType, RoomType, ShopType, SpellTarget};
+use silvermere_types::enums::{Ability, Alignment, ExitType, RoomType, ShopType, SpellTarget};
 use silvermere_types::flags::{PlayerStatus, PlayerStatus2};
 use silvermere_types::ids::{ItemNo, MapId, MessageNo, RoomId, RoomKey};
 use silvermere_types::records::Spell;
@@ -21,6 +22,8 @@ use crate::party::defaults;
 
 /// How far somebody runs.
 const RUN_ROOMS: usize = 2;
+/// And somebody alone, who has nobody to come back to.
+const RUN_ALONE: usize = 10;
 /// A lantern's light, held all night: it costs 2 gold and nobody goes down there without one.
 const LANTERN: i16 = 175;
 
@@ -160,6 +163,22 @@ fn fit(w: &World, id: SessionId) -> (i32, i32) {
     let p = w.session(id).unwrap().player().unwrap();
     let mana = part(i32::from(p.mana), i32::from(p.maxmana));
     (part(i32::from(p.hp), i32::from(p.maxhp)), mana)
+}
+
+/// Alone and out of mana, a caster fights on by hand only against one enemy that's nearly dead.
+fn spent(w: &World, a: &Walker, room: RoomKey) -> bool {
+    let mana = w.session(a.id).unwrap().player().unwrap().mana;
+    let all: Vec<_> = w.room_state.get(&room).map_or(vec![], |r| {
+        r.monsters
+            .iter()
+            .filter(|m| m.0 != 0)
+            .filter_map(|&m| w.active_monsters.peek(m))
+            .filter(|m| m.hp > 0 && !skipped(&m.name))
+            .filter(|m| !matches!(m.alignment, Alignment::Good | Alignment::LawfulGood))
+            .map(|m| i32::from(m.hp) * 5 < i32::from(m.maxhp))
+            .collect()
+    });
+    a.hero.dry(mana) && all != [true]
 }
 
 fn purse(w: &World, id: SessionId) -> f64 {
@@ -749,11 +768,14 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 }
             }
         } else if fleeing > 0
-            || (!list.is_empty() && fit(w, lead).0 < rules(0).run_below && step > 0)
+            || (!list.is_empty()
+                && step > 0
+                && (fit(w, lead).0 < rules(0).run_below
+                    || (all.len() == 1 && rules(0).run_below > 0 && spent(w, &all[0], here))))
         {
             // back the way it came
             if fleeing == 0 {
-                fleeing = RUN_ROOMS;
+                fleeing = if all.len() == 1 { RUN_ALONE } else { RUN_ROOMS };
                 n.runs += 1;
                 if log {
                     println!("{} runs, hp {}%", clock(t), fit(w, lead).0);
@@ -861,8 +883,14 @@ pub fn night(w: &mut World, l: &Loop, party: &[Hero], secs: u32, log: bool) -> N
                 }
                 for &i in ids.iter().filter(|i| !casts.contains(i)) {
                     let p = w.session(i).unwrap().player().unwrap();
-                    if !p.status.contains(PlayerStatus::RESTING) && asked.is_multiple_of(5) {
-                        say(w, i, "rest");
+                    let rests = p.status.contains(PlayerStatus::RESTING);
+                    let meditates = p.status2.contains(PlayerStatus2::MEDITATING);
+                    // who can meditate does, once whole: it's one or the other, and changing
+                    // over starts the wait for the next tick again
+                    let (hp, mana) = fit(w, i);
+                    let mana = mana < 95 && hp >= 95 && has_ability(w, i, Ability::Meditate);
+                    if asked.is_multiple_of(5) && !meditates && (!rests || mana) {
+                        say(w, i, if mana { "meditate" } else { "rest" });
                     }
                 }
                 asked += 1;
