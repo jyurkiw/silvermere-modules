@@ -8,17 +8,26 @@ use std::time::Instant;
 
 use anyhow::{Context, bail};
 use silvermere::config::ScriptsCfg;
-use silvermere::{bridge, script_world};
-use silvermere_db::Db;
+use silvermere::script_world;
 use silvermere_engine::world::blank;
 use silvermere_engine::{World, WorldSnapshot};
 use silvermere_script::Kind;
 use silvermere_script::pack::Manifest;
 use silvermere_types::config::GameConfig;
 use silvermere_types::ids::{MonsterNo, RoomKey};
+use silvermere_types::records::Room;
 
 /// Where the fights are: a map no pack and no stock file has.
 pub const RING: RoomKey = RoomKey::new(9000, 1);
+
+/// One bare, lit room with room for a full lair.
+pub fn ring_room() -> Room {
+    let mut ring = blank::clear_room(RING);
+    ring.name = "The Ring".into();
+    ring.maxmonsters = 15;
+    ring.light = 500;
+    ring
+}
 
 pub struct Loaded {
     pub world: World,
@@ -70,26 +79,27 @@ fn copy_pack(from: &Path, to: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// The stock world and `packs`, with all they depend on.
-pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Result<Loaded> {
+/// When every world begins, in Unix seconds.
+const START: i64 = 1_700_000_000;
+
+/// The stock world and `packs`, with all they depend on. `dir` is a folder of its own for them,
+/// and `seed` what its lairs are filled by. Without `bosses`, every monster there's only one of,
+/// and a wait for, has just been killed by somebody else, and isn't back before anybody's night ends.
+pub fn load(
+    repo: &Path,
+    stock: &WorldSnapshot,
+    packs: &[String],
+    dir: &Path,
+    seed: u64,
+    bosses: bool,
+) -> anyhow::Result<Loaded> {
     let mut times = Vec::new();
     let mut clock = Instant::now();
     let mut lap = |what: &'static str, times: &mut Vec<(&'static str, f64)>| {
         times.push((what, clock.elapsed().as_secs_f64()));
         clock = Instant::now();
     };
-    let rt = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()?;
-    let url = format!(
-        "sqlite://{}?mode=ro",
-        db.display().to_string().replace('\\', "/")
-    );
-    let mut snapshot: WorldSnapshot = rt.block_on(async {
-        let db = Db::connect(&url).await?;
-        bridge::load_snapshot(&db).await
-    })?;
-    lap("read the stock database", &mut times);
+    let mut snapshot = stock.clone();
 
     // the packs asked for and theirs, copied as `scripts install` puts them
     let all: Vec<(Manifest, PathBuf)> = pack_dirs(repo)
@@ -138,13 +148,21 @@ pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Res
     if let Some(sw) = &scripted {
         script_world::apply(sw, &mut snapshot)?;
     }
-    let mut ring = blank::clear_room(RING);
-    ring.name = "The Ring".into();
-    ring.maxmonsters = 15;
-    ring.light = 500;
-    snapshot.rooms.push(ring);
+    if !bosses {
+        for m in &mut snapshot.monsters {
+            if m.maxalive == 1 && m.regenhrs > 0 {
+                (m.killed_at, m.regenhrs) = (START, u8::MAX);
+            }
+        }
+    }
+    snapshot.rooms.push(ring_room());
     lap("lay them over the world", &mut times);
-    let mut world = World::load(GameConfig::default(), 64, snapshot, 1_700_000_000)?;
+    let mut game = GameConfig::default();
+    if !bosses {
+        // a night measures what a place pays: nobody there stops earning for want of a trainer
+        game.xtra_lvl = 16;
+    }
+    let mut world = World::load_seeded(game, 64, snapshot, START, seed, true)?;
     lap("build the world, its lairs filled", &mut times);
     let (mut kinds, mut rooms) = (Vec::new(), Vec::new());
     if let Some(sw) = &scripted {

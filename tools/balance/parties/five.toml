@@ -1,0 +1,30 @@
+# A full party as somebody really plays it: finds and all. Also a sample of what can be set.
+name = "Five"
+loop = "Caverns Under Black House"
+levels = [10, 12]          # the sword below is for level 10 and up
+packs = ["war_mage"]
+# money = 900            # gold a head, instead of defaults.toml's
+
+[[member]]
+class = "Warrior"
+weapon = "glowing broadsword"      # found, so it costs nothing
+shield = true
+
+[[member]]
+class = "War Mage"
+
+[[member]]
+class = "Cleric"
+level = -2               # two behind the party; without the minus, a level of its own
+
+[[member]]
+class = "Mage"
+
+[[member]]
+class = "Thief"
+# race = "Halfling"
+# stats = "agi+hea+str"
+# wears = ["bone charm"]           # more finds
+# armor = "chain"                 # what if it could wear that?
+# backstab = false
+# rest_below = 50                  # and the other [rules] of defaults.toml

@@ -1,0 +1,73 @@
+# What the tests take for granted when a party file doesn't say (parties/README.md). Correct it
+# here: it's read each time the tool runs. "guess" marks what nobody has measured yet.
+
+[night]
+hours = 8
+nights = 25
+
+# Other players. On a busy realm a boss is always dead or camped, and a chest is on somebody's timer:
+# so no monster there's only one of is ever there, and nobody counts on what it carries.
+[realm]
+bosses = false
+
+# The only things picked up to sell, on the trips to the bank and in the morning, at what a shop gives
+# whoever has most Charm. Nearly all income is coins; these are the few common drops worth carrying:
+# from the Black House, then from Elder Grove.
+sells = ["sacrificial dagger", "spiked collar", "oaken staff", "barkskin scroll", "darkwood ring"]
+
+# How a script plays, in percent. MudPlay's own settings, but for running: most people turn that
+# off. Any of these can also be set for one member of a party.
+[rules]
+rest_below = 60          # hit points: the party stops to rest
+rest_mana_below = 30     # in a party, only for a healer's
+heal_below = 70          # a healer heals whoever is under this, in a party
+heal_alone_below = 50    # and itself, alone
+bless_above = 70         # mana: lasting spells are cast again only above this
+crowd = 4                # monsters, not percent: a caster who saves its mana throws area
+                         # spells at this many
+run_below = 0            # hit points: 0 is never, MudPlay's own is 20
+
+[script]
+rested = 95              # it rests until everybody has this much of both
+hang_up_below = 0        # hit points: it hangs up, and is out until morning. 0 is never
+shield = true            # fighters carry one, with a one-handed weapon
+bank_at = 65             # percent of what they can carry: when everybody has this, they go to
+                         # the bank. Over 66 they'd walk slowly
+skip = ["gigantic black ooze", "huge gruesome creation"]  # never fought: it walks on, as
+                         # MudPlay does
+spare_weight = 200       # room left for rope and coins, so nobody is slowed by accident
+
+# What a class fights as.
+[race]
+stealth = "Halfling"
+magic = "Human"
+other = "Half-Orc"       # no magic, or Kai
+
+# Where stat points go, ten at a time round the list. "cast" is the stat its spells come from.
+[stats]
+caster = "cast+hea+agi"
+stealth = "agi+hea+str"
+stealth_magic = "agi+hea+str+cast"
+magic = "str+hea+agi+cast"
+other = "str+hea+agi"
+
+# Gold a character has had to spend on gear and spells by a level, all told: on the low side, always,
+# and from coins alone. Between two levels it grows evenly, and a party's is a head, in one pot.
+# Measured: a party leaves Newhaven at 4 with little, and the slums pay about 12 gold for 1,000
+# experience until they're empty at 6. After the last of these it's what the experience to get
+# further brought in, by each class's own table: most places pay 2 to 4 for 1,000 (none in the sewers
+# or the Strange Mansion, 7 on the kobold king's loop and in the orc barracks).
+# It's spent in this order: spells that hurt and heal and the ones named below; armour for the body
+# and legs; a weapon; the rest.
+[money]
+alone = [[1, 15], [4, 27], [6, 186]]
+party = [[1, 15], [4, 27], [6, 186]]
+per_1000_exp = 2.0
+
+# Lasting spells a caster wants as early as those that hurt and heal: one good blessing for the party,
+# and one to hinder the enemy, which it casts at a crowd.
+[spells]
+# A bard's is more than one: valour, and a few others beside it for the whole party.
+bless = ["chant", "song of valour", "song of might", "song of agility", "song of life",
+         "song of heroism", "song of force", "song of swiftness", "song of battle"]
+hinder = ["flash", "stinking cloud", "song of misfortune", "song of futility", "song of hopelessness"]

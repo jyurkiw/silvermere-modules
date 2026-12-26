@@ -12,14 +12,17 @@ publish = false
 
 # the commit the repository's Cargo.lock has: change both together
 [dependencies]
-silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
-silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "e105fa16ceac949e39af9089fe91423fa2a8880a" }
+silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-text = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
 anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
 tokio = { version = "1", features = ["rt"] }
 
 [profile.dev]

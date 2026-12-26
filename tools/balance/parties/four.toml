@@ -1,0 +1,18 @@
+# A party that was really played: it "ran over the druids" of the Elder Grove. If it doesn't
+# here, the tool is too hard on parties. Its levels then aren't known, so three are tried.
+name = "Four"
+loop = "Elder Grove Darkwood Ring Loop"
+levels = [14, 16, 18]
+packs = ["sohei", "kensei"]
+
+[[member]]
+class = "Sohei"
+
+[[member]]
+class = "Kensei"
+
+[[member]]
+class = "Ninja"
+
+[[member]]
+class = "Priest"
