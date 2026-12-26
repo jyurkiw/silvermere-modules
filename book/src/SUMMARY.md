@@ -14,7 +14,7 @@
   - [Rooms](docs/api/rooms.md)
   - [Items, spells, loot and saved data](docs/api/data.md)
   - [Definitions, names and numbers](docs/api/definitions.md)
-  - [commons: combat, walks, spawns, powers](docs/api/commons.md)
+  - [commons: combat, walks, spawns, powers, races](docs/api/commons.md)
   - [commons: room and monster builders](docs/api/commons-builders.md)
 - [Full reference (sample)](reference/index.md)
   - [`sm.room.on`](reference/sm-room-on.md)

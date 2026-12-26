@@ -10,7 +10,7 @@ Every function a pack can call, one entry each: what it does, what it takes, wha
 | [Rooms](rooms.md) | `sm.room.*`: who is there, spawning, casting, moving, exits |
 | [Items, spells, loot and saved data](data.md) | `sm.item`, `sm.spell`, `sm.loot.*`, `sm.saved`, `sm.store`, `sm.settings` |
 | [Definitions, names and numbers](definitions.md) | `sm.define.*`, `sm.id.*`, `sm.stock.*`, `sm.map.*` |
-| [commons: combat, walks, spawns, powers](commons.md) | The shared helpers |
+| [commons: combat, walks, spawns, powers, races](commons.md) | The shared helpers |
 | [commons: room and monster builders](commons-builders.md) | `commons.rooms` and `commons.monsters`, with every field |
 
 ## How to read an entry

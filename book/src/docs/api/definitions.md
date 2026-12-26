@@ -23,7 +23,7 @@ A misspelt field, or a number naming a record that doesn't exist, stops the serv
 
 ### `sm.id.item(name)` and the rest
 
-The number of a record your scripts name: `sm.id.class`, `sm.id.item`, `sm.id.shop`, `sm.id.spell`, `sm.id.monster`, `sm.id.text`, `sm.id.message` and `sm.id.trainer`.
+The number of a record your scripts name: `sm.id.class`, `sm.id.race`, `sm.id.item`, `sm.id.shop`, `sm.id.spell`, `sm.id.monster`, `sm.id.text`, `sm.id.message` and `sm.id.trainer`.
 
 - **`name`** is the `id` in its definition. The definition may come later, or in another file.
 - **Another pack's** is `'pack:name'`: `sm.id.item('armsman_weapons:mjolnir')`.
@@ -50,7 +50,7 @@ local HALL = sm.id.room('orc_hall', MAP)
 
 ### `sm.stock.item(name)` and the rest
 
-The number of a stock record by its name: `sm.stock.item('long sword')`. The same for `class`, `shop`, `spell`, `monster`, `text` and `message`. No such name is an error, and so is a name two records share: the error lists their numbers, so use the one you want.
+The number of a stock record by its name: `sm.stock.item('long sword')`. The same for `class`, `race`, `shop`, `spell`, `monster`, `text` and `message`. No such name is an error, and so is a name two records share: the error lists their numbers, so use the one you want.
 
 ## The next free numbers: `sm.map`
 
@@ -108,6 +108,30 @@ What a shop sells to whom, or when, is for the [`can_buy` hook](../hooks.md).
 ### `sm.define.class{ ... }`
 
 A character class: `name`, `hp` (`'6-10'` a level), `exp` (percent), `magic` (`'Mage-1'`), `fighting`, `weapons`, `armour`, `abilities` and `titles`. [A class: the War Mage](../../tutorials/war-mage.md).
+
+### `sm.define.race{ ... }`
+
+A race new characters can choose. [The Rimeborn](https://github.com/jyurkiw/silvermere-modules/tree/main/races/rimeborn) is a whole pack that makes one.
+
+| Field | What it is |
+|---|---|
+| `id`, `name` | Its name for scripts, and its name in the game. |
+| `exp` | Percent added to the class's experience table, 0 to 500. |
+| `strength`, `intellect`, `willpower`, `agility`, `health`, `charm` | Each stat's range, least to most: `'40-100'`. A new race needs all six. |
+| `hpbonus` | Hit points for each level on top of the class's, -5 to 10. 0 when left out. |
+| `cp` | The character points a new character has to spend. 100 when left out, as every stock race has. |
+| `abilities` | A list of `{ name = 'ColdDefence', value = 10 }`. |
+
+```lua
+sm.define.race{ id = 'gnome', name = 'Gnome', exp = 15,
+  strength = '30-80', intellect = '50-120', willpower = '40-100',
+  agility = '45-115', health = '35-95', charm = '40-105',
+  abilities = { { name = 'ColdDefence', value = 10 } } }
+```
+
+`ColdDefence` 10 resists cold by 10; a negative value makes cold hurt more.
+
+> The game's own texts that ask for a race don't know a new one. [`commons.races.counts_as`](commons.md#racescounts_asrace-like) lets it past them as a stock race.
 
 ### `sm.define.trainer{ ... }`
 

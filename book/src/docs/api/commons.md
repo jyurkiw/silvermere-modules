@@ -1,4 +1,4 @@
-# commons: combat, walks, spawns, powers
+# commons: combat, walks, spawns, powers, races
 
 `commons` is the pack of shared helpers. Put it in your `depends`, and require it once at the top of the file:
 
@@ -192,3 +192,20 @@ sm.command{ word = 'jutsu', min = 3,
 ### `powers.lines(p, what)`
 
 The same lines as a list, to change or add to before you send each with `p:tell`.
+
+## `commons.races`
+
+For packs that add a race with `sm.define.race`.
+
+### `races.counts_as(race, like)`
+
+Lets race `race` past the lines the game's own text scripts have for race `like`. Call it at load. Both are race numbers.
+
+- **Why:** some stock texts have a line for each race they let through. The Mystics' fighting forms name every race but the Half-Ogre, so a new race can't learn them.
+- **Only text scripts:** the race's stats and abilities stay its own, and so do the items and exits it may use.
+- **One stock race each:** a second, different one is an error, since a text with a line for each race could act twice.
+
+```lua
+sm.define.race{ id = 'gnome', name = 'Gnome', exp = 15, --[[ stats ]] }
+commons.races.counts_as(sm.id.race('gnome'), sm.stock.race('dwarf'))
+```
