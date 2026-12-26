@@ -60,7 +60,8 @@ pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 7] = [
+const MAZE: [(&str, &str); 8] = [
+    ("corn", include_str!("../maze/corn.lua")),
     ("heart", include_str!("../maze/heart.lua")),
     ("bull", include_str!("../maze/bull.lua")),
     ("secrets", include_str!("../maze/secrets.lua")),
@@ -71,7 +72,8 @@ const MAZE: [(&str, &str); 7] = [
 ];
 
 /// The farm's files, `farm/<name>.lua`.
-const FARM: [(&str, &str); 6] = [
+const FARM: [(&str, &str); 7] = [
+    ("girl", include_str!("../farm/girl.lua")),
     ("afflictions", include_str!("../farm/afflictions.lua")),
     ("barn", include_str!("../farm/barn.lua")),
     ("bloods", include_str!("../farm/bloods.lua")),
@@ -252,7 +254,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         w.monsters.insert(dog.number, dog.clone());
     }
     // and the farm's undead, the graveyard's skeleton and zombie
-    for (n, name) in [(11, "skeleton"), (12, "zombie")] {
+    for (n, name) in [(11, "skeleton"), (12, "zombie"), (17, "wight")] {
         dog.number = silvermere_types::ids::MonsterNo(n);
         (dog.name, dog.undead) = (name.into(), 1);
         w.monsters.insert(dog.number, dog.clone());
@@ -269,7 +271,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
     // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
     // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
     // hellhound hide), and three of what the toad's weapons are made like: blank items under their stock numbers
-    for n in [295, 223, 68, 486, 65, 75, 103, KEY_ITEM, CHEST_ITEM] {
+    for n in [295, 223, 68, 486, 65, 74, 75, 103, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
     }
@@ -487,6 +489,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 ("tired_priest", PRIEST),
                 ("giant_cane_toad", TOAD),
                 ("old_forde", FORDE),
+                ("ghostly_girl", include_str!("../monsters/ghostly_girl.lua")),
                 ("giant_poison_toad", POISON_TOAD),
                 ("goblin_hexer", HEXER),
                 ("olgam_bulls", BULLS),

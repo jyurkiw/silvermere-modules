@@ -2,12 +2,14 @@
 -- section of the maze, fights for 5 to 9 combat rounds, and then staggers off to another, through a
 -- secret path that his going opens.
 --
--- He's always doing one of three things:
+-- He's always doing one of four things:
 --
 --   wandering     every medium tick, half the time, a step along the open paths. Every 5 to 10
 --                 minutes he moves house: as staggering off, but he fights whoever he meets
 --   fighting      a blow by him or at him keeps him where he is for a few seconds. Each combat round
 --                 with one counts, and at the number he drew he staggers off
+--   following     the tracks of somebody who carries rotten corn, once he comes across them: a step every
+--                 medium tick, until he has caught them up (maze/corn.lua)
 --   staggering    a step every medium tick towards a random room of a neighbouring section. He
 --                 attacks nobody and stops for nobody
 
@@ -17,6 +19,7 @@ local grow = sm.require('packs.old_trade_road.maze.grow')
 local maze = sm.require('packs.old_trade_road.maze.maze')
 local secrets = sm.require('packs.old_trade_road.maze.secrets')
 local feud = sm.require('packs.old_trade_road.maze.goblins')
+local corn = sm.require('packs.old_trade_road.maze.corn')
 local BULL = sm.require('packs.old_trade_road.monsters.olgam_bulls').drunk_bull
 
 local S = sm.settings()
@@ -181,6 +184,12 @@ end)
 -- doesn't answer.
 feud.bull = bull
 feud.meek = function() return going ~= nil and going.staggering end
+-- whoever carries the maze's rotten corn, before any goblin and before anybody else
+feud.prey = function(b) return corn.carrier(b.room) end
+
+sm.on('monster_choice', function(m, p)
+  if m.number == BULL and corn.carries(p) then return 1000 end
+end)
 
 -- ---------------------------------------------------------------- the clock
 
@@ -219,7 +228,16 @@ sm.on('medium_tick', function()
   elseif hold > 0 then
     hold = hold - 1
     return
-  elseif not going and sm.now() >= house_at then
+  elseif corn.carrier(b.room) then
+    return
+  end
+  -- on the tracks of somebody with rotten corn he takes a step every tick, and forgets where he was going
+  local after = not (going and going.staggering) and corn.follow(cell_of(b), ways[cell_of(b)])
+  if after then
+    if going then arrived() end
+    return walk(b, after)
+  end
+  if not going and sm.now() >= house_at then
     set_off(b, false)
   end
   if not going then return wander(b) end
