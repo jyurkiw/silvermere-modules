@@ -22,11 +22,11 @@ A dash under "Return" means the game ignores what your function returns. "Change
 |---|---|---|---|---|
 | `login` | player | — | Event | armsman, pets |
 | `logout` | player, still in the game | — | Event | pets |
-| `round_tick` | none: walk `sm.players()` | — | Event | armsman, war_mage, warden, warlock_weapon_enchants |
+| `round_tick` | none: walk `sm.players()` | — | Event | armsman, harrier, war_mage, warden, warlock_weapon_enchants |
 | `medium_tick` | none: every 3 seconds, the beat wild monsters wander on | — | Event | old_trade_road (the Old Bull's wandering) |
 | `long_tick` | none: every 30 seconds, after the game's own slow work. It has a budget ten times `medium_tick`'s, for planning that needn't happen on time | — | Long | events |
 | `equip_changed` | player | — | Event | armsman |
-| `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | war_mage, warden |
+| `can_use` | player, item number, `"wear"` or `"wield"` | `false` refuses with the stock line; a string refuses with that line | Action | harrier, war_mage, warden |
 | `can_buy` | player, item number, shop number | asked by LIST for each of a shop's goods, and by BUY: `false` or a string leaves the item out of the list, and BUY refuses with the stock line or that one | Action | old_trade_road (the army camp's shops) |
 | `rested` | a resting player, on each rest heal tick (every 21 seconds) | — | Event | default_meditate, warden |
 | `level_changed` | player, old level, new level | — | Event | pets |

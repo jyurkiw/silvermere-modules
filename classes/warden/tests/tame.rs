@@ -5,7 +5,8 @@ use crate::combat_flow::{
     ARENA, KOBOLD, QUARTERSTAFF, RAT, WITCHUNTER, kang, lines, raw, spawn, world,
 };
 use crate::pets_core::{PACK as PETS_PACK, PETS};
-use crate::warden_definitions::{RANGED, WARDEN};
+use crate::ranged_weapons_definitions::{self as ranged_weapons, RANGED};
+use crate::warden_definitions::WARDEN;
 
 use std::sync::Arc;
 
@@ -63,6 +64,7 @@ pub fn with_warden_and(pack: &str, extra: &[(&str, &str)]) -> World {
             crate::support::HELP_FORMAT_PATH,
             crate::support::HELP_FORMAT,
         ),
+        (ranged_weapons::PATH, ranged_weapons::SCRIPT),
         ("packs/warden/warden.lua", WARDEN),
         ("packs/warden/tame.lua", TAME),
         ("packs/warden/companion.lua", COMPANION),

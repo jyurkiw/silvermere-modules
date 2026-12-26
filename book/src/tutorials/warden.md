@@ -89,14 +89,19 @@ M.ARMOUR_STEPS = {
 
 ## 5. Gear by tag
 
-Wardens fight with two-handed weapons and bows. Stock has no "ranged" weapon type, so the pack tags the stock bows, crossbows and slings:
+Wardens fight with two-handed weapons and bows. Stock has no "ranged" weapon type, so the small `ranged_weapons` pack, which the Harrier uses too, tags the stock bows, crossbows and slings:
 
 ```lua
+-- items/ranged_weapons/ranged_weapons.lua
 M.RANGED = { 208, 591, 592, 610, 623, 624, 625, 626, 632, 1201, 1229, 1476, 1486, 1644, 1907, 1913 }
 for _, n in ipairs(M.RANGED) do
   sm.define.item{ change = n, tags = { 'ranged' } }
 end
+```
 
+The Warden depends on that pack and reads the tag:
+
+```lua
 local TWO_HANDED = { TwoHandBlunt = true, TwoHandSharp = true }
 
 function M.may_wield(it)
@@ -116,7 +121,7 @@ sm.on('can_use', function(p, item, how)
 end)
 ```
 
-Any pack could check for `ranged` too. A tag is just a label until a script reads it.
+Any pack can check for `ranged` too. A tag is just a label until a script reads it.
 
 ## 6. An action that takes the round
 

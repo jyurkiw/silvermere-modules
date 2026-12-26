@@ -1,10 +1,11 @@
 name = "warden"
-version = "0.1.0"
+version = "0.1.1"
 description = "The Warden: a fighter who tames the beasts around it and fights beside them"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
 depends = [
   { name = "pets", source = "jyurkiw/silvermere-modules:systems/pets" },
+  { name = "ranged_weapons", source = "jyurkiw/silvermere-modules:items/ranged_weapons" },
   { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
 ]
 

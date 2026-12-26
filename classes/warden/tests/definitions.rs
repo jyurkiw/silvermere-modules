@@ -10,22 +10,9 @@ use crate::support::{screen_rows, vm};
 
 pub const WARDEN: &str = include_str!("../warden.lua");
 
-/// The stock bows, crossbows and slings the Warden tags 'ranged'.
-pub const RANGED: [i32; 16] = [
-    208, 591, 592, 610, 623, 624, 625, 626, 632, 1201, 1229, 1476, 1486, 1644, 1907, 1913,
-];
-
-fn stock() -> StockNames {
-    let mut s = StockNames::default();
-    for n in RANGED {
-        s.add(Kind::Item, i64::from(n), "");
-    }
-    s
-}
-
 fn loaded() -> (Vm, silvermere_script::Collector) {
     let vm = vm();
-    let col = install(vm.lua(), IdLock::default(), stock()).unwrap();
+    let col = install(vm.lua(), IdLock::default(), StockNames::default()).unwrap();
     load_sources(
         &vm,
         &[
@@ -93,20 +80,6 @@ fn the_class_is_defined_as_designed() {
     );
     assert!(rows.contains(&row("Abilities: Taming. (HELP TAMING, HELP COMPANION)")));
     assert!(rows.iter().all(|r| r.chars().count() == 77), "{rows:#?}");
-}
-
-#[test]
-fn the_stock_missile_weapons_are_tagged_ranged() {
-    let (_vm, col) = loaded();
-    let (defs, _) = col.finish().unwrap();
-    for n in RANGED {
-        assert_eq!(
-            defs.tags[&(Kind::Item, i64::from(n))],
-            vec!["ranged".to_owned()],
-            "{n}"
-        );
-    }
-    assert_eq!(defs.tags.len(), RANGED.len());
 }
 
 fn call(vm: &Vm, source: &str) -> Vec<String> {

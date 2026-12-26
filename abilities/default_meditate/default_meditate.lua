@@ -37,6 +37,7 @@ local classes = {
   Missionary = { 'Priest', 2 },
   Paladin = { 'Priest', 1 },
   Druid = { 'Druid', 3 },
+  Harrier = { 'Druid', 2 },  -- the harrier pack's
   Ranger = { 'Druid', 1 },
   Bard = { 'Bard', 2 },
 }

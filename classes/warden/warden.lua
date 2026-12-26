@@ -3,7 +3,7 @@
 --
 --   * class 17: 7-11 HP a level, 140% experience, no magic, fighting 3
 --   * armour: leather; chain from level 10; scale from level 20
---   * weapons: two-handed, and ranged weapons (tagged 'ranged' here) of any kind
+--   * weapons: two-handed, and ranged weapons (tagged 'ranged' by ranged_weapons) of any kind
 
 local H = sm.require('packs.help_format.help_format')
 
@@ -89,31 +89,8 @@ end
 
 -- ---------------------------------------------------------------- weapons
 
--- The stock bows, crossbows and slings. Stock has no ranged combat: these fight as the melee
--- items they are, and the tag only says a Warden may use them, one-handed or not. (The
--- javelins are left to the Armsman's throwing weapons.)
-M.RANGED = {
-  208,  -- shortbow
-  591,  -- longbow
-  592,  -- composite bow
-  610,  -- silvery longbow
-  623,  -- crossbow
-  624,  -- heavy crossbow
-  625,  -- sling
-  626,  -- staff-sling
-  632,  -- double crossbow
-  1201, -- sapling longbow
-  1229, -- runed longbow
-  1476, -- blackwood longbow
-  1486, -- elven longbow
-  1644, -- greatbow
-  1907, -- bow of silver
-  1913, -- dynamite longbow
-}
-for _, n in ipairs(M.RANGED) do
-  sm.define.item{ change = n, tags = { 'ranged' } }
-end
-
+-- The stock bows, crossbows and slings are tagged 'ranged' by the ranged_weapons pack: a Warden
+-- may use them, one-handed or not. (The javelins are the Armsman's throwing weapons.)
 local TWO_HANDED = { TwoHandBlunt = true, TwoHandSharp = true }
 
 --- Whether a Warden may wield the item: any two-hander, and any ranged weapon.

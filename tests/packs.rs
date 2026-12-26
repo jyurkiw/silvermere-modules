@@ -56,6 +56,12 @@ mod events;
 mod events_bands;
 #[path = "../tools/feedback/tests/feedback.rs"]
 mod feedback;
+#[path = "../classes/harrier/tests/class.rs"]
+mod harrier_class;
+#[path = "../classes/harrier/tests/snipe.rs"]
+mod harrier_snipe;
+#[path = "../classes/harrier/tests/world.rs"]
+mod harrier_world;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../zones/high_fells/tests/events.rs"]
@@ -132,6 +138,8 @@ mod pets_core;
 mod pets_fighting;
 #[path = "../systems/quest_tracker/tests/tracker.rs"]
 mod quest_tracker;
+#[path = "../items/ranged_weapons/tests/definitions.rs"]
+mod ranged_weapons_definitions;
 #[path = "../systems/realm/tests/realm.rs"]
 mod realm;
 #[path = "../systems/realm/tests/together.rs"]

@@ -1,0 +1,5 @@
+name = "ranged_weapons"
+version = "0.1.0"
+description = "Tags the stock bows, crossbows and slings 'ranged', for the classes that fight with them"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"

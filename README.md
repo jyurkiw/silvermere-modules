@@ -40,17 +40,18 @@ Each pack's design notes are in its `design/` folder. A pack lists the packs it 
 |---|---|
 | [warlock_weapon_enchants](abilities/spells/warlock_weapon_enchants) | Warlock weapon enchants: self buffs on the Warlock's weapon that add to each blow or build stacks with them, and feed the Warlock's attack spells. Flametongue (frost jet), Shock Strike (lightning bolt), Shining Strike (sunbolt), Athame (eldritch bolt), Accretion Blade (meteor swarm) and Wyrmtongue (dragonfire). Needs silvermere-lua's PRs #2-#24. |
 | [invisibility](abilities/spells/invisibility) | Invisibility (Mages) and Mercy (Priests): free level 14 self spells that make monsters half as likely to pick the caster, so they go for someone else in the room. Needs silvermere-lua's PRs #2-#24. |
-| [default_meditate](abilities/default_meditate) | Resting gives casters mana as well as hit points: on top of the usual tick every 30 seconds, a smaller one every 21 seconds while they rest, half the usual tick unless `rest_pct` says otherwise. Every stock casting class and the War Mage; Kai classes rest as before. |
+| [default_meditate](abilities/default_meditate) | Resting gives casters mana as well as hit points: on top of the usual tick every 30 seconds, a smaller one every 21 seconds while they rest, half the usual tick unless `rest_pct` says otherwise. Every stock casting class, the War Mage and the Harrier; Kai classes rest as before. |
 
 ### Classes
 
 | Pack | What it adds |
 |---|---|
 | [armsman](classes/armsman) | The Armsman: five tactics and five maneuvers (strike, kick, stomp, throw, sweep). Needs `armsman_weapons` and `help_format`. |
+| [harrier](classes/harrier) | The Harrier: a hunter with druid magic (Druid-2) who fights only with bows, slings and thrown weapons, in leather, with a buckler beside a one-handed thrown weapon. `snipe <monster> <direction>` draws a monster out of the next room, with the group it leads. A free hunting sling in Newhaven's weapon shop. Needs `ranged_weapons`, `armsman_weapons` and `help_format`. |
 | [kensei](classes/kensei) | The Kensei (Sword Saint): a duelist with one blade (one-handed blades and the Newhaven club, leather armour) who spends Kai on fifteen jutsu, listed by `jutsu`; the Mongoose jutsu dart into the next room to strike and back (`mongoose <direction> [foe]`). Four new swords sold in Kurogane's Forge, west of Helfgrim's Blades. Needs `commons` and `help_format`, and silvermere-lua's PR #61. |
 | [sohei](classes/sohei) | The Sohei (Warrior Monk): a Kai fighter in scale who swings a two-handed staff or club for heavy crits, with thirteen forms (the Ways of the Bull, the Meteor, the Hungry Ghost, the Typhoon ...), the Jade Ring Armoury above Colin's Maces and a Traveling Wagon near the Blue Tower. Needs `commons` and `help_format`. |
 | [war_mage](classes/war_mage) | The War Mage: a Battle-Mage who drives a spell through the weapon in hand (Spellstrike). No shield. Needs `help_format`. |
-| [warden](classes/warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets` and `help_format`, and silvermere-lua's PRs #2-#16. |
+| [warden](classes/warden) | The Warden: a fighter who tames the beasts around it (`tame`) and fights beside them. Two-handed and ranged weapons; armour from leather up to scale as it levels. Needs `pets`, `ranged_weapons` and `help_format`, and silvermere-lua's PRs #2-#16. |
 
 Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer), [smoke_binder](classes/smoke_binder) and [warlord](classes/warlord).
 
@@ -59,6 +60,7 @@ Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer)
 | Pack | What it adds |
 |---|---|
 | [armsman_weapons](items/armsman_weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
+| [ranged_weapons](items/ranged_weapons) | Tags the stock bows, crossbows and slings `ranged`, for the classes that fight with them (the Harrier and the Warden). Installed alone it changes nothing. |
 
 ### Monsters, quests and races
 
@@ -83,6 +85,8 @@ None yet.
 | [feedback](tools/feedback) | `#feedback <text>` for operators: notes what they typed, with the time, their character's name and the room they stand in, in the pack's own table. `#debug feedback` shows it, newest first ([README](tools/feedback/README.md)). Needs `debugger`, and pack tables on PostgreSQL. |
 | [help_format](tools/help_format) | A library for other packs: `class_help` lays out a class's HELP topic in the stock box (name and EXP, description, stats, abilities), and its parts build other boxes. |
 | [room_command](tools/room_command) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
+
+[`tools/good_monsters.py`](tools/good_monsters.py) isn't a pack: it writes the Harrier's list of good stock monsters from a game database.
 
 [`tools/zonemap.py`](tools/zonemap.py) isn't a pack: it lays a zone's rooms out on a grid and draws them, so two rooms never land on one spot (`python tools/zonemap.py`).
 
@@ -115,16 +119,18 @@ Classes:
 
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:classes/armsman    # with armsman_weapons, help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/harrier    # with ranged_weapons, armsman_weapons, help_format
 silvermere scripts install jyurkiw/silvermere-modules:classes/kensei     # with commons, help_format
 silvermere scripts install jyurkiw/silvermere-modules:classes/sohei      # with commons, help_format
 silvermere scripts install jyurkiw/silvermere-modules:classes/war_mage   # with help_format
-silvermere scripts install jyurkiw/silvermere-modules:classes/warden     # with pets, help_format
+silvermere scripts install jyurkiw/silvermere-modules:classes/warden     # with pets, ranged_weapons, help_format
 ```
 
 Items:
 
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:items/armsman_weapons
+silvermere scripts install jyurkiw/silvermere-modules:items/ranged_weapons
 ```
 
 Systems:

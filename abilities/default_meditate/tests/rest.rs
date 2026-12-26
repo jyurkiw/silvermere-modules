@@ -20,7 +20,7 @@ const SCRIPT: &str = include_str!("../default_meditate.lua");
 /// Every class the pack gives mana, with the school and magic level of its record, and a
 /// usual (30-second) tick's mana for the character `caster` makes. Their scores and level are picked so
 /// that a formula slightly off (the level, the divisor, the Druid mean) rounds differently.
-const CASTERS: [(&str, Magery, i16, i16); 11] = [
+const CASTERS: [(&str, Magery, i16, i16); 12] = [
     ("Mage", Magery::Mage, 3, 31),         // 130 * 81 * 5 / 1650
     ("Warlock", Magery::Mage, 2, 25),      // 130 * 81 * 4 / 1650
     ("Gypsy", Magery::Mage, 2, 25),        // the same
@@ -30,6 +30,7 @@ const CASTERS: [(&str, Magery, i16, i16); 11] = [
     ("Missionary", Magery::Priest, 2, 14), // the same
     ("Paladin", Magery::Priest, 1, 10),    // 73 * 81 * 3 / 1650
     ("Druid", Magery::Druid, 3, 24),       // (73 + 130) / 2 = 101, 101 * 81 * 5 / 1650
+    ("Harrier", Magery::Druid, 2, 19),     // 101 * 81 * 4 / 1650
     ("Ranger", Magery::Druid, 1, 14),      // 101 * 81 * 3 / 1650
     ("Bard", Magery::Bard, 2, 29),         // 150 * 81 * 4 / 1650
 ];

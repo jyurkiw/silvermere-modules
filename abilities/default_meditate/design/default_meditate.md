@@ -19,7 +19,7 @@ at least 1. It never goes past the caster's maximum. The casting stat depends on
 |---|---|---|
 | Mage | intellect | Mage (3), Warlock (2), Gypsy (2), War Mage (1) |
 | Priest | willpower | Priest (3), Cleric (2), Missionary (2), Paladin (1) |
-| Druid | the mean of willpower and intellect, rounded down | Druid (3), Ranger (1) |
+| Druid | the mean of willpower and intellect, rounded down | Druid (3), Harrier (2), Ranger (1) |
 | Bard | charm | Bard (2) |
 
 Example: a level 10 Mage with 90 intellect gets 90 * 30 * 5 / 1650 = 8 mana every 30 seconds,

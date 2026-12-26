@@ -1,0 +1,15 @@
+name = "harrier"
+version = "0.1.0"
+description = "The Harrier: a hunter with druid magic, bows and thrown weapons, who snipes monsters out of the next room"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "armsman_weapons", source = "jyurkiw/silvermere-modules:items/armsman_weapons" },
+  { name = "ranged_weapons", source = "jyurkiw/silvermere-modules:items/ranged_weapons" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]
+
+# design/harrier.md
+[settings]
+# the evil points for sniping a good monster: what the stock game charges for attacking one
+good_evil = 10
