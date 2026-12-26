@@ -28,3 +28,12 @@ doctest = false
 [[test]]
 name = "packs"
 path = "tests/packs.rs"
+
+# As silvermere-lua's own: unoptimised, the engine and Lua made these tests many times slower. It
+# changes no test: overflow checks and debug assertions stay on.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
