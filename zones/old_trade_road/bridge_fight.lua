@@ -260,6 +260,62 @@ sm.clause('old_trade_road_engineer_danger', function(p)
     end
 end)
 
+-- ---------------------------------------------------------------- his greeting
+
+-- whether `text` is what a player would call a monster named `name`: the start of it, or of it
+-- from any of its words on ('engineer', 'royal army eng')
+local function called(name, text)
+    name = name:lower()
+    if name:sub(1, #text) == text then return true end
+    for at in name:gmatch(' ()') do
+        if name:sub(at, at + #text - 1) == text then return true end
+    end
+    return false
+end
+
+-- whether `text` means the engineer in p's room, and nobody else there ('royal' could be an archer)
+local function means_engineer(p, text)
+    if #text < 3 then return false end
+    text = text:lower()
+    local found = false
+    for _, m in ipairs(sm.room.monsters(p.map, p.room)) do
+        if called(m.name, text) then
+            if m.number ~= ENGINEER then return false end
+            found = true
+        end
+    end
+    return found
+end
+
+-- On the quest, GREET ENGINEER and ASK ENGINEER say what to ask him about next. The game's own
+-- greeting can't change with the player, so this answers in its place.
+local function greet(p, name)
+    local stage = forde.stage(p)
+    if (stage ~= 'asked' and stage ~= 'won') or not means_engineer(p, name) then return false end
+    if stage == 'asked' and fight and p.map == MAP and p.room == BRIDGE then
+        p:tell('"Do I look all right? Help us!"')
+    elseif stage == 'asked' then
+        p:tell('The engineer keeps glancing up the road to the north. "You\'re not here about the planks, '
+            .. 'are you? It\'s the DANGER you want to ask about."')
+    elseif forde.has(p, forde.EMBLEM) then
+        p:tell('"Still here?" says the engineer. "Get that emblem to the commander, in the royal army '
+            .. 'encampment. SHOW it to her."')
+    else
+        p:tell('The engineer is still catching his breath. "We held. Somebody has to tell COMMAND about '
+            .. 'this."')
+    end
+end
+
+sm.command { word = 'greet', min = 3, run = function(p, words) return greet(p, table.concat(words, ' ')) end }
+
+sm.command {
+    word = 'ask', min = 3,
+    run = function(p, words)
+        if #words ~= 1 then return false end
+        return greet(p, words[1])
+    end,
+}
+
 -- ---------------------------------------------------------------- while it goes on
 
 sm.on('monster_choice', function(m, p)
