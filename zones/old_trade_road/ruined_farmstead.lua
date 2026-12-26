@@ -25,11 +25,27 @@ local BLOOD = sm.require('packs.old_trade_road.monsters.animated_bloods').BLOOD
 -- stock ones: the graveyard's two, and the wild dog
 local SKELETON, ZOMBIE, DOG = 11, 12, 50
 
--- The goblins have the run of the house: one a player turns up now and then, two at most, 3 minutes after the
+-- The goblins at the farmer's table and by his fire: there when a player walks in, and again 3 minutes after the
 -- last was killed.
 local function goblins()
-    return rb.lair{ type = 'arena-spawn', group = 'Wanderer', monsters = { { TRIBESMAN, weight = 4 },
-        { HUNTSMAN, weight = 2 }, RUSTLER }, min = 1, max = 2, chance = 25, regendelay = 3 }
+    return rb.lair{ type = 'den', group = 'Wanderer', monsters = { { TRIBESMAN, weight = 4 },
+        { HUNTSMAN, weight = 2 }, RUSTLER }, count = { [1] = 1, [2] = 1 }, delay = 3 }
+end
+
+-- Nothing lives here, but wanderers may come through.
+local QUIET = rb.spawn_group{ group = 'Wanderer', minlevel = 0, maxlevel = 0 }
+
+-- The attic's empty rooms: every third along each row, a step further on in the next, so no two are side by side
+-- and one is where the trapdoor comes up.
+local ATTIC_W, ATTIC_H = 6, 2
+local function attic_gaps()
+    local gaps = {}
+    for x = 0, ATTIC_W - 1 do
+        for y = 0, ATTIC_H - 1 do
+            if (x + y) % 3 == 0 then gaps[('%d,%d'):format(x, y)] = QUIET end
+        end
+    end
+    return gaps
 end
 
 -- One of the farm's dead in a grown-ups' bedroom, and what has come in to eat the rest.
@@ -43,7 +59,7 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_entrance',
         name = 'Ruined Farmhouse, Entrance',
         desc = [[A heavy door hangs askew, revealing a hearth with cold embers. The scent of old bread lingers in the air. East leads to a dim kitchen; west opens to a silent hallway.]],
-        spawn = goblins(),
+        spawn = QUIET,
         commands = nil,
     })
 
@@ -88,7 +104,7 @@ local function build_farm_house(road)
             [4] = [[A door leading into the ceiling lies open, and a cool draft flows into
             the hall.]]
         },
-        spawn = goblins(),
+        spawn = QUIET,
         room_blueprints = {
             room_desc = [[The hallway lies in ruins: splintered floorboards, shattered lanterns, and dried blood crusted on the walls. Several doors lead to bedrooms.]],
             verb_list = { 'continues', 'continues' },
@@ -129,13 +145,13 @@ local function build_farm_house(road)
         id = 'olgam_farmstead_farmhouse_study',
         name = 'Ruined Farmhouse, Study',
         desc = [[A single chair sits by a desk cluttered with ledgers and maps. A child's math tablet rests on the edge, half-erased.]],
-        spawn = rb.lair{ type = 'den', monsters = { { SKELETON, weight = 2 }, ZOMBIE }, count = 2, delay = 5 },
+        spawn = QUIET,
         commands = nil,
     })
 
     -- Farmhouse Attic
     rb.grid(road, {
-        width = 6, height = 2,
+        width = ATTIC_W, height = ATTIC_H,
         origin = 'olgam_farmstead_farmhouse_hallway_4', direction = rb.U,
         entry = { x = 0, y = 0 },
         grid_id_base = 'olgam_farmstead_farmhouse_attic_%d_%d',
@@ -146,6 +162,7 @@ local function build_farm_house(road)
         },
         spawn = rb.lair{ type = 'den', group = 'Wanderer', monsters = { { TRIBESMAN, weight = 3 },
             { CICADA, weight = 3 }, { RAVENS, weight = 2 } }, count = { [1] = 2, [2] = 1 }, chance = 50, delay = 5 },
+        grid_spawn_list = attic_gaps(),
         room_blueprints = {
             room_desc = [[A cramped crawlspace filled with dust and rot. Rusted tools hang 
                 from the ceiling, and a broken ladder creaks underfoot. An od royal army

@@ -128,45 +128,99 @@ fn a_grown_ups_bedroom_holds_a_zombie_and_two_that_came_to_eat() {
 }
 
 #[test]
-fn the_study_and_the_larder_keep_the_dead() {
+fn the_larder_keeps_the_dead() {
     let mut w = world();
     let id = player(&mut w, "Ayla", house("hallway_1"));
-    for (room, sizes) in [(house("study"), 2..=2), (named("larder"), 1..=2)] {
-        for here in drawn(&mut w, id, room, 20) {
-            assert!(sizes.contains(&here.len()), "{here:?}");
-            assert!(
-                here.iter().all(|n| n == "zombie" || n == "skeleton"),
-                "{here:?}"
-            );
-        }
+    for here in drawn(&mut w, id, named("larder"), 20) {
+        assert!((1..=2).contains(&here.len()), "{here:?}");
+        assert!(
+            here.iter().all(|n| n == "zombie" || n == "skeleton"),
+            "{here:?}"
+        );
     }
     lua::stop();
 }
 
+/// What a player finds who steps out of `from` into `to`, with no combat round after it.
+fn walks_in(w: &mut World, id: SessionId, from: RoomKey, dir: i16, to: RoomKey) -> Vec<String> {
+    clear(w, to);
+    w.wall += 3600;
+    put(w, id, from);
+    assert!(silvermere_engine::movement::move_user::move_user(
+        w, id, dir, 0
+    ));
+    assert_eq!(w.session(id).unwrap().room_key().unwrap(), to);
+    names(w, to)
+}
+
 #[test]
-fn goblins_have_the_run_of_the_house() {
+fn goblins_are_in_the_kitchen_and_the_sitting_room_as_a_player_walks_in() {
     let mut w = world();
     let goblins = ["goblin tribesman", "goblin huntsman", "goblin rustler"];
-    let id = player(&mut w, "Ayla", house("hallway_1"));
-    for key in [
-        house("entrance"),
-        house("kitchen"),
-        named("sitting_room"),
-        house("hallway_3"),
-    ] {
-        put(&mut w, id, key);
-        for _ in 0..80 {
-            rooms::tick(&mut w);
+    let door = house("entrance");
+    let id = player(&mut w, "Ayla", door);
+    for (dir, key) in [(EAST, house("kitchen")), (NORTH, named("sitting_room"))] {
+        let mut sizes = BTreeSet::new();
+        for _ in 0..30 {
+            let here = walks_in(&mut w, id, door, dir, key);
+            assert!(
+                here.iter().all(|n| goblins.contains(&n.as_str())),
+                "{here:?}"
+            );
+            sizes.insert(here.len());
         }
-        let here = names(&w, key);
-        assert_eq!(here.len(), 1, "one a player: {here:?}");
-        assert!(goblins.contains(&here[0].as_str()), "{here:?}");
+        assert_eq!(sizes, BTreeSet::from([1, 2]), "{key:?}");
     }
     lua::stop();
 }
 
 #[test]
-fn the_attic_has_cicadas_goblins_and_ravens_in_half_its_rooms() {
+fn nothing_lives_in_the_entrance_the_hallway_or_the_study() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", house("kitchen"));
+    let halls = (1..=4).map(|n| house(&format!("hallway_{n}")));
+    for key in [house("entrance"), house("study")].into_iter().chain(halls) {
+        let all = drawn(&mut w, id, key, 40);
+        assert!(all.iter().all(Vec::is_empty), "{key:?}: {all:?}");
+    }
+    lua::stop();
+}
+
+/// The cells of a grid where something is drawn in 30 tries, as rows from the north.
+fn lairs(w: &mut World, id: SessionId, name: &str, width: i32, height: i32) -> Vec<String> {
+    let mut rows = Vec::new();
+    for y in (0..height).rev() {
+        let mut row = String::new();
+        for x in 0..width {
+            let all = drawn(w, id, farm(&format!("farmstead_{name}_{x}_{y}")), 30);
+            row.push(if all.iter().all(Vec::is_empty) {
+                '-'
+            } else {
+                'L'
+            });
+        }
+        rows.push(row);
+    }
+    rows
+}
+
+#[test]
+fn a_third_of_the_attic_and_the_loft_have_no_lair() {
+    let mut w = world();
+    let id = player(&mut w, "Ayla", house("hallway_4"));
+    assert_eq!(
+        lairs(&mut w, id, "farmhouse_attic", 6, 2),
+        ["LL-LL-", "-LL-LL"]
+    );
+    assert_eq!(
+        lairs(&mut w, id, "loft", 6, 3),
+        ["LL-LL-", "-LL-LL", "L-LL-L"]
+    );
+    lua::stop();
+}
+
+#[test]
+fn an_attic_lair_holds_cicadas_goblins_or_ravens_half_the_time() {
     let mut w = world();
     let id = player(&mut w, "Ayla", house("hallway_4"));
     let all = drawn(&mut w, id, house("attic_3_1"), 200);
@@ -572,7 +626,7 @@ fn the_loft_is_over_the_whole_barn_and_full_of_flocks() {
         }
     }
     let id = player(&mut w, "Ayla", ladder);
-    let all = drawn(&mut w, id, loft(3, 1), 200);
+    let all = drawn(&mut w, id, loft(3, 2), 200);
     let full = all.iter().filter(|v| v.len() == 1).count();
     assert!((70..=130).contains(&full), "{full} of 200");
     let kinds: BTreeSet<_> = all.into_iter().flatten().collect();

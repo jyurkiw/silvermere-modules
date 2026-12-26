@@ -95,8 +95,17 @@ local function loft(road)
         verb_list = { 'continues', 'spreads out' },
         room_exit_noun = 'loft'
     }
-    -- mostly quiet: a flock in about half the rooms
+    -- mostly quiet: a flock half the time in two rooms of three
     local flocks = rb.lair{ type = 'den', monsters = { RAVENS, RATS }, count = 1, chance = 50, delay = 8 }
+    -- never one in the rest: every third along each row, a step back in the next, so no two are side by side and
+    -- one is where the ladder comes up
+    local quiet = rb.spawn_group{ group = 'Lair', minlevel = 0, maxlevel = 0 }
+    local gaps = {}
+    for x = 0, 5 do
+        for y = 0, 2 do
+            if (x + y) % 3 == 1 then gaps[('%d,%d'):format(x, y)] = quiet end
+        end
+    end
     rb.grid(road, {
         width = 6, height = 3,
         origin = ID:format(0, 1), direction = rb.U,
@@ -129,6 +138,7 @@ local function loft(road)
             },
         },
         spawn = flocks,
+        grid_spawn_list = gaps,
         room_blueprints = blueprint,
     })
 end
