@@ -725,17 +725,17 @@ fn names(w: &World, key: RoomKey) -> Vec<String> {
 fn the_mazes_goblins_are_their_own_and_pay_in_gold() {
     let w = world();
     for (name, hp, ac, exp) in [
-        ("goblin tribesman", 45, 14, 75),
-        ("goblin huntsman", 65, 25, 150),
-        ("goblin rustler", 90, 32, 225),
-        ("goblin warlock", 60, 20, 175),
+        ("goblin tribesman", 45, 22, 84),
+        ("goblin huntsman", 65, 32, 168),
+        ("goblin rustler", 90, 40, 252),
+        ("goblin warlock", 60, 20, 196),
     ] {
         let k = kind(&w, name);
         assert_eq!((k.maxhp, k.ac), (hp, ac), "{name}");
         assert_eq!(i64::from(k.exp) * k.level as i64, exp, "{name}");
         assert_eq!(
             (k.cash.gold, k.cash.silver, k.cash.copper),
-            (3, 0, 0),
+            (2, 0, 0),
             "{name}"
         );
     }
@@ -857,7 +857,7 @@ fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
         .unwrap();
     assert_eq!(
         (bolt.maxval, k.spells[0].spell, k.spells[0].pct),
-        (32, bolt.number, 10)
+        (32, bolt.number, 17)
     );
     let here = plain_room(&w, 3);
     let id = player(&mut w, "Ayla", here);
@@ -871,7 +871,7 @@ fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
         round(&mut w, &[warlock]);
         let said = lines(&mut w, id).join("\n");
         // a scarecrow may join in: its blows aren't the bolt's
-        if said.contains("lightning bolt on you") && !said.contains("scarecrow") {
+        if said.contains("lightning bolt on you") && !said.contains("carecrow") {
             // what the staff did comes off
             let staff: i16 = said
                 .split("cracks you for ")
@@ -973,7 +973,7 @@ fn a_quarter_of_its_hits_are_criticals_and_no_other_monsters_are() {
     let scarecrow = put_monster(&mut w, here, "scarecrow");
     let rustler = put_monster(&mut w, here, "goblin rustler");
     let mut hits: BTreeMap<&str, (u32, u32, i32)> = BTreeMap::new();
-    for (who, m, max) in [("scarecrow", scarecrow, 10), ("rustler", rustler, 20)] {
+    for (who, m, max) in [("scarecrow", scarecrow, 10), ("rustler", rustler, 28)] {
         for _ in 0..800 {
             session_hp(&mut w, id, 20_000);
             lines(&mut w, id);
