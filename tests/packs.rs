@@ -158,6 +158,8 @@ mod red_valley_zone;
 mod reference;
 #[path = "../reference/generate.rs"]
 mod reference_generate;
+#[path = "../systems/renew_buffs/tests/renew.rs"]
+mod renew_buffs;
 #[path = "../races/rimeborn/tests/race.rs"]
 mod rimeborn_race;
 #[path = "../systems/rng_guard/tests/guard.rs"]

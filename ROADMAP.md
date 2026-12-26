@@ -18,6 +18,7 @@ Last updated: 2026-12-22.
 | `invisibility` | Changing who monsters pick | [invisibility.md](abilities/spells/invisibility/design/invisibility.md) |
 | `default_meditate` | Mana while resting | [default_meditate.md](abilities/default_meditate/design/default_meditate.md) |
 | Classes | Armsman (and its weapons), Kensei, Sohei, War Mage, Warden | `classes/*/design/` |
+| `renew_buffs` | Every buff can be cast again before it runs out | [renew_buffs.lua](systems/renew_buffs/renew_buffs.lua) |
 | `rng_guard` | Each pack's scripts draw from a random stream of their own, so seeded runs match the stock game | [rng_guard.lua](systems/rng_guard/rng_guard.lua) |
 
 ## Next, in this repo

@@ -81,13 +81,13 @@ end)
 
 | Hook | Arguments | Return | Tier | Used by |
 |---|---|---|---|---|
-| `cast` | player, target or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | war_mage, warden, warlock_weapon_enchants |
+| `cast` | player, target or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | war_mage, warden, warlock_weapon_enchants, renew_buffs |
 | `cast_done` | player, target or nil, spell number, `r` | — (after the cast went off) | Action | warlock_weapon_enchants |
 | `monster_cast` | monster, target player or nil, spell number, `c` | change `c`; `false` cancels the cast | Action | old_trade_road |
 | `monster_cast_done` | monster, target player or nil, spell number, `r` | — (after a monster's cast) | Action | — |
 
 - **`cast`'s `c`:**
-  - `chance_add`, `energy`, `energy_if_failed` and `then_melee` to change.
+  - `chance_add`, `energy`, `energy_if_failed`, `then_melee` and `renew` to change. `renew = true` lets a spell that raises a stat be cast again while it's still on.
   - `auto`, `at`, `blow_energy` and `fast_bonus` to read.
 - **`cast_done`'s `r`:** `outcome` (`"success"` or `"failed"`), `damage`, `killed`, `auto` and `rolled` (the strength rolled, before resistance).
 - **`monster_cast`** runs before every monster cast, before its cast roll. `c.kind` says where it comes from: `"attack"` (a spell attack), `"hit"` (an attack's hit spell), `"spells"` (its spell list), `"create"` or `"death"`.
