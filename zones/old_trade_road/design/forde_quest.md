@@ -19,6 +19,10 @@ emblem, the knighting), `bridge_fight.lua` (the fight), `knightly_cloak.lua` (th
 
 "The commander" is the captain in the Command Pavilion (`camp_captain`). Once per character.
 
+GREET ENGINEER, or ASK ENGINEER, says what to ask next: on step 2 he brings up the DANGER ("Do I
+look all right? Help us!" during the fight), once the orcs are dead COMMAND, and with the emblem in
+hand he says to SHOW it to the commander. Anyone else gets his usual line about the planks.
+
 Other answers: ASK ENGINEER DANGER by someone not on the quest: "Danger? Rotten planks, mostly.
 Mind your step." During the fight: "Do I look all right? Help us!" After it: "We're all right,
 thanks to you. Ask me about COMMAND." The emblem can be had again if lost, one at a time, until

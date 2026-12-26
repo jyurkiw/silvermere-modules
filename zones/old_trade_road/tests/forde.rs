@@ -285,6 +285,41 @@ fn asking_again_starts_no_second_fight_and_winning_it_once_is_enough() {
 }
 
 #[test]
+fn the_engineers_greeting_says_what_to_ask_next() {
+    let mut w = world();
+    let id = join(&mut w, "Ayla", "warmage_camp", 1);
+    let other = join(&mut w, "Bran", BRIDGE, 2);
+    orcs_to_come(2, 2);
+    let both = |w: &mut World, id, want: &str| {
+        for line in ["greet engineer", "ask engineer", "ask eng"] {
+            let got = flat(&say(w, id, line));
+            assert!(got.contains(want), "{line}: {got}");
+        }
+    };
+    go(&mut w, id, BRIDGE);
+    both(&mut w, id, "Rotten through");
+    go(&mut w, id, "warmage_camp");
+    say(&mut w, id, "ask forde errand");
+    // his own greeting still works beside the engineer's
+    assert!(flat(&say(&mut w, id, "ask forde")).contains("Got an ERRAND"));
+    go(&mut w, id, BRIDGE);
+    both(&mut w, id, "It's the DANGER you want to ask about");
+    assert!(flat(&say(&mut w, id, "greet royal army engineer")).contains("DANGER"));
+    // an answer is still an answer
+    assert!(say(&mut w, id, "ask engineer bridge").contains("Three weeks"));
+    // only for those on the quest
+    both(&mut w, other, "Rotten through");
+    say(&mut w, id, "ask engineer danger");
+    both(&mut w, id, "Help us!");
+    kill_orcs(&mut w, id);
+    seen(&mut w, id);
+    both(&mut w, id, "tell COMMAND");
+    say(&mut w, id, "ask engineer command");
+    both(&mut w, id, "Get that emblem to the commander");
+    lua::stop();
+}
+
+#[test]
 fn two_players_share_the_fight_and_its_end() {
     let mut w = world();
     let ayla = join(&mut w, "Ayla", "warmage_camp", 1);
