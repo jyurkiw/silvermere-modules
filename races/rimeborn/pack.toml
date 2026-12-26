@@ -1,0 +1,9 @@
+name = "rimeborn"
+version = "0.1.0"
+description = "The Rimeborn: a people of the far north, as strong as Humans and as hardy as Dwarves"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+  { name = "help_format", source = "jyurkiw/silvermere-modules:tools/help_format" },
+]

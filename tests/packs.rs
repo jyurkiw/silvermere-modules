@@ -34,6 +34,8 @@ mod commons_combat;
 mod commons_monsters;
 #[path = "../systems/commons/tests/powers.rs"]
 mod commons_powers;
+#[path = "../systems/commons/tests/races.rs"]
+mod commons_races;
 #[path = "../systems/commons/tests/rooms.rs"]
 mod commons_rooms;
 #[path = "../systems/commons/tests/spawns.rs"]
@@ -148,6 +150,8 @@ mod red_valley_stars;
 mod red_valley_story;
 #[path = "../zones/red_valley/tests/zone.rs"]
 mod red_valley_zone;
+#[path = "../races/rimeborn/tests/race.rs"]
+mod rimeborn_race;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]

@@ -60,7 +60,13 @@ Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer)
 |---|---|
 | [armsman_weapons](items/armsman_weapons) | Throwing weapons and the shops that sell them, the Black Steel Chakram, Mjolnir and the Incineration Gavel, and the stock weapons tagged for throwing. |
 
-### Monsters, quests and races
+### Races
+
+| Pack | What it adds |
+|---|---|
+| [rimeborn](races/rimeborn) | The Rimeborn: a people of the far north, as strong as Humans and as hardy as Dwarves. Carries 10% more, resists cold, suffers from fire; +20% experience. Needs `commons` and `help_format`. |
+
+### Monsters and quests
 
 None yet.
 
@@ -68,7 +74,7 @@ None yet.
 
 | Pack | What it adds |
 |---|---|
-| [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it; `commons.spawns` gives a room its own list of monsters, spawned each round while a player is there; `commons.rooms` lays out a zone's rooms as a graph of paths, branches, loops, single rooms, grids and polygons, and `commons.monsters` builds a monster and its messages in one call ([README](systems/commons/README.md)). Installed alone it changes nothing. |
+| [commons](systems/commons) | A library for other packs: the shared helpers over silvermere's hooks and calls (`sm.require('packs.commons.commons')`). `commons.combat` has lucky crits and sure blows, on the roll hooks; `commons.walk` has walks with `'random'`, `on_done` and the hand-over from a blow, and `way_back`; `commons.powers` lists the spellbook as the stock list does, under a pack's name for it; `commons.spawns` gives a room its own list of monsters, spawned each round while a player is there; `commons.rooms` lays out a zone's rooms as a graph of paths, branches, loops, single rooms, grids and polygons, `commons.monsters` builds a monster and its messages in one call, and `commons.races` has a pack's race count as a stock one in the game's text scripts ([README](systems/commons/README.md)). Installed alone it changes nothing. |
 | [events](systems/events) | World events: things that happen on their own, in stages, over the game's long tick (30 seconds), for other packs to define. They start by the clock or by chance once players are on, go on after a restart, and always end. An event can send out bands of monsters that walk a route over several maps, and set kinds at war with each other, whose fights go on with nobody there. `SYS EVENTS` shows and runs them, and `#debug spawn event` tries one out. Needs `debugger`, and silvermere-lua's pull requests #143 to #150. |
 | [pets](systems/pets) | Pets: a monster of your own that follows you and fights beside you, kept across logoffs, with a bonus when it's weaker than you. Other packs give the pets (the Warden tames them). Needs silvermere-lua's owned monsters and pack settings (its PRs #2-#13). |
 | [quest_tracker](systems/quest_tracker) | Quests for quest packs: a pack defines its quests and kill objectives, the tracker counts kills for the players a quest credits and tells them their progress (`Orcs slain at the orc hole: 4/10`), and the pack starts, checks and finishes them and gives the rewards ([tutorial](book/src/tutorials/quests.md)). Keeps everything in its own pack tables, so it needs `[scripts.tables]` on PostgreSQL, and silvermere-lua's pack tables (its PRs #98-#112). |
@@ -125,6 +131,12 @@ Items:
 
 ```bash
 silvermere scripts install jyurkiw/silvermere-modules:items/armsman_weapons
+```
+
+Races:
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:races/rimeborn   # with commons, help_format
 ```
 
 Systems:

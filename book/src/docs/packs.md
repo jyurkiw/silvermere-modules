@@ -81,6 +81,7 @@ local commons = sm.require('packs.commons.commons').at_least(1)
   - `combat.sure_blows(function(attacker, defender, r) return chance end)`, at load: a flat chance to land (0-100) in place of the game's, and no dodge. `nil` leaves the blow alone.
   - `combat.extra_blow(p, { target = m, hit_chance = 95, crit_rolls = 2, ... })`: `p:extra_blow` with a sure and a lucky option for that blow alone. A pack that only does this calls `combat.use()` at load.
   - The answers are asked for every blow, a player's, a monster's and a script's extra blow, with the roll hook's `r` (`r.move`, `r.extra`), so each picks its own blows.
+- **`commons.races`**: `races.counts_as(race, like)`, at load: a pack's race passes the stock text scripts' lines for a stock race, such as the Mystics' fighting forms.
 - **`commons.powers`**: the spellbook listed as the stock SPELLS and POWERS list it, over silvermere's read-only `p:book()`.
   - `powers.show(p, 'jutsu')` sends "You have the following jutsu:", the columns (Kai for a Kai class, Mana for any other) and a row a power, or "You have no jutsu.". Left out, the name is the stock one, `powers` or `spells`. It doesn't refuse the wrong class as the stock commands do: the pack's command decides.
   - `powers.lines(p, what)` gives the same lines, for a pack that adds to them before sending each with `p:tell`.
