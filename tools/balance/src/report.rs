@@ -332,7 +332,7 @@ pub fn run(db: &Path, out: &Path) -> anyhow::Result<()> {
         let r = stock
             .races
             .iter()
-            .find(|r| r.number == race_of(c))
+            .find(|r| r.number == race_of(&stock.races, c))
             .context("a race")?;
         classes.push(Class {
             key: key.clone(),

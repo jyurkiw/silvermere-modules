@@ -15,16 +15,20 @@ A character walks a real loop in the real engine for hours of game time, with no
 - **What's measured:** experience an hour, deaths, time spent fighting, walking and resting, and laps.
 - **For each class and level:** the loop that earns it most in a night, and the average of its best five, so one lucky loop doesn't decide it.
 - **Same characters as before:** every class, every even level, shop gear, the same races.
-- **Gold too,** what the loop drops, since that's what holds a low level back.
+- **Gold too,** the coins a loop drops, since that's what holds a low level back. Of the rest only a short list of common things worth carrying is picked up and sold (`sells` in `defaults.toml`).
+- **No bosses.** On a busy realm they're always dead or camped, and the good chests are on somebody's timer. So a monster there's only one of is never there (`bosses` in `defaults.toml`).
 
 ## Money
 
 The first run let everybody buy any one thing up to a price for their level, which put full plate on a level 10 Warrior and gave casters their spells for nothing. Now each has **so much gold for gear and spells together**, at what the shops really ask: the item's cost, the shop's markup and the buyer's Charm, by the game's own sum.
 
 - **Alone,** a character has what it earned itself.
-- **A party has one pot,** and more a head. All its members shop under one price limit, raised until the pot is spent. Whoever is content with cheap leather stops there, and what they leave goes to the one in plate and those who need scrolls.
+- **A party has one pot,** and more a head.
+- **It's spent as a player spends it,** what matters most for everybody first: spells that hurt and heal, with one good blessing and one to hinder a crowd; then armour for the body and legs, which stops the most; then a weapon; then all the rest. Of each there's one price limit for the whole party, as high as what's left allows, so whoever is content with cheap leather leaves the money to the one in plate.
+- **Every spell on the way is paid for,** those outgrown too.
+- **Only what's really on sale:** no shop without a room, and nothing a shop never gets in again.
 
-What's known: nothing heavier than scale and chain at 6 or 7, and about 4,000 gold a head banked by a party of five at 11 to 13, its spells already bought. The rest of the scale is a guess, to be replaced by what the loops turn out to pay.
+How much there is comes from the loops themselves: the experience a level takes, times the coins a place pays for it. A party leaves Newhaven with little; the slums pay about 12 gold for 1,000 experience till they're empty at 6; most places after them pay 2 to 4, some nothing. The figures in `defaults.toml` are on the low side on purpose.
 
 ## The script
 
@@ -33,7 +37,7 @@ It plays as MudPlay does with its settings as they come, but for running:
 | | |
 |---|---|
 | Rest | below 60% hit points or 30% mana, until 95% |
-| Run | never: everybody fights until they drop. `--run 20` turns MudPlay's own setting on |
+| Run | never: everybody fights until they drop. `run_below = 20` turns MudPlay's own setting on |
 | Heal | in a fight below 70%, a bigger one below 40% |
 | Keep lasting spells up | while mana is above 70% |
 | Sneak | between rooms, if the class can |
@@ -41,9 +45,29 @@ It plays as MudPlay does with its settings as they come, but for running:
 
 **Two settings are chosen for each class** by trying them: what it attacks with, and the most monsters it will take on in one room. A script's owner would set those. Everything else is the same for everybody.
 
+**Mana, in a party.** This is how somebody who plays such a party does it:
+
+- The party stops for a **healer's** mana, and nobody else's.
+- **Poison** is cured between fights by whoever has a spell for it. Nobody can rest while poisoned, so without one a poisonous place is far worse than it looks.
+- **A mage strikes by hand** and saves its mana for blessings and for area spells at four or more. When its mana is within a tick of full, it throws a bolt: the tick would be lost.
+- **A druid** heals and fights with spells, both, so its party stops a lot. It's better off alone.
+- **Blessings go on whoever they help,** as far as the mana that comes back pays for them.
+
+It matters: at level 12 on the first loop, a party whose mage throws all it has and is waited for earns a third less.
+
+Alone, everybody waits for their own mana.
+
+**Coins are heavy,** three of them as much as one of anything else, and over two thirds of what they can carry a party walks slowly. So whoever has most room picks them up, and when everybody is just under a heavy load they go to the bank (`bank_at` in defaults.toml). It takes them as long as the way there and back is at their own pace, by ways anybody can go. What they might meet on it is left out.
+
+**Who drops can be helped up.** At 0 hit points a character lies there bleeding until somebody types `aid`, and then gains 1 every 30 seconds; a heal cast on it by name lands too. So whoever is beside it aids it, whoever can heal by name does, the party stays till it's up, and the leader invites it again, all as MudPlay does. When the leader drops the night is over: its client forgets the party.
+
+**The leader waits for whoever is held or knocked flat,** as a follower's client asks it to: the game puts a follower who can't move off the party's list. If it happens as the leader sets off, it goes back a room and invites them again, for two minutes at the most.
+
+**Some monsters are skipped.** The gigantic black ooze takes 40 off every blow and heals faster than a party hurts it, so a script that attacks it stands there all night. Nobody attacks what's on the `skip` list, nor rests or casts beside it: they walk on. It's MudPlay's own list.
+
 **Nobody runs.** MudPlay would, below 20%, but what runs from a party has to be fetched, and fetching by script is flaky, so people turn it off. That's also how the first test was fought.
 
-**Fighters carry a shield** and a one-handed weapon where they can (`--shield`), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
+**Fighters carry a shield** and a one-handed weapon where they can (`shield` in [defaults.toml](../defaults.toml)), as people play them. It matters: on the first loop a Warrior alone lasts the night 0 times in 30 at level 8 and 25 in 30 at level 11, and somebody who runs it says a lone character manages it from 11 or 12. With the hardest-hitting two-hander, and running, it looked possible at 8.
 
 ## When it goes wrong
 
@@ -64,7 +88,7 @@ A stealth class's value is set by the way scripts reliably play it:
 
 Both are tried, and the better at each level is kept. The stab may be made with its own weapon, changed for the usual one afterwards, as MudPlay does. The first run used one weapon for both.
 
-**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `--slow` loads the leader to just past that line.
+**In a party the leader sets the pace.** Followers who sneak try again for as long as the leader is still walking, and somebody seen coming in gets no backstab. So a leader slowed by weight (over two thirds of what they can carry) gives them more tries: about 40% to 60% more backstabs a lap on the first loop. `slow = true` loads the leader to just past that line.
 
 It still didn't pay there. Three stealth classes with a slow leader earned about 15% less in a night, and lost no fewer people; one Thief in a party of five made no clear difference. Time spent walking earns nothing. So gear leaves room for rope and coins, and going slowly is only ever tried on purpose. Harder loops may answer differently.
 
@@ -86,6 +110,8 @@ Built after the solo run, on the same loops and script. A party fights **tougher
 - **What a class is worth to a party:** the same party with that class in one place, against the others that could fill it. Each class is tried as leader and as follower, for a class can be poor at one and very good at the other.
 
 That may move the heavy armour classes up again: alone, armour's lead has nearly gone by level 50, but alone nobody has to stand in front.
+
+**The party for comparing classes is three:** Warrior, Cleric and Warlock. Alone, in twos and in threes is how most people play; five takes a lot of organizing. One of the three is swapped for the class under test, in the place it would take: Witchunter, Paladin or Ranger for the Warrior; Priest, Missionary or Druid for the Cleric; and for the Warlock every other default class, the Druid again among them ([parties/classes.toml](../parties/classes.toml)).
 
 ## Fair value
 

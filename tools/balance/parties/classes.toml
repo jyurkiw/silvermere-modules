@@ -1,0 +1,26 @@
+# Every default class in a party of three: the base, and then the base with one of them swapped
+# for the class under test, in the place it would take in a real party.
+name = "Classes"
+loop = "Caverns Under Black House"
+levels = [6, 8, 10, 12]
+
+[[member]]               # the first one leads
+class = "Warrior"
+
+[[member]]
+class = "Cleric"
+
+[[member]]
+class = "Warlock"
+
+[[swap]]
+out = "Warrior"
+in = ["Witchunter", "Paladin", "Ranger"]
+
+[[swap]]
+out = "Cleric"
+in = ["Priest", "Missionary", "Druid"]
+
+[[swap]]
+out = "Warlock"
+in = ["Mage", "Druid", "Gypsy", "Bard", "Thief", "Ninja", "Mystic"]

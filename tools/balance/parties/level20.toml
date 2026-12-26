@@ -1,0 +1,35 @@
+# What is the attack spell of level 20 worth? Mage, priest and druid magic all get one. Each
+# caster as usual, and throwing bolts only when its mana is full anyway ("crowd").
+name = "Level 20"
+loop = "Orc Barracks (medium)"
+levels = [19, 20]
+
+[[member]]
+class = "Warrior"
+
+[[member]]
+class = "Cleric"
+
+[[member]]
+class = "Warlock"
+
+[[swap]]
+out = "Warlock"
+spells = "crowd"
+
+[[swap]]
+out = "Warlock"
+in = ["Mage"]
+
+[[swap]]
+out = "Cleric"
+spells = "crowd"
+
+[[swap]]
+out = "Cleric"
+in = ["Priest", "Druid"]
+
+[[swap]]
+out = "Cleric"
+in = ["Priest", "Druid"]
+spells = "crowd"
