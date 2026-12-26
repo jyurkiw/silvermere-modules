@@ -21,13 +21,30 @@ balance load  --pack red_valley,west_wood            # how long a start takes, r
 
 A line is: the monster, level and party (W, M, P), how many fights were won, how long a won one took, the hit points it cost, the rest it took to get back to 85% (and 75% of the mana), what it pays, and experience an hour for each.
 
-What comes next, measuring what each class is worth: [design/power.md](design/power.md).
+## What each class is worth
+
+Every class at every even level against every ordinary lair of the stock game, on every core ([design/power.md](design/power.md)):
+
+```sh
+cargo build --release
+balance check                      # the same fights on 1 thread and on all must go the same way
+balance power --quick --out quick  # five levels and fewer fights: about three minutes
+balance power                      # all of it: some hours. Stopped, the same command goes on
+balance report                     # results/report.html, and results/summary.md
+balance lairs                      # the opponents, easiest first
+```
+
+The first full run: [design/results.md](design/results.md). `--threads` leaves some cores for you. `results/` stays on your machine: it names stock monsters.
 
 ## Who fights
 
-- A human whose points went where the class wants them, with the engine's own character maker. Hit points are half of what each level could have given.
-- **Gear:** in each place the best thing a stock shop sells, that isn't limited, their class and level may use and fits a purse of 1,000 gold at 10, 4,000 at 15, 15,000 at 20, 60,000 at 30 and 250,000 at 40.
-- **A warrior** attacks. **A mage** keeps blur, armour and a shield up, and casts the hardest bolt there's mana for four of. **A priest** heals whoever is under 60%, and fights.
+Any class, made from its own record: `--party warrior`, `--party 'mage+priest'`.
+
+- **Race:** Halfling for a class with stealth, Human for one with spells, and Half-Orc for the rest.
+- **Stats** go up level by level, and are never taken back. Hit points are half of what each level could have given.
+- **Gear:** in each place, what makes the best fighter of what stock shops sell, that isn't limited or cursed, that their class and level may use, fits the purse (1,000 gold a piece at 10, 4,000 at 15, 15,000 at 20, 60,000 at 30 and 250,000 at 40) and leaves them light enough to fight.
+- **Spells:** those there's a scroll of, or a Kai class's powers. Lasting ones are up when the fight starts.
+- **In a fight:** a class with stealth hides once and backstabs, anybody heals when under half (in a party, whoever is under 70%), and a caster throws the most damage it can afford.
 - The first to fall ends the fight, as lost. Nobody runs, drinks or steps out to rest, so a careful player does better.
 
 ## Keeping it right

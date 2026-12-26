@@ -1,6 +1,6 @@
 # What is a class worth? (design)
 
-**Status: approved. Being built, step by step (the end of this page).**
+**Status: approved, and steps 1 to 4 (the end of this page) are built.** Measuring showed the engine to be fast enough for something simpler than the search first planned: every class fights every lair. This page describes what was built.
 
 The question is which classes' experience values are too high, and which are too low. To answer it, every class fights the stock game's lairs, alone, at every even level. How hard a lair it can beat is its **power**, and its power against what its levels cost says what its experience value should be.
 
@@ -14,6 +14,8 @@ For each class, two suggested experience values beside the one it has:
 |---|---|
 | **Fair by strength** | as strong as the middle stock class that has earned the same experience |
 | **Fair by time** | as quick to level, hunting alone, as the middle stock class |
+
+A class is called too cheap or too dear only when both say so.
 
 The first is the main one. The second is there because a class may win hard fights but earn slowly, or the other way round. Where the two disagree, both are shown.
 
@@ -50,26 +52,27 @@ The first rule that fits is the one that counts: the Mystic has Kai, but stealth
 
 That's 15 builds at 25 levels: 375 points. Any other race can be asked for.
 
-**Stats.** Each class starts from a hand-written order of milestones: strength for heavy armour, agility for criticals and stealth, the casting stat for casters, health for everybody. Points are spent level by level and never taken back, as in the game. Then the tool tries moving points about at a few levels, and keeps what wins more. It reports where that differs from the milestones.
+**Stats.** Each class starts from a hand-written order of milestones: strength for heavy armour, agility for criticals and stealth, the casting stat for casters, health for everybody. Points are spent level by level and never taken back, as in the game. Then the tool tries every order of the stats that matter to the class, at five levels, and keeps the one that wins most.
 
 **Gear** is what stock shops sell, unlimited, that the class, level and strength allow, and that fits the level's purse (the purses `balance` has now). Armour comes in tiers as a character can wear and afford the next. Better gear is a later curve over this one.
 
 **Spells** are the class's own, as its level gives them.
 
-**No potions, no running away.** Everybody starts whole, with their lasting spells up.
+**No potions, no running away.** Everybody starts whole, with their lasting spells up: those of a minute or more that make them better, by the engine's own numbers.
 
 ### How they play
 
-- **Basic:** one set of rules for any class. Open with a backstab if you can hide, heal when low, use the hardest attack there's mana for (an area spell when there's more than one to hit), and otherwise swing. It's built from the class's record, so a new class needs no new code.
+- **Basic:** one set of rules for any class. Open with a backstab if you can hide, heal when low, use the hardest attack there's mana for (an area spell when there's more than one to hit), and otherwise swing. It's built from the class's record, so a new class needs no new code. Which weapon, which attack, whether to cast, and which hindering spell to open with are each tried in fights, and kept if they win more. It knows which spells do nothing to the living or the dead, and which monsters resist fire.
 - **Practised:** a short playbook in the class's own pack, for one that needs its powers used well. A class without one is measured with the basic rules, and marked so.
 
 The stock classes are measured with the basic rules. A class whose play the rules get wrong is a fault in the rules, to mend before its number is believed.
 
 ## What they fight
 
-**Every ordinary lair:** 3,102 rooms, but only 721 different mixes of monsters and lair size, so there are 721 opponents.
+**Every ordinary lair:** 2,946 rooms, but only 669 different mixes of monsters and lair size, so there are 669 opponents.
 
 - **Bosses are left out:** any monster that takes an hour or more to come back.
+- **Good folk are left out:** guards, rangers and others it's an evil act to attack. They never start a fight, and nobody levels on them.
 - **A lair is filled for each fight as the game fills it,** its monsters picked at random from its band. So a mix turns up as often as players meet it.
 - **All of a lair's monsters fight at once.**
 
@@ -86,30 +89,30 @@ A **rating** counts doublings: one point more is twice the danger. It's only a f
 
 ## Finding a class's power
 
-**Power is the rating of the lair a character beats 75% of the time.** For each point:
+**Power is the rating of the lair a character beats 75% of the time.** For each class and level:
 
-1. **Search.** A binary search over the ranked lairs, up to 50 fights each. 50 wins or 50 losses in a row settle it: the true rate is then almost surely over 90% or under 10%. A clear result sooner stops sooner.
-2. **Measure.** About 30 lairs around the place it found, some easier and some harder, a few hundred fights each. More go to those nearest 75%, up to 1,000, which puts a lair's rate within about 3 points.
-3. **Fit.** A curve of wins against rating through all of them gives the 75% point, and its margin. One odd lair can't throw it.
+1. **Every lair, 50 fights.** All won or all lost settles it. Otherwise it fights 200, and where it wins 55 to 92%, 1,000.
+2. **A curve** of wins against rating through all 669 gives the 75% point. One odd lair can't throw it, as it could a search.
+3. **The margin** comes from doing the sums 200 times over with the lairs drawn afresh.
 
-A fight ends with a death or a win. One that nobody wins in 20 minutes isn't a win.
+A fight ends with a death or a win. One where neither side has gained ground for three minutes isn't a win.
 
-**Common lairs count for more in the time value, not in power.** Power asks how hard a fight a class can win, wherever it is. The time value asks how fast it levels: experience an hour, resting included, over the lairs it beats at least 95% of the time, each weighted by how many rooms have it.
+**Common lairs count for more in the time value, not in power.** Power asks how hard a fight a class can win, wherever it is. The time value asks how fast it levels: experience an hour, resting and 20 seconds' walk included, in the best-paying lairs it beats at least 95% of the time, taking as many as add up to 150 rooms. That way one rich lair doesn't decide it, and the easy ones nobody would bother with don't drag it down.
 
 ## Testing the hunch about armour
 
-Three experiments, each on the same characters, lairs and seeds with one thing changed, in a throwaway pack:
+Three experiments, on the same lairs and seeds with one thing changed, and stats and tactics chosen again:
 
-1. **The Warrior in lesser armour:** what the Ninja, the Warlock and the Mage may wear. The drop in power is what heavy armour is worth.
-2. **The Mage in plate.** If that closes the gap, the gap is armour. If it doesn't, it's hit points or damage.
+1. **The Warrior in lesser armour:** the Warlock's chain, and the Ninja's padded cloth. The drop in power is what heavy armour is worth.
+2. **The Mage in plate,** and the Priest. If that closes the gap, the gap is armour. If it doesn't, it's hit points or damage.
 3. **Defence by level,** with no fights: armour class and damage resistance for each class at each level, with every defence spell up. It shows whether the spells keep pace.
 
 ## On your machine
 
 - **Everything runs locally, on every core.** Each thread has a world of its own.
 - **The same answer every time.** A fight's seed comes from who fights what and which try it is, never from the thread, so 1 thread and 16 give the same numbers.
-- **Speed:** 16 copies of today's tool did about 1,070 fights a second on the Ryzen 7 9800X3D. At about 10,000 fights a point, the full run would take about an hour. Harder fights last longer, so it may be more. A quick run, five levels and fewer fights, is for trying things out.
-- **It can be stopped and carried on.** Each point is saved as it's done, and only what changed is run again.
+- **Speed:** thousands of fights a second on the Ryzen 7 9800X3D, since a fight's world has only the ring in it. The full run takes a few hours, and `--quick`, five levels and fewer fights, about three minutes.
+- **It can be stopped and carried on.** Each result is saved as it's done, and the same command goes on from there.
 - **Results stay on your machine.** They name stock monsters and their numbers, which this repository doesn't publish. Only the classes' own totals are committed.
 
 The report is one page to open in a browser: each class's power by level, power by experience, the fair values with their margins, and the lairs that were hardest for each class.

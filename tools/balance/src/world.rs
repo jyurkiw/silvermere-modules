@@ -16,9 +16,19 @@ use silvermere_script::Kind;
 use silvermere_script::pack::Manifest;
 use silvermere_types::config::GameConfig;
 use silvermere_types::ids::{MonsterNo, RoomKey};
+use silvermere_types::records::Room;
 
 /// Where the fights are: a map no pack and no stock file has.
 pub const RING: RoomKey = RoomKey::new(9000, 1);
+
+/// One bare, lit room with room for a full lair.
+pub fn ring_room() -> Room {
+    let mut ring = blank::clear_room(RING);
+    ring.name = "The Ring".into();
+    ring.maxmonsters = 15;
+    ring.light = 500;
+    ring
+}
 
 pub struct Loaded {
     pub world: World,
@@ -138,11 +148,7 @@ pub fn load(repo: &Path, db: &Path, packs: &[String], dir: &Path) -> anyhow::Res
     if let Some(sw) = &scripted {
         script_world::apply(sw, &mut snapshot)?;
     }
-    let mut ring = blank::clear_room(RING);
-    ring.name = "The Ring".into();
-    ring.maxmonsters = 15;
-    ring.light = 500;
-    snapshot.rooms.push(ring);
+    snapshot.rooms.push(ring_room());
     lap("lay them over the world", &mut times);
     let mut world = World::load(GameConfig::default(), 64, snapshot, 1_700_000_000)?;
     lap("build the world, its lairs filled", &mut times);
