@@ -32,8 +32,8 @@ fn world(script: &str) -> Result<(World, SessionId), String> {
 
 /// Whether a text line for race `asked` goes on for a player of race `race`.
 fn passes(w: &mut World, id: SessionId, race: u16, asked: u16) -> bool {
-    w.session_mut(id).unwrap().player_mut().unwrap().race = RaceNo(race);
-    perform_matched_action(w, id, &format!("race {asked}")) != LineResult::STOP
+    w.session_mut(id).unwrap().character.as_mut().unwrap().race = RaceNo(race);
+    perform_matched_action(w, id, &format!("race {asked}")) != LineResult::Stop
 }
 
 #[test]

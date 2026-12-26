@@ -85,7 +85,7 @@ fn every_function_scripts_are_given_has_an_entry() {
          end
          walk(sm, 'sm.')
          local commons = sm.require('packs.commons.commons')
-         for _, area in ipairs{ 'combat', 'walk', 'powers', 'spawns' } do
+         for _, area in ipairs{ 'combat', 'walk', 'powers', 'spawns', 'races' } do
            for k, v in pairs(commons[area]) do
              if type(v) == 'function' then out[#out + 1] = area .. '.' .. k end
            end

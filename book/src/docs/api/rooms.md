@@ -22,7 +22,57 @@ end
 
 `#` is a list's length, so `== 0` means no wild monsters are left.
 
+## What lies there
+
+### `sm.room.items(map, room)`
+
+The items in view on the floor: a list with an entry for each slot, `{ item, count, uses }`.
+
+- **`item`** is the item's number, and **`count`** how many copies the slot holds, 1 or more.
+- **`uses`** is the uses left, or `nil` for an item that has none to count.
+- **Tier:** any.
+
+### `sm.room.hidden_items(map, room)`
+
+The same for what's hidden there, with one more field: `found`, whether a search has turned it up. Looking this way finds nothing for anybody. **Tier:** any.
+
+### `sm.room.coins(map, room)`
+
+The coins in view: `{ copper, silver, gold, platinum, runic }`, each 0 when there are none. **Tier:** any.
+
+### `sm.room.hidden_coins(map, room)`
+
+The same for hidden coins. **Tier:** any.
+
 ## Making things happen
+
+### `sm.room.drop(map, room, item, opts)`
+
+Leaves an item in the room.
+
+| Field of `opts` | What it is |
+|---|---|
+| `hidden` | `true` hides it, for a search to find. In view when left out. |
+| `count` | How many, 1 to 100. 1 when left out. |
+| `uses` | The uses it has left. The item's own when left out. |
+
+- **Returns** how many were left there. It's fewer than you asked for when the room's slots are full (17 in view, 15 hidden) or a limited item has no copy free, and 0 when there's no such item or room.
+- **Tier:** Action.
+
+```lua
+if sm.room.drop(MAP, HALL, sm.id.item('throwing_axe'), { hidden = true, count = 2 }) == 0 then
+  sm.room.tell(MAP, HALL, 'Something clatters away down a crack.')
+end
+```
+
+`== 0` means nothing was left there.
+
+### `sm.room.take(map, room, item, opts)`
+
+Takes an item off the floor, whether or not a player could pick it up. `opts` has `count`, as `sm.room.drop`'s, and `hidden`: `true` takes from what's hidden instead, found or not.
+
+- **Returns** how many were taken.
+- **Tier:** Action.
 
 ### `sm.room.spawn(map, room, spec)`
 
