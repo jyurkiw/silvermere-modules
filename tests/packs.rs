@@ -176,6 +176,10 @@ mod sohei_forms;
 mod sohei_rules;
 #[path = "../classes/sohei/tests/world.rs"]
 mod sohei_world;
+#[path = "../items/thief_blades/tests/blows.rs"]
+mod thief_blades_blows;
+#[path = "../items/thief_blades/tests/definitions.rs"]
+mod thief_blades_definitions;
 #[path = "../classes/war_mage/tests/debug.rs"]
 mod war_mage_debug;
 #[path = "../classes/war_mage/tests/definitions.rs"]
