@@ -34,6 +34,8 @@ mod commons_combat;
 mod commons_monsters;
 #[path = "../systems/commons/tests/powers.rs"]
 mod commons_powers;
+#[path = "../systems/commons/tests/races.rs"]
+mod commons_races;
 #[path = "../systems/commons/tests/rooms.rs"]
 mod commons_rooms;
 #[path = "../systems/commons/tests/spawns.rs"]
@@ -96,6 +98,8 @@ mod old_trade_road_caravan_shop;
 mod old_trade_road_farm;
 #[path = "../zones/old_trade_road/tests/farmstead.rs"]
 mod old_trade_road_farmstead;
+#[path = "../zones/old_trade_road/tests/forde.rs"]
+mod old_trade_road_forde;
 #[path = "../zones/old_trade_road/tests/fourways.rs"]
 mod old_trade_road_fourways;
 #[path = "../zones/old_trade_road/tests/fourways_roads.rs"]
@@ -104,6 +108,8 @@ mod old_trade_road_fourways_roads;
 mod old_trade_road_fourways_siege;
 #[path = "../zones/old_trade_road/tests/fourways_tower.rs"]
 mod old_trade_road_fourways_tower;
+#[path = "../zones/old_trade_road/tests/ghost.rs"]
+mod old_trade_road_ghost;
 #[path = "../zones/old_trade_road/tests/goatpath.rs"]
 mod old_trade_road_goatpath;
 #[path = "../zones/old_trade_road/tests/goatpath_quest.rs"]
@@ -148,8 +154,14 @@ mod red_valley_stars;
 mod red_valley_story;
 #[path = "../zones/red_valley/tests/zone.rs"]
 mod red_valley_zone;
+#[path = "../reference/tests.rs"]
+mod reference;
+#[path = "../reference/generate.rs"]
+mod reference_generate;
 #[path = "../systems/renew_buffs/tests/renew.rs"]
 mod renew_buffs;
+#[path = "../races/rimeborn/tests/race.rs"]
+mod rimeborn_race;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]

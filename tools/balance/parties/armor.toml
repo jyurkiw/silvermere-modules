@@ -1,0 +1,29 @@
+# What heavy armor is worth: the same three, and only what one of them may wear is changed.
+name = "Armor"
+loop = "Caverns Under Black House"
+levels = [6, 8, 10, 12]
+
+[[member]]
+class = "Warrior"
+
+[[member]]
+class = "Cleric"
+
+[[member]]
+class = "Mage"
+
+[[swap]]
+out = "Warrior"
+armor = "chain"
+
+[[swap]]
+out = "Warrior"
+armor = "padded"
+
+[[swap]]
+out = "Cleric"
+armor = "padded"
+
+[[swap]]
+out = "Mage"
+armor = "plate"

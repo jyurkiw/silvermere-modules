@@ -1,0 +1,27 @@
+# When is an area spell worth its mana, if the same mana has to pay for blessings? A mage who
+# waits for 3, 4 or 5 monsters, and one who never throws one.
+name = "Crowd"
+loop = "Caverns Under Black House"
+levels = [11, 12, 14, 16]
+
+[[member]]
+class = "Warrior"
+
+[[member]]
+class = "Cleric"
+
+[[member]]
+class = "Mage"
+crowd = 4
+
+[[swap]]
+out = "Mage"
+crowd = 3
+
+[[swap]]
+out = "Mage"
+crowd = 5
+
+[[swap]]
+out = "Mage"
+crowd = 100

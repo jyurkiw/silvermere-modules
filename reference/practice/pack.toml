@@ -1,0 +1,4 @@
+name = "practice"
+version = "0.1.0"
+description = "The rooms and monsters the reference's examples use"
+requires = ">=1"

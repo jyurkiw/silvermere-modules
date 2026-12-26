@@ -7,7 +7,7 @@
 --   LOOK CAMP                from the Overlook on the goatpath: the wagons, and how strong the bridge is
 --   #debug supplies [n]      a sysop reads or sets it
 --
--- Returns { level(), change(by), squad(), ready() }.
+-- Returns { level(), change(by), squad(), ready(), let_in }.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -16,6 +16,9 @@ local dbg = sm.require('packs.debugger.debugger')
 local M = {}
 
 M.USUAL, M.MOST = 3, 5
+-- set while the pack makes a monster that goes on the bridge whatever the supplies: the fight
+-- there (bridge_fight.lua)
+M.let_in = false
 local DAY = 24 * 60 * 60
 
 local function saved() return sm.saved_world().supplies or { level = M.USUAL } end
@@ -98,7 +101,9 @@ function M.ready()
     local bridge = sm.id.room('western_bridge', MAP)
     -- the squad's lair makes four; the room refuses the ones there's no bread for
     sm.room.on('before_spawn', { map = MAP, rooms = { bridge } }, function(ctx)
-        if ctx.reason == 'script' and #sm.room.monsters(MAP, bridge) >= M.squad() then ctx.refuse = true end
+        if ctx.reason == 'script' and not M.let_in and #sm.room.monsters(MAP, bridge) >= M.squad() then
+            ctx.refuse = true
+        end
     end)
 end
 

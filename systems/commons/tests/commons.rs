@@ -15,6 +15,7 @@ pub const POWERS: &str = include_str!("../powers.lua");
 pub const SPAWNS: &str = include_str!("../spawns.lua");
 pub const ROOMS: &str = include_str!("../rooms.lua");
 pub const MONSTERS: &str = include_str!("../monsters.lua");
+pub const RACES: &str = include_str!("../races.lua");
 
 /// commons' files, as a server loads them.
 pub fn sources() -> Vec<(String, String)> {
@@ -29,6 +30,7 @@ pub fn sources() -> Vec<(String, String)> {
             "packs/commons/monsters.lua".to_string(),
             MONSTERS.to_string(),
         ),
+        ("packs/commons/races.lua".to_string(), RACES.to_string()),
         ("packs/commons/commons.lua".to_string(), SCRIPT.to_string()),
     ]
 }

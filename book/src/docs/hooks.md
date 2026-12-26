@@ -110,6 +110,7 @@ These come with owned monsters. The `pets` pack builds on all of them.
 | `owner_died` | the owner, a list of their pets | — | Event | pets |
 | `pet_left_behind` | the pet, its owner or nil | `true` keeps it where it is | Event | pets |
 | `monster_may_attack` | monster, player, `"free"` (its free swing at a player walking out) or `"watching"` (HIDE, SNEAK, CLOSE and LOCK) | `false` holds the monster back | Action | pets |
+| `text_race` | player, race number | asked when a text script's `race` line is for another race than the player's. `true` lets them past it, as [`commons.races`](api/commons.md#commonsraces) does for a pack's race | Action | — |
 | `pet_refuses` | player, pet, `"attack"`, `"cast"`, `"rob"`, `"use"` or `"give"` | a string replaces the line the player is told | Action | — |
 
 ## Rooms

@@ -1,0 +1,17 @@
+# What chainmail is worth to a Warlock, who once had only leather.
+name = "Warlock"
+loop = "Caverns Under Black House"
+levels = [8, 10, 12]
+
+[[member]]
+class = "Warrior"
+
+[[member]]
+class = "Cleric"
+
+[[member]]
+class = "Warlock"
+
+[[swap]]
+out = "Warlock"
+armor = "leather"

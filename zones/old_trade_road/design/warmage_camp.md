@@ -122,7 +122,7 @@ question, so `ask janus about the black horse` finds `HORSE`.
 
 | Asked | Says |
 |---|---|
-| GREET | Old Forde squints up at you from an upturned crate. "Felt my wards on the way in, did you? Put 'em up myself. Best ENCHANTER around, I am, whatever they tell you." |
+| GREET | Old Forde squints up at you from an upturned crate. "Felt my wards on the way in, did you? Put 'em up myself. Best ENCHANTER around, I am, whatever they tell you. Got an ERRAND for you, too, if you've a minute." |
 | ENCHANTER | "Helped my old master invent most of the weapon enchantment SPELLS the battle mage corps uses," Forde says, puffing up a little. "Not that anyone remembers." |
 | SPELLS | Forde rubs a thumb against two fingers. "Might be willing to part with a few of 'em, if you're willing to help fund an old man's retirement." |
 
@@ -324,15 +324,10 @@ the black horse the tribes march under (Janus's HORSE answer) on an iron emblem.
   bounty too, for a player who never asked.
 - **Engine calls it uses:** `p:take`, `p:give{ gold = n }` and `m.spawn_room` (silvermere-lua#115).
 
-### Old Forde: the test quests (built)
+### Old Forde: word from the bridge (built)
 
-`forde_test_quest.lua`, for trying the quest tracker on a server:
-
-1. **The dogs:** ASK FORDE TEST, kill two wild dogs, ASK FORDE DOGS. Pays 5 gold, the stock
-   dagger (#68) and 250 experience.
-2. **The goblin**, offered only once the dogs are done: ASK FORDE GOBLIN, kill a goblin
-   tribesman (the road's or the orc hole's), ASK FORDE GOBLIN again. Pays 50 gold and 2500
-   experience.
+Forde's quest to the Western Bridge, and the knighting after it: [forde_quest.md](forde_quest.md).
+It takes the place of the two test quests he gave before.
 
 ### Old Forde: the silver athame
 

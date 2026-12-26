@@ -66,6 +66,8 @@ dogs, giant cicadas) hold rooms 2, 7 and 10. From room 12 a muddy track goes nor
 Four rooms of track lead north along the outside of the pasture's fence. The pond is a ten-sided
 `rooms.polygon` with nine holes, 66 rooms, northwest of the pasture and clear of it. `farm/pond.lua` has its
 map. Giant cane toads live all over it, with poison toads among them in four rooms.
+The poison toads start fights. The ghostly girl's quest leads through the house, the loft and the pond:
+[ghost_quest.md](ghost_quest.md).
 
 **The goblin bog warlock** sits in the middle of it on a giant cane toad. They're one monster:
 

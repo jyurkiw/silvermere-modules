@@ -13,6 +13,7 @@ balance hero  --levels 10,20                         # who fights: what they wea
 balance fight --pack red_valley --levels 10,13,16 --monster mud_eel --monster 'mud_eel*3' --monster 'reeve+mud_eel*2'
 balance fight --pack red_valley --levels 14 --party warrior+mage+priest --monster dame_vail
 balance fight --levels 10 --monster 224 --trials 1 --watch      # and what the first of them sees
+balance spells --levels 30                           # what each class spends on scrolls by a level
 balance stock --levels 20                            # every monster a stock lair makes, alone
 balance load  --pack red_valley,west_wood            # how long a start takes, rooms, monsters alive
 ```
@@ -21,12 +22,43 @@ balance load  --pack red_valley,west_wood            # how long a start takes, r
 
 A line is: the monster, level and party (W, M, P), how many fights were won, how long a won one took, the hit points it cost, the rest it took to get back to 85% (and 75% of the mana), what it pays, and experience an hour for each.
 
+## What each class is worth
+
+Every class at every even level against every ordinary lair of the stock game, on every core ([design/power.md](design/power.md)):
+
+```sh
+cargo build --release
+balance check                      # the same fights on 1 thread and on all must go the same way
+balance power --quick --out quick  # five levels and fewer fights: about three minutes
+balance power                      # all of it: some hours. Stopped, the same command goes on
+balance report                     # results/report.html, and results/summary.md
+balance lairs                      # the opponents, easiest first
+```
+
+The first full run: [design/results.md](design/results.md). What's next, classes as scripts play them: [design/scripted.md](design/scripted.md). Doing it by hand: [design/handplay.md](design/handplay.md). `--threads` leaves some cores for you. `results/` stays on your machine: it names stock monsters.
+
 ## Who fights
 
-- A human whose points went where the class wants them, with the engine's own character maker. Hit points are half of what each level could have given.
-- **Gear:** in each place the best thing a stock shop sells, that isn't limited, their class and level may use and fits a purse of 1,000 gold at 10, 4,000 at 15, 15,000 at 20, 60,000 at 30 and 250,000 at 40.
-- **A warrior** attacks. **A mage** keeps blur, armour and a shield up, and casts the hardest bolt there's mana for four of. **A priest** heals whoever is under 60%, and fights.
+Any class, made from its own record: `--party warrior`, `--party 'mage+priest'`.
+
+- **Race:** Halfling for a class with stealth, Human for one with spells, and Half-Orc for the rest ([defaults.toml](defaults.toml)).
+- **Stats** go up level by level, and are never taken back. Hit points are half of what each level could have given.
+- **Gear:** in each place, what makes the best fighter of what stock shops sell, that isn't limited or cursed, that their class and level may use, they can pay for along with their spells ([money](design/scripted.md#money)) and leaves them light enough to fight.
+- **Spells:** those there's a scroll of, or a Kai class's powers. Lasting ones are up when the fight starts.
+- **In a fight:** a class with stealth hides once and backstabs, anybody heals when under half (in a party, whoever is under 70%), and a caster throws the most damage it can afford.
 - The first to fall ends the fight, as lost. Nobody runs, drinks or steps out to rest, so a careful player does better.
+
+## A night on a loop
+
+```sh
+export MUDPLAY=C:/path/to/MudPlay
+balance walk parties/classes.toml          # every default class in a party of three
+balance walk --loop "Caverns Under Black House" --party warrior+cleric --levels 7 --nights 1
+```
+
+Eight hours of a MudPlay loop in the real rooms, played as a script plays it: laps, experience, gold, and who was lost when. Parties are files, and comparing them is what they're for: [parties/README.md](parties/README.md). A single night prints what happens as it goes.
+
+What the tests take for granted (money at a level, race, stats, when to rest) is in [defaults.toml](defaults.toml). Some of it is a guess, and marked: correct it there.
 
 ## Keeping it right
 

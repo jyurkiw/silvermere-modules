@@ -18,7 +18,7 @@
 --   y 1   . . o o o o o . . .
 --   y 0   . . . o o o o . . .
 --
--- Returns { build(graph), ready() }.
+-- Returns { TOADS, build(graph), ready() }.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -35,12 +35,17 @@ local BOSS = '4,5'
 
 local M = {}
 
+-- where the poison toads live
+M.TOADS = { '5,1', '1,3', '8,7', '3,9' }
+
 local function toads()
     return rb.lair{ type = 'den', group = 'Wanderer', monsters = { { CANE_TOAD, weight = 2 }, POISON_TOAD },
         count = { [2] = 2, [3] = 1 }, delay = 5 }
 end
 
 function M.build(road)
+    local toad_rooms = {}
+    for _, cell in ipairs(M.TOADS) do toad_rooms[cell] = toads() end
     rb.path(road, {
         path = { rb.N, rb.N, rb.N, rb.N },
         origin = 'olgam_farmstead_farm_path_12',
@@ -75,7 +80,7 @@ function M.build(road)
         },
         spawn = rb.spawn_group{ group = 'Wanderer', genmonster = CANE_TOAD, minlevel = 4, maxlevel = 4,
             maxmonsters = 2, regendelay = 3 },
-        grid_spawn_list = { ['5,1'] = toads(), ['1,3'] = toads(), ['8,7'] = toads(), ['3,9'] = toads() },
+        grid_spawn_list = toad_rooms,
         grid_room_list = {
             [BOSS] = {
                 id = ID:format(4, 5),

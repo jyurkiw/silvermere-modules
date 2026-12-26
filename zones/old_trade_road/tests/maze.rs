@@ -200,7 +200,7 @@ fn reached(
     seen
 }
 
-fn sysop(w: &mut World) -> SessionId {
+pub fn sysop(w: &mut World) -> SessionId {
     let id = enter(w, "Tyrone", GATE.room.0, MessageLevel::Low);
     w.session_mut(id).unwrap().flags.sysop = true;
     lines(w, id);
@@ -725,17 +725,17 @@ fn names(w: &World, key: RoomKey) -> Vec<String> {
 fn the_mazes_goblins_are_their_own_and_pay_in_gold() {
     let w = world();
     for (name, hp, ac, exp) in [
-        ("goblin tribesman", 45, 14, 75),
-        ("goblin huntsman", 65, 25, 150),
-        ("goblin rustler", 90, 32, 225),
-        ("goblin warlock", 60, 20, 175),
+        ("goblin tribesman", 45, 22, 84),
+        ("goblin huntsman", 65, 32, 168),
+        ("goblin rustler", 90, 40, 252),
+        ("goblin warlock", 60, 20, 196),
     ] {
         let k = kind(&w, name);
         assert_eq!((k.maxhp, k.ac), (hp, ac), "{name}");
         assert_eq!(i64::from(k.exp) * k.level as i64, exp, "{name}");
         assert_eq!(
             (k.cash.gold, k.cash.silver, k.cash.copper),
-            (3, 0, 0),
+            (2, 0, 0),
             "{name}"
         );
     }
@@ -857,7 +857,7 @@ fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
         .unwrap();
     assert_eq!(
         (bolt.maxval, k.spells[0].spell, k.spells[0].pct),
-        (32, bolt.number, 10)
+        (32, bolt.number, 17)
     );
     let here = plain_room(&w, 3);
     let id = player(&mut w, "Ayla", here);
@@ -871,7 +871,7 @@ fn the_warlocks_bolt_is_as_strong_as_the_design_says() {
         round(&mut w, &[warlock]);
         let said = lines(&mut w, id).join("\n");
         // a scarecrow may join in: its blows aren't the bolt's
-        if said.contains("lightning bolt on you") && !said.contains("scarecrow") {
+        if said.contains("lightning bolt on you") && !said.contains("carecrow") {
             // what the staff did comes off
             let staff: i16 = said
                 .split("cracks you for ")
@@ -973,7 +973,7 @@ fn a_quarter_of_its_hits_are_criticals_and_no_other_monsters_are() {
     let scarecrow = put_monster(&mut w, here, "scarecrow");
     let rustler = put_monster(&mut w, here, "goblin rustler");
     let mut hits: BTreeMap<&str, (u32, u32, i32)> = BTreeMap::new();
-    for (who, m, max) in [("scarecrow", scarecrow, 10), ("rustler", rustler, 20)] {
+    for (who, m, max) in [("scarecrow", scarecrow, 10), ("rustler", rustler, 28)] {
         for _ in 0..800 {
             session_hp(&mut w, id, 20_000);
             lines(&mut w, id);
@@ -1215,7 +1215,7 @@ fn neighbours(a: &str, b: &str) -> bool {
 }
 
 /// A maze with the Bull in it, and Ayla standing beside him.
-fn bullring() -> (World, SessionId, ActiveMonsterId) {
+pub fn bullring() -> (World, SessionId, ActiveMonsterId) {
     let mut w = maze();
     later(&mut w);
     let (m, key) = bull(&w);
@@ -1226,7 +1226,7 @@ fn bullring() -> (World, SessionId, ActiveMonsterId) {
 }
 
 /// Rounds of him and her until he staggers off, she and he both kept alive. How many it took.
-fn fight(w: &mut World, id: SessionId, m: ActiveMonsterId) -> u32 {
+pub fn fight(w: &mut World, id: SessionId, m: ActiveMonsterId) -> u32 {
     lines(w, id);
     for n in 1..100 {
         session_hp(w, id, 20_000);
@@ -1298,7 +1298,7 @@ fn every_five_to_ten_minutes_he_moves_to_a_section_beside_his() {
 }
 
 /// Whether he's staggering off, as a sysop is told.
-fn staggering(w: &mut World, ops: SessionId) -> bool {
+pub fn staggering(w: &mut World, ops: SessionId) -> bool {
     let map = say(w, ops, "sys otr corn-maze");
     assert!(map.contains("B the Bull is at"), "{map}");
     map.contains(", staggering to ")

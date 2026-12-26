@@ -1,26 +1,37 @@
 //! Fights in the real engine: see README.md.
 
+mod arena;
 mod hero;
+mod nights;
+mod party;
+mod power;
+mod report;
+mod walk;
 mod world;
 
 use std::path::PathBuf;
 
 use anyhow::{Context, bail};
 use silvermere_engine::monsters::generate::{Reason, Request, generate_monster};
-use silvermere_engine::scheduler::on_fast_tick;
 use silvermere_engine::{SeededRng, SessionId, World};
-use silvermere_types::ids::{ActiveMonsterId, MonsterNo};
+use silvermere_rules::progression::exp_needed_for_level;
+use silvermere_types::ids::{ActiveMonsterId, ClassNo, MonsterNo};
 
-use hero::{Hero, Who, hush, say};
+use hero::{Hero, Round, hush, say, tick, usual};
+use party::class_named;
 use world::{RING, load};
 
 const USAGE: &str = "balance fight --monster <id or name>[*n][+<other>[*n]] ... [--levels 10,13,16]
               [--party warrior,mage;warrior+mage+priest] [--pack <name>] [--trials 30] [--travel 20]
 balance stock --levels 10 [--trials 8]      every stock monster that lairs, one at a time
 balance load  --pack <a,b,...>              how long a start takes, rooms, monsters alive
+balance walk  parties/classes.toml ...       nights on a loop, by party files (parties/README.md)
+              [--loop <another>] [--levels 8,10] [--nights 25] [--hours 8] [--threads 16] [--mudplay <folder>] [--out results]
+balance walk  --loop <name> --party warrior+cleric         the same without a file; one night prints its log
 balance hero  --levels 10,20                what the characters wear and cast
   --watch          print what the first of the party sees
-  --repo <folder>  this repository (the folder you're in)
+  --repo <folder>  this repository (where it was built)
+  --defaults <file> instead of its tools/balance/defaults.toml
   --db <file>      your stock database ($SILVERMERE_DB)";
 
 /// The fight is given up after this many seconds: nobody is winning it.
@@ -29,11 +40,23 @@ const LONGEST: u32 = 1200;
 struct Args {
     cmd: String,
     monsters: Vec<String>,
-    levels: Vec<u16>,
-    parties: Vec<Vec<Who>>,
+    levels: Option<Vec<u16>>,
+    files: Vec<PathBuf>,
+    nights: Option<u32>,
+    defaults: PathBuf,
+    parties: Vec<Vec<String>>,
     packs: Vec<String>,
     trials: u32,
     travel: u32,
+    lair: Option<usize>,
+    step: usize,
+    out: PathBuf,
+    threads: usize,
+    quick: bool,
+    path: String,
+    mudplay: PathBuf,
+    hours: Option<f64>,
+    shield: bool,
     repo: PathBuf,
     db: PathBuf,
 }
@@ -42,12 +65,24 @@ fn args() -> anyhow::Result<Args> {
     let mut a = Args {
         cmd: String::new(),
         monsters: vec![],
-        levels: vec![10],
-        parties: vec![vec![Who::Warrior], vec![Who::Mage]],
+        levels: None,
+        files: vec![],
+        nights: None,
+        defaults: concat!(env!("CARGO_MANIFEST_DIR"), "/defaults.toml").into(),
+        parties: vec![vec!["warrior".into()], vec!["mage".into()]],
         packs: vec![],
         trials: 30,
         travel: 20,
-        repo: ".".into(),
+        lair: None,
+        step: 24,
+        out: "results".into(),
+        threads: std::thread::available_parallelism().map_or(4, usize::from),
+        quick: false,
+        path: String::new(),
+        mudplay: std::env::var("MUDPLAY").unwrap_or_default().into(),
+        hours: None,
+        shield: false,
+        repo: concat!(env!("CARGO_MANIFEST_DIR"), "/../..").into(),
         db: std::env::var("SILVERMERE_DB").unwrap_or_default().into(),
     };
     let mut it = std::env::args().skip(1);
@@ -57,26 +92,43 @@ fn args() -> anyhow::Result<Args> {
             hero::WATCH.store(true, std::sync::atomic::Ordering::Relaxed);
             continue;
         }
+        if !k.starts_with("--") {
+            a.files.push(k.into());
+            continue;
+        }
+        if k == "--shield" {
+            a.shield = true;
+            continue;
+        }
+        if k == "--quick" {
+            a.quick = true;
+            continue;
+        }
         let v = it.next().with_context(|| format!("{k} what?\n{USAGE}"))?;
         let list = |v: &str| v.split(',').map(str::to_string).collect::<Vec<_>>();
         match k.as_str() {
             "--monster" => a.monsters.push(v),
             "--levels" => {
-                a.levels = v.split(',').map(str::parse).collect::<Result<_, _>>()?;
+                a.levels = Some(v.split(',').map(str::parse).collect::<Result<_, _>>()?);
             }
             "--party" => {
                 a.parties = v
                     .split([',', ';'])
-                    .map(|p| {
-                        p.split('+')
-                            .map(|w| Who::parse(w).with_context(|| format!("no hero {w}")))
-                            .collect()
-                    })
-                    .collect::<anyhow::Result<_>>()?;
+                    .map(|p| p.split('+').map(str::to_string).collect())
+                    .collect();
             }
             "--pack" => a.packs = list(&v),
             "--trials" => a.trials = v.parse()?,
             "--travel" => a.travel = v.parse()?,
+            "--lair" => a.lair = Some(v.parse()?),
+            "--step" => a.step = v.parse()?,
+            "--out" => a.out = v.into(),
+            "--loop" => a.path = v,
+            "--mudplay" => a.mudplay = v.into(),
+            "--nights" => a.nights = Some(v.parse()?),
+            "--defaults" => a.defaults = v.into(),
+            "--hours" => a.hours = Some(v.parse()?),
+            "--threads" => a.threads = v.parse()?,
             "--repo" => a.repo = v.into(),
             "--db" => a.db = v.into(),
             _ => bail!("{k}?\n{USAGE}"),
@@ -148,32 +200,6 @@ fn hp(w: &World, id: SessionId) -> (i32, i32, i32, i32) {
     )
 }
 
-fn tick(w: &mut World) {
-    w.wall += 1;
-    on_fast_tick(w);
-    hush(w);
-}
-
-fn clear_ring(w: &mut World) {
-    let there: Vec<_> = w.room_state[&RING]
-        .monsters
-        .iter()
-        .copied()
-        .filter(|m| m.0 != 0)
-        .collect();
-    for m in there {
-        silvermere_engine::lua::with_script_rng(w, |w| {
-            silvermere_engine::monsters::owned::despawn(w, m);
-        });
-    }
-    if let Some(r) = w.room_state.get_mut(&RING) {
-        for i in &mut r.items {
-            i.item = Default::default();
-            i.count = 0;
-        }
-    }
-}
-
 /// `trials` fights one after the other, as a scripted client has them: fight, rest until mostly
 /// whole, walk on for `travel` seconds, and fight again.
 fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel: u32) -> Tally {
@@ -186,20 +212,17 @@ fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel
         .collect();
     for trial in 0..trials {
         w.rng = SeededRng::new(u64::from(trial) * 7919 + 17);
-        // what they keep on themselves
-        for _ in 0..40 {
-            let mut more = false;
-            for (h, &id) in party.iter().zip(&ids) {
-                if let Some(word) = h.buff(w, id) {
-                    say(w, id, &word);
-                    more = true;
-                }
+        // whole, with their lasting spells up again
+        for (h, &id) in party.iter().zip(&ids) {
+            let p = w.session(id).unwrap().player().unwrap();
+            if h.buffs.iter().any(|b| !p.spells.contains(&b.number)) {
+                h.restore(w, id);
             }
-            if !more {
-                break;
-            }
-            for _ in 0..5 {
-                tick(w);
+        }
+        let mut rounds: Vec<Round> = ids.iter().map(|_| Round::default()).collect();
+        for (h, &id) in party.iter().zip(&ids) {
+            if h.build.play.stab {
+                say(w, id, "hide");
             }
         }
         let mut ms = Vec::new();
@@ -236,9 +259,12 @@ fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel
                 lost = true;
                 break;
             }
-            let name = w.active_monsters.peek(left[0]).unwrap().name.clone();
-            for (h, &id) in party.iter().zip(&ids) {
-                if let Some(line) = h.types(w, id, &name, &ids) {
+            let names: Vec<String> = left
+                .iter()
+                .map(|&m| w.active_monsters.peek(m).unwrap().name.clone())
+                .collect();
+            for ((h, &id), r) in party.iter().zip(&ids).zip(&mut rounds) {
+                if let Some(line) = h.types(w, id, &names, &ids, r) {
                     say(w, id, &line);
                 }
             }
@@ -281,7 +307,7 @@ fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel
         } else if !lost {
             t.stuck += 1;
         }
-        clear_ring(w);
+        arena::clear_ring(w);
         if !won {
             for (h, &id) in party.iter().zip(&ids) {
                 silvermere_engine::combat::autocombat::kill_autocombat(w, id);
@@ -297,9 +323,9 @@ fn fight(w: &mut World, party: &[&Hero], foes: &[MonsterNo], trials: u32, travel
     t
 }
 
-fn row(what: &str, level: u16, party: &[Who], t: &Tally, travel: u32, xp_one: f64) {
+fn row(what: &str, level: u16, party: &[String], t: &Tally, travel: u32, xp_one: f64) {
     let n = f64::from(t.won.max(1));
-    let who: String = party.iter().map(|w| format!("{w:?}").remove(0)).collect();
+    let who: String = party.join("+");
     let hour = (t.secs + t.rest + f64::from(t.won * travel)) / 3600.0;
     let per = if t.won > 0 {
         t.exp / hour / party.len() as f64
@@ -307,7 +333,7 @@ fn row(what: &str, level: u16, party: &[Who], t: &Tally, travel: u32, xp_one: f6
         0.0
     };
     println!(
-        "{what:<34} L{level:<3}{who:<6} won {:>3}%{} {:>5.0}s  hp lost {:>3.0}% (worst {:>3.0}%)  rest {:>4.0}s  {:>7.0} xp  {:>8.0} xp/h each",
+        "{what:<34} L{level:<3}{who:<12} won {:>3}%{} {:>5.0}s  hp lost {:>3.0}% (worst {:>3.0}%)  rest {:>4.0}s  {:>7.0} xp  {:>8.0} xp/h each",
         t.won * 100 / t.fights.max(1),
         if t.stuck > 0 {
             format!(" ({} unfinished)", t.stuck)
@@ -323,10 +349,57 @@ fn row(what: &str, level: u16, party: &[Who], t: &Tally, travel: u32, xp_one: f6
     );
 }
 
+/// A party, their money shared out. `shield`: its fighters carry one, with a one-handed weapon.
+fn outfit(w: &mut World, party: &[String], level: u16, shield: bool) -> anyhow::Result<Vec<Hero>> {
+    let mut b = party
+        .iter()
+        .map(|p| Ok(usual(w, class_named(w, p)?, level)))
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    // a caster's hands are for its spells, and a stealth class's for its stab
+    for b in &mut b {
+        if shield && !b.play.magic && !b.play.stab {
+            b.gear = hero::Gear::Shield;
+        }
+    }
+    hero::shop(w, &mut b, None);
+    Ok(b.iter().map(|b| Hero::new(w, b)).collect())
+}
+
 fn main() -> anyhow::Result<()> {
     let a = args()?;
+    let levels = a.levels.clone().unwrap_or(vec![10]);
+    party::read_defaults(&a.defaults)?;
+    if a.cmd == "lairs" {
+        let s = arena::read(&a.db)?;
+        for l in arena::lairs(&s) {
+            println!(
+                "{:>3} {:>6.2} {:>4} rooms {:>8.0} xp  {}",
+                l.id, l.rating, l.rooms, l.exp, l.name
+            );
+        }
+        return Ok(());
+    }
+    if matches!(a.cmd.as_str(), "power" | "check") {
+        return power::run(&power::Opts {
+            db: a.db,
+            out: a.out,
+            threads: a.threads,
+            quick: a.quick,
+            check: a.cmd == "check",
+        });
+    }
+    if a.cmd == "report" {
+        return report::run(&a.db, &a.out);
+    }
+    if a.cmd == "bench" {
+        return bench(&a, &levels);
+    }
+    let stock = arena::read(&a.db)?;
+    if a.cmd == "walk" {
+        return walk_all(&a, &stock);
+    }
     let dir = std::env::temp_dir().join(format!("silvermere-balance-{}", std::process::id()));
-    let mut l = load(&a.repo, &a.db, &a.packs, &dir)?;
+    let mut l = load(&a.repo, &stock, &a.packs, &dir, 1, true)?;
     let _ = std::fs::remove_dir_all(&dir);
     let w = &mut l.world;
     hush(w);
@@ -350,10 +423,28 @@ fn main() -> anyhow::Result<()> {
                 );
             }
         }
+        "spells" => {
+            println!("class,level,exp,gold,spell,all");
+            for n in w.classes.keys().copied().collect::<Vec<ClassNo>>() {
+                let mut b = usual(w, n, levels.iter().copied().max().unwrap_or(30));
+                b.caps = [i64::MAX; 4];
+                let dear = w.classes[&n].exp + w.races[&b.race].exp;
+                let mut all = 0;
+                for (spell, level, gold) in hero::scrolls(w, &b) {
+                    all += gold;
+                    let exp = exp_needed_for_level(level, dear);
+                    println!("{},{level},{exp},{gold},{spell},{all}", w.classes[&n].name);
+                }
+            }
+        }
         "hero" => {
-            for &level in &a.levels {
-                for who in [Who::Warrior, Who::Mage, Who::Priest] {
-                    println!("{}", Hero::new(w, who, level).describe());
+            for &level in &levels {
+                let all: Vec<ClassNo> = w.classes.keys().copied().collect();
+                for n in all {
+                    let mut b = [usual(w, n, level)];
+                    hero::shop(w, &mut b, None);
+                    let [b] = b;
+                    println!("{}", Hero::new(w, &b).describe());
                 }
             }
         }
@@ -365,9 +456,9 @@ fn main() -> anyhow::Result<()> {
             if a.cmd == "stock" {
                 fights = stock_lairs(w);
             }
-            for &level in &a.levels {
+            for &level in &levels {
                 for party in &a.parties {
-                    let heroes: Vec<Hero> = party.iter().map(|&p| Hero::new(w, p, level)).collect();
+                    let heroes = outfit(w, party, level, a.shield)?;
                     let heroes: Vec<&Hero> = heroes.iter().collect();
                     for (what, ms) in &fights {
                         let xp: f64 = ms
@@ -381,6 +472,53 @@ fn main() -> anyhow::Result<()> {
             }
         }
         _ => bail!(USAGE),
+    }
+    Ok(())
+}
+
+/// The parties of every file named, or those on the command line.
+fn walk_all(a: &Args, stock: &silvermere_engine::WorldSnapshot) -> anyhow::Result<()> {
+    let night = &party::defaults().night;
+    let mut plans = (a.files.iter())
+        .map(|f| party::read(f))
+        .collect::<anyhow::Result<Vec<_>>>()?;
+    if plans.is_empty() {
+        if a.path.is_empty() {
+            bail!("which parties? A file, or --loop and --party\n{USAGE}");
+        }
+        plans.push(party::Plan {
+            name: "line".into(),
+            path: a.path.clone(),
+            rooms: vec![],
+            levels: vec![10],
+            hours: night.hours,
+            nights: night.nights,
+            packs: a.packs.clone(),
+            parties: a.parties.iter().map(|p| party::plain(p)).collect(),
+        });
+    }
+    for p in &mut plans {
+        // the same parties on another loop
+        if !a.path.is_empty() && a.path != p.path {
+            p.path.clone_from(&a.path);
+            p.rooms.clear();
+            p.name = format!(
+                "{} {}",
+                p.name,
+                p.path.replace(|c: char| !c.is_alphanumeric(), "-")
+            );
+        }
+        p.levels = a.levels.clone().unwrap_or(p.levels.clone());
+        p.nights = a.nights.unwrap_or(p.nights);
+        p.hours = a.hours.unwrap_or(p.hours);
+        let o = nights::Opts {
+            repo: &a.repo,
+            stock,
+            mudplay: &a.mudplay,
+            out: &a.out,
+            threads: a.threads,
+        };
+        nights::run(p, &o)?;
     }
     Ok(())
 }
@@ -408,4 +546,58 @@ fn stock_lairs(w: &World) -> Vec<(String, Vec<MonsterNo>)> {
         }
     }
     out.into_iter().map(|(n, name)| (name, vec![n])).collect()
+}
+
+/// How fast one thread is, and how a class does over the whole ranking.
+fn bench(a: &Args, levels: &[u16]) -> anyhow::Result<()> {
+    let s = arena::read(&a.db)?;
+    let lairs = arena::lairs(&s);
+    let s = std::sync::Arc::new(arena::strip(s, &Default::default()));
+    let t = std::time::Instant::now();
+    let mut ar = arena::Arena::new(&s)?;
+    println!("a world in {:.2}s", t.elapsed().as_secs_f64());
+    for p in &a.parties {
+        for &level in levels {
+            let n = class_named(&ar.world, &p[0])?;
+            let mut b = [usual(&ar.world, n, level)];
+            hero::shop(&mut ar.world, &mut b, None);
+            let [b] = b;
+            let t = std::time::Instant::now();
+            let h = Hero::new(&mut ar.world, &b);
+            println!(
+                "{}\n  made in {:.2}s",
+                h.describe(),
+                t.elapsed().as_secs_f64()
+            );
+            let t = std::time::Instant::now();
+            let (mut fights, mut secs) = (0, 0);
+            let mut line = String::new();
+            for l in lairs
+                .iter()
+                .filter(|l| a.lair.map_or(l.id % a.step == 0, |n| n == l.id))
+            {
+                let (mut won, mut stuck) = (0, 0);
+                for k in 0..a.trials {
+                    let f = ar.fight(&h, l, u64::from(k) * 7919 + 17, false);
+                    won += u32::from(f.won);
+                    stuck += u32::from(f.stuck);
+                    if a.lair.is_some() {
+                        println!("{f:?}");
+                    }
+                    fights += 1;
+                    secs += f.secs;
+                }
+                if stuck * 2 > a.trials {
+                    println!("    no end: {} {}", l.id, l.name);
+                }
+                line += &format!(" {:.0}:{}", l.rating, won * 100 / a.trials);
+            }
+            println!(
+                "  {:.0} fights a second, {} seconds each{line}",
+                f64::from(fights) / t.elapsed().as_secs_f64(),
+                secs / fights
+            );
+        }
+    }
+    Ok(())
 }

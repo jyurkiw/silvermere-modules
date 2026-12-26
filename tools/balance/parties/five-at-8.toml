@@ -1,0 +1,24 @@
+# The party of five.toml earlier on: before its better sword, which is for level 10 and up.
+name = "Five at 8"
+loop = "Caverns Under Black House"
+levels = [8]
+packs = ["war_mage"]
+# money = 900            # gold a head, instead of defaults.toml's
+
+[[member]]
+class = "Warrior"
+weapon = "fine broadsword"         # found, so it costs nothing
+shield = true
+
+[[member]]
+class = "War Mage"
+
+[[member]]
+class = "Cleric"
+level = -2               # two behind the party; without the minus, a level of its own
+
+[[member]]
+class = "Mage"
+
+[[member]]
+class = "Thief"

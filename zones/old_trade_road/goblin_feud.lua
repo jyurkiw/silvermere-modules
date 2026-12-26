@@ -12,6 +12,9 @@
 --                              -- all it may list, for tools that draw the world: `goblins` if left out
 --   feud.camp_hooks()          -- the room hooks a camp's room needs, for its `on`
 --   feud.take_sides(b)         -- once a round in the bull's room
+--   M.prey = function(b) end   -- for every feud: a player he wants before any goblin
+--                              -- (knightly_cloak.lua), or nil
+--   feud.prey = function(b) end -- the same for one bull: the maze's, and who carries its corn (maze/corn.lua)
 --   feud.bull_enters(b)        -- he has walked into a room
 --
 -- A player walking into a camp finds 2 to 4 goblins, unless the bull is there: then each has only
@@ -49,9 +52,12 @@ function M.new(t)
   function F.take_sides(b)
     local foes, meek = F.goblins(b.room), F.meek()
     local target = b:target()
-    if target and (meek or #foes == 0) then b:stop() end
+    local prey = not meek and (M.prey and M.prey(b) or F.prey and F.prey(b)) or nil
+    if target and (meek or prey or #foes == 0) then b:stop() end
+    -- over whatever else he was after: a spell from somebody else turns him on them
+    if prey then b:anger(prey) end
     if #foes == 0 then return end
-    if not meek and not target then b:attack(foes[math.random(#foes)], at_war) end
+    if not meek and not prey and not target then b:attack(foes[math.random(#foes)], at_war) end
     local players = #sm.room.players(F.map, b.room)
     for _, g in ipairs(foes) do
       if math.random(players + 1) == 1 then g:attack(b, at_war) else g:stop() end

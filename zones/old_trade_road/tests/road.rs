@@ -37,7 +37,7 @@ pub const JANUS: &str = include_str!("../monsters/captain_janus.lua");
 pub const PRIEST: &str = include_str!("../monsters/tired_priest.lua");
 pub const TOAD: &str = include_str!("../monsters/giant_cane_toad.lua");
 pub const FORDE: &str = include_str!("../monsters/old_forde.lua");
-pub const FORDE_QUEST: &str = include_str!("../forde_test_quest.lua");
+pub const FORDE_QUEST: &str = include_str!("../forde_quest.lua");
 pub const JANUS_EMBLEMS: &str = include_str!("../janus_emblems.lua");
 pub const TOAD_VENOM: &str = include_str!("../toad_venom.lua");
 pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
@@ -60,7 +60,8 @@ pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
 /// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 7] = [
+const MAZE: [(&str, &str); 8] = [
+    ("corn", include_str!("../maze/corn.lua")),
     ("heart", include_str!("../maze/heart.lua")),
     ("bull", include_str!("../maze/bull.lua")),
     ("secrets", include_str!("../maze/secrets.lua")),
@@ -71,7 +72,8 @@ const MAZE: [(&str, &str); 7] = [
 ];
 
 /// The farm's files, `farm/<name>.lua`.
-const FARM: [(&str, &str); 6] = [
+const FARM: [(&str, &str); 7] = [
+    ("girl", include_str!("../farm/girl.lua")),
     ("afflictions", include_str!("../farm/afflictions.lua")),
     ("barn", include_str!("../farm/barn.lua")),
     ("bloods", include_str!("../farm/bloods.lua")),
@@ -252,15 +254,24 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         w.monsters.insert(dog.number, dog.clone());
     }
     // and the farm's undead, the graveyard's skeleton and zombie
-    for (n, name) in [(11, "skeleton"), (12, "zombie")] {
+    for (n, name) in [(11, "skeleton"), (12, "zombie"), (17, "wight")] {
         dog.number = silvermere_types::ids::MonsterNo(n);
         (dog.name, dog.undead) = (name.into(), 1);
         w.monsters.insert(dog.number, dog.clone());
     }
+    // the stock orc rogue, who attacks the bridge, and the greatcloak
+    dog.number = silvermere_types::ids::MonsterNo(6);
+    (dog.name, dog.alignment) = ("orc rogue".into(), Alignment::ChaoticEvil);
+    w.monsters.insert(dog.number, dog.clone());
+    let mut cloak = blank::clear_item(ItemNo(56));
+    cloak.name = "greatcloak".into();
+    cloak.worn = silvermere_types::enums::WornLocation::Back;
+    cloak.gettable = 1;
+    w.items.insert(cloak.number, cloak);
     // the items the camp's NPCs carry (the fine broadsword, the minor healing potion), Old
     // Forde's reward (the dagger) and what the black horse emblem is made like (the greater
     // hellhound hide), and three of what the toad's weapons are made like: blank items under their stock numbers
-    for n in [295, 223, 68, 486, 65, 75, 103, KEY_ITEM, CHEST_ITEM] {
+    for n in [295, 223, 68, 486, 65, 74, 75, 103, KEY_ITEM, CHEST_ITEM] {
         let number = silvermere_types::ids::ItemNo(n);
         w.items.insert(number, blank::clear_item(number));
     }
@@ -332,7 +343,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
         st.nummonsters = 0;
         w.room_state.insert(RoomKey::new(1, n), st);
     }
-    // Old Forde's test quest keeps its progress in the quest tracker's stores
+    // Old Forde's quest keeps its progress in the quest tracker's stores
     silvermere_testkit::pack_stores::install(
         &mut w,
         crate::quest_tracker::PACK,
@@ -398,10 +409,6 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 "packs/quest_tracker/tracker.lua".into(),
                 crate::quest_tracker::TRACKER.into(),
             ));
-            src.push((
-                "packs/old_trade_road/forde_test_quest.lua".into(),
-                FORDE_QUEST.into(),
-            ));
             src.push(("packs/old_trade_road/pack.toml".into(), PACK.into()));
             src.push((
                 "packs/old_trade_road/old_trade_road.lua".into(),
@@ -434,6 +441,10 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
             for (file, text) in [
                 ("western_gate", WESTERN_GATE),
                 ("warmage_camp", WARMAGE_CAMP),
+                ("forde_greeting", include_str!("../forde_greeting.lua")),
+                ("forde_quest", FORDE_QUEST),
+                ("bridge_fight", include_str!("../bridge_fight.lua")),
+                ("knightly_cloak", include_str!("../knightly_cloak.lua")),
                 ("army_camp", include_str!("../army_camp.lua")),
                 ("supplies", include_str!("../supplies.lua")),
                 ("goatpath_quest", include_str!("../goatpath_quest.lua")),
@@ -478,6 +489,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 ("tired_priest", PRIEST),
                 ("giant_cane_toad", TOAD),
                 ("old_forde", FORDE),
+                ("ghostly_girl", include_str!("../monsters/ghostly_girl.lua")),
                 ("giant_poison_toad", POISON_TOAD),
                 ("goblin_hexer", HEXER),
                 ("olgam_bulls", BULLS),
@@ -1136,186 +1148,11 @@ fn janus_and_the_tired_priest_keep_their_tents_and_answer() {
     lua::stop();
 }
 
-/// Kills a wild dog (stock monster 50) at the gate, with `by` as its killer.
-fn kill_a_dog(w: &mut World, by: SessionId, n: u16) {
-    kill_one(w, by, silvermere_types::ids::MonsterNo(50), n);
-}
-
-/// Spawns a `kind` at the gate as active monster `n` and kills it, with `by` as its killer.
-fn kill_one(w: &mut World, by: SessionId, kind: silvermere_types::ids::MonsterNo, n: u16) {
-    let mon = combat_flow::spawn(w, kind, GATE.room.0, n);
-    kill(w, by, mon);
-}
-
 pub fn kill(w: &mut World, by: SessionId, mon: silvermere_types::ids::ActiveMonsterId) {
     if let Some(m) = w.active_monsters.peek_mut(mon) {
         m.hp = 0;
     }
     silvermere_engine::combat::kill_monster::check_kill_monster(w, mon, Some(by));
-}
-
-/// The goblin tribesman's monster number.
-fn goblin(w: &World) -> silvermere_types::ids::MonsterNo {
-    w.monsters
-        .values()
-        .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
-        .unwrap()
-        .number
-}
-
-#[test]
-fn old_fordes_test_quest_is_taken_tracked_and_handed_in() {
-    let mut w = world();
-    let forde = w
-        .monsters
-        .values()
-        .find(|m| m.name == "Old Forde")
-        .expect("monsters/old_forde.lua defines him")
-        .clone();
-    assert_eq!(forde.alignment, Alignment::LawfulGood);
-    assert_eq!(forde.montype, MonsterType::Npc);
-    let camp = named("warmage_camp");
-    // a player with an account (the quest's rows are kept by character)
-    let id = combat_flow::kang(&mut w, "Ayla", MessageLevel::Low);
-    // the character's rows, as a login loads them
-    let account = w.session(id).unwrap().account.as_ref().unwrap().id;
-    w.pack_stores.load_character(account, Vec::new());
-    set_user_location(&mut w, id, camp, true);
-    lines(&mut w, id);
-    rooms::tick(&mut w);
-    // his arrival line: with no name list the game gives where he came from first
-    let seen = lines(&mut w, id).join("\n");
-    assert!(
-        seen.contains(", Old Forde hobbles in and settles onto an upturned crate."),
-        "{seen}"
-    );
-    let kinds: Vec<_> = w.room_state[&camp]
-        .monsters
-        .iter()
-        .filter(|m| m.0 != 0)
-        .map(|m| w.active_monsters.peek(*m).unwrap().knownnum)
-        .collect();
-    assert_eq!(kinds, [forde.number], "he sits at the camp's edge, alone");
-    let say = |w: &mut World, line: &str| {
-        lines(w, id);
-        execute_input(w, id, line, false);
-        lines(w, id).join("\n")
-    };
-    let seen = say(&mut w, "greet forde");
-    assert!(seen.contains("Got a TEST for you"), "{seen}");
-    let seen = say(&mut w, "ask forde dogs");
-    assert!(seen.contains("Ask me about the TEST first"), "{seen}");
-    assert!(say(&mut w, "quests").contains("You have no quests in progress."));
-    // accept
-    let seen = say(&mut w, "ask forde test");
-    assert!(
-        seen.contains("Help me test this quest! Go kill two wild dogs for me and come back."),
-        "{seen}"
-    );
-    assert!(
-        seen.contains("Quest started: Old Forde's test quest"),
-        "{seen}"
-    );
-    let seen = say(&mut w, "quests");
-    assert!(seen.contains("Old Forde's test quest"), "{seen}");
-    assert!(seen.contains("Kill two wild dogs: 0/2"), "{seen}");
-    // track: each dog counts, and Forde isn't satisfied until both are dead
-    set_user_location(&mut w, id, GATE, true);
-    lines(&mut w, id);
-    kill_a_dog(&mut w, id, 9001);
-    let seen = lines(&mut w, id).join("\n");
-    assert!(seen.contains("Kill two wild dogs: 1/2"), "{seen}");
-    set_user_location(&mut w, id, camp, true);
-    assert!(say(&mut w, "quests").contains("Kill two wild dogs: 1/2"));
-    let seen = say(&mut w, "ask forde dogs");
-    assert!(
-        seen.contains("Why are we still talking? That quest ain't gunna complete itself!"),
-        "{seen}"
-    );
-    set_user_location(&mut w, id, GATE, true);
-    lines(&mut w, id);
-    kill_a_dog(&mut w, id, 9002);
-    let seen = lines(&mut w, id).join("\n");
-    assert!(seen.contains("Kill two wild dogs: done"), "{seen}");
-    set_user_location(&mut w, id, camp, true);
-    assert!(say(&mut w, "quests").contains("Kill two wild dogs: 2/2"));
-    // complete: handed in, paid 5 gold and 250 experience, and off the list
-    let purse = |w: &World| {
-        let p = w.session(id).unwrap().player().unwrap();
-        (p.coins.gold, p.exp)
-    };
-    let (gold, exp) = purse(&w);
-    let seen = say(&mut w, "ask forde dogs");
-    assert!(seen.contains("Well damn! Ya did it!"), "{seen}");
-    assert!(
-        seen.contains("Quest complete: Old Forde's test quest"),
-        "{seen}"
-    );
-    assert!(seen.contains("Old Forde presses 5 gold on you."), "{seen}");
-    assert!(seen.contains("You gain 250 experience"), "{seen}");
-    assert_eq!(purse(&w), (gold + 5, exp + 250));
-    assert!(seen.contains("Old Forde hands you a "), "{seen}");
-    let carries = |w: &World, n: i32| {
-        let p = w.session(id).unwrap().player().unwrap();
-        p.items.iter().filter(|i| i.0 == n).count()
-    };
-    assert_eq!(carries(&w, 68), 1, "the stock dagger");
-    assert!(seen.contains("Ask me about the GOBLIN"), "{seen}");
-    let seen = say(&mut w, "quests");
-    assert!(seen.contains("You have no quests in progress."), "{seen}");
-    assert!(!seen.contains("wild dogs"), "{seen}");
-    let seen = say(&mut w, "ask forde dogs");
-    assert!(seen.contains("Ya already did it"), "{seen}");
-    // the follow-up: the goblin
-    let seen = say(&mut w, "ask forde goblin");
-    assert!(seen.contains("Kill me one of them tribesmen"), "{seen}");
-    assert!(seen.contains("Quest started: Old Forde's goblin"), "{seen}");
-    assert!(say(&mut w, "quests").contains("Kill a goblin tribesman: 0/1"));
-    let seen = say(&mut w, "ask forde goblin");
-    assert!(
-        !seen.contains("Quest complete"),
-        "not before the kill: {seen}"
-    );
-    set_user_location(&mut w, id, GATE, true);
-    lines(&mut w, id);
-    let kind = goblin(&w);
-    kill_one(&mut w, id, kind, 9003);
-    set_user_location(&mut w, id, camp, true);
-    let (gold, exp) = purse(&w);
-    let seen = say(&mut w, "ask forde goblin");
-    assert!(
-        seen.contains("Quest complete: Old Forde's goblin."),
-        "{seen}"
-    );
-    assert!(seen.contains("Old Forde presses 50 gold on you."), "{seen}");
-    assert!(seen.contains("You gain 2500 experience"), "{seen}");
-    assert_eq!(purse(&w), (gold + 50, exp + 2500));
-    assert!(say(&mut w, "ask forde goblin").contains("Ya already did it"));
-    assert!(say(&mut w, "quests").contains("You have no quests in progress."));
-    lua::stop();
-}
-
-/// The follow-up isn't offered before the test quest is done.
-#[test]
-fn old_fordes_goblin_waits_for_the_dogs() {
-    let mut w = world();
-    let camp = named("warmage_camp");
-    let id = combat_flow::kang(&mut w, "Ayla", MessageLevel::Low);
-    let account = w.session(id).unwrap().account.as_ref().unwrap().id;
-    w.pack_stores.load_character(account, Vec::new());
-    set_user_location(&mut w, id, camp, true);
-    rooms::tick(&mut w);
-    lines(&mut w, id);
-    execute_input(&mut w, id, "ask forde goblin", false);
-    let seen = lines(&mut w, id).join("\n");
-    assert!(
-        seen.contains("One thing at a time. Ask me about the TEST first."),
-        "{seen}"
-    );
-    execute_input(&mut w, id, "quests", false);
-    let seen = lines(&mut w, id).join("\n");
-    assert!(seen.contains("You have no quests in progress."), "{seen}");
-    lua::stop();
 }
 
 #[test]

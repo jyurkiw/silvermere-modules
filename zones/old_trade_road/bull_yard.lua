@@ -120,7 +120,7 @@ function M.build(road)
         addenda[cell] = CAMP_TEXT
         handlers[cell] = feud.camp_hooks()
     end
-    spawn_list['6,4'] = rb.lair{ group = 'Wanderer', genmonster = BULL, maxmonsters = 1, regendelay = 2 }
+    spawn_list['6,4'] = rb.lair{ group = 'Wanderer', genmonster = BULL, maxmonsters = 1, regendelay = 15 }
     handlers['6,4'] = {
         before_spawn = function(ctx) if ctx.monster == BULL then look = true end end,
     }
