@@ -1,0 +1,17 @@
+{
+  "id": "throwing_axe",
+  "like": 75,
+  "name": "throwing axe",
+  "desc": "A light axe with a curved haft, balanced to spin true.",
+  "weight": 75,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 2,
+  "maxdmg": 10,
+  "speed": 1050,
+  "accuracy": 0,
+  "strreq": 40,
+  "abilities": [
+    { "name": "BackstabMin", "value": -15 }
+  ],
+  "tags": ["thrown"]
+}

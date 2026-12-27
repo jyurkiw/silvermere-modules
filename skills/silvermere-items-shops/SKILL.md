@@ -33,8 +33,9 @@ sm.define.item{
 - `limit = n`: only n copies in the world. `p:give` returns `'none'` when none is free.
 - `tags` are labels for scripts (`sm.item(n):has_tag('thrown')`). Use a tag, not a list of
   item numbers, when another pack must recognise the items.
-- **Many alike items:** one function from short fields to `sm.define.item`
-  (`throwing{...}` in armsman_weapons), so each item is one line.
+- **As JSON:** the same fields in `items/<id>.json`, one file an item, read by the server
+  directly and before the pack's Lua (`armsman_weapons/items/`). Changes to stock items and
+  shops stay in Lua.
 
 ## Changing a stock item
 

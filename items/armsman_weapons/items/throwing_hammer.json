@@ -1,0 +1,17 @@
+{
+  "id": "throwing_hammer",
+  "like": 87,
+  "name": "throwing hammer",
+  "desc": ["A short-hafted hammer with a weighted head, made to be thrown."],
+  "weight": 120,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 3,
+  "maxdmg": 11,
+  "speed": 1300,
+  "accuracy": 0,
+  "strreq": 50,
+  "abilities": [
+    { "name": "BackstabMin", "value": -15 }
+  ],
+  "tags": ["thrown"]
+}

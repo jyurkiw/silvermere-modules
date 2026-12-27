@@ -1,0 +1,22 @@
+{
+  "id": "black_steel_chakram",
+  "notes": "A chakram for around level 25. One blow in eight or so (12%) poisons: spell 761 is spider poison.",
+  "like": 1203,
+  "name": "black steel chakram",
+  "desc": ["A ring of blackened steel, its edge beaded with something dark and wet."],
+  "weight": 150,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 7,
+  "maxdmg": 23,
+  "speed": 2100,
+  "accuracy": 3,
+  "strreq": 70,
+  "abilities": [
+    { "name": "BackstabAv", "value": -20 },
+    { "name": "AutoUse", "value": 12 },
+    { "name": "OneTimeCast", "value": 761 },
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Magical", "value": 2 }
+  ],
+  "tags": ["thrown"]
+}

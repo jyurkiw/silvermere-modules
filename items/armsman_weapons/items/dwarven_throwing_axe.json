@@ -1,0 +1,19 @@
+{
+  "id": "dwarven_throwing_axe",
+  "like": 75,
+  "name": "dwarven throwing axe",
+  "desc": "A broad dwarven axe, its haft wrapped for a throwing grip.",
+  "weight": 120,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 5,
+  "maxdmg": 16,
+  "speed": 1350,
+  "accuracy": 10,
+  "strreq": 55,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "BackstabMin", "value": -20 },
+    { "name": "BackstabMax", "value": -25 }
+  ],
+  "tags": ["thrown"]
+}

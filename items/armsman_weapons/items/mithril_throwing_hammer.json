@@ -1,0 +1,19 @@
+{
+  "id": "mithril_throwing_hammer",
+  "like": 87,
+  "name": "mithril throwing hammer",
+  "desc": "A mithril-headed hammer that flies true and hits hard.",
+  "weight": 120,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 7,
+  "maxdmg": 19,
+  "speed": 1450,
+  "accuracy": 5,
+  "strreq": 65,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 },
+    { "name": "BackstabMin", "value": -20 },
+    { "name": "BackstabMax", "value": -30 }
+  ],
+  "tags": ["thrown"]
+}

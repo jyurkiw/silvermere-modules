@@ -1,0 +1,20 @@
+{
+  "id": "mjolnir",
+  "notes": "One of the two limited weapons built for THROW.",
+  "like": 87,
+  "name": "Mjolnir",
+  "desc": ["A short-hafted war hammer of storm-grey metal. Thunder mutters in it."],
+  "weight": 150,
+  "limit": 1,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 12,
+  "maxdmg": 28,
+  "speed": 2400,
+  "accuracy": 5,
+  "strreq": 80,
+  "abilities": [
+    { "name": "MinLevel", "value": 50 },
+    { "name": "Magical", "value": 5 }
+  ],
+  "tags": ["mjolnir", "thrown"]
+}

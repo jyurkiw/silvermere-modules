@@ -1,6 +1,6 @@
-//! The Armsman's weapons (scripts/items/armsman_weapons.lua) as definitions: the new
-//! throwing weapons, the shops that sell them, the stock weapons tagged for throwing, and
-//! the Gavel's two chest bands.
+//! The Armsman's weapons as definitions: the new throwing weapons (JSON, in `items/`), and
+//! from `armsman_weapons.lua` the shops that sell them, the stock weapons tagged for throwing,
+//! and the Gavel's two chest bands.
 
 use silvermere_rules::rng::SeededRng;
 use silvermere_script::define::{Definitions, Target, install};
@@ -9,7 +9,28 @@ use silvermere_types::enums::{Ability, WeaponType};
 
 use crate::support::vm;
 
-const WEAPONS: &str = include_str!("../armsman_weapons.lua");
+const SCRIPT: &str = include_str!("../armsman_weapons.lua");
+
+/// Each weapon's name and its file.
+macro_rules! weapons {
+    ($($name:literal),* $(,)?) => {
+        &[$(($name, include_str!(concat!("../items/", $name, ".json")))),*]
+    };
+}
+const WEAPONS: &[(&str, &str)] = weapons![
+    "throwing_dagger",
+    "throwing_hammer",
+    "throwing_axe",
+    "glowing_throwing_dagger",
+    "glowing_throwing_axe",
+    "glowing_throwing_hammer",
+    "mithril_throwing_spike",
+    "dwarven_throwing_axe",
+    "mithril_throwing_hammer",
+    "black_steel_chakram",
+    "mjolnir",
+    "incineration_gavel",
+];
 
 const SHOPS: [i64; 9] = [5, 18, 10, 167, 72, 100, 101, 67, 81];
 const THROWN: [i64; 11] = [
@@ -34,36 +55,34 @@ fn stock() -> StockNames {
 fn defined() -> (Definitions, IdLock) {
     let vm = vm();
     let col = install(vm.lua(), IdLock::default(), stock()).unwrap();
-    load_sources(
-        &vm,
-        &[("items/armsman_weapons.lua".into(), WEAPONS.into())],
-        &mut SeededRng::new(0),
-    )
-    .expect("the weapons file loads for definitions");
+    // as the server orders them: a pack's records in JSON, then its Lua
+    let mut files: Vec<(String, String)> = WEAPONS
+        .iter()
+        .map(|(name, text)| {
+            (
+                format!("packs/armsman_weapons/items/{name}.json"),
+                (*text).to_owned(),
+            )
+        })
+        .collect();
+    files.push((
+        "packs/armsman_weapons/armsman_weapons.lua".into(),
+        SCRIPT.into(),
+    ));
+    load_sources(&vm, &files, &mut SeededRng::new(0)).expect("the pack loads for definitions");
     col.finish().unwrap()
+}
+
+/// The number the pack's item was given: the lock has it by its full name.
+fn number(lock: &IdLock, name: &str) -> Option<i64> {
+    lock.get(Kind::Item, &format!("armsman_weapons:{name}"))
 }
 
 #[test]
 fn every_new_weapon_is_numbered_and_tagged_for_throwing() {
     let (defs, lock) = defined();
-    let names = [
-        "throwing_dagger",
-        "throwing_hammer",
-        "throwing_axe",
-        "glowing_throwing_dagger",
-        "glowing_throwing_axe",
-        "glowing_throwing_hammer",
-        "mithril_throwing_spike",
-        "dwarven_throwing_axe",
-        "mithril_throwing_hammer",
-        "black_steel_chakram",
-        "mjolnir",
-        "incineration_gavel",
-    ];
-    for name in names {
-        let n = lock
-            .get(Kind::Item, name)
-            .unwrap_or_else(|| panic!("{name} numbered"));
+    for (name, _) in WEAPONS {
+        let n = number(&lock, name).unwrap_or_else(|| panic!("{name} numbered"));
         assert!(n >= 9000, "{name} = {n}");
         let item = defs
             .items
@@ -80,7 +99,7 @@ fn every_new_weapon_is_numbered_and_tagged_for_throwing() {
 fn the_limited_weapons_match_the_design() {
     let (defs, lock) = defined();
     let item = |name: &str| {
-        let n = lock.get(Kind::Item, name).unwrap();
+        let n = number(&lock, name).unwrap();
         (
             n,
             defs.items
@@ -145,7 +164,7 @@ fn the_shops_sell_them_and_stock_throwing_weapons_are_tagged() {
             .unwrap_or_else(|| panic!("shop {shop} changed"));
         assert!(!s.items.is_empty());
     }
-    let chakram = lock.get(Kind::Item, "black_steel_chakram").unwrap();
+    let chakram = number(&lock, "black_steel_chakram").unwrap();
     for shop in [67, 81] {
         let s = defs
             .shops
