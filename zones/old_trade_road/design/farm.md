@@ -8,12 +8,29 @@ pasture is [bull_yard.md](bull_yard.md), and the corn maze [corn_maze.md](corn_m
 
 | Where | What | How often |
 |---|---|---|
-| entrance, kitchen, sitting room, hallway | goblins: a tribesman, sometimes a huntsman, now and then a rustler | one a player, two at most, 3 minutes after the last was killed |
+| kitchen, sitting room | one or two goblins: a tribesman, sometimes a huntsman, now and then a rustler | 3 minutes after the last is killed |
 | master bedroom, older boys' room | one of the graveyard's zombies, and two that are each a wild dog or a giant cicada | 5 minutes after it's cleared |
 | children's room | 1 to 4 animated bloods | 10 minutes |
-| study | two of the graveyard's skeletons and zombies | 5 minutes |
-| larder | one or two of them | 5 minutes |
-| attic | in about half its rooms, one or two of cicadas, goblin tribesmen and murders of ravens | 5 minutes |
+| larder | one or two of the graveyard's zombies and skeletons | 5 minutes |
+| attic | in 8 of its 12 rooms, half the time, one or two of cicadas, goblin tribesmen and murders of ravens | 5 minutes |
+
+The entrance, the hallway and the study have no lair, though something may wander through.
+
+**Every lair in the house is a den** (`commons`' `rooms.lair{ type = 'den' }`): what's in it is there before the
+player is shown the room. The goblins' rooms were `arena-spawn` lairs until 0.38.2, with a `chance` of 25. Those are
+empty when a player walks in, and each combat round after that had one chance in four of a goblin: about four rounds
+of waiting on average, and sometimes ten or more. After a kill nothing came for 3 minutes, and anything that had
+wandered in kept the goblin away. To a player passing through, the rooms were empty.
+
+**An attic or loft room can still be empty** when it has a lair: it draws nothing half the time, and then not again
+for 5 minutes (8 in the loft). The rooms with no lair at all (`-`) are a third of each, never two side by side, and
+the way up comes out in one:
+
+```
+  attic   y 1   L L - L L -          loft   y 2   L L - L L -
+          y 0   - L L - L L                 y 1   - L L - L L   <- 0,1 is the ladder, 5,1 the loading door
+          x     0 1 2 3 4 5                 y 0   L - L L - L
+```
 
 **Animated bloods** are weak and worth 40 experience each. When the last one in the room dies, it casts merge
 blood one time in ten, and a **greater animated blood** gets up: four bloods' hit points (200), hardly any
@@ -56,8 +73,8 @@ dogs, giant cicadas) hold rooms 2, 7 and 10. From room 12 a muddy track goes nor
   anew 10 minutes after it's killed or not drawn.
 - **A skeletal horse** is the graveyard's skeleton, a bit stronger (62 hit points, 90 experience). It kicks,
   bites and tramples. One kick in four that hurts stuns for a round.
-- **The loft** lies over the whole barn: rotting hay, with a murder of ravens or a plague of rats in about half
-  its rooms.
+- **The loft** lies over the whole barn: rotting hay, with a murder of ravens or a plague of rats, half the
+  time, in 12 of its 18 rooms (the map above).
 - **JUMP EAST** in the loft's room over the barn's door lands in the path's last room or in the southwest corner
   of the pasture, as likely one as the other, and the landing costs 20 to 30 hit points.
 

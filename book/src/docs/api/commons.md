@@ -135,6 +135,7 @@ commons.spawns.room{ map = MAP, room = BRIDGE,
 
 The bridge holds five: one engineer always, and the rest three soldiers to each archer, two arriving a round. The names are kinds' numbers the pack looked up.
 
+- **It's empty as a player walks in,** and starts to fill on the next round. A `chance` makes the wait longer: at 25, four rounds on average. For monsters that are there already, use [`spawns.den`](#spawnsden--).
 - **Every wild monster counts** toward `max`, the list's or not.
 - **The room's own limits still hold.** Give it `maxmonsters` of at least `max`, and `maxlevel = 0` to stop the game's own spawns.
 - **For a room you make,** [`rooms.lair { type = 'arena-spawn' }`](commons-builders.md#arena-spawn-lairs) does all of this for you.

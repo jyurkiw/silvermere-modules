@@ -612,7 +612,9 @@ hole and the Newhaven arena do. Each combat round while players are in it, it sp
   room's number, so you never write the `sm.room.on` loop yourself.
 - **It goes through the game's generator,** so the room's `maxmonsters`, its area limit and
   each monster's alive limit still hold.
-- **A room nobody is in doesn't tick,** so it fills when someone walks in, not before.
+- **A room nobody is in doesn't tick,** so it's empty as a player walks in, and starts to fill on the next combat
+  round. A `chance` makes the wait longer: with `chance = 25` it's four rounds on average, and more than ten about
+  one time in twenty. For monsters that are there when the player walks in, use a [den](#dens).
 - **Checked when called:** an empty or bad `monsters`, a `min` above `max`, a `max` over 15, or
   a field it doesn't take stops the load at your line.
 - **MudPlay** doesn't show it as a lair, since its monsters come from a hook, not from the room's

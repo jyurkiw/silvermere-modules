@@ -292,14 +292,14 @@ fn the_farmhouse_rooms_join_up() {
     let entrance = farm("farmstead_farmhouse_entrance");
     let kitchen = farm("farmstead_farmhouse_kitchen");
     let hall = |n: u32| farm(&format!("farmstead_farmhouse_hallway_{n}"));
-    // what's in them is farm.rs's: no stock band anywhere in the house, the most each holds, and the
-    // minutes the goblins wait
+    // what's in them is farm.rs's: no stock band anywhere in the house, and the most each den holds
     let holds = |name: &str| match name.rsplit(", ").next().unwrap() {
         "Master Bedroom" | "Older Boys' Room" => (0, 0, 0, 3, 0),
         "Children's Room" => (0, 0, 0, 4, 0),
-        "Study" | "Larder" => (0, 0, 0, 2, 0),
-        "Attic" => (1, 0, 0, 2, 0),
-        _ => (1, 0, 0, 2, 3),
+        "Larder" => (0, 0, 0, 2, 0),
+        "Kitchen" | "Sitting Room" => (1, 0, 0, 2, 0),
+        // no lair: the rest, and the attic's room over the trapdoor
+        _ => (1, 0, 0, 0, 0),
     };
     for (from, dir, to, name) in [
         (entrance, EAST, kitchen, "Ruined Farmhouse, Kitchen"),
