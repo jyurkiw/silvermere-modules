@@ -2,7 +2,7 @@
 
 The ghost of Olgam's younger daughter stands where the farm's path comes to the corn maze (its southwest
 corner, `olgam_cornfield_maze_0_0`). The goblins took her out of her bed and down the pit in the middle of the
-corn. She wants to lie next to her family. Files: `farm/girl.lua` (the quest), `monsters/ghostly_girl.lua`,
+corn. She wants to lie next to her family. Files: `farm/girl.lua` (the quest), `monsters/farm/ghostly_girl.json`,
 `maze/corn.lua` (the rotten corn and the tracks), `maze/bull.lua` (the Bull on them).
 
 GREET GIRL tells her story. ASK GIRL HELP takes the quest, and says the present step again at any time. TURN IN

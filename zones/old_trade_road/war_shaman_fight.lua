@@ -25,8 +25,8 @@ local shamans = sm.require('packs.old_trade_road.shaman_fights')
 local M = {}
 
 M.MAP = sm.id.map('old_trade_road')
-M.SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
-M.BODYGUARD = sm.require('packs.old_trade_road.monsters.orc_bodyguard')
+M.SHAMAN = sm.id.monster('orc_war_shaman')
+M.BODYGUARD = sm.id.monster('orc_bodyguard')
 
 -- the rounds a chain lasts: the cast and 4 leaps
 M.ROUNDS = 5

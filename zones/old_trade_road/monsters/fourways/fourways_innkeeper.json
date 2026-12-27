@@ -1,0 +1,40 @@
+{
+  "id": "fourways_innkeeper",
+  "name": "innkeeper",
+  "desc": "A broad, quick man with a towel on his shoulder, who's making one barrel do the work of three.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 150,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "mug",
+      "verb": "cracks a mug over",
+      "miss_verb": "swings a mug at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 5,
+      "max": 18,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The innkeeper falls behind his own bar.",
+  "greeting": "\"No beds,\" says the innkeeper. \"I've people here who only stopped for LUNCH.\"",
+  "answers": [
+    {
+      "keyword": "LUNCH",
+      "text": "\"In the spring. It was a pie.\" He sighs. \"They still talk about it.\""
+    }
+  ]
+}

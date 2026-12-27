@@ -1,0 +1,47 @@
+{
+  "id": "raid_watchman",
+  "name": "watchman",
+  "desc": "One of the sheriff's watch, with a pike, a lantern and a leather coat. This isn't what he signed on for.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 35,
+  "maxhp": 46,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 40,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "friendly_spells": true,
+  "attacks": [
+    {
+      "name": "pike",
+      "verb": "stabs",
+      "miss_verb": "stabs at",
+      "pct": 80,
+      "accuracy": 50,
+      "min": 2,
+      "max": 12,
+      "energy": 750
+    },
+    {
+      "name": "swing",
+      "verb": "swings a pike into",
+      "miss_verb": "swings a pike at",
+      "pct": 20,
+      "accuracy": 40,
+      "min": 3,
+      "max": 18,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s runs in from %s.",
+  "death": "The watchman drops his lantern, and it goes out.",
+  "names": { "before": ["young", "stout", "pale"], "keep": true }
+}

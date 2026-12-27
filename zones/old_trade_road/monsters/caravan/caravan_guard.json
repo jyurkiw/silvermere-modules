@@ -1,0 +1,39 @@
+{
+  "id": "caravan_guard",
+  "notes": "See trade_wagon. What he wears, as items, is GEAR in caravan/caravan_monsters.lua.",
+  "name": "caravan guard",
+  "desc": "A big, quiet man in good chainmail, with a longsword and the guild's wheel stitched on his sleeve. He's paid half before and half after, and he has never yet had both.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 100,
+  "maxhp": 300,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "friendly_spells": true,
+  "attacks": [
+    {
+      "name": "longsword",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 5,
+      "max": 18,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The caravan guard falls across the shafts.",
+  "names": { "before": ["scarred", "grizzled", "silent"], "keep": true },
+  "greeting": "\"Walk beside or walk behind,\" says the guard. \"In front's mine.\""
+}

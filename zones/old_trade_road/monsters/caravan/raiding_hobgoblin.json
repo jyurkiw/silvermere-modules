@@ -1,0 +1,48 @@
+{
+  "id": "raiding_hobgoblin",
+  "notes": "Comes out at a trade caravan (caravan/caravan.lua). The Dragon's Teeth Hills' own, but for staying where it's been put.",
+  "name": "hobgoblin",
+  "desc": "A tall, heavy brute in a closed helm, with a flail in one hand. A whistle hangs round its neck on a string, and the others come when it blows.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 650,
+  "maxhp": 190,
+  "hpregen": 19,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 4,
+  "magicres": 54,
+  "bsdefense": 15,
+  "followpct": 50,
+  "charmlvl": 22,
+  "charmres": 70,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "flail",
+      "verb": "smashes",
+      "miss_verb": "swings a flail at",
+      "pct": 75,
+      "accuracy": 85,
+      "min": 6,
+      "max": 24,
+      "energy": 1000
+    },
+    {
+      "name": "sweep",
+      "verb": "brings a flail round into",
+      "miss_verb": "brings a flail round at",
+      "pct": 25,
+      "accuracy": 75,
+      "min": 9,
+      "max": 36,
+      "energy": 1000
+    }
+  ],
+  "cash": { "silver": 25, "gold": 10 },
+  "arrive": "%s strides in from %s.",
+  "death": "The hobgoblin goes down like a door.",
+  "names": { "before": ["broad", "iron-helmed", "roaring"], "keep": true }
+}

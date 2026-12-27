@@ -1,0 +1,34 @@
+{
+  "id": "fourways_banker",
+  "name": "counting-house clerk",
+  "desc": "A small, neat man behind a great many bars, writing figures very small to save the paper.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "ruler",
+      "verb": "raps",
+      "miss_verb": "swings an iron ruler at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 4,
+      "max": 12,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The clerk blots the page, and falls across it.",
+  "greeting": "\"It's perfectly safe,\" says the clerk, before you can ask. \"It can't go anywhere. Nothing can.\""
+}

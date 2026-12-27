@@ -37,10 +37,10 @@ local dbg = sm.require('packs.debugger.debugger')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
-local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
-local function army(name) return sm.require('packs.old_trade_road.monsters.royal_army_' .. name) end
+local MERCENARY = sm.id.monster('half_orc_mercenary')
+local function army(name) return sm.id.monster('royal_army_' .. name) end
 
-local WAR_SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
+local WAR_SHAMAN = sm.id.monster('orc_war_shaman')
 
 local M = {}
 

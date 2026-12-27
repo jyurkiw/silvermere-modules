@@ -14,9 +14,9 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local RAVENS = sm.require('packs.old_trade_road.monsters.murder_of_ravens')
-local RATS = sm.require('packs.old_trade_road.monsters.plague_of_rats')
-local HORSE = sm.require('packs.old_trade_road.monsters.skeletal_horse')
+local RAVENS = sm.id.monster('murder_of_ravens')
+local RATS = sm.id.monster('plague_of_rats')
+local HORSE = sm.id.monster('skeletal_horse')
 
 local ID = 'olgam_farmstead_barn_%d_%d'
 local LOFT_ID = 'olgam_farmstead_loft_%d_%d'

@@ -72,7 +72,11 @@ fn copy_pack(from: &Path, to: &Path) -> std::io::Result<()> {
             if !matches!(&*name_s, "tests" | "design" | "target") {
                 copy_pack(&path, &to.join(&name))?;
             }
-        } else if name_s.ends_with(".lua") || name_s.ends_with(".sql") || name_s == "pack.toml" {
+        } else if [".lua", ".json", ".sql"]
+            .iter()
+            .any(|e| name_s.ends_with(e))
+            || name_s == "pack.toml"
+        {
             std::fs::copy(&path, to.join(&name))?;
         }
     }

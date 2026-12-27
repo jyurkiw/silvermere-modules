@@ -6,14 +6,15 @@
 --   4. SHOW EMBLEM to the captain in the Command Pavilion: 1000 experience.
 --   5. ASK CAPTAIN SERVICE, then ACCEPT THE HONOR: the knightly cloak (knightly_cloak.lua).
 --
--- It also defines that file's quest, "Ask Old Forde". The clauses are named in the answers of
--- Old Forde, the engineer and the captain (monsters/).
+-- It also defines that file's quest, "Ask Old Forde". The answers of Old Forde, the
+-- engineer and the captain (their JSON files in monsters/) come here by way of answers.lua.
 --
 -- Returns { KEY, ASK_KEY, EMBLEM, CLOAK, quests, stage(p), won(p), has(p, item),
 -- here(map, room, number), ready() }.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
 
 local M = {}
@@ -24,7 +25,7 @@ M.ASK_KEY = 'askforde'
 M.EXP = 1000
 M.GREATCLOAK = 56  -- the stock greatcloak
 
-M.FORDE = sm.require('packs.old_trade_road.monsters.old_forde')
+M.FORDE = sm.id.monster('old_forde')
 M.CAPTAIN = sm.require('packs.old_trade_road.monsters.camp_people').CAPTAIN
 M.MAP = sm.id.map('old_trade_road')
 M.EMBLEM = sm.id.item('bloodied_horse_emblem')
@@ -103,7 +104,7 @@ local ERRAND = '"Battle mage corps got pushed back, and beaten pretty bad," says
     .. 'engineer working on the Western BRIDGE, right in the way of whatever did it. Get up there and ask '
     .. 'him about DANGER. See they\'re all right."'
 
-sm.clause('old_trade_road_forde_errand', function(p)
+answers.set('forde_errand', function(p)
     local stage = M.stage(p)
     if stage == nil then
         quests.start(p, M.KEY)
@@ -123,7 +124,7 @@ end)
 
 local TAKE = '"Take this to the commander in the royal army encampment," he says.'
 
-sm.clause('old_trade_road_engineer_command', function(p)
+answers.set('engineer_command', function(p)
     local stage = M.stage(p)
     if stage == 'asked' then
         p:tell('"Command? There\'s nothing to tell them yet. If it\'s DANGER you mean, ask me that."')
@@ -167,7 +168,7 @@ local function give_cloak(p)
     end
 end
 
-sm.clause('old_trade_road_captain_service', function(p)
+answers.set('captain_service', function(p)
     local data = M.stage(p) == 'done' and quests.data(p, M.KEY)
     if not data or p.room ~= PAVILION then
         p:tell('"Of service? Everybody in this camp is of service. Show me what you\'re worth first."')

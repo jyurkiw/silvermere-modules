@@ -1,0 +1,48 @@
+{
+  "id": "orc_berserker",
+  "notes": "On a par with the black house's dark clerics and paladins (design/goatpath.md, section 4). His rage is berserk.lua.",
+  "name": "orc berserker",
+  "desc": "A huge orc, bare to the waist, with an axe in each hand. Old bites run up both of his forearms. The tooth marks are his own.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 160,
+  "maxhp": 90,
+  "hpregen": 9,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 50,
+  "charmlvl": 13,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "axes",
+      "verb": "chops",
+      "miss_verb": "chops at",
+      "pct": 80,
+      "accuracy": 70,
+      "min": 2,
+      "max": 10,
+      "energy": 500
+    },
+    {
+      "name": "both",
+      "verb": "buries both axes in",
+      "miss_verb": "swings both axes at",
+      "pct": 20,
+      "accuracy": 65,
+      "min": 4,
+      "max": 14,
+      "energy": 500
+    }
+  ],
+  "cash": { "silver": 25, "gold": 3 },
+  "arrive": "%s stamps in from %s, breathing hard.",
+  "death": "The orc berserker laughs, takes one more step, and falls on his face.",
+  "names": { "before": ["huge", "foaming", "scarred"], "keep": true }
+}

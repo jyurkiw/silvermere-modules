@@ -18,7 +18,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
-local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
+local MERCENARY = sm.id.monster('half_orc_mercenary')
 local GOBLIN, ORC, BERSERKER = fighters.GOBLIN_WARRIOR, fighters.ORC_WARRIOR, fighters.ORC_BERSERKER
 local ORC_SENTRY = 18   -- the stock one
 

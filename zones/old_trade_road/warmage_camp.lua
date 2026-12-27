@@ -10,9 +10,9 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local CAPTAIN_JANUS = sm.require('packs.old_trade_road.monsters.captain_janus')
-local TIRED_PRIEST = sm.require('packs.old_trade_road.monsters.tired_priest')
-local OLD_FORDE = sm.require('packs.old_trade_road.monsters.old_forde')
+local CAPTAIN_JANUS = sm.id.monster('captain_janus')
+local TIRED_PRIEST = sm.id.monster('tired_priest')
+local OLD_FORDE = sm.id.monster('old_forde')
 
 -- One friendly NPC in a tent: there while a player is, back 10 minutes after a kill. Nothing
 -- else spawns in the camp.

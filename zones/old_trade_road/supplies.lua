@@ -11,6 +11,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local dbg = sm.require('packs.debugger.debugger')
 
 local M = {}
@@ -68,7 +69,7 @@ local SERGEANT = {
     '"I\'ve run out of slate. Four on the bridge, and there\'s talk of pudding."',
 }
 
-sm.clause('old_trade_road_supplies', function(p) p:tell(SERGEANT[M.level() + 1]) end)
+answers.set('supplies', function(p) p:tell(SERGEANT[M.level() + 1]) end)
 
 local YARD_ROOM, OVERLOOK, MAP
 

@@ -11,10 +11,11 @@
 --     carries, for 10 silver (a gold crown) each, paid in one go. Turning in takes the bounty
 --     too, for a player who never asked.
 --
--- The clause is named in Janus's answers (monsters/captain_janus.lua).
+-- Janus's answer (monsters/warmages/captain_janus.json) comes here by way of answers.lua.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
 
 local head = sm.require('packs.old_trade_road.janus_head')
@@ -24,7 +25,7 @@ local M = {}
 
 M.KEY = 'janusemb'
 M.MAP = sm.id.map('old_trade_road')
-M.CAPTAIN_JANUS = sm.require('packs.old_trade_road.monsters.captain_janus')
+M.CAPTAIN_JANUS = sm.id.monster('captain_janus')
 M.EMBLEM = sm.id.item('black_horse_emblem')
 -- the percent chance a kill drops one: read at each kill, so a test can set it
 M.DROP_PCT = 10
@@ -33,8 +34,8 @@ M.GOLD_EACH = 1
 
 -- the kinds that wear one wherever they are
 M.WEARERS = {
-    [sm.require('packs.old_trade_road.monsters.half_orc_mercenary')] = true,
-    [sm.require('packs.old_trade_road.monsters.goblin_stalker')] = true,
+    [sm.id.monster('half_orc_mercenary')] = true,
+    [sm.id.monster('goblin_stalker')] = true,
 }
 for _, file in ipairs({ 'tribe_fighters', 'tribe_casters' }) do
     for _, number in pairs(sm.require('packs.old_trade_road.monsters.' .. file)) do M.WEARERS[number] = true end
@@ -84,7 +85,7 @@ local function take_bounty(p)
 end
 
 -- EMBLEMS: takes the bounty, or says it again.
-sm.clause('old_trade_road_janus_emblems', function(p)
+answers.set('janus_emblems', function(p)
     p:tell(ABOUT)
     take_bounty(p)
 end)

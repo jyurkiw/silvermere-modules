@@ -1,5 +1,5 @@
 -- The corn maze's goblins at home: its camps, and their feud with the Bull (goblin_feud.lua). What
--- they are is monsters/maze_goblins.lua. Nobody gains experience from what they and the Bull do to
+-- they are is the JSON files in monsters/maze/. Nobody gains experience from what they and the Bull do to
 -- each other: a player's own last blow is what pays.
 --
 -- Returns the feud, with:

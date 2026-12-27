@@ -1,6 +1,6 @@
 -- The heart of the corn maze (design/corn_maze.md, section 9): the room at the end of one section's
 -- main path, behind a door of woven thorns that only the goblin athame opens, and the pit under it,
--- down a ladder. The Bull has the athame stuck in him (monsters/olgam_bulls.lua).
+-- down a ladder. The Bull has the athame stuck in him (monsters/maze/young_bull.json).
 --
 -- Opening the door puts the goblin war-shaman in the pit, one an opening. The door stays unlocked
 -- for about 5 minutes, for the whole party. The way out is no door, so it's never shut.

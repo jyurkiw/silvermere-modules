@@ -1,0 +1,23 @@
+{
+  "id": "thrown_warlock",
+  "notes": "He has about a round to live (farm/toad_rider.lua). Hit points enough that a spell meant for the toad doesn't spoil the toad's dinner.",
+  "name": "thrown goblin warlock",
+  "desc": "The goblin, without the toad. It's sitting in the mud with its hat over its eyes, feeling about for its staff.",
+  "gender": "it",
+  "alignment": "neutral",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 0,
+  "maxhp": 150,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 0,
+  "dr": 0,
+  "magicres": 50,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "death": "The toad's tongue shoots out. The goblin goes in hat first, whole, with a very short scream."
+}

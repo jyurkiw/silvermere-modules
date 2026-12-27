@@ -1,0 +1,42 @@
+{
+  "id": "goblin_war_shaman",
+  "notes": "In the pit under the heart of the corn maze (design/corn_maze.md, section 9), for the party that has beaten the Bull. The orc war-shaman's fight without the chain lightning (maze/heart.lua), made as the heart's door opens. Spell 30 is elemental chaos, 7 to 13.",
+  "name": "goblin war-shaman",
+  "desc": "An ancient goblin, thin as a rake handle, in a cloak of corn husks and bull hide. Beetles walk in and out of the sleeves. An empty sheath hangs at his belt.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 12,
+  "exp": 250,
+  "maxhp": 240,
+  "hpregen": 25,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 55,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "sickle",
+      "verb": "slashes",
+      "miss_verb": "swings a sickle at",
+      "pct": 100,
+      "accuracy": 85,
+      "min": 5,
+      "max": 14,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": 30, "pct": 35 }
+  ],
+  "items": [
+    { "item": "thorn_bound_chest", "pct": 100, "uses": 1 }
+  ],
+  "arrive": "From %s, the %s creeps in, muttering.",
+  "death": "The goblin war-shaman folds up like a dropped cloak, and the beetles run out of it."
+}

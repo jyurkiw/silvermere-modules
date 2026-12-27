@@ -1,0 +1,48 @@
+{
+  "id": "orc_warrior",
+  "notes": "On a par with the black house's dark clerics and paladins (design/goatpath.md, section 4).",
+  "name": "orc warrior",
+  "desc": "A thick-necked orc in a mail coat, with a black horse on his shield and a heavy, single-edged sword. He stands as if somebody had once taught him how.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 155,
+  "maxhp": 85,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 50,
+  "charmlvl": 13,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "sword",
+      "verb": "hacks",
+      "miss_verb": "hacks at",
+      "pct": 80,
+      "accuracy": 72,
+      "min": 3,
+      "max": 15,
+      "energy": 750
+    },
+    {
+      "name": "cleave",
+      "verb": "brings a heavy sword down on",
+      "miss_verb": "swings a heavy sword at",
+      "pct": 20,
+      "accuracy": 68,
+      "min": 5,
+      "max": 20,
+      "energy": 1000
+    }
+  ],
+  "cash": { "silver": 25, "gold": 3 },
+  "arrive": "%s marches in from %s.",
+  "death": "The orc warrior goes down on his shield, and doesn't get up.",
+  "names": { "before": ["grim", "broad", "one-eyed"], "keep": true }
+}

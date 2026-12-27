@@ -1,0 +1,46 @@
+{
+  "id": "maze_goblin_rustler",
+  "notes": "See maze_goblin_tribesman. genindex 1: it spawns all over the maze.",
+  "name": "goblin rustler",
+  "desc": "A great slab of a goblin in a coat of raw bull hide, a skinning knife in one fist and a cattle goad in the other. Its nose has been broken so often it points at its ear.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group30",
+  "level": 9,
+  "exp": 28,
+  "maxhp": 90,
+  "hpregen": 6,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "bsdefense": 0,
+  "followpct": 60,
+  "genindex": 1,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 70,
+      "accuracy": 105,
+      "min": 8,
+      "max": 23,
+      "energy": 450
+    },
+    {
+      "name": "goad",
+      "verb": "jabs a cattle goad into",
+      "miss_verb": "jabs a cattle goad at",
+      "pct": 30,
+      "accuracy": 100,
+      "min": 10,
+      "max": 28,
+      "energy": 600
+    }
+  ],
+  "cash": { "gold": 2 },
+  "arrive": "%s shoulders through the corn from %s.",
+  "death": "The goblin rustler topples over backwards and takes a row of corn with it!",
+  "names": { "before": ["thickset", "bloody", "broken-nosed"], "keep": true },
+  "greeting": "The goblin rustler growls, \"Seen a bull? Big one? Smells of beer?\""
+}

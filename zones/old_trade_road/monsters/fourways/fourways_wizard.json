@@ -1,0 +1,66 @@
+{
+  "id": "fourways_wizard",
+  "name": "Aldous Pell",
+  "desc": "A stout old wizard in a dressing gown with stars on it. Some have come off, and he's sewn buttons on instead. He has the look of a man about to be proved right.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 5000,
+  "maxhp": 600,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 8,
+  "magicres": 120,
+  "bsdefense": 60,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bolt",
+      "verb": "sends a crackling bolt into",
+      "miss_verb": "sends a crackling bolt past",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 15,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s sweeps in.",
+  "death": "Aldous Pell says that you'll be hearing from him, and dies.",
+  "greeting": "\"Pell,\" says the wizard. \"Aldous Pell. You'll have heard of me, or you'll have heard of JORAH, and I'm sorry for you. Mind the LETTERS, and you may go UPSTAIRS.\"",
+  "answers": [
+    {
+      "keyword": "JORAH",
+      "text": "\"Oh, he has a blue tower. A tall one. And you pay for every inch of it! I taught that man to boil an egg. By fire, by lightning AND by post. Has he ever once mentioned it?\""
+    },
+    {
+      "keyword": "LETTERS",
+      "text": "\"From my former towers. Read the signatures, not the words. Jealousy has a very particular handwriting.\""
+    },
+    {
+      "keyword": "UPSTAIRS",
+      "text": "\"Light BLADES, then heavy ones and things to hit people with, then BOWS and a very nice line in SCALES. I'm at the top, when I'm TEACHING.\""
+    },
+    {
+      "keyword": "BLADES",
+      "text": "\"Every one of them better than it was. I did that. Hence the PRICES.\""
+    },
+    {
+      "keyword": "BOWS",
+      "text": "\"The fey-oak ones are still growing. Don't leave one in the umbrella stand.\""
+    },
+    { "keyword": "SCALES", "text": "\"Drake. The drake objected, and then it didn't.\"" },
+    {
+      "keyword": "TEACHING",
+      "text": "\"Anybody who can get up the stairs, and has something left to learn that I can still remember. JORAH turns people away. I charge them.\""
+    },
+    {
+      "keyword": "PRICES",
+      "text": "\"I'm told Jorah asks as much for less. I'm told it by me, but I have it on good authority.\""
+    },
+    { "keyword": "SIEGE", "text": "\"Is it still going on?\" says the wizard." }
+  ]
+}

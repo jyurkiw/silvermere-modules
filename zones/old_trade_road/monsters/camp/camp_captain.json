@@ -1,0 +1,77 @@
+{
+  "id": "camp_captain",
+  "notes": "A good deal past Captain Janus. She gives the goatpath's quest, and is the end of Old Forde's.",
+  "name": "royal army captain",
+  "desc": "A tall, scarred captain in good plate that has been badly used. She's standing over the map table with both fists on it, as if it might try to get away.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 1500,
+  "maxhp": 400,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 7,
+  "magicres": 90,
+  "bsdefense": 60,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "broadsword",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 34,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The captain falls across the map, and the little lead soldiers go everywhere.",
+  "greeting": "\"Be quick,\" says the captain. \"I've a BRIDGE to hold and a CITY to hold it for, half the men I asked for, and ORCS where there can't be any.\"",
+  "answers": [
+    {
+      "keyword": "BRIDGE",
+      "text": "\"If they want Silvermere, they have to cross the river. There's one bridge. I hold it with a squad, because a squad is what I have.\""
+    },
+    {
+      "keyword": "CITY",
+      "text": "\"The sheriff has my word. If he's in trouble he sends a runner, and I send him soldiers. Every one I've got.\" She looks at the map. \"He has to send, though. I can't see through a hill.\""
+    },
+    {
+      "keyword": "ORCS",
+      "text": "The captain looks up from the map.",
+      "run": {
+        "lua": "answers.captain_orcs",
+        "notes": "Her quest for the way round, and its end (goatpath_quest.lua)."
+      }
+    },
+    {
+      "keyword": "BANNER",
+      "text": "\"The black horse. Whoever carries it is why they fight together. TURN IN BANNER here and I'll see that the whole army knows your name.\""
+    },
+    {
+      "keyword": "SERVICE",
+      "text": "The captain straightens up from the map.",
+      "run": {
+        "lua": "answers.captain_service",
+        "notes": "The knighthood, for whoever helped at the bridge (forde_quest.lua)."
+      }
+    },
+    {
+      "keyword": "RUNNER",
+      "text": "\"From the sheriff's office to this tent. An hour, for a good one.\""
+    },
+    {
+      "keyword": "HORNS",
+      "text": "\"My sergeant hears them. She turns out the guard, and nobody comes by. I don't like it either.\""
+    },
+    {
+      "keyword": "HORN",
+      "text": "\"My sergeant hears them. She turns out the guard, and nobody comes by. I don't like it either.\""
+    }
+  ]
+}

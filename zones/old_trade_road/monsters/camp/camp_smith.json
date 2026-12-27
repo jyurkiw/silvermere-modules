@@ -1,0 +1,37 @@
+{
+  "id": "camp_smith",
+  "name": "army smith",
+  "desc": "A woman with arms like a bridge's timbers, beating the dents out of a breastplate. There's a hole in it that she isn't going to be able to beat out.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 150,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "hammer",
+      "verb": "hammers",
+      "miss_verb": "swings a hammer at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 10,
+      "max": 26,
+      "energy": 1000
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The smith goes down like an anvil.",
+  "greeting": "\"Mending first, making after,\" says the smith, and doesn't stop. \"What's made is on the wall: LIST it, and mind the hot end. There'd be more if I'd the IRON.\"",
+  "answers": [
+    { "keyword": "IRON", "text": "\"It comes up from the city by wagon. When the wagon comes.\"" }
+  ]
+}

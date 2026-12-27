@@ -26,8 +26,8 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local WARLOCK = sm.require('packs.old_trade_road.monsters.pond_warlock').WARLOCK
 local rider = sm.require('packs.old_trade_road.farm.toad_rider')
-local CANE_TOAD = sm.require('packs.old_trade_road.monsters.giant_cane_toad')
-local POISON_TOAD = sm.require('packs.old_trade_road.monsters.giant_poison_toad')
+local CANE_TOAD = sm.id.monster('giant_cane_toad')
+local POISON_TOAD = sm.id.monster('giant_poison_toad')
 
 local MAP = sm.id.map('old_trade_road')
 local ID = 'olgam_pond_%d_%d'

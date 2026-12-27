@@ -9,10 +9,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
-local ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
-local ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
-local WITCHUNTER = sm.require('packs.old_trade_road.monsters.royal_army_witchunter')
+local SOLDIER = sm.id.monster('royal_army_soldier')
+local ARCHER = sm.id.monster('royal_army_archer')
+local ENGINEER = sm.id.monster('royal_army_engineer')
+local WITCHUNTER = sm.id.monster('royal_army_witchunter')
 
 return function(road)
     -- The gate is a stock room, so it joins the graph by its map and number, and define changes

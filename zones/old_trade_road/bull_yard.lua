@@ -23,9 +23,9 @@ local rb, walk, spawns = commons.rooms, commons.walk, commons.spawns
 
 local feuds = sm.require('packs.old_trade_road.goblin_feud')
 local BULL = sm.require('packs.old_trade_road.monsters.olgam_bulls').bull
-local TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
-local HUNTSMAN = sm.require('packs.old_trade_road.monsters.goblin_huntsman')
-local RUSTLER = sm.require('packs.old_trade_road.monsters.goblin_rustler')
+local TRIBESMAN = sm.id.monster('goblin_tribesman')
+local HUNTSMAN = sm.id.monster('goblin_huntsman')
+local RUSTLER = sm.id.monster('goblin_rustler')
 
 local MAP = sm.id.map('old_trade_road')
 local WIDTH, HEIGHT = 12, 8

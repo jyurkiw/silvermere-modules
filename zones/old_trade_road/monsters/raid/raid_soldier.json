@@ -1,0 +1,48 @@
+{
+  "id": "raid_soldier",
+  "notes": "One of the royal army's, sent from the camp when the message gets there (raid/soldiers.lua). They walk with the supply wagon too.",
+  "name": "royal army soldier",
+  "desc": "A soldier of the royal army who was asleep half an hour ago. The buckles are wrong and the sword is right.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 35,
+  "maxhp": 46,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 40,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "friendly_spells": true,
+  "attacks": [
+    {
+      "name": "slash",
+      "verb": "slashes at",
+      "miss_verb": "slashes at",
+      "pct": 80,
+      "accuracy": 50,
+      "min": 2,
+      "max": 12,
+      "energy": 750
+    },
+    {
+      "name": "cleave",
+      "verb": "cleaves",
+      "miss_verb": "swings a longsword at",
+      "pct": 20,
+      "accuracy": 40,
+      "min": 3,
+      "max": 18,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s marches in from %s.",
+  "death": "The royal army soldier falls, his longsword clattering to the ground.",
+  "names": { "before": ["young", "grizzled", "weary"], "keep": true }
+}

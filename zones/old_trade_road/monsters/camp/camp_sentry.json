@@ -1,0 +1,36 @@
+{
+  "id": "camp_sentry",
+  "notes": "The camp's gate (design/army_camp.md). A Guard: he attacks an outlaw on sight. As strong as the orc lieutenant.",
+  "name": "royal sentry",
+  "desc": "A royal army sentry in a mail coat, with a halberd and a very straight back. He's looking at your face, and comparing it with something.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "Guard",
+  "level": 10,
+  "exp": 950,
+  "maxhp": 180,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "halberd",
+      "verb": "hews",
+      "miss_verb": "swings a halberd at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 10,
+      "max": 30,
+      "energy": 750
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The royal sentry falls across the gate.",
+  "names": { "before": ["stern", "tall", "weathered"], "keep": true },
+  "greeting": "\"Business in the camp? In you go, then,\" says the sentry. \"Mind the wagons.\""
+}

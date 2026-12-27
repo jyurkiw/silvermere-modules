@@ -1,0 +1,48 @@
+{
+  "id": "raiding_gnoll_scout",
+  "notes": "Comes out at a trade caravan (caravan/caravan.lua). The Dragon's Teeth Hills' own, but for staying where it's been put.",
+  "name": "gnoll scout",
+  "desc": "It's as tall as a man and half as wide again, with a hyena's head and greenish-grey fur. It has a long bow, a quiver full of arrows, and the look of something that has been lying in wet heather for hours.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 325,
+  "maxhp": 100,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 2,
+  "magicres": 49,
+  "bsdefense": 15,
+  "followpct": 50,
+  "charmlvl": 15,
+  "charmres": 68,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 70,
+      "accuracy": 70,
+      "min": 4,
+      "max": 15,
+      "energy": 500
+    },
+    {
+      "name": "bow",
+      "verb": "shoots",
+      "miss_verb": "shoots at",
+      "pct": 30,
+      "accuracy": 70,
+      "min": 8,
+      "max": 30,
+      "energy": 1000
+    }
+  ],
+  "cash": { "silver": 5, "gold": 1 },
+  "arrive": "%s lopes in from %s.",
+  "death": "The gnoll scout yelps, and folds up.",
+  "names": { "before": ["lean", "mangy", "grinning"], "keep": true }
+}

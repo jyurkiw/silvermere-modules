@@ -3,12 +3,13 @@
 -- tell her. It pays once, and after it SEARCH always finds the way in from the bridge for them.
 --
 -- The walk may be in either direction, in pieces and over several days: each of the path's 18 rooms has to be stood in.
--- The clause is named in the captain's answers (monsters/camp_people.lua).
+-- The captain's answer (monsters/camp/camp_captain.json) comes here by way of answers.lua.
 --
 -- Returns { KEY, knows(p), ready() }.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
 
 local M = {}
@@ -35,7 +36,7 @@ local ASKED = '"Nothing has passed that gate. My sergeant swears to it, and she 
     .. 'Walk it, all of it, from one end to the other, and then come and tell me. There\'s a prisoner in the '
     .. 'stockade who thinks this is very funny."'
 
-sm.clause('old_trade_road_captain_orcs', function(p)
+answers.set('captain_orcs', function(p)
     local state = quests.state(p, M.KEY)
     if state == 'complete' then
         return p:tell('"Goats," she says, and goes back to the map. There\'s a line on it now, where it said '

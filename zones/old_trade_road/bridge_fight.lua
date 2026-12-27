@@ -14,6 +14,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local forde = sm.require('packs.old_trade_road.forde_quest')
 local supplies = sm.require('packs.old_trade_road.supplies')
 
@@ -26,13 +27,13 @@ M.WAIT_MIN, M.WAIT_MAX = 9, 12  -- seconds until a fallen archer's place is fill
 local EMPTY_TICKS = 10          -- medium ticks with nobody on the bridge before it's over
 local LONGEST = 10 * 60         -- seconds
 
-local ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
-local ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
+local ENGINEER = sm.id.monster('royal_army_engineer')
+local ARCHER = sm.id.monster('royal_army_archer')
 local SQUAD = {
     [ENGINEER] = true,
     [ARCHER] = true,
-    [sm.require('packs.old_trade_road.monsters.royal_army_soldier')] = true,
-    [sm.require('packs.old_trade_road.monsters.royal_army_witchunter')] = true,
+    [sm.id.monster('royal_army_soldier')] = true,
+    [sm.id.monster('royal_army_witchunter')] = true,
 }
 
 local MAP = forde.MAP
@@ -243,7 +244,7 @@ local function start()
     direct()
 end
 
-sm.clause('old_trade_road_engineer_danger', function(p)
+answers.set('engineer_danger', function(p)
     local stage = forde.stage(p)
     if stage == 'asked' and (p.map ~= MAP or p.room ~= BRIDGE) then
         p:tell('"All right? Ask me back on the bridge, where I can see what\'s coming."')

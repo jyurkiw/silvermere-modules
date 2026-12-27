@@ -1,0 +1,47 @@
+{
+  "id": "camp_prisoner",
+  "name": "orc prisoner",
+  "desc": "An old orc on a chain, with a grey beard plaited in three. He looks quite comfortable. There's goat hair all over his coat.",
+  "gender": "he",
+  "alignment": "neutral",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 35,
+  "maxhp": 60,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 5,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fists",
+      "verb": "punches",
+      "miss_verb": "swings his chain at",
+      "pct": 100,
+      "accuracy": 45,
+      "min": 2,
+      "max": 10,
+      "energy": 1000
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The orc prisoner laughs, once, at something behind you, and dies.",
+  "greeting": "The orc looks you over. \"Big GATE,\" he says. \"Good gate. Soldiers look at gate all day.\" He seems to find this funny.",
+  "answers": [
+    { "keyword": "GATE", "text": "\"Gate. Hah. Goats don't use gate.\"" },
+    {
+      "keyword": "GOATS",
+      "text": "\"Goat goes up. Goat goes round. Goat drinks from the river, in the reeds, where bridge is.\" He shrugs, and the chain rattles. \"Where goat goes, orc goes.\""
+    },
+    {
+      "keyword": "GOAT",
+      "text": "\"Goat goes up. Goat goes round. Goat drinks from the river, in the reeds, where bridge is.\" He shrugs, and the chain rattles. \"Where goat goes, orc goes.\""
+    },
+    { "keyword": "HORNS", "text": "\"Horn for the road? No. Horn for the goats.\"" },
+    { "keyword": "HORN", "text": "\"Horn for the road? No. Horn for the goats.\"" }
+  ]
+}

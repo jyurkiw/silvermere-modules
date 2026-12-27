@@ -1,0 +1,46 @@
+{
+  "id": "maze_goblin_huntsman",
+  "notes": "See maze_goblin_tribesman. genindex 1: it spawns all over the maze.",
+  "name": "goblin huntsman",
+  "desc": "A lean old goblin with a boar spear, its face and arms striped with mud and corn silk. It has the scars of a good many hunts, and has walked away from all of them.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group30",
+  "level": 6,
+  "exp": 28,
+  "maxhp": 65,
+  "hpregen": 5,
+  "energy": 1000,
+  "ac": 32,
+  "dr": 1,
+  "bsdefense": 0,
+  "followpct": 60,
+  "genindex": 1,
+  "attacks": [
+    {
+      "name": "spear",
+      "verb": "spears",
+      "miss_verb": "jabs a boar spear at",
+      "pct": 75,
+      "accuracy": 95,
+      "min": 6,
+      "max": 18,
+      "energy": 500
+    },
+    {
+      "name": "javelin",
+      "verb": "hurls a javelin into",
+      "miss_verb": "hurls a javelin at",
+      "pct": 25,
+      "accuracy": 90,
+      "min": 8,
+      "max": 16,
+      "energy": 450
+    }
+  ],
+  "cash": { "gold": 2 },
+  "arrive": "%s slips out of the corn from %s.",
+  "death": "The goblin huntsman drops its spear and goes down among the broken stalks!",
+  "names": { "before": ["lean", "scarred", "mud-striped"], "keep": true },
+  "greeting": "The goblin huntsman lays a finger on its lips and listens to the corn."
+}
