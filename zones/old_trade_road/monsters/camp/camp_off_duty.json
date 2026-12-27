@@ -1,0 +1,49 @@
+{
+  "id": "camp_off_duty",
+  "name": "off-duty soldier",
+  "desc": "A soldier with his boots off, playing dice against himself and losing.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 75,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "sword",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 20,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The off-duty soldier drops his dice. Two ones.",
+  "greeting": "\"Sit down, if you can find a cot,\" says the soldier. \"You want RUMOURS, this is the tent.\"",
+  "answers": [
+    { "keyword": "RUMOURS", "text": "\"There's the MAGES, and there's the GOAT. Pick one.\"" },
+    {
+      "keyword": "MAGES",
+      "text": "\"The army has a camp of warmages out here that nobody's meant to know about. Off a game trail, this side of the city. You didn't hear it from me.\""
+    },
+    {
+      "keyword": "GOAT",
+      "text": "\"We took a PRISONER by himself, up in the rocks, with a goat on a rope. What does an orc want with a live goat? He was following it. Not the other way about.\""
+    },
+    {
+      "keyword": "PRISONER",
+      "text": "\"Next tent west. Ask him yourself. He likes the company.\""
+    }
+  ]
+}

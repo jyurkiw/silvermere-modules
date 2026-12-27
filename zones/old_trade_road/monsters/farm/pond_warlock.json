@@ -1,0 +1,41 @@
+{
+  "id": "pond_warlock",
+  "notes": "The boss of the pond (design/farm.md): the two of them are one monster until it's beaten. Then the toad throws him, and there are pond_toad and thrown_warlock (farm/toad_rider.lua). No experience: what it's worth is the toad's to give. The bolt is tried after the bites, and costs them nothing.",
+  "name": "goblin bog warlock",
+  "desc": "A goblin in a robe three sizes too big for it, up on a cane toad the size of a hay cart. It steers with its knees and waves its staff with both hands. The toad looks as if it has had enough.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 0,
+  "maxhp": 100,
+  "hpregen": 5,
+  "energy": 1000,
+  "ac": 22,
+  "dr": 1,
+  "magicres": 50,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 55,
+      "min": 4,
+      "max": 12,
+      "energy": 500,
+      "hitspell": "toad_venom"
+    }
+  ],
+  "spells": [
+    { "spell": "pond_lightning_bolt", "pct": 45 }
+  ],
+  "arrive": "%s hops in from %s with a goblin on its back!",
+  "death": "The goblin bog warlock yanks on the reins once too often. The toad stops, and bucks.",
+  "greeting": "The goblin bog warlock shouts, \"Bow to me, or be struck down! Struck down in a moment!\""
+}

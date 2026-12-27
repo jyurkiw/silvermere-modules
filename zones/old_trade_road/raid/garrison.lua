@@ -9,7 +9,7 @@ local events = sm.require('packs.events.events')
 
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
-local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
+local MERCENARY = sm.id.monster('half_orc_mercenary')
 
 local M = {}
 

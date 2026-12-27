@@ -1,0 +1,59 @@
+{
+  "id": "young_bull",
+  "notes": "The Bull of the corn maze. maze/bull.lua makes him, moves him and brings him back about 8 hours after he dies. Whoever kills him has the athame that opens the heart of the maze (maze/heart.lua).",
+  "name": "Bull",
+  "desc": "A hulk of muscle and rage, his hide matted with mud, blood and fermented corn. The ground trembles as he stumbles about, bloodshot and bellowing. The hilt of a goblin athame juts from his hindquarters, and every step makes him madder.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 10000,
+  "maxhp": 800,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 40,
+  "bsdefense": 0,
+  "followpct": 0,
+  "maxalive": 1,
+  "regenhrs": 8,
+  "attacks": [
+    {
+      "name": "gore",
+      "verb": "gores",
+      "miss_verb": "lunges at",
+      "pct": 30,
+      "accuracy": 120,
+      "min": 6,
+      "max": 26,
+      "energy": 350
+    },
+    {
+      "name": "charge",
+      "verb": "tramples",
+      "miss_verb": "charges at",
+      "pct": 40,
+      "accuracy": 130,
+      "min": 25,
+      "max": 85,
+      "energy": 800
+    },
+    {
+      "name": "kick",
+      "verb": "kicks",
+      "miss_verb": "kicks out at",
+      "pct": 30,
+      "accuracy": 110,
+      "min": 5,
+      "max": 20,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "goblin_athame", "pct": 100, "uses": 1 }
+  ],
+  "arrive": "%s drunkenly stomps in from %s.",
+  "death": "",
+  "names": { "before": ["pissed", "belligerant", "riled", "fuming"], "keep": true }
+}

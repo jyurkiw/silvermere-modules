@@ -1,0 +1,78 @@
+{
+  "id": "old_forde",
+  "notes": "At the edge of the warmage camp (design/warmage_camp.md, \"Old Forde\"): the camp's level 10 fight, between the priest and Janus. He gives the quest to the Western Bridge. knightly_cloak.lua has his greeting too, with a line after it: change both. With no names the game gives the direction first as he arrives, then his name.",
+  "name": "Old Forde",
+  "desc": "A scruffy old warlock in a threadbare robe, its hem singed in a dozen places. His beard is stained with pipe smoke, and his eyes are still sharp.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 500,
+  "maxhp": 150,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 4,
+  "magicres": 120,
+  "bsdefense": 40,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "cracks",
+      "miss_verb": "swings his staff at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 20,
+      "energy": 1000
+    }
+  ],
+  "cash": { "silver": 8, "gold": 4 },
+  "arrive": "From %s, %s hobbles in and settles onto an upturned crate.",
+  "death": "Old Forde topples off his crate, and the wards around the camp flicker.",
+  "greeting": "Old Forde squints up at you from an upturned crate. \"Felt my wards on the way in, did you? Put 'em up myself. Best ENCHANTER around, I am, whatever they tell you. Got an ERRAND for you, too, if you've a minute.\"",
+  "answers": [
+    {
+      "keyword": "ENCHANTER",
+      "text": "\"Helped my old master invent most of the weapon enchantment SPELLS the battle mage corps uses,\" Forde says, puffing up a little. \"Not that anyone remembers.\""
+    },
+    {
+      "keyword": "SPELLS",
+      "text": "Forde rubs a thumb against two fingers. \"Might be willing to part with a few of 'em, if you're willing to help fund an old man's retirement.\""
+    },
+    {
+      "keyword": "ERRAND",
+      "text": "Old Forde leans forward on his crate.",
+      "run": {
+        "lua": "answers.forde_errand",
+        "notes": "His quest to the Western Bridge, by how far the player is (forde_quest.lua)."
+      }
+    },
+    {
+      "keyword": "QUEST",
+      "text": "Old Forde leans forward on his crate.",
+      "run": {
+        "lua": "answers.forde_errand",
+        "notes": "His quest to the Western Bridge, by how far the player is (forde_quest.lua)."
+      }
+    },
+    {
+      "keyword": "BRIDGE",
+      "text": "Old Forde leans forward on his crate.",
+      "run": {
+        "lua": "answers.forde_errand",
+        "notes": "His quest to the Western Bridge, by how far the player is (forde_quest.lua)."
+      }
+    },
+    {
+      "keyword": "THAT",
+      "text": "Old Forde eyes you.",
+      "run": {
+        "lua": "answers.forde_that",
+        "notes": "A word about red cloaks (knightly_cloak.lua)."
+      }
+    }
+  ]
+}

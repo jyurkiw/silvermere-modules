@@ -1,0 +1,49 @@
+{
+  "id": "murder_of_ravens",
+  "notes": "The whole flock is one monster, in the farmhouse's attic and the barn's loft (design/farm.md). A lot of hit points and nothing to protect them; it hardly ever misses, and does little when it hits: it's there for their eyes (farm/afflictions.lua). A blow costs 300 of 1000 and what's left over is kept, so it's 3 attacks a round, 3, and then 4.",
+  "name": "murder of ravens",
+  "desc": "A dozen ravens that move as one, wheeling and settling without a sound. Their eyes are filmed over white. Every one of them is looking at yours.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 200,
+  "maxhp": 110,
+  "hpregen": 5,
+  "energy": 1000,
+  "ac": 5,
+  "dr": 0,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 25,
+  "charmlvl": 14,
+  "charmres": 60,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "peck",
+      "verb": "pecks",
+      "miss_verb": "swirls around",
+      "pct": 60,
+      "accuracy": 130,
+      "min": 2,
+      "max": 5,
+      "energy": 300,
+      "hitspell": "pecked_eyes"
+    },
+    {
+      "name": "claw",
+      "verb": "claws",
+      "miss_verb": "flaps at",
+      "pct": 40,
+      "accuracy": 130,
+      "min": 2,
+      "max": 5,
+      "energy": 300,
+      "hitspell": "pecked_eyes"
+    }
+  ],
+  "arrive": "%s pours in from %s in a rush of black wings.",
+  "death": "The last few ravens scatter, and the air is full of slowly falling feathers.",
+  "names": { "before": ["silent", "white-eyed", "ragged"], "keep": true }
+}

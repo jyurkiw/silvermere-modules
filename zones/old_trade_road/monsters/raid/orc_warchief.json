@@ -1,0 +1,49 @@
+{
+  "id": "orc_warchief",
+  "notes": "The raid's boss (design/raid.md, section 2). A plain fight with a great many hit points: getting to him is the hard part. raid/boss.lua calls the runts.",
+  "name": "orc warchief",
+  "desc": "He's the biggest orc you have ever seen, in plate taken from three different knights. He leans on a long-hafted axe beneath the black horse, and he isn't going anywhere.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 3000,
+  "maxhp": 1500,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 20,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "axe",
+      "verb": "hews",
+      "miss_verb": "swings a great axe at",
+      "pct": 80,
+      "accuracy": 85,
+      "min": 5,
+      "max": 18,
+      "energy": 500
+    },
+    {
+      "name": "cleave",
+      "verb": "cleaves",
+      "miss_verb": "brings a great axe down at",
+      "pct": 20,
+      "accuracy": 80,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "war_chest", "pct": 100 }
+  ],
+  "arrive": "%s strides in from %s.",
+  "death": "The orc warchief sinks to his knees beneath his banner, and the camp falls silent."
+}

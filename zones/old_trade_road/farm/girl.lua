@@ -14,6 +14,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
 local corn = sm.require('packs.old_trade_road.maze.corn')
 
@@ -23,11 +24,11 @@ M.KEYS = { 'girlmama', 'girltobi', 'girlpapa', 'girlposy', 'girlself' }
 M.EXP = { 500, 750, 750, 1000, 5000 }
 M.NEED = 6            -- stalks of corn, one for each of them
 M.TOAD_PCT = 8        -- the chance that a poison toad is the one
-M.GIRL = sm.require('packs.old_trade_road.monsters.ghostly_girl')
+M.GIRL = sm.id.monster('ghostly_girl')
 
-local TOAD = sm.require('packs.old_trade_road.monsters.giant_poison_toad')
+local TOAD = sm.id.monster('giant_poison_toad')
 local WAR_SHAMAN = sm.require('packs.old_trade_road.monsters.goblin_war_shaman').WAR_SHAMAN
-local RAVENS = sm.require('packs.old_trade_road.monsters.murder_of_ravens')
+local RAVENS = sm.id.monster('murder_of_ravens')
 local ZOMBIE, WIGHT = 12, 17   -- stock
 
 local MAP = sm.id.map('old_trade_road')
@@ -181,7 +182,7 @@ local function begin(p, i)
     p:tell(('Quest started: %s. Type QUESTS to see it.'):format(QUESTS[i][1]), 'yellow')
 end
 
-sm.clause('old_trade_road_girl_help', function(p)
+answers.set('girl_help', function(p)
     local i = M.step(p)
     if i == nil then return begin(p, 1) end
     if i > #M.KEYS then return p:tell(AT_REST) end
@@ -214,7 +215,7 @@ local function turn_in(p)
     p:say_room('For a moment there are six people standing at the edge of the corn, and a dog.')
 end
 
-sm.clause('old_trade_road_girl_bones', turn_in)
+answers.set('girl_bones', turn_in)
 
 local function she_is_here(p)
     for _, m in ipairs(sm.room.monsters(p.map, p.room)) do

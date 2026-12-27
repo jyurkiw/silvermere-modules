@@ -8,7 +8,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local WAR_SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
+local WAR_SHAMAN = sm.id.monster('orc_war_shaman')
 sm.require('packs.old_trade_road.war_shaman_fight')
 
 -- Pitch black: below -200 it reads so, and below -150 nothing can be seen. A torch adds 100

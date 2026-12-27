@@ -1,0 +1,37 @@
+{
+  "id": "supply_wagoner",
+  "notes": "Goes with the supply wagon (wagon/wagon.lua).",
+  "name": "wagon driver",
+  "desc": "A woman in a waxed coat with the reins in one hand and a club in the other. She doesn't like bushes.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 20,
+  "maxhp": 40,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 12,
+  "dr": 1,
+  "magicres": 30,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "friendly_spells": true,
+  "attacks": [
+    {
+      "name": "club",
+      "verb": "clubs",
+      "miss_verb": "swings a club at",
+      "pct": 100,
+      "accuracy": 45,
+      "min": 2,
+      "max": 8,
+      "energy": 750
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The wagon driver drops the reins."
+}

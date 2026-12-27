@@ -1,0 +1,83 @@
+{
+  "id": "ghostly_girl",
+  "notes": "Olgam's daughter. She gives the quest for her family's bones (design/ghost_quest.md). genindex 0: only farm/girl.lua makes her, and nobody can fight her.",
+  "name": "ghostly girl",
+  "desc": "A girl of eight or nine in a nightgown, with straw in her hair and no shoes. You can see the corn through her. She's humming, and she keeps looking back toward the farmhouse.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 1,
+  "exp": 0,
+  "maxhp": 1000,
+  "hpregen": 1000,
+  "energy": 1000,
+  "ac": 0,
+  "dr": 0,
+  "magicres": 150,
+  "bsdefense": 100,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "touch",
+      "verb": "touches",
+      "miss_verb": "reaches for",
+      "pct": 100,
+      "accuracy": 1,
+      "min": 0,
+      "max": 1,
+      "energy": 1000
+    }
+  ],
+  "arrive": "From %s, %s comes walking, and the grass doesn't bend.",
+  "death": "The ghostly girl isn't there any more.",
+  "greeting": "The girl stops humming. \"You can see me? The goblins took me out of my bed. They carried me into the corn, all the way to the middle, and down a hole. I don't remember after that.\" She looks at her feet. \"Now I just walk about. I don't mind being dead so much, but I want to be next to my family. Will you HELP me?\"",
+  "answers": [
+    {
+      "keyword": "HELP",
+      "text": "The girl takes hold of your sleeve, or tries to.",
+      "run": {
+        "lua": "answers.girl_help",
+        "notes": "The quest for her family's bones, and what's next (farm/girl.lua)."
+      }
+    },
+    {
+      "keyword": "YES",
+      "text": "The girl takes hold of your sleeve, or tries to.",
+      "run": {
+        "lua": "answers.girl_help",
+        "notes": "The quest for her family's bones, and what's next (farm/girl.lua)."
+      }
+    },
+    {
+      "keyword": "FAMILY",
+      "text": "The girl counts on her fingers.",
+      "run": {
+        "lua": "answers.girl_help",
+        "notes": "The quest for her family's bones, and what's next (farm/girl.lua)."
+      }
+    },
+    {
+      "keyword": "BONES",
+      "text": "The girl holds out her hands.",
+      "run": { "lua": "answers.girl_bones", "notes": "Hands her the bones (farm/girl.lua)." }
+    },
+    {
+      "keyword": "REMAINS",
+      "text": "The girl holds out her hands.",
+      "run": { "lua": "answers.girl_bones", "notes": "Hands her the bones (farm/girl.lua)." }
+    },
+    {
+      "keyword": "GOBLIN",
+      "text": "\"They smell,\" she says. \"They sing, too. It's not a nice song.\""
+    },
+    {
+      "keyword": "BULL",
+      "text": "\"That's Papa's young bull, in the corn. He isn't bad. He's drunk, and he's got a knife in his butt.\" She giggles."
+    },
+    {
+      "keyword": "CORN",
+      "text": "\"It didn't use to be like that. It goes bad from the middle.\""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "orc_mage",
+  "notes": "On a par with the black house's dark priest, and falls quickly (design/goatpath.md, section 4). monsters/tribe_casters.lua has his spell, and casts it at other monsters: a change to its chance here goes there too.",
+  "name": "orc mage",
+  "desc": "A lean orc in a scorched robe that was cut for a human. His fingertips are burnt black, and he looks pleased about it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 150,
+  "maxhp": 65,
+  "hpregen": 6,
+  "energy": 1000,
+  "ac": 10,
+  "dr": 0,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 50,
+  "charmlvl": 10,
+  "charmres": 70,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "jabs",
+      "miss_verb": "jabs a staff at",
+      "pct": 100,
+      "accuracy": 35,
+      "min": 2,
+      "max": 7,
+      "energy": 1000
+    }
+  ],
+  "spells": [
+    { "spell": "orc_fire_bolt", "pct": 50 }
+  ],
+  "cash": { "silver": 25, "gold": 3 },
+  "arrive": "%s walks in from %s, trailing smoke.",
+  "death": "The orc mage goes out like a lamp.",
+  "names": { "before": ["lean", "scorched", "smirking"], "keep": true }
+}

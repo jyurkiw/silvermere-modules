@@ -1,0 +1,40 @@
+{
+  "id": "fourways_yardmaster",
+  "name": "yardmaster",
+  "desc": "A square, sunburnt man with a mallet in his belt, walking round a wheel and listening to it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 150,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "mallet",
+      "verb": "thumps",
+      "miss_verb": "swings a mallet at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 8,
+      "max": 22,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The yardmaster falls against the wheels, and they go over one after another.",
+  "greeting": "\"Out, back, and home some other way,\" says the yardmaster, with a nod at the TALLY. \"That's how I count them.\"",
+  "answers": [
+    {
+      "keyword": "TALLY",
+      "text": "\"The long one's wagons out. The other long one's wagons lost.\" He doesn't say what the short one is."
+    }
+  ]
+}

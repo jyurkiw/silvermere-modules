@@ -1,0 +1,6 @@
+{
+  "id": "raid_sheriff",
+  "name": "Sheriff Lionheart",
+  "lua": "raid.city_monsters",
+  "notes": "His hit points are a setting, raid_sheriff_hp in pack.toml: the fewer, the more often the city falls."
+}

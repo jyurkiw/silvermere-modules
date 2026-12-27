@@ -172,9 +172,9 @@ gate.
 - **The lairs keep their own monsters:** each lair room (2, 4, 8, 10, 12, 20, 22) spawns only
   its `genmonster`.
 - **The gate's arena-spawn** sets its band to 0/0, so no random spawns there.
-- **The cicada** is `montype = 'Living'` (group 3), so it doesn't join the random spawns. Its file
-  has `folowpct = 45`. That looks like a typo for `followpct`; check whether `build_monster`
-  drops it without an error.
+- **The cicada** is `montype = 'Living'` (group 3), so it doesn't join the random spawns. Its old
+  Lua file had `folowpct = 45`, a typo for `followpct` that `build_monster` dropped, so it has never
+  followed anyone by that number. Its JSON file leaves it out: whether it should is still open.
 
 ## 5. Old Forde's pack
 

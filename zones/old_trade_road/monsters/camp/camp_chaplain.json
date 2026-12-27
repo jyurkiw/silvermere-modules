@@ -1,0 +1,40 @@
+{
+  "id": "camp_chaplain",
+  "name": "army chaplain",
+  "desc": "A round, bald man in a cassock with mail showing at the cuffs, trimming candles.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 100,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "mace",
+      "verb": "smites",
+      "miss_verb": "swings a mace at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 18,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The chaplain falls among his candles, and they gutter one after another.",
+  "greeting": "\"One for each of them,\" says the chaplain, and lights another candle. There are a great many candles. \"Ask me their NAMES, and I'll tell you every one.\"",
+  "answers": [
+    {
+      "keyword": "NAMES",
+      "text": "He tells you. It takes a while, and he doesn't look at a list."
+    }
+  ]
+}

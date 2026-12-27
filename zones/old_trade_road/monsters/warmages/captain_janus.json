@@ -1,0 +1,89 @@
+{
+  "id": "captain_janus",
+  "notes": "Commands the warmage camp (design/warmage_camp.md). A fight for a level 10 player, like the stock guard captain's, and as much experience: well above the road, so a low-level evil character can't farm him. Item 295 is the fine broadsword, as the guard captain has.",
+  "name": "Captain Janus",
+  "desc": "A lean, grey-eyed officer in a battered royal army breastplate, a longsword at his hip and ink on his fingers.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 700,
+  "maxhp": 180,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 6,
+  "magicres": 80,
+  "bsdefense": 50,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "slash",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 750
+    }
+  ],
+  "items": [
+    { "item": 295, "pct": 1 }
+  ],
+  "cash": { "silver": 10, "gold": 5 },
+  "arrive": "From %s, %s strides in, a sheaf of dispatches under his arm.",
+  "death": "Captain Janus falls across the map, his last order unspoken.",
+  "greeting": "Captain Janus looks up from the map and nods curtly. \"Citizen. If you found us, the wards need work. Ask what you came to ask. ENEMIES, if you've any sense.\"",
+  "answers": [
+    {
+      "keyword": "ENEMIES",
+      "text": "\"Orcs and goblins. Several tribes, united. They've taken up arms against the capital and its outlying cities, under a banner with a black HORSE.\""
+    },
+    {
+      "keyword": "HORSE",
+      "text": "\"We don't know what the black horse signifies,\" Janus says flatly. \"We do know we've met far greater DANGER out here than we were sent to expect. Every one of them wears the horse on an EMBLEM.\""
+    },
+    {
+      "keyword": "DANGER",
+      "text": "Janus's jaw tightens. \"An orc leader. Rides a manticore. And his SHAMAN.\" He shakes his head. \"Don't ask me how. Manticores eat anyone brave enough to try to ride them.\""
+    },
+    {
+      "keyword": "SHAMAN",
+      "text": "Janus puts a finger on the map, up the road.",
+      "run": {
+        "lua": "answers.janus_head",
+        "notes": "The bounty on the war-shaman's head (janus_head.lua)."
+      }
+    },
+    {
+      "keyword": "BANNER",
+      "text": "\"It stands at the top of the old goatpath, and the one who carries it stands beside it. Bring me that, and the raids stop for a while. I'd not forget it. TURN IN BANNER here, if you ever can.\""
+    },
+    {
+      "keyword": "HORNS",
+      "text": "\"One horn, they're boasting. Three, they're coming. Get off the road.\""
+    },
+    {
+      "keyword": "HORN",
+      "text": "\"One horn, they're boasting. Three, they're coming. Get off the road.\""
+    },
+    {
+      "keyword": "EMBLEMS",
+      "text": "Janus taps a pile of iron discs on the corner of the map.",
+      "run": {
+        "lua": "answers.janus_emblems",
+        "notes": "The bounty on black horse emblems (janus_emblems.lua)."
+      }
+    },
+    {
+      "keyword": "EMBLEM",
+      "text": "Janus taps a pile of iron discs on the corner of the map.",
+      "run": {
+        "lua": "answers.janus_emblems",
+        "notes": "The bounty on black horse emblems (janus_emblems.lua)."
+      }
+    }
+  ]
+}

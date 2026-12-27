@@ -1,0 +1,46 @@
+{
+  "id": "camp_lookout",
+  "name": "royal lookout",
+  "desc": "A young archer leaning on the rail, watching the road through a brass spyglass. The spyglass has never once been pointed west.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "arrow",
+      "verb": "fires an arrow into",
+      "miss_verb": "fires an arrow at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 5,
+      "max": 18,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The lookout drops her spyglass, and goes over the rail after it.",
+  "greeting": "\"You can see the whole ROAD from up here,\" says the lookout. \"Nothing gets by me.\"",
+  "answers": [
+    {
+      "keyword": "ROAD",
+      "text": "\"From the bridge right up to the bend. A rabbit couldn't cross it without I'd see.\""
+    },
+    {
+      "keyword": "WEST",
+      "text": "\"West?\" She doesn't turn round. \"It's only rocks. What would come from there, goats?\""
+    },
+    { "keyword": "ROCKS", "text": "\"Nothing up there but goats.\"" },
+    { "keyword": "GOATS", "text": "\"You do hear them some nights. Big ones, by the sound.\"" }
+  ]
+}

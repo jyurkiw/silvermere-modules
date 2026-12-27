@@ -10,7 +10,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
+local MERCENARY = sm.id.monster('half_orc_mercenary')
 local ORC_SENTRY = 18   -- the stock one
 
 local WANDERERS = rb.spawn_group{ group = 'Wanderer' }

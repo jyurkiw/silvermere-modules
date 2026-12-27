@@ -1,0 +1,46 @@
+{
+  "id": "goblin_ambusher",
+  "notes": "Waits for the supply wagon (wagon/wagon.lua). The road's own goblin tribesman, but for staying where it's been put.",
+  "name": "goblin ambusher",
+  "desc": "A goblin with half a bush tied to its head, armed with a crude spear and very pleased with itself.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 3,
+  "exp": 35,
+  "maxhp": 45,
+  "hpregen": 3,
+  "energy": 1000,
+  "ac": 14,
+  "dr": 1,
+  "bsdefense": 0,
+  "followpct": 40,
+  "charmlvl": 5,
+  "charmres": 40,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stab",
+      "verb": "stabs",
+      "miss_verb": "lunges at",
+      "pct": 80,
+      "accuracy": 35,
+      "min": 2,
+      "max": 9,
+      "energy": 350
+    },
+    {
+      "name": "throw",
+      "verb": "throws offal at",
+      "pct": 20,
+      "accuracy": 25,
+      "min": 1,
+      "max": 5,
+      "energy": 200
+    }
+  ],
+  "cash": { "copper": 25, "silver": 3 },
+  "arrive": "%s springs in from %s.",
+  "death": "The goblin ambusher falls over, bush and all.",
+  "names": { "before": ["leafy", "giggling", "thorny"], "keep": true }
+}

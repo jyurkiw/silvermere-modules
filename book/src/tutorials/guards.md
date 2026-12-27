@@ -16,8 +16,8 @@ can change the rule. You'll use:
 - the `Guarded` ability
 - the `before_attack` hook, which can move an attack to another monster or refuse it
 
-Read [Monsters from scratch](monsters.md) first. The warlock is in
-`zones/old_trade_road/monsters/maze_goblins.lua`. The Lua version isn't in the pack, because the maze
+Read [Monsters from scratch](monsters.md) first. The warlock is
+`zones/old_trade_road/monsters/maze/goblin_warlock.json`. The Lua version isn't in the pack, because the maze
 only needs the one line. The tests run it straight from this page.
 
 ## 1. The one-line way
@@ -33,6 +33,14 @@ M.WARLOCK = monsters.build_monster {
 - **`Guarded`** goes on the monster being protected, not on the guard.
 - **`value`** is the guard's kind: its monster number, which `build_monster` returned when the
   tribesman was defined a few lines earlier.
+
+In the pack the warlock is a JSON file, where the same line names the tribesman by its id:
+
+```json
+"abilities": [
+  { "name": "Guarded", "value": "maze_goblin_tribesman" }
+]
+```
 
 That's all. The stock game does this too: ordinary bandits guard the warlock bandits.
 
@@ -193,7 +201,7 @@ its guard has stepped in, your hook is asked about **the guard**, not the warloc
 the tribesman's, and your first line returns. You'd see your rule work only when there are no
 tribesmen, which is confusing to track down.
 
-To try section 3 on the maze's warlock, take the `abilities` line out of `maze_goblins.lua` first.
+To try section 3 on the maze's warlock, take the `abilities` out of `goblin_warlock.json` first.
 
 ## 5. The tests
 

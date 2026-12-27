@@ -1,0 +1,45 @@
+{
+  "id": "goblin_tribesman",
+  "notes": "A wanderer: it may spawn in any of the road's rooms, and in the orc hole.",
+  "name": "goblin tribesman",
+  "desc": "A wiry goblin in patchwork hide armor, armed with a crude spear.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Wanderer",
+  "level": 3,
+  "exp": 25,
+  "maxhp": 45,
+  "hpregen": 3,
+  "energy": 1000,
+  "ac": 14,
+  "dr": 1,
+  "bsdefense": 0,
+  "followpct": 40,
+  "genindex": 4,
+  "attacks": [
+    {
+      "name": "stab",
+      "verb": "stabs",
+      "miss_verb": "lunges at",
+      "pct": 80,
+      "accuracy": 35,
+      "min": 2,
+      "max": 9,
+      "energy": 350
+    },
+    {
+      "name": "throw",
+      "verb": "throws offal at",
+      "pct": 20,
+      "accuracy": 25,
+      "min": 1,
+      "max": 5,
+      "energy": 200
+    }
+  ],
+  "cash": { "copper": 25, "silver": 3 },
+  "arrive": "%s arrives from %s.",
+  "death": "The goblin tribesman collapses into a heap and expires!",
+  "names": { "before": ["small", "cowardly", "greasy"], "keep": true },
+  "greeting": "The goblin tribesman grins at you and says, \"I'll take your coin, and your life!\""
+}

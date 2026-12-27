@@ -1,0 +1,40 @@
+{
+  "id": "fourways_ostler",
+  "name": "ostler",
+  "desc": "A bow-legged man with straw in his beard. He talks to the mules the whole time, and stops when he sees you.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fork",
+      "verb": "forks",
+      "miss_verb": "jabs a hayfork at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 4,
+      "max": 14,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The ostler sits down in the straw. Nine heads turn to look.",
+  "greeting": "\"Nine,\" says the ostler. \"I'd forty MULES in the spring. Good ones.\"",
+  "answers": [
+    {
+      "keyword": "MULES",
+      "text": "\"They go out with the wagons.\" He scratches the nearest between the ears. \"They know the way home, that's the pity of it. Some of them come back and tell me.\""
+    }
+  ]
+}

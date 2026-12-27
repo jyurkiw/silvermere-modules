@@ -1,0 +1,44 @@
+{
+  "id": "orc_war_shaman",
+  "notes": "The boss of the shadowy shrine (design/orc_shrine.md), for 4 to 5 characters of about level 12. On par with the stock kobold king (406): his hit points, his damage a round and his 2250 experience. The chain lightning and the bodyguards are war_shaman_fight.lua. Spell 30 is elemental chaos, 7 to 13. The macana is only his attack's name: he carries no weapon to drop.",
+  "name": "orc war-shaman",
+  "desc": "A huge old orc hung with bones and copper charms, his scars painted in fresh blood. Sparks crawl along the club in his fist.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Wanderer",
+  "level": 10,
+  "exp": 225,
+  "maxhp": 250,
+  "hpregen": 25,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 55,
+  "bsdefense": 0,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "macana",
+      "verb": "clubs",
+      "miss_verb": "swings his macana at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 5,
+      "max": 14,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": 30, "pct": 35 }
+  ],
+  "items": [
+    { "item": "war_shaman_head", "pct": 25 }
+  ],
+  "arrive": "From %s, the %s strides in, sparks spitting from his charms.",
+  "death": "The orc war-shaman crashes down across his altar, and the runes go dull."
+}

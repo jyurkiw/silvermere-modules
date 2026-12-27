@@ -1,0 +1,44 @@
+{
+  "id": "camp_wagoner",
+  "name": "army wagoner",
+  "desc": "An old man in a waxed coat, greasing an axle with what looks like his own supper.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "whip",
+      "verb": "lashes",
+      "miss_verb": "cracks a whip at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 4,
+      "max": 14,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The wagoner sits down against a wheel, and doesn't get up.",
+  "greeting": "\"Flour, nails, bandages,\" says the wagoner. \"Out from the city and back again. Ask me about the ROAD some time. No, don't.\"",
+  "answers": [
+    {
+      "keyword": "ROAD",
+      "text": "\"Dead BUSHES that weren't there last week. Reeds with elbows. I just whip up the mules.\""
+    },
+    {
+      "keyword": "BUSHES",
+      "text": "\"Just outside the city. You ever see a bush scratch itself?\""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "fourways_captain",
+  "name": "gate captain",
+  "desc": "A lean woman with one sleeve pinned up. She's reading a list of names, and it's quite a long list.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 2000,
+  "maxhp": 450,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 7,
+  "magicres": 90,
+  "bsdefense": 60,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "longsword",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 36,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The gate captain folds her list, puts it in her coat, and falls.",
+  "greeting": "\"If you've come to help, there's a wall,\" says the captain. \"If you've come to ask, it's the SIEGE or it's the BRIDGE. It's always one of them.\"",
+  "answers": [
+    {
+      "keyword": "SIEGE",
+      "text": "\"Orcs, and gnolls down out of the hills, and hobgoblins to shout at them. All under the one HORSE. They don't storm us. Why would they? They've only to wait.\""
+    },
+    {
+      "keyword": "BRIDGE",
+      "text": "\"The guild's bridge. The army had no hand in it, and I'd like that written down somewhere. We broke the last one for a reason.\""
+    },
+    {
+      "keyword": "HORSE",
+      "text": "\"Black, on its hind legs. I'd a letter from the captain south of the gorge. She has the same horse. She'd hoped that hers was the only one.\""
+    }
+  ]
+}

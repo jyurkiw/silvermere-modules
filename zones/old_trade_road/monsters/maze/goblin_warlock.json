@@ -1,0 +1,42 @@
+{
+  "id": "goblin_warlock",
+  "notes": "Only in the maze's camps. Guarded: the tribesmen step in for it, the game's own rule that has bandits guard their warlocks. Its bolt is in monsters/maze_goblins.lua.",
+  "name": "goblin warlock",
+  "desc": "A stooped goblin in a mantle of crow feathers, blue sparks jumping between its long fingernails. It keeps the others between itself and you.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group30",
+  "level": 7,
+  "exp": 28,
+  "maxhp": 60,
+  "hpregen": 4,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 0,
+  "followpct": 60,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "cracks",
+      "miss_verb": "swings a staff at",
+      "pct": 100,
+      "accuracy": 84,
+      "min": 4,
+      "max": 15,
+      "energy": 1000
+    }
+  ],
+  "spells": [
+    { "spell": "warlock_lightning_bolt", "pct": 17 }
+  ],
+  "cash": { "gold": 2 },
+  "abilities": [
+    { "name": "Guarded", "value": "maze_goblin_tribesman" }
+  ],
+  "arrive": "%s creeps in from %s, crackling.",
+  "death": "The goblin warlock shrieks, and the sparks run up its arms and go out.",
+  "names": { "before": ["stooped", "crackling", "feathered"], "keep": true },
+  "greeting": "The goblin warlock clicks its nails together. A spark jumps. \"Closer,\" it says."
+}

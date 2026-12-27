@@ -1,0 +1,51 @@
+{
+  "id": "orc_priest",
+  "notes": "On a par with the black house's dark priest, and falls quickly (design/goatpath.md, section 4). Its spit leaves a larva behind (larva.lua). monsters/tribe_casters.lua has its spell, and casts it at other monsters: a change to its chance here goes there too.",
+  "name": "orc priest",
+  "desc": "This gaunt orc was a priest of something else once. Its skin has gone grey and wet, and shapes like tentacles coil slowly underneath, as though they were looking for a way out. It smiles at you, and something behind its teeth moves.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 150,
+  "maxhp": 75,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 10,
+  "dr": 1,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 50,
+  "charmlvl": 10,
+  "charmres": 70,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "claws",
+      "verb": "claws",
+      "miss_verb": "claws at",
+      "pct": 95,
+      "accuracy": 40,
+      "min": 3,
+      "max": 12,
+      "energy": 1000
+    },
+    {
+      "name": "spit",
+      "verb": "spits a strange larva at",
+      "pct": 5,
+      "accuracy": 80,
+      "min": 3,
+      "max": 6,
+      "energy": 1000,
+      "hitspell": "strange_larva"
+    }
+  ],
+  "spells": [
+    { "spell": "orc_dark_prayer", "pct": 40 }
+  ],
+  "cash": { "silver": 25, "gold": 3 },
+  "arrive": "%s drifts in from %s, dripping.",
+  "death": "The orc priest splits along an old seam, and what was inside dies a moment later.",
+  "names": { "before": ["gaunt", "grey", "smiling"], "keep": true }
+}

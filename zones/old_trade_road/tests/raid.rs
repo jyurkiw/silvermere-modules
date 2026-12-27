@@ -68,7 +68,7 @@ fn it_has_a_clock_and_the_war_shaman_moves_it() {
 
     run(
         &mut w,
-        "SHAMAN = sm.require('packs.old_trade_road.monsters.orc_war_shaman')
+        "SHAMAN = sm.id.monster('old_trade_road:orc_war_shaman')
          HERE = sm.players()[1]
          sm.room.spawn(HERE.map, HERE.room, { monster = SHAMAN, no_delay = true, crowd = true })",
     );

@@ -1,0 +1,40 @@
+{
+  "id": "fourways_tanner",
+  "name": "tanner",
+  "desc": "A huge, silent man, brown to the elbows. He can't smell anything any more, and has forgotten that you can.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 160,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "scraper",
+      "verb": "scrapes",
+      "miss_verb": "swings a scraper at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 5,
+      "max": 18,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The tanner goes backwards into a pit.",
+  "greeting": "\"HIDES,\" says the tanner. He thinks about it. \"Used to be cows.\"",
+  "answers": [
+    {
+      "keyword": "HIDES",
+      "text": "He holds one up. It has spots, and it had been standing on two legs. \"Gnoll,\" he says. \"Makes a poor glove. Laughs when you cut it.\""
+    }
+  ]
+}

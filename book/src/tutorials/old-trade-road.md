@@ -284,7 +284,7 @@ function adding its rooms to the graph:
 ```lua
 -- western_gate.lua
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
-local SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
+local SOLDIER = sm.id.monster('royal_army_soldier')
 
 return function(road)
     rb.existing(road, 'gate', { map = 1, room = 47 }, { name = 'Western Gate', ... })
@@ -681,13 +681,11 @@ end)
 
 ### The same with commons
 
-Each monster is one `build_monster` call in its own file under `monsters/`, as the goblin
-tribesman is. It writes the attack lines from a verb, as
+Each monster is one `build_monster` call. It writes the attack lines from a verb, as
 [the orc thief's commons version](monsters.md#13-the-same-thief-with-commons) shows:
 
 ```lua
--- monsters/royal_army_archer.lua
-return monsters.build_monster {
+local ARCHER = monsters.build_monster {
     pack = 'old_trade_road',
     id = 'royal_army_archer', name = 'royal army archer',
     desc = [[A royal army archer in a leather jerkin, a longbow in hand and a quiver at the hip.]],
@@ -714,13 +712,21 @@ return monsters.build_monster {
 - **The engineer** adds `answers = { { 'BRIDGE', '...' }, { 'REPAIRS', '...' } }` to its
   `greeting`, and `build_monster` writes the talk block.
 
-The road file requires all three, and the bridge's spec in `path_room_list` spawns them with
+In the pack each of them is a JSON file with these same fields, such as
+`monsters/road/royal_army_archer.json`, so the pack editor can open it too. The server reads the JSON
+before any of the Lua, and the Lua asks for the number by the id:
+
+```lua
+local ARCHER = sm.id.monster('royal_army_archer')
+```
+
+The road file asks for all three this way, and the bridge's spec in `path_room_list` spawns them with
 an arena-spawn lair:
 
 ```lua
-M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
-M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
-M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
+M.ROYAL_ARMY_SOLDIER = sm.id.monster('royal_army_soldier')
+M.ROYAL_ARMY_ARCHER = sm.id.monster('royal_army_archer')
+M.ROYAL_ARMY_ENGINEER = sm.id.monster('royal_army_engineer')
 
 -- in path_room_list[13], the middle of the bridge, as bridge_room's spawn:
 spawn = rb.lair{ type = 'arena-spawn', group = 'Wanderer',

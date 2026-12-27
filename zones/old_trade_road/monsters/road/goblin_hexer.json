@@ -1,0 +1,37 @@
+{
+  "id": "goblin_hexer",
+  "notes": "The road's first monster that casts. It keeps the room before the Western Bridge with the giant poison toad. Spell 1 is magic missile: cast at one player it's at level 0, so 4 to 12.",
+  "name": "goblin hexer",
+  "desc": "A hunched goblin in a robe of stitched rat pelts, bones knotted into its hair. Its fingers never stop moving, tracing small glowing signs in the air.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Wanderer",
+  "level": 3,
+  "exp": 45,
+  "maxhp": 36,
+  "hpregen": 3,
+  "energy": 1000,
+  "ac": 10,
+  "dr": 0,
+  "magicres": 60,
+  "bsdefense": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "raps",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 25,
+      "min": 1,
+      "max": 5,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": 1, "pct": 25 }
+  ],
+  "cash": { "copper": 30, "silver": 5 },
+  "arrive": "%s shuffles in from %s, muttering.",
+  "death": "The goblin hexer clutches at the air, its last sign fading, and dies.",
+  "names": { "before": ["muttering", "wild-eyed", "twitching"], "keep": true }
+}

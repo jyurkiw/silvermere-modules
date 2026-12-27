@@ -1,0 +1,49 @@
+{
+  "id": "murder_of_crows",
+  "notes": "The corn maze's bigger cousin of the farm's murder of ravens (design/corn_maze.md, section 10), fighting and blinding as it does. It lives all over the maze, and the scarecrows call it down.",
+  "name": "murder of crows",
+  "desc": "Hundreds of crows, fat on something other than corn, turning over the stalks like smoke. The noise is enough to make you duck, and then they all go quiet at once.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group30",
+  "level": 1,
+  "exp": 425,
+  "maxhp": 180,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 8,
+  "dr": 0,
+  "magicres": 50,
+  "bsdefense": 0,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 70,
+  "genindex": 1,
+  "attacks": [
+    {
+      "name": "peck",
+      "verb": "pecks",
+      "miss_verb": "swirls around",
+      "pct": 60,
+      "accuracy": 140,
+      "min": 3,
+      "max": 8,
+      "energy": 300,
+      "hitspell": "pecked_eyes"
+    },
+    {
+      "name": "claw",
+      "verb": "claws",
+      "miss_verb": "flaps at",
+      "pct": 40,
+      "accuracy": 140,
+      "min": 3,
+      "max": 8,
+      "energy": 300,
+      "hitspell": "pecked_eyes"
+    }
+  ],
+  "arrive": "%s comes down out of the sky from %s, screaming.",
+  "death": "The crows go up all together with one last scream, and leave a black rain of feathers.",
+  "names": { "before": ["screaming", "wheeling", "blood-beaked"], "keep": true }
+}

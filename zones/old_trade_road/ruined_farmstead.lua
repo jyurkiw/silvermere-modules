@@ -16,11 +16,11 @@ local build_barn = sm.require('packs.old_trade_road.farm.barn')
 local build_pond = sm.require('packs.old_trade_road.farm.pond').build
 sm.require('packs.old_trade_road.farm.bloods')
 
-local TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
-local HUNTSMAN = sm.require('packs.old_trade_road.monsters.goblin_huntsman')
-local RUSTLER = sm.require('packs.old_trade_road.monsters.goblin_rustler')
-local CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
-local RAVENS = sm.require('packs.old_trade_road.monsters.murder_of_ravens')
+local TRIBESMAN = sm.id.monster('goblin_tribesman')
+local HUNTSMAN = sm.id.monster('goblin_huntsman')
+local RUSTLER = sm.id.monster('goblin_rustler')
+local CICADA = sm.id.monster('carniverous_giant_cicada')
+local RAVENS = sm.id.monster('murder_of_ravens')
 local BLOOD = sm.require('packs.old_trade_road.monsters.animated_bloods').BLOOD
 -- stock ones: the graveyard's two, and the wild dog
 local SKELETON, ZOMBIE, DOG = 11, 12, 50

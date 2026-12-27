@@ -1,0 +1,54 @@
+{
+  "id": "old_bull",
+  "notes": "The bull of Olgam's fenced field. bull_yard.lua moves him, so he's of the Lair type, which never wanders by itself.",
+  "name": "Old Bull",
+  "desc": "A hulking mass of muscle and rage, its hide matted with mud and blood. Its eyes burn like embers, and the air thrums with the low growl of a beast deeply angered. The ground trembles faintly where it stamps, its horns jagged as broken glass.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 450,
+  "maxhp": 240,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 2,
+  "magicres": 60,
+  "bsdefense": 0,
+  "followpct": 0,
+  "attacks": [
+    {
+      "name": "gore",
+      "verb": "gores",
+      "miss_verb": "lunges at",
+      "pct": 40,
+      "accuracy": 89,
+      "min": 4,
+      "max": 15,
+      "energy": 350
+    },
+    {
+      "name": "charge",
+      "verb": "tramples",
+      "miss_verb": "charges at",
+      "pct": 40,
+      "accuracy": 94,
+      "min": 9,
+      "max": 33,
+      "energy": 800
+    },
+    {
+      "name": "kick",
+      "verb": "kicks",
+      "miss_verb": "kicks out at",
+      "pct": 20,
+      "accuracy": 84,
+      "min": 4,
+      "max": 12,
+      "energy": 200
+    }
+  ],
+  "arrive": "%s stomps in from %s.",
+  "death": "",
+  "names": { "before": ["angry", "furious", "irate", "enraged", "wrathful"], "keep": true }
+}

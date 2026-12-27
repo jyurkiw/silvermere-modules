@@ -8,6 +8,7 @@ use crate::casting::{lines, plr};
 use crate::combat_flow;
 use crate::combat_flow::world as combat_world;
 
+use std::path::Path;
 use std::sync::Arc;
 
 use silvermere_engine::commands::input::execute_input;
@@ -16,99 +17,17 @@ use silvermere_engine::movement::move_user::{move_user, set_user_location};
 use silvermere_engine::pack_store::PackStores;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
+use silvermere_script::content::Kind as Record;
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType, ShopType};
-use silvermere_types::ids::{ClassNo, ItemNo, RoomId, RoomKey, ShopNo};
+use silvermere_types::ids::{ClassNo, ItemNo, MonsterNo, RoomId, RoomKey, ShopNo};
 use silvermere_types::records::{Exit, Shop, ShopSlot};
 
 pub const PACK: &str = include_str!("../pack.toml");
-pub const SCRIPT: &str = include_str!("../old_trade_road.lua");
-pub const WESTERN_GATE: &str = include_str!("../western_gate.lua");
-pub const WARMAGE_CAMP: &str = include_str!("../warmage_camp.lua");
-pub const GOBLIN: &str = include_str!("../monsters/goblin_tribesman.lua");
-pub const SOLDIER: &str = include_str!("../monsters/royal_army_soldier.lua");
-pub const ARCHER: &str = include_str!("../monsters/royal_army_archer.lua");
-pub const ENGINEER: &str = include_str!("../monsters/royal_army_engineer.lua");
-pub const WITCHUNTER: &str = include_str!("../monsters/royal_army_witchunter.lua");
-pub const CICADA: &str = include_str!("../monsters/carniverous_giant_cicada.lua");
-pub const JANUS: &str = include_str!("../monsters/captain_janus.lua");
-pub const PRIEST: &str = include_str!("../monsters/tired_priest.lua");
-pub const TOAD: &str = include_str!("../monsters/giant_cane_toad.lua");
-pub const FORDE: &str = include_str!("../monsters/old_forde.lua");
-pub const FORDE_QUEST: &str = include_str!("../forde_quest.lua");
-pub const JANUS_EMBLEMS: &str = include_str!("../janus_emblems.lua");
-pub const TOAD_VENOM: &str = include_str!("../toad_venom.lua");
-pub const POISON_TOAD: &str = include_str!("../monsters/giant_poison_toad.lua");
-pub const HEXER: &str = include_str!("../monsters/goblin_hexer.lua");
-pub const FARMSTEAD: &str = include_str!("../ruined_farmstead.lua");
-pub const BULL_YARD: &str = include_str!("../bull_yard.lua");
-pub const FEUD: &str = include_str!("../goblin_feud.lua");
-pub const MAZE_GOBLINS: &str = include_str!("../monsters/maze_goblins.lua");
-pub const SCARECROW: &str = include_str!("../monsters/scarecrow.lua");
-pub const GOBLIN_SHAMAN: &str = include_str!("../monsters/goblin_war_shaman.lua");
-pub const HUNTSMAN: &str = include_str!("../monsters/goblin_huntsman.lua");
-pub const RUSTLER: &str = include_str!("../monsters/goblin_rustler.lua");
-pub const BULLS: &str = include_str!("../monsters/olgam_bulls.lua");
-pub const SHRINE: &str = include_str!("../orc_shrine.lua");
-pub const SHAMAN_FIGHT: &str = include_str!("../war_shaman_fight.lua");
-pub const SHAMAN_FIGHTS: &str = include_str!("../shaman_fights.lua");
-pub const JANUS_HEAD: &str = include_str!("../janus_head.lua");
-pub const WAR_SHAMAN: &str = include_str!("../monsters/orc_war_shaman.lua");
-pub const BODYGUARD: &str = include_str!("../monsters/orc_bodyguard.lua");
 
 pub const MAZE_TABLES: &str = include_str!("../migrations/postgres/0001_corn_maze.sql");
-/// The corn maze's files, `maze/<name>.lua`.
-const MAZE: [(&str, &str); 8] = [
-    ("corn", include_str!("../maze/corn.lua")),
-    ("heart", include_str!("../maze/heart.lua")),
-    ("bull", include_str!("../maze/bull.lua")),
-    ("secrets", include_str!("../maze/secrets.lua")),
-    ("grow", include_str!("../maze/grow.lua")),
-    ("goblins", include_str!("../maze/goblins.lua")),
-    ("maze", include_str!("../maze/maze.lua")),
-    ("scarecrows", include_str!("../maze/scarecrows.lua")),
-];
-
-/// The farm's files, `farm/<name>.lua`.
-const FARM: [(&str, &str); 7] = [
-    ("girl", include_str!("../farm/girl.lua")),
-    ("afflictions", include_str!("../farm/afflictions.lua")),
-    ("barn", include_str!("../farm/barn.lua")),
-    ("bloods", include_str!("../farm/bloods.lua")),
-    ("etched_weapons", include_str!("../farm/etched_weapons.lua")),
-    ("pond", include_str!("../farm/pond.lua")),
-    ("toad_rider", include_str!("../farm/toad_rider.lua")),
-];
-
-/// The trade post's files, `fourways/<name>.lua`.
-const FOURWAYS: [(&str, &str); 8] = [
-    ("armour", include_str!("../fourways/armour.lua")),
-    ("services", include_str!("../fourways/services.lua")),
-    ("tower", include_str!("../fourways/tower.lua")),
-    ("weapons", include_str!("../fourways/weapons.lua")),
-    ("road", include_str!("../fourways/road.lua")),
-    ("roads_out", include_str!("../fourways/roads_out.lua")),
-    ("siege", include_str!("../fourways/siege.lua")),
-    ("town", include_str!("../fourways/town.lua")),
-];
-
-/// The trade caravan's files, `caravan/<name>.lua`.
-const CARAVAN: [(&str, &str); 8] = [
-    ("caravan", include_str!("../caravan/caravan.lua")),
-    (
-        "caravan_monsters",
-        include_str!("../caravan/caravan_monsters.lua"),
-    ),
-    ("sides", include_str!("../caravan/sides.lua")),
-    ("spill", include_str!("../caravan/spill.lua")),
-    ("burning", include_str!("../caravan/burning.lua")),
-    ("goods", include_str!("../caravan/goods.lua")),
-    ("prizes", include_str!("../caravan/prizes.lua")),
-    ("shop", include_str!("../caravan/shop.lua")),
-];
-
 /// The caravan's three shelves, as goods.lua has them: each thing's number and price.
 pub fn shelves() -> [Vec<(i32, u32)>; 3] {
     let mut out: [Vec<(i32, u32)>; 3] = Default::default();
@@ -128,24 +47,6 @@ pub fn shelves() -> [Vec<(i32, u32)>; 3] {
 /// What the caravan's prizes are made like.
 const PRIZES_LIKE: [i32; 11] = [
     64, 685, 1440, 1455, 1458, 1484, 1495, 1526, 1676, 1808, 1835,
-];
-
-const ROAD_NORTH: &str = include_str!("../road_north.lua");
-const MERCENARY: &str = include_str!("../monsters/half_orc_mercenary.lua");
-
-/// The raid's files, `raid/<name>.lua`.
-const RAID: [(&str, &str); 11] = [
-    ("spoils", include_str!("../raid/spoils.lua")),
-    ("counter_attack", include_str!("../raid/counter_attack.lua")),
-    ("soldiers", include_str!("../raid/soldiers.lua")),
-    ("message", include_str!("../raid/message.lua")),
-    ("raid", include_str!("../raid/raid.lua")),
-    ("boss", include_str!("../raid/boss.lua")),
-    ("boss_monsters", include_str!("../raid/boss_monsters.lua")),
-    ("garrison", include_str!("../raid/garrison.lua")),
-    ("clues", include_str!("../raid/clues.lua")),
-    ("city", include_str!("../raid/city.lua")),
-    ("city_monsters", include_str!("../raid/city_monsters.lua")),
 ];
 
 /// What the maze's athame and its chest are made like: the stock iron key and alder chest.
@@ -206,6 +107,32 @@ pub fn exit(room: u32) -> Exit {
         target: RoomId(room),
         ..Exit::NONE
     }
+}
+
+/// The pack's own files with their text, in the order a server runs them: the records in JSON, by kind,
+/// and then the Lua, by path.
+fn files() -> Vec<(String, String)> {
+    fn read(dir: &Path, to: &str, out: &mut Vec<(String, String)>) {
+        for entry in std::fs::read_dir(dir).unwrap().flatten() {
+            let name = entry.file_name().into_string().unwrap();
+            let to = format!("{to}/{name}");
+            if entry.path().is_dir() {
+                if !matches!(&*name, "tests" | "design" | "migrations") {
+                    read(&entry.path(), &to, out);
+                }
+            } else if name == "pack.toml" || name.ends_with(".lua") || Record::of(&to).is_some() {
+                out.push((to, std::fs::read_to_string(entry.path()).unwrap()));
+            }
+        }
+    }
+    let mut out = Vec::new();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("zones/old_trade_road");
+    read(&root, "packs/old_trade_road", &mut out);
+    out.sort_by_cached_key(|(file, _)| {
+        let kind = Record::of(file).map_or(u8::MAX, |k| k as u8);
+        (!file.ends_with("pack.toml"), kind, file.clone())
+    });
+    out
 }
 
 /// The world with the pack defined, and the lock the definitions left.
@@ -371,9 +298,6 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
             for (file, text) in crate::events::DEBUGGER.iter().chain(&crate::events::EVENTS) {
                 src.push(((*file).into(), (*text).into()));
             }
-            for (file, text) in RAID {
-                src.push((format!("packs/old_trade_road/raid/{file}.lua"), text.into()));
-            }
             // the tests' own: a `do` hook runs what they ask for
             src.push((
                 "packs/asks/pack.toml".into(),
@@ -383,24 +307,6 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 "packs/asks/asks.lua".into(),
                 "sm.on('do', function() CODE() end)".into(),
             ));
-            for (file, text) in FOURWAYS {
-                src.push((
-                    format!("packs/old_trade_road/fourways/{file}.lua"),
-                    text.into(),
-                ));
-            }
-            for (file, text) in CARAVAN {
-                src.push((
-                    format!("packs/old_trade_road/caravan/{file}.lua"),
-                    text.into(),
-                ));
-            }
-            for (file, text) in FARM {
-                src.push((format!("packs/old_trade_road/farm/{file}.lua"), text.into()));
-            }
-            for (file, text) in MAZE {
-                src.push((format!("packs/old_trade_road/maze/{file}.lua"), text.into()));
-            }
             src.push((
                 "packs/quest_tracker/pack.toml".into(),
                 crate::quest_tracker::PACK.into(),
@@ -409,142 +315,7 @@ fn world_with(earlier: Option<&PackStores>, lock: IdLock) -> World {
                 "packs/quest_tracker/tracker.lua".into(),
                 crate::quest_tracker::TRACKER.into(),
             ));
-            src.push(("packs/old_trade_road/pack.toml".into(), PACK.into()));
-            src.push((
-                "packs/old_trade_road/old_trade_road.lua".into(),
-                SCRIPT.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/goblin_tribesman.lua".into(),
-                GOBLIN.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/royal_army_soldier.lua".into(),
-                SOLDIER.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/royal_army_archer.lua".into(),
-                ARCHER.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/royal_army_engineer.lua".into(),
-                ENGINEER.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/royal_army_witchunter.lua".into(),
-                WITCHUNTER.into(),
-            ));
-            src.push((
-                "packs/old_trade_road/monsters/carniverous_giant_cicada.lua".into(),
-                CICADA.into(),
-            ));
-            for (file, text) in [
-                ("western_gate", WESTERN_GATE),
-                ("warmage_camp", WARMAGE_CAMP),
-                ("forde_greeting", include_str!("../forde_greeting.lua")),
-                ("forde_quest", FORDE_QUEST),
-                ("bridge_fight", include_str!("../bridge_fight.lua")),
-                ("knightly_cloak", include_str!("../knightly_cloak.lua")),
-                ("army_camp", include_str!("../army_camp.lua")),
-                ("supplies", include_str!("../supplies.lua")),
-                ("goatpath_quest", include_str!("../goatpath_quest.lua")),
-                ("ambush", include_str!("../ambush.lua")),
-                ("wagon/wagon", include_str!("../wagon/wagon.lua")),
-                (
-                    "wagon/wagon_monsters",
-                    include_str!("../wagon/wagon_monsters.lua"),
-                ),
-                ("army_services", include_str!("../army_services.lua")),
-                (
-                    "monsters/camp_people",
-                    include_str!("../monsters/camp_people.lua"),
-                ),
-                ("ruined_farmstead", FARMSTEAD),
-                ("bull_yard", BULL_YARD),
-                ("goblin_feud", FEUD),
-                ("janus_emblems", JANUS_EMBLEMS),
-                ("toad_venom", TOAD_VENOM),
-                ("orc_shrine", SHRINE),
-                ("road_north", ROAD_NORTH),
-                ("goatpath", include_str!("../goatpath.lua")),
-                ("berserk", include_str!("../berserk.lua")),
-                ("stalkers", include_str!("../stalkers.lua")),
-                ("larva", include_str!("../larva.lua")),
-                ("war_shaman_fight", SHAMAN_FIGHT),
-                ("shaman_fights", SHAMAN_FIGHTS),
-                ("janus_head", JANUS_HEAD),
-            ] {
-                src.push((format!("packs/old_trade_road/{file}.lua"), text.into()));
-            }
-            for (file, text) in [
-                ("captain_janus", JANUS),
-                (
-                    "fourways_soldiers",
-                    include_str!("../monsters/fourways_soldiers.lua"),
-                ),
-                (
-                    "fourways_people",
-                    include_str!("../monsters/fourways_people.lua"),
-                ),
-                ("tired_priest", PRIEST),
-                ("giant_cane_toad", TOAD),
-                ("old_forde", FORDE),
-                ("ghostly_girl", include_str!("../monsters/ghostly_girl.lua")),
-                ("giant_poison_toad", POISON_TOAD),
-                ("goblin_hexer", HEXER),
-                ("olgam_bulls", BULLS),
-                ("goblin_huntsman", HUNTSMAN),
-                ("maze_goblins", MAZE_GOBLINS),
-                ("scarecrow", SCARECROW),
-                ("goblin_war_shaman", GOBLIN_SHAMAN),
-                ("goblin_rustler", RUSTLER),
-                ("orc_war_shaman", WAR_SHAMAN),
-                ("orc_bodyguard", BODYGUARD),
-                ("half_orc_mercenary", MERCENARY),
-                (
-                    "murder_of_ravens",
-                    include_str!("../monsters/murder_of_ravens.lua"),
-                ),
-                (
-                    "murder_of_crows",
-                    include_str!("../monsters/murder_of_crows.lua"),
-                ),
-                (
-                    "plague_of_rats",
-                    include_str!("../monsters/plague_of_rats.lua"),
-                ),
-                (
-                    "skeletal_horse",
-                    include_str!("../monsters/skeletal_horse.lua"),
-                ),
-                (
-                    "animated_bloods",
-                    include_str!("../monsters/animated_bloods.lua"),
-                ),
-                ("pond_warlock", include_str!("../monsters/pond_warlock.lua")),
-                (
-                    "goblin_stalker",
-                    include_str!("../monsters/goblin_stalker.lua"),
-                ),
-                (
-                    "tribe_casters",
-                    include_str!("../monsters/tribe_casters.lua"),
-                ),
-                (
-                    "tribe_fighters",
-                    include_str!("../monsters/tribe_fighters.lua"),
-                ),
-            ] {
-                src.push((
-                    format!("packs/old_trade_road/monsters/{file}.lua"),
-                    text.into(),
-                ));
-            }
-            // the zone's own files after the other packs', by path, as a server runs them
-            src.sort_by_key(|(file, _)| {
-                let own = file.strip_prefix("packs/old_trade_road/");
-                own.filter(|f| f.ends_with(".lua")).map(str::to_string)
-            });
+            src.extend(files());
             src
         },
         memory: 16 * 1024 * 1024,
@@ -675,7 +446,7 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
         .monsters
         .values()
         .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
-        .expect("monsters/goblin_tribesman.lua defines it");
+        .expect("monsters/road/goblin_tribesman.json defines it");
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     // the pack's own name for it
     let id: Table = sm.get("id").unwrap();
@@ -699,7 +470,7 @@ fn the_wild_dogs_and_the_goblin_have_their_lairs() {
         .monsters
         .values()
         .find(|m| m.name == "goblin tribesman" && m.montype == MonsterType::Wanderer)
-        .expect("monsters/goblin_tribesman.lua defines it")
+        .expect("monsters/road/goblin_tribesman.json defines it")
         .number;
     let room = |n: u32| w.room(RoomKey::new(18, n)).unwrap();
     // step 2, by the dead cow: two wild dogs (stock monster 50)
@@ -819,13 +590,8 @@ fn the_western_bridge_is_three_rooms_of_their_own_in_the_middle_of_the_road() {
 #[test]
 fn the_royal_army_guards_the_bridge() {
     let mut w = world();
-    let guard = |w: &World, name: &str| {
-        w.monsters
-            .values()
-            .find(|m| m.name == name)
-            .unwrap_or_else(|| panic!("{name} is defined"))
-            .clone()
-    };
+    // by id: the raid and the supply wagon have soldiers and archers of the same names
+    let guard = |w: &World, name: &str| w.monsters[&kind(&name.replace(' ', "_"))].clone();
     for (name, stats) in [
         ("royal army soldier", (46, 15, 1, 35)),
         ("royal army archer", (46, 15, 1, 35)),
@@ -973,6 +739,15 @@ pub fn named(name: &str) -> RoomKey {
     let room: Function = id.get("room").unwrap();
     let n: i64 = room.call((format!("old_trade_road:{name}"), 18)).unwrap();
     RoomKey::new(18, n as u32)
+}
+
+/// A monster's number by its id in the pack: `goblin_hexer`.
+pub fn kind(id: &str) -> MonsterNo {
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    let ids: Table = sm.get("id").unwrap();
+    let monster: Function = ids.get("monster").unwrap();
+    let n: i32 = monster.call(format!("old_trade_road:{id}")).unwrap();
+    MonsterNo(n)
 }
 
 #[test]
@@ -1162,7 +937,7 @@ fn the_cane_toad_has_a_lair_and_spawns_now_and_then_on_the_road() {
         .monsters
         .values()
         .find(|m| m.name == "giant cane toad")
-        .expect("monsters/giant_cane_toad.lua defines it")
+        .expect("monsters/road/giant_cane_toad.json defines it")
         .clone();
     // an orc sentry's equal, with one heavy bite a round
     assert_eq!(

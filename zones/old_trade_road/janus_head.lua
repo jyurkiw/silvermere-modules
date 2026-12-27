@@ -2,16 +2,26 @@
 -- IN HEAD in his command tent. A character's first pays 5000 experience and 250 gold, and each
 -- one after pays 500 and 50.
 --
--- TURN IN is janus_emblems.lua's command: it hands HEAD to turn_in here. The clause is named
--- in Janus's answers (monsters/captain_janus.lua).
+-- TURN IN is janus_emblems.lua's command: it hands HEAD to turn_in here. Janus's
+-- answer (monsters/warmages/captain_janus.json) comes here by way of answers.lua.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_road')
--- his file defines the head
-sm.require('packs.old_trade_road.monsters.orc_war_shaman')
 
 local M = {}
+
+-- his head: Captain Janus pays for it (janus_head.lua)
+sm.define.item {
+    id = 'war_shaman_head', like = 486,  -- a plain thing to carry, as a hide is
+    name = 'head of the orc war-shaman',
+    desc = {
+        'The heavy grey head of an orc, its cheeks cut with ritual scars and its tusks',
+        'capped in copper. The braids still give off a faint smell of storms.',
+    },
+    weight = 75, cost = 0,
+}
 
 M.KEY = 'shamhead'
 M.HEAD = sm.id.item('war_shaman_head')
@@ -35,7 +45,7 @@ local function take_bounty(p)
 end
 
 -- SHAMAN: takes the bounty, or says it again.
-sm.clause('old_trade_road_janus_head', function(p)
+answers.set('janus_head', function(p)
     p:tell('"He keeps a shrine down that orc hole up the road, and calls lightning '
         .. 'that jumps from soldier to soldier. Take a torch and take friends. If it\'s on you, '
         .. 'get away from the others. Bring me his head and TURN IN HEAD here."')

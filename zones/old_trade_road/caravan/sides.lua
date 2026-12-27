@@ -10,7 +10,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local people = sm.require('packs.old_trade_road.caravan.caravan_monsters')
 local raid = sm.require('packs.old_trade_road.raid.raid')
 local northern = sm.require('packs.old_trade_road.fourways.road').NORTHERN
-local function road(name) return sm.require('packs.old_trade_road.monsters.' .. name) end
 
 local M = {}
 
@@ -28,8 +27,8 @@ M.raiders = {
         -- what lives along the way: the stock gnolls and hobgoblin, the orc sentry and the wild dog, and the road's own.
         -- The war bands round Fourways are of these kinds too
         northern.GNOLL_SCOUT, northern.GNOLL_AXEMAN, northern.HOBGOBLIN, 18, 50,
-        road('goblin_tribesman'), road('goblin_hexer'), road('goblin_stalker'), road('giant_cane_toad'),
-        road('giant_poison_toad'), road('carniverous_giant_cicada'),
+        sm.id.monster('goblin_tribesman'), sm.id.monster('goblin_hexer'), sm.id.monster('goblin_stalker'), sm.id.monster('giant_cane_toad'),
+        sm.id.monster('giant_poison_toad'), sm.id.monster('carniverous_giant_cicada'),
         -- who waits for the supply wagon
         sm.require('packs.old_trade_road.wagon.wagon_monsters').AMBUSHER,
         -- and the tribes, as in the raid

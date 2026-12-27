@@ -23,6 +23,7 @@ use silvermere_engine::movement::move_user::{MoveType, move_user, set_user_locat
 use silvermere_engine::player_session::AccountRef;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SeededRng, SessionId, World};
+use silvermere_script::content::Kind as Record;
 use silvermere_script::pack::Manifest;
 use silvermere_script::{Definitions, IdLock, Kind};
 use silvermere_testkit::fixtures::base::{enter, test_config, tiny_snapshot};
@@ -102,7 +103,8 @@ fn pack_dirs() -> BTreeMap<String, PathBuf> {
     out
 }
 
-fn lua_files(dir: &Path, base: &str, out: &mut Vec<(String, String)>) {
+/// A pack's scripts and its records in JSON, with their text.
+fn pack_files(dir: &Path, base: &str, out: &mut Vec<(String, String)>) {
     let mut entries: Vec<_> = std::fs::read_dir(dir).unwrap().flatten().collect();
     entries.sort_by_key(std::fs::DirEntry::file_name);
     for e in entries {
@@ -110,9 +112,9 @@ fn lua_files(dir: &Path, base: &str, out: &mut Vec<(String, String)>) {
         let to = format!("{base}/{name}");
         if e.path().is_dir() {
             if !matches!(&*name, "tests" | "design" | "migrations") {
-                lua_files(&e.path(), &to, out);
+                pack_files(&e.path(), &to, out);
             }
-        } else if name.ends_with(".lua") || name == "pack.toml" {
+        } else if name.ends_with(".lua") || name == "pack.toml" || Record::of(&to).is_some() {
             out.push((to, std::fs::read_to_string(e.path()).unwrap()));
         }
     }
@@ -153,7 +155,11 @@ impl Zones {
         let mut sources = Vec::new();
         for (m, toml) in order {
             let dir = &dirs[&m.name];
-            lua_files(dir, &format!("packs/{}", m.name), &mut sources);
+            let mut files = Vec::new();
+            pack_files(dir, &format!("packs/{}", m.name), &mut files);
+            // as the server has them: the records in JSON before the Lua
+            files.sort_by_key(|(path, _)| Record::of(path).map_or(u8::MAX, |k| k as u8));
+            sources.extend(files);
             if m.tables.is_some() {
                 let mut sql: Vec<_> = std::fs::read_dir(dir.join("migrations/postgres"))
                     .unwrap()

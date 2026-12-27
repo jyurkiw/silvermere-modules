@@ -5,9 +5,19 @@ description: Make Silvermere monsters in a Lua pack with commons.monsters.build_
 
 # Monsters
 
-A pack's monsters go in its `monsters/` folder, one file each (`monsters/<id>.lua`),
-returning `commons.monsters.build_monster{...}`'s answer, the monster's number. The pack's
-main file loads each with `sm.require('packs.<pack>.monsters.<id>')`.
+A pack's monsters go in its `monsters/` folder, one file each, in one of two ways:
+
+- **JSON** (`monsters/<folder>/<id>.json`), which the pack editor can open: the same fields as
+  `build_monster`'s, with `answers` as `{ "keyword", "text" }`, and spells, items and monsters named
+  by id (`"hitspell": "toad_venom"`). `notes` is for people: put there what the header comment
+  would say. Lua gets its number with `sm.id.monster('<id>')`. All the JSON loads before any Lua.
+- **Lua** (`monsters/<id>.lua`), returning `commons.monsters.build_monster{...}`'s answer, the
+  monster's number. The pack's main file loads each with
+  `sm.require('packs.<pack>.monsters.<id>')`. For a monster with a value only Lua has, such as a
+  pack setting (`raid_sheriff` in the road's `raid/city_monsters.lua`).
+
+An answer that runs Lua is `"run": { "lua": "<file>.<function>" }`. That file loads with the JSON, so
+keep it free of anything that needs the pack's rooms: see `zones/old_trade_road/answers.lua`.
 
 Read first: `book/src/tutorials/monsters.md` (every field, written out in full: read it to
 understand, then build with the builder of its section 13) and
@@ -15,15 +25,15 @@ understand, then build with the builder of its section 13) and
 spells, `monster_cast`, scripted poison). Reference: `systems/commons/README.md`
 (`monsters.build_monster`) and silvermere-lua's `docs/scripting.md#new-monsters`.
 
-Examples to copy: `zones/old_trade_road/monsters/` (goblin_tribesman for a plain one,
-goblin_hexer for a caster, giant_poison_toad for a hit spell) and
+Examples to copy: `zones/old_trade_road/monsters/road/` (goblin_tribesman for a plain one,
+goblin_hexer for a caster, giant_poison_toad for a hit spell, royal_army_engineer for answers) and
 `zones/old_trade_road/toad_venom.lua`.
 
 ## Steps
 
 1. **Pitch the numbers** against a stock monster of the same level (read-only DB:
    `monsters` table): `level`, `exp` (experience is `exp` × `level`), `maxhp`, `ac`, `dr`,
-   `magicres`, `energy`. Say in the file's header comment which stock monster it's on par with.
+   `magicres`, `energy`. Say in its `notes` (or the header comment) which stock monster it's on par with.
 2. **Attacks:** up to 5, their `pct` adding up to 100, each `{ name, verb, miss_verb, pct,
    accuracy, min, max, energy }`. The builder writes the hit, deflect and miss lines from the
    verbs.

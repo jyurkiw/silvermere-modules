@@ -1,0 +1,45 @@
+{
+  "id": "fourways_guildmaster",
+  "name": "guildmaster",
+  "desc": "An old merchant in a fur collar and a chain of office. She has a piece of chalk in her hand, and she's looking at the ceiling.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 700,
+  "maxhp": 120,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "cane",
+      "verb": "raps",
+      "miss_verb": "swings a cane at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 6,
+      "max": 18,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The guildmaster falls. The chalk rolls the whole length of the table.",
+  "greeting": "\"We trade,\" says the guildmaster. \"It's what the place is FOR. Four ways, five, seven, it's all one. You close a ROAD and we go by another, or we build a BRIDGE.\"",
+  "answers": [
+    {
+      "keyword": "BRIDGE",
+      "text": "\"Ours! Nine weeks, and paid for in silver. The army sent a letter to say that it had no hand in it. I've had the letter framed.\""
+    },
+    {
+      "keyword": "ROAD",
+      "text": "\"Any of them. A road's only shut until somebody's hungry enough.\""
+    },
+    { "keyword": "SIEGE", "text": "\"I prefer to call it a delay.\"" }
+  ]
+}

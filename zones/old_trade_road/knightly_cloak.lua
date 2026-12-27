@@ -9,10 +9,14 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local answers = sm.require('packs.old_trade_road.answers')
 local forde = sm.require('packs.old_trade_road.forde_quest')
 local feuds = sm.require('packs.old_trade_road.goblin_feud')
 local bulls = sm.require('packs.old_trade_road.monsters.olgam_bulls')
-local GREETING = sm.require('packs.old_trade_road.forde_greeting')
+-- what he says to GREET, as in monsters/warmages/old_forde.json: a change to one goes in both (a test compares them)
+local GREETING = 'Old Forde squints up at you from an upturned crate. "Felt my wards on the way in, did you? '
+    .. 'Put \'em up myself. Best ENCHANTER around, I am, whatever they tell you. Got an ERRAND for '
+    .. 'you, too, if you\'ve a minute."'
 
 local quests = forde.quests
 local BULLS = { [bulls.bull] = true, [bulls.drunk_bull] = true }
@@ -112,7 +116,7 @@ sm.command {
     end,
 }
 
-sm.clause('old_trade_road_forde_that', function(p)
+answers.set('forde_that', function(p)
     local state = quests.state(p, forde.ASK_KEY)
     if state == 'active' then
         p:tell('"The cape, stupid. It\'s a bull. Are you trying to get yourself killed? HAND it over..."')

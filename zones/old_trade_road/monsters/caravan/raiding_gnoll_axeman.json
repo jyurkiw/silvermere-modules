@@ -1,0 +1,58 @@
+{
+  "id": "raiding_gnoll_axeman",
+  "notes": "Comes out at a trade caravan (caravan/caravan.lua). The Dragon's Teeth Hills' own, but for staying where it's been put.",
+  "name": "gnoll axeman",
+  "desc": "It has a hyena's head, chainmail that was somebody else's, and a greataxe it carries in one hand. It's a good deal bigger than the scouts, and they keep out of its way.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 375,
+  "maxhp": 130,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 15,
+  "followpct": 50,
+  "charmlvl": 16,
+  "charmres": 70,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "axe",
+      "verb": "hews",
+      "miss_verb": "swings a greataxe at",
+      "pct": 70,
+      "accuracy": 75,
+      "min": 8,
+      "max": 24,
+      "energy": 1000
+    },
+    {
+      "name": "cleave",
+      "verb": "brings a greataxe down on",
+      "miss_verb": "brings a greataxe down beside",
+      "pct": 10,
+      "accuracy": 65,
+      "min": 16,
+      "max": 48,
+      "energy": 1000
+    },
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 20,
+      "accuracy": 60,
+      "min": 6,
+      "max": 20,
+      "energy": 333
+    }
+  ],
+  "cash": { "silver": 10, "gold": 2 },
+  "arrive": "%s stalks in from %s.",
+  "death": "The gnoll axeman laughs, high up in its nose, and drops.",
+  "names": { "before": ["huge", "scarred", "one-eared"], "keep": true }
+}

@@ -20,7 +20,7 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local events = sm.require('packs.events.events')
 local quest = sm.require('packs.old_trade_road.goatpath_quest')
-local MERCENARY = sm.require('packs.old_trade_road.monsters.half_orc_mercenary')
+local MERCENARY = sm.id.monster('half_orc_mercenary')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
 local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
 local GOBLIN, ORC, BERSERKER = fighters.GOBLIN_WARRIOR, fighters.ORC_WARRIOR, fighters.ORC_BERSERKER

@@ -12,14 +12,14 @@ publish = false
 
 # the commit the repository's Cargo.lock has: change both together
 [dependencies]
-silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b", features = ["rng_guard"] }
-silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-text = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
-silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "209c791d4beea5b314bd16f8e297fb21558b422b" }
+silvermere = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-db = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-engine = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7", features = ["rng_guard"] }
+silvermere-rules = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-script = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-testkit = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-text = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
+silvermere-types = { git = "https://github.com/jyurkiw/silvermere-lua", rev = "5f0127bffccf9760393fbb5ae8c2fe81dc3511a7" }
 anyhow = "1"
 serde = { version = "1", features = ["derive"] }
 toml = "1"

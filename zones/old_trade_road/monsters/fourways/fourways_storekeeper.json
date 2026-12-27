@@ -1,0 +1,40 @@
+{
+  "id": "fourways_storekeeper",
+  "name": "storekeeper",
+  "desc": "A sharp-eyed woman with a pencil. She's looking at you, and then at a price, and then at you again.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 80,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "broom",
+      "verb": "swats",
+      "miss_verb": "swings a broom at",
+      "pct": 100,
+      "accuracy": 65,
+      "min": 3,
+      "max": 12,
+      "energy": 750
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The storekeeper falls, and a shelf comes down after her.",
+  "greeting": "\"Those are Tuesday's PRICES,\" says the storekeeper. \"It isn't Tuesday.\"",
+  "answers": [
+    {
+      "keyword": "PRICES",
+      "text": "\"There's a price for what a thing costs, and then there's a price for getting it here. I only pay the one. Ask the drivers about the other.\""
+    }
+  ]
+}

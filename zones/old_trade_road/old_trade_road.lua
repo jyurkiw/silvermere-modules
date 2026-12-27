@@ -23,19 +23,19 @@ M.MAP = sm.id.map('old_trade_road')
 if sm.define.map then sm.define.map { map = M.MAP, name = 'The Old Trade Road' } end
 M.GATE = { map = 1, room = 47 }
 
--- the road's monsters, a file each under monsters/; each answers its monster's number
-M.GOBLIN_TRIBESMAN = sm.require('packs.old_trade_road.monsters.goblin_tribesman')
-M.ROYAL_ARMY_SOLDIER = sm.require('packs.old_trade_road.monsters.royal_army_soldier')
-M.ROYAL_ARMY_WITCHUNTER = sm.require('packs.old_trade_road.monsters.royal_army_witchunter')
-M.ROYAL_ARMY_ARCHER = sm.require('packs.old_trade_road.monsters.royal_army_archer')
-M.ROYAL_ARMY_ENGINEER = sm.require('packs.old_trade_road.monsters.royal_army_engineer')
-M.CARNIVEROUS_GIANT_CICADA = sm.require('packs.old_trade_road.monsters.carniverous_giant_cicada')
-M.GIANT_CANE_TOAD = sm.require('packs.old_trade_road.monsters.giant_cane_toad')
+-- the road's monsters: a JSON file each, in monsters/road/
+M.GOBLIN_TRIBESMAN = sm.id.monster('goblin_tribesman')
+M.ROYAL_ARMY_SOLDIER = sm.id.monster('royal_army_soldier')
+M.ROYAL_ARMY_WITCHUNTER = sm.id.monster('royal_army_witchunter')
+M.ROYAL_ARMY_ARCHER = sm.id.monster('royal_army_archer')
+M.ROYAL_ARMY_ENGINEER = sm.id.monster('royal_army_engineer')
+M.CARNIVEROUS_GIANT_CICADA = sm.id.monster('carniverous_giant_cicada')
+M.GIANT_CANE_TOAD = sm.id.monster('giant_cane_toad')
 -- the room before the bridge: the road's first monsters with spells (the toad's venom is a
 -- file of its own)
 M.TOAD_VENOM = sm.require('packs.old_trade_road.toad_venom').VENOM
-M.GIANT_POISON_TOAD = sm.require('packs.old_trade_road.monsters.giant_poison_toad')
-M.GOBLIN_HEXER = sm.require('packs.old_trade_road.monsters.goblin_hexer')
+M.GIANT_POISON_TOAD = sm.id.monster('giant_poison_toad')
+M.GOBLIN_HEXER = sm.id.monster('goblin_hexer')
 
 -- the road's rooms as a graph: the gate, the road and the places off it are added to it, then
 -- defined

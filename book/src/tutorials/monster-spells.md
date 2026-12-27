@@ -17,8 +17,10 @@ You'll use:
 - the `monster_cast` hook, `round_tick`, `p:damage`, `p:end_spell`
 - an `arena-spawn` lair that keeps one of each
 
-The files are in `zones/old_trade_road/`: `monsters/goblin_hexer.lua`,
-`monsters/giant_poison_toad.lua` and `toad_venom.lua`. Read
+The files are in `zones/old_trade_road/`: `monsters/road/goblin_hexer.json`,
+`monsters/road/giant_poison_toad.json` and `toad_venom.lua`. The two monsters are shown here as
+`build_monster` calls. Their JSON files have the same fields, and name the venom by its id:
+`"hitspell": "toad_venom"`. Read
 [Monsters from scratch](monsters.md) first; this chapter builds its monsters with
 `commons.monsters.build_monster` (its [section 13](monsters.md#13-the-same-thief-with-commons)).
 The field-by-field reference is silvermere-lua's

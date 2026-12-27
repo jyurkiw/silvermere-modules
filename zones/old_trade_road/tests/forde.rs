@@ -829,6 +829,8 @@ fn forde_asks_about_the_cloak_only_those_on_the_quest_and_swaps_it() {
             !got.contains(QUESTION) && got.contains("Got an ERRAND"),
             "{got}"
         );
+        // knightly_cloak.lua's copy of his greeting, and his own from old_forde.json
+        assert!(got.contains(greeting.trim()), "{greeting}\n{got}");
     }
     assert!(!say(&mut w, ayla, "ask forde enchanter").contains(QUESTION));
     let got = say(&mut w, ayla, "ask forde that");
