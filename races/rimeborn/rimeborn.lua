@@ -1,41 +1,15 @@
 -- The Rimeborn: a people of the far north, descended from Humans and Dwarves
--- (design/rimeborn.md).
---
---   * a Human's strength and charm; a Dwarf's health, willpower, agility and intellect
---   * carries 10% more, half of what a Dwarf's back is good for
---   * cold resistance 10, fire resistance -10
---   * no night vision and no magic resistance: those stayed with the Dwarves
---   * +20% experience
---   * counts as a Dwarf where the game's own text scripts ask for a race
+-- (design/rimeborn.md). The race itself is data, in races/rimeborn.json. Here are its help page,
+-- and what makes it count as a Dwarf where the game's own text scripts ask for a race.
 
 local H = sm.require('packs.help_format.help_format')
 local commons = sm.require('packs.commons.commons')
 
-local EXP = 20
-local STATS = {
-  { 'strength', '40-100' }, { 'agility', '30-90' }, { 'health', '50-120' },
-  { 'intellect', '30-90' }, { 'willpower', '50-120' }, { 'charm', '40-100' },
-}
-
-local race = {
-  id = 'rimeborn', name = 'Rimeborn', exp = EXP,
-  abilities = {
-    { name = 'Encumbrance', value = 10 },
-    { name = 'ColdDefence', value = 10 },
-    { name = 'HotDefence', value = -10 },
-  },
-}
-local shown = {}
-for _, s in ipairs(STATS) do
-  race[s[1]] = s[2]
-  shown[#shown + 1] = { s[1]:sub(1, 1):upper() .. s[1]:sub(2), s[2] }
-end
-sm.define.race(race)
-
 -- a Rimeborn Mystic may learn the fighting forms, as a Dwarf may
 commons.races.counts_as(sm.id.race('rimeborn'), sm.stock.race('dwarf'))
 
-local NAME, LABEL, VALUE = 'RIMEBORN', 'EXP: ', '+' .. EXP .. '%'
+-- the numbers are races/rimeborn.json's, which Lua can't read: the tests hold the two together
+local NAME, LABEL, VALUE = 'RIMEBORN', 'EXP: ', '+20%'
 sm.define.help{
   words = 'Rimeborn',
   text = H.box{
@@ -56,7 +30,10 @@ sm.define.help{
         .. 'the Dwarves\' sight in the dark nor their resistance to magic. They make good '
         .. 'Warriors, Clerics and Priests.',
     },
-    H.pairs(shown),
+    H.pairs{
+      { 'Strength', '40-100' }, { 'Agility', '30-90' }, { 'Health', '50-120' },
+      { 'Intellect', '30-90' }, { 'Willpower', '50-120' }, { 'Charm', '40-100' },
+    },
     H.pairs{ { 'Abilities', 'Encumbrance+10%, ColdRes+10, FireRes-10.' } },
   },
 }

@@ -1,0 +1,22 @@
+{
+  "id": "rimeborn",
+  "notes": [
+    "A Human's strength and charm; a Dwarf's health, willpower, agility and intellect.",
+    "Carries 10% more, half of what a Dwarf's back is good for.",
+    "No night vision and no magic resistance: those stayed with the Dwarves.",
+    "The help page in rimeborn.lua gives these numbers too: change both."
+  ],
+  "name": "Rimeborn",
+  "exp": 20,
+  "strength": "40-100",
+  "agility": "30-90",
+  "health": "50-120",
+  "intellect": "30-90",
+  "willpower": "50-120",
+  "charm": "40-100",
+  "abilities": [
+    { "name": "Encumbrance", "value": 10 },
+    { "name": "ColdDefence", "value": 10 },
+    { "name": "HotDefence", "value": -10 }
+  ]
+}
