@@ -1,0 +1,19 @@
+{
+  "id": "glowing_throwing_axe",
+  "like": 75,
+  "name": "glowing throwing axe",
+  "desc": "A throwing axe whose head glows softly.",
+  "weight": 75,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 3,
+  "maxdmg": 12,
+  "speed": 1150,
+  "accuracy": 3,
+  "strreq": 40,
+  "abilities": [
+    { "name": "MinLevel", "value": 10 },
+    { "name": "BackstabMin", "value": -15 },
+    { "name": "Magical", "value": 1 }
+  ],
+  "tags": ["thrown"]
+}

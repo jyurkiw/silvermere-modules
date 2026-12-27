@@ -1,0 +1,19 @@
+{
+  "id": "glowing_throwing_hammer",
+  "like": 87,
+  "name": "glowing throwing hammer",
+  "desc": "A throwing hammer that hums faintly with light.",
+  "weight": 120,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 5,
+  "maxdmg": 13,
+  "speed": 1350,
+  "accuracy": 3,
+  "strreq": 50,
+  "abilities": [
+    { "name": "MinLevel", "value": 10 },
+    { "name": "BackstabMin", "value": -15 },
+    { "name": "Magical", "value": 1 }
+  ],
+  "tags": ["thrown"]
+}

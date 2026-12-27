@@ -1,0 +1,20 @@
+{
+  "id": "incineration_gavel",
+  "notes": "One of the two limited weapons built for THROW. It's found in the high-level chests: see armsman_weapons.lua.",
+  "like": 87,
+  "name": "Incineration Gavel",
+  "desc": ["A judge's gavel of black iron, hot to the touch, its face scorched."],
+  "weight": 130,
+  "limit": 2,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 10,
+  "maxdmg": 24,
+  "speed": 2300,
+  "accuracy": 5,
+  "strreq": 70,
+  "abilities": [
+    { "name": "MinLevel", "value": 40 },
+    { "name": "Magical", "value": 4 }
+  ],
+  "tags": ["gavel", "thrown"]
+}

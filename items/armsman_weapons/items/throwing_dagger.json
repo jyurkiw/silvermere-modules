@@ -1,0 +1,17 @@
+{
+  "id": "throwing_dagger",
+  "like": 68,
+  "name": "throwing dagger",
+  "desc": "A short, heavy-bladed dagger balanced for throwing.",
+  "weight": 40,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 1,
+  "maxdmg": 5,
+  "speed": 800,
+  "accuracy": 5,
+  "strreq": 10,
+  "abilities": [
+    { "name": "BackstabMin", "value": -15 }
+  ],
+  "tags": ["thrown"]
+}

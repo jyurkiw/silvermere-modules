@@ -1,0 +1,19 @@
+{
+  "id": "glowing_throwing_dagger",
+  "like": 68,
+  "name": "glowing throwing dagger",
+  "desc": "A throwing dagger whose blade gives off a faint light.",
+  "weight": 40,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 3,
+  "maxdmg": 9,
+  "speed": 900,
+  "accuracy": 5,
+  "strreq": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 10 },
+    { "name": "BackstabMin", "value": -10 },
+    { "name": "Magical", "value": 1 }
+  ],
+  "tags": ["thrown"]
+}

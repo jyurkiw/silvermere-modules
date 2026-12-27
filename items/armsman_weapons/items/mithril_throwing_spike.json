@@ -1,0 +1,18 @@
+{
+  "id": "mithril_throwing_spike",
+  "like": 68,
+  "name": "mithril throwing spike",
+  "desc": "A slender spike of bright mithril, flighted at the tail.",
+  "weight": 55,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 4,
+  "maxdmg": 11,
+  "speed": 1200,
+  "accuracy": 10,
+  "strreq": 40,
+  "abilities": [
+    { "name": "MinLevel", "value": 12 },
+    { "name": "BackstabMin", "value": -5 }
+  ],
+  "tags": ["thrown"]
+}

@@ -1,77 +1,82 @@
 # Items, shops and a treasure chest: armsman_weapons
 
-`armsman_weapons` adds items and puts them in the world: throwing weapons in the shops, three named weapons, and a rare drop from the stock treasure chests. It has no hooks of its own beyond two text clauses. It's mostly definitions.
+`armsman_weapons` adds items and puts them in the world: throwing weapons in the shops, three named weapons, and a rare drop from the stock treasure chests. The new items are JSON files, one each. What changes the game's own records is in Lua, with two text clauses and no hooks.
 
 You'll use:
 
-- `sm.define.item`: new items copied from stock ones, and tags on stock items
+- `items/<name>.json`: new items copied from stock ones
+- `sm.define.item`: tags on stock items
 - `sm.define.shop`: selling them
 - `sm.define.text`: changing a stock text block (a treasure chest's table)
 - `sm.clause`: Lua called from a text block
 - `p:give` and limited items
 
-The script is [`items/armsman_weapons/armsman_weapons.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/armsman_weapons.lua).
+The items are in [`items/armsman_weapons/items/`](https://github.com/jyurkiw/silvermere-modules/tree/main/items/armsman_weapons/items), and the script is [`items/armsman_weapons/armsman_weapons.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/armsman_weapons.lua).
 
 ## 1. A new item from a stock one
 
-The throwing axe, written out as one plain call:
+The throwing axe is `items/throwing_axe.json`:
 
-```lua
-sm.define.item{
-  id = 'throwing_axe', like = 75, name = 'throwing axe',
-  weapon_type = 'OneHandSharp', mindmg = 2, maxdmg = 10, speed = 1050,
-  strreq = 40, weight = 75,
-  abilities = { { name = 'BackstabMin', value = -15 } },
-  tags = { 'thrown' },
-  desc = { 'A light axe with a curved haft, balanced to spin true.' },
+```json
+{
+  "id": "throwing_axe",
+  "like": 75,
+  "name": "throwing axe",
+  "desc": "A light axe with a curved haft, balanced to spin true.",
+  "weight": 75,
+  "weapon_type": "OneHandSharp",
+  "mindmg": 2,
+  "maxdmg": 10,
+  "speed": 1050,
+  "accuracy": 0,
+  "strreq": 40,
+  "abilities": [
+    { "name": "BackstabMin", "value": -15 }
+  ],
+  "tags": ["thrown"]
 }
 ```
 
-- `like = 75` starts the new item as a copy of stock item 75, a hatchet. It gets everything the fields here don't set: its type, hit verbs and the rest.
+- `id` is its name in the pack, and the file's.
+- `"like": 75` starts the new item as a copy of stock item 75, a hatchet. It gets everything the fields here don't set: its hit verbs, its price and the rest.
 - `abilities` is the item's ability list, by name. `MinLevel` sets the level needed, `Magical` makes it magical, and `BackstabMin` changes backstab damage.
 - `tags` are labels for scripts. The Armsman's THROW looks for `thrown`.
+- `notes`, which some of the others have, is for whoever edits the file. The game doesn't read it.
 
-There are a dozen throwing weapons, so the pack wraps the definition in a function that turns its short fields into the item's fields and abilities:
-
-```lua
-local DAGGER, MACE, HATCHET = 68, 87, 75
-
-local function throwing(t)
-  t.tags = t.tags or {}
-  t.tags[#t.tags + 1] = 'thrown'
-  local abilities = t.abilities or {}
-  if t.level then abilities[#abilities + 1] = { name = 'MinLevel', value = t.level } end
-  if t.bs_min then abilities[#abilities + 1] = { name = 'BackstabMin', value = t.bs_min } end
-  if t.bs_max then abilities[#abilities + 1] = { name = 'BackstabMax', value = t.bs_max } end
-  if t.magical then abilities[#abilities + 1] = { name = 'Magical', value = t.magical } end
-  sm.define.item{
-    id = t.id, like = t.like, name = t.name, desc = t.desc,
-    weapon_type = t.type, mindmg = t.min, maxdmg = t.max, speed = t.speed,
-    strreq = t.str, accuracy = t.acc, weight = t.enc, limit = t.limit,
-    abilities = abilities, tags = t.tags,
-  }
-end
-
-throwing{ id = 'glowing_throwing_dagger', name = 'glowing throwing dagger', like = DAGGER,
-  type = 'OneHandSharp', min = 3, max = 9, speed = 900, str = 10, acc = 5, enc = 40,
-  level = 10, magical = 1, bs_min = -10, desc = { 'A throwing dagger whose blade gives off a faint light.' } }
-```
+The server reads the file as it is. There are a dozen throwing weapons, and each is a file like this one. `sm.define.item` in Lua makes the same item from the same fields.
 
 ## 2. Limited items
 
 Mjolnir and the Incineration Gavel are limited: only so many copies may exist in the world at once.
 
-```lua
-throwing{ id = 'mjolnir', name = 'Mjolnir', like = MACE, type = 'OneHandBlunt',
-  min = 12, max = 28, speed = 2400, str = 80, level = 50, limit = 1,
-  magical = 5, tags = { 'mjolnir' }, desc = { '...' } }
+```json
+{
+  "id": "mjolnir",
+  "notes": "One of the two limited weapons built for THROW.",
+  "like": 87,
+  "name": "Mjolnir",
+  "desc": ["A short-hafted war hammer of storm-grey metal. Thunder mutters in it."],
+  "weight": 150,
+  "limit": 1,
+  "weapon_type": "OneHandBlunt",
+  "mindmg": 12,
+  "maxdmg": 28,
+  "speed": 2400,
+  "accuracy": 5,
+  "strreq": 80,
+  "abilities": [
+    { "name": "MinLevel", "value": 50 },
+    { "name": "Magical", "value": 5 }
+  ],
+  "tags": ["mjolnir", "thrown"]
+}
 ```
 
-`limit = 1` means one copy. The game tracks who holds it. A give with no copy free gets nothing.
+`"limit": 1` means one copy. The game tracks who holds it. A give with no copy free gets nothing.
 
 ## 3. Tagging stock items
 
-Some stock weapons are already made for throwing. `change` edits a record that's in the world. Only the fields given change, so this adds the tag and nothing else:
+A JSON file makes a new record. Changing one of the game's own is done in Lua. Some stock weapons are already made for throwing. `change` edits a record that's in the world. Only the fields given change, so this adds the tag and nothing else:
 
 ```lua
 for _, n in ipairs({ 926, 1467, 1202, 1203, 1204, 798, 1586, 1190, 1191, 1082, 1252 }) do
@@ -95,7 +100,7 @@ sell(10, { 'throwing_axe' })          -- Thuluk's Marvelous Axes
 sell(167, { 'glowing_throwing_dagger', 'glowing_throwing_axe', 'mithril_throwing_spike' })
 ```
 
-`sm.id.item('throwing_dagger')` gives the number the pack's item was given.
+`sm.id.item('throwing_dagger')` gives the number the pack's item was given. The name is the `id` in its JSON file: a pack's JSON is read before its Lua.
 
 To find a shop's number, and what it sells already, use `smt`: `smt item search dagger` lists every shop selling a dagger and where it stands. See [smt](../docs/smt.md).
 
@@ -139,7 +144,7 @@ end)
 
 ## 7. Testing it
 
-[`items/armsman_weapons/tests/definitions.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/tests/definitions.rs) loads the script and checks what it defines:
+[`items/armsman_weapons/tests/definitions.rs`](https://github.com/jyurkiw/silvermere-modules/blob/main/items/armsman_weapons/tests/definitions.rs) loads the JSON files and the script, and checks what they define:
 
 - each item's fields, abilities and tags;
 - the shops' new stock;
