@@ -1,0 +1,11 @@
+{
+  "id": "rusty_sickle",
+  "notes": "One of the sickles that cut the corn: the stock ones, 74 and 460, do too (maze/corn.lua).",
+  "like": 74,
+  "name": "rusty sickle",
+  "desc": [
+    "A small sickle, more rust than iron. Somebody had started to put an edge back on",
+    "it, and got as far as the middle."
+  ],
+  "cost": 0
+}

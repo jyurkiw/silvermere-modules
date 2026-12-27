@@ -1,0 +1,20 @@
+{
+  "id": "fine_warhammer",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 91,
+  "name": "fine warhammer",
+  "desc": [
+    "A flat hammer head, backed by a blunt spike.",
+    "It has been made with more care than most, and it sits",
+    "well in the hand."
+  ],
+  "cost": 250,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 15,
+  "speed": 1625,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 1 }
+  ]
+}

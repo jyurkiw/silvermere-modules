@@ -1,0 +1,16 @@
+{
+  "id": "prize_duskmail_corselet",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the shadowy corselet (Lord Feyr): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1808,
+  "name": "duskmail corselet",
+  "desc": [
+    "A corselet of plate so black that it has no edges, only a",
+    "shape. There was something painted on the breast, in white,",
+    "and it has been scrubbed at."
+  ],
+  "cost": 1800,
+  "currency": "Platinum",
+  "limit": 0,
+  "ac": 325,
+  "dr": 142
+}

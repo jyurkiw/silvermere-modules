@@ -23,7 +23,8 @@ Read [Monsters from scratch](monsters.md) and [Monsters that cast](monster-spell
 files are in `zones/old_trade_road/`: `war_shaman_fight.lua` (the chain), `shaman_fights.lua` (the
 start, the clock and the poison bolt, which the corn maze's goblin war-shaman uses too),
 `orc_shrine.lua`, `janus_head.lua`, `monsters/shrine/orc_war_shaman.json` and
-`monsters/shrine/orc_bodyguard.json`. The plan they were built from is
+`monsters/shrine/orc_bodyguard.json`. The spells are shown here as `sm.define.spell`, and in the pack
+each is a JSON file with the same fields, in `spells/shrine/`: a spell's message is its `texts`. The plan they were built from is
 [`design/orc_shrine.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/orc_shrine.md).
 
 ## 1. The rules, before any code

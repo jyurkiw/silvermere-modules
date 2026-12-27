@@ -1,0 +1,18 @@
+{
+  "id": "etched_battle_hammer",
+  "notes": "One of the six the monstrous cane toad has swallowed (farm/etched_weapons.lua, farm/toad_rider.lua): the plain weapon made better.",
+  "like": 103,
+  "name": "fine etched battle-hammer",
+  "desc": [
+    "A great two-handed hammer. Its head is pitted all over as if",
+    "by acid, and a faint green light sits in the pits."
+  ],
+  "cost": 300,
+  "currency": "Gold",
+  "mindmg": 7,
+  "maxdmg": 24,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

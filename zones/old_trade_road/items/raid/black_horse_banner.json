@@ -1,0 +1,13 @@
+{
+  "id": "black_horse_banner",
+  "notes": "In the warchief's chest. TURN IN BANNER to Captain Janus or the camp's captain for 50,000 experience (raid/spoils.lua). Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "black horse banner",
+  "desc": [
+    "A war banner of heavy red cloth, stiff with smoke. The black horse on it is",
+    "rearing, and somebody took great care over the eyes. An officer of the royal",
+    "army would give a good deal to see it in a corner."
+  ],
+  "weight": 30,
+  "cost": 0
+}

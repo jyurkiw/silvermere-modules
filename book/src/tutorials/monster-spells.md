@@ -20,7 +20,8 @@ You'll use:
 The files are in `zones/old_trade_road/`: `monsters/road/goblin_hexer.json`,
 `monsters/road/giant_poison_toad.json` and `toad_venom.lua`. The two monsters are shown here as
 `build_monster` calls. Their JSON files have the same fields, and name the venom by its id:
-`"hitspell": "toad_venom"`. Read
+`"hitspell": "toad_venom"`. The spell is shown as `sm.define.spell`, and its JSON file is
+`spells/road/toad_venom.json`. Read
 [Monsters from scratch](monsters.md) first; this chapter builds its monsters with
 `commons.monsters.build_monster` (its [section 13](monsters.md#13-the-same-thief-with-commons)).
 The field-by-field reference is silvermere-lua's

@@ -3,7 +3,8 @@
 -- time as it ends: 25 in all on average. Another one starts the minute again; they don't add up.
 --
 -- Made as the toad venom is (toad_venom.lua): a Poison spell, so any cure poison ends it and those immune
--- to poison never get it.
+-- to poison never get it. The spell is spells/tribes/strange_larva.json, whose duration only has to outlast
+-- the rounds here.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -14,16 +15,6 @@ M.ROUNDS = 12
 M.WAIT_MIN, M.WAIT_MAX = 2, 4          -- rounds from one bite to the next
 M.DAMAGE_MIN, M.DAMAGE_MAX = 5, 7
 
--- like elemental chaos (stock 30), which magic resistance doesn't stop: the spit has already hit. It says
--- nothing itself. The server counts it down every 3 seconds, and a round is 5: it's given longer than the minute, and
--- this file ends it on time.
-sm.define.message { id = 'larva_quiet', texts = { '', '', '' } }
-sm.define.spell {
-    id = 'strange_larva', like = 30, name = 'strange larva', short = 'larv',
-    magic = 'Mon-0', element = 'poison', msgnum = sm.id.message('larva_quiet'),
-    duration = M.ROUNDS * 2 + 4, minval = 0, maxval = 0, mana = 0,
-    abilities = { { name = 'Poison', value = 0 } },
-}
 M.LARVA = sm.id.spell('strange_larva')
 
 -- by player id: { left = rounds to go, wait = rounds to the next bite }

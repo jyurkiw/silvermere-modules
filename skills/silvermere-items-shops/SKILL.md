@@ -34,8 +34,9 @@ sm.define.item{
 - `tags` are labels for scripts (`sm.item(n):has_tag('thrown')`). Use a tag, not a list of
   item numbers, when another pack must recognise the items.
 - **As JSON:** the same fields in `items/<id>.json`, one file an item, read by the server
-  directly and before the pack's Lua (`armsman_weapons/items/`). Changes to stock items and
-  shops stay in Lua.
+  directly and before the pack's Lua (`armsman_weapons/items/`). A pack's own shops and trainers may be JSON too (`shops/<id>.json`,
+  `trainers/<id>.json`: `zones/old_trade_road/shops/`), and Lua gets their numbers with
+  `sm.id.item`, `sm.id.shop` and `sm.id.trainer`. Changes to stock items and shops stay in Lua.
 
 ## Changing a stock item
 

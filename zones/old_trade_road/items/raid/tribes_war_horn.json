@@ -1,0 +1,13 @@
+{
+  "id": "tribes_war_horn",
+  "notes": "In the warchief's chest. USE HORN once a day: everyone hears what they hear when a raid begins (raid/spoils.lua). Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "tribes' war-horn",
+  "desc": [
+    "A horn as long as your arm, off something you wouldn't want to meet, bound with",
+    "copper wire. It's the kind that is heard a very long way off, by people who will",
+    "come to their own conclusions."
+  ],
+  "weight": 20,
+  "cost": 0
+}

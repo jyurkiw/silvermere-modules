@@ -1,0 +1,19 @@
+{
+  "id": "prize_thunderhead_corselet",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the stormmetal corselet (the storm giant commander): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1835,
+  "name": "thunderhead corselet",
+  "desc": [
+    "Great plates of a blue-black metal, cut down from something",
+    "a good deal larger. They mutter against each other when you",
+    "move. The hair on your arms stands up."
+  ],
+  "cost": 2200,
+  "currency": "Platinum",
+  "limit": 0,
+  "ac": 365,
+  "dr": 152,
+  "abilities": [
+    { "name": "ResistLightning", "value": 26 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "shaman_poison_bolt",
+  "notes": "Both war-shamans' (shaman_fights.lua). Whoever it hits gets bolt_venom too.",
+  "like": 1,
+  "name": "poison bolt",
+  "short": "wpbl",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 10,
+  "maxval": 16,
+  "element": "poison",
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

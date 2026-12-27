@@ -6,15 +6,13 @@
 --   * the skeletal horse's kick: one in 4 stuns for a round
 --
 -- Each is a spell an attack carries as its hit spell, which the engine tries on every hit that does damage.
--- This file decides which of them take, and ends them on time.
+-- This file decides which of them take, and ends them on time. The spells are in spells/farm/: their durations
+-- only have to outlast the rounds here.
 --
 -- Returns the spells' numbers: BLIND, PLAGUE, STUN.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
--- like elemental chaos (stock 30), which magic resistance doesn't stop: the blow has already hit
-local UNRESISTED = 30
-
 local M = {}
 
 M.BLIND_PCT, M.BLIND_MIN, M.BLIND_MAX = 5, 3, 5
@@ -23,39 +21,8 @@ M.PLAGUE_MIN, M.PLAGUE_MAX = 30, 45
 M.PLAGUE_EVERY = 3                      -- rounds from one bout of it to the next
 M.STUN_PCT = 25
 
--- The server counts a spell down every 3 seconds, and a combat round is 5: so long that it can't end one
--- before this file does.
-local function lasting(rounds) return rounds * 2 + 4 end
-
-sm.define.message { id = 'affliction_quiet', texts = { '', '', '' } }
-
--- `lines` are what the player is told as it starts and as it ends
-local function define(id, name, short, element, rounds, lines, abilities)
-    if lines then
-        sm.define.message { id = id .. '_lines', texts = { lines[2], '', lines[1] } }
-        abilities[#abilities + 1] = { name = 'DescMsg', value = sm.id.message(id .. '_lines') }
-    end
-    sm.define.spell {
-        id = id, like = UNRESISTED, name = name, short = short,
-        magic = 'Mon-0', element = element, msgnum = sm.id.message('affliction_quiet'),
-        duration = lasting(rounds), minval = 0, maxval = 0, mana = 0, abilities = abilities,
-    }
-    return sm.id.spell(id)
-end
-
--- as the stock blinding spells: they can't see, and fight the worse for it
-M.BLIND = define('pecked_eyes', 'pecked eyes', 'peck', 'normal', M.BLIND_MAX,
-    { 'Beaks and claws rake your eyes. You can\'t see!', 'You blink the blood away. You can see again.' },
-    { { name = 'BlindUser', value = 1 }, { name = 'Defence', value = -5 }, { name = 'AvBless', value = -8 } })
-
-M.PLAGUE = define('rat_plague', 'rat plague', 'rplg', 'poison', M.PLAGUE_ROUNDS, nil,
-    { { name = 'Poison', value = 0 } })
-
-sm.define.message { id = 'horse_kick_reel', texts = {
-    'Your head is still ringing from the kick!', '%s reels from the kick!', '' } }
-M.STUN = define('horse_kick', 'horse kick', 'hkck', 'normal', 1,
-    { 'The kick knocks the wind out of you!', 'You get your breath back.' },
-    { { name = 'Confusion', value = 100 }, { name = 'ConfuseMsg', value = sm.id.message('horse_kick_reel') } })
+M.BLIND, M.PLAGUE = sm.id.spell('pecked_eyes'), sm.id.spell('rat_plague')
+M.STUN = sm.id.spell('horse_kick')
 
 -- [spell] = { pct, rounds(), start(p) or nil, round(p, state) or nil }
 local KINDS = {

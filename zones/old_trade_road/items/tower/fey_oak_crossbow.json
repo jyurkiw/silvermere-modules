@@ -1,0 +1,22 @@
+{
+  "id": "fey_oak_crossbow",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 623,
+  "name": "fey-oak crossbow",
+  "desc": [
+    "The wood is pale, and warm to the touch. It has a few",
+    "green buds on it, which nobody has had the heart to trim."
+  ],
+  "cost": 1200,
+  "currency": "Gold",
+  "mindmg": 7,
+  "maxdmg": 23,
+  "speed": 1700,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "Quality", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Dodge", "value": 7 }
+  ]
+}

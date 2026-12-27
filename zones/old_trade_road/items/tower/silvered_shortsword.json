@@ -1,0 +1,22 @@
+{
+  "id": "silvered_shortsword",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon. The tag gives it 2 more damage to the undead (fourways/weapons.lua).",
+  "like": 67,
+  "name": "silvered shortsword",
+  "desc": [
+    "A short, broad blade for close quarters.",
+    "A thread of bright silver has been run into it,",
+    "and somebody keeps it polished."
+  ],
+  "cost": 350,
+  "currency": "Gold",
+  "mindmg": 2,
+  "maxdmg": 10,
+  "speed": 1000,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "Quality", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ],
+  "tags": ["silvered"]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "prize_claret_doublet",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the scarlet doublet (Ozrinom the Vampire Lord): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1458,
+  "name": "claret doublet",
+  "desc": [
+    "A gentleman's doublet the colour of good wine, and a great",
+    "deal heavier than it looks. It is made of links, each one",
+    "no bigger than a grain of sand. It fits. It would fit",
+    "anybody."
+  ],
+  "cost": 2400,
+  "currency": "Platinum",
+  "limit": 0,
+  "ac": 275,
+  "dr": 42,
+  "abilities": [
+    { "name": "AlterHp", "value": 90 },
+    { "name": "ManaRate", "value": 17 },
+    { "name": "Damage", "value": 2 }
+  ]
+}

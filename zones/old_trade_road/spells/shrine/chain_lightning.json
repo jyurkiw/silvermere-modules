@@ -1,0 +1,22 @@
+{
+  "id": "chain_lightning",
+  "notes": "The orc war-shaman's. The leaps are war_shaman_fight.lua's, whose MIN and MAX are these minval and maxval: change both (a test compares them). DamageNoArmour, so magic resistance doesn't change it.",
+  "like": 30,
+  "name": "chain lightning",
+  "short": "wchn",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 8,
+  "maxval": 14,
+  "element": "lightning",
+  "texts": {
+    "cast": {
+      "you": "",
+      "target": "%s slams his club on the altar, and %s tears through you for %d damage!",
+      "room": "%s slams his club on the altar, and %s tears through %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

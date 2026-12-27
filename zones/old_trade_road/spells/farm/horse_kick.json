@@ -1,0 +1,25 @@
+{
+  "id": "horse_kick",
+  "notes": "The skeletal horse's kick. farm/afflictions.lua decides which take and ends it after a round: the duration is only longer than that.",
+  "like": 30,
+  "name": "horse kick",
+  "short": "hkck",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 6,
+  "minval": 0,
+  "maxval": 0,
+  "element": "normal",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "The kick knocks the wind out of you!",
+    "ends": "You get your breath back."
+  },
+  "abilities": [
+    { "name": "Confusion", "value": 100 },
+    {
+      "name": "ConfuseMsg",
+      "value": { "lua": "farm.reel", "notes": "The message a stunned player and the room read." }
+    }
+  ]
+}

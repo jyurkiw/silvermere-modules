@@ -1,0 +1,27 @@
+{
+  "id": "fourways_smithy",
+  "notes": "The city's own prices, where the post's other shops ask more. Weapons are stocked as any shop's are. Armour is made a piece at a time: a shelf starts empty, holds one, and every four hours has one chance in ten of getting it.",
+  "like": 6,
+  "name": "Fourways Smithy",
+  "items": [
+    { "item": 68, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 67, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 633, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 514, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 64, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 65, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 78, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 71, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 87, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 91, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 14, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 24, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 18, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 27, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 19, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 28, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 37, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 44, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 },
+    { "item": 51, "stock": 1, "restock": 240, "by": 1, "chance": 10, "start": 0 }
+  ]
+}

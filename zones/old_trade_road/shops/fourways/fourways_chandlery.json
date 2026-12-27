@@ -1,0 +1,13 @@
+{
+  "id": "fourways_chandlery",
+  "notes": "Like a stock shop that adds 200% to a price: twice what Silvermere's add, on account of the siege.",
+  "like": 69,
+  "name": "The Chandlery",
+  "items": [
+    { "item": 191, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 30, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 33, "stock": 10, "restock": 180, "by": 2, "chance": 50 }
+  ]
+}

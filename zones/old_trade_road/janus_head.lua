@@ -12,17 +12,6 @@ local quests = sm.require('packs.quest_tracker.tracker').for_pack('old_trade_roa
 
 local M = {}
 
--- his head: Captain Janus pays for it (janus_head.lua)
-sm.define.item {
-    id = 'war_shaman_head', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'head of the orc war-shaman',
-    desc = {
-        'The heavy grey head of an orc, its cheeks cut with ritual scars and its tusks',
-        'capped in copper. The braids still give off a faint smell of storms.',
-    },
-    weight = 75, cost = 0,
-}
-
 M.KEY = 'shamhead'
 M.HEAD = sm.id.item('war_shaman_head')
 M.FIRST = { exp = 5000, gold = 250 }

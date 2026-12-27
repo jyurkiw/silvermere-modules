@@ -1,0 +1,23 @@
+{
+  "id": "prize_headsmans_axe",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the mithril executioner's axe (the Bloody Executioner): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1484,
+  "name": "headsman's axe",
+  "desc": [
+    "A huge axe with one straight edge, and no point on it",
+    "anywhere, because it was never meant for a fight. Rows of",
+    "small, neat notches run down the haft on both sides."
+  ],
+  "cost": 1500,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 17,
+  "maxdmg": 68,
+  "speed": 4050,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 8 },
+    { "name": "AutoUse", "value": 22 },
+    { "name": "HitMagical", "value": 1 }
+  ]
+}

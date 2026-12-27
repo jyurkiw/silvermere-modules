@@ -1,0 +1,22 @@
+{
+  "id": "glowing_longsword",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 64,
+  "name": "glowing longsword",
+  "desc": [
+    "A slender sword, three feet of good steel.",
+    "Small runes have been cut into it. They give off a",
+    "soft, steady light."
+  ],
+  "cost": 400,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 15,
+  "speed": 1350,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "Quality", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ]
+}

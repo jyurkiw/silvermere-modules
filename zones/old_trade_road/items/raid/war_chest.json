@@ -1,0 +1,13 @@
+{
+  "id": "war_chest",
+  "notes": "The warchief leaves it (raid/spoils.lua). USE CHEST opens it. Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "iron-bound war chest",
+  "desc": [
+    "An iron-bound war chest with a rearing black horse burned into the lid. It has",
+    "been carried a long way by people who didn't look after it. The lock gave up",
+    "some time ago, and it would open if you were to USE it."
+  ],
+  "weight": 200,
+  "cost": 0
+}

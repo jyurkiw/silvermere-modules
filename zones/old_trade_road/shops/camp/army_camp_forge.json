@@ -1,0 +1,20 @@
+{
+  "id": "army_camp_forge",
+  "notes": "The army's smith (design/army_camp.md, section 4). Like the city's armour shop. When the camp is short she sells nothing, and the last three only when it has plenty: FINEST in army_services.lua.",
+  "like": 6,
+  "name": "Army Smithy",
+  "items": [
+    { "item": 14, "stock": 10, "restock": 180, "by": 1, "chance": 35 },
+    { "item": 24, "stock": 10, "restock": 180, "by": 1, "chance": 35 },
+    { "item": 15, "stock": 10, "restock": 180, "by": 1, "chance": 35 },
+    { "item": 25, "stock": 10, "restock": 180, "by": 1, "chance": 35 },
+    { "item": 37, "stock": 3, "restock": 240, "by": 1, "chance": 10 },
+    { "item": 44, "stock": 3, "restock": 240, "by": 1, "chance": 10 },
+    { "item": 51, "stock": 3, "restock": 240, "by": 1, "chance": 10 },
+    { "item": 18, "stock": 3, "restock": 240, "by": 1, "chance": 10 },
+    { "item": 27, "stock": 3, "restock": 240, "by": 1, "chance": 10 },
+    { "item": 19, "stock": 1, "restock": 720, "by": 1, "chance": 20 },
+    { "item": 28, "stock": 1, "restock": 720, "by": 1, "chance": 20 },
+    { "item": 846, "stock": 1, "restock": 720, "by": 1, "chance": 20 }
+  ]
+}

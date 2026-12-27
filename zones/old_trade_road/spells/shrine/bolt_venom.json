@@ -1,0 +1,17 @@
+{
+  "id": "bolt_venom",
+  "notes": "What the war-shamans' poison bolt leaves: shaman_fights.lua does the damage and ends it after 5 rounds. The duration is only so that a server that forgets the fight leaves nothing behind for long.",
+  "like": 30,
+  "name": "bolt venom",
+  "short": "wbvn",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 12,
+  "minval": 0,
+  "maxval": 0,
+  "element": "poison",
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

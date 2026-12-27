@@ -1,0 +1,18 @@
+{
+  "id": "drake_scale_leggings",
+  "notes": "Plain scale's step at level 20 (design/trade_town.md, \"What it sells\"). Its armour type, and what it takes from stealth and dodging, are plain scale's own.",
+  "like": 25,
+  "name": "drake-scale leggings",
+  "desc": [
+    "Leather leggings shingled with small drake scales. They",
+    "click a little when you walk."
+  ],
+  "weight": 220,
+  "cost": 640,
+  "currency": "Gold",
+  "ac": 82,
+  "dr": 11,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

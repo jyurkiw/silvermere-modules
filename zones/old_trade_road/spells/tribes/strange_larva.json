@@ -1,0 +1,17 @@
+{
+  "id": "strange_larva",
+  "notes": "The orc priest's spit. larva.lua does the damage and ends it after 12 rounds, a minute: the duration is only longer than that. Any cure poison ends it.",
+  "like": 30,
+  "name": "strange larva",
+  "short": "larv",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 28,
+  "minval": 0,
+  "maxval": 0,
+  "element": "poison",
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

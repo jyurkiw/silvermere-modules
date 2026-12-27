@@ -1,0 +1,20 @@
+{
+  "id": "fine_quarterstaff",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 100,
+  "name": "fine quarterstaff",
+  "desc": [
+    "Six feet of seasoned wood, bound about the middle.",
+    "It has been made with more care than most, and it sits",
+    "well in the hand."
+  ],
+  "cost": 250,
+  "currency": "Gold",
+  "mindmg": 2,
+  "maxdmg": 13,
+  "speed": 1200,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 1 }
+  ]
+}

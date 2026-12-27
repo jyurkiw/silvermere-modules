@@ -44,17 +44,6 @@ end
 -- room numbers on the road's map, by the names the pack's files give them
 local function room(name) return sm.id.room(name, M.MAP) end
 
-sm.define.item {
-    id = 'black_horse_emblem', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'black horse emblem',
-    desc = {
-        'A rough disc of beaten iron, the size of a palm, with a rearing black horse',
-        'daubed across its face in pitch. A leather thong runs through a hole punched',
-        'near its rim. The orc tribes wear them as a badge.',
-    },
-    weight = 1, cost = 0,
-}
-
 quests.define {
     key = M.KEY,
     name = "Captain Janus's black horse emblems",

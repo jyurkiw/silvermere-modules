@@ -1,0 +1,30 @@
+{
+  "id": "prize_cinderblade",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the hellblade (Devil Fiend Malivek), on the stock longsword: its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 64,
+  "name": "cinderblade",
+  "desc": [
+    "The edge of this sword glows like the last coal in a grate,",
+    "and brightens when you breathe on it. It has burned through",
+    "four scabbards. The merchant has kept a list."
+  ],
+  "weight": 125,
+  "cost": 1700,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 16,
+  "maxdmg": 37,
+  "speed": 2250,
+  "accuracy": 0,
+  "strreq": 90,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "AutoUse", "value": 22 },
+    { "name": "OneTimeCast", "value": 408 },
+    { "name": "Critical", "value": 4 },
+    { "name": "Evil", "value": 250 },
+    { "name": "HealRate", "value": -25 },
+    { "name": "BackstabAv" },
+    { "name": "MinLevel", "value": 50 }
+  ]
+}

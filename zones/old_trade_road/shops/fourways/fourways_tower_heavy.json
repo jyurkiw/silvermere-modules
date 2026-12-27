@@ -1,0 +1,26 @@
+{
+  "id": "fourways_tower_heavy",
+  "notes": "Aldous Pell's tower (design/trade_town.md, \"What it sells\"). Like one of the Blue Tower's shops: it adds 275% to a price.",
+  "like": 167,
+  "name": "Pell's Heavy Arms",
+  "items": [
+    { "item": 295, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_broadsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_battle_axe", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_battle_axe", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_battle_axe", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 864, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_mace", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_mace", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 178, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_warhammer", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_warhammer", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 116, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 863, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_greatsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_greatsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_quarterstaff", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_quarterstaff", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_quarterstaff", "stock": 5, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

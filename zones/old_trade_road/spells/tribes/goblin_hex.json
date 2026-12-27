@@ -1,0 +1,21 @@
+{
+  "id": "goblin_hex",
+  "notes": "The goblin shaman's. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "hex",
+  "short": "ghex",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 4,
+  "maxval": 14,
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s spits a %s at you for %d damage!",
+      "room": "%s spits a %s at %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

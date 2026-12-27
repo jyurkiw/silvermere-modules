@@ -1,0 +1,25 @@
+{
+  "id": "prize_wyrmtooth_blade",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the dragonfang ninjato (the Shadow Master): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1495,
+  "name": "wyrmtooth blade",
+  "desc": [
+    "A short, slightly curved blade cut from one long tooth. The",
+    "grain runs through it in four colours. The root was left on",
+    "for a hilt, and somebody has bound it in black cord."
+  ],
+  "cost": 1400,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 11,
+  "maxdmg": 32,
+  "speed": 2050,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "AutoUse", "value": 22 },
+    { "name": "BackstabAv", "value": 12 },
+    { "name": "BackstabMax", "value": 21 },
+    { "name": "Critical", "value": 4 }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "silvered_sabre",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon. The tag gives it 2 more damage to the undead (fourways/weapons.lua).",
+  "like": 514,
+  "name": "silvered sabre",
+  "desc": [
+    "A curved blade with a very keen edge.",
+    "A thread of bright silver has been run into it,",
+    "and somebody keeps it polished."
+  ],
+  "cost": 350,
+  "currency": "Gold",
+  "mindmg": 3,
+  "maxdmg": 15,
+  "speed": 1485,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "Quality", "value": 2 },
+    { "name": "MinLevel", "value": 10 }
+  ],
+  "tags": ["silvered"]
+}

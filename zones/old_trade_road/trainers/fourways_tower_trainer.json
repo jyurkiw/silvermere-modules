@@ -1,0 +1,8 @@
+{
+  "id": "fourways_tower_trainer",
+  "notes": "Any class, at the top of the tower (design/trade_town.md, section 3).",
+  "name": "Aldous Pell's Study",
+  "minlevel": 15,
+  "maxlevel": 30,
+  "markup": 5000
+}

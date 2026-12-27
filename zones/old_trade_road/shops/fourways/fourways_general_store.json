@@ -1,0 +1,12 @@
+{
+  "id": "fourways_general_store",
+  "notes": "Like a stock shop that adds 200% to a price: twice what Silvermere's add, on account of the siege.",
+  "like": 69,
+  "name": "Fourways General Store",
+  "items": [
+    { "item": 282, "stock": 20, "restock": 180, "by": 4, "chance": 50 },
+    { "item": 283, "stock": 20, "restock": 180, "by": 4, "chance": 50 },
+    { "item": 570, "stock": 20, "restock": 180, "by": 4, "chance": 50 },
+    { "item": 175, "stock": 20, "restock": 180, "by": 4, "chance": 50 }
+  ]
+}

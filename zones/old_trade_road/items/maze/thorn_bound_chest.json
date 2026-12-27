@@ -1,0 +1,11 @@
+{
+  "id": "thorn_bound_chest",
+  "notes": "In the heart of the corn maze (maze/heart.lua). Like the alder chest of the bandit keep's treasure room: opened, it gives what that one gives.",
+  "like": 974,
+  "name": "thorn-bound chest",
+  "desc": [
+    "A farmhouse blanket chest, bound shut with dried thorn stems as thick as a",
+    "thumb. The goblins have scratched teeth all along the lid. It is nearly too",
+    "heavy to move, and something rattles about in it."
+  ]
+}

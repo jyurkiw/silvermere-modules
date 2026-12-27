@@ -1,0 +1,23 @@
+{
+  "id": "silvery_rapier",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 633,
+  "name": "silvery rapier",
+  "desc": [
+    "A long, thin blade, made for the thrust.",
+    "The whole of it shines like a new coin. It is lighter",
+    "than it has any right to be."
+  ],
+  "cost": 600,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 16,
+  "speed": 1300,
+  "accuracy": 5,
+  "abilities": [
+    { "name": "Quality", "value": 3 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 12 },
+    { "name": "BackstabAv", "value": -5 }
+  ]
+}

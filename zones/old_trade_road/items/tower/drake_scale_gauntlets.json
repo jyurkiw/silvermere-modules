@@ -1,0 +1,18 @@
+{
+  "id": "drake_scale_gauntlets",
+  "notes": "Plain scale's step at level 20 (design/trade_town.md, \"What it sells\"). Its armour type, and what it takes from stealth and dodging, are plain scale's own.",
+  "like": 43,
+  "name": "drake-scale gauntlets",
+  "desc": [
+    "Gloves backed with the smallest scales of a drake. The",
+    "palms are bare leather, for the grip."
+  ],
+  "weight": 220,
+  "cost": 320,
+  "currency": "Gold",
+  "ac": 68,
+  "dr": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

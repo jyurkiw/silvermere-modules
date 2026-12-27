@@ -1,0 +1,14 @@
+{
+  "id": "fourways_tannery",
+  "notes": "Like a stock shop that adds 200% to a price: twice what Silvermere's add, on account of the siege.",
+  "like": 69,
+  "name": "The Tannery",
+  "items": [
+    { "item": 12, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 23, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 281, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 40, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 41, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 49, "stock": 5, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

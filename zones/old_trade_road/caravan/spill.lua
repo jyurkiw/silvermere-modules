@@ -27,15 +27,6 @@ M.GEAR_PCT = 25
 M.EVIL = 10
 M.LEAST_GOLD, M.MOST_GOLD = 20, 60
 
-sm.define.item {
-    id = 'merchants_purse', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'merchant\'s purse',
-    desc = {
-        'A fat leather purse with a gilded wheel stamped on it, tied shut with three',
-        'different knots. It clinks. You could USE it, if the knots don\'t trouble you.',
-    },
-    weight = 20, cost = 0,
-}
 M.PURSE = sm.id.item('merchants_purse')
 
 -- What a wagon had on board that may be spilled, as a list of item numbers, asked as it dies. shop.lua puts one here that

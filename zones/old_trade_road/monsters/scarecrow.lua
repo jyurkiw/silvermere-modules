@@ -4,20 +4,11 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
-local CROWS = sm.id.monster('murder_of_crows')
+local CROWS = sm.require('packs.old_trade_road.monsters.maze_goblins').CROWS
 
 -- As the stock half-orc sentry shouts for an orc warrior (spell 593): one round in 10 (its JSON file's
--- `spells`) the scarecrow calls the crows down on whoever it's fighting, however full the room is, but not while a murder
--- of them is there.
-sm.define.message { id = 'call_crows_lines', texts = {
-    '', 'The %s throws up its arms, and the sky answers!', 'The %s throws up its arms, and the sky answers!',
-} }
-sm.define.spell {
-    id = 'call_crows', like = 30, name = 'call crows', short = 'crow',
-    magic = 'Mon-0', element = 'normal', msgnum = sm.id.message('call_crows_lines'),
-    minval = 0, maxval = 0, mana = 0,
-    abilities = { { name = 'Summon', value = CROWS }, { name = 'NonMagical', value = 0 } },
-}
+-- `spells`) the scarecrow calls the crows down on whoever it's fighting (spells/maze/call_crows.json), however full
+-- the room is, but not while a murder of them is there.
 local CALL = sm.id.spell('call_crows')
 sm.on('monster_cast', function(m, _, spell)
     if spell ~= CALL then return end

@@ -1,0 +1,15 @@
+{
+  "id": "pond_lightning_bolt",
+  "notes": "The goblin bog warlock's: a lot of damage for somebody of level 8. Most of the time it fizzles (farm/toad_rider.lua).",
+  "like": 30,
+  "name": "lightning bolt",
+  "short": "plbt",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 25,
+  "maxval": 45,
+  "element": "lightning",
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

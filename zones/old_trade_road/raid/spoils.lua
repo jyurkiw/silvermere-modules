@@ -15,36 +15,6 @@ local M = {}
 M.BANNER_EXP = 50000
 local DAY = 24 * 60 * 60
 
-sm.define.item {
-    id = 'war_chest', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'iron-bound war chest',
-    desc = {
-        'An iron-bound war chest with a rearing black horse burned into the lid. It has',
-        'been carried a long way by people who didn\'t look after it. The lock gave up',
-        'some time ago, and it would open if you were to USE it.',
-    },
-    weight = 200, cost = 0,
-}
-sm.define.item {
-    id = 'black_horse_banner', like = 486,
-    name = 'black horse banner',
-    desc = {
-        'A war banner of heavy red cloth, stiff with smoke. The black horse on it is',
-        'rearing, and somebody took great care over the eyes. An officer of the royal',
-        'army would give a good deal to see it in a corner.',
-    },
-    weight = 30, cost = 0,
-}
-sm.define.item {
-    id = 'tribes_war_horn', like = 486,
-    name = 'tribes\' war-horn',
-    desc = {
-        'A horn as long as your arm, off something you wouldn\'t want to meet, bound with',
-        'copper wire. It\'s the kind that is heard a very long way off, by people who will',
-        'come to their own conclusions.',
-    },
-    weight = 20, cost = 0,
-}
 M.CHEST, M.BANNER, M.HORN = sm.id.item('war_chest'), sm.id.item('black_horse_banner'), sm.id.item('tribes_war_horn')
 
 -- ---------------------------------------------------------------- the chest
