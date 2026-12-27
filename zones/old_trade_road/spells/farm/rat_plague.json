@@ -1,0 +1,17 @@
+{
+  "id": "rat_plague",
+  "notes": "The rats' bites. farm/afflictions.lua decides which take, does the damage and ends it after 30 rounds: the duration is only longer than that. Any cure poison ends it.",
+  "like": 30,
+  "name": "rat plague",
+  "short": "rplg",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 64,
+  "minval": 0,
+  "maxval": 0,
+  "element": "poison",
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

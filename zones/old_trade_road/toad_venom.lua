@@ -1,6 +1,6 @@
 -- Toad venom (design/ruined_farmstead.md, "The toad venom"): the poison a giant poison toad's
 -- bite carries. A Monster school spell (Mon-0), so no player can learn or cast it, given to the
--- bite as its hit spell; the engine tries it on every bite that does damage, and this file
+-- bite as its hit spell (spells/road/toad_venom.json); the engine tries it on every bite that does damage, and this file
 -- decides the rest:
 --
 --   * the chance: a `monster_cast` hook lets 10% of bites through and cancels the rest
@@ -23,19 +23,10 @@ M.BITE_PCT = 10
 M.TWO_PCT = 25
 -- the chance a round of shaking it off, in tenths of a percent
 M.SHAKE_PERMILLE = 75
--- how long it lasts, in combat rounds
+-- how long it lasts, in combat rounds: less than the spell's own duration, which only has to outlast it
 M.ROUNDS = 6
 
--- like magic missile (stock 1): a spell at one target. The Poison ability at strength 0 marks
--- the player poisoned without the stock poison level (which hits every 30 seconds): the
--- damage is this file's. So is its end: the server counts a spell down every 3 seconds, and a round is 5, so
--- it's given longer than its rounds.
-sm.define.spell {
-    id = 'toad_venom', like = 1, name = 'toad venom', short = 'tvnm',
-    magic = 'Mon-0', element = 'poison',
-    duration = M.ROUNDS * 2 + 4, minval = 0, maxval = 0, mana = 0,
-    abilities = { { name = 'Poison', value = 0 } },
-}
+M.VENOM = sm.id.spell('toad_venom')
 
 -- a bite: only BITE_PCT in 100 poison; a cancelled one says nothing
 sm.on('monster_cast', function(m, p, spell, c)
@@ -78,7 +69,5 @@ sm.on('round_tick', function()
     end
     left = still
 end)
-
-M.VENOM = sm.id.spell('toad_venom')
 
 return M

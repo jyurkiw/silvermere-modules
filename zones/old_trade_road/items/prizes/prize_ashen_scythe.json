@@ -1,0 +1,29 @@
+{
+  "id": "prize_ashen_scythe",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the nightblack scythe (the death minion), on the stock rusty scythe: its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1440,
+  "name": "ashen scythe",
+  "desc": [
+    "It has been through a fire, haft and all, and it came out",
+    "grey. The blade leaves a smear of ash on whatever touches",
+    "it. Your hand aches a little where it holds the thing, and",
+    "aches rather more when you let go."
+  ],
+  "weight": 300,
+  "cost": 2000,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 18,
+  "maxdmg": 76,
+  "speed": 3750,
+  "accuracy": 0,
+  "strreq": 100,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "AutoUse", "value": 90 },
+    { "name": "OneTimeCast", "value": 985 },
+    { "name": "Evil", "value": 200 },
+    { "name": "HealRate", "value": -100 },
+    { "name": "MinLevel", "value": 60 }
+  ]
+}

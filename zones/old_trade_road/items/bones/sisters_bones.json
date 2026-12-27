@@ -1,0 +1,9 @@
+{
+  "id": "sisters_bones",
+  "notes": "For the ghostly girl's quests (farm/girl.lua).",
+  "like": 486,
+  "name": "sister's bones",
+  "desc": ["Very small, and very clean."],
+  "weight": 10,
+  "cost": 0
+}

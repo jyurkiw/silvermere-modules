@@ -1,0 +1,20 @@
+{
+  "id": "etched_battle_axe",
+  "notes": "One of the six the monstrous cane toad has swallowed (farm/etched_weapons.lua, farm/toad_rider.lua): the plain weapon made better.",
+  "like": 71,
+  "name": "fine etched battle axe",
+  "desc": [
+    "A double-bladed axe for one strong hand. Both its blades are",
+    "covered in fine, curling lines, as if by acid, that shine a",
+    "faint green in the dark."
+  ],
+  "cost": 300,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 17,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 1 },
+    { "name": "BackstabAv", "value": -20 }
+  ]
+}

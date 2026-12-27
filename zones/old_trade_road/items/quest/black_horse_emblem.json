@@ -1,0 +1,13 @@
+{
+  "id": "black_horse_emblem",
+  "notes": "The orc tribes' badge. Captain Janus pays for each, and janus_emblems.lua says who drops one. Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "black horse emblem",
+  "desc": [
+    "A rough disc of beaten iron, the size of a palm, with a rearing black horse",
+    "daubed across its face in pitch. A leather thong runs through a hole punched",
+    "near its rim. The orc tribes wear them as a badge."
+  ],
+  "weight": 1,
+  "cost": 0
+}

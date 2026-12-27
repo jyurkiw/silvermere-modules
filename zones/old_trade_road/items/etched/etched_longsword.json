@@ -1,0 +1,20 @@
+{
+  "id": "etched_longsword",
+  "notes": "One of the six the monstrous cane toad has swallowed (farm/etched_weapons.lua, farm/toad_rider.lua): the plain weapon made better.",
+  "like": 64,
+  "name": "fine etched longsword",
+  "desc": [
+    "A slender longsword of high steel. Something has eaten at the",
+    "blade and left it covered in fine, curling lines that shine",
+    "a faint green in the dark."
+  ],
+  "cost": 300,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 14,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 1 },
+    { "name": "BackstabAv", "value": -10 }
+  ]
+}

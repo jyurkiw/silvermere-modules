@@ -1,0 +1,28 @@
+{
+  "id": "fourways_tower_light",
+  "notes": "Aldous Pell's tower (design/trade_town.md, \"What it sells\"). Like one of the Blue Tower's shops: it adds 275% to a price.",
+  "like": 167,
+  "name": "Pell's Light Blades",
+  "items": [
+    { "item": "fine_rapier", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_rapier", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_rapier", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvery_rapier", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_sabre", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_sabre", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_sabre", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvery_sabre", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_longsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_longsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_longsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvery_longsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_shortsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_shortsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_shortsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvery_shortsword", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fine_dagger", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvered_dagger", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_dagger", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "silvery_dagger", "stock": 5, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

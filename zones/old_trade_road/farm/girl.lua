@@ -47,16 +47,10 @@ end
 
 -- ---------------------------------------------------------------- the bones
 
+-- one for each step, in items/bones/
 M.BONES = {}
-for i, b in ipairs({
-    { 'mothers_bones', 'mother\'s bones', 'Wrapped in an apron. There\'s flour in the pocket still.' },
-    { 'brothers_bones', 'brother\'s bones', 'Wrapped in half a blanket, with a candle stub.' },
-    { 'fathers_bones', 'father\'s bones', 'There isn\'t a whole one among them. They fill one boot.' },
-    { 'sisters_bones', 'sister\'s bones', 'Very small, and very clean.' },
-    { 'girls_bones', 'girl\'s bones', 'Wrapped in a nightgown. They hardly weigh a thing.' },
-}) do
-    M.BONES[i] = sm.id.item(b[1])
-    sm.define.item { id = b[1], like = 486, name = b[2], desc = { b[3] }, weight = 10, cost = 0 }
+for i, whose in ipairs({ 'mothers', 'brothers', 'fathers', 'sisters', 'girls' }) do
+    M.BONES[i] = sm.id.item(whose .. '_bones')
 end
 
 local function count(p, item)

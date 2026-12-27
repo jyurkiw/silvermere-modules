@@ -6,28 +6,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
-local weapons = sm.require('packs.old_trade_road.fourways.weapons')
-local armour = sm.require('packs.old_trade_road.fourways.armour')
 
--- one of the Blue Tower's shops, which these are made like: it adds 275% to a price
-local BLUE_TOWER = 167
-
-local function shop(id, name, ...)
-    local items = {}
-    for _, list in ipairs{ ... } do
-        for _, n in ipairs(list) do
-            items[#items + 1] = { item = n, stock = 5, restock = 180, by = 1, chance = 50 }
-        end
-    end
-    sm.define.shop{ id = id, name = name, like = BLUE_TOWER, items = items }
-    return sm.id.shop(id)
-end
-
-local LIGHT = shop('fourways_tower_light', 'Pell\'s Light Blades', weapons.LIGHT)
-local HEAVY = shop('fourways_tower_heavy', 'Pell\'s Heavy Arms', weapons.HEAVY)
-local BOWS = shop('fourways_tower_bows', 'Pell\'s Bows and Armour', weapons.BOWS, armour)
-local TRAINER = sm.define.trainer{ id = 'fourways_tower_trainer', name = 'Aldous Pell\'s Study',
-    minlevel = 15, maxlevel = 30, markup = 5000 }
+-- what each floor sells, in shops/fourways/, and who may train at the top, in trainers/
+local LIGHT, HEAVY = sm.id.shop('fourways_tower_light'), sm.id.shop('fourways_tower_heavy')
+local BOWS = sm.id.shop('fourways_tower_bows')
+local TRAINER = sm.id.trainer('fourways_tower_trainer')
 
 local M = {}
 

@@ -1,0 +1,9 @@
+{
+  "id": "mothers_bones",
+  "notes": "For the ghostly girl's quests (farm/girl.lua).",
+  "like": 486,
+  "name": "mother's bones",
+  "desc": ["Wrapped in an apron. There's flour in the pocket still."],
+  "weight": 10,
+  "cost": 0
+}

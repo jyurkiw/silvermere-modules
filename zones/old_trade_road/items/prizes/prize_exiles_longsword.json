@@ -1,0 +1,30 @@
+{
+  "id": "prize_exiles_longsword",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the Sword of Ozrinom (Ozrinom the Vampire Lord), on the stock longsword: its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 64,
+  "name": "exile's longsword",
+  "desc": [
+    "A plain, beautiful longsword. There was a coat of arms on",
+    "the pommel, and somebody has filed it off and then gone on",
+    "filing. It is warm, as if it had just been put down, and it",
+    "makes you feel cold."
+  ],
+  "weight": 90,
+  "cost": 1800,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 37,
+  "speed": 2050,
+  "accuracy": 8,
+  "strreq": 95,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "AutoUse", "value": 90 },
+    { "name": "OneTimeCast", "value": 894 },
+    { "name": "Evil", "value": 210 },
+    { "name": "HealRate", "value": -200 },
+    { "name": "BackstabAv" },
+    { "name": "MinLevel", "value": 60 }
+  ]
+}

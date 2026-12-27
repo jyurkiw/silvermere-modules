@@ -1,0 +1,21 @@
+{
+  "id": "lightning_charge",
+  "notes": "Shows who the chain lightning is on. Dodge at 0 does nothing: the game keeps no spell on without an ability. war_shaman_fight.lua ends it.",
+  "like": 30,
+  "name": "lightning charge",
+  "short": "wchg",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 12,
+  "minval": 0,
+  "maxval": 0,
+  "element": "lightning",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "Lightning crackles over your skin, looking for a way out!",
+    "ends": "Your skin stops crackling."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

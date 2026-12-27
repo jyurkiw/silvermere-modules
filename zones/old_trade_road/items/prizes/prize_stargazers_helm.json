@@ -1,0 +1,20 @@
+{
+  "id": "prize_stargazers_helm",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the star helm (the Dreadlord of Blood): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1526,
+  "name": "stargazer's helm",
+  "desc": [
+    "A closed helm of pale steel. A sheet of it covers the whole",
+    "face, without a slit or a hole. From the inside you can see",
+    "perfectly well, and it is always a clear night."
+  ],
+  "cost": 1200,
+  "currency": "Platinum",
+  "limit": 0,
+  "ac": 113,
+  "dr": 46,
+  "abilities": [
+    { "name": "Perception", "value": 17 },
+    { "name": "Damage" }
+  ]
+}

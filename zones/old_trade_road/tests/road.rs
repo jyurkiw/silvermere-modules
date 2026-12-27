@@ -22,7 +22,7 @@ use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
 use silvermere_types::enums::{Alignment, ExitType, MessageLevel, MonsterType, RoomType, ShopType};
-use silvermere_types::ids::{ClassNo, ItemNo, MonsterNo, RoomId, RoomKey, ShopNo};
+use silvermere_types::ids::{ClassNo, ItemNo, MonsterNo, RoomId, RoomKey, ShopNo, SpellNo};
 use silvermere_types::records::{Exit, Shop, ShopSlot};
 
 pub const PACK: &str = include_str!("../pack.toml");
@@ -741,13 +741,69 @@ pub fn named(name: &str) -> RoomKey {
     RoomKey::new(18, n as u32)
 }
 
-/// A monster's number by its id in the pack: `goblin_hexer`.
-pub fn kind(id: &str) -> MonsterNo {
+/// A record's number by its kind and its id in the pack.
+fn number(kind: &str, id: &str) -> i32 {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let ids: Table = sm.get("id").unwrap();
-    let monster: Function = ids.get("monster").unwrap();
-    let n: i32 = monster.call(format!("old_trade_road:{id}")).unwrap();
-    MonsterNo(n)
+    let of: Function = ids.get(kind).unwrap();
+    of.call(format!("old_trade_road:{id}")).unwrap()
+}
+
+/// A monster's number by its id in the pack: `goblin_hexer`.
+pub fn kind(id: &str) -> MonsterNo {
+    MonsterNo(number("monster", id))
+}
+
+/// What one of the pack's files returns.
+fn script(file: &str) -> Table {
+    let sm: Table = lua::host().unwrap().global("sm").unwrap();
+    let require: Function = sm.get("require").unwrap();
+    require
+        .call(format!("packs.old_trade_road.{file}"))
+        .unwrap()
+}
+
+/// A few numbers of the JSON records are in the scripts as well, because a script can't read them there.
+#[test]
+fn the_scripts_and_the_json_agree() {
+    let w = world();
+    let spell = |id: &str| &w.spells[&SpellNo(number("spell", id) as i16)];
+    let get = |t: &Table, name: &str| -> i64 { t.get(name).unwrap() };
+
+    // the chain lightning's first strike, and its leaps
+    let fight = script("war_shaman_fight");
+    let chain = spell("chain_lightning");
+    assert_eq!(i64::from(chain.minval), get(&fight, "MIN"));
+    assert_eq!(i64::from(chain.maxval), get(&fight, "MAX"));
+
+    // The server counts a spell down every 3 seconds, and a round is 5. One it ended first would be cut short
+    let (venom, larva) = (script("toad_venom"), script("larva"));
+    let farm = script("farm.afflictions");
+    let shamans = script("shaman_fights");
+    for (id, rounds) in [
+        ("toad_venom", get(&venom, "ROUNDS")),
+        ("strange_larva", get(&larva, "ROUNDS")),
+        ("pecked_eyes", get(&farm, "BLIND_MAX")),
+        ("rat_plague", get(&farm, "PLAGUE_ROUNDS")),
+        ("horse_kick", 1),
+        ("bolt_venom", get(&shamans, "VENOM_ROUNDS")),
+    ] {
+        let lasts = i64::from(spell(id).duration) * 3;
+        assert!(lasts > rounds * 5, "{id}: {lasts} seconds");
+    }
+
+    // what the army's shops keep back, or never do, is on their shelves
+    let army = script("army_services");
+    for (shop, list) in [("army_camp_store", "PLAIN"), ("army_camp_forge", "FINEST")] {
+        let sold = &w.shops[&ShopNo(number("shop", shop))];
+        for item in army.get::<Vec<i32>>(list).unwrap() {
+            assert!(
+                sold.stock.iter().any(|s| s.item.0 == item),
+                "{shop}: {item}"
+            );
+        }
+    }
+    lua::stop();
 }
 
 #[test]

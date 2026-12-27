@@ -16,47 +16,18 @@ local M = {}
 
 M.SHORT, M.PLENTY = 1, 4   -- supplies at this or below, and at this or above
 
--- the city's own shops, which these are made like: how each deals and what it adds to a price
-local GENERAL_STORE, TEMPLE, ARMOUR_SHOP = 3, 4, 6
-
--- Shelves of { item = n, stock, restock, by, chance }: at most `stock`, and every `restock` minutes `chance` percent
--- for `by` more. The items are the game's own, by number.
-local function shelves(numbers, how)
-    local out = {}
-    for i, n in ipairs(numbers) do
-        out[i] = { item = n, stock = how.stock, restock = how.restock, by = how.by, chance = how.chance }
-    end
-    return out
-end
-
-M.PLAIN = { 175, 176, 282, 283 }              -- torch, lantern, iron ration, waterskin
-M.GOODS = { 191, 570, 68, 64, 71, 87, 85, 100 }  -- rope and grapple, crowbar, dagger, longsword, battle axe, mace,
-                                              -- long-spear, quarterstaff
-M.ARMOUR = { 14, 24, 15, 25 }                 -- chainmail and scalemail, tunics and leggings
-M.PLATE = { 37, 44, 51, 18, 27 }              -- visored greathelm, plate gauntlets and boots; light plate, both halves
-M.FINEST = { 19, 28, 846 }                    -- full plate, both halves; a fine chainmail hauberk
-
-local function shop(id, name, like, ...)
-    local items = {}
-    for _, list in ipairs{ ... } do table.move(list, 1, #list, #items + 1, items) end
-    sm.define.shop{ id = id, name = name, like = like, items = items }
-    return sm.id.shop(id)
-end
-
-M.STORE = shop('army_camp_store', 'Army Quartermaster', GENERAL_STORE,
-    shelves(M.PLAIN, { stock = 60, restock = 120, by = 10 }), shelves(M.GOODS, { stock = 10, restock = 120, by = 2 }))
-M.SMITHY = shop('army_camp_forge', 'Army Smithy', ARMOUR_SHOP,
-    shelves(M.ARMOUR, { stock = 10, restock = 180, by = 1, chance = 35 }),
-    shelves(M.PLATE, { stock = 3, restock = 240, by = 1, chance = 10 }),
-    shelves(M.FINEST, { stock = 1, restock = 720, by = 1, chance = 20 }))
-M.INFIRMARY = shop('army_camp_surgery', 'Army Infirmary', TEMPLE)
-
--- Every class, from 12 to 20, for what the game's own trainer of those levels asks. Level 11 is each class's own
--- to earn.
-M.YARD = sm.define.trainer{ id = 'army_camp_yard', name = 'Army Training Yard',
-    minlevel = 12, maxlevel = 20, markup = 2500 }
+-- what they sell is in shops/camp/, and who may train in trainers/army_camp_yard.json
+M.STORE = sm.id.shop('army_camp_store')
+M.SMITHY = sm.id.shop('army_camp_forge')
+M.INFIRMARY = sm.id.shop('army_camp_surgery')
+M.YARD = sm.id.trainer('army_camp_yard')
 
 -- ---------------------------------------------------------------- what's kept back
+
+-- what the quartermaster always sells: torch, lantern, iron ration, waterskin
+M.PLAIN = { 175, 176, 282, 283 }
+-- what the smith sells only with plenty: full plate, both halves; a fine chainmail hauberk
+M.FINEST = { 19, 28, 846 }
 
 local plain, finest = {}, {}
 for _, n in ipairs(M.PLAIN) do plain[n] = true end

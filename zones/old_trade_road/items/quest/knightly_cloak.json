@@ -1,0 +1,11 @@
+{
+  "id": "knightly_cloak",
+  "notes": "The captain gives it at the knighting (forde_quest.lua). Bulls go for whoever wears it, until Old Forde swaps it for the plain greatcloak it is like (knightly_cloak.lua).",
+  "like": 56,
+  "name": "knightly cloak",
+  "desc": [
+    "A heavy greatcloak of good wool, dyed a deep red from hood to hem. The",
+    "king's emblem is sealed on the collar, for a knight of the realm."
+  ],
+  "cost": 0
+}

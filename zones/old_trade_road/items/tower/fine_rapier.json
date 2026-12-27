@@ -1,0 +1,20 @@
+{
+  "id": "fine_rapier",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 633,
+  "name": "fine rapier",
+  "desc": [
+    "A long, thin blade, made for the thrust.",
+    "It has been made with more care than most, and it sits",
+    "well in the hand."
+  ],
+  "cost": 250,
+  "currency": "Gold",
+  "mindmg": 3,
+  "maxdmg": 13,
+  "speed": 1350,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 2 }
+  ]
+}

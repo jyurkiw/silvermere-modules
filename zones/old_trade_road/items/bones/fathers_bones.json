@@ -1,0 +1,9 @@
+{
+  "id": "fathers_bones",
+  "notes": "For the ghostly girl's quests (farm/girl.lua).",
+  "like": 486,
+  "name": "father's bones",
+  "desc": ["There isn't a whole one among them. They fill one boot."],
+  "weight": 10,
+  "cost": 0
+}

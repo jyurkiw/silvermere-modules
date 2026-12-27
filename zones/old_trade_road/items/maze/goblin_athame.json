@@ -1,0 +1,11 @@
+{
+  "id": "goblin_athame",
+  "notes": "Stuck in the Bull of the corn maze. Like a stock iron key, for one use: it opens the heart's door and is gone (maze/heart.lua).",
+  "like": 338,
+  "name": "goblin athame",
+  "desc": [
+    "A long, narrow knife with a hilt of plaited corn silk and a blade of black",
+    "glass. It is still warm from the bull, and it tugs in your hand like a dowsing",
+    "rod, always toward the same part of the field."
+  ]
+}

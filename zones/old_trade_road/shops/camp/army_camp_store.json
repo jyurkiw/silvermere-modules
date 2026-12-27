@@ -1,0 +1,20 @@
+{
+  "id": "army_camp_store",
+  "notes": "The quartermaster's (design/army_camp.md, section 4). Like the city's general store. When the camp is short he keeps back all but food and light: PLAIN in army_services.lua.",
+  "like": 3,
+  "name": "Army Quartermaster",
+  "items": [
+    { "item": 175, "stock": 60, "restock": 120, "by": 10 },
+    { "item": 176, "stock": 60, "restock": 120, "by": 10 },
+    { "item": 282, "stock": 60, "restock": 120, "by": 10 },
+    { "item": 283, "stock": 60, "restock": 120, "by": 10 },
+    { "item": 191, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 570, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 68, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 64, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 71, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 87, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 85, "stock": 10, "restock": 120, "by": 2 },
+    { "item": 100, "stock": 10, "restock": 120, "by": 2 }
+  ]
+}

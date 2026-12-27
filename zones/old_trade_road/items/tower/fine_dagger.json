@@ -1,0 +1,20 @@
+{
+  "id": "fine_dagger",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 68,
+  "name": "fine dagger",
+  "desc": [
+    "A small, sharp knife that is easy to hide.",
+    "It has been made with more care than most, and it sits",
+    "well in the hand."
+  ],
+  "cost": 250,
+  "currency": "Gold",
+  "mindmg": 1,
+  "maxdmg": 6,
+  "speed": 900,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 1 }
+  ]
+}

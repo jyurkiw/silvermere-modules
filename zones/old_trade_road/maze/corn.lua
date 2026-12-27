@@ -22,26 +22,6 @@ M.FRESH = 10 * 60           -- seconds until he can't make a track out any more
 
 local MAP = maze.MAP
 
-sm.define.item {
-  id = 'defiled_corn', like = 486,  -- a plain thing to carry, as a hide is
-  name = 'defiled corn',
-  desc = {
-    'A stalk of corn as long as you are, black to the tip and soft as fruit. It drips.',
-    'Whatever comes out of it doesn\'t soak into the ground.',
-  },
-  weight = 10, cost = 0,
-}
-
-sm.define.item {
-  id = 'rusty_sickle', like = 74,
-  name = 'rusty sickle',
-  desc = {
-    'A small sickle, more rust than iron. Somebody had started to put an edge back on',
-    'it, and got as far as the middle.',
-  },
-  cost = 0,
-}
-
 function M.carries(p)
   for _, n in ipairs(p:carries()) do
     if n == M.CORN then return true end

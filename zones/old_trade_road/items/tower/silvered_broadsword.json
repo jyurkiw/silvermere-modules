@@ -1,0 +1,22 @@
+{
+  "id": "silvered_broadsword",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon. The tag gives it 2 more damage to the undead (fourways/weapons.lua).",
+  "like": 65,
+  "name": "silvered broadsword",
+  "desc": [
+    "A heavy, double-edged sword.",
+    "A thread of bright silver has been run into it,",
+    "and somebody keeps it polished."
+  ],
+  "cost": 350,
+  "currency": "Gold",
+  "mindmg": 3,
+  "maxdmg": 14,
+  "speed": 1500,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "Quality", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ],
+  "tags": ["silvered"]
+}

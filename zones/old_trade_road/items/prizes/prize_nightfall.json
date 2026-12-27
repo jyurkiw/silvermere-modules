@@ -1,0 +1,25 @@
+{
+  "id": "prize_nightfall",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After Dusk (the Darken Beast Lord): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 685,
+  "name": "Nightfall",
+  "desc": [
+    "A long spear with a head of dark glass. The air round it is",
+    "a little dimmer than it should be, like the last of an",
+    "evening, and there is one very small star in the blade. It",
+    "moves when you do."
+  ],
+  "cost": 2500,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 26,
+  "maxdmg": 70,
+  "speed": 3550,
+  "accuracy": 13,
+  "ac": 17,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "UserLight", "value": -25 },
+    { "name": "AutoUse", "value": 90 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "prize_ravensilk_robes",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the black dragon robes (the Shadow Master): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1676,
+  "name": "ravensilk robes",
+  "desc": [
+    "Black silk robes, with a sheen of blue and green in the",
+    "folds. They make no noise at all, even when you shake them.",
+    "A single feather is stitched inside the collar."
+  ],
+  "cost": 1000,
+  "currency": "Platinum",
+  "limit": 0,
+  "ac": 140,
+  "abilities": [
+    { "name": "Dodge", "value": 13 },
+    { "name": "Stealth", "value": 13 },
+    { "name": "BackstabMin", "value": 21 },
+    { "name": "Damage", "value": 1 }
+  ]
+}

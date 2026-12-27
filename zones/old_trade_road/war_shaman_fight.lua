@@ -30,45 +30,11 @@ M.BODYGUARD = sm.id.monster('orc_bodyguard')
 
 -- the rounds a chain lasts: the cast and 4 leaps
 M.ROUNDS = 5
--- the lightning: stock frost jet's damage before its caster's level counts
+-- the lightning: stock frost jet's damage before its caster's level counts. The first strike is the spell's own
+-- (spells/shrine/chain_lightning.json), with the same numbers: change both
 M.MIN, M.MAX = 8, 14
 -- what each leap adds to the most it can do
 M.GROWS = 2
-
--- The stock spell the ones here are made like: elemental chaos, a damage spell at one target with no
--- magic resistance roll.
-local UNRESISTED = 30
-
-sm.define.message { id = 'chain_lightning_cast', texts = {
-    '',
-    '%s slams his club on the altar, and %s tears through you for %d damage!',
-    '%s slams his club on the altar, and %s tears through %s for %s damage!',
-} }
-sm.define.spell {
-    id = 'chain_lightning', like = UNRESISTED, name = 'chain lightning', short = 'wchn',
-    magic = 'Mon-0', element = 'lightning', msgnum = sm.id.message('chain_lightning_cast'),
-    minval = M.MIN, maxval = M.MAX, mana = 0,
-    -- plain damage, as a leap's is: elemental chaos's own kind (DamageArmour) is changed by
-    -- the target's magic resistance
-    abilities = { { name = 'DamageNoArmour', value = 0 } },
-}
-
--- The charge is the usual do-nothing effect, with its lines: as it ends, nothing, and as it
--- starts.
-sm.define.message { id = 'lightning_quiet', texts = { '', '', '' } }
-sm.define.message { id = 'lightning_charge_lines', texts = {
-    'Your skin stops crackling.', '',
-    'Lightning crackles over your skin, looking for a way out!',
-} }
-sm.define.spell {
-    id = 'lightning_charge', like = UNRESISTED, name = 'lightning charge', short = 'wchg',
-    magic = 'Mon-0', element = 'lightning', msgnum = sm.id.message('lightning_quiet'),
-    duration = shamans.FAILSAFE, minval = 0, maxval = 0, mana = 0,
-    abilities = {
-        { name = 'Dodge', value = 0 },
-        { name = 'DescMsg', value = sm.id.message('lightning_charge_lines') },
-    },
-}
 
 M.CHAIN = sm.id.spell('chain_lightning')
 M.CHARGE = sm.id.spell('lightning_charge')

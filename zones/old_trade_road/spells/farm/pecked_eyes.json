@@ -1,0 +1,23 @@
+{
+  "id": "pecked_eyes",
+  "notes": "The ravens' and the crows' beaks, as the stock blinding spells. farm/afflictions.lua decides which hits take and ends it after 3 to 5 rounds: the duration is only longer than that.",
+  "like": 30,
+  "name": "pecked eyes",
+  "short": "peck",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 14,
+  "minval": 0,
+  "maxval": 0,
+  "element": "normal",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "Beaks and claws rake your eyes. You can't see!",
+    "ends": "You blink the blood away. You can see again."
+  },
+  "abilities": [
+    { "name": "BlindUser", "value": 1 },
+    { "name": "Defence", "value": -5 },
+    { "name": "AvBless", "value": -8 }
+  ]
+}

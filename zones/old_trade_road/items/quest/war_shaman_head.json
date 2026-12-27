@@ -1,0 +1,12 @@
+{
+  "id": "war_shaman_head",
+  "notes": "Captain Janus pays for it (janus_head.lua). Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "head of the orc war-shaman",
+  "desc": [
+    "The heavy grey head of an orc, its cheeks cut with ritual scars and its tusks",
+    "capped in copper. The braids still give off a faint smell of storms."
+  ],
+  "weight": 75,
+  "cost": 0
+}

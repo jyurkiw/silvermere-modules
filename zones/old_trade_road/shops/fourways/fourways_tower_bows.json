@@ -1,0 +1,19 @@
+{
+  "id": "fourways_tower_bows",
+  "notes": "Aldous Pell's tower (design/trade_town.md, \"What it sells\"). Like one of the Blue Tower's shops: it adds 275% to a price.",
+  "like": 167,
+  "name": "Pell's Bows and Armour",
+  "items": [
+    { "item": "glowing_shortbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fey_oak_shortbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_longbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fey_oak_longbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_crossbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fey_oak_crossbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "glowing_heavy_crossbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "fey_oak_heavy_crossbow", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "drake_scale_tunic", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "drake_scale_leggings", "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "drake_scale_gauntlets", "stock": 5, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

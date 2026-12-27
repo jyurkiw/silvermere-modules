@@ -48,6 +48,10 @@ goblin_hexer for a caster, giant_poison_toad for a hit spell, royal_army_enginee
 
 ## Magic
 
+- **As JSON:** a spell may be `spells/<folder>/<id>.json`, with its lines in `texts`
+  (`zones/old_trade_road/spells/`). The hooks that go with it stay in Lua. An ability's value that is a
+  record's number (`Summon`) is `{ "lua": "<file>.<NAME>" }`, but for `Guarded` and `LinkSpell`, which
+  take an id.
 - **A spells list:** `spells = { { spell = n, pct = p, level = l } }`, up to 5, chances adding
   to at most 100. One roll after each combat round it fought a player. A spell at one player
   is cast at level 0 (the spell's own minimum to maximum); `level` counts only for spells on

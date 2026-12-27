@@ -1,0 +1,9 @@
+{
+  "id": "brothers_bones",
+  "notes": "For the ghostly girl's quests (farm/girl.lua).",
+  "like": 486,
+  "name": "brother's bones",
+  "desc": ["Wrapped in half a blanket, with a candle stub."],
+  "weight": 10,
+  "cost": 0
+}

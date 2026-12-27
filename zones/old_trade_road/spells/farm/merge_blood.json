@@ -1,0 +1,29 @@
+{
+  "id": "merge_blood",
+  "notes": "An animated blood casts it on itself as it dies: a Summon there passes over whatever limits the room has. The target is the copied spell's, the raptor's own summoning. farm/bloods.lua decides when it works.",
+  "like": 198,
+  "name": "merge blood",
+  "short": "mblo",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 0,
+  "minval": 0,
+  "maxval": 0,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "",
+      "target": "The %s runs together with all the others, and rises!",
+      "room": "The %s runs together with all the others, and rises!"
+    }
+  },
+  "abilities": [
+    {
+      "name": "Summon",
+      "value": {
+        "lua": "monsters.animated_bloods.GREATER",
+        "notes": "The monster's number: greater_animated_blood."
+      }
+    }
+  ]
+}

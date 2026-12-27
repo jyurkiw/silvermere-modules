@@ -1,0 +1,13 @@
+{
+  "id": "request_for_aid",
+  "notes": "The letter the runner carries in a raid, and drops when he's killed (raid/message.lua). Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "request for aid",
+  "desc": [
+    "A folded letter under the seal of Silvermere, addressed to the captain of the",
+    "royal army's camp. The seal is cracked, and through the gap you can read the",
+    "last line: \"Send everyone.\""
+  ],
+  "weight": 1,
+  "cost": 0
+}

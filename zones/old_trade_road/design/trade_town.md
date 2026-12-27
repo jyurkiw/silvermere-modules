@@ -153,6 +153,15 @@ The Blue Tower already has the glowing broadsword, the fine silvery broadsword a
 | **Greatsword** | | S | N | N | |
 | **Quarterstaff** 2-12 | | N | N | N | |
 
+**How a grade's numbers are made,** for a new weapon beside these. Each is a JSON file in `items/tower/`, and starts from the plain weapon's
+damage, speed and backstab:
+
+- **Damage,** least and most: fine and silvered add 0 and 1. Glowing adds 1 and 2 to the small ones (shortsword, dagger), 1 and 4 to the
+  battle axe and the greatsword, and 1 and 3 to the rest. Silvery adds 2 and 3 to the small ones and 2 and 4 to the rest.
+- **Speed:** the plain weapon's; silvery is 50 less. **Backstab:** silvery is 5 better.
+- **Quality,** the ability: 1 more than the plain weapon's for fine and silvered, 2 more for glowing and silvery.
+- **A bow's** aim is the plain bow's, with 3 for glowing and 5 for fey-oak. Fey-oak's speed is 100 less, and its dodge 7: a stock bow's 5, and 2.
+
 The plain rapier and saber are the ones only Rhudaur's Exotic Weapons Shop sells today. The game spells it *sabre*, and I'd keep that.
 
 **Silver** is 2 more damage a blow to anything the game counts as undead, before its armour takes its share.

@@ -1,0 +1,12 @@
+{
+  "id": "merchants_purse",
+  "notes": "A caravan's merchant leaves it. USE PURSE has 20 to 60 gold in it (caravan/spill.lua). Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "merchant's purse",
+  "desc": [
+    "A fat leather purse with a gilded wheel stamped on it, tied shut with three",
+    "different knots. It clinks. You could USE it, if the knots don't trouble you."
+  ],
+  "weight": 20,
+  "cost": 0
+}

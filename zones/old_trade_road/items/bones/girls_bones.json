@@ -1,0 +1,9 @@
+{
+  "id": "girls_bones",
+  "notes": "For the ghostly girl's quests (farm/girl.lua).",
+  "like": 486,
+  "name": "girl's bones",
+  "desc": ["Wrapped in a nightgown. They hardly weigh a thing."],
+  "weight": 10,
+  "cost": 0
+}

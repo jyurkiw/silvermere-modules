@@ -1,0 +1,16 @@
+{
+  "id": "toad_venom",
+  "notes": "A giant poison toad's bite. toad_venom.lua decides which bites take, does the damage and ends it after 6 rounds: the duration is only longer than that, as the server counts it down every 3 seconds. Poison at 0 marks the player poisoned without the stock poison, so any cure poison ends it and those immune never get it.",
+  "like": 1,
+  "name": "toad venom",
+  "short": "tvnm",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 16,
+  "minval": 0,
+  "maxval": 0,
+  "element": "poison",
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

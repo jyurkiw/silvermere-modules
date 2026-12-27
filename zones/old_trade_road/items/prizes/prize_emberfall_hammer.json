@@ -1,0 +1,23 @@
+{
+  "id": "prize_emberfall_hammer",
+  "notes": "A caravan's prize (design/trade_town.md, section 5; caravan/prizes.lua). After the brimstone hammer (the Dreadlord of Blood): its numbers a few points lower, and no curse. The cost is the merchant's price.",
+  "like": 1455,
+  "name": "emberfall hammer",
+  "desc": [
+    "A lump of black rock on an iron handle. It smells of struck",
+    "matches. Sparks fall off it when it is swung, and they go",
+    "on falling for a while after it has stopped."
+  ],
+  "cost": 1500,
+  "currency": "Platinum",
+  "limit": 0,
+  "mindmg": 12,
+  "maxdmg": 40,
+  "speed": 2550,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Magical", "value": 4 },
+    { "name": "Quality", "value": 3 },
+    { "name": "AutoUse", "value": 22 }
+  ]
+}

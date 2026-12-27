@@ -31,26 +31,6 @@ M.MAP = sm.id.map('old_trade_road')
 M.EMBLEM = sm.id.item('bloodied_horse_emblem')
 M.CLOAK = sm.id.item('knightly_cloak')
 
-sm.define.item {
-    id = 'bloodied_horse_emblem', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'bloodied horse emblem',
-    desc = {
-        'A disc of beaten iron with a rearing black horse daubed on it in pitch.',
-        'Blood has dried over half of it, and the thong that held it is snapped.',
-    },
-    weight = 1, cost = 0,
-}
-
-sm.define.item {
-    id = 'knightly_cloak', like = M.GREATCLOAK,
-    name = 'knightly cloak',
-    desc = {
-        'A heavy greatcloak of good wool, dyed a deep red from hood to hem. The',
-        'king\'s emblem is sealed on the collar, for a knight of the realm.',
-    },
-    cost = 0,
-}
-
 quests.define {
     key = M.KEY,
     name = 'Word from the bridge',

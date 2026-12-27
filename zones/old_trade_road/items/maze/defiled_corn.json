@@ -1,0 +1,12 @@
+{
+  "id": "defiled_corn",
+  "notes": "HARVEST CORN with a sickle gives it (maze/corn.lua), and the ghostly girl wants six. Like a hide (486): a plain thing to carry.",
+  "like": 486,
+  "name": "defiled corn",
+  "desc": [
+    "A stalk of corn as long as you are, black to the tip and soft as fruit. It drips.",
+    "Whatever comes out of it doesn't soak into the ground."
+  ],
+  "weight": 10,
+  "cost": 0
+}

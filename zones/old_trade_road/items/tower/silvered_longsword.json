@@ -1,0 +1,22 @@
+{
+  "id": "silvered_longsword",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon. The tag gives it 2 more damage to the undead (fourways/weapons.lua).",
+  "like": 64,
+  "name": "silvered longsword",
+  "desc": [
+    "A slender sword, three feet of good steel.",
+    "A thread of bright silver has been run into it,",
+    "and somebody keeps it polished."
+  ],
+  "cost": 350,
+  "currency": "Gold",
+  "mindmg": 3,
+  "maxdmg": 13,
+  "speed": 1350,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "Quality", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ],
+  "tags": ["silvered"]
+}

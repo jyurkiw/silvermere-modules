@@ -1,0 +1,18 @@
+{
+  "id": "glowing_heavy_crossbow",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 624,
+  "name": "glowing heavy crossbow",
+  "desc": ["Small runes have been cut along the stock. They give off", "a soft, steady light."],
+  "cost": 400,
+  "currency": "Gold",
+  "mindmg": 8,
+  "maxdmg": 26,
+  "speed": 2025,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Quality", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ]
+}

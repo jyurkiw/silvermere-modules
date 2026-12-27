@@ -1,0 +1,22 @@
+{
+  "id": "silvered_warhammer",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon. The tag gives it 2 more damage to the undead (fourways/weapons.lua).",
+  "like": 91,
+  "name": "silvered warhammer",
+  "desc": [
+    "A flat hammer head, backed by a blunt spike.",
+    "A thread of bright silver has been run into it,",
+    "and somebody keeps it polished."
+  ],
+  "cost": 350,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 15,
+  "speed": 1625,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "Quality", "value": 1 },
+    { "name": "MinLevel", "value": 10 }
+  ],
+  "tags": ["silvered"]
+}

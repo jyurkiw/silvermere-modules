@@ -122,8 +122,9 @@ blood in time 99% of the time.
 | `ruined_farmstead.lua` | the farmhouse and the path |
 | `farm/barn.lua` | the barn, its stalls and the loft |
 | `farm/pond.lua` | the track and the pond |
-| `farm/afflictions.lua` | blinding, the rat plague and the stun |
+| `farm/afflictions.lua`, `farm/reel.lua` | blinding, the rat plague and the stun: which hits take, and when they end |
 | `farm/bloods.lua` | the merging, and the greater blood's six rounds |
 | `farm/toad_rider.lua` | the warlock's fight and what the toad does with him |
-| `farm/etched_weapons.lua` | the six weapons |
-| `monsters/` | `animated_bloods`, `murder_of_ravens`, `murder_of_crows`, `plague_of_rats`, `skeletal_horse`, `pond_warlock` |
+| `items/etched/`, `farm/etched_weapons.lua` | the six weapons, and the list of them |
+| `monsters/farm/`, `spells/farm/` | the monsters and what they cast, a JSON file each |
+| `monsters/animated_bloods.lua`, `monsters/pond_warlock.lua` | their numbers, for the scripts |

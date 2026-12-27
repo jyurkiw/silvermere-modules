@@ -1,0 +1,20 @@
+{
+  "id": "etched_handaxe",
+  "notes": "One of the six the monstrous cane toad has swallowed (farm/etched_weapons.lua, farm/toad_rider.lua): the plain weapon made better.",
+  "like": 75,
+  "name": "fine etched handaxe",
+  "desc": [
+    "A light, quick axe with a new edge on an old blade. The steel",
+    "is covered in fine, curling lines that shine a faint green",
+    "in the dark."
+  ],
+  "cost": 300,
+  "currency": "Gold",
+  "mindmg": 2,
+  "maxdmg": 12,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 1 },
+    { "name": "BackstabAv", "value": -5 }
+  ]
+}

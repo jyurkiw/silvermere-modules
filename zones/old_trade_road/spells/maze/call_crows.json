@@ -1,0 +1,29 @@
+{
+  "id": "call_crows",
+  "notes": "The scarecrow's, as the stock half-orc sentry shouts for an orc warrior (spell 593). monsters/scarecrow.lua keeps it to one murder of crows at a time.",
+  "like": 30,
+  "name": "call crows",
+  "short": "crow",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 0,
+  "maxval": 0,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "",
+      "target": "The %s throws up its arms, and the sky answers!",
+      "room": "The %s throws up its arms, and the sky answers!"
+    }
+  },
+  "abilities": [
+    {
+      "name": "Summon",
+      "value": {
+        "lua": "monsters.maze_goblins.CROWS",
+        "notes": "The monster's number: murder_of_crows."
+      }
+    },
+    { "name": "NonMagical" }
+  ]
+}

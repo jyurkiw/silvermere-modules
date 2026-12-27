@@ -1,0 +1,18 @@
+{
+  "id": "drake_scale_tunic",
+  "notes": "Plain scale's step at level 20 (design/trade_town.md, \"What it sells\"). Its armour type, and what it takes from stealth and dodging, are plain scale's own.",
+  "like": 15,
+  "name": "drake-scale tunic",
+  "desc": [
+    "A coat of overlapping green-brown scales, each the size",
+    "of a child's palm, sewn to soft leather."
+  ],
+  "weight": 700,
+  "cost": 2000,
+  "currency": "Gold",
+  "ac": 225,
+  "dr": 68,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

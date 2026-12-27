@@ -1,0 +1,20 @@
+{
+  "id": "fine_battle_axe",
+  "notes": "How a grade's numbers are made is in design/trade_town.md, \"What it sells\". Its class limits, strength and weight come with the plain weapon.",
+  "like": 71,
+  "name": "fine battle axe",
+  "desc": [
+    "A double-bladed axe, swung in one hand.",
+    "It has been made with more care than most, and it sits",
+    "well in the hand."
+  ],
+  "cost": 250,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 16,
+  "speed": 1725,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "Quality", "value": 1 }
+  ]
+}

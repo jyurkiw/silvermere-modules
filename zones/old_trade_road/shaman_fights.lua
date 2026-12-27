@@ -27,33 +27,10 @@ local M = {}
 M.MAP = sm.id.map('old_trade_road')
 -- the rounds between casts
 M.WAIT = 5
--- the poison bolt's hit, then its poison: so much a round, for so many rounds
-M.BOLT_MIN, M.BOLT_MAX = 10, 16
+-- the poison the bolt leaves: so much a round, for so many rounds
 M.VENOM_DAMAGE, M.VENOM_ROUNDS = 3, 5
 
--- The stock spells the ones here are made like. Elemental chaos (30) is a damage spell at one
--- target with no magic resistance roll; magic missile (1) is one with it.
-local UNRESISTED, RESISTED = 30, 1
-
--- Longer than an effect lasts, so a server that forgets the fight leaves nothing behind for long;
--- the scripts end them on time.
-M.FAILSAFE = 12
-
-sm.define.spell {
-    id = 'shaman_poison_bolt', like = RESISTED, name = 'poison bolt', short = 'wpbl',
-    magic = 'Mon-0', element = 'poison',
-    minval = M.BOLT_MIN, maxval = M.BOLT_MAX, mana = 0,
-    abilities = { { name = 'DamageNoArmour', value = 0 } },
-}
--- as the toad venom (toad_venom.lua): poison that cure poison ends and a kang never takes
-sm.define.message { id = 'bolt_quiet', texts = { '', '', '' } }
-sm.define.spell {
-    id = 'bolt_venom', like = UNRESISTED, name = 'bolt venom', short = 'wbvn',
-    magic = 'Mon-0', element = 'poison', msgnum = sm.id.message('bolt_quiet'),
-    duration = M.FAILSAFE, minval = 0, maxval = 0, mana = 0,
-    abilities = { { name = 'Poison', value = 0 } },
-}
-
+-- the bolt and its poison, in spells/shrine/
 M.BOLT = sm.id.spell('shaman_poison_bolt')
 M.VENOM = sm.id.spell('bolt_venom')
 -- when the venom is cast, for `casts` below

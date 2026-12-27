@@ -1,0 +1,15 @@
+{
+  "id": "warlock_lightning_bolt",
+  "notes": "The goblin warlock's: the mage's stock lightning bolt at about level 10. A monster casts at level 0, which would make the stock one much weaker, so the damage is in it. Magic resistance changes it, as it does the stock one.",
+  "like": 1,
+  "name": "lightning bolt",
+  "short": "wlbt",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 16,
+  "maxval": 32,
+  "element": "lightning",
+  "abilities": [
+    { "name": "DamageArmour" }
+  ]
+}

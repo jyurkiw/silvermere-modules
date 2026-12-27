@@ -43,16 +43,6 @@ M.SHERIFF = monsters.build_monster {
     death = 'Sheriff Lionheart goes down on one knee, and then on both, and is still.',
 }
 
-sm.define.item {
-    id = 'request_for_aid', like = 486,  -- a plain thing to carry, as a hide is
-    name = 'request for aid',
-    desc = {
-        'A folded letter under the seal of Silvermere, addressed to the captain of the',
-        'royal army\'s camp. The seal is cracked, and through the gap you can read the',
-        'last line: "Send everyone."',
-    },
-    weight = 1, cost = 0,
-}
 M.REQUEST = sm.id.item('request_for_aid')
 
 return M
