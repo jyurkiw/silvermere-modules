@@ -74,4 +74,4 @@ It's a joke reward. Nothing a player reads beforehand says why.
 - A second cloak afterwards still draws the bulls and starts nothing.
 
 The greeting line: a script can't add to the game's own answer, so for those on the quest a
-GREET and ASK command says the greeting again (`forde_greeting.lua`) with the question after it.
+GREET and ASK command says the greeting again (a copy of the one in `old_forde.json`) with the question after it.
