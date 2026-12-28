@@ -25,9 +25,9 @@ fights are balanced on a simulation, described in section 11. Both, with what th
 
 ## 2. Before it was built
 
-`ruined_farmstead.lua` builds the maze as an open 20 by 20 grid, every room joined to all its
+The maze was an open 20 by 20 grid, every room joined to all its
 neighbours, with the bull in a lair at 10,10 on a 2-minute wait. The room names
-(`olgam_cornfield_maze_x_y`) and the way in, cell 0,0, stay. The joins, the lair and the wait go.
+(`olgam_cornfield_maze_x_y`) and the way in, cell 0,0, stayed. The joins, the lair and the wait went.
 
 ## 3. The shape
 

@@ -1,4 +1,4 @@
-//! The ruined farmstead (old_trade_road/ruined_farmstead.lua): the lane from the road's fork,
+//! The ruined farmstead (areas/farm_lane.json, farmhouse.json and farm_path.json): the lane from the road's fork,
 //! the farmhouse, the path behind it, the bulls' pasture and the corn maze. The barn, the pond and what
 //! lives on the farm are farm.rs.
 

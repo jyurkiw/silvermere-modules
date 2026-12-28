@@ -1,4 +1,4 @@
-//! The Old Trade Road (old_trade_road/old_trade_road.lua): room 1/47 becomes the Western
+//! The Old Trade Road (areas/road.json): room 1/47 becomes the Western
 //! Gate with an exit west, and the road starts on a map of its own.
 //!
 //! The world is the combat fixture with room 1/47 and its three stock neighbours as blank
@@ -17,7 +17,7 @@ use silvermere_engine::movement::move_user::{move_user, set_user_location};
 use silvermere_engine::pack_store::PackStores;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SessionId, World};
-use silvermere_script::content::Kind as Record;
+use silvermere_script::content::{File as Area, Kind as Record};
 use silvermere_script::mlua::{Function, Table};
 use silvermere_script::{IdLock, Kind};
 use silvermere_testkit::fixtures::base::enter;
@@ -143,7 +143,22 @@ pub fn world() -> World {
 /// The world as a server start makes it: with the pack's own tables as an earlier run left
 /// them (`World::pack_stores`), or empty.
 pub fn world_after(earlier: Option<&PackStores>) -> World {
-    world_with(earlier, IdLock::default())
+    world_with(earlier, IdLock::parse(&numbered()).unwrap())
+}
+
+/// An `ids.lock` with the road's rooms, as every server that has the pack has them: its first room is number 1,
+/// its second number 2.
+fn numbered() -> String {
+    let text = include_str!("../areas/road.json");
+    let Ok(Area::Area(road)) = Area::read(Record::Area, text) else {
+        panic!("areas/road.json is an area");
+    };
+    let made = road.rooms.iter().filter(|r| r.stock.is_none());
+    let mut lock = String::from("map old_trade_road:old_trade_road = 18\n");
+    for (i, r) in made.enumerate() {
+        lock += &format!("room old_trade_road:{} = 18/{}\n", r.id, i + 1);
+    }
+    lock
 }
 
 /// The same with the numbers an `ids.lock` has already given out.
@@ -453,12 +468,6 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     let monster: Function = id.get("monster").unwrap();
     let own: i64 = monster.call("old_trade_road:goblin_tribesman").unwrap();
     assert_eq!(i64::from(goblin.number.0), own);
-    // old_trade_road.lua requires the file too: it still runs once (a second definition
-    // would stop the load with "defined twice"), and the road keeps the goblin's number
-    let require: Function = sm.get("require").unwrap();
-    let road: Table = require.call("packs.old_trade_road.old_trade_road").unwrap();
-    let kept: i64 = road.get("GOBLIN_TRIBESMAN").unwrap();
-    assert_eq!(kept, own, "the road file keeps the goblin's number");
     assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
     lua::stop();
 }

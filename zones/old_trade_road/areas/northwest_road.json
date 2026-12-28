@@ -1,0 +1,181 @@
+{
+  "id": "northwest_road",
+  "notes": [
+    "One of the six roads out of Fourways, to a dead end: the gorge again, with no bridge.",
+    "Rooms 1 to 4 have no dens: they are for the war bands and the patrols. design/trade_town.md, section 3"
+  ],
+  "map": "old_trade_road",
+  "dens": {
+    "gnolls": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": 224, "weight": 3 },
+        { "monster": 225, "weight": 4 }
+      ],
+      "count": { "2": 2, "3": 1 },
+      "delay": 5
+    },
+    "hobgoblins": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": 294, "weight": 2 },
+        { "monster": 225, "weight": 2 },
+        { "monster": "orc_berserker" }
+      ],
+      "count": { "1": 1, "2": 2 },
+      "delay": 5
+    }
+  },
+  "kinds": {
+    "northwest_road_1": {
+      "name": "The Northwest Road",
+      "desc": "Ditches and old cooking fires line the road. The turf is pocked with holes where stakes have been driven in and pulled out again.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "northwest_road_13": {
+      "name": "The Northwest Road",
+      "desc": "Bare rock shows through the turf, and the wind comes from below as much as from anywhere. The road is scored with old wheel ruts.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "northwest_road_5": {
+      "name": "The Northwest Road",
+      "desc": "The road climbs over thin, stony pasture. Sheep bones lie about, very clean, and the grass has grown long since there was anything to eat it.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "rooms": [
+    {
+      "id": "northwest_road_1",
+      "at": [-8, 81, 0],
+      "exits": { "southeast": "fourways_west_gate", "northwest": "northwest_road_2" },
+      "kind": "northwest_road_1"
+    },
+    {
+      "id": "northwest_road_2",
+      "at": [-9, 82, 0],
+      "exits": { "southeast": "northwest_road_1", "north": "northwest_road_3" },
+      "kind": "northwest_road_1"
+    },
+    {
+      "id": "northwest_road_3",
+      "at": [-9, 83, 0],
+      "exits": { "south": "northwest_road_2", "northwest": "northwest_road_4" },
+      "kind": "northwest_road_1"
+    },
+    {
+      "id": "northwest_road_4",
+      "at": [-10, 84, 0],
+      "exits": { "southeast": "northwest_road_3", "northwest": "northwest_road_5" },
+      "kind": "northwest_road_1",
+      "detail": "A row of white stones crosses the road. The arrows all lie beyond it."
+    },
+    {
+      "id": "northwest_road_5",
+      "at": [-11, 85, 0],
+      "exits": { "southeast": "northwest_road_4", "west": "northwest_road_6" },
+      "kind": "northwest_road_5"
+    },
+    {
+      "id": "northwest_road_6",
+      "at": [-12, 85, 0],
+      "exits": { "east": "northwest_road_5", "northwest": "northwest_road_7" },
+      "kind": "northwest_road_5"
+    },
+    {
+      "id": "northwest_road_7",
+      "at": [-13, 86, 0],
+      "exits": { "southeast": "northwest_road_6", "northwest": "northwest_road_8" },
+      "kind": "northwest_road_5"
+    },
+    {
+      "id": "northwest_road_8",
+      "at": [-14, 87, 0],
+      "exits": { "southeast": "northwest_road_7", "north": "northwest_road_9" },
+      "kind": "northwest_road_5",
+      "detail": "A shepherd's hut stands with its door off and its stove gone."
+    },
+    {
+      "id": "northwest_road_9",
+      "at": [-14, 88, 0],
+      "exits": { "south": "northwest_road_8", "northwest": "northwest_road_10" },
+      "kind": "northwest_road_5",
+      "den": "gnolls"
+    },
+    {
+      "id": "northwest_road_10",
+      "at": [-15, 89, 0],
+      "exits": { "southeast": "northwest_road_9", "west": "northwest_road_11" },
+      "kind": "northwest_road_5"
+    },
+    {
+      "id": "northwest_road_11",
+      "at": [-16, 89, 0],
+      "exits": { "east": "northwest_road_10", "northwest": "northwest_road_12" },
+      "kind": "northwest_road_5"
+    },
+    {
+      "id": "northwest_road_12",
+      "at": [-17, 90, 0],
+      "exits": { "southeast": "northwest_road_11", "north": "northwest_road_13" },
+      "kind": "northwest_road_5",
+      "detail": "A signpost has lost its arm, and somebody has lost a boot kicking it."
+    },
+    {
+      "id": "northwest_road_13",
+      "at": [-17, 91, 0],
+      "exits": { "south": "northwest_road_12", "northwest": "northwest_road_14" },
+      "kind": "northwest_road_13"
+    },
+    {
+      "id": "northwest_road_14",
+      "at": [-18, 92, 0],
+      "exits": { "southeast": "northwest_road_13", "northwest": "northwest_road_15" },
+      "kind": "northwest_road_13"
+    },
+    {
+      "id": "northwest_road_15",
+      "at": [-19, 93, 0],
+      "exits": { "southeast": "northwest_road_14", "west": "northwest_road_16" },
+      "kind": "northwest_road_13",
+      "den": "hobgoblins"
+    },
+    {
+      "id": "northwest_road_16",
+      "at": [-20, 93, 0],
+      "exits": { "east": "northwest_road_15", "northwest": "northwest_road_17" },
+      "kind": "northwest_road_13",
+      "detail": "You can hear water, a very long way down."
+    },
+    {
+      "id": "northwest_road_17",
+      "at": [-21, 94, 0],
+      "exits": { "southeast": "northwest_road_16", "northwest": "northwest_road_18" },
+      "kind": "northwest_road_13"
+    },
+    {
+      "id": "northwest_road_18",
+      "at": [-22, 95, 0],
+      "exits": { "southeast": "northwest_road_17", "north": "northwest_road_19" },
+      "kind": "northwest_road_13"
+    },
+    {
+      "id": "northwest_road_19",
+      "at": [-22, 96, 0],
+      "exits": { "south": "northwest_road_18", "northwest": "northwest_road_20" },
+      "kind": "northwest_road_13",
+      "detail": "The wheel ruts stop being careful here. They swerve."
+    },
+    {
+      "id": "northwest_road_20",
+      "at": [-23, 97, 0],
+      "exits": { "southeast": "northwest_road_19" },
+      "name": "The Lip of the Gorge",
+      "desc": "The paving runs out over the edge for a yard and ends. Across the gorge it starts again, neat as you like. Two stumps of stone show where a bridge stood. It's much too far to jump.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  ]
+}

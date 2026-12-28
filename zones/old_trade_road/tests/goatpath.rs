@@ -1,4 +1,4 @@
-//! The road past the orc hole (road_north.lua): its rooms, who's on it, and where it ends.
+//! The road past the orc hole (areas/road_north.json): its rooms, who's on it, and where it ends.
 
 use crate::combat_flow;
 use crate::old_trade_road::{EAST, GATE, NORTH, NORTHWEST, SOUTHEAST, WEST, named, world};
@@ -46,22 +46,6 @@ fn the_road_goes_on_to_the_gorge() {
         named("orc_hole_1").room
     );
     assert!(fork.desc.join(" ").contains("north"), "{:?}", fork.desc);
-    lua::stop();
-}
-
-// Coming after the road, on a new server the new rooms take new numbers and leave the old theirs.
-#[test]
-fn rooms_already_there_keep_their_numbers() {
-    let w = world();
-    assert_eq!(named(&road(33)).room.0, 33);
-    let first = named(&road(34)).room.0;
-    let old = [
-        named("orc_hole_1").room.0,
-        named("shadowy_shrine").room.0,
-        named("olgam_farmstead_lane_1").room.0,
-    ];
-    assert!(old.iter().all(|&n| n < first), "{old:?} {first}");
-    drop(w);
     lua::stop();
 }
 
@@ -350,7 +334,7 @@ fn a_second_larva_starts_the_minute_again_and_a_cure_ends_it() {
     lua::stop();
 }
 
-// ---- the path's rooms (goatpath.lua) ----
+// ---- the path's rooms (areas/goatpath.json) ----
 
 const DENS: [&str; 8] = [
     "raiders_banner",

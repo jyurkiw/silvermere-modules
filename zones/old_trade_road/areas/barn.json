@@ -1,0 +1,395 @@
+{
+  "id": "barn",
+  "notes": "The barn, its stalls and the hay loft over all of it. A stall opens only on the middle. design/farm.md",
+  "map": "old_trade_road",
+  "dens": {
+    "flock": {
+      "monsters": [
+        { "monster": "murder_of_ravens" },
+        { "monster": "plague_of_rats" }
+      ],
+      "count": { "1": 1 },
+      "delay": 8,
+      "chance": 50
+    },
+    "horse": {
+      "monsters": [
+        { "monster": "skeletal_horse" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10,
+      "chance": 40
+    }
+  },
+  "kinds": {
+    "barn": {
+      "name": "Ruined Farmstead, Barn",
+      "desc": "Gray light comes between the warped boards of the barn and stops short of the floor. The packed earth is littered with straw and splinters, and flies crawl over all of it. Up in the dark, something shifts its weight.",
+      "ways": { "text": "The barn %s to the %s.", "verbs": ["continues", "opens out"] },
+      "spawn": { "group": "Wanderer", "levels": [4, 6], "most": 2, "delay": 3 }
+    },
+    "loft": {
+      "name": "Ruined Farmstead, Hay Loft",
+      "desc": "Hay is heaped to the rafters, gray and slick with rot, and it's warm, as rotting things are. The boards sag underfoot. White droppings streak the beams, and the hay rustles where nobody has touched it.",
+      "ways": { "text": "The loft %s to the %s.", "verbs": ["continues", "spreads out"] },
+      "den": "flock"
+    },
+    "stall": {
+      "name": "Ruined Farmstead, Stall",
+      "desc": "A narrow stall of heavy oak boards, chewed along the top and kicked half through at the back. The straw on the floor is black and stuck together.",
+      "ways": { "text": "The gate %s to the %s.", "verbs": ["opens", "opens"] },
+      "den": "horse"
+    }
+  },
+  "rooms": [
+    {
+      "id": "olgam_farmstead_barn_0_0",
+      "at": [-39, 42, 0],
+      "exits": { "north": "olgam_farmstead_barn_0_1" },
+      "kind": "stall",
+      "detail": "A name is burned into the post, \"Bramble\", and under it hangs a child's braided halter."
+    },
+    {
+      "id": "olgam_farmstead_barn_1_0",
+      "at": [-38, 42, 0],
+      "exits": { "north": "olgam_farmstead_barn_1_1" },
+      "kind": "stall",
+      "detail": "The hay rack has been pulled off the wall from the inside."
+    },
+    {
+      "id": "olgam_farmstead_barn_2_0",
+      "at": [-37, 42, 0],
+      "exits": { "north": "olgam_farmstead_barn_2_1" },
+      "kind": "stall",
+      "detail": "A milking stool lies here with one leg gone, beside a pail crusted brown."
+    },
+    {
+      "id": "olgam_farmstead_barn_3_0",
+      "at": [-36, 42, 0],
+      "exits": { "north": "olgam_farmstead_barn_3_1" },
+      "kind": "stall",
+      "detail": "A cow's skull sits in the manger, licked clean."
+    },
+    {
+      "id": "olgam_farmstead_barn_4_0",
+      "at": [-35, 42, 0],
+      "exits": { "east": "olgam_farmstead_barn_5_0", "north": "olgam_farmstead_barn_4_1" },
+      "kind": "barn",
+      "detail": "A grindstone stands in the corner, its wheel worn hollow by scythes and sickles."
+    },
+    {
+      "id": "olgam_farmstead_barn_5_0",
+      "at": [-34, 42, 0],
+      "exits": { "west": "olgam_farmstead_barn_4_0", "north": "olgam_farmstead_barn_entrance" },
+      "kind": "barn",
+      "detail": "A cart stands here on three wheels, half loaded with somebody's furniture."
+    },
+    {
+      "id": "olgam_farmstead_barn_0_1",
+      "at": [-39, 43, 0],
+      "exits": {
+        "south": "olgam_farmstead_barn_0_0",
+        "east": "olgam_farmstead_barn_1_1",
+        "north": "olgam_farmstead_barn_0_2",
+        "up": "olgam_farmstead_loft_0_1"
+      },
+      "kind": "barn",
+      "detail": "A ladder is nailed to the west wall, and its rungs are streaked white with bird droppings."
+    },
+    {
+      "id": "olgam_farmstead_barn_1_1",
+      "at": [-38, 43, 0],
+      "exits": {
+        "south": "olgam_farmstead_barn_1_0",
+        "west": "olgam_farmstead_barn_0_1",
+        "east": "olgam_farmstead_barn_2_1",
+        "north": "olgam_farmstead_barn_1_2"
+      },
+      "kind": "barn"
+    },
+    {
+      "id": "olgam_farmstead_barn_2_1",
+      "at": [-37, 43, 0],
+      "exits": {
+        "south": "olgam_farmstead_barn_2_0",
+        "west": "olgam_farmstead_barn_1_1",
+        "east": "olgam_farmstead_barn_3_1",
+        "north": "olgam_farmstead_barn_2_2"
+      },
+      "kind": "barn",
+      "detail": "Something has been dragged along here, and up over the boards of a stall."
+    },
+    {
+      "id": "olgam_farmstead_barn_3_1",
+      "at": [-36, 43, 0],
+      "exits": {
+        "south": "olgam_farmstead_barn_3_0",
+        "west": "olgam_farmstead_barn_2_1",
+        "east": "olgam_farmstead_barn_4_1",
+        "north": "olgam_farmstead_barn_3_2"
+      },
+      "kind": "barn"
+    },
+    {
+      "id": "olgam_farmstead_barn_4_1",
+      "at": [-35, 43, 0],
+      "exits": {
+        "south": "olgam_farmstead_barn_4_0",
+        "west": "olgam_farmstead_barn_3_1",
+        "east": "olgam_farmstead_barn_entrance",
+        "north": "olgam_farmstead_barn_4_2"
+      },
+      "kind": "barn"
+    },
+    {
+      "id": "olgam_farmstead_barn_entrance",
+      "at": [-34, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_farm_path_12",
+        "south": "olgam_farmstead_barn_5_0",
+        "west": "olgam_farmstead_barn_4_1",
+        "north": "olgam_farmstead_barn_5_2"
+      },
+      "name": "The Ruined Barn Entrance",
+      "desc": "The barn's interior is dark and smells of a mix of manure, horses, and blood. This barn once housed stalls for eight horses, and now houses nothing but rotting meat."
+    },
+    {
+      "id": "olgam_farmstead_barn_0_2",
+      "at": [-39, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_0_1" },
+      "kind": "stall",
+      "detail": "A name is burned into the post, \"Duke\". Something has gouged it with a hoof, again and again."
+    },
+    {
+      "id": "olgam_farmstead_barn_1_2",
+      "at": [-38, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_1_1" },
+      "kind": "stall",
+      "detail": "A set of harness hangs from its peg, oiled and ready for a morning that never came."
+    },
+    {
+      "id": "olgam_farmstead_barn_2_2",
+      "at": [-37, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_2_1" },
+      "kind": "stall",
+      "detail": "Hoofprints go round and round in the filth, and none of them lead out."
+    },
+    {
+      "id": "olgam_farmstead_barn_3_2",
+      "at": [-36, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_3_1" },
+      "kind": "stall",
+      "detail": "A calf's bell on a rotten strap swings from a nail, though there's no draft."
+    },
+    {
+      "id": "olgam_farmstead_barn_4_2",
+      "at": [-35, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_4_1", "east": "olgam_farmstead_barn_5_2" },
+      "kind": "barn",
+      "detail": "Feed sacks are heaped against the wall, and every one has been gnawed open at the bottom."
+    },
+    {
+      "id": "olgam_farmstead_barn_5_2",
+      "at": [-34, 44, 0],
+      "exits": { "south": "olgam_farmstead_barn_entrance", "west": "olgam_farmstead_barn_4_2" },
+      "kind": "barn",
+      "detail": "Pitchforks and rakes hang in a neat row on the wall, with one gap in the middle."
+    },
+    {
+      "id": "olgam_farmstead_loft_0_0",
+      "at": [-39, 42, 1],
+      "exits": { "east": "olgam_farmstead_loft_1_0", "north": "olgam_farmstead_loft_0_1" },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_1_0",
+      "at": [-38, 42, 1],
+      "exits": {
+        "west": "olgam_farmstead_loft_0_0",
+        "east": "olgam_farmstead_loft_2_0",
+        "north": "olgam_farmstead_loft_1_1"
+      },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_loft_2_0",
+      "at": [-37, 42, 1],
+      "exits": {
+        "west": "olgam_farmstead_loft_1_0",
+        "east": "olgam_farmstead_loft_3_0",
+        "north": "olgam_farmstead_loft_2_1"
+      },
+      "kind": "loft",
+      "detail": "A blanket and a candle stub are tucked behind a beam, somebody's hiding place."
+    },
+    {
+      "id": "olgam_farmstead_loft_3_0",
+      "at": [-36, 42, 1],
+      "exits": {
+        "west": "olgam_farmstead_loft_2_0",
+        "east": "olgam_farmstead_loft_4_0",
+        "north": "olgam_farmstead_loft_3_1"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_4_0",
+      "at": [-35, 42, 1],
+      "exits": {
+        "west": "olgam_farmstead_loft_3_0",
+        "east": "olgam_farmstead_loft_5_0",
+        "north": "olgam_farmstead_loft_4_1"
+      },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_loft_5_0",
+      "at": [-34, 42, 1],
+      "exits": { "west": "olgam_farmstead_loft_4_0", "north": "olgam_farmstead_loft_5_1" },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_0_1",
+      "at": [-39, 43, 1],
+      "exits": {
+        "down": "olgam_farmstead_barn_0_1",
+        "south": "olgam_farmstead_loft_0_0",
+        "east": "olgam_farmstead_loft_1_1",
+        "north": "olgam_farmstead_loft_0_2"
+      },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_loft_1_1",
+      "at": [-38, 43, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_1_0",
+        "west": "olgam_farmstead_loft_0_1",
+        "east": "olgam_farmstead_loft_2_1",
+        "north": "olgam_farmstead_loft_1_2"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_2_1",
+      "at": [-37, 43, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_2_0",
+        "west": "olgam_farmstead_loft_1_1",
+        "east": "olgam_farmstead_loft_3_1",
+        "north": "olgam_farmstead_loft_2_2"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_3_1",
+      "at": [-36, 43, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_3_0",
+        "west": "olgam_farmstead_loft_2_1",
+        "east": "olgam_farmstead_loft_4_1",
+        "north": "olgam_farmstead_loft_3_2"
+      },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_loft_4_1",
+      "at": [-35, 43, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_4_0",
+        "west": "olgam_farmstead_loft_3_1",
+        "east": "olgam_farmstead_loft_5_1",
+        "north": "olgam_farmstead_loft_4_2"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_5_1",
+      "at": [-34, 43, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_5_0",
+        "west": "olgam_farmstead_loft_4_1",
+        "north": "olgam_farmstead_loft_5_2"
+      },
+      "kind": "loft",
+      "detail": "The loading door in the east wall hangs open over the farm path. It's a long way down, but you could jump.",
+      "commands": {
+        "jump": {
+          "usage": "Jump which way? The loading door is to the east.",
+          "ways": {
+            "east": {
+              "to": [
+                { "room": "olgam_farmstead_farm_path_12" },
+                { "room": "olgam_bull_yard_0_0" }
+              ],
+              "you": "You take a run at the loading door and jump!",
+              "room": "%s takes a run at the loading door and jumps!",
+              "arrive": "%s comes flying out of the barn loft and lands in a heap!",
+              "land": "You land with a thump. Ouch!",
+              "damage": [20, 30]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "olgam_farmstead_loft_0_2",
+      "at": [-39, 44, 1],
+      "exits": { "south": "olgam_farmstead_loft_0_1", "east": "olgam_farmstead_loft_1_2" },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_1_2",
+      "at": [-38, 44, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_1_1",
+        "west": "olgam_farmstead_loft_0_2",
+        "east": "olgam_farmstead_loft_2_2"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_2_2",
+      "at": [-37, 44, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_2_1",
+        "west": "olgam_farmstead_loft_1_2",
+        "east": "olgam_farmstead_loft_3_2"
+      },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_loft_3_2",
+      "at": [-36, 44, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_3_1",
+        "west": "olgam_farmstead_loft_2_2",
+        "east": "olgam_farmstead_loft_4_2"
+      },
+      "kind": "loft",
+      "detail": "Part of the roof has come down, and a dead owl hangs in the hole by one wing."
+    },
+    {
+      "id": "olgam_farmstead_loft_4_2",
+      "at": [-35, 44, 1],
+      "exits": {
+        "south": "olgam_farmstead_loft_4_1",
+        "west": "olgam_farmstead_loft_3_2",
+        "east": "olgam_farmstead_loft_5_2"
+      },
+      "kind": "loft"
+    },
+    {
+      "id": "olgam_farmstead_loft_5_2",
+      "at": [-34, 44, 1],
+      "exits": { "south": "olgam_farmstead_loft_5_1", "west": "olgam_farmstead_loft_4_2" },
+      "kind": "loft",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  ]
+}

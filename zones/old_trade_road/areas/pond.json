@@ -1,0 +1,561 @@
+{
+  "id": "pond",
+  "notes": "The muddy track and the pond at its end. The bog warlock in the middle is farm/toad_rider.lua's. design/farm.md",
+  "map": "old_trade_road",
+  "dens": {
+    "toads": {
+      "group": "Wanderer",
+      "monsters": [
+        { "monster": "giant_cane_toad", "weight": 2 },
+        { "monster": "giant_poison_toad" }
+      ],
+      "count": { "2": 2, "3": 1 },
+      "delay": 5
+    },
+    "warlock": {
+      "monsters": [
+        { "monster": "pond_warlock" }
+      ],
+      "count": { "1": 1 },
+      "delay": 60,
+      "when": {
+        "lua": "farm.pond.no_fight",
+        "notes": "Not while the toad or its rider is still about."
+      }
+    }
+  },
+  "kinds": {
+    "pond": {
+      "name": "Olgam's Pond",
+      "desc": "Green water stands up to your knees, with a skin on it that closes again behind you. Reeds and drowned fence posts stick out of it. Here and there it goes black, where the bottom drops away.",
+      "ways": { "text": "The pond %s to the %s.", "verbs": ["goes on", "spreads out"] },
+      "spawn": {
+        "group": "Wanderer",
+        "levels": [4, 4],
+        "monster": "giant_cane_toad",
+        "most": 2,
+        "delay": 3
+      }
+    },
+    "pond_track": {
+      "name": "Muddy Track",
+      "desc": "A track trodden by cattle runs along the outside of the pasture's west fence. The ground gets softer the further north you go, and so does the croaking stop when you listen for it.",
+      "ways": { "text": "The track %s to the %s.", "verbs": ["continues", "continues"] },
+      "spawn": { "group": "Wanderer", "levels": [3, 5], "most": 2, "delay": 3 }
+    }
+  },
+  "rooms": [
+    {
+      "id": "olgam_pond_track_1",
+      "at": [-33, 44, 0],
+      "exits": { "south": "olgam_farmstead_farm_path_12", "north": "olgam_pond_track_2" },
+      "kind": "pond_track"
+    },
+    {
+      "id": "olgam_pond_track_2",
+      "at": [-33, 45, 0],
+      "exits": { "south": "olgam_pond_track_1", "north": "olgam_pond_track_3" },
+      "kind": "pond_track",
+      "detail": "A cow's jawbone has been stuck on a fence post, and wears a very small hat."
+    },
+    {
+      "id": "olgam_pond_track_3",
+      "at": [-33, 46, 0],
+      "exits": { "south": "olgam_pond_track_2", "north": "olgam_pond_track_4" },
+      "kind": "pond_track"
+    },
+    {
+      "id": "olgam_pond_track_4",
+      "at": [-33, 47, 0],
+      "exits": { "south": "olgam_pond_track_3", "north": "olgam_pond_6_0" },
+      "kind": "pond_track",
+      "detail": "The mud has webbed prints in it as wide as a cart wheel."
+    },
+    {
+      "id": "olgam_pond_3_0",
+      "at": [-36, 48, 0],
+      "exits": { "east": "olgam_pond_4_0", "north": "olgam_pond_3_1" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_0",
+      "at": [-35, 48, 0],
+      "exits": { "west": "olgam_pond_3_0", "east": "olgam_pond_5_0", "north": "olgam_pond_4_1" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_0",
+      "at": [-34, 48, 0],
+      "exits": { "west": "olgam_pond_4_0", "east": "olgam_pond_6_0", "north": "olgam_pond_5_1" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_0",
+      "at": [-33, 48, 0],
+      "exits": {
+        "south": "olgam_pond_track_4",
+        "west": "olgam_pond_5_0",
+        "north": "olgam_pond_6_1"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_1",
+      "at": [-37, 49, 0],
+      "exits": { "east": "olgam_pond_3_1", "north": "olgam_pond_2_2" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_1",
+      "at": [-36, 49, 0],
+      "exits": {
+        "south": "olgam_pond_3_0",
+        "west": "olgam_pond_2_1",
+        "east": "olgam_pond_4_1",
+        "north": "olgam_pond_3_2"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_1",
+      "at": [-35, 49, 0],
+      "exits": {
+        "south": "olgam_pond_4_0",
+        "west": "olgam_pond_3_1",
+        "east": "olgam_pond_5_1",
+        "north": "olgam_pond_4_2"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_1",
+      "at": [-34, 49, 0],
+      "exits": { "south": "olgam_pond_5_0", "west": "olgam_pond_4_1", "east": "olgam_pond_6_1" },
+      "kind": "pond",
+      "den": "toads"
+    },
+    {
+      "id": "olgam_pond_6_1",
+      "at": [-33, 49, 0],
+      "exits": { "south": "olgam_pond_6_0", "west": "olgam_pond_5_1", "north": "olgam_pond_6_2" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_2",
+      "at": [-38, 50, 0],
+      "exits": { "east": "olgam_pond_2_2", "north": "olgam_pond_1_3" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_2",
+      "at": [-37, 50, 0],
+      "exits": { "south": "olgam_pond_2_1", "west": "olgam_pond_1_2", "east": "olgam_pond_3_2" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_2",
+      "at": [-36, 50, 0],
+      "exits": {
+        "south": "olgam_pond_3_1",
+        "west": "olgam_pond_2_2",
+        "east": "olgam_pond_4_2",
+        "north": "olgam_pond_3_3"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_2",
+      "at": [-35, 50, 0],
+      "exits": { "south": "olgam_pond_4_1", "west": "olgam_pond_3_2", "north": "olgam_pond_4_3" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_2",
+      "at": [-33, 50, 0],
+      "exits": { "south": "olgam_pond_6_1", "north": "olgam_pond_6_3" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_0_3",
+      "at": [-39, 51, 0],
+      "exits": { "east": "olgam_pond_1_3", "north": "olgam_pond_0_4" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_3",
+      "at": [-38, 51, 0],
+      "exits": { "south": "olgam_pond_1_2", "west": "olgam_pond_0_3", "north": "olgam_pond_1_4" },
+      "kind": "pond",
+      "den": "toads"
+    },
+    {
+      "id": "olgam_pond_3_3",
+      "at": [-36, 51, 0],
+      "exits": { "south": "olgam_pond_3_2", "east": "olgam_pond_4_3", "north": "olgam_pond_3_4" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_3",
+      "at": [-35, 51, 0],
+      "exits": {
+        "south": "olgam_pond_4_2",
+        "west": "olgam_pond_3_3",
+        "east": "olgam_pond_5_3",
+        "north": "olgam_pond_4_4"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_3",
+      "at": [-34, 51, 0],
+      "exits": { "west": "olgam_pond_4_3", "east": "olgam_pond_6_3", "north": "olgam_pond_5_4" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_3",
+      "at": [-33, 51, 0],
+      "exits": { "south": "olgam_pond_6_2", "west": "olgam_pond_5_3" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_0_4",
+      "at": [-39, 52, 0],
+      "exits": { "south": "olgam_pond_0_3", "east": "olgam_pond_1_4", "north": "olgam_pond_0_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_4",
+      "at": [-38, 52, 0],
+      "exits": { "south": "olgam_pond_1_3", "west": "olgam_pond_0_4", "east": "olgam_pond_2_4" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_4",
+      "at": [-37, 52, 0],
+      "exits": { "west": "olgam_pond_1_4", "east": "olgam_pond_3_4", "north": "olgam_pond_2_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_4",
+      "at": [-36, 52, 0],
+      "exits": {
+        "south": "olgam_pond_3_3",
+        "west": "olgam_pond_2_4",
+        "east": "olgam_pond_4_4",
+        "north": "olgam_pond_3_5"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_4",
+      "at": [-35, 52, 0],
+      "exits": {
+        "south": "olgam_pond_4_3",
+        "west": "olgam_pond_3_4",
+        "east": "olgam_pond_5_4",
+        "north": "olgam_pond_4_5"
+      },
+      "kind": "pond",
+      "detail": "Lily pads the size of tables have been lashed together here with reins."
+    },
+    {
+      "id": "olgam_pond_5_4",
+      "at": [-34, 52, 0],
+      "exits": { "south": "olgam_pond_5_3", "west": "olgam_pond_4_4", "north": "olgam_pond_5_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_7_4",
+      "at": [-32, 52, 0],
+      "exits": { "north": "olgam_pond_7_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_0_5",
+      "at": [-39, 53, 0],
+      "exits": { "south": "olgam_pond_0_4", "north": "olgam_pond_0_6" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_5",
+      "at": [-37, 53, 0],
+      "exits": { "south": "olgam_pond_2_4", "east": "olgam_pond_3_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_5",
+      "at": [-36, 53, 0],
+      "exits": {
+        "south": "olgam_pond_3_4",
+        "west": "olgam_pond_2_5",
+        "east": "olgam_pond_4_5",
+        "north": "olgam_pond_3_6"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_5",
+      "at": [-35, 53, 0],
+      "exits": {
+        "south": "olgam_pond_4_4",
+        "west": "olgam_pond_3_5",
+        "east": "olgam_pond_5_5",
+        "north": "olgam_pond_4_6"
+      },
+      "name": "Olgam's Pond, the Middle",
+      "desc": "A hump of mud and trampled reeds stands clear of the water in the middle of the pond. Somebody has set stakes round it with frogs' skulls on them, all facing inward, like an audience.",
+      "ways": { "text": "The water %s to the %s.", "verbs": ["lies", "lies"] },
+      "den": "warlock"
+    },
+    {
+      "id": "olgam_pond_5_5",
+      "at": [-34, 53, 0],
+      "exits": {
+        "south": "olgam_pond_5_4",
+        "west": "olgam_pond_4_5",
+        "east": "olgam_pond_6_5",
+        "north": "olgam_pond_5_6"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_5",
+      "at": [-33, 53, 0],
+      "exits": { "west": "olgam_pond_5_5", "east": "olgam_pond_7_5", "north": "olgam_pond_6_6" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_7_5",
+      "at": [-32, 53, 0],
+      "exits": { "south": "olgam_pond_7_4", "west": "olgam_pond_6_5", "east": "olgam_pond_8_5" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_8_5",
+      "at": [-31, 53, 0],
+      "exits": { "west": "olgam_pond_7_5", "east": "olgam_pond_9_5", "north": "olgam_pond_8_6" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_9_5",
+      "at": [-30, 53, 0],
+      "exits": { "west": "olgam_pond_8_5", "north": "olgam_pond_9_6" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_0_6",
+      "at": [-39, 54, 0],
+      "exits": { "south": "olgam_pond_0_5", "east": "olgam_pond_1_6", "north": "olgam_pond_0_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_6",
+      "at": [-38, 54, 0],
+      "exits": { "west": "olgam_pond_0_6", "north": "olgam_pond_1_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_6",
+      "at": [-36, 54, 0],
+      "exits": { "south": "olgam_pond_3_5", "east": "olgam_pond_4_6", "north": "olgam_pond_3_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_6",
+      "at": [-35, 54, 0],
+      "exits": {
+        "south": "olgam_pond_4_5",
+        "west": "olgam_pond_3_6",
+        "east": "olgam_pond_5_6",
+        "north": "olgam_pond_4_7"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_6",
+      "at": [-34, 54, 0],
+      "exits": {
+        "south": "olgam_pond_5_5",
+        "west": "olgam_pond_4_6",
+        "east": "olgam_pond_6_6",
+        "north": "olgam_pond_5_7"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_6",
+      "at": [-33, 54, 0],
+      "exits": { "south": "olgam_pond_6_5", "west": "olgam_pond_5_6" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_8_6",
+      "at": [-31, 54, 0],
+      "exits": { "south": "olgam_pond_8_5", "east": "olgam_pond_9_6", "north": "olgam_pond_8_7" },
+      "kind": "pond",
+      "detail": "A drowned cow floats on its side, and something under it is eating."
+    },
+    {
+      "id": "olgam_pond_9_6",
+      "at": [-30, 54, 0],
+      "exits": { "south": "olgam_pond_9_5", "west": "olgam_pond_8_6", "north": "olgam_pond_9_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_0_7",
+      "at": [-39, 55, 0],
+      "exits": { "south": "olgam_pond_0_6", "east": "olgam_pond_1_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_7",
+      "at": [-38, 55, 0],
+      "exits": {
+        "south": "olgam_pond_1_6",
+        "west": "olgam_pond_0_7",
+        "east": "olgam_pond_2_7",
+        "north": "olgam_pond_1_8"
+      },
+      "kind": "pond",
+      "detail": "A rowing boat lies on the bottom, with a pair of boots still in it."
+    },
+    {
+      "id": "olgam_pond_2_7",
+      "at": [-37, 55, 0],
+      "exits": { "west": "olgam_pond_1_7", "east": "olgam_pond_3_7", "north": "olgam_pond_2_8" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_7",
+      "at": [-36, 55, 0],
+      "exits": { "south": "olgam_pond_3_6", "west": "olgam_pond_2_7", "east": "olgam_pond_4_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_4_7",
+      "at": [-35, 55, 0],
+      "exits": { "south": "olgam_pond_4_6", "west": "olgam_pond_3_7", "east": "olgam_pond_5_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_7",
+      "at": [-34, 55, 0],
+      "exits": { "south": "olgam_pond_5_6", "west": "olgam_pond_4_7", "north": "olgam_pond_5_8" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_7_7",
+      "at": [-32, 55, 0],
+      "exits": { "east": "olgam_pond_8_7", "north": "olgam_pond_7_8" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_8_7",
+      "at": [-31, 55, 0],
+      "exits": {
+        "south": "olgam_pond_8_6",
+        "west": "olgam_pond_7_7",
+        "east": "olgam_pond_9_7",
+        "north": "olgam_pond_8_8"
+      },
+      "kind": "pond",
+      "den": "toads"
+    },
+    {
+      "id": "olgam_pond_9_7",
+      "at": [-30, 55, 0],
+      "exits": { "south": "olgam_pond_9_6", "west": "olgam_pond_8_7" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_1_8",
+      "at": [-38, 56, 0],
+      "exits": { "south": "olgam_pond_1_7", "east": "olgam_pond_2_8" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_8",
+      "at": [-37, 56, 0],
+      "exits": { "south": "olgam_pond_2_7", "west": "olgam_pond_1_8", "north": "olgam_pond_2_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_8",
+      "at": [-34, 56, 0],
+      "exits": { "south": "olgam_pond_5_7", "east": "olgam_pond_6_8", "north": "olgam_pond_5_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_8",
+      "at": [-33, 56, 0],
+      "exits": { "west": "olgam_pond_5_8", "east": "olgam_pond_7_8", "north": "olgam_pond_6_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_7_8",
+      "at": [-32, 56, 0],
+      "exits": {
+        "south": "olgam_pond_7_7",
+        "west": "olgam_pond_6_8",
+        "east": "olgam_pond_8_8",
+        "north": "olgam_pond_7_9"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_8_8",
+      "at": [-31, 56, 0],
+      "exits": { "south": "olgam_pond_8_7", "west": "olgam_pond_7_8" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_2_9",
+      "at": [-37, 57, 0],
+      "exits": { "south": "olgam_pond_2_8", "east": "olgam_pond_3_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_3_9",
+      "at": [-36, 57, 0],
+      "exits": { "west": "olgam_pond_2_9", "east": "olgam_pond_4_9" },
+      "kind": "pond",
+      "den": "toads"
+    },
+    {
+      "id": "olgam_pond_4_9",
+      "at": [-35, 57, 0],
+      "exits": { "west": "olgam_pond_3_9", "east": "olgam_pond_5_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_9",
+      "at": [-34, 57, 0],
+      "exits": {
+        "south": "olgam_pond_5_8",
+        "west": "olgam_pond_4_9",
+        "east": "olgam_pond_6_9",
+        "north": "olgam_pond_5_10"
+      },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_6_9",
+      "at": [-33, 57, 0],
+      "exits": { "south": "olgam_pond_6_8", "west": "olgam_pond_5_9", "east": "olgam_pond_7_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_7_9",
+      "at": [-32, 57, 0],
+      "exits": { "south": "olgam_pond_7_8", "west": "olgam_pond_6_9" },
+      "kind": "pond"
+    },
+    {
+      "id": "olgam_pond_5_10",
+      "at": [-34, 58, 0],
+      "exits": { "south": "olgam_pond_5_9" },
+      "kind": "pond",
+      "detail": "A plank jetty runs out from the north bank and stops where it was bitten off."
+    }
+  ]
+}

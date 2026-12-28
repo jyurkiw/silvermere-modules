@@ -4,7 +4,7 @@ The goblins killed every cow on Olgam's farm. Then they tried for the old bull, 
 running them down. The field behind the farmhouse (12 by 8 rooms) is where it's happening, and
 a player can walk in on it.
 
-**Status: built** (`bull_yard.lua`). It needs a silvermere-lua with `medium_tick`,
+**Status: built** (`bull_yard.lua`, and its rooms in `areas/bull_yard.json`). It needs a silvermere-lua with `medium_tick`,
 `m:attack(target, { wild = true })` and `m:walk(dir, { any_area = true })`. The numbers haven't
 been tried by a real party yet.
 

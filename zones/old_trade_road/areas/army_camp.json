@@ -1,0 +1,165 @@
+{
+  "id": "army_camp",
+  "notes": "The royal army's camp. Only its own people are made in it. design/army_camp.md",
+  "map": "old_trade_road",
+  "rooms": [
+    {
+      "id": "army_camp_gate",
+      "at": [-35, 26, 0],
+      "exits": {
+        "south": "trade_road_28",
+        "up": "army_camp_watchtower",
+        "west": "army_camp_wagon_yard",
+        "north": "army_camp_street_south"
+      },
+      "name": "Inside the Gate",
+      "desc": "Wagon ruts and boot prints have made one brown soup of the ground inside the gate, and somebody has thrown straw on it and given up. A ladder goes up to a watchtower. Wagons are drawn up to the west, and the camp's one street leads north between the tents.",
+      "arena": { "group": "NPC", "always": ["camp_sergeant"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_watchtower",
+      "at": [-35, 26, 1],
+      "exits": { "down": "army_camp_gate" },
+      "name": "Watchtower",
+      "desc": "The platform sways a little. From here you can see the old trade road all the way down to the river and the bridge. Behind you, to the west, there's nothing to look at but crags.",
+      "arena": { "group": "NPC", "always": ["camp_lookout"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_wagon_yard",
+      "at": [-36, 26, 0],
+      "exits": { "east": "army_camp_gate" },
+      "name": "Wagon Yard",
+      "desc": "Three wagons stand here with their shafts on the ground. One has arrows in its side that nobody has bothered to pull out. The mules look at you as though it had been your idea.",
+      "arena": { "group": "NPC", "always": ["camp_wagoner"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_street_south",
+      "at": [-35, 27, 0],
+      "exits": {
+        "south": "army_camp_gate",
+        "west": "army_camp_quartermaster",
+        "east": "army_camp_smithy",
+        "north": "army_camp_parade_ground"
+      },
+      "name": "Camp Street, South",
+      "desc": "Duckboards run up the middle of the camp between two rows of tents. Hammering comes from the east, where smoke hangs over an open shed, and to the west a long tent is stacked to the roof with crates."
+    },
+    {
+      "id": "army_camp_quartermaster",
+      "at": [-36, 27, 0],
+      "exits": { "east": "army_camp_street_south" },
+      "name": "Quartermaster's Tent",
+      "desc": "Crates, barrels, sacks and more crates, each with a number chalked on it, and a trestle table to keep people away from them.",
+      "arena": { "group": "NPC", "always": ["camp_quartermaster"], "most": 1, "delay": 10 },
+      "shop": "army_camp_store"
+    },
+    {
+      "id": "army_camp_smithy",
+      "at": [-34, 27, 0],
+      "exits": { "west": "army_camp_street_south" },
+      "name": "Smithy",
+      "desc": "A forge under a tin roof. Broken things come in on the left and go out mended on the right, and the pile on the left is much the bigger.",
+      "arena": { "group": "NPC", "always": ["camp_smith"], "most": 1, "delay": 10 },
+      "shop": "army_camp_forge"
+    },
+    {
+      "id": "army_camp_parade_ground",
+      "at": [-35, 28, 0],
+      "exits": {
+        "south": "army_camp_street_south",
+        "west": "army_camp_barracks",
+        "east": "army_camp_training_yard",
+        "north": "army_camp_street_north"
+      },
+      "name": "Parade Ground",
+      "desc": "A square of trodden earth, with a flagpole in the middle. A handful of recruits march up and down it, turning left at the word right. The barracks are to the west and a fenced yard to the east.",
+      "arena": {
+        "group": "NPC",
+        "always": ["camp_recruit"],
+        "least": 3,
+        "most": 3,
+        "per_round": 3,
+        "delay": 10
+      }
+    },
+    {
+      "id": "army_camp_barracks",
+      "at": [-36, 28, 0],
+      "exits": { "east": "army_camp_parade_ground", "west": "army_camp_stockade" },
+      "name": "Barracks",
+      "desc": "Cots in two rows, most of them empty and very neatly made. A few have a folded coat on the blanket, and a helmet on the coat. Past the far flap is a cage of logs.",
+      "arena": { "group": "NPC", "always": ["camp_off_duty"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_stockade",
+      "at": [-37, 28, 0],
+      "exits": { "east": "army_camp_barracks" },
+      "name": "Stockade",
+      "desc": "A pen of sharpened logs, roofed with more logs, with one prisoner in it. The chain on his ankle is fastened to the best-made post in the whole camp.",
+      "arena": { "group": "NPC", "always": ["camp_prisoner"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_training_yard",
+      "at": [-34, 28, 0],
+      "exits": { "west": "army_camp_parade_ground" },
+      "name": "Training Yard",
+      "desc": "Straw men on poles stand in a row along the fence. Each has been killed several times, and somebody has painted a small black horse on every one.",
+      "arena": { "group": "NPC", "always": ["camp_master_at_arms"], "most": 1, "delay": 10 },
+      "trainer": "army_camp_yard"
+    },
+    {
+      "id": "army_camp_street_north",
+      "at": [-35, 29, 0],
+      "exits": {
+        "south": "army_camp_parade_ground",
+        "west": "army_camp_infirmary",
+        "east": "army_camp_chapel",
+        "north": "army_camp_pavilion"
+      },
+      "name": "Camp Street, North",
+      "desc": "It's quieter at this end of the camp. There's a smell of vinegar from the long tent to the west, and candles are burning in the small one to the east. The largest tent of all stands to the north."
+    },
+    {
+      "id": "army_camp_infirmary",
+      "at": [-36, 29, 0],
+      "exits": { "east": "army_camp_street_north" },
+      "name": "Infirmary",
+      "desc": "Every cot is taken. The floor has been scrubbed until the boards are white, all but one corner, where they've stopped trying.",
+      "arena": { "group": "NPC", "always": ["camp_surgeon"], "most": 1, "delay": 10 },
+      "shop": "army_camp_surgery"
+    },
+    {
+      "id": "army_camp_chapel",
+      "at": [-34, 29, 0],
+      "exits": { "west": "army_camp_street_north" },
+      "name": "Field Chapel",
+      "desc": "A crate with a clean cloth on it is the altar. Candles stand on it, and round it, and on every other flat thing in the tent.",
+      "arena": { "group": "NPC", "always": ["camp_chaplain"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "army_camp_pavilion",
+      "at": [-35, 30, 0],
+      "exits": { "south": "army_camp_street_north" },
+      "name": "Command Pavilion",
+      "desc": "Carpets have been laid over the mud, and the mud is coming through. A map covers a table as long as a man, with lead soldiers standing on it. There are a good many more black ones than blue.",
+      "arena": { "group": "NPC", "always": ["camp_captain"], "most": 1, "delay": 10 },
+      "commands": {
+        "read": {
+          "usage": "Read what? There's a map on the table.",
+          "ways": {
+            "map": {
+              "you": [
+                "The old trade road runs from Silvermere over the river to the camp, and on to",
+                "the northwest. Blue soldiers stand on the bridge and on the camp. Black ones",
+                "stand in a crowd at the top of the map. Between them and the river there's",
+                "only the road, the camp, and to the west of it a blank with \"rocks\" written",
+                "on it."
+              ],
+              "room": "%s studies the map on the table."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

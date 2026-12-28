@@ -1,0 +1,303 @@
+{
+  "id": "farmhouse",
+  "notes": "The ruined farmhouse and its attic. design/ruined_farmstead.md",
+  "map": "old_trade_road",
+  "dens": {
+    "attic": {
+      "group": "Wanderer",
+      "monsters": [
+        { "monster": "goblin_tribesman", "weight": 3 },
+        { "monster": "carniverous_giant_cicada", "weight": 3 },
+        { "monster": "murder_of_ravens", "weight": 2 }
+      ],
+      "count": { "1": 2, "2": 1 },
+      "delay": 5,
+      "chance": 50
+    },
+    "bedroom": {
+      "always": [12],
+      "monsters": [
+        { "monster": 50 },
+        { "monster": "carniverous_giant_cicada" }
+      ],
+      "count": { "3": 1 },
+      "delay": 5
+    },
+    "bloods": {
+      "monsters": [
+        { "monster": "animated_blood" }
+      ],
+      "count": { "1": 1, "2": 2, "3": 3, "4": 3 },
+      "delay": 10
+    },
+    "goblins": {
+      "group": "Wanderer",
+      "monsters": [
+        { "monster": "goblin_tribesman", "weight": 4 },
+        { "monster": "goblin_huntsman", "weight": 2 },
+        { "monster": "goblin_rustler" }
+      ],
+      "count": { "1": 1, "2": 1 },
+      "delay": 3
+    },
+    "larder": {
+      "monsters": [
+        { "monster": 12, "weight": 2 },
+        { "monster": 11 }
+      ],
+      "count": { "1": 1, "2": 2 },
+      "delay": 5
+    }
+  },
+  "kinds": {
+    "attic": {
+      "name": "Ruined Farmhouse, Attic",
+      "desc": "A cramped crawlspace filled with dust and rot. Rusted tools hang from the ceiling, and a broken ladder creaks underfoot. An od royal army banner hangs on the wall proclaiming a glorious youth as faded as the banner.",
+      "ways": { "text": "The attic %s to the %s.", "verbs": ["continues", "spreads out"] },
+      "den": "attic"
+    },
+    "hallway": {
+      "name": "Ruined Farmhouse, Hallway",
+      "desc": "The hallway lies in ruins: splintered floorboards, shattered lanterns, and dried blood crusted on the walls. Several doors lead to bedrooms.",
+      "ways": { "text": "The hallway %s to the %s.", "verbs": ["continues", "continues"] },
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    }
+  },
+  "rooms": [
+    {
+      "id": "olgam_farmstead_farmhouse_entrance",
+      "at": [-27, 41, 0],
+      "exits": {
+        "east": "olgam_farmstead_farmhouse_kitchen",
+        "north": "sitting_room",
+        "west": "olgam_farmstead_farmhouse_hallway_1",
+        "south": "olgam_farmstead_lane_21"
+      },
+      "name": "Ruined Farmhouse, Entrance",
+      "desc": "A heavy door hangs askew, revealing a hearth with cold embers. The scent of old bread lingers in the air. East leads to a dim kitchen; west opens to a silent hallway.",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_kitchen",
+      "at": [-26, 41, 0],
+      "exits": { "west": "olgam_farmstead_farmhouse_entrance", "north": "larder" },
+      "name": "Ruined Farmhouse, Kitchen",
+      "desc": "A massive stew pot sits cold on the hearth, its interior crusted with dried blood. Rotten grain lies in a sack, and splatters of red stain the walls. The air reeks of decay and iron. The front door, once sturdy oak, lies in ruins; broken down from the inside.",
+      "den": "goblins"
+    },
+    {
+      "id": "larder",
+      "at": [-26, 42, 0],
+      "exits": { "south": "olgam_farmstead_farmhouse_kitchen" },
+      "name": "Ruined Farmhouse, Larder",
+      "desc": "Rusted canning jars line the walls, their contents spoiled or plundered. A meat hook dangles from the ceiling, the corpse of one of the farmers hangs there, half-consumed.",
+      "den": "larder"
+    },
+    {
+      "id": "sitting_room",
+      "at": [-27, 42, 0],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_entrance",
+        "north": "olgam_farmstead_farm_path_junction_1"
+      },
+      "name": "Ruined Farmhouse, Sitting Room",
+      "desc": "A shattered fireplace dominates the room. Broken furniture lies in splinters, and dried blood crusted on the walls. A pair of deer antlers hang askew above the fireplace while the remains of a herding dog remain on a spit inside, burned to a crisp and half consumed. A door leading behing the farmhouse is in splinters, broken in from the outside.",
+      "den": "goblins"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_hallway_1",
+      "at": [-28, 41, 0],
+      "exits": {
+        "east": "olgam_farmstead_farmhouse_entrance",
+        "west": "olgam_farmstead_farmhouse_hallway_2",
+        "north": "olgam_farmstead_farmhouse_master_bedroom"
+      },
+      "kind": "hallway"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_hallway_2",
+      "at": [-29, 41, 0],
+      "exits": {
+        "east": "olgam_farmstead_farmhouse_hallway_1",
+        "west": "olgam_farmstead_farmhouse_hallway_3",
+        "north": "olgam_farmstead_farmhouse_older_boys_room"
+      },
+      "kind": "hallway"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_hallway_3",
+      "at": [-30, 41, 0],
+      "exits": {
+        "east": "olgam_farmstead_farmhouse_hallway_2",
+        "west": "olgam_farmstead_farmhouse_hallway_4",
+        "north": "olgam_farmstead_farmhouse_childrens_room"
+      },
+      "kind": "hallway"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_hallway_4",
+      "at": [-31, 41, 0],
+      "exits": {
+        "east": "olgam_farmstead_farmhouse_hallway_3",
+        "north": "olgam_farmstead_farmhouse_study",
+        "up": "olgam_farmstead_farmhouse_attic_0_0"
+      },
+      "kind": "hallway",
+      "detail": "A door leading into the ceiling lies open, and a cool draft flows into the hall."
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_master_bedroom",
+      "at": [-28, 42, 0],
+      "exits": { "south": "olgam_farmstead_farmhouse_hallway_1" },
+      "name": "Ruined Farmhouse, Master Bedroom",
+      "desc": "A master bed frame lies overturned, its curtains torn. A child's toy horse rests under a broken window.",
+      "den": "bedroom"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_older_boys_room",
+      "at": [-29, 42, 0],
+      "exits": { "south": "olgam_farmstead_farmhouse_hallway_2" },
+      "name": "Ruined Farmhouse, Older Boys' Room",
+      "desc": "Bunk beds creak in the dim light. A rusted sword leans against the wall, its hilt cracked.",
+      "den": "bedroom"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_childrens_room",
+      "at": [-30, 42, 0],
+      "exits": { "south": "olgam_farmstead_farmhouse_hallway_3" },
+      "name": "Ruined Farmhouse, Children's Room",
+      "desc": "Three small beds sit in a row, their linens tattered. A chalk drawing of a horse adorns the wall.",
+      "den": "bloods"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_study",
+      "at": [-31, 42, 0],
+      "exits": { "south": "olgam_farmstead_farmhouse_hallway_4" },
+      "name": "Ruined Farmhouse, Study",
+      "desc": "A single chair sits by a desk cluttered with ledgers and maps. A child's math tablet rests on the edge, half-erased.",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_0_0",
+      "at": [-31, 41, 1],
+      "exits": {
+        "down": "olgam_farmstead_farmhouse_hallway_4",
+        "east": "olgam_farmstead_farmhouse_attic_1_0",
+        "north": "olgam_farmstead_farmhouse_attic_0_1"
+      },
+      "kind": "attic",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_1_0",
+      "at": [-30, 41, 1],
+      "exits": {
+        "west": "olgam_farmstead_farmhouse_attic_0_0",
+        "east": "olgam_farmstead_farmhouse_attic_2_0",
+        "north": "olgam_farmstead_farmhouse_attic_1_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_2_0",
+      "at": [-29, 41, 1],
+      "exits": {
+        "west": "olgam_farmstead_farmhouse_attic_1_0",
+        "east": "olgam_farmstead_farmhouse_attic_3_0",
+        "north": "olgam_farmstead_farmhouse_attic_2_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_3_0",
+      "at": [-28, 41, 1],
+      "exits": {
+        "west": "olgam_farmstead_farmhouse_attic_2_0",
+        "east": "olgam_farmstead_farmhouse_attic_4_0",
+        "north": "olgam_farmstead_farmhouse_attic_3_1"
+      },
+      "kind": "attic",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_4_0",
+      "at": [-27, 41, 1],
+      "exits": {
+        "west": "olgam_farmstead_farmhouse_attic_3_0",
+        "east": "olgam_farmstead_farmhouse_attic_5_0",
+        "north": "olgam_farmstead_farmhouse_attic_4_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_5_0",
+      "at": [-26, 41, 1],
+      "exits": {
+        "west": "olgam_farmstead_farmhouse_attic_4_0",
+        "north": "olgam_farmstead_farmhouse_attic_5_1"
+      },
+      "kind": "attic",
+      "detail": "A cracked window frames the withered corn field, the stalks bending in the wind."
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_0_1",
+      "at": [-31, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_0_0",
+        "east": "olgam_farmstead_farmhouse_attic_1_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_1_1",
+      "at": [-30, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_1_0",
+        "west": "olgam_farmstead_farmhouse_attic_0_1",
+        "east": "olgam_farmstead_farmhouse_attic_2_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_2_1",
+      "at": [-29, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_2_0",
+        "west": "olgam_farmstead_farmhouse_attic_1_1",
+        "east": "olgam_farmstead_farmhouse_attic_3_1"
+      },
+      "kind": "attic",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_3_1",
+      "at": [-28, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_3_0",
+        "west": "olgam_farmstead_farmhouse_attic_2_1",
+        "east": "olgam_farmstead_farmhouse_attic_4_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_4_1",
+      "at": [-27, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_4_0",
+        "west": "olgam_farmstead_farmhouse_attic_3_1",
+        "east": "olgam_farmstead_farmhouse_attic_5_1"
+      },
+      "kind": "attic"
+    },
+    {
+      "id": "olgam_farmstead_farmhouse_attic_5_1",
+      "at": [-26, 42, 1],
+      "exits": {
+        "south": "olgam_farmstead_farmhouse_attic_5_0",
+        "west": "olgam_farmstead_farmhouse_attic_4_1"
+      },
+      "kind": "attic",
+      "spawn": { "group": "Wanderer", "levels": [0, 0] }
+    }
+  ]
+}

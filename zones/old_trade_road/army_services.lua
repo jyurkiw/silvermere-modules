@@ -5,8 +5,8 @@
 -- The two shops go by the camp's supplies (supplies.lua). At 0 and 1 the quartermaster keeps back all but food and
 -- light, and the forge is cold. At 4 and 5 the smith sells her best. The surgeon and the yard never depend on them.
 --
--- Returns { STORE, SMITHY, INFIRMARY, YARD }, the shops' numbers for army_camp.lua's rooms, and ready() for once
--- those are defined.
+-- Returns { STORE, SMITHY, SHORT, PLENTY, PLAIN, FINEST }, and ready() for once the rooms (areas/army_camp.json) are
+-- defined.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -19,8 +19,6 @@ M.SHORT, M.PLENTY = 1, 4   -- supplies at this or below, and at this or above
 -- what they sell is in shops/camp/, and who may train in trainers/army_camp_yard.json
 M.STORE = sm.id.shop('army_camp_store')
 M.SMITHY = sm.id.shop('army_camp_forge')
-M.INFIRMARY = sm.id.shop('army_camp_surgery')
-M.YARD = sm.id.trainer('army_camp_yard')
 
 -- ---------------------------------------------------------------- what's kept back
 

@@ -1,0 +1,135 @@
+{
+  "id": "road_north",
+  "notes": "The road past the orc hole, worse and worse kept, to the gorge. design/goatpath.md, section 1",
+  "map": "old_trade_road",
+  "dens": {
+    "lookout": {
+      "group": "Wanderer",
+      "monsters": [
+        { "monster": 18 },
+        { "monster": "half_orc_mercenary" }
+      ],
+      "count": { "1": 1 },
+      "delay": 5
+    }
+  },
+  "kinds": {
+    "trade_road_34": {
+      "name": "The Old Trade Road",
+      "desc": "Nobody has mended this part of the old trade road for a long time. Paving stones are missing, and the holes they left are full of rainwater.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Wanderer" }
+    },
+    "trade_road_38": {
+      "name": "The Old Trade Road",
+      "desc": "Grass has taken the old trade road here. Only the kerbstones still show where the wagons went, and thorn has grown over some of those.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Wanderer" }
+    },
+    "trade_road_43": {
+      "name": "The Old Trade Road",
+      "desc": "It takes a good eye to see that this was ever a road. A few stones lie in the heather in what might be a line, and the ground falls away to the north.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Wanderer" }
+    }
+  },
+  "rooms": [
+    {
+      "id": "trade_road_34",
+      "at": [-40, 28, 0],
+      "exits": { "south": "trade_road_33", "north": "trade_road_35" },
+      "kind": "trade_road_34",
+      "detail": "Behind the bank to the west, war chants come and go on the wind."
+    },
+    {
+      "id": "trade_road_35",
+      "at": [-40, 29, 0],
+      "exits": { "south": "trade_road_34", "northwest": "trade_road_36" },
+      "kind": "trade_road_34"
+    },
+    {
+      "id": "trade_road_36",
+      "at": [-41, 30, 0],
+      "exits": {
+        "southeast": "trade_road_35",
+        "west": "trade_road_37",
+        "southwest": "goatpath_1",
+        "north": "raiders_camp_1"
+      },
+      "name": "A Crossing",
+      "desc": "The old trade road is cut here by a track, trodden into the ground by hooves and a great many boots. It comes down out of the crags to the north and goes off to the southwest, behind the orc hole. Goat skulls on poles stand to either side, and a rearing black horse is daubed on a stone. The road runs west and southeast.",
+      "spawn": { "group": "Wanderer" }
+    },
+    {
+      "id": "trade_road_37",
+      "at": [-42, 30, 0],
+      "exits": { "east": "trade_road_36", "northwest": "trade_road_38" },
+      "kind": "trade_road_34",
+      "detail": "Something with small hooves has crossed here, and something heavier after it."
+    },
+    {
+      "id": "trade_road_38",
+      "at": [-43, 31, 0],
+      "exits": { "southeast": "trade_road_37", "west": "trade_road_39" },
+      "kind": "trade_road_38",
+      "den": "lookout"
+    },
+    {
+      "id": "trade_road_39",
+      "at": [-44, 31, 0],
+      "exits": { "east": "trade_road_38", "northwest": "trade_road_40" },
+      "kind": "trade_road_38",
+      "detail": "A milestone leans in the ditch. Somebody has cut a horse's head into it."
+    },
+    {
+      "id": "trade_road_40",
+      "at": [-45, 32, 0],
+      "exits": { "southeast": "trade_road_39", "north": "trade_road_41" },
+      "kind": "trade_road_38"
+    },
+    {
+      "id": "trade_road_41",
+      "at": [-45, 33, 0],
+      "exits": { "south": "trade_road_40", "north": "trade_road_42" },
+      "kind": "trade_road_38",
+      "detail": "There's a ring of stones with warm ashes in it.",
+      "den": "lookout"
+    },
+    {
+      "id": "trade_road_42",
+      "at": [-45, 34, 0],
+      "exits": { "south": "trade_road_41", "northwest": "trade_road_43" },
+      "kind": "trade_road_38",
+      "detail": "The wind has a cold edge, and there's a sound of water, a long way down."
+    },
+    {
+      "id": "trade_road_43",
+      "at": [-46, 35, 0],
+      "exits": { "southeast": "trade_road_42", "west": "trade_road_44" },
+      "kind": "trade_road_43",
+      "detail": "An old wagon wheel stands propped against nothing."
+    },
+    {
+      "id": "trade_road_44",
+      "at": [-47, 35, 0],
+      "exits": { "east": "trade_road_43", "northwest": "trade_road_45" },
+      "kind": "trade_road_43",
+      "den": "lookout"
+    },
+    {
+      "id": "trade_road_45",
+      "at": [-48, 36, 0],
+      "exits": { "southeast": "trade_road_44", "northwest": "trade_road_46" },
+      "kind": "trade_road_43",
+      "detail": "The heather is torn up, as if something had been dragged through it."
+    },
+    {
+      "id": "trade_road_46",
+      "at": [-49, 37, 0],
+      "exits": { "southeast": "trade_road_45", "north": "gorge_bridge_middle" },
+      "name": "The New Bridge, South End",
+      "desc": "Two old stone piers stand in the gorge, one behind the other, and somebody has laid new timber over them. The planks are still yellow. A wagon wheel, the merchants' sign, is burned into the rail on either side. The old trade road goes out over the gorge to the north, and back southeast through the heather.",
+      "spawn": { "group": "Wanderer" }
+    }
+  ]
+}

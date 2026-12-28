@@ -698,6 +698,9 @@ Each way:
   registration. The road's tests (`zones/old_trade_road/tests/road.rs`) type JUMP and count the
   landings.
 
+**For a room that's already made,** `rooms.commands(map, room, commands)` gives it the same commands. Each `to` is a
+room by its map and number.
+
 ### A room's own hooks: `on`
 
 A room can carry its own [room hooks](https://github.com/jyurkiw/silvermere-lua/blob/main/docs/scripting.md#room-hooks),
@@ -907,3 +910,9 @@ The lines go in that order, with `N:` last. The game walks the list and stops at
 with a 1-in-10 chance, so the last line is the likeliest: with `keep = true`, most spawns keep
 their own name.
 <!-- ANCHOR_END: builders -->
+
+## `commons.areas`
+
+For the server, not for your Lua. When a pack's `areas/*.json` gives a room an `arena`, a `den` or `commands`, the
+server hands them to this file, which makes them with `commons.spawns` and `commons.rooms`. So a pack with any of the
+three needs `commons`, 0.9.0 or later, in its `depends`.
