@@ -30,6 +30,7 @@
 --   rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 }   -- stock spawning
 --   rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 }  -- a stock lair
 --   rooms.lair{ type = 'arena-spawn', monsters = { 50, 6 }, min = 2, max = 5 }   -- an arena
+--   rooms.lair{ type = 'budget', monsters = { 50, 6 }, budget = 90 }             -- more for more characters
 --   rooms.lair{ type = 'den', monsters = { 50, 6 }, count = { [2] = 1, [3] = 2 }, delay = 5 }
 --   -- either one as `spawn` on a room, on rooms.existing, on rooms.side_room, or on a path
 --   -- (and by step, in its path_spawn_list)
@@ -56,6 +57,7 @@
 -- README.md beside this file has each function's fields.
 
 local spawns = sm.require('packs.commons.spawns')
+local lairs = sm.require('packs.commons.lairs')
 
 local M = {}
 
@@ -98,7 +100,7 @@ M.GROUPS = { Lair = 0, Wanderer = 1, NPC = 2, Living = 3, Random = 4, Guard = 5,
 for n = 1, 30 do M.GROUPS['Group' .. n] = 5 + n end
 
 -- The kinds of lair rooms.lair makes.
-M.LAIR_TYPES = { basic = true, ['arena-spawn'] = true, den = true }
+M.LAIR_TYPES = { basic = true, ['arena-spawn'] = true, den = true, budget = true }
 
 -- `name` in `pack`'s namespace; a name that already has one is left as it is.
 local function qualify(pack, name)
@@ -273,12 +275,14 @@ local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, m
 --     turns `delay` on. `always` (optional) lists monsters the room keeps one of each,
 --     spawned before the list's. `group` (optional) is the room's type for wanderers. The room
 --     spawns nothing on its own (no level band) and holds `max`; commons.spawns does the rest.
+--   'budget': each character who walks in brings monsters, until its budget is spent. The fields of
+--     commons.lairs.lair but the room, and `group` as above.
 -- For a room's `spawn`.
 M.lair = public(function(opts)
   if type(opts) ~= 'table' then fail('lair', 'lair{ group = ..., ... }') end
   local kind = opts.type or 'basic'
   if not M.LAIR_TYPES[kind] then
-    fail('lair', ("type is 'basic', 'arena-spawn' or 'den': not %s"):format(tostring(opts.type)))
+    fail('lair', ("type is 'basic', 'budget', 'arena-spawn' or 'den': not %s"):format(tostring(opts.type)))
   end
   if kind == 'basic' then
     local f = spawn_fields('lair', opts)
@@ -286,6 +290,24 @@ M.lair = public(function(opts)
     f.spawn = 'lair'
     f.lair_type = 'basic'
     return f
+  end
+  if kind == 'budget' then
+    local own = {}
+    for k, v in pairs(opts) do
+      if k ~= 'type' and k ~= 'group' then own[k] = v end
+    end
+    if own.map ~= nil or own.room ~= nil then fail('lair', 'budget: the room is the one it is given to') end
+    if own.band ~= nil and type(own.band) == 'table' and type(own.band.group) == 'string' then
+      own.band = { group = group_number('lair', own.band.group), minlevel = own.band.minlevel,
+        maxlevel = own.band.maxlevel }
+    end
+    local l, why = lairs.check(own)
+    if not l then fail('lair', 'budget: ' .. why) end
+    return {
+      spawn = 'lair', lair_type = 'budget', budget = own,
+      mongroup = opts.group ~= nil and group_number('lair', opts.group) or nil,
+      minlevel = 0, maxlevel = 0, maxmonsters = l.limit,
+    }
   end
   if kind == 'den' then
     for k in pairs(opts) do
@@ -547,7 +569,7 @@ end)
 local function add_spawn(def, spawn)
   if spawn == nil then return end
   for k, v in pairs(spawn) do
-    if k ~= 'spawn' and k ~= 'lair_type' and k ~= 'arena' and k ~= 'den' then def[k] = v end
+    if k ~= 'spawn' and k ~= 'lair_type' and k ~= 'arena' and k ~= 'den' and k ~= 'budget' then def[k] = v end
   end
 end
 
@@ -1455,7 +1477,7 @@ M.define = public(function(g, opts)
       end
     end
     sm.define.room(def)
-    if number == nil and ((r.spawn and (r.spawn.arena or r.spawn.den)) or r.commands) then
+    if number == nil and ((r.spawn and (r.spawn.arena or r.spawn.den or r.spawn.budget)) or r.commands) then
       map, number = def.map, sm.id.room(def.id, def.map)
     end
     if r.commands then
@@ -1474,6 +1496,12 @@ M.define = public(function(g, opts)
       spawns.room { map = map, room = number, monsters = a.monsters, max = a.max,
         per_player = true, min = a.min, per_round = a.per_round, chance = a.chance,
         delay = a.delay, always = a.always }
+    end
+    if r.spawn and r.spawn.budget then
+      local own = {}
+      for k, v in pairs(r.spawn.budget) do own[k] = v end
+      own.map, own.room = map, number
+      lairs.lair(own)
     end
     if r.spawn and r.spawn.den then
       local d = r.spawn.den

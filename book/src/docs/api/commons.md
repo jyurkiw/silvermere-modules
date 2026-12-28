@@ -110,6 +110,47 @@ The direction that leads out of room `to` back to room `from`, each `{ map = n, 
 
 A list of a room's exit directions, in a random order. **Tier:** any.
 
+## `commons.lairs`
+
+Lairs that grow with the characters who walk in.
+
+### `lairs.lair{ ... }`
+
+Makes a room a lair with a budget. Each character who walks in brings monsters, once a cooldown, and each monster takes its cost from the budget. Called at load, once for a room.
+
+The fields are `map` and `room`, and those of [`rooms.lair { type = 'budget' }`](commons-builders.md#lairs-with-a-budget) but `type` and `group`. In `band`, `group` is a number here.
+
+```lua
+commons.lairs.lair{ map = MAP, room = HOLE,
+  monsters = { { TRIBESMAN, weight = 3 }, { SHAMAN, most = 1 } }, budget = 150 }
+```
+
+The names are kinds' numbers the pack looked up. For a room you make, `rooms.lair` does this for you. For one of the game's own, set `maxlevel = 0` in the room, or the game goes on making monsters there too.
+
+### `lairs.cost(kind, formula)`
+
+What a kind of monster costs, by its number, with `formula` in place of any of the usual numbers (or `nil`). **Returns** the cost, the rounds it lasts and its damage a round, or `nil` for a kind there isn't. **Tier:** any, but not at load: there are no monsters then.
+
+### `lairs.problems()`
+
+A list of lines, one for each lair of any pack that stays empty because it can't be: a budget too small, a monster there isn't. Empty when all is well. For a pack's test. **Tier:** Action, and not at load.
+
+### `lairs.look(map, room)`
+
+How a room's lair stands, or `nil` for a room that isn't one. **Tier:** Action, and not at load.
+
+| Field | What it is |
+|---|---|
+| `budget`, `least` | Its budget, and the least it has to pay for |
+| `costs` | Each kind's cost, by its number |
+| `alive` | How many of its monsters are alive |
+| `left`, `over` | What's left of the budget and when the cooldown is over, in `sm.now()`'s seconds. `nil` when it's ready to fill |
+| `why` | Only for one that can't be: what's wrong with it |
+
+### `lairs.check(t)`
+
+Checks the fields of a `lairs.lair` table, but for its map and room. At load. **Returns** the lair with what was left out filled in, or `nil` and what's wrong. It's for a builder that wants the error where the lair is written.
+
 ## `commons.spawns`
 
 ### `spawns.room{ ... }`

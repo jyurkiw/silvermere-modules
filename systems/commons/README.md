@@ -501,6 +501,7 @@ through. Pass either one as `spawn`:
 |---|---|
 | `'basic'` (left out) | A stock lair, filled by the game's own spawner from a monster type. The fields below. |
 | `'arena-spawn'` | A lair filled from a list of monsters, as an arena is: one monster a player. Its own fields, [below](#arena-spawn-lairs). |
+| `'budget'` | A lair that grows with the characters who walk in, until its budget is spent. Its own fields, [below](#lairs-with-a-budget). |
 | `'den'` | A lair drawn anew each time from a list: so many monsters, on odds you give. Its own fields, [below](#dens). |
 
 The fields of `rooms.spawn_group` and a basic `rooms.lair`:
@@ -550,6 +551,80 @@ rooms.path(g, {
 rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
     spawn = rooms.spawn_group { group = 'Wanderer', minlevel = 1, maxlevel = 2, maxmonsters = 2 } })
 ```
+
+#### Lairs with a budget
+
+`rooms.lair { type = 'budget', ... }` has more in it for a party than for one. Each character who walks in brings
+from `min` to `most` monsters, once, and each monster takes its cost from the lair's budget. When the budget is
+spent, no more come. Nobody's level makes a difference.
+
+| Field | What it is | Left out |
+|---|---|---|
+| `type` | `'budget'` (required). | |
+| `monsters` | The monsters it draws from: numbers, or `{ number, weight = n, cost = n, most = n }`. `weight` is how often against the others, `cost` is used in place of what's worked out, and `most` is the most of that kind alive at once. | give this or `band` |
+| `band` | In place of `monsters`, what the game would draw from: `{ group = 'Group13', minlevel = 2000, maxlevel = 2002 }`. They're `genindex` numbers, not levels. | |
+| `budget` | What all its monsters may cost together (required, here or in the pack's settings). | |
+| `min`, `most` | The fewest and the most that come for each character. | 1, 2 |
+| `cooldown` | Minutes from the first that came until the budget is whole again and everybody may bring more. | 5 |
+| `window` | Seconds from the first that came in which other characters bring theirs. Then what's left of the budget is gone until the cooldown is over. `false`: it stays open all the cooldown. | 9 |
+| `auto` | When a cooldown is over with characters still in the room, the percent it fills around them. Tried once a cooldown. 0: never. | 35 |
+| `limit` | The most of its monsters alive at once, whatever the budget, 1 to 15. | 15 |
+| `always` | Kinds that come first, one of each, when it starts to fill. They're paid for, and part of the first character's share. | none |
+| `when` | A function. Monsters come only while it returns `true`. | always |
+| `formula` | Numbers for working out costs, in place of the usual ones (below). | |
+| `group` | The room's monster type, by name or number, for wanderers. It spawns nothing from it. | |
+
+```lua
+rooms.side_room(g, 'path_9', rooms.NE, {
+    id = 'goblin_hole', name = 'A Goblin Hole', desc = '...',
+    spawn = rooms.lair { type = 'budget',
+        monsters = { { TRIBESMAN, weight = 3 }, { SHAMAN, most = 1 } },
+        budget = 150, min = 1, most = 2, cooldown = 5 },
+})
+```
+
+A tribesman costs 22 and a shaman 42. One character finds one or two of them. A party of four that walks in together
+finds from four to eight, or as many as 150 pays for: six tribesmen, or a shaman and four.
+
+- **A budget has to pay for `min` of its cheapest,** and for `always`. One that doesn't leaves the lair empty, and the
+  server's log says which room and why. In a pack's test, `commons.lairs.problems()` lists them, in a hook.
+- **What a monster costs** is what it would do to one weak fighter before that fighter killed it: its hit points, AC
+  and DR, times its damage for its energy and how often it hits. Twice as tough and twice as hard is twice the cost. What
+  a script does, poison and summoning aren't counted: give those monsters a `cost`.
+  [Every zone monster's cost](https://github.com/jyurkiw/silvermere-modules/blob/main/design/lairs/costs.md) is listed.
+- **Those still alive when a cooldown ends** are paid for out of the new budget, so it never piles up.
+- **For a boss,** give a budget of its cost: one comes, whoever walks in.
+
+**For a whole pack,** put the numbers most of its lairs share in its `pack.toml`. A lair's own fields go before them:
+
+```toml
+[settings.lair]
+cooldown = 8
+auto = 20
+
+[settings.lair.formula]
+damage = 60
+```
+
+<details><summary>The formula's numbers</summary>
+
+They're the fighter each monster is measured against, always the same one:
+
+| Number | What it is | Usual |
+|---|---|---|
+| `attack` | Their attack value, against the monster's AC | 90 |
+| `damage` | What they do in a round when all of it lands. The monster's DR comes off | 25 |
+| `ac` | Their armour class, against the monster's accuracy | 25 |
+| `dr` | What each blow at them loses | 1 |
+| `least` | The least a monster counts as doing in a round, for one that hardly hurts | 1 |
+| `power` | How fast the cost rises. 0.5 is a square root | 0.5 |
+| `scale` | What it's all multiplied by. It changes the size of the numbers and nothing else, so change the budgets with it | 10 |
+
+For monsters of level 40 a stronger fighter tells them apart better. Only the monsters of one lair are ever compared.
+
+</details>
+
+The reasons for all this are in [design/lairs](https://github.com/jyurkiw/silvermere-modules/blob/main/design/lairs/README.md).
 
 #### Dens
 
@@ -913,6 +988,6 @@ their own name.
 
 ## `commons.areas`
 
-For the server, not for your Lua. When a pack's `areas/*.json` gives a room an `arena`, a `den` or `commands`, the
-server hands them to this file, which makes them with `commons.spawns` and `commons.rooms`. So a pack with any of the
-three needs `commons`, 0.9.0 or later, in its `depends`.
+For the server, not for your Lua. When a pack's `areas/*.json` gives a room an `arena`, a `den`, a `lair` with a budget or `commands`, the
+server hands them to this file, which makes them with `commons.spawns`, `commons.lairs` and `commons.rooms`. So a pack with any of
+them needs `commons` in its `depends`: 0.9.0 or later, and 0.10.0 for a `lair` with a budget.

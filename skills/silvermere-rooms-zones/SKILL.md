@@ -57,7 +57,10 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    `path_spawn_list`. Don't also give the raw `mongroup`/`minlevel`/... fields. A room filled
    from a list, one monster a player (an orc hole, an arena), is
    `rooms.lair{ type = 'arena-spawn', monsters, min, max, per_round }`, never a hand-written
-   `sm.room.on('tick')` loop. One room in the middle of a path that's unlike the rest (a bridge) is `path_room_list = { [n] = spec }`
+   `sm.room.on('tick')` loop. A lair that should have more in it for a party than for one is
+   `rooms.lair{ type = 'budget', monsters, budget, min, most, cooldown }`: each character who walks in brings
+   `min` to `most`, and each monster takes its cost from `budget` (`design/lairs/costs.md` lists costs; the pack's test
+   asserts that `commons.lairs.problems()` is empty). One room in the middle of a path that's unlike the rest (a bridge) is `path_room_list = { [n] = spec }`
    on the path; never key an addendum, spawn or handler to its number. A door or gate is `rooms.door{ gate, lock, bonus, open_steps, key }`, given on a link (`{ exit = ... }`), a path's
    `path_exit_list`, or a side room's `via`; commons makes both sides, as the server needs. An exit taken by its words (GO PATH) is
    `rooms.command_exit{ words, you, leave, arrive, back }`, given in the same places; it isn't listed, so hint at it in the description. One room off another is `rooms.side_room(g, from, dir, spec)`

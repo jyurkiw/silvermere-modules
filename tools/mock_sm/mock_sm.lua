@@ -432,6 +432,7 @@ local mock = area('sm', {
   require = sm_require,
   store = store_handle,
   tier = function() return 'action' end,
+  settings = function() return {} end,
   id = area('sm.id', {
     map = numberer('map', 18),
     room = function(name, map) return id_room(name, map) end,

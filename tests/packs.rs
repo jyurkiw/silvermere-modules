@@ -30,6 +30,8 @@ mod book_world_event;
 mod commons;
 #[path = "../systems/commons/tests/combat.rs"]
 mod commons_combat;
+#[path = "../systems/commons/tests/lairs.rs"]
+mod commons_lairs;
 #[path = "../systems/commons/tests/monsters.rs"]
 mod commons_monsters;
 #[path = "../systems/commons/tests/powers.rs"]
