@@ -38,7 +38,7 @@ end = walk(n2_pos, BRANCH, nxt, rooms, links, marks)
 fork = next(p for p, r in rooms.items() if r == end - 1)
 end = walk(fork, NORTH, end, rooms, links, marks)
 
-# the old goatpath and its dead ends (zones/old_trade_road/goatpath.lua): from where, its name, the steps
+# the old goatpath and its dead ends (zones/old_trade_road/areas/goatpath.json): from where, its name, the steps
 GOATPATH = [
     (36, 'g', 'SW S S S S S SE S SE SE E SE SE E SE E E E'),
     (36, 'n', 'N NE N'), ('n3', 'B', 'N'), ('n3', 'T', 'W'), ('n3', 'C', 'E'),

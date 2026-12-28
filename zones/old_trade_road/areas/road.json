@@ -1,0 +1,442 @@
+{
+  "id": "road",
+  "notes": [
+    "The Old Trade Road, from the Western Gate (1/47) to the orc hole.",
+    "design/old_trade_road.md"
+  ],
+  "map": "old_trade_road",
+  "name": "The Old Trade Road",
+  "kinds": {
+    "trade_road": {
+      "name": "The Old Trade Road",
+      "desc": "The old trade road continues west, its paving stones worn smooth by generations of wagon wheels. To the east lies the road back to the city of Silvermere and open fields spread out around you.",
+      "ways": {
+        "text": "The road %s into the distance to the %s.",
+        "verbs": ["runs", "spreads out"]
+      },
+      "spawn": { "group": "Wanderer", "levels": [4, 4], "most": 1, "delay": 10 }
+    }
+  },
+  "rooms": [
+    {
+      "id": "western_gate",
+      "stock": "1/47",
+      "exits": { "west": "trade_road_1" },
+      "name": "Western Gate",
+      "desc": "Before you stands the Western Gates of Silvermere. Smaller than the Main gates across the city, they stand over ten feet high, and are made of three foot thick, steel-banded hardwood. A guard tower stands north of the gate, manned by a lone sentry. Westwall St. continues to the north and south, while Crown street angles off to the east.",
+      "arena": {
+        "group": "Wanderer",
+        "monsters": [
+          { "monster": "royal_army_soldier" },
+          { "monster": "royal_army_archer" },
+          { "monster": "royal_army_engineer" },
+          { "monster": "royal_army_witchunter" }
+        ],
+        "least": 6,
+        "most": 6,
+        "per_round": 6,
+        "delay": 10
+      }
+    },
+    {
+      "id": "trade_road_1",
+      "at": [-21, 6, 0],
+      "exits": { "east": "1/47", "west": "trade_road_2" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_2",
+      "at": [-22, 6, 0],
+      "exits": { "east": "trade_road_1", "west": "trade_road_3" },
+      "kind": "trade_road",
+      "detail": "Flies swarm the rotting carcas of a farmer's cow that lies nearby; food for wild dogs.",
+      "lair": { "monster": 50, "most": 2, "delay": 3 }
+    },
+    {
+      "id": "trade_road_3",
+      "at": [-23, 6, 0],
+      "exits": { "east": "trade_road_2", "west": "trade_road_4" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_4",
+      "at": [-24, 6, 0],
+      "exits": { "east": "trade_road_3", "west": "trade_road_5" },
+      "kind": "trade_road",
+      "detail": "Dead bushes are stacked conspicuously by the side of the road as though something were using them to hide.",
+      "lair": { "monster": "goblin_tribesman", "most": 1, "delay": 1 }
+    },
+    {
+      "id": "trade_road_5",
+      "at": [-25, 6, 0],
+      "exits": { "east": "trade_road_4", "northwest": "trade_road_6" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_6",
+      "at": [-26, 7, 0],
+      "exits": {
+        "southeast": "trade_road_5",
+        "north": "trade_road_7",
+        "southwest": {
+          "to": "hidden_trail_1",
+          "words": ["go trail", "enter trail", "walk trail"],
+          "texts": {
+            "you": "You slip off the road and onto a narrow game trail, pushing through the weeds.",
+            "leaves": "%s slips off the road into the weeds, and is gone.",
+            "arrives": "%s pushes through the weeds onto the trail."
+          }
+        }
+      },
+      "kind": "trade_road",
+      "detail": "You almost miss an old game trail heading to the southwest, as your eyes slide over the break in the foliage without really focusing."
+    },
+    {
+      "id": "trade_road_7",
+      "at": [-26, 8, 0],
+      "exits": { "south": "trade_road_6", "north": "trade_road_8" },
+      "kind": "trade_road",
+      "detail": "You can hear the soft sound of a low stringed instrument in the distance."
+    },
+    {
+      "id": "trade_road_8",
+      "at": [-26, 9, 0],
+      "exits": { "south": "trade_road_7", "northwest": "trade_road_9" },
+      "kind": "trade_road",
+      "lair": { "monster": "carniverous_giant_cicada", "most": 1, "delay": 1 }
+    },
+    {
+      "id": "trade_road_9",
+      "at": [-27, 10, 0],
+      "exits": { "southeast": "trade_road_8", "northwest": "trade_road_10" },
+      "kind": "trade_road",
+      "detail": "You can hear the soft sound of a low stringed instrument in the distance."
+    },
+    {
+      "id": "trade_road_10",
+      "at": [-28, 11, 0],
+      "exits": { "southeast": "trade_road_9", "west": "trade_road_11" },
+      "kind": "trade_road",
+      "lair": { "monster": 50, "most": 1, "delay": 2 }
+    },
+    {
+      "id": "trade_road_11",
+      "at": [-29, 11, 0],
+      "exits": { "east": "trade_road_10", "northwest": "trade_road_12" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_12",
+      "at": [-30, 12, 0],
+      "exits": { "southeast": "trade_road_11", "north": "trade_road_13" },
+      "kind": "trade_road",
+      "lair": { "monster": "giant_cane_toad", "most": 1, "delay": 2 }
+    },
+    {
+      "id": "trade_road_13",
+      "at": [-30, 13, 0],
+      "exits": { "south": "trade_road_12", "north": "western_bridge_south" },
+      "kind": "trade_road",
+      "arena": {
+        "group": "Wanderer",
+        "always": ["giant_poison_toad", "goblin_hexer"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 4
+      }
+    },
+    {
+      "id": "western_bridge_south",
+      "at": [-30, 14, 0],
+      "exits": { "south": "trade_road_13", "north": "western_bridge" },
+      "name": "The Western Bridge",
+      "desc": "The old trade road gives way to a sturdy wooden bridge over the Silver River. Its planks have seen better days, and the railings sag in places. Further out on the bridge, royal army soldiers stand guard.",
+      "spawn": { "group": "Wanderer" },
+      "commands": {
+        "jump": {
+          "usage": "Jump which way? East or west, over the railing into the river.",
+          "ways": {
+            "east": {
+              "to": [
+                { "room": "1/2377", "weight": 40 },
+                { "room": "1/2378", "weight": 60 }
+              ],
+              "you": "You climb the east railing and leap into the Silver River!",
+              "room": "%s climbs the east railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            },
+            "west": {
+              "to": [
+                { "room": "1/2381", "weight": 60 },
+                { "room": "1/2370", "weight": 40 }
+              ],
+              "you": "You climb the west railing and leap into the Silver River!",
+              "room": "%s climbs the west railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "western_bridge",
+      "at": [-30, 15, 0],
+      "exits": { "south": "western_bridge_south", "north": "western_bridge_north" },
+      "name": "The Western Bridge",
+      "desc": "This sturdy wooden bridge has seen better days, but a squad of royal army soldiers stand guard as a royal engineer studies the bridge, taking stock of what repairs are necessary.",
+      "arena": {
+        "group": "Wanderer",
+        "always": ["royal_army_engineer"],
+        "monsters": [
+          { "monster": "royal_army_soldier" },
+          { "monster": "royal_army_witchunter" },
+          { "monster": "royal_army_archer" }
+        ],
+        "least": 4,
+        "most": 4,
+        "per_round": 4,
+        "delay": 5
+      },
+      "commands": {
+        "jump": {
+          "usage": "Jump which way? East or west, over the railing into the river.",
+          "ways": {
+            "east": {
+              "to": [
+                { "room": "1/2377", "weight": 40 },
+                { "room": "1/2378", "weight": 60 }
+              ],
+              "you": "You climb the east railing and leap into the Silver River!",
+              "room": "%s climbs the east railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            },
+            "west": {
+              "to": [
+                { "room": "1/2381", "weight": 60 },
+                { "room": "1/2370", "weight": 40 }
+              ],
+              "you": "You climb the west railing and leap into the Silver River!",
+              "room": "%s climbs the west railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "western_bridge_north",
+      "at": [-30, 16, 0],
+      "exits": { "south": "western_bridge", "north": "trade_road_17" },
+      "name": "The Western Bridge",
+      "desc": "The sturdy wooden bridge ends here, its last planks resting on a stone footing set into the riverbank. Behind you, royal army soldiers stand guard over the bridge.",
+      "spawn": { "group": "Wanderer" },
+      "commands": {
+        "jump": {
+          "usage": "Jump which way? East or west, over the railing into the river.",
+          "ways": {
+            "east": {
+              "to": [
+                { "room": "1/2377", "weight": 40 },
+                { "room": "1/2378", "weight": 60 }
+              ],
+              "you": "You climb the east railing and leap into the Silver River!",
+              "room": "%s climbs the east railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            },
+            "west": {
+              "to": [
+                { "room": "1/2381", "weight": 60 },
+                { "room": "1/2370", "weight": 40 }
+              ],
+              "you": "You climb the west railing and leap into the Silver River!",
+              "room": "%s climbs the west railing and leaps into the river!",
+              "arrive": "%s plunges into the river from the bridge above!"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trade_road_17",
+      "at": [-30, 17, 0],
+      "exits": {
+        "south": "western_bridge_north",
+        "north": "trade_road_18",
+        "west": {
+          "to": "goatpath_18",
+          "hidden": true,
+          "on": {
+            "before_search": {
+              "lua": "goatpath.found",
+              "notes": "It is always found for an hour after a raid, and by whoever has done the captain's quest."
+            }
+          }
+        }
+      },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_18",
+      "at": [-30, 18, 0],
+      "exits": { "south": "trade_road_17", "north": "olgam_farmstead_fork" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "olgam_farmstead_fork",
+      "at": [-30, 19, 0],
+      "exits": {
+        "south": "trade_road_18",
+        "north": "trade_road_20",
+        "northeast": "olgam_farmstead_lane_1"
+      },
+      "name": "The Farmstead Fork",
+      "desc": "You stand on the Old Trade Road, where paving stones are worn smooth by wagon wheels. To the east lies the road back to Silvermere and open fields. A farmstead lane runs northeast, while smoke rises ominously in the distance. You can hear the soft sound of a low stringed instrument in the distance.",
+      "spawn": { "group": "Wanderer" },
+      "commands": {
+        "read": {
+          "usage": "Read what? There is a sign here with directions on it.",
+          "ways": {
+            "sign": {
+              "you": "The sign bears a message in broken common, \"The Olgam Farm - Beef for sale!\"",
+              "room": "%s reads the old signpost."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trade_road_20",
+      "at": [-30, 20, 0],
+      "exits": { "south": "olgam_farmstead_fork", "northwest": "trade_road_21" },
+      "kind": "trade_road",
+      "lair": { "monster": "carniverous_giant_cicada", "most": 2, "delay": 1 }
+    },
+    {
+      "id": "trade_road_21",
+      "at": [-31, 21, 0],
+      "exits": { "southeast": "trade_road_20", "west": "trade_road_22" },
+      "kind": "trade_road",
+      "detail": "You can hear the soft sound of a low stringed instrument in the distance."
+    },
+    {
+      "id": "trade_road_22",
+      "at": [-32, 21, 0],
+      "exits": { "east": "trade_road_21", "west": "trade_road_23" },
+      "kind": "trade_road",
+      "lair": { "monster": "carniverous_giant_cicada", "most": 2, "delay": 1 }
+    },
+    {
+      "id": "trade_road_23",
+      "at": [-33, 21, 0],
+      "exits": { "east": "trade_road_22", "west": "trade_road_24" },
+      "kind": "trade_road",
+      "detail": "You can hear the soft sound of a low stringed instrument in the distance."
+    },
+    {
+      "id": "trade_road_24",
+      "at": [-34, 21, 0],
+      "exits": { "east": "trade_road_23", "northwest": "trade_road_25" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_25",
+      "at": [-35, 22, 0],
+      "exits": { "southeast": "trade_road_24", "north": "trade_road_26" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_26",
+      "at": [-35, 23, 0],
+      "exits": { "south": "trade_road_25", "north": "trade_road_27" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_27",
+      "at": [-35, 24, 0],
+      "exits": { "south": "trade_road_26", "north": "trade_road_28" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_28",
+      "at": [-35, 25, 0],
+      "exits": { "south": "trade_road_27", "west": "trade_road_29", "north": "army_camp_gate" },
+      "name": "Royal Encampment Gate",
+      "desc": "The old trade road turns here, under a wall of fresh-cut logs with the bark still on. A gate stands open in it to the north, wide enough for a wagon, and the royal army's lion hangs over it on a blue flag. Beyond are rows of tents. The road runs west and south.",
+      "arena": {
+        "group": "Guard",
+        "always": ["camp_sentry"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 10
+      }
+    },
+    {
+      "id": "trade_road_29",
+      "at": [-36, 25, 0],
+      "exits": { "east": "trade_road_28", "west": "trade_road_30" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_30",
+      "at": [-37, 25, 0],
+      "exits": { "east": "trade_road_29", "west": "trade_road_31" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_31",
+      "at": [-38, 25, 0],
+      "exits": { "east": "trade_road_30", "northwest": "trade_road_32" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_32",
+      "at": [-39, 26, 0],
+      "exits": { "southeast": "trade_road_31", "northwest": "trade_road_33" },
+      "kind": "trade_road"
+    },
+    {
+      "id": "trade_road_33",
+      "at": [-40, 27, 0],
+      "exits": {
+        "southeast": "trade_road_32",
+        "northwest": "orc_hole_1",
+        "north": "trade_road_34"
+      },
+      "kind": "trade_road"
+    },
+    {
+      "id": "orc_hole_1",
+      "at": [-41, 28, 0],
+      "exits": {
+        "southeast": "trade_road_33",
+        "down": {
+          "to": "dark_entrance",
+          "words": ["go hole", "enter hole", "climb hole"],
+          "texts": {
+            "you": "You climb down into the hole, and the dark closes over you.",
+            "leaves": "%s climbs down into the hole.",
+            "arrives": "%s climbs down out of the light."
+          }
+        }
+      },
+      "name": "The Old Trade Road",
+      "desc": "A large sinkhole has opened up beside the road, and a small cave leads down. The sound of war chants echoes from within. The road returns to the southeast.",
+      "arena": {
+        "group": "Wanderer",
+        "monsters": [
+          { "monster": 50 },
+          { "monster": 6 },
+          { "monster": 48 },
+          { "monster": 18 },
+          { "monster": 479 },
+          { "monster": "goblin_tribesman" }
+        ],
+        "least": 2,
+        "most": 5,
+        "per_round": 2
+      }
+    }
+  ]
+}

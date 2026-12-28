@@ -1,0 +1,186 @@
+{
+  "id": "farm_lane",
+  "notes": "From the road up to the ruined farmhouse. design/ruined_farmstead.md",
+  "map": "old_trade_road",
+  "kinds": {
+    "lane": {
+      "name": "The Old Trade Road",
+      "desc": "Crows screech from broken fences as you walk the lane approaching the farmstead. The air smells of decay and old corn. Once bustling, now silent except for wind through skeletal stalks.",
+      "ways": {
+        "text": "The road %s into the distance to the %s.",
+        "verbs": ["runs", "spreads out"]
+      },
+      "spawn": { "group": "Wanderer", "levels": [3, 5], "most": 2, "delay": 3 }
+    }
+  },
+  "rooms": [
+    {
+      "id": "olgam_farmstead_lane_1",
+      "at": [-29, 20, 0],
+      "exits": { "southwest": "olgam_farmstead_fork", "northeast": "olgam_farmstead_lane_2" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_2",
+      "at": [-28, 21, 0],
+      "exits": { "southwest": "olgam_farmstead_lane_1", "north": "olgam_farmstead_lane_3" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_3",
+      "at": [-28, 22, 0],
+      "exits": { "south": "olgam_farmstead_lane_2", "north": "olgam_farmstead_lane_4" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_4",
+      "at": [-28, 23, 0],
+      "exits": { "south": "olgam_farmstead_lane_3", "north": "olgam_farmstead_lane_5" },
+      "kind": "lane",
+      "detail": "The body of a farmer lies here, picked half clean and now a meal for maggots. A broken pitchfork rests next to the corpse, for all the good it did.",
+      "arena": {
+        "group": "Wanderer",
+        "monsters": [
+          { "monster": "giant_cane_toad" },
+          { "monster": 50 },
+          { "monster": "carniverous_giant_cicada" }
+        ],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 2
+      }
+    },
+    {
+      "id": "olgam_farmstead_lane_5",
+      "at": [-28, 24, 0],
+      "exits": { "south": "olgam_farmstead_lane_4", "northeast": "olgam_farmstead_lane_6" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_6",
+      "at": [-27, 25, 0],
+      "exits": { "southwest": "olgam_farmstead_lane_5", "north": "olgam_farmstead_lane_7" },
+      "kind": "lane",
+      "detail": "A cow carcas blocks the middle of the lane, forcing you briefly into the corn as you walk past.",
+      "arena": {
+        "group": "Wanderer",
+        "monsters": [
+          { "monster": "giant_cane_toad" },
+          { "monster": 50 },
+          { "monster": "carniverous_giant_cicada" }
+        ],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 3
+      }
+    },
+    {
+      "id": "olgam_farmstead_lane_7",
+      "at": [-27, 26, 0],
+      "exits": { "south": "olgam_farmstead_lane_6", "north": "olgam_farmstead_lane_8" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_8",
+      "at": [-27, 27, 0],
+      "exits": { "south": "olgam_farmstead_lane_7", "northeast": "olgam_farmstead_lane_9" },
+      "kind": "lane",
+      "detail": "A shallow hole is dug behind a nearby boulder, obviously used by goblins to waylay anyone approaching from the road.",
+      "arena": {
+        "group": "Wanderer",
+        "monsters": [
+          { "monster": "giant_cane_toad" },
+          { "monster": "goblin_tribesman" },
+          { "monster": "goblin_hexer" }
+        ],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 4
+      }
+    },
+    {
+      "id": "olgam_farmstead_lane_9",
+      "at": [-26, 28, 0],
+      "exits": { "southwest": "olgam_farmstead_lane_8", "north": "olgam_farmstead_lane_10" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_10",
+      "at": [-26, 29, 0],
+      "exits": { "south": "olgam_farmstead_lane_9", "northwest": "olgam_farmstead_lane_11" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_11",
+      "at": [-27, 30, 0],
+      "exits": { "southeast": "olgam_farmstead_lane_10", "north": "olgam_farmstead_lane_12" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_12",
+      "at": [-27, 31, 0],
+      "exits": { "south": "olgam_farmstead_lane_11", "north": "olgam_farmstead_lane_13" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_13",
+      "at": [-27, 32, 0],
+      "exits": { "south": "olgam_farmstead_lane_12", "north": "olgam_farmstead_lane_14" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_14",
+      "at": [-27, 33, 0],
+      "exits": { "south": "olgam_farmstead_lane_13", "northeast": "olgam_farmstead_lane_15" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_15",
+      "at": [-26, 34, 0],
+      "exits": { "southwest": "olgam_farmstead_lane_14", "north": "olgam_farmstead_lane_16" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_16",
+      "at": [-26, 35, 0],
+      "exits": { "south": "olgam_farmstead_lane_15", "northeast": "olgam_farmstead_lane_17" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_17",
+      "at": [-25, 36, 0],
+      "exits": { "southwest": "olgam_farmstead_lane_16", "northwest": "olgam_farmstead_lane_18" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_18",
+      "at": [-26, 37, 0],
+      "exits": { "southeast": "olgam_farmstead_lane_17", "north": "olgam_farmstead_lane_19" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_19",
+      "at": [-26, 38, 0],
+      "exits": { "south": "olgam_farmstead_lane_18", "north": "olgam_farmstead_lane_20" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_20",
+      "at": [-26, 39, 0],
+      "exits": { "south": "olgam_farmstead_lane_19", "northwest": "olgam_farmstead_lane_21" },
+      "kind": "lane"
+    },
+    {
+      "id": "olgam_farmstead_lane_21",
+      "at": [-27, 40, 0],
+      "exits": {
+        "southeast": "olgam_farmstead_lane_20",
+        "north": "olgam_farmstead_farmhouse_entrance"
+      },
+      "kind": "lane"
+    }
+  ]
+}

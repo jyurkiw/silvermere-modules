@@ -1,0 +1,46 @@
+{
+  "id": "orc_shrine",
+  "notes": "Down the orc hole, in the dark. design/orc_shrine.md",
+  "map": "old_trade_road",
+  "rooms": [
+    {
+      "id": "dark_entrance",
+      "at": [-41, 28, -1],
+      "exits": {
+        "up": {
+          "to": "orc_hole_1",
+          "words": ["go hole", "enter hole", "climb hole"],
+          "texts": {
+            "you": "You haul yourself up through the hole, into the daylight.",
+            "leaves": "%s climbs up through the hole.",
+            "arrives": "%s climbs up out of the hole."
+          }
+        },
+        "north": "shadowy_shrine"
+      },
+      "name": "Dark Entrance",
+      "desc": "The cave closes in a few steps below the sinkhole, and the last of the daylight dies on walls slick with damp. Gnawed bones are heaped to either side of a path worn smooth by many feet. War chants roll out of the passage to the north. The hole back up to the road is a ragged patch overhead.",
+      "light": -225
+    },
+    {
+      "id": "shadowy_shrine",
+      "at": [-41, 29, -1],
+      "exits": { "south": "dark_entrance" },
+      "name": "Shadowy Shrine",
+      "desc": "Runes cover every wall of this chamber, orc and goblin both, daubed in blood still wet enough to glisten. A flat stone, black with old offerings, stands in the middle. To the northwest a tunnel once led in here, but its roof has come down and choked it with rubble. The only way out is to the south.",
+      "light": -225,
+      "most": 6,
+      "npc": "orc_war_shaman",
+      "on": {
+        "before_spawn": {
+          "lua": "orc_shrine.arrive",
+          "notes": "They come out of the dark, not from a direction.",
+          "texts": {
+            "guard": "An %s shoulders out of the shadows!",
+            "shaman": "The %s rises from behind the altar."
+          }
+        }
+      }
+    }
+  ]
+}

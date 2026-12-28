@@ -1,7 +1,7 @@
 -- Captain Janus's black horse emblems: a standing bounty, taken once and never finished.
 --
 --   * The emblem: the black horse the orc tribes march under (Janus's HORSE answer). A
---     monster the orc hole spawned (orc_hole_1, old_trade_road.lua) drops one 10% of the time
+--     monster the orc hole spawned (orc_hole_1) drops one 10% of the time
 --     when a player kills it, wherever it is by then. The hole's monsters are stock ones, the
 --     slums' orcs among them, so the drop goes by the room the monster came from
 --     (m.spawn_room), not by its kind: a slum orc killed in the slums never drops one.

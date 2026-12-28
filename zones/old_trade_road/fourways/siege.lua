@@ -21,7 +21,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local camp = sm.require('packs.old_trade_road.army_camp')
 local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
-local northern = sm.require('packs.old_trade_road.fourways.road').NORTHERN
+local northern = sm.require('packs.old_trade_road.monsters.northern')
 local ROADS = sm.require('packs.old_trade_road.fourways.roads_out').ROADS
 local SOLDIER = sm.require('packs.old_trade_road.monsters.fourways_soldiers').PATROL
 

@@ -6,6 +6,8 @@ The `old_trade_road` pack builds a new zone west of the city. So far it does two
 
 This tutorial goes through both, and then shows how to add rooms of your own and put monsters in them.
 
+> **The pack's rooms are JSON now.** They were moved out of Lua into [`areas/`](https://github.com/jyurkiw/silvermere-modules/tree/main/zones/old_trade_road/areas), a file for each place, where the studio can show them on a map and change them. The Lua here still works, and is what to use for rooms a script makes up as it goes, like the corn maze's. The code below isn't in the pack any more.
+
 > **Sections 3 to 7 write every room out in full, on purpose.** The gate's change, the first room, every exit and the way back from each are written by hand, so you can see the base structure a room is made of and what each piece does. Real packs don't build zones this way: [section 8](#8-a-zone-as-a-graph-with-commons) builds the same gate and road with commons' room graph, which writes the exits both ways and the descriptions for you, and then goes on to branches and loops. Read sections 3 to 7 to understand rooms; use section 8 to make them.
 
 You'll use:
@@ -17,7 +19,7 @@ You'll use:
 - commons' room graph: `rooms.graph`, `rooms.existing`, `rooms.path`, `rooms.link` and `rooms.define`
 - the room fields that spawn monsters, and `sm.room.spawn`
 
-The main script is [`zones/old_trade_road/old_trade_road.lua`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/old_trade_road.lua): the road, its bridge and the orc hole. The gate and the hidden camp have files of their own beside it (section 8, [One file a place](#one-file-a-place)). The plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
+The road, its bridge and the orc hole are in [`areas/road.json`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/areas/road.json) today. The plan for the whole zone is [`zones/old_trade_road/design/old_trade_road.md`](https://github.com/jyurkiw/silvermere-modules/blob/main/zones/old_trade_road/design/old_trade_road.md). The pack needs silvermere-lua's new rooms and maps (its `rooms/04-new-rooms` branch).
 
 ## 1. Draw the map first
 
@@ -277,8 +279,8 @@ rb.define(road, { pack = 'old_trade_road', map = M.MAP })
 
 ### One file a place
 
-A zone grows, and one long file gets hard to find your way around. The road's pack keeps the
-road in its main file, and gives each place off it a short file of its own, which returns a
+A zone grows, and one long file gets hard to find your way around. The road's pack kept the
+road in its main file, and gave each place off it a short file of its own, which returns a
 function adding its rooms to the graph:
 
 ```lua

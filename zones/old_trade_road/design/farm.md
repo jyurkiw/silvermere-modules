@@ -80,8 +80,8 @@ dogs, giant cicadas) hold rooms 2, 7 and 10. From room 12 a muddy track goes nor
 
 ## The pond
 
-Four rooms of track lead north along the outside of the pasture's fence. The pond is a ten-sided
-`rooms.polygon` with nine holes, 66 rooms, northwest of the pasture and clear of it. `farm/pond.lua` has its
+Four rooms of track lead north along the outside of the pasture's fence. The pond has ten
+sides and nine holes, 66 rooms, northwest of the pasture and clear of it. `farm/pond.lua` has its
 map. Giant cane toads live all over it, with poison toads among them in four rooms.
 The poison toads start fights. The ghostly girl's quest leads through the house, the loft and the pond:
 [ghost_quest.md](ghost_quest.md).
@@ -119,9 +119,9 @@ blood in time 99% of the time.
 
 | File | What |
 |---|---|
-| `ruined_farmstead.lua` | the farmhouse and the path |
-| `farm/barn.lua` | the barn, its stalls and the loft |
-| `farm/pond.lua` | the track and the pond |
+| `areas/farm_lane.json`, `areas/farmhouse.json`, `areas/farm_path.json` | the rooms of the lane, the farmhouse and the path |
+| `areas/barn.json` | the barn, its stalls and the loft |
+| `areas/pond.json`, `farm/pond.lua` | the track and the pond, and when the warlock may come |
 | `farm/afflictions.lua`, `farm/reel.lua` | blinding, the rat plague and the stun: which hits take, and when they end |
 | `farm/bloods.lua` | the merging, and the greater blood's six rounds |
 | `farm/toad_rider.lua` | the warlock's fight and what the toad does with him |

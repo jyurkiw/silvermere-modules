@@ -1,0 +1,135 @@
+{
+  "id": "farm_path",
+  "notes": [
+    "The path behind the farmhouse, from the cornfield to the barn.",
+    "The corn maze past it is in Lua (maze/): it grows anew from its own tables. design/farm.md"
+  ],
+  "map": "old_trade_road",
+  "dens": {
+    "pack": {
+      "group": "Wanderer",
+      "monsters": [
+        { "monster": "goblin_tribesman" },
+        { "monster": 50 },
+        { "monster": "carniverous_giant_cicada" }
+      ],
+      "count": { "2": 2, "3": 1 },
+      "delay": 4
+    }
+  },
+  "kinds": {
+    "farm_path": {
+      "name": "Cornfield Path",
+      "desc": "A dilapidated fence stretches east to west, running along the northern side of the path behind the farmhouse. A deep bellow echoes from the pasture to the north.",
+      "ways": { "text": "The path %s to the %s.", "verbs": ["continues", "continues"] },
+      "spawn": { "group": "Wanderer", "levels": [4, 6], "most": 2, "delay": 3 }
+    }
+  },
+  "rooms": [
+    {
+      "id": "olgam_farmstead_cornfield_entrance",
+      "at": [-21, 43, 0],
+      "exits": { "west": "olgam_farmstead_farm_path_1", "east": "olgam_cornfield_maze_0_0" },
+      "name": "Cornfield Entrance",
+      "desc": "Tall stalks of corn tower like green sentinels, their leaves whispering in the wind. Crows caw from unseen perches, their calls echoing unnaturally. Empty scarecrow posts stand bare and twisted, their arms reaching out in silent desperation.",
+      "spawn": { "group": "Wanderer", "levels": [5, 8], "most": 2, "delay": 3 }
+    },
+    {
+      "id": "olgam_farmstead_farm_path_1",
+      "at": [-22, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_cornfield_entrance",
+        "west": "olgam_farmstead_farm_path_2"
+      },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_2",
+      "at": [-23, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_1", "west": "olgam_farmstead_farm_path_3" },
+      "kind": "farm_path",
+      "den": "pack"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_3",
+      "at": [-24, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_2", "west": "olgam_farmstead_farm_path_4" },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_4",
+      "at": [-25, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_3", "west": "olgam_farmstead_farm_path_5" },
+      "kind": "farm_path",
+      "detail": "A gate stands closed in the fence. It is wedged shut with the brutalized corpse of a goblin."
+    },
+    {
+      "id": "olgam_farmstead_farm_path_5",
+      "at": [-26, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_farm_path_4",
+        "west": "olgam_farmstead_farm_path_junction_1"
+      },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_junction_1",
+      "at": [-27, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_farm_path_5",
+        "west": "olgam_farmstead_farm_path_7",
+        "south": "sitting_room",
+        "north": "olgam_bull_yard_5_0"
+      },
+      "name": "Olgam Farmstead Farm Path",
+      "desc": "A dilapidated fence stretches east to west, running along the northern side of the path behind the farmhouse. A door to the south leads back into the farmhouse. A deep bellow echoes from the pasture to the north."
+    },
+    {
+      "id": "olgam_farmstead_farm_path_7",
+      "at": [-28, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_farm_path_junction_1",
+        "west": "olgam_farmstead_farm_path_8"
+      },
+      "kind": "farm_path",
+      "detail": "A broken sword lies in the dirt next to a severed human hand.",
+      "den": "pack"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_8",
+      "at": [-29, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_7", "west": "olgam_farmstead_farm_path_9" },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_9",
+      "at": [-30, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_8", "west": "olgam_farmstead_farm_path_10" },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_10",
+      "at": [-31, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_9", "west": "olgam_farmstead_farm_path_11" },
+      "kind": "farm_path",
+      "den": "pack"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_11",
+      "at": [-32, 43, 0],
+      "exits": { "east": "olgam_farmstead_farm_path_10", "west": "olgam_farmstead_farm_path_12" },
+      "kind": "farm_path"
+    },
+    {
+      "id": "olgam_farmstead_farm_path_12",
+      "at": [-33, 43, 0],
+      "exits": {
+        "east": "olgam_farmstead_farm_path_11",
+        "west": "olgam_farmstead_barn_entrance",
+        "north": "olgam_pond_track_1"
+      },
+      "kind": "farm_path",
+      "detail": "The fence ends here. A muddy track follows its west side north, toward the croaking of toads."
+    }
+  ]
+}

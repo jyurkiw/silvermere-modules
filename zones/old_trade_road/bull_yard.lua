@@ -12,14 +12,16 @@
 -- set on each other (m:attack with wild = true). goblin_feud.lua has the camps and the fighting,
 -- which the corn maze shares; the bull's wandering is here.
 --
--- Returns { build, ready }: build(road) adds the field to the road's graph, and ready() is called
--- once the road's rooms are defined. (Asking for a room's number before then would give the field
--- the map's lowest numbers, the road's own.)
+-- The field's rooms are areas/bull_yard.json, 12 by 8. A camp there is a room of the kind `camp`: CAMPS below has
+-- the same cells.
+--
+-- Returns { ready, camp_enter, camp_spawn, bull_spawn }: ready() is called once the rooms are defined, and the rest
+-- are the rooms' own, for the JSON.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local commons = sm.require('packs.commons.commons').at_least(2)
-local rb, walk, spawns = commons.rooms, commons.walk, commons.spawns
+local walk, spawns = commons.walk, commons.spawns
 
 local feuds = sm.require('packs.old_trade_road.goblin_feud')
 local BULL = sm.require('packs.old_trade_road.monsters.olgam_bulls').bull
@@ -42,9 +44,6 @@ local GOBLINS = { TRIBESMAN, HUNTSMAN, RUSTLER }
 -- the camps, by cell: no two side by side, and none at the gate (5,0) or his own ground (6,4)
 local CAMPS = { '1,1', '9,1', '3,3', '11,3', '0,5', '8,5', '4,6', '10,7',
     '6,2', '1,7', '7,7', '11,5' }
-
-local CAMP_TEXT = [[The grass has been trampled flat around a cold cookfire here. Snares of
-    knotted rope lie half hidden, and the bones of a cow have been picked clean.]]
 
 local field = {}    -- [room number] = true, every room of the field
 local feud = feuds.new{ map = MAP, goblins = GOBLINS }
@@ -110,40 +109,10 @@ end)
 
 local M = {}
 
-function M.build(road)
-    local spawn_list, addenda, handlers = {}, {}, {}
-    for _, cell in ipairs(CAMPS) do
-        -- no level band: the camp spawns only what turn_out sends. Room for a few who have
-        -- wandered off besides the 4 in it
-        spawn_list[cell] = rb.spawn_group{ group = 'Wanderer', minlevel = 0, maxlevel = 0,
-            maxmonsters = 6, regendelay = feuds.CAMP_WAIT }
-        addenda[cell] = CAMP_TEXT
-        handlers[cell] = feud.camp_hooks()
-    end
-    spawn_list['6,4'] = rb.lair{ group = 'Wanderer', genmonster = BULL, maxmonsters = 1, regendelay = 15 }
-    handlers['6,4'] = {
-        before_spawn = function(ctx) if ctx.monster == BULL then look = true end end,
-    }
+local camp = feud.camp_hooks()
+M.camp_enter, M.camp_spawn = camp.after_enter, camp.before_spawn
 
-    rb.grid(road, {
-        width = WIDTH, height = HEIGHT,
-        origin = 'olgam_farmstead_farm_path_junction_1', direction = rb.N,
-        entry = { x = 5, y = 0 },
-        grid_id_base = ROOM_ID,
-        grid_map_name = 'Ruined Farmstead, Fenced Field',
-        grid_addendum_list = addenda,
-        grid_handler_list = handlers,
-        spawn = rb.spawn_group{ group = 'Wanderer', minlevel = 4, maxlevel = 8, maxmonsters = 2, regendelay = 3 },
-        grid_spawn_list = spawn_list,
-        room_blueprints = {
-            room_desc = [[A sturdy wooden fence of dark, weathered oak, its planks reinforced with iron, once a
-                symbol of the farm's resilience. The air reeks of trampled grass and fresh blood, the latter
-                pooling in earth tramled to bloody mud. Flies buzz around the remains of goblins.]],
-            verb_list = { 'turns', 'spreads out' },
-            room_exit_noun = 'yard'
-        }
-    })
-end
+function M.bull_spawn(ctx) if ctx.monster == BULL then look = true end end
 
 function M.ready()
     for x = 0, WIDTH - 1 do

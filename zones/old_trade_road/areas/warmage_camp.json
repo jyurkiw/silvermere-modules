@@ -1,0 +1,72 @@
+{
+  "id": "warmage_camp",
+  "notes": "GO TRAIL from room 6 of the road: nothing says so but the room's own text. design/warmage_camp.md",
+  "map": "old_trade_road",
+  "kinds": {
+    "hidden_trail": {
+      "name": "Hidden Game Trail",
+      "desc": "You are on a narrow game trail, so overgrown with weeds and brambles that you can barely make out the ground beneath your feet. The trees press in close on either side. You can feel the wards crackling in the air as you walk.",
+      "ways": { "text": "The trail %s to the %s.", "verbs": ["winds", "pushes on"] }
+    }
+  },
+  "rooms": [
+    {
+      "id": "warmage_camp",
+      "at": [-30, 5, 0],
+      "exits": { "south": "medical_tent", "west": "command_tent", "east": "hidden_trail_3" },
+      "name": "Hidden Warmage Camp",
+      "desc": "You stand at the edge of a hidden encampment, tucked into a hollow beneath the trees. A handful of patched canvas tents huddle around a smouldering cookfire, and robed figures move quietly between them. A large tent marked with a red cross stands to the south, while a smaller, ramshackle tent leans to the west.",
+      "arena": { "group": "NPC", "always": ["old_forde"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "medical_tent",
+      "at": [-30, 4, 0],
+      "exits": { "north": "warmage_camp" },
+      "name": "Medical Tent",
+      "desc": "This large canvas tent reeks of blood, sweat and bitter herbs. Rows of cots line the walls, each holding an injured mage, warlock or war mage; some groan softly, while others lie terribly still. A handful of priests move between them, changing bandages and murmuring prayers, their faces grey with exhaustion.",
+      "arena": { "group": "NPC", "always": ["tired_priest"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "command_tent",
+      "at": [-31, 5, 0],
+      "exits": { "east": "warmage_camp" },
+      "name": "Command Tent",
+      "desc": "This cramped tent was obviously erected in haste: its canvas sags, and one of its poles leans at an alarming angle. A small, flat rock serves as a table in its center, and a map of the old road is spread out across it, weighed down at the corners with stones.",
+      "arena": { "group": "NPC", "always": ["captain_janus"], "most": 1, "delay": 10 },
+      "commands": {
+        "read": {
+          "usage": "Read what? The map is spread out on the rock.",
+          "ways": {
+            "map": {
+              "you": [
+                "The map shows the Old Trade Road winding west from Silvermere. Neat",
+                "marks in the corner show a detachment of the royal army encamped to the",
+                "northwest, across the Silver River. Further down the road, a big red X",
+                "has been drawn over the old bridge."
+              ],
+              "room": "%s studies the map spread out on the rock."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hidden_trail_1",
+      "at": [-27, 6, 0],
+      "exits": { "northeast": "trade_road_6", "southwest": "hidden_trail_2" },
+      "kind": "hidden_trail"
+    },
+    {
+      "id": "hidden_trail_2",
+      "at": [-28, 5, 0],
+      "exits": { "northeast": "hidden_trail_1", "west": "hidden_trail_3" },
+      "kind": "hidden_trail"
+    },
+    {
+      "id": "hidden_trail_3",
+      "at": [-29, 5, 0],
+      "exits": { "east": "hidden_trail_2", "west": "warmage_camp" },
+      "kind": "hidden_trail"
+    }
+  ]
+}

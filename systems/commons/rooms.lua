@@ -531,6 +531,18 @@ local function register_commands(map, number, commands, where)
   end
 end
 
+-- Gives a room commands of its own, as a spec's `commands` does (check_commands), once it has its number. Each
+-- `to` is a room by map and number.
+M.commands = public(function(map, room, commands)
+  if math.type(map) ~= 'integer' or math.type(room) ~= 'integer' then
+    fail('commands', 'commands(map, room, commands): the room by map and number')
+  end
+  local at = ('%d/%d'):format(map, room)
+  register_commands(map, room, check_commands('commands', at, commands) or {}, function(name)
+    fail('commands', ('room %s: `to` is { map = m, room = r }, not %s'):format(at, name))
+  end)
+end)
+
 -- Adds a spawn group's room fields to `def`, a room's sm.define.room fields.
 local function add_spawn(def, spawn)
   if spawn == nil then return end

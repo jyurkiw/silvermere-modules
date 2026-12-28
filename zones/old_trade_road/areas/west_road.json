@@ -1,0 +1,182 @@
+{
+  "id": "west_road",
+  "notes": [
+    "One of the six roads out of Fourways, to a dead end: a forest that has closed over the road.",
+    "Rooms 1 to 4 have no dens: they are for the war bands and the patrols. design/trade_town.md, section 3"
+  ],
+  "map": "old_trade_road",
+  "dens": {
+    "gnolls": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": 224, "weight": 3 },
+        { "monster": 225, "weight": 4 }
+      ],
+      "count": { "2": 2, "3": 1 },
+      "delay": 5
+    },
+    "orcs": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "orc_warrior", "weight": 3 },
+        { "monster": "orc_berserker", "weight": 3 },
+        { "monster": 224 }
+      ],
+      "count": { "2": 1, "3": 1 },
+      "delay": 5
+    }
+  },
+  "kinds": {
+    "west_road_1": {
+      "name": "The West Road",
+      "desc": "The hedges along the road have been cut off at the ankle, a bowshot deep. There's nothing to hide behind out here, and that goes for everybody.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "west_road_12": {
+      "name": "The West Road",
+      "desc": "Young trees stand in the road itself, as thick as your leg. Roots have heaved the paving up, and it's as dim as early evening under here.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "west_road_5": {
+      "name": "The West Road",
+      "desc": "The road runs between old orchards. The fruit has been left to drop, and the wasps are very pleased. Branches meet overhead in places.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "rooms": [
+    {
+      "id": "west_road_1",
+      "at": [-8, 80, 0],
+      "exits": { "east": "fourways_west_gate", "west": "west_road_2" },
+      "kind": "west_road_1"
+    },
+    {
+      "id": "west_road_2",
+      "at": [-9, 80, 0],
+      "exits": { "east": "west_road_1", "northwest": "west_road_3" },
+      "kind": "west_road_1"
+    },
+    {
+      "id": "west_road_3",
+      "at": [-10, 81, 0],
+      "exits": { "southeast": "west_road_2", "west": "west_road_4" },
+      "kind": "west_road_1"
+    },
+    {
+      "id": "west_road_4",
+      "at": [-11, 81, 0],
+      "exits": { "east": "west_road_3", "west": "west_road_5" },
+      "kind": "west_road_1",
+      "detail": "A line of white stakes crosses the road. Arrows stand on the far side of it only."
+    },
+    {
+      "id": "west_road_5",
+      "at": [-12, 81, 0],
+      "exits": { "east": "west_road_4", "southwest": "west_road_6" },
+      "kind": "west_road_5"
+    },
+    {
+      "id": "west_road_6",
+      "at": [-13, 80, 0],
+      "exits": { "northeast": "west_road_5", "west": "west_road_7" },
+      "kind": "west_road_5"
+    },
+    {
+      "id": "west_road_7",
+      "at": [-14, 80, 0],
+      "exits": { "east": "west_road_6", "west": "west_road_8" },
+      "kind": "west_road_5",
+      "detail": "A ladder still leans in one of the apple trees."
+    },
+    {
+      "id": "west_road_8",
+      "at": [-15, 80, 0],
+      "exits": { "east": "west_road_7", "northwest": "west_road_9" },
+      "kind": "west_road_5",
+      "den": "orcs"
+    },
+    {
+      "id": "west_road_9",
+      "at": [-16, 81, 0],
+      "exits": { "southeast": "west_road_8", "west": "west_road_10" },
+      "kind": "west_road_5"
+    },
+    {
+      "id": "west_road_10",
+      "at": [-17, 81, 0],
+      "exits": { "east": "west_road_9", "southwest": "west_road_11" },
+      "kind": "west_road_5"
+    },
+    {
+      "id": "west_road_11",
+      "at": [-18, 80, 0],
+      "exits": { "northeast": "west_road_10", "west": "west_road_12" },
+      "kind": "west_road_5",
+      "detail": "A milestone has a sapling growing up through a crack in it."
+    },
+    {
+      "id": "west_road_12",
+      "at": [-19, 80, 0],
+      "exits": { "east": "west_road_11", "west": "west_road_13" },
+      "kind": "west_road_12"
+    },
+    {
+      "id": "west_road_13",
+      "at": [-20, 80, 0],
+      "exits": { "east": "west_road_12", "northwest": "west_road_14" },
+      "kind": "west_road_12",
+      "den": "gnolls"
+    },
+    {
+      "id": "west_road_14",
+      "at": [-21, 81, 0],
+      "exits": { "southeast": "west_road_13", "northwest": "west_road_15" },
+      "kind": "west_road_12"
+    },
+    {
+      "id": "west_road_15",
+      "at": [-22, 82, 0],
+      "exits": { "southeast": "west_road_14", "west": "west_road_16" },
+      "kind": "west_road_12",
+      "detail": "There's no birdsong. There are birds. They're watching."
+    },
+    {
+      "id": "west_road_16",
+      "at": [-23, 82, 0],
+      "exits": { "east": "west_road_15", "west": "west_road_17" },
+      "kind": "west_road_12"
+    },
+    {
+      "id": "west_road_17",
+      "at": [-24, 82, 0],
+      "exits": { "east": "west_road_16", "southwest": "west_road_18" },
+      "kind": "west_road_12"
+    },
+    {
+      "id": "west_road_18",
+      "at": [-25, 81, 0],
+      "exits": { "northeast": "west_road_17", "west": "west_road_19" },
+      "kind": "west_road_12",
+      "den": "orcs"
+    },
+    {
+      "id": "west_road_19",
+      "at": [-26, 81, 0],
+      "exits": { "east": "west_road_18", "west": "west_road_20" },
+      "kind": "west_road_12",
+      "detail": "Somebody has tried an axe here, and left it in the wood."
+    },
+    {
+      "id": "west_road_20",
+      "at": [-27, 81, 0],
+      "exits": { "east": "west_road_19" },
+      "name": "Where the Forest Closes",
+      "desc": "The road goes into the trees and doesn't come out. Trunks stand shoulder to shoulder across it, laced with bramble, and the axe marks on them have healed over. You couldn't put your arm through.",
+      "ways": { "text": "The road %s to the %s.", "verbs": ["runs", "goes on"] },
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  ]
+}

@@ -122,9 +122,9 @@ Goblin and orc bandits spawn here, with the same logic as the Newhaven arena.
 ### On to the Broken Bridge (rooms 34 to 46)
 
 Room 33 is a fork: the orc hole northwest, the old road north. It goes on for 13 rooms, worse and worse kept
-(`road_north.lua`).
+(`areas/road_north.json`).
 - **The crossing (36):** the old goatpath cuts over the road between goat skulls on poles
-  (`goatpath.lua`, [goatpath.md](goatpath.md)).
+  (`areas/goatpath.json`, [goatpath.md](goatpath.md)).
 - **Lookouts (38, 41 and 44):** one orc sentry or half-orc mercenary each, a den of 1, back 5 minutes after it's
   killed.
 - **The gorge (46):** once the Broken Bridge, now the south end of the merchants' new one. No monsters. Over it the road
@@ -227,9 +227,11 @@ past the orc hole, to a gorge.
 
 ## Files
 
-`old_trade_road.lua` is the main file: the road, the Western Bridge and the orc hole, which are
-part of the road. Places off the road have short files of their own, each returning a function
-that adds its rooms to the road's graph, called in order by the main file:
-`western_gate.lua` (before the road), `warmage_camp.lua` (after it), and `road_north.lua` and
-`goatpath.lua` (last). Monsters are a file
+The rooms are JSON, in `areas/`, a file for each place: where each room is, its ways out, who lives in it. The road
+is `road.json`, with the Western Gate, the Western Bridge and the orc hole. To add or move a room, change its place's
+file, by hand or in the studio.
+
+The corn maze is the exception. It grows anew from its own tables, so its rooms are made in Lua (`maze/`).
+
+The Lua is for what a place *does*: `old_trade_road.lua` is the main file, and starts the rest. Monsters are a file
 each under `monsters/`.

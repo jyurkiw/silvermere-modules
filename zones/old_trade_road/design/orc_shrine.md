@@ -131,8 +131,8 @@ hint to run.
 
 ## 6. How it's built
 
-A file of its own, `orc_shrine.lua`, returning a function that adds its rooms to the road's
-graph, with the monsters under `monsters/`. No engine change is expected.
+Its two rooms are `areas/orc_shrine.json`, and `orc_shrine.lua` says how the war-shaman and his guards come
+into it. The monsters are under `monsters/`. No engine change is expected.
 
 - **The fight starts** at the first blow either way, or a player's spell at him.
 - **Chain lightning is a real cast by him** (`m:cast`), so another pack's `monster_cast` hook can

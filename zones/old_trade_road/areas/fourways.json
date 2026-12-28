@@ -1,0 +1,336 @@
+{
+  "id": "fourways",
+  "notes": "The trade post, and the tower over its hall. Only its own people are made in it. design/trade_town.md, section 3",
+  "map": "old_trade_road",
+  "rooms": [
+    {
+      "id": "fourways_south_gate",
+      "at": [-3, 78, 0],
+      "exits": { "north": "fourways_south_lane", "south": "north_road_60" },
+      "name": "Fourways, South Gate",
+      "desc": "The gate is oak, and has been mended with whatever there was: a church door, a shop counter, half a boat. Arrows stand in it as thick as bristles. A tall signpost just inside points back the way you came. The road runs south, and a lane leads north into the post.",
+      "arena": {
+        "group": "Guard",
+        "always": ["fourways_guard"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 10
+      },
+      "commands": {
+        "read": {
+          "usage": "Read what? There's a signpost by the gate.",
+          "ways": {
+            "sign": {
+              "you": "In tall white letters: \"SOUTH ROAD LEADS TO SILVERMERE!\" Somebody has scratched \"good luck\" under it.",
+              "room": "%s reads the signpost."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fourways_south_lane",
+      "at": [-3, 79, 0],
+      "exits": { "south": "fourways_south_gate", "north": "fourways_crossroads" },
+      "name": "South Lane",
+      "desc": "A lane between two high blank walls, just wide enough for a wagon. An overturned cart has been left ready to be dragged across it. The crossroads are to the north, and the south gate behind it."
+    },
+    {
+      "id": "fourways_crossroads",
+      "at": [-3, 80, 0],
+      "exits": {
+        "south": "fourways_south_lane",
+        "north": "fourways_north_lane",
+        "west": "fourways_street_w1",
+        "east": "fourways_street_e1"
+      },
+      "name": "The Crossroads",
+      "desc": "This is the middle of Fourways, and of everything for miles. A fingerpost stands here with more arms than it was made for. Buckets of sand and water are lined up round its foot. The street runs east and west, and lanes lead north and south.",
+      "arena": { "group": "NPC", "always": ["fourways_townsman"], "most": 1, "delay": 10 },
+      "commands": {
+        "read": {
+          "usage": "Read what? There's a fingerpost.",
+          "ways": {
+            "post": {
+              "you": [
+                "FOURWAYS, says the board on top, and under it are seven arms. The four old ones are",
+                "carved. The other three have been nailed on since, wherever there was room."
+              ],
+              "room": "%s counts the arms on the fingerpost."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fourways_north_lane",
+      "at": [-3, 81, 0],
+      "exits": { "south": "fourways_crossroads", "north": "fourways_north_gate" },
+      "name": "North Lane",
+      "desc": "The lane runs along the foot of a short stone tower, and the ground in front of it is scorched. The shutters in the houses are nailed closed. The north gate is just ahead, and the crossroads south."
+    },
+    {
+      "id": "fourways_north_gate",
+      "at": [-3, 82, 0],
+      "exits": { "south": "fourways_north_lane", "north": "pass_road_1" },
+      "name": "Fourways, North Gate",
+      "desc": "The north gate stands open just wide enough for a man and a pike. A tree trunk lies beside it, ready to drop across, with a heap of paving stones. Cold air comes through. A road goes out to the north, and the lane leads back south.",
+      "arena": {
+        "group": "Guard",
+        "always": ["fourways_guard"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 10
+      }
+    },
+    {
+      "id": "fourways_street_w1",
+      "at": [-4, 80, 0],
+      "exits": {
+        "east": "fourways_crossroads",
+        "west": "fourways_street_w2",
+        "north": "fourways_tower_hall",
+        "south": "fourways_general_store"
+      },
+      "name": "Fourways Street",
+      "desc": "Arrows stick out of the roofs like stubble, and nobody has gone up to get them. A tower, not a tall one, stands to the north, and to the south is a shop with its shutters half down. The street runs east to the crossroads, and west."
+    },
+    {
+      "id": "fourways_street_w2",
+      "at": [-5, 80, 0],
+      "exits": {
+        "east": "fourways_street_w1",
+        "west": "fourways_street_w3",
+        "north": "fourways_chandler",
+        "south": "fourways_smithy"
+      },
+      "name": "Fourways Street",
+      "desc": "A cart lies on its side across the mouth of an alley, with sandbags on it, and a cat on the sandbags. There's a smell of tar from the chandler's to the north, and hammering to the south. The street runs east and west.",
+      "arena": { "group": "NPC", "always": ["fourways_townswoman"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_street_w3",
+      "at": [-6, 80, 0],
+      "exits": {
+        "east": "fourways_street_w2",
+        "west": "fourways_west_gate",
+        "north": "fourways_stables",
+        "south": "fourways_tannery"
+      },
+      "name": "Fourways Street",
+      "desc": "It smells of horses to the north and of something a good deal worse to the south. The street has been swept anyway. It runs east, and west to the gate."
+    },
+    {
+      "id": "fourways_west_gate",
+      "at": [-7, 80, 0],
+      "exits": {
+        "east": "fourways_street_w3",
+        "west": "west_road_1",
+        "northwest": "northwest_road_1"
+      },
+      "name": "Fourways, West Gate",
+      "desc": "The west gate has been dragged open, and two wagons with their wheels off wait to be rolled across the gap. Buckets along the wall catch the rain, for the fires. Two roads go out, west and northwest. The street runs east.",
+      "arena": {
+        "group": "Guard",
+        "always": ["fourways_guard"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 10
+      }
+    },
+    {
+      "id": "fourways_street_e1",
+      "at": [-2, 80, 0],
+      "exits": {
+        "west": "fourways_crossroads",
+        "east": "fourways_street_e2",
+        "north": "fourways_inn",
+        "south": "fourways_guildhall"
+      },
+      "name": "Fourways Street",
+      "desc": "Two big houses face each other here. The inn is to the north, with every lamp lit. To the south is the merchants' guildhall, with a gilded wagon wheel over its door. The street runs west to the crossroads, and east.",
+      "arena": { "group": "NPC", "always": ["fourways_townsman"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_street_e2",
+      "at": [-1, 80, 0],
+      "exits": {
+        "west": "fourways_street_e1",
+        "east": "fourways_street_e3",
+        "north": "fourways_bank",
+        "south": "fourways_wagon_yard"
+      },
+      "name": "Fourways Street",
+      "desc": "The cobbles have been worn into two grooves by wheels, and both turn in at a yard to the south. A squat stone house with one small window stands to the north. The street runs east and west."
+    },
+    {
+      "id": "fourways_street_e3",
+      "at": [0, 80, 0],
+      "exits": {
+        "west": "fourways_street_e2",
+        "east": "fourways_east_gate",
+        "north": "fourways_healer",
+        "south": "fourways_guard_house"
+      },
+      "name": "Fourways Street",
+      "desc": "A lantern hangs outside a house to the north, with a bench under it for those who are waiting. Boots go in and out of the guard house to the south. The street runs west, and east to the gate."
+    },
+    {
+      "id": "fourways_east_gate",
+      "at": [1, 80, 0],
+      "exits": {
+        "west": "fourways_street_e3",
+        "northeast": "northeast_road_1",
+        "east": "east_road_1",
+        "southeast": "southeast_road_1"
+      },
+      "name": "Fourways, East Gate",
+      "desc": "The east gate is open, and its bar stands against the wall with a horseshoe hung on it. A sail covers what's left of the gatehouse roof. Three roads go out, northeast, east and southeast. The street runs west.",
+      "arena": {
+        "group": "Guard",
+        "always": ["fourways_guard"],
+        "least": 2,
+        "most": 2,
+        "per_round": 2,
+        "delay": 10
+      }
+    },
+    {
+      "id": "fourways_stables",
+      "at": [-6, 81, 0],
+      "exits": { "south": "fourways_street_w3" },
+      "name": "Stables",
+      "desc": "There are stalls here for forty, and nine are taken. The mules in them have heard all of it before, and go on eating. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_ostler"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_chandler",
+      "at": [-5, 81, 0],
+      "exits": { "south": "fourways_street_w2" },
+      "name": "The Chandlery",
+      "desc": "Rope hangs in coils from the beams, with lanterns, harness, buckets and hats between them, and you have to go sideways. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_chandler"], "most": 1, "delay": 10 },
+      "shop": "fourways_chandlery"
+    },
+    {
+      "id": "fourways_tower_hall",
+      "at": [-4, 81, 0],
+      "exits": { "south": "fourways_street_w1", "up": "fourways_tower_second" },
+      "name": "The Wizard's Hall",
+      "desc": "It's a small round hall with a very large chair in it. The walls are hung with framed letters. They're from other towers, and most of them begin \"We regret.\" A stair goes up. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_wizard"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_inn",
+      "at": [-2, 81, 0],
+      "exits": { "south": "fourways_street_e1" },
+      "name": "The Fifth Way",
+      "desc": "The common room is full, and nobody in it is going anywhere. Their trunks are stacked along one wall, and have been there long enough to be used as tables. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_innkeeper"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_bank",
+      "at": [-1, 81, 0],
+      "exits": { "south": "fourways_street_e2" },
+      "name": "The Counting House",
+      "desc": "A counter runs from wall to wall, with iron bars from the counter to the ceiling. Behind them is a door with three locks. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_banker"], "most": 1, "delay": 10 },
+      "shop": "fourways_bank"
+    },
+    {
+      "id": "fourways_healer",
+      "at": [0, 81, 0],
+      "exits": { "south": "fourways_street_e3" },
+      "name": "The Healer's House",
+      "desc": "It was somebody's parlour. There are cots where the chairs were, and bandages drying in front of the fire, and a clock that has been stopped. The way out is south.",
+      "arena": { "group": "NPC", "always": ["fourways_healer"], "most": 1, "delay": 10 },
+      "shop": "fourways_healer"
+    },
+    {
+      "id": "fourways_tannery",
+      "at": [-6, 79, 0],
+      "exits": { "north": "fourways_street_w3" },
+      "name": "The Tannery",
+      "desc": "Hides are stretched on frames all round the walls, and more are soaking in pits you'd do well not to look into. Your eyes water. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_tanner"], "most": 1, "delay": 10 },
+      "shop": "fourways_tannery"
+    },
+    {
+      "id": "fourways_smithy",
+      "at": [-5, 79, 0],
+      "exits": { "north": "fourways_street_w2" },
+      "name": "The Smithy",
+      "desc": "Two forges are going, and arrowheads stand about in barrels. There are blades racked along one wall, and a long row of pegs for armour along the other. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_smith"], "most": 1, "delay": 10 },
+      "shop": "fourways_smithy"
+    },
+    {
+      "id": "fourways_general_store",
+      "at": [-4, 79, 0],
+      "exits": { "north": "fourways_street_w1" },
+      "name": "The General Store",
+      "desc": "There are more empty shelves than full ones. Each has a card, and on each card the price has been crossed out, and written again higher up, several times. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_storekeeper"], "most": 1, "delay": 10 },
+      "shop": "fourways_general_store"
+    },
+    {
+      "id": "fourways_guildhall",
+      "at": [-2, 79, 0],
+      "exits": { "north": "fourways_street_e1" },
+      "name": "The Merchants' Guildhall",
+      "desc": "A long table stands under a painted ceiling. The painting shows wagons going out to all the ends of the world, and a good many of them have been crossed off in chalk. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_guildmaster"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_wagon_yard",
+      "at": [-1, 79, 0],
+      "exits": { "north": "fourways_street_e2" },
+      "name": "The Wagon Yard",
+      "desc": "The yard would hold a dozen wagons with room to turn. Wheels lean along the fence, sorted by size, and somebody has chalked a tally on the gatepost with two long columns and a short one. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_yardmaster"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_guard_house",
+      "at": [0, 79, 0],
+      "exits": { "north": "fourways_street_e3" },
+      "name": "The Guard House",
+      "desc": "Royal blue hangs over the fire, with a scorch mark on it. There are pikes in racks, and names on a slate, and beds in the back room that never get cold. The way out is north.",
+      "arena": { "group": "NPC", "always": ["fourways_captain"], "most": 1, "delay": 10 }
+    },
+    {
+      "id": "fourways_tower_second",
+      "at": [-4, 81, 1],
+      "exits": { "down": "fourways_tower_hall", "up": "fourways_tower_third" },
+      "name": "Pell's Tower, Second Floor",
+      "desc": "Blades hang in rings round the wall, the small ones low and the long ones high. Each has a paper tag. Every tag has \"as recommended by\" on it, and a gap. The stair goes up and down.",
+      "shop": "fourways_tower_light"
+    },
+    {
+      "id": "fourways_tower_third",
+      "at": [-4, 81, 2],
+      "exits": { "down": "fourways_tower_second", "up": "fourways_tower_fourth" },
+      "name": "Pell's Tower, Third Floor",
+      "desc": "The heavy things are up here, which can't have been anybody's first choice. The floorboards sag in the middle, under an anvil that holds nothing up. The stair goes up and down.",
+      "shop": "fourways_tower_heavy"
+    },
+    {
+      "id": "fourways_tower_fourth",
+      "at": [-4, 81, 3],
+      "exits": { "down": "fourways_tower_third", "up": "fourways_tower_top" },
+      "name": "Pell's Tower, Fourth Floor",
+      "desc": "Bows lean in an umbrella stand. A suit of green scales hangs from a hat rack, facing the window, where it can see the siege. The stair goes up and down.",
+      "shop": "fourways_tower_bows"
+    },
+    {
+      "id": "fourways_tower_top",
+      "at": [-4, 81, 4],
+      "exits": { "down": "fourways_tower_fourth" },
+      "name": "The Top of the Tower",
+      "desc": "There's a chalk circle, a desk, and a chair for the pupil that's much lower than the other one. Scorch marks go right up into the rafters. The stair goes down.",
+      "trainer": "fourways_tower_trainer"
+    }
+  ]
+}

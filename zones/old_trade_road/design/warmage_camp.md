@@ -18,8 +18,8 @@ road, so it gets the tutorial section (8).
   lair, the road's random spawns, and the tutorial section.
 - **Later:** the toad's poison (E4); Old Forde's pack (E1 to E3), with the silver athame he
   drops; and his quest to help warlocks and war mages get an athame without killing him.
-- **Where it is:** `warmage_camp.lua`, a file of its own that `old_trade_road.lua` calls after the
-  road. The toad and the road's random spawns are in the road's main file.
+- **Where it is:** `areas/warmage_camp.json`. The toad and the road's random spawns are in the road's
+  own, `areas/road.json`.
 - **The open questions** below are answered:
   - **The trail:** GO TRAIL is the first SW, then 3 trail rooms.
   - **Not a safe room.** An evil character may kill Janus, the priest and, later, Old Forde.

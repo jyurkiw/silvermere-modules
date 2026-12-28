@@ -9,7 +9,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local people = sm.require('packs.old_trade_road.caravan.caravan_monsters')
 local raid = sm.require('packs.old_trade_road.raid.raid')
-local northern = sm.require('packs.old_trade_road.fourways.road').NORTHERN
+local northern = sm.require('packs.old_trade_road.monsters.northern')
 
 local M = {}
 
