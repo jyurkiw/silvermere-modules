@@ -1,0 +1,15 @@
+{
+  "id": "meteor_hammer",
+  "like": 100,
+  "name": "meteor hammer",
+  "desc": "A pair of iron weights, each the size of a fist, joined by a long braided cord. Swung in wide circles, they strike with the force of a falling star, which is what its old name, liuxing chui, means.",
+  "weight": 120,
+  "cost": 30,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 5,
+  "maxdmg": 18,
+  "speed": 1800,
+  "accuracy": 3,
+  "strreq": 55
+}

@@ -17,14 +17,6 @@ M.IONIZED = 'shock_strike_ionized'
 
 local CALM = 'The air around you calms.'
 
-E.define{
-  id = M.ID, name = 'shock strike', short = 'sbld', level = 6, mana = 10, rounds = 60,
-  desc = { 'Charges your weapon with lightning, shocking what', 'it strikes and readying the air for a bolt.' },
-  on = 'Your weapon crackles with lightning!',
-  off = 'The lightning around your weapon fades.',
-  cost = 60, currency = 'Gold', shops = {},
-}
-
 E.proc_kind(M.IONIZED, CALM)
 
 --- The shock of a warlock of `level`: 2 at level 6, 4 from level 12.

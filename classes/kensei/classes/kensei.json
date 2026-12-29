@@ -1,0 +1,34 @@
+{
+  "id": "kensei",
+  "notes": "The game itself refuses it two-handers and shields; kensei.lua narrows the rest to blades.",
+  "name": "Kensei",
+  "hp": "4-8",
+  "exp": 200,
+  "magic": "Kai-1",
+  "fighting": 5,
+  "weapons": "AnyOneHand",
+  "armour": "StuddedRigidLeather",
+  "abilities": [
+    { "name": "Critical", "value": 10 },
+    { "name": "Dodge", "value": 25 },
+    { "name": "Bash" }
+  ],
+  "titles": [
+    { "from": 1, "title": "Deshi" },
+    { "from": 2, "title": "Novice Blade" },
+    { "from": 5, "title": "Swordsman" },
+    { "from": 10, "title": "Kenshi" },
+    { "from": 15, "title": "Duelist" },
+    { "from": 20, "title": "Blade Adept" },
+    { "from": 25, "title": "Iai Adept" },
+    { "from": 30, "title": "Wandering Blade" },
+    { "from": 35, "title": "Blademaster" },
+    { "from": 40, "title": "Kengo" },
+    { "from": 45, "title": "Sword Sage" },
+    { "from": 50, "title": "Master of the Draw" },
+    { "from": 55, "title": "Edge of Heaven" },
+    { "from": 60, "title": "Grand Kengo" },
+    { "from": 65, "title": "Living Blade" },
+    { "from": 70, "title": "Sword Saint" }
+  ]
+}

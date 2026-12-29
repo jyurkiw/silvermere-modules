@@ -1,0 +1,15 @@
+{
+  "id": "three_piece_staff",
+  "like": 100,
+  "name": "three-piece staff",
+  "desc": "Three short rods of hard red wood joined end to end by iron rings and links of chain. In skilled hands the sanjiegun whirls, folds and strikes from angles no simple staff can reach.",
+  "weight": 120,
+  "cost": 20,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 3,
+  "maxdmg": 14,
+  "speed": 1350,
+  "accuracy": 2,
+  "strreq": 40
+}

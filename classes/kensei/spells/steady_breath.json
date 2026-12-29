@@ -1,0 +1,26 @@
+{
+  "id": "steady_breath",
+  "notes": "What it does is all here.",
+  "like": 350,
+  "name": "steady breath jutsu",
+  "short": "stea",
+  "desc": ["Steady breathing heals your wounds over time."],
+  "magic": "Kai-1",
+  "level": 18,
+  "mana": 5,
+  "energy": 0,
+  "diff": 100,
+  "duration": 10,
+  "texts": {
+    "cast": {
+      "you": "You invoke the %s, and your breathing steadies.",
+      "target": "",
+      "room": "%s invokes the %s."
+    },
+    "starts": "Your wounds close as you breathe.",
+    "ends": "Your breathing loses its rhythm."
+  },
+  "abilities": [
+    { "name": "Heal" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "grizzled_warlock",
+  "like": 9,
+  "name": "The Grizzled Warlock",
+  "items": [
+    { "item": "flametongue_scroll" },
+    { "item": "shock_strike_scroll" },
+    { "item": "shining_strike_scroll" },
+    { "item": "athame_scroll" },
+    { "item": "accretion_blade_scroll" },
+    { "item": "wyrmtongue_scroll" }
+  ]
+}

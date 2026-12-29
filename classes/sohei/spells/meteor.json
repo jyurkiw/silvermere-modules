@@ -1,0 +1,14 @@
+{
+  "id": "meteor",
+  "notes": "forms.lua does its work.",
+  "like": 36,
+  "name": "way of the meteor",
+  "short": "metr",
+  "desc": ["You smash the ground, and shards of stone", "strike every foe in the room."],
+  "magic": "Kai-1",
+  "level": 15,
+  "mana": 6,
+  "energy": 1000,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

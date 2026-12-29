@@ -1,0 +1,11 @@
+{
+  "id": "wyrmtongue_scroll",
+  "like": 373,
+  "name": "scroll of wyrmtongue",
+  "cost": 25,
+  "currency": "Platinum",
+  "classes": [11],
+  "abilities": [
+    { "name": "LinkSpell", "value": "wyrmtongue" }
+  ]
+}

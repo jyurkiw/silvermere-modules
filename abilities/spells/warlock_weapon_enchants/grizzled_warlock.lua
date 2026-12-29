@@ -8,13 +8,7 @@
 
 local E = sm.require('packs.warlock_weapon_enchants.enchants')
 
-local items = {}
-for _, id in ipairs(E.ALL) do items[#items + 1] = sm.id.item(id .. '_scroll') end
-
--- like Aiken: its prices and kind, none of its stock
-sm.define.shop{ id = 'grizzled_warlock', like = E.AIKEN, name = 'The Grizzled Warlock',
-  items = items }
-
+-- the shop is shops/grizzled_warlock.json: like Aiken's, its prices and kind, none of its stock
 sm.define.room{ change = E.GRIZZLED_ROOM, room_type = 'Shop',
   shopnum = sm.id.shop('grizzled_warlock'),
   -- a safe room: no fighting in the shop (Patrol was its stock flag, kept)

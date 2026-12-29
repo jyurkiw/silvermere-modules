@@ -1,0 +1,15 @@
+{
+  "id": "wagon",
+  "like": 168,
+  "name": "The Traveling Wagon",
+  "items": [
+    { "item": "four_ringed_staff" },
+    { "item": "iron_fanged_club" },
+    { "item": "six_ringed_staff" },
+    { "item": "dragon_knot_staff" },
+    { "item": "black_iron_war_staff" },
+    { "item": "nine_ringed_staff" },
+    { "item": "star_metal_hammer" },
+    { "item": "twelve_ringed_staff" }
+  ]
+}

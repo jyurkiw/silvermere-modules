@@ -1,0 +1,32 @@
+{
+  "id": "warden",
+  "notes": "Weapons and armour are the widest it may ever use: warden.lua narrows them by level and weapon.",
+  "name": "Warden",
+  "hp": "7-11",
+  "exp": 140,
+  "magic": "None",
+  "fighting": 3,
+  "weapons": "All",
+  "armour": "Scalemail",
+  "abilities": [
+    { "name": "Bash" }
+  ],
+  "titles": [
+    { "from": 1, "title": "Cub" },
+    { "from": 2, "title": "Scout" },
+    { "from": 5, "title": "Tenderfoot" },
+    { "from": 10, "title": "Venturer" },
+    { "from": 15, "title": "Star Scout" },
+    { "from": 20, "title": "Life Scout" },
+    { "from": 25, "title": "Explorer" },
+    { "from": 30, "title": "Rover" },
+    { "from": 35, "title": "Pioneer" },
+    { "from": 40, "title": "Frontiersman" },
+    { "from": 45, "title": "Voyageur" },
+    { "from": 50, "title": "Long Hunter" },
+    { "from": 55, "title": "Pathfinder" },
+    { "from": 60, "title": "Bush Ranger" },
+    { "from": 65, "title": "High Tracker" },
+    { "from": 70, "title": "Huntsman" }
+  ]
+}

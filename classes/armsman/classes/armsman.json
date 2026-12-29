@@ -1,0 +1,31 @@
+{
+  "id": "armsman",
+  "name": "Armsman",
+  "hp": "6-10",
+  "exp": 130,
+  "magic": "None",
+  "fighting": 4,
+  "weapons": "All",
+  "armour": "Platemail",
+  "abilities": [
+    { "name": "Bash" }
+  ],
+  "titles": [
+    { "from": 1, "title": "Recruit" },
+    { "from": 2, "title": "Levy" },
+    { "from": 5, "title": "Footman" },
+    { "from": 10, "title": "Man-at-Arms" },
+    { "from": 15, "title": "Sergeant" },
+    { "from": 20, "title": "Veteran" },
+    { "from": 25, "title": "Shieldbearer" },
+    { "from": 30, "title": "Lieutenant" },
+    { "from": 35, "title": "Captain" },
+    { "from": 40, "title": "Knight" },
+    { "from": 45, "title": "Banneret" },
+    { "from": 50, "title": "Commander" },
+    { "from": 55, "title": "Marshal" },
+    { "from": 60, "title": "Royal Guard" },
+    { "from": 65, "title": "King's Bodyguard" },
+    { "from": 70, "title": "Armsman" }
+  ]
+}

@@ -1,5 +1,5 @@
 -- The Sohei's forms (design/sohei.md, "Kai and forms" and "Suggested forms"): Kai powers
--- the pack defines, invoked with INVOKE and paid in Kai, learned only by the Sohei.
+-- the pack defines (spells/*.json), invoked with INVOKE and paid in Kai, learned only by the Sohei.
 --
 --   level  form                      short  Kai  lasts (rounds of 3 s)
 --     2    way of the bull           bull    1   60   +2 to +5 max damage, lucky crits
@@ -27,149 +27,28 @@ local walk = commons.walk
 
 local M = {}
 
--- the stock spells the forms copy
-M.SWAN = 36       -- way of the swan: a Kai self heal
-M.MANTIS = 106    -- way of the mantis: a lasting Kai self buff, no level scaling
-M.PURIFY = 1268   -- purify: the Mystic's cure
-
--- the "next hit" charges (Ringing Staff, Typhoon) fall off unused after 30 seconds: a
--- spent charge still listed, or one a relog gives back, lasts only that long
-M.CHARGE = 10
-
-M.CLASS = 19
-
--- the stock spell Still Water takes off the Sohei besides poison: slow. A defined spell
--- holds each ability once (sm.define.spell merges repeats), so the other slows and the
--- confusions and stuns can't be listed beside it.
-M.STILL_REMOVES = 59
+M.CLASS = sm.id.class('sohei')
 
 M.NEED_WEAPON = 'You need a staff or club for that.'
 
--- each form: its record, its lines, and what it copies
-local forms = {
-  { id = 'bull', name = 'way of the bull', short = 'bull', level = 2, kai = 1,
-    like = M.MANTIS, lasts = 60,
-    desc = { 'The strength of the bull: harder blows, and', 'crits rolled twice, the best kept.' },
-    cast = { 'You lower your head and call upon the strength of the bull!',
-      '%s lowers their head, breathing like a charging bull.' },
-    off = 'The strength of the bull leaves you.' },
-  { id = 'lotus', name = 'way of the lotus', short = 'lotu', level = 3, kai = 2,
-    like = M.SWAN,
-    desc = { 'A moment of still meditation closes a few', 'of your wounds.' },
-    cast = { 'You sink into a moment of meditation, and your wounds begin to close.',
-      '%s sinks into a moment of meditation.' } },
-  { id = 'ox', name = 'way of the ox', short = 'ox', level = 5, kai = 3,
-    like = M.MANTIS, lasts = 60,
-    abilities = { { name = 'Strength', value = 10 } },
-    desc = { 'The strength of the ox: +10 Strength, for', 'the heaviest staves.' },
-    cast = { 'You plant your feet and draw in the strength of the ox!',
-      '%s plants their feet, as steady as an ox.' },
-    off = 'The strength of the ox leaves you.' },
-  { id = 'ringing_staff', name = 'way of the ringing staff', short = 'ring', level = 7,
-    kai = 3, like = M.MANTIS, lasts = M.CHARGE, attack = true,
-    desc = { 'Your next blow that lands rings out and', 'dazes the foe: it loses its next attack.' },
-    cast = { 'The rings of your weapon begin to hum.',
-      'The rings of %s\'s weapon begin to hum.' },
-    off = 'The humming of your weapon fades.' },
-  { id = 'mountain', name = 'way of the mountain', short = 'moun', level = 9, kai = 4,
-    like = M.MANTIS, lasts = 45,
-    abilities = {
-      { name = 'Defence', value = 10 },
-      { name = 'DamageResist', value = 2 },
-      { name = 'EnergyUse', value = 110 },
-    },
-    desc = { 'A rooted stance: harder to hurt, but your', 'blows come slower.' },
-    cast = { 'You sink into a stance as rooted as the mountain.',
-      '%s sinks into a deep, rooted stance.' },
-    off = 'You rise from your rooted stance.' },
-  { id = 'crane', name = 'way of the crane', short = 'cran', level = 12, kai = 4,
-    like = M.MANTIS, lasts = 20, attack = true,
-    desc = { 'Wide, sweeping strikes: each blow that lands', 'clips a second foe for half.' },
-    cast = { 'You spread your arms wide, like a crane.',
-      '%s spreads their arms wide, like a crane.' },
-    off = 'Your strikes narrow again.' },
-  { id = 'meteor', name = 'way of the meteor', short = 'metr', level = 15, kai = 6,
-    like = M.SWAN, energy = 1000, attack = true, abilities = {},
-    desc = { 'You smash the ground, and shards of stone', 'strike every foe in the room.' },
-    -- the lines are the cast_done hook's, one for each foe
-    cast = { '', '' } },
-  { id = 'iron_skin', name = 'way of the iron skin', short = 'iskn', level = 18, kai = 6,
-    like = M.MANTIS, lasts = 40,
-    abilities = { { name = 'DamageResist', value = 5 } },
-    desc = { 'Skin like iron: +5 damage resistance, and', 'the first hit each round does half.' },
-    cast = { 'Your skin hardens like iron.', '%s\'s skin takes on a dull iron sheen.' },
-    off = 'Your skin softens again.' },
-  { id = 'hungry_ghost', name = 'way of the hungry ghost', short = 'ghst', level = 21,
-    kai = 20, like = M.SWAN, energy = 1000, attack = true, abilities = {},
-    desc = { 'One blow that feeds on your foe: it takes', 'a quarter, and you heal four times that.' },
-    cast = { '', '' } },
-  { id = 'typhoon', name = 'way of the typhoon', short = 'typh', level = 24, kai = 6,
-    like = M.MANTIS, lasts = M.CHARGE, attack = true,
-    desc = { 'Your next blow that lands hurls the foe', 'out of the room.' },
-    cast = { 'The wind rises around you as you wind up like a typhoon.',
-      'The wind rises around %s.' },
-    off = 'The wind around you dies away.' },
-  { id = 'golden_bell', name = 'way of the golden bell', short = 'bell', level = 27, kai = 8,
-    like = M.MANTIS, lasts = 28,
-    desc = { 'A ringing ward: the next three blows that', 'land on you do half their damage.' },
-    cast = { 'A golden bell rings out, and its note settles around you.',
-      'A golden bell rings out around %s.' },
-    off = 'The golden bell falls silent.' },
-  { id = 'shaking_heavens', name = 'way of the shaking heavens', short = 'heav', level = 30,
-    kai = 12, like = M.MANTIS, lasts = 28,
-    desc = { 'Your crits come often, and find the worst', 'of the wound.' },
-    cast = { 'You raise your weapon, and the heavens shake!',
-      '%s raises their weapon, and the heavens shake!' },
-    off = 'The heavens grow still.' },
-  { id = 'still_water', name = 'way of the still water', short = 'stil', level = 35,
-    kai = 15, like = M.PURIFY,
-    desc = { 'Your mind grows still as water, and poison', 'and slowness leave you.' },
-    cast = { 'Your mind grows as still as water, and your body clears.',
-      '%s grows as still as water.' } },
-}
-
-M.FORMS = forms
+-- [form] = its spell's number: spells/*.json
 M.ids = {}
-
-for _, f in ipairs(forms) do
-  local cast = f.id .. '_cast'
-  -- a self spell's texts: the caster's, a target's, the room's
-  sm.define.message{ id = cast, texts = { f.cast[1], '', f.cast[2] } }
-  local abilities = {}
-  for _, a in ipairs(f.abilities or {}) do abilities[#abilities + 1] = a end
-  local def = {
-    id = f.id, like = f.like, name = f.name, short = f.short, desc = f.desc,
-    level = f.level, mana = f.kai, msgnum = sm.id.message(cast), magery = 'Kai',
-  }
-  if f.energy then def.energy = f.energy end
-  if f.lasts then
-    local off = f.id .. '_off'
-    sm.define.message{ id = off, texts = { f.off, '', '' } }
-    -- a form whose work is all in the hooks holds its slot with a dodge of nothing
-    if #abilities == 0 then abilities[1] = { name = 'Dodge', value = 0 } end
-    abilities[#abilities + 1] = { name = 'DescMsg', value = sm.id.message(off) }
-    def.duration = f.lasts
-    def.minval, def.maxval = 0, 0
-    def.abilities = abilities
-  elseif f.id == 'still_water' then
-    def.abilities = {
-      { name = 'CurePoison', value = 0 },
-      { name = 'RemoveSpell', value = M.STILL_REMOVES },
-    }
-  elseif f.abilities then
-    def.abilities = abilities
-  end
-  sm.define.spell(def)
-  M.ids[f.id] = sm.id.spell(f.id)
+for _, id in ipairs{
+  'bull', 'lotus', 'ox', 'ringing_staff', 'mountain',
+  'crane', 'meteor', 'iron_skin', 'hungry_ghost', 'typhoon',
+  'golden_bell', 'shaking_heavens', 'still_water',
+} do
+  M.ids[id] = sm.id.spell(id)
 end
 
 local BULL, RING, CRANE = M.ids.bull, M.ids.ringing_staff, M.ids.crane
 local METEOR, IRON, GHOST = M.ids.meteor, M.ids.iron_skin, M.ids.hungry_ghost
 local TYPHOON, BELL, HEAVENS = M.ids.typhoon, M.ids.golden_bell, M.ids.shaking_heavens
 
+-- the forms that need a two-handed blunt weapon in hand
 M.ATTACK = {}
-for _, f in ipairs(forms) do
-  if f.attack then M.ATTACK[M.ids[f.id]] = true end
+for _, id in ipairs{ 'ringing_staff', 'crane', 'meteor', 'hungry_ghost', 'typhoon' } do
+  M.ATTACK[M.ids[id]] = true
 end
 
 -- whether `who` (a player or monster handle) is a Sohei

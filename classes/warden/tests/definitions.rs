@@ -8,6 +8,8 @@ use silvermere_types::enums::{Ability, ArmourType, Magery, WeaponClass};
 
 use crate::support::{screen_rows, vm};
 
+pub const PACK: &str = include_str!("../pack.toml");
+pub const CLASS: &str = include_str!("../classes/warden.json");
 pub const WARDEN: &str = include_str!("../warden.lua");
 
 /// The stock bows, crossbows and slings the Warden tags 'ranged'.
@@ -30,6 +32,8 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
         &vm,
         &[
             crate::support::help_format(),
+            ("packs/warden/pack.toml".into(), PACK.into()),
+            ("packs/warden/classes/warden.json".into(), CLASS.into()),
             ("packs/warden/warden.lua".into(), WARDEN.into()),
             (
                 "zz_test.lua".into(),
@@ -47,9 +51,10 @@ fn the_class_is_defined_as_designed() {
     let (_vm, col) = loaded();
     let (defs, lock) = col.finish().unwrap();
     // a pack's ids are its own: warden:warden
-    assert_eq!(lock.get(Kind::Class, "warden:warden"), Some(17));
+    assert_eq!(lock.get(Kind::Class, "warden:warden"), Some(16));
     let c = &defs.classes[0];
-    assert_eq!(c.target, Target::New(17));
+    // the first number free: an existing server's lock keeps the one it has
+    assert_eq!(c.target, Target::New(16));
     assert_eq!(c.name.as_deref(), Some("Warden"));
     assert_eq!(c.hp, Some((7, 11)));
     assert_eq!(c.exp, Some(140));

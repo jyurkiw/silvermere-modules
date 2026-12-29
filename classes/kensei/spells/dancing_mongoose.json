@@ -1,0 +1,16 @@
+{
+  "id": "dancing_mongoose",
+  "notes": "mongoose.lua does its work.",
+  "like": 37,
+  "name": "dancing mongoose jutsu",
+  "short": "dmng",
+  "desc": ["MONGOOSE <direction> ALL: strike every foe in", "the next room, and dart back."],
+  "magic": "Kai-1",
+  "level": 32,
+  "mana": 12,
+  "energy": 0,
+  "diff": 100,
+  "duration": 0,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

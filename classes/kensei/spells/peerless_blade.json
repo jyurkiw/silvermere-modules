@@ -1,0 +1,24 @@
+{
+  "id": "peerless_blade",
+  "notes": "Its slot is held by a Dodge of 0, and its work is in jutsu.lua.",
+  "like": 37,
+  "name": "peerless blade jutsu",
+  "short": "peer",
+  "desc": ["Every round is a Quick Draw round."],
+  "magic": "Kai-1",
+  "level": 35,
+  "mana": 15,
+  "energy": 0,
+  "diff": 100,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "Your blade is without peer!",
+    "ends": "Your blade is merely excellent again."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

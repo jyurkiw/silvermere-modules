@@ -1,0 +1,21 @@
+{
+  "id": "accretion_blade",
+  "notes": "Held by a Dodge of 0; its work is in accretion_blade.lua.",
+  "like": 129,
+  "name": "accretion blade",
+  "short": "acbl",
+  "desc": ["Your blows knock loose debris that gathers", "and pummels your foe."],
+  "magic": "Mage-2",
+  "level": 22,
+  "mana": 28,
+  "duration": 100,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "starts": "Grit and stone begin to cling to your weapon.",
+    "ends": "The grit falls away from your weapon."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

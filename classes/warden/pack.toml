@@ -1,5 +1,5 @@
 name = "warden"
-version = "0.1.0"
+version = "0.2.0"
 description = "The Warden: a fighter who tames the beasts around it and fights beside them"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

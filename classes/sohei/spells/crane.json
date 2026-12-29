@@ -1,0 +1,25 @@
+{
+  "id": "crane",
+  "notes": "forms.lua does its work, and it's held by a Dodge of 0.",
+  "like": 106,
+  "name": "way of the crane",
+  "short": "cran",
+  "desc": ["Wide, sweeping strikes: each blow that lands", "clips a second foe for half."],
+  "magic": "Kai-1",
+  "level": 12,
+  "mana": 4,
+  "duration": 20,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "You spread your arms wide, like a crane.",
+      "target": "",
+      "room": "%s spreads their arms wide, like a crane."
+    },
+    "ends": "Your strikes narrow again."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

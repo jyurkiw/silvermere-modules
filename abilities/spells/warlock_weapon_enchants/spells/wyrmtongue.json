@@ -1,0 +1,21 @@
+{
+  "id": "wyrmtongue",
+  "notes": "Held by a Dodge of 0; its work is in wyrmtongue.lua.",
+  "like": 129,
+  "name": "wyrmtongue",
+  "short": "wtng",
+  "desc": ["Your weapon builds heat with every blow,", "feeding your dragonfire."],
+  "magic": "Mage-2",
+  "level": 28,
+  "mana": 32,
+  "duration": 100,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": { "you": "", "target": "%s casts %s upon you!", "room": "%s casts %s on %s!" },
+    "ends": "The heat fades from your weapon."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

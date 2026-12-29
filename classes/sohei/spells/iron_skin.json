@@ -1,0 +1,24 @@
+{
+  "id": "iron_skin",
+  "like": 106,
+  "name": "way of the iron skin",
+  "short": "iskn",
+  "desc": ["Skin like iron: +5 damage resistance, and", "the first hit each round does half."],
+  "magic": "Kai-1",
+  "level": 18,
+  "mana": 6,
+  "duration": 40,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "Your skin hardens like iron.",
+      "target": "",
+      "room": "%s's skin takes on a dull iron sheen."
+    },
+    "ends": "Your skin softens again."
+  },
+  "abilities": [
+    { "name": "DamageResist", "value": 5 }
+  ]
+}

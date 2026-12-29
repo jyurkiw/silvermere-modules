@@ -1,0 +1,16 @@
+{
+  "id": "spirit_shout",
+  "notes": "jutsu.lua does its work.",
+  "like": 37,
+  "name": "spirit shout jutsu",
+  "short": "shou",
+  "desc": ["A shout that freezes your foe: it loses its", "next attack."],
+  "magic": "Kai-1",
+  "level": 5,
+  "mana": 2,
+  "energy": 0,
+  "diff": 100,
+  "duration": 0,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

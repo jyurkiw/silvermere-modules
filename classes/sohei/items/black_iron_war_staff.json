@@ -1,0 +1,20 @@
+{
+  "id": "black_iron_war_staff",
+  "like": 100,
+  "name": "black iron war-staff",
+  "desc": "A massive six-sided tiebang of black iron, every face set with pyramid studs. Faint characters are etched along its length, too worn to read.",
+  "weight": 280,
+  "cost": 1800,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 12,
+  "maxdmg": 36,
+  "speed": 2800,
+  "accuracy": -2,
+  "strreq": 90,
+  "abilities": [
+    { "name": "MinLevel", "value": 18 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

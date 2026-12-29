@@ -1,0 +1,11 @@
+{
+  "id": "accretion_blade_scroll",
+  "like": 373,
+  "name": "scroll of accretion blade",
+  "cost": 1500,
+  "currency": "Gold",
+  "classes": [11],
+  "abilities": [
+    { "name": "LinkSpell", "value": "accretion_blade" }
+  ]
+}

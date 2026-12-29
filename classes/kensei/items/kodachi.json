@@ -1,0 +1,21 @@
+{
+  "id": "kodachi",
+  "like": 67,
+  "name": "kodachi",
+  "desc": "A short, gently curved sword, its blade shorter than a forearm. The hilt is bound in braided silk over pale rayskin, and a small round guard of blackened iron sits above it.",
+  "weight": 65,
+  "cost": 18,
+  "currency": "Gold",
+  "weapon_type": "OneHandSharp",
+  "mindmg": 3,
+  "maxdmg": 11,
+  "speed": 1000,
+  "accuracy": 0,
+  "strreq": 30,
+  "abilities": [
+    { "name": "BackstabAv", "value": -5 },
+    { "name": "BackstabMin", "value": -2 },
+    { "name": "BackstabMax", "value": -4 }
+  ],
+  "tags": ["blade"]
+}

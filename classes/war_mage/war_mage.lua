@@ -1,7 +1,8 @@
 -- The War Mage: the Battle-Mage corps' soldiers who drive a spell through the weapon in hand
 -- instead of keeping a hand free to throw it (design/war_mage.md).
 --
---   * class 16: 5-9 HP a level, 220% experience, Mage-1, fighting 4, any weapon, chainmail
+--   * classes/war_mage.json: 5-9 HP a level, 220% experience, Mage-1, fighting 4, any weapon,
+--     chainmail
 --   * no shield
 --   * Spellstrike: armed, a single-target attack spell in auto-combat against a monster is
 --     cast first, in place of the round's first blow, then the round's blows follow
@@ -34,31 +35,6 @@ M.SUCCESS_OFF = 10
 M.FAIL_OFF = 70
 -- the cast chance never goes past this
 M.CAST_CAP = 98
-
-sm.define.class{
-  id = 'war_mage', number = 16, name = 'War Mage',
-  hp = '5-9', exp = 220, magic = 'Mage-1', fighting = 4,
-  weapons = 'All', armour = 'Chainmail',
-  abilities = { { name = 'Bash', value = 0 } },
-  titles = {
-    { from = 1, title = 'Apprentice Recruit' },
-    { from = 2, title = 'Apprentice Soldat' },
-    { from = 5, title = 'Arcane Brigadier' },
-    { from = 10, title = 'Runic Brigadier' },
-    { from = 15, title = 'Runic Corporal' },
-    { from = 20, title = 'Arcane Sergeant' },
-    { from = 25, title = 'Chief Sergeant' },
-    { from = 30, title = 'Arcane Adjutant' },
-    { from = 35, title = 'Major Artilerist' },
-    { from = 40, title = 'Arcane Aspirant' },
-    { from = 45, title = 'Sub-Lieutenant' },
-    { from = 50, title = 'Lieutenant' },
-    { from = 55, title = 'Arcane Captain' },
-    { from = 60, title = 'Commandant' },
-    { from = 65, title = 'Colonel Arcane' },
-    { from = 70, title = 'Arch-Colonel' },
-  },
-}
 
 sm.define.help{
   words = 'War Mages',

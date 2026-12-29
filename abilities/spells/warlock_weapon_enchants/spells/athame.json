@@ -1,0 +1,21 @@
+{
+  "id": "athame",
+  "notes": "Held by a Dodge of 0; its work is in athame.lua.",
+  "like": 129,
+  "name": "athame",
+  "short": "atng",
+  "desc": ["Makes your weapon a ritual blade, surging with", "arcane fire, frost and lightning."],
+  "magic": "Mage-2",
+  "level": 17,
+  "mana": 24,
+  "duration": 100,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "starts": "Your weapon thrums with arcane power!",
+    "ends": "The arcane power drains from your weapon."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

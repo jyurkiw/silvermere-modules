@@ -17,42 +17,13 @@ if math.type(S.draw) ~= 'integer' or S.draw < 0 or S.draw > 1000 then
   error('invisibility: settings.draw must be a whole number from 0 to 1000', 0)
 end
 
--- the stock records copied and the shops
-M.BLUR = 129          -- spell: the self buff the spells copy
-M.BLUR_SCROLL = 373   -- item: the scroll the scrolls copy
 M.AIKEN = 9           -- Mage Spell Shop, Silvermere
 M.HOLY = 32           -- Holy Spell Shop
 
---- A self spell whose work is in the hook below, its scroll and its shop.
-local function define(s)
-  local lines = s.id .. '_lines'
-  sm.define.message{ id = lines, texts = { s.off, '', s.on } }
-  sm.define.spell{
-    id = s.id, like = M.BLUR, name = s.name, short = s.short, desc = s.desc,
-    level = 14, mana = 8, duration = 60, magery = s.magery, magelvl = 3,
-    -- blur's dodge, of nothing, only holds the slot
-    minval = 0, maxval = 0,
-    abilities = { { name = 'Dodge' }, { name = 'DescMsg', value = sm.id.message(lines) } },
-  }
-  local scroll = s.id .. '_scroll'
-  sm.define.item{
-    id = scroll, like = M.BLUR_SCROLL, name = 'scroll of ' .. s.name, cost = 0,
-    currency = 'Gold', abilities = { { name = 'LinkSpell', value = sm.id.spell(s.id) } },
-  }
-  sm.define.shop{ change = s.shop, items = { sm.id.item(scroll) } }
-end
-
-define{
-  id = 'invisibility', name = 'invisibility', short = 'invi', magery = 'Mage', shop = M.AIKEN,
-  desc = { 'You fade from view, and monsters look past', 'you to your companions.' },
-  on = 'You fade from view.', off = 'You fade back into view.',
-}
-
-define{
-  id = 'mercy', name = 'mercy', short = 'mrcy', magery = 'Priest', shop = M.HOLY,
-  desc = { 'Your god shields you, and monsters turn', 'to your companions instead.' },
-  on = 'You are granted divine mercy.', off = 'The divine mercy leaves you.',
-}
+-- the spells and their scrolls are JSON files (spells/, items/); the shops of the game's own
+-- that sell them are changed here
+sm.define.shop{ change = M.AIKEN, items = { sm.id.item('invisibility_scroll') } }
+sm.define.shop{ change = M.HOLY, items = { sm.id.item('mercy_scroll') } }
 
 local INVISIBILITY, MERCY = sm.id.spell('invisibility'), sm.id.spell('mercy')
 

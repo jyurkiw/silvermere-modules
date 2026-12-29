@@ -28,13 +28,7 @@ end
 
 M.ID = 'accretion_blade'
 
-E.define{
-  id = M.ID, name = 'accretion blade', short = 'acbl', level = 22, mana = 28, rounds = 100,
-  desc = { 'Your blows knock loose debris that gathers', 'and pummels your foe.' },
-  on = 'Grit and stone begin to cling to your weapon.',
-  off = 'The grit falls away from your weapon.',
-  cost = 1500, currency = 'Gold', shops = { E.AGED_TITAN },
-}
+E.sell(M.ID, { E.AGED_TITAN })
 
 --- 'detritus' or 'debris', at random for each line; `cap` for a line's first word.
 local function word(cap)

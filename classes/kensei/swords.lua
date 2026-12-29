@@ -116,79 +116,13 @@ for _, n in ipairs(M.BLADES) do
   sm.define.item{ change = n, tags = { 'blade' } }
 end
 
--- ---------------------------------------------------------------- the new swords
-
-M.SHORTSWORD = 67
-M.LONGSWORD = 64
-M.BROADSWORD = 65
-
--- Each is built from a stock sword (`like`), which gives every field not set here. The
--- tanto has the sacrificial dagger's numbers but is built from the shortsword: a definition
--- can change an item's abilities but not take them away, and the sacrificial dagger's class
--- list, evil flag and one-time spell are what the tanto drops.
-M.SWORDS = {
-  { id = 'tanto', like = M.SHORTSWORD, name = 'tanto', mindmg = 2, maxdmg = 8, speed = 1000,
-    strreq = 30, accuracy = 4, weight = 40, cost = 10, bs = { 0, 0, 0 },
-    desc = 'A short, single-edged knife with a plain wooden hilt wrapped in dark cord. The '
-      .. 'blade is no longer than a hand, and wickedly keen.' },
-  { id = 'kodachi', like = M.SHORTSWORD, name = 'kodachi', mindmg = 3, maxdmg = 11,
-    speed = 1000, strreq = 30, accuracy = 0, weight = 65, cost = 18, bs = { -5, -2, -4 },
-    desc = 'A short, gently curved sword, its blade shorter than a forearm. The hilt is '
-      .. 'bound in braided silk over pale rayskin, and a small round guard of blackened '
-      .. 'iron sits above it.' },
-  { id = 'chokuto', like = M.LONGSWORD, name = 'chokuto', mindmg = 5, maxdmg = 13,
-    speed = 1350, strreq = 45, accuracy = 0, weight = 90, cost = 84, bs = { -10, -4, -8 },
-    desc = 'A straight, single-edged sword of an older style, its blade marked along the '
-      .. 'edge with a cloudy temper line. The pommel is a plain ring of bronze.' },
-  { id = 'tachi', like = M.BROADSWORD, name = 'tachi', mindmg = 5, maxdmg = 15, speed = 1450,
-    strreq = 50, accuracy = 0, weight = 100, cost = 195, bs = { -15, -4, -10 },
-    desc = 'A long, deeply curved sword meant to be worn edge-down, hung from a lacquered '
-      .. 'scabbard by two cords. The steel shows a wandering grain like wood.' },
-}
-
--- a description's lines of up to 70 characters, broken at the spaces
-local function lines(text)
-  local out, line = {}, ''
-  for word in text:gmatch('%S+') do
-    if #line > 0 and #line + 1 + #word > 70 then
-      out[#out + 1] = line
-      line = word
-    else
-      line = #line > 0 and (line .. ' ' .. word) or word
-    end
-  end
-  out[#out + 1] = line
-  return out
-end
-M.lines = lines
-
-for _, s in ipairs(M.SWORDS) do
-  sm.define.item{
-    id = s.id, like = s.like, name = s.name, desc = lines(s.desc),
-    weapon_type = 'OneHandSharp', mindmg = s.mindmg, maxdmg = s.maxdmg, speed = s.speed,
-    strreq = s.strreq, accuracy = s.accuracy, weight = s.weight,
-    cost = s.cost, currency = 'Gold', classes = {},
-    abilities = {
-      { name = 'BackstabAv', value = s.bs[1] },
-      { name = 'BackstabMin', value = s.bs[2] },
-      { name = 'BackstabMax', value = s.bs[3] },
-    },
-    tags = { 'blade' },
-  }
-end
-
 -- ---------------------------------------------------------------- Kurogane's Forge
+
+-- The four new swords are items/*.json, and the shop that sells them is shops/kurogane.json. His
+-- room is on the game's own map, where a JSON area can't make one.
 
 -- Helfgrim's Blades: room 1/355, the Sword Shop (5), its one exit east to 1/221
 M.HELFGRIM_ROOM = { map = 1, room = 355 }
-M.HELFGRIM_SHOP = 5
-
-sm.define.shop{
-  id = 'kurogane', like = M.HELFGRIM_SHOP, name = "Kurogane's Forge",
-  items = {
-    sm.id.item('tanto'), sm.id.item('kodachi'), sm.id.item('chokuto'), sm.id.item('tachi'),
-  },
-}
 
 sm.define.room{
   id = 'back_room', map = 1, name = "Helfgrim's Blades, Back Room",

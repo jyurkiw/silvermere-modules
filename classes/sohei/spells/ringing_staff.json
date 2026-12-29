@@ -1,0 +1,25 @@
+{
+  "id": "ringing_staff",
+  "notes": "forms.lua does its work, and it's held by a Dodge of 0. The charge falls off unused after 30 seconds: a spent one still listed, or one a relog gives back, lasts only that long.",
+  "like": 106,
+  "name": "way of the ringing staff",
+  "short": "ring",
+  "desc": ["Your next blow that lands rings out and", "dazes the foe: it loses its next attack."],
+  "magic": "Kai-1",
+  "level": 7,
+  "mana": 3,
+  "duration": 10,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "The rings of your weapon begin to hum.",
+      "target": "",
+      "room": "The rings of %s's weapon begin to hum."
+    },
+    "ends": "The humming of your weapon fades."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

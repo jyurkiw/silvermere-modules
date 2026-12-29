@@ -1,0 +1,17 @@
+{
+  "id": "lotus",
+  "like": 36,
+  "name": "way of the lotus",
+  "short": "lotu",
+  "desc": ["A moment of still meditation closes a few", "of your wounds."],
+  "magic": "Kai-1",
+  "level": 3,
+  "mana": 2,
+  "texts": {
+    "cast": {
+      "you": "You sink into a moment of meditation, and your wounds begin to close.",
+      "target": "",
+      "room": "%s sinks into a moment of meditation."
+    }
+  }
+}

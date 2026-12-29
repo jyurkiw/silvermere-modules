@@ -1,0 +1,24 @@
+{
+  "id": "lingering_mind",
+  "notes": "What it does is all here.",
+  "like": 37,
+  "name": "lingering mind jutsu",
+  "short": "ling",
+  "desc": ["A watchful calm makes you harder to hit."],
+  "magic": "Kai-1",
+  "level": 3,
+  "mana": 2,
+  "energy": 0,
+  "diff": 100,
+  "duration": 60,
+  "minval": 10,
+  "maxval": 10,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "Your mind settles into a watchful calm.",
+    "ends": "Your watchful calm fades."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

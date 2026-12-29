@@ -1,0 +1,12 @@
+{
+  "id": "jade_ring",
+  "like": 18,
+  "name": "The Jade Ring Armoury",
+  "items": [
+    { "item": "wolf_teeth_club" },
+    { "item": "metal_staff" },
+    { "item": "three_piece_staff" },
+    { "item": "meteor_hammer" },
+    { "item": "three_ringed_staff" }
+  ]
+}

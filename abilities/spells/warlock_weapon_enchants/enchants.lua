@@ -1,17 +1,15 @@
 -- The warlock weapon enchants' shared parts (design/enchants.md):
 --
---   * M.define{...}: an enchant's lasting spell, its lines (and its own cast message, if
---     it has one), its scroll and the shops that sell it
+--   * M.sell(id, shops): puts an enchant's scroll in more shops. The enchants themselves, their
+--     lines and their scrolls are JSON files (spells/, items/)
 --   * M.on(p, id): whether the enchant is on the player
 --   * procs: the short buffs an enchant's blows give, counted in combat rounds, that the
 --     warlock's attack spells consume
 
 local M = {}
 
--- the Warlock class, and the stock records the enchants copy or work with
+-- the Warlock class, and the stock spells the enchants work with
 M.WARLOCK = 11
-M.BLUR = 129          -- spell: the self buff the enchant spells copy
-M.BLUR_SCROLL = 373   -- item: the scroll the enchant scrolls copy
 M.FROST_JET = 5
 M.LIGHTNING_BOLT = 8
 M.SUNBOLT = 56
@@ -27,37 +25,11 @@ M.AGED_TITAN = 75     -- Very Powerful Spells, the aged titan in the Ancient Kee
 -- the grizzled warlock's own shop, in the Arena Entrance (grizzled_warlock.lua): every
 -- enchant's scroll. Aiken (9) is too full for them beside other packs' scrolls.
 M.GRIZZLED_ROOM = { map = 1, room = 203 }
-M.ALL = { 'flametongue', 'shock_strike', 'shining_strike', 'athame', 'accretion_blade',
-          'wyrmtongue' }
 
---- Defines an enchant: `id`, `name`, `short`, `level`, `mana`, `rounds` (its duration),
---- `desc` (up to 2 lines), `on` and `off` (the lines as it starts and ends), `cost` and
---- `currency` (its scroll's price) and `shops`. `cast_texts` (optional) replaces the cast
---- lines: the caster's, the target's and the room's.
-function M.define(e)
-  local lines = e.id .. '_lines'
-  sm.define.message{ id = lines, texts = { e.off, '', e.on } }
-  local msgnum
-  if e.cast_texts then
-    sm.define.message{ id = e.id .. '_cast', texts = e.cast_texts }
-    msgnum = sm.id.message(e.id .. '_cast')
-  end
-  sm.define.spell{
-    id = e.id, like = M.BLUR, name = e.name, short = e.short, desc = e.desc,
-    level = e.level, mana = e.mana, duration = e.rounds, magery = 'Mage', magelvl = 2,
-    msgnum = msgnum,
-    -- the work is all in the scripts: blur's dodge, of nothing, only holds the slot
-    minval = 0, maxval = 0,
-    abilities = { { name = 'Dodge' }, { name = 'DescMsg', value = sm.id.message(lines) } },
-  }
-  local scroll = e.id .. '_scroll'
-  sm.define.item{
-    id = scroll, like = M.BLUR_SCROLL, name = 'scroll of ' .. e.name,
-    cost = e.cost, currency = e.currency, classes = { M.WARLOCK },
-    abilities = { { name = 'LinkSpell', value = sm.id.spell(e.id) } },
-  }
-  for _, shop in ipairs(e.shops) do
-    sm.define.shop{ change = shop, items = { sm.id.item(scroll) } }
+--- Puts enchant `id`'s scroll in those of the game's own shops too.
+function M.sell(id, shops)
+  for _, shop in ipairs(shops) do
+    sm.define.shop{ change = shop, items = { sm.id.item(id .. '_scroll') } }
   end
 end
 
