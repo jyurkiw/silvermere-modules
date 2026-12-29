@@ -1,0 +1,35 @@
+{
+  "id": "north_water",
+  "map": "sallow_mere",
+  "at": [55, 85, 0],
+  "rows": [
+    "o-o-o",
+    "     \\",
+    "      o-o-o",
+    "           \\",
+    "            o"
+  ],
+  "legend": {
+    "o": {
+      "name": "On the Open Mere",
+      "details": [
+        "The bottom of the punt has a hoofmark in it.",
+        "A long way off, a bell.",
+        "If it were low now, you'd be standing on somebody's barley.",
+        "Something bumps along underneath, from end to end."
+      ],
+      "detail_pct": 50,
+      "texts": [
+        "The pole goes down, and down, and finds something, and you lean on it. Brown water goes by with a skin of sky on it. There's nothing out here to say how fast you're going, or whether you are.",
+        "You come over a hedge. It's quite plain, ten feet under, with a gate in it, and beyond that there's a field. Small fish are going about in it in flocks.",
+        "There's a channel marked with withies. A bottle's tied on each, and the wind blows over the necks, and it's a tune, nearly.",
+        "The water has gone smooth, in a wide round patch, just here. It bulges a little. You take the pole out, and sit still, and it goes away, at its own pace, towards the Stilts."
+      ],
+      "spawn": { "group": "Group13", "levels": [3200, 3202], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "north_water_0_0", "dir": "northwest", "to": "east_mooring" },
+    { "from": "north_water_6_2", "dir": "east", "to": "school_stage" }
+  ]
+}

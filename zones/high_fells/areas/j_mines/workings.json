@@ -1,0 +1,116 @@
+{
+  "id": "workings",
+  "notes": "Under the hold (design/sub_zones.md, 9): the workings, the deep and the Long Sit, and the dwarves' road to the North Door. For 39 and 40. It's black down here, and the light on a belt isn't always enough: snuffers come to it. S is the Sitting Hall, nine rooms in a ring.",
+  "map": "high_fells",
+  "at": [-73, 129, -2],
+  "rows": [
+    "    i-i   i-I-i          ",
+    "   /  |  /    |          ",
+    "  i   i-i-i   I-i-i      ",
+    "  |\\    |     |    \\     ",
+    "i-I i   i   i-F     i-J  ",
+    "|   |  /    |       |    ",
+    "i   i-i     i-i-V-i-i    ",
+    "|     |    /    |        ",
+    "i-i-i I-i-i     i        ",
+    "    |     |     |        ",
+    "    i     i-i   i-I      ",
+    "    |     |              ",
+    "    Y     H              "
+  ],
+  "legend": {
+    "F": {
+      "id": "foremans_hut",
+      "name": "The Foreman's Hut",
+      "desc": "There's a hut down here, with a door and a doorbell. Inside of it are a desk and a stove, and a print of a mountain, from the outside. On the desk a steel dwarf an inch high is holding down some papers. He's a cook, by his spoon.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5601, 5601] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "H": {
+      "id": "mine_bottom",
+      "name": "The Bottom of the Cage",
+      "desc": "The ladders end on a wooden stage, and there's a slate for you to write your name on so that they'd know to look. The last name's NIB, eleven times, and each of the first ten has been wiped off by someone going home. He never did wipe off the last.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [5600, 5600], "most": 1, "delay": 3 }
+    },
+    "I": {
+      "like": "i",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5600, 5603] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "J": {
+      "id": "flooded_gallery",
+      "name": "The Flooded Gallery",
+      "desc": "The level goes down into black water here. It's very clear. You can see on along the bottom, rails and lamps and a door, a good way, and out to where there are a good many long white legs standing, all together, like a wood.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5600, 5600] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "V": {
+      "id": "the_whim",
+      "name": "The Whim",
+      "desc": "A great wooden drum stands on end here, with bars to push it round, and a worn ring in the floor. It used to raise the ore. A pony did it. There's a stall for him, and rosettes, and a stone with his name on. BRAMBLE. HE COULD COUNT.",
+      "light": -180,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5601, 5609] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "Y": {
+      "id": "deep_shaft",
+      "name": "The Deep Shaft",
+      "desc": "This is as far as they ever dug. After it there's a hole, and that was there before. They put a rail round. A stair goes down the side of it, cut by somebody else, some time else, with steps of a size that doesn't suit anyone.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5603, 5603] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "i": {
+      "name": "The Workings",
+      "details": [
+        "Tap. Tap, tap. Then nothing, which is worse.",
+        "Your light leans over to one side, as if someone had breathed in.",
+        "A prop creaks. The next one takes it up.",
+        "Water's running, under the floor.",
+        "There's a crunching ahead, like somebody with a biscuit. It's a rail.",
+        "Cold air comes along the level, and goes back.",
+        "Somebody chalked an arrow here, and it points the way that you've come from."
+      ],
+      "texts": [
+        "The level goes on between props, low and square. There are rails, for tubs, and then there are half rails, and then only the nails. Something's eaten along them like a boy with a stick of liquorice.",
+        "The coal's been cut here in a neat step, and someone's shovel's still under it, and his jacket, on a nail. His snap tin's in the pocket. He'd have been back on Monday.",
+        "There's a tub on its side, with a bed in it. A wild sort of a bed: rags, and rope ends, and a good pillow. On the wall over it there's scratched a very bad picture of the sky.",
+        "A dwarf's saint stands in a niche here, with a brass lamp. She has got her finger to her lips. Somebody's written up what she's for. LISTEN TO THE ROOF.",
+        "The seam runs along here at eye height, bright grey, with a bloom on it. Dwarves took out half and left half, all the way down it, and it says why at the end. FOR THE NEXT LOT.",
+        "The props here have been bitten off short, and put back, with a splint on each. Something heavy's come down on them since, and the splints have held. Nib can't have been twelve.",
+        "A place where three levels meet. There's a bench round the wall, and pegs, and a game board scratched on the stone. It's somebody's turn.",
+        "White shells are lying about, thin as cups, in halves. Something sheds them. The last are the size of a boat, and there's one that's still got a wet shine.",
+        "The rock's as smooth as a bottle here, and round, and there aren't any tool marks. It crosses the level from one side to the other, like a road. The props have been put in after, and quite quickly."
+      ],
+      "light": -200,
+      "spawn": { "group": "Group13", "levels": [5600, 5602], "most": 1, "delay": 3 }
+    }
+  },
+  "links": [
+    { "from": "mine_bottom", "dir": "up", "to": "mine_head" },
+    { "from": "deep_shaft", "dir": "down", "to": "deep_foot" }
+  ]
+}

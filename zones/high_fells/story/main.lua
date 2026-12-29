@@ -8,7 +8,6 @@ local words = sm.require('packs.high_fells.story.words')
 sm.require('packs.high_fells.story.crossing')
 sm.require('packs.high_fells.story.stones')
 sm.require('packs.high_fells.items.reading')
-for _, a in ipairs{ 'b_gorge', 'd_heather', 'e_steadings', 'f_circles', 'h_cliffs', 'i_hold', 'k_kings_hall' } do sm.require('packs.high_fells.areas.' .. a) end
 local story, kill, see, item, items, lent = book.story, book.kill, book.see, book.item, book.items, book.lent
 local SERIES = book.SERIES
 local M = {}      -- by name, what a person's JSON file has them say (answers.lua)

@@ -1,0 +1,55 @@
+{
+  "id": "cellar",
+  "map": "sallow_mere",
+  "at": [72, 61, -1],
+  "rows": [
+    "P-k-C",
+    "|   |",
+    "6   6",
+    "|   |",
+    "k-6-k"
+  ],
+  "legend": {
+    "6": {
+      "like": "k",
+      "name": "Among the Casks",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3300, 3301] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "clapper_cellar",
+      "name": "The Boat Cellar",
+      "desc": "A slip runs down out of here into black water, under an arch. The boats are tied up to a ring, and it's in the end of a great rusty iron tongue, let into the floor. There's a scrape in the stone beside it, where it's swung, all by itself, when the water comes in.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3300, 3302] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "P": {
+      "id": "ensigns_cell",
+      "name": "The Tea Cellar",
+      "desc": "Tea chests line the walls, and one of them has an officer chained to it. He's made himself a desk, a shelf and a washstand. All the plaster within reach has been covered with sums, small and neat. A tray stands by the door, with a napkin.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["ensign_hallow"], "most": 1, "delay": 10 }
+    },
+    "k": {
+      "name": "Dravitt's Cellars",
+      "texts": [
+        "Good brick vaults, dry as a biscuit. The bins go up to the roof, and are labelled in a round hand: BRANDY, BETTER BRANDY, BISHOP.",
+        "Arrows, in sheaves, forty to a stack. There are two stacks, with a rope between them. One has a black horse chalked on it, and the other has a crown. They're the same arrows.",
+        "The steps come down here from a trapdoor. Someone's hung a lantern, a leg of mutton and a pair of handcuffs all on one hook."
+      ],
+      "light": -50,
+      "spawn": { "group": "Group13", "levels": [3300, 3302], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "cellar_2_2", "dir": "up", "to": "dravitts_hall" }
+  ]
+}

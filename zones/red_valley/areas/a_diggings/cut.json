@@ -1,0 +1,240 @@
+{
+  "id": "cut",
+  "notes": "The Diggings (design/sub_zones.md): the propped tunnel through the landslide, the diggers' camp on its far side, the slip on top of it all and the old road underneath. Levels 10 to 11. The way between the_wet_place and the_long_props is the one that falls (events/fall.lua). There's always the rope: from the side cut up to the slip, and down the ladder into the camp. the tunnel and the camp",
+  "map": "red_valley",
+  "at": [19, 63, 0],
+  "rows": [
+    "A",
+    " \\",
+    "  b",
+    "   \\",
+    "    c-k",
+    "     \\",
+    "      D   h",
+    "     / \\ /",
+    "    g   e",
+    "    |    \\",
+    "    s     f-n",
+    "           \\",
+    "            m   U K H",
+    "             \\  |  \\|",
+    "              L-C-M-V-E",
+    "                |\\| |",
+    "                Z T-S",
+    "                  |",
+    "                B-Q"
+  ],
+  "legend": {
+    "A": {
+      "id": "tunnel_mouth",
+      "name": "The Propped Way",
+      "desc": "Wagon axles hold up the roof, and wagon boards hold up the sides. A plank has WALK burned into it with a hot iron, and under that, by another hand, DON'T RUN. Red dust sifts down between the boards the whole time, with a noise like somebody whispering.",
+      "light": -50,
+      "spawn": { "group": "Lair", "levels": [0, 0] },
+      "commands": {
+        "read": {
+          "usage": "Read what? There's a plank.",
+          "ways": {
+            "plank": {
+              "you": "WALK, it says. And under that, DON'T RUN. And under that, very small, \"Thomas ran.\"",
+              "room": "%s stops to read."
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "like": "U",
+      "id": "bunk_house",
+      "name": "The Bunks",
+      "desc": "Two wagons have been set side by side with the wheels off, and the bunks go up four high. It's warm, and it smells of feet and lamp oil. Somebody has written on the ceiling over the top one: STILL HERE. You could sleep, if you've nothing against snoring.",
+      "peaceful": true
+    },
+    "C": {
+      "like": "U",
+      "id": "camp_ladder_foot",
+      "name": "The Diggers' Camp",
+      "desc": "Barrows, sieves and boots lie about in the red mud. A row of ladders lashed end to end goes up the face of the slip to the north. There's a dog's skull nailed over the bottom rung, looking up."
+    },
+    "D": {
+      "like": "b",
+      "id": "the_wet_place",
+      "name": "The Wet Place",
+      "desc": "They call it that because it's bone dry. The props are twice as thick here, and half of them are new, and there are shovels leaning all along the wall on this side and on the other. A side working goes down to the southwest."
+    },
+    "E": {
+      "like": "U",
+      "id": "camp_east_gate",
+      "name": "The Camp's East Gate",
+      "desc": "It's a wagon on its side, with a gap left between the wheels for people. On the far side is long grass, then trees, and a sweet, sour smell that gets into the back of your nose. Apples. A great many, and not lately."
+    },
+    "H": {
+      "id": "healer_tent",
+      "name": "Ansa Reed's Tent",
+      "desc": "It's a wagon hood on hazel poles, and it's the only thing in the camp that's white. She boils it. Bandages hang from a line, splints stand in a churn, and there are two cots, with a lump of the hill chocking up each short leg.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["ansa_reed"], "most": 1, "delay": 10 },
+      "shop": "camp_healer"
+    },
+    "K": {
+      "id": "cook_fire",
+      "name": "Bet's Fire",
+      "desc": "The biggest pot you've ever seen hangs over a fire of broken spokes. There's a ring of stones to sit on, and a ring of bones round that, and at the edge of the light a ring of eyes that goes out when you look at it.",
+      "den": "bet_sorrel"
+    },
+    "L": {
+      "id": "daylight",
+      "name": "Daylight",
+      "desc": "The tunnel comes out in the open under a beam with a horseshoe on it. Behind you the hill goes up like a wave that has stopped to think. In front is a valley, all red and green, a good deal bigger than you'd have guessed.",
+      "den": "tam_corrie"
+    },
+    "M": {
+      "id": "camp_middle",
+      "name": "The Middle of the Camp",
+      "desc": "A dozen huts made of wagon sides stand round a fire pit, and each still says whose wagon it was. It's like living in a street of adverts. Washing hangs across from hut to hut. It's all pink.",
+      "den": "digger_2"
+    },
+    "Q": {
+      "like": "U",
+      "id": "camp_south_gate",
+      "name": "The Camp's South Gate",
+      "desc": "Hurdles have been set across the track, with a bell on them, on the inside. South, the ground goes down in long red folds, with a line of posts to follow. There are chimneys down there. There aren't any houses."
+    },
+    "S": {
+      "id": "camp_store",
+      "name": "Dolan's Counter",
+      "desc": "A tailboard on two barrels makes a counter. Behind it is everything that ever fell off a wagon: hats, hinges, a crate of left boots, a church clock's hands. A card says NO QUESTIONS, and under it, NO CREDIT.",
+      "arena": { "group": "NPC", "always": ["pike_dolan"], "most": 1, "delay": 10 },
+      "shop": "camp_store"
+    },
+    "T": {
+      "like": "C",
+      "id": "camp_south",
+      "desc": "Shovels stand in a rack here by the hundred, worn down to all sizes, like a family. The track goes down between the huts to the south, and the ground shakes, very slightly, every time somebody in the hill drops something."
+    },
+    "U": {
+      "id": "camp_ladder",
+      "name": "On the Ladders",
+      "desc": "The ladders lean against the raw face of the slip. They've been tied to a buried tree halfway, and the tree has moved since, so there's a rung that you have to do without. Up is the top of the hill. Down there's mud.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "V": {
+      "like": "C",
+      "id": "camp_east",
+      "desc": "A tent with a red rag on its pole stands to the north, and there's nobody in the queue. A counter has been set up to the south under half a wagon's hood. The track goes on east, between two walls of barrels."
+    },
+    "Z": {
+      "like": "U",
+      "id": "spoil_heap",
+      "name": "The Spoil Heap",
+      "desc": "Twenty-two years of digging has gone over this edge, and it has made a small red hill to go with the large one. Children's kites are caught in a thorn at the top. There aren't any children in the camp."
+    },
+    "b": {
+      "id": "tunnel_2",
+      "name": "The Propped Way",
+      "desc": "The tunnel goes down a step and under a boulder as big as a cottage. Nobody has propped the boulder. They've drawn a face on it, and the mouth's a crack, and there are crusts on the lip.",
+      "light": -50,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "c": {
+      "like": "b",
+      "id": "tunnel_3",
+      "desc": "Tree roots hang through the roof here, still with leaves on. The tree must be up there somewhere, upside down. A side cut goes off to the east, where somebody followed a wagon and then stopped.",
+      "spawn": { "group": "Group13", "levels": [1000, 1000], "most": 1, "delay": 2 }
+    },
+    "e": {
+      "like": "b",
+      "id": "the_long_props",
+      "name": "The Long Props",
+      "desc": "The roof's higher, and the props are whole trees with the bark on. Each has a name chalked on it. When a prop goes they chalk the name on the next. ANNIE is new. ANNIE has been new nine times."
+    },
+    "f": {
+      "like": "c",
+      "id": "tunnel_6",
+      "desc": "There's air moving, with a smell of woodsmoke and turnips on it. The wall on one side is the side of a hay wain, and you can read the name of the farm, and half the name of the farmer."
+    },
+    "g": {
+      "id": "working_1",
+      "name": "The Lower Working",
+      "desc": "This is a working that nobody's proud of. It goes down much too steeply, the props lean, and the last man out took the lantern with him and didn't stop to coil the rope.",
+      "light": -80,
+      "spawn": { "group": "Group13", "levels": [1000, 1002], "most": 1, "delay": 2 }
+    },
+    "h": {
+      "id": "props_store",
+      "name": "A Side Working",
+      "desc": "Props are stacked here ready to use, and they've been used, though not by the diggers. Each one is waisted like an apple core. The sawdust is ankle deep and has been made into beds.",
+      "light": -50,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1000, 1000] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "k": {
+      "like": "b",
+      "id": "side_cut",
+      "name": "A Side Cut",
+      "desc": "The cut ends at a wagon's back axle with nothing on it. There's daylight in here, a grey smudge of it, coming down a crack in the roof with a knotted rope. The knots are red, and shiny with hands."
+    },
+    "m": {
+      "like": "b",
+      "id": "tunnel_7",
+      "desc": "Grey light comes round the corner. A row of hooks has been hammered into the last props for coats, with a name over each. Three of the names have a line through them, and nobody has taken those hooks.",
+      "light": -20
+    },
+    "n": {
+      "id": "hay_wain",
+      "name": "Inside the Hay Wain",
+      "desc": "You're standing in a load of hay that was cut twenty-two summers ago. It still smells of June. There are tunnels through it, round ones, about as wide as your head.",
+      "light": -50,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1000, 1001] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "s": {
+      "like": "g",
+      "id": "working_shaft",
+      "name": "The Head of the Shaft",
+      "desc": "The digging broke through here. There's a hole in the floor with a ladder in it, and cold comes out of the hole, and a smell of old leather. Someone has laid two boards across it, and something has moved them."
+    }
+  },
+  "links": [
+    { "from": "tunnel_mouth", "dir": "northwest", "to": "old_trade_road:southeast_road_20" },
+    { "from": "side_cut", "dir": "up", "to": "slip_rope" },
+    { "from": "camp_ladder", "dir": "up", "to": "slip_ladder" },
+    { "from": "working_shaft", "dir": "down", "to": "road_shaft" },
+    { "from": "camp_east_gate", "dir": "east", "to": "orchard_gate" },
+    { "from": "camp_south_gate", "dir": "south", "to": "redford_track" }
+  ],
+  "dens": {
+    "bet_sorrel": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "bet_sorrel" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "digger_2": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "digger" }
+      ],
+      "count": { "2": 1 },
+      "delay": 10
+    },
+    "tam_corrie": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "tam_corrie" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

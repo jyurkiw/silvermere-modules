@@ -4,7 +4,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.west_wood.zone')
-sm.require('packs.west_wood.areas.wolf')
 
 local MAP = zone.map
 local WOLF, HUNGER = sm.id.monster('moon_wolf'), sm.id.monster('white_hunger')

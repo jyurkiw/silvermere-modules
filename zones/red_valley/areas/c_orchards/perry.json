@@ -1,0 +1,86 @@
+{
+  "id": "perry",
+  "notes": "the perry pears",
+  "map": "red_valley",
+  "at": [41, 54, 0],
+  "rows": [
+    "  .",
+    "  |\\",
+    "p-.-.-1",
+    "   \\|  \\",
+    "    J   .-2",
+    "    |  /|\\",
+    "  .-. f .-."
+  ],
+  "legend": {
+    ".": {
+      "name": "The Perry Wood",
+      "details": [
+        "A pear comes down from a great height and bounces.",
+        "You're being looked at from above, first with one eye and then the other.",
+        "The trunks creak in turn, like stairs.",
+        "A thimble shines in the moss, and then doesn't.",
+        "Smoke stands up from the camp, small and far away."
+      ],
+      "texts": [
+        "Pear trees as tall as steeples stand well apart, and the wind goes round in the tops of them. Little hard pears lie in the grass by the thousand. They'd take the lining off your mouth.",
+        "There's no undergrowth here, only moss, and your feet don't make any noise. Neither do anybody else's.",
+        "A ladder of forty rungs goes up into a pear tree, and a rope goes on from there. The hat at the bottom has pennies in it.",
+        "Lightning has split this tree from the top to the root. It has leaves on both halves, and the halves have grown apart, like a family over a will.",
+        "White dung spatters the moss, and there are feathers standing upright in it. Each of them's as long as your forearm.",
+        "Buttons. The moss is full of buttons, and hooks, and bits of buckle, pecked bright. Somebody sorts through a good deal up there, and drops what isn't good enough."
+      ],
+      "spawn": { "group": "Group13", "levels": [1020, 1023], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1020, 1020] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1023, 1023] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "J": {
+      "id": "old_jacks_tree",
+      "name": "The Tallest Pear",
+      "desc": "It goes up, and up, and there's a nest in the top of it like a wrecked ship. Spoons stick out, and candlesticks, and a weathercock. The branches make a stair, worn shiny. A good many people have climbed it. Some of their buttons are here.",
+      "den": "old_jack"
+    },
+    "f": {
+      "id": "perry_foot",
+      "name": "The Foot of the Perry Wood",
+      "desc": "The last pear tree stands on the lip of the terraces with its roots hanging down the wall. The vines have come up to meet them. It's hard to see who has hold of whom.",
+      "spawn": { "group": "Group13", "levels": [1024, 1024], "most": 1, "delay": 2 }
+    },
+    "p": {
+      "id": "perry_gap",
+      "name": "The Edge of the Perry Wood",
+      "desc": "The hedge gives way to grey trunks, and the light goes green and tall, like a church. Something's glittering in the moss a little way in. When you get there it's half of a buckle.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "perry_gap", "dir": "west", "to": "orchard_east" },
+    { "from": "perry_foot", "dir": "south", "to": "vines_4_0" }
+  ],
+  "dens": {
+    "old_jack": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "old_jack" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

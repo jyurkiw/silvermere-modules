@@ -1,0 +1,108 @@
+{
+  "id": "gallery",
+  "map": "winter_march",
+  "at": [-9, 176, 1],
+  "rows": [
+    "    r-3-r-r-r-3-r-r",
+    "    |     |     |",
+    "  B-r     L     r-D",
+    "    |     |     |",
+    "T-r-r-3-r-r-r-3-r-r-r-r-U",
+    "    |     |     |",
+    "    C     P     V"
+  ],
+  "legend": {
+    "3": {
+      "like": "r",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6062] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "id": "banner_loft",
+      "name": "The Banner Loft",
+      "desc": "Bolts of red cloth, black cloth, thread, and shears. They sewed the banners here. There are a good many made that aren't for the army: they're rough, and small, and there's a loop on them for tying to a spear with string. Four hundred, says a chit. Red-Toe.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6061, 6062] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "chaplains_room",
+      "name": "The Chaplain's Room",
+      "desc": "A bed, a book, and one chair for whoever'd come. He's written on the wall over the bed, small, where he'd see it lying down. \"They ask me are they dead. I say that I'll find out.\"",
+      "spawn": { "group": "Group13", "levels": [6060, 6062], "most": 1, "delay": 4 }
+    },
+    "D": {
+      "id": "empty_treasury",
+      "name": "The Treasury",
+      "desc": "It has got three locks, and it's open. There are shelves for the pay of four thousand, and nothing's on them but receipts, with a thumbprint on each. They're very large thumbs.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6061, 6064] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "L": {
+      "id": "music_gallery",
+      "name": "The Musicians' Gallery",
+      "desc": "Eight stools, eight stands, and a fiddle with its strings let down. The tune on the stands has been copied out by hand. It's a dance. Somebody's put, over the second part, \"slower here, the Marshal has a bad knee\".",
+      "spawn": { "group": "Group13", "levels": [6064, 6064], "most": 1, "delay": 4 }
+    },
+    "P": {
+      "like": "T",
+      "id": "plate_room",
+      "name": "Four Thousand Tags",
+      "desc": "Boards line the room, with nails, and a tin tag's on every nail. He'd had them all brought in when he made terms. He hung them himself, so as to have read them. There's a stool, and it's been moved along, a yard at a time, all round the room."
+    },
+    "T": {
+      "id": "west_landing",
+      "name": "The West Landing",
+      "desc": "The stair comes up beside a door with a sentry-box. A rug's been put down where he'd have stood, and there are two patches worn in it, side by side.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "U": {
+      "like": "T",
+      "id": "east_landing",
+      "name": "The East Landing",
+      "desc": "The stair comes out by a small round window. Somebody has breathed on it, and written with a finger, and the breath froze. STILL HERE."
+    },
+    "V": {
+      "id": "trophy_room",
+      "name": "The Trophies",
+      "desc": "It's a glass case, for what was taken in the war. There's one thing in it: a button, of ice, on a velvet cushion. TAKEN IN SINGLE COMBAT, C.A. It hasn't melted. It's done up the velvet round it.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6064] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "r": {
+      "name": "The Gallery",
+      "details": [
+        "The boards have been waxed.",
+        "A great many people aren't talking, down there.",
+        "Something black goes by the window, on the outside, at a gallop."
+      ],
+      "texts": [
+        "A gallery runs round over the great hall. From up here all the tables make a pattern, and you can see that one of the places hasn't got a knife. It must have driven somebody half out of his mind.",
+        "The hill-kings' queens had this for their weaving. The hooks are still in the beams. Each has a sword hung on it now, with a label: whose, and what he'd have liked done with it.",
+        "A row of cots, very narrow, with a grey blanket squared on each. He had the wounded up here where it was warm. There's one with a pack of cards on it, and a rag bear in a sergeant's jacket.",
+        "There are portraits up here, of kings in furs. The army has turned them all to the wall but one. She's a small cross woman with a wolf in her lap, and nobody liked to.",
+        "A long window looks out on the wall and the field, and home. A spyglass is fixed there on a stand. You put your eye to it. It's a door, a small one, in a roof in the snow, with a lamp by it. It's been set so that it can't be moved."
+      ],
+      "spawn": { "group": "Group13", "levels": [6060, 6064], "most": 2, "delay": 4 }
+    }
+  },
+  "links": [
+    { "from": "west_landing", "dir": "down", "to": "west_turret" },
+    { "from": "east_landing", "dir": "down", "to": "east_turret" }
+  ]
+}

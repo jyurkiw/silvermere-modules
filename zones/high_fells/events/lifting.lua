@@ -7,7 +7,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.high_fells.zone')
 local pay = sm.require('packs.high_fells.events.pay')
-for _, a in ipairs{ 'c_farside', 'd_heather', 'e_steadings' } do sm.require('packs.high_fells.areas.' .. a) end
 
 local MAP = zone.map
 local function at(id) return { map = MAP, room = zone:room(id) } end

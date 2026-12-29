@@ -1,0 +1,106 @@
+{
+  "id": "mine",
+  "map": "winter_march",
+  "at": [-8, 160, -1],
+  "rows": [
+    "    P-.-9-.   R",
+    "           \\ /",
+    "M           .",
+    "|           |",
+    ".           .",
+    "|           |",
+    "8       K   8",
+    " \\      |  /",
+    "  .     . .",
+    "   \\    |/",
+    "    .-9-.",
+    "    |",
+    "    .",
+    "    |",
+    "    8-.-Q"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Mine",
+      "details": [
+        "There's knocking, on the other side of the clay. It isn't digging. It's only knocking.",
+        "Your light goes low, and comes up again.",
+        "A trickle of earth comes down, and thinks better of it."
+      ],
+      "texts": [
+        "The gallery's four feet high, and propped with bunks. You go along it bent double. The clay has kept the mark of every pick, neat and slanting, like a page of writing.",
+        "A truck stands on wooden rails, full of earth, with a lunch wrapped up in a cloth on top. You leave it where it is.",
+        "A length of black match goes along the wall here on a row of nails. It's been laid by an artist. It goes round each corner in an even curve.",
+        "The roof's black here, and wet, and there's a bit of a bulge. Someone's chalked a ring round it. TELL RUFUS, he's put. And underneath: RUFUS KNOWS.",
+        "A small gallery goes off to the side to listen from. There's a drum, set down flat on the floor, with three dried peas on the skin. One of the peas jumps."
+      ],
+      "spawn": { "group": "Group13", "levels": [6052, 6054], "most": 2, "delay": 4 }
+    },
+    "8": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6052, 6052] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "9": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6052, 6054] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "K": {
+      "id": "sappers_mess",
+      "name": "The Sappers' Mess",
+      "desc": "A round room with a table, mugs on hooks, and a dartboard with a crown on it, and a coat. It's been hit a good deal. Nobody's ever hit the head, for they couldn't agree on where it'd be.",
+      "spawn": { "group": "Group13", "levels": [6052, 6052], "most": 2, "delay": 4 }
+    },
+    "M": {
+      "like": "R",
+      "id": "mine_foot",
+      "name": "The Foot of the Shaft",
+      "desc": "The bucket comes down beside you, waits, and goes up. It's as well not to be under it. Tallies hang on a board. Each man took his off when he came up. There are thirty-one on the board still."
+    },
+    "P": {
+      "id": "countermine",
+      "name": "The Other Mine",
+      "desc": "The clay's broken through here into a tunnel that isn't yours. It's perfectly round, and as smooth as a throat, and it goes north. They'd bricked it up. The bricks are on this side of the hole, all over the floor.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6053, 6054] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "Q": {
+      "id": "powder_room",
+      "name": "Under the Wall",
+      "desc": "Forty barrels are stacked to the roof in a room as neat as a dairy. A match goes into each, and they're all plaited together in the middle like a girl's hair. Everything over your head for half a mile is standing on this. Somebody's sitting on the last of them, with a sandglass.",
+      "den": "captain_engineer"
+    },
+    "R": {
+      "id": "dead_end",
+      "name": "Where They Stopped",
+      "desc": "The last pick mark's no different from the others. Then it's just clay. Someone's pushed a flower in it, by the stalk, a daisy. God knows where he'd got it.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "mine_foot", "dir": "up", "to": "mine_mouth" }
+  ],
+  "dens": {
+    "captain_engineer": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "captain_engineer" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

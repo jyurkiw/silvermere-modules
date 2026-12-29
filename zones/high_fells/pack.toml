@@ -1,5 +1,5 @@
 name = "high_fells"
-version = "0.3.0"
+version = "0.4.0"
 description = "The High Fells, levels 33-42: a gorge with no bridge, giants, griffons, and a dwarves' hold with nobody answering"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

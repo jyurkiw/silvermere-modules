@@ -1,0 +1,59 @@
+{
+  "id": "attics",
+  "map": "red_valley",
+  "at": [55, 44, 2],
+  "rows": [
+    "  .-1",
+    " /  |",
+    ".   .-.",
+    "|   |",
+    "2-.-L"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Attics",
+      "details": [
+        "A bell rings, below. Feet go by, with nobody on them.",
+        "The candles lean over, as if someone had passed.",
+        "A picture has been straightened since you came in.",
+        "Someone has put out a napkin for you.",
+        "There's a dog somewhere, and it has heard you.",
+        "A floorboard gives, in the room above."
+      ],
+      "texts": [
+        "Iron bedsteads go along under the slates, each with a grey dress laid out on it, and each dress gets up as you come in, and sits down again when it sees you're nobody.",
+        "Trunks, a harp, a stuffed bear with a tray. The best of three hundred years has been put up here to make room for blankets. There are aunts stacked against the chimney, face to the wall, and one of them's knocking.",
+        "The rain's got in, and something has been put under it to catch the drip: a soup tureen, with a pear on the lid. A bat's hanging from the pear.",
+        "A round window looks north over the whole valley to the slide. There's a chair in front of it, a lady's, and a spyglass on the sill. The glass is trained on where Redford was."
+      ],
+      "spawn": { "group": "Group13", "levels": [1051, 1053], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1051, 1051] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1053, 1053] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "L": {
+      "id": "attic_landing",
+      "name": "Under the Slates",
+      "desc": "The maids' stair comes up in the middle of the attics, by a row of bells on springs, each with the name of a room. The one for STUDY is wrapped in a stocking.",
+      "spawn": { "group": "Group13", "levels": [1051, 1051], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "attic_landing", "dir": "down", "to": "attic_stair" }
+  ]
+}

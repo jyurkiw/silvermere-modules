@@ -1,0 +1,315 @@
+{
+  "id": "upper_hold",
+  "notes": "Underfell, the dwarves' hold (design/sub_zones.md, 8): the upper halls, which the giants have been into, and the lower, where there's a light on. For 38 and 39. The first room's drawn like a man with his arms out: three galleries crossing at a pillar, with the doors at his feet.",
+  "map": "high_fells",
+  "at": [-69, 130, 0],
+  "rows": [
+    "    c-c-K-c-c              ",
+    "    |   |   |              ",
+    "r-r-c   h   c-a-e          ",
+    "|      /|\\  |   |          ",
+    "r-r   h-h-H c-c a          ",
+    "  |    \\|/    |            ",
+    "s-r-c-c-u-c-c-v-b-b        ",
+    "|      /|\\      |          ",
+    "s-S   H-h-h     b-B        ",
+    "       \\|/                 ",
+    "    t-c-h-c-g-G            ",
+    "        |\\                 ",
+    "        h-h                ",
+    "          |\\               ",
+    "          h-H-p            ",
+    "            |\\             ",
+    "            h-D-f-f-f      ",
+    "                |   |\\     ",
+    "                x-X-f-f-f-A"
+  ],
+  "legend": {
+    "A": {
+      "id": "forecourt_east",
+      "name": "The Turn of the Road",
+      "desc": "The road comes round the hill, and there it is. Nobody told you that it'd have windows. There are hundreds, in rows, up the whole of a grey mountain, with shutters, and window boxes, and in all of them there's not one light. No, there's one. It's very low down.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "B": {
+      "id": "rent_cellar",
+      "name": "The Rent Cellar",
+      "desc": "A little cellar, with an iron grille, and the grille has a ribbon on it. THE HILL'S, says the slate. MIDWINTERS ONLY. There's a rack for four hundred casks. They've all gone up but one, right at the back, that somebody's put a blanket over.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5509] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "D": {
+      "like": "H",
+      "id": "hold_doors",
+      "name": "The Doors of Underfell",
+      "desc": "These were the doors: fell steel, thirty feet high, on pins you could turn with a finger. One's off, and lying on its back. The other has a wicket missing out of it. Over the arch there's a line cut deep. COME IN, it says, WIPE YOUR FEET.",
+      "light": -20
+    },
+    "G": {
+      "like": "a",
+      "id": "guard_bunks",
+      "name": "The Guards' Bunks",
+      "desc": "Six bunks, and somebody's asleep in every one. You hold up the light. They're bolsters, with helmets on. The whole watch slipped off to sit with their families, and nobody told Kettil. There's a note pinned to a bolster, to say they're sorry.",
+      "light": -120
+    },
+    "H": {
+      "like": "h",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5500, 5502] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "K": {
+      "id": "kettils_watch",
+      "name": "The Warden's Post",
+      "desc": "A round room with four doors, a stool in the middle, and a line painted on the floor all round that. There's somebody lying on the line, and he's been cut in two. He was fifteen feet tall. He'd got most of the way through saying something.",
+      "light": -100,
+      "lair": { "monster": "warden_kettil", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "S": {
+      "id": "school_corner",
+      "name": "The Quiet Corner",
+      "desc": "There's a mat here, and a shelf of wooden bricks. Someone's built an arch with them, and it's stood for twenty-two years. In front of it there's a little grey giantess with her arms folded, off some game or other, watching to see if it'll fall.",
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5501] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "X": { "like": "x" },
+    "a": {
+      "name": "The Armoury",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "Racks go from floor to roof, and they're all empty. They've been dusted, though, right to the back. There's a card on the last of them that says GIVEN TO THE LADS AT THE DOOR, and a list. It's a long list. It's mostly blankets.",
+        "Breastplates used to hang here, in order, and there are 200 nails to say so. The nails go down by sizes. Under the last, very low, somebody has hung up a saucepan lid with a strap on it."
+      ],
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5502, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "b": {
+      "name": "The Brewhouse",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "There are vats here, copper, the size of chapels, and a giant's drunk every one of them dry, and left his chin-marks. The pipes go off over your head like the inside of a goose.",
+        "Barrels are stacked to the ceiling, stove in. They'd carry them under one arm, and pull the end off with their teeth. There are teeth, too, two or three, where it went wrong.",
+        "A copper pan lies on its side, and there's a hearth ghast curled up asleep in it, or the place is only warm. The label says STRONG. DO NOT GIVE TO GOATS."
+      ],
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5500, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "c": {
+      "name": "A Side Passage",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "A side passage, neat as a drawer. You've to duck for the lamp hooks. There's a scrape all along the roof, made by the top of a very big head, and at each beam there's a small dent.",
+        "Alcoves go along here on the left, and in each there's a lamp, filled, trimmed, and out. They were put out with a snuffer. There's a stool for reaching up to them.",
+        "This passage has been walled up in the middle, and then the wall was pulled down, by hands as wide as doors. Beyond it there was only a broom cupboard. All the brooms are broken.",
+        "There's a handrail here at two heights, dwarf and small dwarf, and a slide next to the stair. The slide's polished. A cushion's been put at the foot of it.",
+        "Long slates line the wall with names on them, and ticks: who'd be washing up, for the whole of that year. They got as far as the second week of March."
+      ],
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [5501, 5503], "most": 1, "delay": 3 }
+    },
+    "e": {
+      "id": "armoury_end",
+      "name": "The End of the Armoury",
+      "desc": "One case has been left locked, and then unlocked, with a foot. The velvet has places cut in it for thirty-two very small things. A hammer the size of a pin's still there, and off in a corner under the glass, where a big finger couldn't reach, a steel dwarf's holding up his fist.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5500, 5509] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "f": {
+      "name": "The Forecourt",
+      "details": [
+        "Smoke's going up from somewhere in the hill, thin and blue, and it smells of mushrooms.",
+        "A loose shutter knocks, high in the rock.",
+        "The wind goes round the court once, and leaves.",
+        "You've the feeling that the paving has just been rung like a bell."
+      ],
+      "texts": [
+        "A wide white court in front of the hill, with grass coming up along the joints in straight lines. On each side sits a stone dog. You look for the dog that should be on the third plinth. There's only a row of claw marks, going off.",
+        "This was the market. There are stalls cut in the rock, with a counter each, and prices, in pennies. In the end one there's a stone cat asleep on a stone cushion. You go by quietly. It's just a cat. It's somebody's cat.",
+        "Cart tracks have been worn in the white paving, a hand deep, coming in heavy. Next to them there's another pair, coming out light. After that there's nothing but moss.",
+        "A row of lamps goes up to the doors, on posts the height of your chest. Each of the glasses has a dead moth in it, and in the last a live one, looking for the way out."
+      ],
+      "spawn": { "group": "Group13", "levels": [5500, 5502], "most": 1, "delay": 3 }
+    },
+    "g": {
+      "id": "guardroom",
+      "name": "The Guardroom",
+      "desc": "Pikes, buckets, a dartboard. The watch bill hangs beside the door, all in Kettil's hand, with a slate under it for the day's word, as strangers are to be asked. He's rubbed it out and written it in again. He's done that every day. You can see where it's worn.",
+      "light": -80,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5502, 5502] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "h": {
+      "name": "The Great Hall",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "The hall goes on past the end of your light. The pillars are cut like trees, fir trees, and on every one there's a different bird, low down, where a child could get at it. The noses are all worn off.",
+        "There's a tide-mark along the wall at giant's elbow height, where they've been leaning. Under it, it's all still as the dwarves had it: a rail for coats, a rack for boots, 311 pegs.",
+        "A fountain stands here, dry. There's a brass frog at every corner. Somebody's prised off three, and got a hammer to the fourth, and bent the hammer.",
+        "The floor's a map of the fells in coloured stone. You walk over the gorge in two steps. A child's drawn in a little ship in chalk, where there isn't any sea.",
+        "Here the roof is so high that there's weather. A fine cold mist's coming down, and somewhere up in it there's a bell, being just touched by a draught, not often.",
+        "The giants have had a fire here, on the paving, of doors. All round it there are saucepans, in a ring, for seats. Someone's lost at cards, by the look of the cards.",
+        "Benches, row after row, all facing the one way, to a platform with a stool on it, and on the stool there's a fiddle, with its strings let down. They'd let them down properly. They'd meant to be back.",
+        "There's a notice board, and all the notices are still up. LOST, ONE GLOVE. FOUND, ONE GLOVE. DEEPDELVE WILL TALK ON ARCHES, FRIDAY. BRING A CUSHION."
+      ],
+      "light": -120,
+      "spawn": { "group": "Group13", "levels": [5500, 5501], "most": 1, "delay": 3 }
+    },
+    "p": {
+      "id": "porters_lodge",
+      "name": "The Porter's Lodge",
+      "desc": "A desk with a bell on it, and a book for you to sign. The last name in it is SKARN, and it's gone through eleven pages and the desk. For \"purpose of visit\" he's put YES.",
+      "light": -60,
+      "spawn": { "group": "Group13", "levels": [5502, 5502], "most": 1, "delay": 3 }
+    },
+    "r": {
+      "name": "The Rooms",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "It was somebody's room. The bed's made. There's a row of boots under it, small, smaller, smallest, and there's a coat on the door with a list in the pocket. String, it says. Candles. Say sorry to Hob.",
+        "Four beds, a stove and a rocking horse. They've left it all straight. On the pillow there's a paper: GONE TO SIT. BACK SOON. LOVE, M.",
+        "This one's been turned out by something with large fingers. There's a drawer on the floor, and it's lying all in among a great number of buttons. He'd stopped to sort them by colour.",
+        "There's a table here laid for two, and a jug with a dead flower. Between the plates there's half of a small loaf. It's been cut very exactly. They've each left theirs for the other."
+      ],
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5500, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "s": {
+      "name": "The School",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "Desks, up to your knee, in rows. The lids have been carved on: H LOVES T, TEN TENS IS TOO MANY, and a whole siege, with ladders. On the board in a clear round hand it says, WHAT DOES A STONE WANT?",
+        "Paper chains hang from corner to corner. Some have come down. There's a sum on the board. IF THERE ARE 60 LOAVES AND 260 PEOPLE. No one has done it. There's a smear, where someone was going to, and leaned on it."
+      ],
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5501] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "t": {
+      "id": "low_stair",
+      "name": "The Head of the Low Stair",
+      "desc": "Steps go down here, shallow, for short legs and long days. The giants have tried them. There's a jammed place at the first bend, where one's left his coat. The dust's been swept off every step, and into a pan, and the pan's hanging on a nail.",
+      "light": -100,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "u": {
+      "like": "e",
+      "id": "great_pillar",
+      "name": "The Great Pillar",
+      "desc": "The whole hold hangs on this one pillar, and they've cut it like an oak. It's got every name on it, on a leaf, from the root up. If somebody died they coloured it in. The bottom rows are all red and gold. The top's green. There's a lot of green.",
+      "light": -100
+    },
+    "v": {
+      "like": "c",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5503, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "x": {
+      "name": "The Looters' Camp",
+      "details": [
+        "Somebody's snoring, and a tent goes in and out with it.",
+        "There's a stewpot, with a chandelier in it."
+      ],
+      "texts": [
+        "Giants are camping here, on the flower beds. They've got a tent up that's two mainsails, and a heap of what they've got out so far: candlesticks, and bath taps, and a great many spoons.",
+        "A cart stands by, half full, with a mammoth's harness lying ready. There's a bill tacked on the tail: FOR THE KING'S HALL. ONE STONE, WHITE, FOOTSTOOL SIZE. It's been signed for."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [5500, 5500] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "forecourt_east", "dir": "east", "to": "old_paving" },
+    { "from": "low_stair", "dir": "down", "to": "low_stair_foot" }
+  ]
+}

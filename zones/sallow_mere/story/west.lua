@@ -7,7 +7,6 @@ local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.sallow_mere.story.book')
 local zone = sm.require('packs.sallow_mere.zone')
 local tide = sm.require('packs.sallow_mere.tide')
-for _, a in ipairs{ 'a_landing', 'b_reeds', 'c_stilts', 'd_holms', 'e_roofs', 'g_abbey' } do sm.require('packs.sallow_mere.areas.' .. a) end
 local story = book.story
 local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 

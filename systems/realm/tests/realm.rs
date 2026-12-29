@@ -1,4 +1,4 @@
-//! realm: drawing a zone (atlas.lua) and telling its story (story.lua), with a small zone of the
+//! realm: a zone's place (atlas.lua) and telling its story (story.lua), with a small zone of the
 //! test's own.
 
 use crate::realm_zones::{Allow, Zones};
@@ -11,7 +11,6 @@ const TOML: &str = "name = \"toy\"\nversion = \"1.0.0\"\ndescription = \"x\"\nre
 const TOY: &str = r##"
 local realm = sm.require('packs.realm.realm')
 local cm = sm.require('packs.commons.commons').at_least(2)
-local rb = cm.rooms
 local z = realm.zone{ pack = 'toy', name = 'The Toy', road = 'southeast_road' }
 z:open_road{ name = 'The Way Through', to = 'gate',
   desc = 'The stones have been cleared from half of the road, and a cart might get by if the carter held his breath.' }
@@ -25,30 +24,6 @@ local MILLER = cm.monsters.build_monster{ pack = 'toy', id = 'miller', name = 'm
   maxhp = 10, energy = 1000, ac = 1, montype = 'NPC', genindex = 0, alignment = 'lawful good',
   attacks = { { name = 'fist', verb = 'hits', pct = 100, accuracy = 10, min = 1, max = 2, energy = 500 } },
   greeting = 'Hm.', answers = { { 'WEIR', '"Ah."', clause = 'toy_miller' } } }
-z:area{ id = 'field', at = { 1, -1 },
-  rows = { 'G',
-           ' \\',
-           '  .-.-.',
-           '  |X| h',
-           '  .-. .',
-           '      |',
-           '      P' },
-  legend = {
-    ['.'] = { name = 'A Field', texts = {
-        'Rows of beans run away downhill in the mud, and somebody has gone to the trouble of tying up every one of them.',
-        'The barley has been trodden flat here in a wide ring, and there are feathers in the middle of it, and no bird at all.',
-        'A stone trough stands in the long grass by the hedge, green to the brim, with one drowned beetle going slowly round.' },
-      details = { 'A crow is watching.', 'It smells of rain.' }, spawn = rb.spawn_group{ group = 'Group13', minlevel = 1000, maxlevel = 1000, maxmonsters = 2 } },
-    G = { id = 'gate', name = 'A Field Gate', desc = 'The gate has come off its post and been leaned there ever since, by somebody who meant to come back to it.',
-      spawn = rb.lair{ type = 'den', monsters = { MILLER }, count = 1, delay = 5 } },
-    P = { id = 'pond', name = 'A Pond', desc = 'Brown water, very still, with a rim of trodden mud. Whatever drinks here does it at night and has three toes.' },
-  },
-  ways = { h = rb.hidden_exit{ bonus = 50 } },
-  links = { { 'pond', rb.D, 'bed' } } }
-z:area{ id = 'under', at = { 4, -4 }, z = -1, rows = { 'B' },
-  legend = { B = { id = 'bed', name = 'The Bed of the Pond', desc = 'It\'s cold and black, and the mud takes your boots to the ankle and thinks about the rest of you.',
-    spawn = rb.lair{ type = 'arena-spawn', group = 'NPC', always = { MILLER }, monsters = { MILLER }, min = 1, max = 1, regendelay = 10 } } },
-  links = { { 'bed', rb.U, 'pond' } } }
 local story = realm.story('toy')
 story:quest{ key = 'eels', name = 'The Eels', description = 'Kill eels.', level = 10, not_yet = '"Grow a bit."',
   after = { 'red_valley_not_here:mark' },
@@ -64,10 +39,55 @@ story:giver{ clause = 'toy_miller', quests = { 'eels', 'next' }, idle = '"Mind t
 sm.command{ word = 'readit', run = function(p) story:deed(p, 'next', 'letter') end }
 "##;
 
+/// The toy's areas. The crossroads is -3,80 and the southeast road ends at 21,-16 from it, so the field's top left
+/// corner is the zone's own 1,-1.
+const FIELD: &str = r##"{ "id": "field", "map": "toy", "at": [19, 63, 0],
+  "rows": [
+    "G",
+    " \\",
+    "  .-.-.",
+    "  |X| h",
+    "  .-. .",
+    "      |",
+    "      P"
+  ],
+  "legend": {
+    ".": { "name": "A Field", "tags": ["muddy"], "texts": [
+        "Rows of beans run away downhill in the mud, and somebody has gone to the trouble of tying up every one of them.",
+        "The barley has been trodden flat here in a wide ring, and there are feathers in the middle of it, and no bird at all.",
+        "A stone trough stands in the long grass by the hedge, green to the brim, with one drowned beetle going slowly round." ],
+      "details": ["A crow is watching.", "It smells of rain."], "spawn": { "group": "Group13", "levels": [1000, 1000], "most": 2 } },
+    "G": { "id": "gate", "name": "A Field Gate",
+      "desc": "The gate has come off its post and been leaned there ever since, by somebody who meant to come back to it.", "den": "miller" },
+    "P": { "id": "pond", "name": "A Pond", "tags": ["muddy"],
+      "desc": "Brown water, very still, with a rim of trodden mud. Whatever drinks here does it at night and has three toes." }
+  },
+  "ways": { "h": { "hidden": true, "search_bonus": 50 } },
+  "dens": { "miller": { "monsters": [{ "monster": "miller" }], "count": { "1": 1 }, "delay": 5 } },
+  "links": [
+    { "from": "gate", "dir": "northwest", "to": "old_trade_road:southeast_road_20" },
+    { "from": "pond", "dir": "down", "to": "bed" }
+  ] }"##;
+
+const UNDER: &str = r##"{ "id": "under", "map": "toy", "at": [22, 60, -1], "rows": ["B"],
+  "legend": { "B": { "id": "bed", "name": "The Bed of the Pond",
+    "desc": "It's cold and black, and the mud takes your boots to the ankle and thinks about the rest of you.",
+    "arena": { "group": "NPC", "always": ["miller"], "most": 1, "delay": 10 } } },
+  "links": [{ "from": "bed", "dir": "up", "to": "pond" }] }"##;
+
 fn toy() -> Zones {
+    toy_with(TOY, FIELD, UNDER)
+}
+
+fn toy_with(lua: &str, field: &str, under: &str) -> Zones {
     Zones::load_with(
         &["old_trade_road", "realm"],
-        &[("packs/toy/pack.toml", TOML), ("packs/toy/toy.lua", TOY)],
+        &[
+            ("packs/toy/pack.toml", TOML),
+            ("packs/toy/areas/field.json", field),
+            ("packs/toy/areas/under.json", under),
+            ("packs/toy/toy.lua", lua),
+        ],
     )
 }
 
@@ -120,28 +140,45 @@ fn a_walk_into_every_lair_finds_somebody_in_each() {
 }
 
 #[test]
-fn a_drawing_that_is_wrong_stops_the_load() {
-    for (from, to, why) in [
-        ("at = { 1, -1 }", "at = { 1, 1 }", "outside the wedge"),
-        ("'  .-.-.'", "'  .-.- '", "leads to no room"),
+fn a_room_in_the_wrong_place_stops_the_load() {
+    for (field, under, why) in [
         (
-            "at = { 4, -4 }, z = -1",
-            "at = { 4, -4 }, z = 0",
+            FIELD.replace("[19, 63, 0]", "[19, 65, 0]"),
+            UNDER.to_string(),
+            "outside the wedge",
+        ),
+        (
+            FIELD.to_string(),
+            UNDER.replace("[22, 60, -1]", "[22, 60, 0]"),
             "on top of",
         ),
+        (
+            FIELD.to_string(),
+            UNDER.replace("\"at\": [22, 60, -1], ", ""),
+            "it needs `at`",
+        ),
     ] {
-        let bad = TOY.replace(from, to);
-        assert_ne!(bad, TOY);
+        assert!(field != FIELD || under != UNDER);
         let got = std::panic::catch_unwind(|| {
-            Zones::load_with(
-                &["old_trade_road", "realm"],
-                &[("packs/toy/pack.toml", TOML), ("packs/toy/toy.lua", &bad)],
-            );
+            toy_with(TOY, &field, &under);
         });
         let e = got.expect_err(why);
         let e = e.downcast_ref::<String>().cloned().unwrap_or_default();
         assert!(e.contains(why), "{why}: {e}");
     }
+}
+
+#[test]
+fn lua_finds_a_zones_rooms_by_their_tags_and_their_places() {
+    let lua = format!(
+        "{TOY}\nlocal t = table.concat(z:tagged('muddy'), ' ')\n\
+         assert(t == 'field_1_1 field_2_1 field_3_1 field_1_2 field_2_2 field_3_2 pond', t)\n\
+         local g, b = z.where.gate, z.where.bed\n\
+         assert(g[1] == 1 and g[2] == -1 and g[3] == 0 and b[1] == 4 and b[2] == -4 and b[3] == -1)\n\
+         assert(not pcall(z.tagged, z, 'dry'))\n"
+    );
+    toy_with(&lua, FIELD, UNDER);
+    lua::stop();
 }
 
 #[test]

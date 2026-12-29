@@ -1,0 +1,40 @@
+{
+  "id": "race_road",
+  "map": "sallow_mere",
+  "at": [81, 80, -1],
+  "rows": ["d-d-e-u"],
+  "legend": {
+    "d": {
+      "name": "The Race Road",
+      "tags": ["street"],
+      "texts": [
+        "The road goes along between two ditches, up to its ankles. It's the way that Wat went home to his dinner. There's a good beaver hat on a post, and somebody has rowed out here, more than once, to brush it.",
+        "The noise begins here. You don't hear it so much as walk on it: a thud, and a drag, and a thud. All the little pools have rings in them, and all the rings are going the same way."
+      ],
+      "spawn": { "group": "Group13", "levels": [3502, 3503], "most": 2, "delay": 5 }
+    },
+    "e": {
+      "id": "race_eels",
+      "name": "A Bend in the Race Road",
+      "desc": "The ditch has been scoured out into a hole here, and it's twenty feet deep, green, and lined with bones as neat as a nest. Something's come out of it often enough to polish the stones. There's a wheelbarrow.",
+      "tags": ["street"],
+      "lair": {
+        "band": { "group": "Group13", "levels": [3502, 3502] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "u": {
+      "id": "race_foot",
+      "name": "Below the Bank",
+      "desc": "A great green bank goes up in front of you like the side of a ship, with a stair cut in it. Three iron mouths are at the bottom, each as big as a house door, and water comes out of the middle one in one smooth brown piece.",
+      "tags": ["street"],
+      "spawn": { "group": "Group13", "levels": [3502, 3503], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "race_road_0_0", "dir": "west", "to": "east_gate" },
+    { "from": "race_foot", "dir": "up", "to": "sluice_bank" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "tree3",
+  "map": "west_wood",
+  "at": [-93, 78, 3],
+  "rows": ["C"],
+  "legend": {
+    "C": {
+      "id": "the_crown",
+      "name": "The Crown of the Wood",
+      "desc": "You come out at the top of everything. It's twelve miles of leaves, and the wind going over it. East there's one thread of smoke, and past that the towers of Fourways. West, a long way off, where the trees end, there's a line of plain, bare hills, and a road going over them. There's nobody on it.",
+      "light": 0
+    }
+  },
+  "links": [
+    { "from": "the_crown", "dir": "down", "to": "mother_alder" }
+  ]
+}

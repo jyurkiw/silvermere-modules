@@ -1,0 +1,208 @@
+{
+  "id": "lower_hold",
+  "map": "high_fells",
+  "at": [-69, 129, -1],
+  "rows": [
+    "q-q-q-Q-q   o-o            ",
+    "|   |   |   |  \\           ",
+    "q   W   q-q-o   o-X        ",
+    "|   |     |     |          ",
+    "q-q-q-q-q-q   O-o          ",
+    "  |     |     |            ",
+    "  Q     k-k-l-l-l          ",
+    "        |/|     |          ",
+    "    t-l-N-P     m-m        ",
+    "    |     |     |  \\       ",
+    "  l-l   l-l-l-m-m-U m      ",
+    "  |         |       |      ",
+    "  M         l-l-B-l-l      "
+  ],
+  "legend": {
+    "B": {
+      "like": "Q",
+      "id": "bread_store",
+      "name": "The Bread Store",
+      "desc": "This is where the loaves would cool, on slats, thousands of them. It has two doors, and over the one there's painted HOLD, and over the other, NORTH. A ledger's chained to the desk between them. There's a barrow at the north door, very worn, with a child's glove tied on the handle.",
+      "light": -100
+    },
+    "M": {
+      "like": "k",
+      "id": "mine_head",
+      "name": "The Mine Head",
+      "desc": "An iron cage hangs over a hole, and by it are ladders, in case. All the hooks on the wall are empty. A board gives the shifts, ONE to FOUR, and who's down. It says that nobody's down. Under that, small, with a shake in it, it says SOMETHING IS.",
+      "light": -120
+    },
+    "N": {
+      "id": "nibs_kitchen",
+      "name": "The Kitchen",
+      "desc": "It's light! There's a fire, and a lamp, and a table with a cloth. Three hundred and eleven bowls are set out in stacks, and they're clean. A pot of soup's on, that'd do for all of them. By the door there's a board with a row of empty lamp hooks, and a broom.",
+      "peaceful": true,
+      "light": 100,
+      "lair": { "monster": "nib", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "O": {
+      "like": "o",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5503, 5509] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "P": {
+      "like": "k",
+      "id": "the_pantry",
+      "name": "The Pantry",
+      "desc": "Shelves go up to the roof, and there's one jar. It's strawberry jam. A label says FOR WHEN THEY WAKE UP. He's written it again every year, because it fades, and pasted each on over the last, and now it's as thick as a book.",
+      "light": -40
+    },
+    "Q": {
+      "like": "q",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5509] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "U": {
+      "like": "o",
+      "id": "fish_stair",
+      "name": "The Bent Door",
+      "desc": "There's an iron door here to keep the cellars shut at night, and it's been bent in, from below. He's put it back as well as he could. There's a chair against it, a mop through the handles, and a paper that says NO THANK YOU.",
+      "light": -120
+    },
+    "W": {
+      "id": "the_well",
+      "name": "The Well",
+      "desc": "It goes down three hundred feet, with a rail round and a bucket on a chain. There's a bell by it, to ring for luck. A stone dwarf sits on the kerb with his feet over. He'd only come for water. He's got a wreath of paper round his neck, a new one, for his birthday.",
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5501] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "X": {
+      "id": "great_forge",
+      "name": "The Great Forge",
+      "desc": "The furnace has a face, a big placid one, with its mouth open, and it's cold. There's a bar in the tongs before it, as they'd left it. In front is the bench where they poured the last of the steel. A sign hangs by the bellows: BRING ORE.",
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5503, 5503] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "k": {
+      "name": "The Bakehouse",
+      "details": [
+        "One oven ticks, cooling.",
+        "There's flour in the cracks, still. It's been swept, and swept, and it's still there."
+      ],
+      "texts": [
+        "Nine ovens in a row, with iron doors. Eight of them are cold. There's a peel leaning on the wall for each, with a name burned in the handle, and a paper hat on the nail.",
+        "This table's sixty feet long, and it's been scrubbed till the grain stands up. There's a hollow at every place, both sides, where a pair of hands went, kneading. One hollow's quite new. It's smaller.",
+        "A scale hangs from the beam. On the one side there's an iron weight, stamped ONE LOAF. On the other there's half of that, and a pencil line, and half of that."
+      ],
+      "light": -60,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "l": {
+      "name": "The Lower Hold",
+      "details": [
+        "Somebody's humming, a couple of rooms off. It stops.",
+        "There's a smell of soup.",
+        "A door's being closed, very gently, somewhere ahead of you.",
+        "The floor's still damp from the mop.",
+        "A lamp has been lit here lately. The glass is warm."
+      ],
+      "texts": [
+        "It's warmer down here, and the floors have been swept. Not well, in the corners. It's as if somebody's been doing it all alone, and it's a big place.",
+        "Store after store, and all of them empty, and every shelf's been washed. FLOUR, says a door. FLOUR. FLOUR. FLOUR. SOAP.",
+        "A row of small carts is standing here against the wall, on rubbed wheels. There are baskets in them, lined with clean cloths. A cloth's got a crumb in it. It's twenty-two years old and there's a bootlace round it, to keep it from getting lost.",
+        "There's a bath-house here, with steps down in it, blue tiles and a duck. The water's fresh. There's one towel. It's been folded in the shape of a swan, for whoever's first.",
+        "The walls along here have been drawn on by the children, at the height of children, and somebody has gone on with it. It gets better. Towards the end it's of everybody, three hundred and ten of them, by name, laughing.",
+        "Small brass lamps would hang here, one to a hook, one hook to a miner. There are four hundred hooks. They're polished. There aren't any lamps."
+      ],
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [5501, 5502], "most": 1, "delay": 3 }
+    },
+    "m": {
+      "name": "The Mushroom Cellars",
+      "details": [
+        "It drips.",
+        "It's warm, and it smells like the bottom of a wood.",
+        "There's a small pair of clogs by the door, and a bigger pair, and a bigger."
+      ],
+      "texts": [
+        "Racks of horse muck, and mushrooms coming up in them, white and brown, tier on tier. There's a stool and a small knife. A slate says MONDAY SOUP, TUESDAY SOUP, WEDNESDAY SOUP. For Sunday he's put SOUP!",
+        "There's a cistern here with pale fish going round in it. They've all got names on a board, and three have been crossed out, with a little drawing of a fish with wings."
+      ],
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [5501, 5501], "most": 1, "delay": 3 }
+    },
+    "o": {
+      "name": "The Forges",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "Anvils stand in a double row, like a very quiet choir. Each has its hammer across it. On the wall there's a line in chalk, to be read from any of them: IT HUMS WHEN IT'S RIGHT.",
+        "There's a trough here for quenching, with an inch of black water. You can see marks on the kerb of it, dozens, small and smooth, where they'd all put a thumb, for luck.",
+        "Moulds are stacked up along the wall, for ploughs, hinges, a horseshoe for something with toes. The last one that they used is for soup spoons, and there's a tally, 200.",
+        "Coal, to the roof, and all of it's been put in order of size. He must've had an evening."
+      ],
+      "light": -80,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5502, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "q": {
+      "name": "The Sleeping Quarters",
+      "details": [
+        "Your steps come back to you from a long way ahead.",
+        "There's a crash, a good way off, and somebody large says a short word.",
+        "Dust hangs in the light, and doesn't come down.",
+        "The air's dry and cold, and it smells of old bread, faintly. It might only be that you're hungry.",
+        "A grain of plaster falls. Something's walking about upstairs, stooping.",
+        "All the doors are at the height of your chin."
+      ],
+      "texts": [
+        "Doors go along on both sides, each with a brass knocker in the shape of what they did: a hammer, a loaf, a fiddle, an arch. You find that you're walking on your toes.",
+        "A corridor with a good carpet. There's a line of galoshes outside of one door, thirty of them. It must have been some party. You can see it through the crack: cups, and hats, and a cake with one slice out.",
+        "One wall's all windows here, tall ones, and there's a painted sky behind the glass, with a lever to make it evening. Somebody's left it at about four o'clock, in June.",
+        "The giants got as far as this by crawling. There's a tunnel broken through the wall, and a cap, and a deal of sick. It isn't good for them, being down here. You could almost be sorry.",
+        "There's a chair by each door, for whoever would sit up with the sick. In one there's somebody sitting. It's stone, and the head's gone. There's a clean handkerchief laid over the place."
+      ],
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5501, 5503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "t": {
+      "like": "k",
+      "id": "low_stair_foot",
+      "name": "The Foot of the Low Stair",
+      "desc": "The stairs come down into a passage with a lamp in it, burning. It's the first you've seen in here. There's a doormat, and it's been beaten. From somewhere to the east there comes a clatter, like one plate being washed.",
+      "light": 20
+    }
+  },
+  "links": [
+    { "from": "low_stair_foot", "dir": "up", "to": "low_stair" },
+    { "from": "mine_head", "dir": "down", "to": "mine_bottom" }
+  ]
+}

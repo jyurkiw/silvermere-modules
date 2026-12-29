@@ -1,0 +1,139 @@
+{
+  "id": "wall",
+  "map": "winter_march",
+  "at": [-9, 161, 1],
+  "rows": [
+    "                              T",
+    "                              |",
+    "W-w-1-w-5-w-G-6-w-w-w-w-2-w-5-w-w-7-w-6-w-3-6-w-O-5-4-7-Z",
+    "                  |                 |",
+    "                  i                 j"
+  ],
+  "legend": {
+    "1": {
+      "id": "first_brazier",
+      "name": "On the Wall, the First Brazier",
+      "desc": "The wall dips here towards the west end. An iron basket stands on the parapet, on three legs, with cinders in it. There's a chain fixed to it, so that nobody should take it to his own bit.",
+      "tags": ["cold"],
+      "spawn": { "group": "Group13", "levels": [6050, 6053], "most": 1, "delay": 4 }
+    },
+    "2": {
+      "like": "1",
+      "id": "second_brazier",
+      "name": "On the Wall, the Second Brazier",
+      "desc": "You can see right up the road from here to the hall. An iron basket stands on the parapet, on three legs, with cinders in it. The parapet's been scorched. There's been a cat asleep on it at some point: there's the shape."
+    },
+    "3": {
+      "like": "1",
+      "id": "third_brazier",
+      "name": "On the Wall, the Third Brazier",
+      "desc": "The wind's worst here, where the wall bends. An iron basket stands on the parapet, on three legs, with cinders in it. Somebody's built a little fort of snow about it, one yard high."
+    },
+    "4": {
+      "like": "1",
+      "id": "fourth_brazier",
+      "name": "On the Wall, the Fourth Brazier",
+      "desc": "This is the furthest that they ever got the firewood. An iron basket stands on the parapet, on three legs, with cinders in it. There's a chair leg in it that's only been burned at the one end. They'd been saving that."
+    },
+    "5": {
+      "like": "w",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6050, 6051] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "6": {
+      "like": "w",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6053, 6053] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "7": {
+      "like": "w",
+      "lair": {
+        "monsters": [
+          "winter_march_monsters:wall_pikeman",
+          "winter_march_monsters:wall_bow",
+          "winter_march_monsters:wall_bow"
+        ],
+        "always": ["winter_march_monsters:wall_serjeant"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "over_the_gate",
+      "name": "Over the Gate",
+      "desc": "There's a room built on the wall over the gate, with a slot in the floor, for oil. It's got a windlass for the gate in it. A paper hangs on the handle. OPENED BY ORDER. C. ASH. The knot's been tied, and untied, and tied.",
+      "tags": ["cold"],
+      "spawn": { "group": "Group13", "levels": [6050, 6055], "most": 2, "delay": 4 }
+    },
+    "O": {
+      "id": "broken_wall",
+      "name": "The Breach",
+      "desc": "Something came through here, the once, and it was forty feet across. They've filled the gap with what they had, that night: carts, barrels, doors, and a church organ. It's all iced over, and it's stronger than the wall.",
+      "tags": ["cold"],
+      "lair": {
+        "band": { "group": "Group13", "levels": [6053, 6053] },
+        "most": 4,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "T": {
+      "id": "bastion",
+      "name": "The Bastion",
+      "desc": "A tower juts out in front of the wall like a chin. From up here you can see further north than from anywhere: three villages, a wood, a frozen river, and all of it very neat. There's smoke from the chimneys. It goes straight up, and stops, and it doesn't come from anything.",
+      "tags": ["cold"],
+      "arena": { "group": "NPC", "always": ["tower_sentry"], "most": 1, "delay": 10 }
+    },
+    "W": {
+      "id": "wall_west_end",
+      "name": "The West End of the Wall",
+      "desc": "The wall runs up against a crag, and that's the end of it. Whoever's posted here has the crag to look at, and a bit of the moor, and one black gable. You'd get to know a crag very well.",
+      "tags": ["cold"],
+      "arena": { "group": "NPC", "always": ["west_sentry"], "most": 1, "delay": 10 }
+    },
+    "Z": {
+      "id": "wall_east_end",
+      "name": "The East End of the Wall",
+      "desc": "The wall comes in under an overhang of the mountain. There's a dovecote built in the angle, and it's empty. There are nineteen little brass rings on a nail, for a bird's leg. The last one's got a scrap of paper in it. \"ONLY SAY WHETHER YOU HAVE HAD THE OTHERS.\"",
+      "tags": ["cold"],
+      "spawn": { "group": "Group13", "levels": [6050, 6053], "most": 2, "delay": 4 }
+    },
+    "i": {
+      "id": "west_stairhead",
+      "name": "The Head of the West Stair",
+      "desc": "The stair comes up through a hatch, with a shed over it to keep the snow out. There are nails round the walls, for coats. It must have been the custom to hang up your own on the way down, for the next man. There's one there. It's the thickest.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "j": {
+      "id": "east_stairhead",
+      "name": "The Head of the East Stair",
+      "desc": "Inside the head of the tower it's all green, and quiet. There's a rack of quarrels, a barrel of sand, and a notice. IF YOU CAN READ THIS YOU SHOULD BE LOOKING NORTH.",
+      "spawn": { "group": "Group13", "levels": [6050, 6051], "most": 2, "delay": 4 }
+    },
+    "w": {
+      "name": "On the Wall",
+      "tags": ["cold"],
+      "texts": [
+        "You're sixty feet up on a road of ice, as wide as two carts, with a parapet to your chest. On the one side there are four thousand backs. On the other it's all white, as far as there is, and it's hard to see where the ground leaves off. You find you'd sooner look at the backs.",
+        "There's a groove along the middle of the wall, a foot deep, polished. That's a serjeant. She's been by twice in the time that it's taken you to notice.",
+        "They stand along here at every tenth pace with a hand on the stone. The snow's built up on the north side of each of them, and there's a clear space on the south, as it is with trees.",
+        "Someone's cut a chessboard in the top of the parapet. There's a game on it, in frozen bread. It's white's move. White's been a long time over it."
+      ],
+      "spawn": { "group": "Group13", "levels": [6050, 6055], "most": 1, "delay": 4 }
+    }
+  },
+  "links": [
+    { "from": "west_stairhead", "dir": "down", "to": "west_stair" },
+    { "from": "east_stairhead", "dir": "down", "to": "east_stair" }
+  ]
+}

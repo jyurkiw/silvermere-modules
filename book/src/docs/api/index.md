@@ -8,7 +8,7 @@ Every function a pack can call, one entry each: what it does, what it takes, wha
 | [Players](players.md) | `sm.player`, `sm.players` and every `p:` method and field |
 | [Monsters and pets](monsters.md) | `sm.monster`, `sm.spawn` and every `m:` method and field |
 | [Rooms](rooms.md) | `sm.room.*`: who is there, spawning, casting, moving, exits |
-| [Items, spells, loot and saved data](data.md) | `sm.item`, `sm.spell`, `sm.loot.*`, `sm.saved`, `sm.store`, `sm.settings` |
+| [Items, spells, loot and saved data](data.md) | `sm.item`, `sm.spell`, `sm.loot.*`, `sm.saved`, `sm.store`, `sm.area_rooms`, `sm.settings` |
 | [Definitions, names and numbers](definitions.md) | `sm.define.*`, `sm.id.*`, `sm.stock.*`, `sm.map.*` |
 | [commons: combat, walks, spawns, powers, races](commons.md) | The shared helpers |
 | [commons: room and monster builders](commons-builders.md) | `commons.rooms` and `commons.monsters`, with every field |

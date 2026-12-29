@@ -1,0 +1,225 @@
+{
+  "id": "warrens",
+  "notes": "The Warrens (design/sub_zones.md, section 5): the poor quarter, all alleys, with one lamp-lit court in the middle of it. Everybody in it who's under twenty-two was born with the gate shut.",
+  "map": "royal_city",
+  "at": [49, 143, 0],
+  "rows": [
+    "o-a-a   o l-a-a-A   o-a-l     l",
+    "    |   |     |         |     |",
+    "  o a-l-a     a-a-l u-o a-a-B a",
+    "  | |         | | |   | |     |",
+    "a-l-a o-l   o-a-o a-a-l-o l o-l",
+    "    |   |       | |       |   |",
+    "o o-a-l-a-a-l-a-c-c   a-u-a-a-a",
+    "|   |   | | |   | |   |       |",
+    "a-C a   o D o c-E-c-c a-a-o l a",
+    "|   |       | | | | | |     | |",
+    "l-a-a-l-a-a-a-c-c-c-c-l o   a-F",
+    "  |     | |     |   |   |   |",
+    "  o u   o l   o a   a-a-a-a-l-o",
+    "  | |   | |   | |   |       |",
+    "a-a-l-a-a-a-a-l-a-a-a   o G a",
+    "|     |             |   | | |",
+    "o H   o l u-o I l   l-a-a-l-a-l",
+    "  |   | |   | | |             |",
+    "a-l-a-a-a   l-a-a-a-o   J     a",
+    "        |         |     |     |",
+    "  o-o-l-a-a     o-l-a-a-a-a-l-a",
+    "      | | |       |     |     |",
+    "u-a-a-a-o-a-K-a-l-a-a   o     o",
+    "    |     |         |   |     |",
+    "o-o l o-o-a-a   o-o l-a-a-a-a-a",
+    "| | |       |     |           |",
+    "l-a-a-a L-o-l-a-a-a-a-u   o M a",
+    "      |           |   |   | | |",
+    "o   o-l-a-a-a   u-a o-a-l-a-a-a",
+    "|           |     |       |   |",
+    "a-a-l-a-o-o-a-a-a-l-a-l-o-a-o-l"
+  ],
+  "legend": {
+    "A": {
+      "id": "gin_house",
+      "name": "The Drunk and Sleeping",
+      "desc": "A gin house, with straw. You pay a penny for the gin and a penny for the straw. Those who can't stand have been leaned up in rows, by height, with their hats on.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4400, 4403] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "like": "o",
+      "id": "rag_shop",
+      "name": "The Rag Shop",
+      "desc": "It's rags to the ceiling, sorted by how many times they've been sorted. An old man lies at the bottom, somewhere, and calls out prices."
+    },
+    "C": {
+      "id": "tansys_room",
+      "name": "Tansy Rook's Room",
+      "desc": "One room, whitewashed, with a window that looks down on a wash-house and the mouth of a drain. A lamp stands on the sill. Beside it are twenty-two wicks, in a row, trimmed down to nothing.",
+      "peaceful": true,
+      "lair": { "monster": "tansy_rook", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "D": {
+      "like": "l",
+      "id": "lamp_well",
+      "name": "The Dry Well",
+      "desc": "A stone well with an iron lid. The lid's been shoved off. There are rungs going down, and a rag tied to the first. The air that comes up is warm, and you'd rather it wasn't."
+    },
+    "E": {
+      "id": "halters_yard",
+      "name": "Halter's Yard",
+      "desc": "A scaffold fills the yard, clean and well kept, with a new rope on it and thirteen steps. Chairs have been set out in front. They're good chairs, all different. Somebody has been watering the geraniums.",
+      "lair": { "monster": "jack_halter", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "F": {
+      "id": "fight_cellar",
+      "name": "The Fight Cellar",
+      "desc": "A pit with a sand floor and rails round it. Names are chalked on the wall with odds against them, and the names are all animals but for one. It's \"The Baker's Boy\", and he's favourite.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4400, 4404] },
+        "most": 3,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "doctor_fens",
+      "name": "Doctor Fen's",
+      "desc": "A scrubbed table under a skylight. A chart of the Warrens hangs on the wall with a pin in it for each cough. The pins are all along the line of the wells.",
+      "peaceful": true,
+      "lair": { "monster": "herbalist_fen", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "H": {
+      "id": "warrens_soup",
+      "name": "The Soup Kitchen",
+      "desc": "A shed with two tables. One's for soup and one is for stitches, and there's a queue at each. They keep them apart since the mistake.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "soup_sister", "most": 1, "delay": 10 },
+      "shop": "soup_kitchen"
+    },
+    "I": {
+      "id": "under_stair",
+      "name": "Under the Stair",
+      "desc": "The stair goes up to nothing. Under it is a curtain, and behind the curtain are a lot of things that belong to other people, very neatly put away.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "fence_nib", "most": 1, "delay": 10 },
+      "shop": "fence"
+    },
+    "J": {
+      "id": "rooks_kitchen",
+      "name": "Mother Rook's Kitchen",
+      "desc": "A stove as big as a cart, with a line of small socks over it, forty at least. There are children under the table and in the cupboards. The kettle's been on the boil since before the gate was shut.",
+      "peaceful": true,
+      "lair": { "monster": "mother_rook", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "K": {
+      "like": "u",
+      "id": "rookery_stair",
+      "name": "The Rookery Stair",
+      "desc": "An outside stair goes up the end of a house, and past the top of it, on props. Feathers lie on every tread. Somebody has sawn halfway through the ninth, and chalked a small cross on it, for friends."
+    },
+    "L": {
+      "like": "o",
+      "id": "pocket_school",
+      "name": "The School of Pockets",
+      "desc": "A coat hangs from the ceiling, sewn all over with little bells. A line of children wait their turn at it. The silence is remarkable."
+    },
+    "M": {
+      "like": "o",
+      "id": "wall_born_house",
+      "name": "The Wall-Born",
+      "desc": "Everyone in the house is under twenty-two. They have a picture of a cow, and are arguing about how big it would be. One of them's got his hand flat, a foot off the floor."
+    },
+    "a": {
+      "name": "An Alley in the Warrens",
+      "details": [
+        "A caw comes from the roofs. It isn't a crow's.",
+        "There's a smell of gin and wet plaster.",
+        "You hear running feet, over your head.",
+        "Somebody's baby laughs, and somebody's doesn't.",
+        "A rope end hangs from a beam, tied in a careful knot.",
+        "WE SEE, says the wall. The eye's well drawn.",
+        "A penny lies in the middle of the alley. It's on a thread.",
+        "Drops fall from somewhere, and they're red. Someone's dyeing a skirt.",
+        "A shape on the corner bows, and isn't there."
+      ],
+      "texts": [
+        "You could touch both walls here with your elbows. The houses have grown out over your head until they meet, and somebody's put a bed in the join.",
+        "The alley's paved with doors. They've been laid flat over the mud, with the numbers up: 9, 14, 32. Something knocks on 14, from below.",
+        "Washing's strung across, layer over layer, so that you walk bent double through wet grey shirts. One of them has somebody in it.",
+        "A black feather has been nailed over each door along here. One door hasn't got one, and hasn't got any glass in its windows either, or a roof.",
+        "The alley goes up nine steps, along a yard, and down nine steps. A plank's been laid across, for people in a hurry.",
+        "A gutter runs down the middle, and the bridges over it are single bricks. Boats made of walnut shell go down it with a candle end in each. It's somebody's birthday.",
+        "A blind wall, with a rope up it, knotted for climbing. All round the foot of it are the marks of people who have practised.",
+        "Old bedsteads have been wired together to shut off half of the alley. There's a boy behind them, with a bell. He looks you over, and rings it twice.",
+        "Somebody has dug up the cobbles in a neat square, planted cabbages, and sat up with them all night with a cudgel. The cudgel's here. The cabbages aren't.",
+        "The walls sweat. Moss has been let grow on one in the shape of a tree, and there's a bench in front of it.",
+        "A chimney has come down across the way, a long time ago, and people live in it.",
+        "Every window's stuffed with rags, and every rag's a different colour. When the sun gets down here, at noon, for as long as it takes to say so, it's like a church."
+      ],
+      "spawn": { "group": "Group13", "levels": [4400, 4403], "most": 2, "delay": 3 }
+    },
+    "c": {
+      "name": "Lamp Court",
+      "peaceful": true,
+      "texts": [
+        "Forty windows look down on the court. People bring their chairs out here in the evening. Nobody pulls a knife in Lamp Court. There isn't a rule about it. It's only that Mother Rook lives here.",
+        "Iron brackets stand out from the walls for lamps that went for scrap. There's the one lamp, up at a window on the third floor, and it's enough.",
+        "Children have chalked a map of the realm on the flags, from what they've been told. The sea's in the middle. There's a dragon in Silvermere, and a very big pie."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "l": {
+      "like": "a",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4400, 4403] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "o": {
+      "name": "A Room in the Warrens",
+      "texts": [
+        "Eleven people live in one room, and they've got it down to an art. Six are asleep. When you come in two get up to make space, and two get into the bed.",
+        "There's nothing in here but a stove and a chair. The chair's got the date on it. They'll burn it on the last day of the year, and make another.",
+        "A family's making matches at a table, with yellow fingers. They glow, a little, when the door's shut. The children think that everybody does.",
+        "Someone has built a whole street in this room from bits of box, with lamps in, and a shop. It's for the old man in the bed, who used to live in it.",
+        "This one has a carpet. It has a clock. It has a black feather on the mantelpiece, under glass, and nobody in the room will look at you.",
+        "The floor above has been taken out, so that the room's twice as high as it's wide. They keep a kite in it.",
+        "A schoolmistress has nineteen pupils, and one slate. It goes round. The one who has it is writing WHAT IS A HORSE.",
+        "The corner of the room's curtained off, with a bucket under a drip. The drip's got a ticket. It's let to the people next door."
+      ],
+      "lair": { "levels": [4992, 4995], "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "u": {
+      "name": "A Crows' Roost",
+      "texts": [
+        "A long table with twelve cloaks on twelve chairs, a goose on a dish, and a chandelier. It was the Bishop's chandelier. The rest of the alley's having nettles.",
+        "Ropes, grapples and soft boots are laid out in order on a rug. A plan of the Heights hangs over them. The houses that have paid are marked with a feather.",
+        "This is where they keep whatever they haven't sold. A stuffed bear, two harps, somebody's leg, and a barred box with a boy in it. He says that he's fine. He's on a wage."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [4400, 4404] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "warrens_0_15", "dir": "west", "to": "crafts_17_12" },
+    { "from": "warrens_0_9", "dir": "west", "to": "crafts_17_6" },
+    { "from": "warrens_0_15", "dir": "south", "to": "docks_3_0" },
+    { "from": "warrens_8_15", "dir": "south", "to": "docks_11_0" },
+    { "from": "warrens_15_12", "dir": "east", "to": "temple_1_8" },
+    { "from": "warrens_15_8", "dir": "east", "to": "temple_1_4" },
+    { "from": "warrens_5_0", "dir": "north", "to": "scholars_16_13" },
+    { "from": "lamp_well", "dir": "down", "to": "foot_of_the_well" },
+    { "from": "rookery_stair", "dir": "up", "to": "rookery_foot" },
+    { "from": "warrens_13_10", "dir": "up", "to": "rookery_ladder" },
+    { "from": "warrens_11_5", "dir": "up", "to": "rookery_washing" }
+  ]
+}

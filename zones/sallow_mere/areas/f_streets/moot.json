@@ -1,0 +1,61 @@
+{
+  "id": "moot",
+  "map": "sallow_mere",
+  "at": [71, 83, -2],
+  "rows": [
+    "m-v",
+    "| |",
+    "v-s",
+    "|",
+    "P"
+  ],
+  "legend": {
+    "P": {
+      "id": "the_strongroom",
+      "name": "The Strongroom",
+      "desc": "A small stone room, with a desk and a high stool, and Clerk Pyle on the stool. He's been here since it got in under the door. You can see the ink through him. He's got one finger on the last line of a big sealskin book, holding his place, and he's looking up at the ceiling, to where the bell would be.",
+      "peaceful": true,
+      "tags": ["street"]
+    },
+    "m": {
+      "id": "moot_cells",
+      "name": "The Lock-Up",
+      "desc": "Two cells, for drunks. A bed in each, with a clean blanket. Alderman Hathersage has got into the left-hand one and shut the door after him, and he'd the only key. He's got a good solid door between him and everybody. He's looking at you through it, and then the lock clicks.",
+      "tags": ["street"],
+      "light": -80,
+      "lair": {
+        "monsters": ["sallow_mere_monsters:drowned_watchman"],
+        "always": ["sallow_mere_monsters:drowned_alderman"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "s": {
+      "like": "m",
+      "id": "moot_stair",
+      "name": "Under the Moot Hall",
+      "desc": "Forty steps down, and it's dry. Whoever built this knew about rivers. There's a rack for lanterns, and a brush, for boots. Someone's come down here with wet feet, a long while ago, and gone in, and there aren't any prints that come out.",
+      "spawn": { "group": "Group13", "levels": [3503, 3503], "most": 1, "delay": 5 }
+    },
+    "v": {
+      "name": "The Vaults",
+      "tags": ["street"],
+      "texts": [
+        "Shelves of boxes. DRAINS. FERRY. FERRY, COMPLAINTS. PIGS. It's the whole of a town, on shelves, and any of it would be somebody's great secret, and none of it's worth a penny now.",
+        "A chest stands here with its lid up. It's big enough to have held twelve hundred crowns, and the shape of them's still there, in the lining. There's a crown on the lid. There's one on the floor, as well, that rolled."
+      ],
+      "light": -80,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3500, 3503] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "moot_stair", "dir": "up", "to": "moot_door" }
+  ]
+}

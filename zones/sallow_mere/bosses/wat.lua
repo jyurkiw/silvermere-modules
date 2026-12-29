@@ -9,7 +9,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
 local zone = sm.require('packs.sallow_mere.zone')
-sm.require('packs.sallow_mere.areas.h_works')
 
 local RISES, TOP, WAIST = 3, 5, 3           -- rounds to a step, the highest, and where it begins to hurt
 local HURTS = { [3] = 4, [4] = 9, [5] = 16 }  -- of all their hit points in a hundred, each round

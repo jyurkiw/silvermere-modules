@@ -4,7 +4,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-sm.require('packs.sallow_mere.areas.f_streets')
 
 local EVERY, WAITS, LOW, HIGH = 7, 2, 75, 115
 local HOUR = { midnight = true, twelve = true, ['12'] = true }

@@ -5,8 +5,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.west_wood.story.book')
 local zone = sm.require('packs.west_wood.zone')
-sm.require('packs.west_wood.areas.hollinby')
-sm.require('packs.west_wood.areas.roots')
 sm.require('packs.west_wood.story.hollows')
 local story = book.story
 local M = {}      -- by name, what a person's JSON file has them say (answers.lua)

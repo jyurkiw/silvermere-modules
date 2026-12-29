@@ -1,0 +1,93 @@
+{
+  "id": "shelf",
+  "notes": "The near side (design/sub_zones.md, 1): Dagna Deepdelve's shelf, under the end of the road, and the bridge that's only there for those who put it back: northwest is a way at the lip for anybody to try, because that's where the road goes (story/crossing.lua).",
+  "map": "high_fells",
+  "at": [-27, 101, -1],
+  "rows": [
+    "  W-S  ",
+    "  |/|  ",
+    "G-C-Y  ",
+    "  | |\\ ",
+    "  H T F"
+  ],
+  "legend": {
+    "C": {
+      "id": "sail_barrel",
+      "name": "Under the Sail",
+      "desc": "An old brown sail has been slung between two rocks to keep off the wind, and mended until there's more mend than sail. A barrel stands under it, for sitting on, and a pot of needles is on the boil. It isn't comfortable. It's very clean.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "corm_haddow", "most": 1, "delay": 10 },
+      "shop": "corms_barrel"
+    },
+    "F": {
+      "like": "G",
+      "id": "shelf_stair",
+      "name": "The Broken Stair",
+      "desc": "Somebody has cut steps in the edge of the road, very square, going down. The shelf below was where the masons had their huts. There's a chalk mark at every step, and at the ninth one it says NOT THIS ONE."
+    },
+    "G": {
+      "id": "goat_ledge",
+      "name": "The Goat's Ledge",
+      "desc": "The shelf gets narrow here, and then it gets silly. You can see down to the river, a grey thread with white knots in it, and across to a tollhouse with a light. There are droppings all down the rock, a little way apart, like a path for somebody with small, sure feet. You could climb.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "H": {
+      "like": "S",
+      "id": "dagnas_hut",
+      "name": "Dagna's Hut",
+      "desc": "One room, and a stove. The four beds are for whoever's here. Every wall has the same drawing on it, an arch, a hundred times over, from when she was very small up to now. In the early ones there's somebody standing on it, waving."
+    },
+    "S": {
+      "id": "stone_yard",
+      "name": "The Stone-Yard",
+      "desc": "A bridge stands here, right across the yard, and it comes up to your knee. It's made of forty-one blocks of soap. There's a little cart on top of it with a mouse in the shafts, asleep. Under the third stone from the left there's a hole, and a matchstick next to it.",
+      "peaceful": true,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "T": {
+      "id": "shelf_stores",
+      "name": "The Stores",
+      "desc": "Coils of rope and boxes of candles are stacked up in a cleft of the rock, with a tarpaulin over them and a boy on top. A weathercock's been nailed to the tarpaulin. It's been a real cock at some time, and it still goes round.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "gully", "most": 1, "delay": 10 },
+      "shop": "shelf_stores"
+    },
+    "W": {
+      "id": "winch",
+      "name": "The Winch",
+      "desc": "A windlass as big as a mill wheel is bolted to the rock, with a handle on each side of it and rope as thick as your arm. A chair hangs from the hook, out over nothing. It's a kitchen chair. It's got a cushion. A slate says SIT, and under that, HOLD ON.",
+      "lair": { "monster": "dagna_deepdelve", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "Y": {
+      "like": "S",
+      "id": "stone_row",
+      "name": "The Numbered Stones",
+      "desc": "Great white blocks stand on rollers all along the shelf, each cut like a slice of cake. There's a number on the underside of every one, in the same firm hand. They go from one to forty-one, with some gaps, and in each of the gaps there's a jar with a flower in it."
+    }
+  },
+  "links": [
+    {
+      "from": "winch",
+      "dir": "down",
+      "to": "chair_foot",
+      "words": ["sit chair", "take chair", "sit down"],
+      "texts": {
+        "you": "You sit in the chair, and the hook takes your weight. The edge goes up past you, and then a great deal of wall, with ferns on it. Your feet find a rock.",
+        "leaves": "%s sits in the chair, and goes down out of sight a jerk at a time.",
+        "arrives": "%s comes down out of the air in a chair."
+      }
+    },
+    {
+      "from": "goat_ledge",
+      "dir": "down",
+      "to": "goat_foot",
+      "words": ["climb down", "follow goat", "climb path"],
+      "texts": {
+        "you": "You go down where the goat goes, on the outsides of your feet, with your face to the rock. It takes longer than the chair, and nobody winds you.",
+        "leaves": "%s climbs over the edge, where the goat goes.",
+        "arrives": "%s comes down the rock on hands and toes."
+      }
+    },
+    { "from": "shelf_stair", "dir": "up", "to": "old_trade_road:northwest_road_20" }
+  ]
+}

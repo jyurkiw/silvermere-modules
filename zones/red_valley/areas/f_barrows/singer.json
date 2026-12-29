@@ -1,0 +1,53 @@
+{
+  "id": "singer",
+  "map": "red_valley",
+  "at": [49, 25, -1],
+  "rows": [
+    "F-1",
+    "|",
+    "3"
+  ],
+  "legend": {
+    "1": {
+      "name": "Inside the Barrow",
+      "details": [
+        "Something settles itself, on a shelf.",
+        "It's a good deal colder than it was.",
+        "There are eyes in the wall, or it's quartz.",
+        "Your light burns blue."
+      ],
+      "texts": [
+        "The chamber's low, and made of slabs, and there's a shelf on every side with a bed of heather. The heather's been slept in, and it's flattened, and somebody's plaited a bit of it while they lay there.",
+        "Pots stand along the wall, with a skin of dust where the beer was. A bronze pin, a comb, a gaming board set out for two. The bones on the near side have been losing.",
+        "There's a passage here, on hands and knees, over something that rolls. It opens on a second chamber, and you'd have thought that they'd be glad of the company.",
+        "Red paint covers the walls, in swirls, by hand. The hands are there too, all round the edge, dozens of them, held up flat, as if to say stop."
+      ],
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1062, 1062] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1062, 1064] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "id": "singers_grave",
+      "name": "The Singer's Grave",
+      "desc": "The walls in here are carved in long wavy lines, and when you put a finger to one of them, you hear it. There's a frame of yellow bones against the wall, strung with grey hair, and it's still shaking.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1062, 1063], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "singers_grave", "dir": "up", "to": "singers_barrow" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "race",
+  "notes": "The Sluices (design/sub_zones.md, 8), for 26 to 28: the bank and the sluice house, the gear floor under it, and the wheel pits under that. The Undershot's pit is the only way through to Wat's wheel.",
+  "map": "sallow_mere",
+  "at": [83, 80, 0],
+  "rows": ["o"],
+  "legend": {
+    "o": {
+      "id": "mill_race",
+      "name": "On the Mill Race",
+      "desc": "The water's going one way here, all of it, fast and smooth and without a sound, and so are you. There's a rope from bank to roof. You go over by it hand by hand, with the punt trying to leave from under you.",
+      "spawn": { "group": "Group13", "levels": [3701, 3701], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "mill_race", "dir": "west", "to": "east_stage" },
+    { "from": "mill_race", "dir": "east", "to": "sluice_bank" }
+  ]
+}

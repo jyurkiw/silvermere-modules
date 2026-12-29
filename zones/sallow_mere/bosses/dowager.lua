@@ -4,7 +4,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-sm.require('packs.sallow_mere.areas.c_stilts')
 
 local EVERY, LOW, HIGH = 6, 60, 95
 

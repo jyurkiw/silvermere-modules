@@ -1,0 +1,60 @@
+{
+  "id": "under",
+  "map": "sallow_mere",
+  "at": [50, 88, -1],
+  "rows": [
+    "u-1-u",
+    "|    \\",
+    "1     u",
+    " \\   /",
+    "  B-1"
+  ],
+  "legend": {
+    "1": {
+      "like": "u",
+      "name": "A Hole Under the Boards",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3200, 3201] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "id": "dowagers_hall",
+      "name": "The Dowager's Hall",
+      "desc": "The floor drops away. It's the deep place in the middle, with the four great posts of the Hearthstone standing in it. Each of those has a rope round it at the waterline, with loops, for holding on to. They're new ropes. The old ones have been bitten through. A string goes down past you into the dark, and it's quite taut.",
+      "light": -100,
+      "den": "the_dowager"
+    },
+    "u": {
+      "name": "Under the Boards",
+      "details": [
+        "A drip falls. The rings go out, and meet some others.",
+        "The whole village shifts its weight.",
+        "A plate comes down past you, turning, very white, and goes on down."
+      ],
+      "detail_pct": 50,
+      "texts": [
+        "There's just your head's height of air between the water and the underside of the village. Posts go off in rows into the green dark. You can hear a kettle, and feet, and somebody laughing, straight above you.",
+        "Everything they've ever dropped is down here. It shines up at you: knives, thimbles, a set of bagpipes. Nobody has come down for any of it. That tells you something.",
+        "The posts are scarred, all at one height. Scales are stuck in the grooves, each as big as a saucer, gold at the edge. They're quite fresh."
+      ],
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [3200, 3201], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "under_2_0", "dir": "up", "to": "stilts_6_4" }
+  ],
+  "dens": {
+    "the_dowager": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "the_dowager" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

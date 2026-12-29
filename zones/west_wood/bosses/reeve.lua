@@ -6,7 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
 local zone = sm.require('packs.west_wood.zone')
-sm.require('packs.west_wood.areas.hollinby')
 
 local PEAL, CLOSES, COMES = 40, 75, 35   -- seconds a peal lasts; of damage in a hundred, healed; the chance that a neighbour comes up
 

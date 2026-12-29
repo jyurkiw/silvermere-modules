@@ -30,8 +30,8 @@ These give everything away. Whoever wants to play it shouldn't read them.
 
 | | |
 |---|---|
-| `zone.lua`, `kit.lua` | the zone, how a room is filled, and the things in it to read or handle |
-| `areas/` | the rooms, drawn, a file to a part |
+| `zone.lua` | the zone, for every other file |
+| `areas/` | the rooms, drawn as text in JSON, a folder to a part |
 | `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
 | [`west_wood_monsters`](../../monsters/west_wood_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `spells.lua` is what the lingering ones are worth to a lair. |

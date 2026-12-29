@@ -1,0 +1,28 @@
+{
+  "id": "light",
+  "map": "sallow_mere",
+  "at": [87, 95, 3],
+  "rows": ["A"],
+  "legend": {
+    "A": {
+      "id": "the_long_light",
+      "name": "The Long Light",
+      "desc": "A room made of glass. In the middle turns a lamp as big as a cottage, and all its shutters have been moved round to the inside, so that it doesn't show the abbey to the mere, but the abbot to himself. Everything it's passed over has gone white, and smooth, and hasn't any edges. There's one chair, with its back to the causeway.",
+      "light": 100,
+      "den": "abbot_sewell"
+    }
+  },
+  "links": [
+    { "from": "the_long_light", "dir": "down", "to": "light_clockwork" }
+  ],
+  "dens": {
+    "abbot_sewell": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "abbot_sewell" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

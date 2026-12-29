@@ -8,7 +8,6 @@ local events = sm.require('packs.events.events')
 local kit = sm.require('packs.winter_march.kit')
 local pay = sm.require('packs.winter_march.events.pay')
 local way_in = sm.require('packs.winter_march.story.way_in')
-sm.require('packs.winter_march.areas.c_field')
 
 local ID, MAP = 'march_ranks', kit.zone.map
 local COMPANIES, THROUGH, SHUT = 5, 3, 600       -- how many march; how many must get by to lose it; seconds the pass is shut then

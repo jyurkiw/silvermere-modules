@@ -5,7 +5,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
 local SILK = sm.id.spell('silk_hold')
-sm.require('packs.west_wood.areas.hollows')
 
 local EVERY, FEEDS, SLIPS = 6, 12, 40   -- rounds between two; damage a round; the chance in a hundred that a struggle works
 

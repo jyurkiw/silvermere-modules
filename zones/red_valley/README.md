@@ -22,7 +22,7 @@ It starts with **Tam Corrie,** the diggers' foreman, who wants his props looked 
 
 | Folder | Has |
 |---|---|
-| `areas/` | the rooms, a file for each sub-zone, drawn as text. `common.lua` has the ways a room is filled: wander, lair, den, somebody's home |
+| `areas/` | the rooms, a folder for each sub-zone, drawn as text in JSON |
 | `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. `tells.lua` is a boss that shows what it's about to do, and the word that gets out of its way |
 | [`red_valley_monsters`](../../monsters/red_valley_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/`, `trainers/` | what's worn, what's carried, the monsters' spells, the shops, where to train: a JSON file each. |

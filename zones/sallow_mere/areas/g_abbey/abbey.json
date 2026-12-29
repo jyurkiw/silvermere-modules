@@ -1,0 +1,249 @@
+{
+  "id": "abbey",
+  "map": "sallow_mere",
+  "at": [77, 99, 0],
+  "rows": [
+    "      g-1       k-r-2-L",
+    "      |  \\      |   |",
+    "    1-g   c-c-3-c-3-h-h",
+    "      |   |   |   |    \\",
+    "      1   3   f   c     4",
+    "      |   |   |   |     |",
+    "      g-g-c-f-W-f-3   h-S",
+    "      |   |   |   |",
+    "      1   3   f   c-T",
+    "          |   |   |",
+    "          c-c-3-3-c",
+    "          |   |   |",
+    "          5   n   5   Q",
+    "          |   |   |   |",
+    "O-d-5-5-n-5-n-5-n-5-n-A",
+    "  |",
+    "  s",
+    "   \\",
+    "    w"
+  ],
+  "legend": {
+    "1": {
+      "like": "g",
+      "name": "Among the Angels",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3602, 3602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "k",
+      "id": "refectory_end",
+      "name": "The High Table",
+      "desc": "The brothers sit in a row down one side, as in a painting, and all of them are lit. It's quite a cheerful sight, from the door. Then they all turn round, and the shadows go the other way."
+    },
+    "3": {
+      "like": "c",
+      "name": "A Procession",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3601] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "id": "chapter_house",
+      "name": "The Chapter House",
+      "desc": "An eight-sided room with a stone bench all round, for forty to sit and settle things. There was a vote. The beans are still in the bowl: thirty-eight white, and on the floor, a long way off, as if it had been thrown, one black.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3602] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "5": {
+      "name": "A Side Chapel",
+      "details": [
+        "Someone's singing, all on one line.",
+        "A light comes round behind the windows, and goes by.",
+        "Wax drips on your hand, and it holds on.",
+        "Two knocks, from the end of the church.",
+        "An empty niche looks at you.",
+        "It's hot, for a church."
+      ],
+      "detail_pct": 65,
+      "texts": [
+        "Pillars go up into the dark and don't seem to arrive. Candles stand on every ledge, hundreds, and all alight. There's nobody lighting them. The wax has come down over the pews in curtains.",
+        "The pews are full of blankets, folded, in heaps of ten. There are sixty. You count them again. It'd have been easy enough to cut them up.",
+        "A painting covers the whole wall: Saint Orrin on the rock, with a lantern, and round him are people being saved from the sea. They've all got their hands over their eyes. It's the same in the next one. In the next one a man hasn't, and he isn't anything any more, from the neck up.",
+        "A side chapel, for the drowned. It's got a ship hung in it, and a book of names. The last of them's dated a hundred years ago. NONE SINCE, says a neat hand, PRAISE BE.",
+        "A stone knight's asleep on his tomb with his feet on a stone dog. The dog's gone. There are paw marks in the wax."
+      ],
+      "light": -20,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3601, 3602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "high_altar",
+      "name": "The High Altar",
+      "desc": "Gold, and more gold, and candles as tall as you. A brass plate says that it's been re-gilded, THIS YEAR, BY A KING'S GIFT, and gives the date. The stone behind has been rolled off a stair going down, and it's the warm that comes up.",
+      "light": 0,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "L": {
+      "id": "the_stores",
+      "name": "The Stores",
+      "desc": "Flour, hams, cheeses, forty barrels of beer. It's all here still. He never gave any of it out. There's an inventory on the door, in his writing, right up to the last week, and under OPENING STOCK and CLOSING STOCK it's the same number.",
+      "lair": {
+        "monsters": ["sallow_mere_monsters:tallow_brother"],
+        "always": ["sallow_mere_monsters:the_cellarer"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "O": {
+      "id": "porters_cell",
+      "name": "The Porter's Cell",
+      "desc": "A bed, a brazier, a crucifix, and a string running out through the keyhole with a cork on. It's the one place on the Rock that smells of people. He's cut a line in the door-post for every knock that he heard. They go all the way round the room.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["brother_oswin"], "most": 1, "delay": 10 }
+    },
+    "Q": {
+      "id": "the_choir",
+      "name": "The Choir Stalls",
+      "desc": "Forty stalls, facing, with a carved face on the end of each: pig, abbot, fox, abbot. The psalter's open on the big stand, and it turns its own page. The first line's THEY THAT GO DOWN. Someone has licked a finger to do it.",
+      "light": -20,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3601, 3601] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "id": "scriptorium",
+      "name": "The Scriptorium",
+      "desc": "Forty high stools, and a window for each. They were making a history of the abbey. The last leaf's still drying. ON THAT NIGHT THE WATER ROSE, it says, AND BY GOD'S GRACE NONE CAME TO US FOR HELP. The next word's been scratched out so hard that there's a hole.",
+      "spawn": { "group": "Group13", "levels": [3601, 3601], "most": 2, "delay": 5 }
+    },
+    "T": {
+      "id": "tower_foot",
+      "name": "The Foot of the Light",
+      "desc": "It's the bottom of a round tower, with a stair going up the inside of the wall. A chain hangs down the middle, ticking, with a stone on the end of it as big as a calf. Over the arch are painted seven monks with a lantern in the midst of them, and seven pairs of hands over seven pairs of eyes.",
+      "spawn": { "group": "Group13", "levels": [3600, 3601], "most": 2, "delay": 5 }
+    },
+    "W": {
+      "id": "abbey_well",
+      "name": "The Abbot's Well",
+      "desc": "A round well with a stone saint on each side. SWEET WATER, FREE TO ALL WHO THIRST. It's got a lid on now, and a lock on the lid. One of the plinths is empty and there's a set of deep, square footprints going away from it, over the box hedge.",
+      "spawn": { "group": "Group13", "levels": [3602, 3602], "most": 1, "delay": 5 }
+    },
+    "c": {
+      "name": "The Cloister",
+      "details": [
+        "It smells of honey, and burnt hair.",
+        "The shadow of a man goes along the wall, with a flame on its head.",
+        "The bell for something rings, and nobody comes.",
+        "A rat goes by, shining."
+      ],
+      "detail_pct": 60,
+      "texts": [
+        "A covered walk with a row of arches on one side, open on a small square garden. Your steps are repeated a little way behind you, in sandals.",
+        "Desks are built into the wall here, where the sun would come. There's a sheet on one, with a capital half painted: a red O, and in it somebody at a door, very small, with a hand up.",
+        "The flagstones are graves. PRIOR. PRIOR. COOK. They've sunk a little, so that the wax lies in them, and each has a prior-shaped candle, with a wick.",
+        "Someone's washing hangs along the arches, thirty-one habits. They're stiff as boards. One's got a brother in it, and he's asleep, and he's dripping."
+      ],
+      "spawn": { "group": "Group13", "levels": [3600, 3601], "most": 1, "delay": 5 }
+    },
+    "d": {
+      "like": "c",
+      "id": "abbey_porch",
+      "name": "Behind the Door",
+      "desc": "Two bars as thick as your body lie across the great door in iron brackets. Behind you, and out there, somebody knocks. Two knocks, and not hard. The candles all lean towards it, and lean back."
+    },
+    "f": {
+      "name": "The Cloister Garden",
+      "texts": [
+        "Box, clipped into crosses, and gravel. It's been kept up. Behind the lavender there's a pair of shears, going by themselves, very slowly, or there's somebody very thin behind them.",
+        "An apple tree against a sunny wall. The fruit's wax. It's exceedingly well done. One's got a bite out of it, and the teeth are still in.",
+        "Beehives, twelve, in a row, all humming the same note. They're the reason that there's still any abbey. They aren't friendly about it."
+      ],
+      "spawn": { "group": "Group13", "levels": [3601, 3602], "most": 1, "delay": 5 }
+    },
+    "g": {
+      "name": "The Monks' Graves",
+      "details": [
+        "The grass is slippery with wax.",
+        "The wind smells of the river.",
+        "One of the angels has turned its back."
+      ],
+      "detail_pct": 50,
+      "texts": [
+        "A bit of level ground on top of the rock, with a wall, and crosses in it, small and all alike. Past the wall it's straight down. The whole mere's laid out there for you, with the town in it like a mouthful of teeth.",
+        "Four newer graves, at the end of the row, and those have got no cross. It's a table knife stuck in each. They'd been digging with spoons.",
+        "There's a stone bench by the wall with a view of the causeway. Somebody sat here, that night, and saw it all. There's a rosary, and it's been pulled to pieces."
+      ],
+      "spawn": { "group": "Group13", "levels": [3600, 3602], "most": 1, "delay": 5 }
+    },
+    "h": {
+      "name": "The Abbot's Lodging",
+      "texts": [
+        "It's carpeted. There's a good fire, and good chairs, and a map of the abbey as it's going to be, with two more towers. They're marked, in pencil: 100. 150. That leaves fifty.",
+        "A writing desk, with a letter begun on it, and begun, and begun. DEAR MAYOR, WE HAVE ONLY SIXTY. DEAR WAT, I AM MORE SORRY THAN. MY SON,",
+        "A cupboard full of blankets. There are three hundred and forty. They've still got the shop's string on."
+      ],
+      "spawn": { "group": "Group13", "levels": [3600, 3601], "most": 1, "delay": 5 }
+    },
+    "k": {
+      "id": "abbey_kitchen",
+      "name": "The Kitchen",
+      "desc": "A fireplace that you could turn a coach in. One pot, very big, is on the boil, and what's in it is yellow and goes blop. Ladles hang in order. A menu's chalked up on the wall for a week, and it's the same thing for a week.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3600] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "n": {
+      "like": "5",
+      "name": "The Nave",
+      "spawn": { "group": "Group13", "levels": [3600, 3601], "most": 1, "delay": 5 }
+    },
+    "r": {
+      "id": "refectory",
+      "name": "The Refectory",
+      "desc": "Long tables, scrubbed white, laid for forty: a bowl, a spoon, a bowl, a spoon. In each bowl a candle end's been cut up small. Up in the reading-desk somebody's left a book open at the rule about strangers. It's very clear.",
+      "spawn": { "group": "Group13", "levels": [3600, 3600], "most": 2, "delay": 5 }
+    },
+    "s": {
+      "id": "abbey_steps",
+      "name": "The Shut Door",
+      "desc": "The door of Saint Orrin's is oak, twelve feet high, with a carving of the saint, holding out both arms. It's shut. There are marks on it, up to the height that a hand could reach, hundreds. In the bottom corner there's a wicket, on the latch.",
+      "spawn": { "group": "Group13", "levels": [3500, 3501], "most": 1, "delay": 5 }
+    },
+    "w": {
+      "like": "c",
+      "id": "water_stair",
+      "name": "The Water Stair",
+      "desc": "A narrow stair cut in the rock, for the abbey's fish. There's a ring to tie a punt to, and a basket on a rope, and in the basket is a paper boat, and a card that says CARP, 6, AND NO CONVERSATION, PLEASE."
+    }
+  },
+  "links": [
+    { "from": "abbey_steps", "dir": "southwest", "to": "abbey_causeway_2_0" },
+    { "from": "water_stair", "dir": "southwest", "to": "abbey_water_2_0" },
+    { "from": "high_altar", "dir": "down", "to": "crypt_3_2" },
+    { "from": "tower_foot", "dir": "up", "to": "dorter_3_0" }
+  ]
+}

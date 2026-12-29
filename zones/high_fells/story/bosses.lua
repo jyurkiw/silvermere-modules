@@ -8,7 +8,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local realm = sm.require('packs.realm.realm')
 local zone = sm.require('packs.high_fells.zone')
-for _, a in ipairs{ 'b_gorge', 'd_heather', 'e_steadings', 'f_circles', 'g_tarn', 'h_cliffs', 'i_hold', 'j_mines', 'k_kings_hall' } do sm.require('packs.high_fells.areas.' .. a) end
 
 local M = {}
 local fights = {}

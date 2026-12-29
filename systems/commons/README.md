@@ -1002,3 +1002,6 @@ their own name.
 For the server, not for your Lua. When a pack's `areas/*.json` gives a room an `arena`, a `den`, a `lair` with a budget or `commands`, the
 server hands them to this file, which makes them with `commons.spawns`, `commons.lairs` and `commons.rooms`. So a pack with any of
 them needs `commons` in its `depends`: 0.9.0 or later, and 0.10.0 for a `lair` with a budget.
+
+One call is for libraries: `areas.arenas(map)`, from 0.11.0, is the list of the arenas made on a map so far, each a table with its `map`,
+`room`, `always` and `delay`. [realm](../realm) uses it to have a shop's keeper in the shop as a player walks in.

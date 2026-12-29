@@ -1,0 +1,196 @@
+{
+  "id": "deep",
+  "map": "high_fells",
+  "at": [-76, 131, -3],
+  "rows": [
+    "            G            ",
+    "            |            ",
+    "    u-U   1-2-3          ",
+    "    |     |X|X|          ",
+    "u-u-u     4-B-5   r-R    ",
+    "|   |       |     |      ",
+    "u   u-u   a-a-a   r      ",
+    "|    \\|     |    /       ",
+    "U-u   u-u   Z   r        ",
+    "  |     |   |   |        ",
+    "  u-u   u-u-L-l-l        ",
+    "    |   |   |            ",
+    "    u-U-u   l            ",
+    "        |   |            ",
+    "        u-u-l            ",
+    "          |              ",
+    "          y              "
+  ],
+  "legend": {
+    "1": {
+      "id": "sitting_masons",
+      "name": "The Sitting Hall",
+      "desc": "The masons sit along here, big shouldered, with their hands on their knees. One's got his eyes open. They've put a cushion under him, and written on it HE SAID IT WAS NONSENSE.",
+      "peaceful": true,
+      "light": -80,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "2": {
+      "like": "1",
+      "id": "sitting_children",
+      "desc": "Here are the children, in the middle, where it'd stay warm the longest. They're leaning on one another, in a heap, all grey. There's a space in the front row, not a wide one. There's a paper hat on the floor in front of it."
+    },
+    "3": {
+      "like": "1",
+      "id": "sitting_bakers",
+      "desc": "The bakers have come in their whites, or it's only that they're stone. They look thin. They all look thin. You hadn't thought of that, that it'd show."
+    },
+    "4": {
+      "like": "1",
+      "id": "sitting_miners",
+      "desc": "Miners, four shifts of them, and every one with his back to the way in, so the rest needn't. There's a gap at the end of the row, and a pick, laid across it."
+    },
+    "5": {
+      "like": "1",
+      "id": "sitting_pairs",
+      "desc": "They're in twos here, holding hands. There's one old pair who've fallen asleep in the middle of a disagreement. She's still got her finger up. He's just about to agree."
+    },
+    "B": {
+      "like": "1",
+      "id": "long_sit",
+      "name": "The Hearth of the Long Sit",
+      "desc": "They sit in rings round a dead fire, ring outside of ring, three hundred and nine of them, all of stone. Everybody's touching somebody. There's not a speck of dust on them up to the height of a boy, and then a bit higher, and then a bit higher than that. Over that there's dust."
+    },
+    "G": {
+      "id": "last_gate",
+      "name": "The Last Gate",
+      "desc": "An iron gate fills the end of the passage. It's tall enough for a giant to come in by with his hat on, and there's a bird worked on it. An iron pin goes through the bolt, and there's a hand on the pin. Behind it there's a stair going up, and a smell of roast ox.",
+      "peaceful": true,
+      "light": -60,
+      "lair": { "monster": "brunna_deepdelve", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "L": {
+      "name": "The Lamp Road",
+      "details": [
+        "Tap. Tap, tap. Then nothing, which is worse.",
+        "Your light leans over to one side, as if someone had breathed in.",
+        "A prop creaks. The next one takes it up.",
+        "Water's running, under the floor.",
+        "There's a crunching ahead, like somebody with a biscuit. It's a rail.",
+        "Cold air comes along the level, and goes back.",
+        "Somebody chalked an arrow here, and it points the way that you've come from."
+      ],
+      "texts": [
+        "Dwarves have been here. The floor's flat, and there are iron posts, for lamps, one to every ten paces. The hooks have all been bent straight, as if something had pulled the lamps off them with its mouth.",
+        "It's darker here than it ought to be. You bring your light up close to your face, and there's the light, and there's your hand, and there's nothing in between to say that they belong to the same person.",
+        "A stone dwarf stands on the road, by himself, with his arm up. He's holding out a lamp that isn't there. He'd come to see what was the matter with the others."
+      ],
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5601, 5603] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "R": {
+      "id": "road_south",
+      "name": "The Road Goes North",
+      "desc": "The road straightens here, and a sign hangs over it, iron, on two chains: THE PASS, 9 MILES. KEEP LEFT. A smaller one's been wired on under it, a piece of a flour box. BREAD THIS WAY, it says. SORRY ABOUT THE WAIT.",
+      "light": -150,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "U": {
+      "like": "u",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5600, 5609] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "Z": {
+      "id": "lamp_eaters_hall",
+      "name": "Where the Lamps Went",
+      "desc": "Your light comes in with you as far as the door. It stops there. You go on. There's a floor, by the feel, and there's a hum, like a great many small flames a long way in. Someone's cut words by the door, for fingers: LIGHT IT ANYWAY.",
+      "light": -200,
+      "lair": { "monster": "lamp_eater", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "a": {
+      "name": "The Way In",
+      "details": [
+        "You find that you're whispering, though you hadn't said anything.",
+        "It's very quiet, but it isn't empty. It's how a room is when they're all asleep.",
+        "You hold your light higher, and three hundred shadows sit up straight.",
+        "There's a drop of water on that one's cheek. It's only off the roof."
+      ],
+      "peaceful": true,
+      "texts": [
+        "There are coats here, on pegs, hundreds of them, in families. They've hung up their hats. Under the pegs are the boots, laced together in pairs, so as not to have an argument about it after.",
+        "A long table, with a cloth, and on it are all the things that you wouldn't want in your pocket if you were sitting for a while: keys, pipes, a mouse in a box. The mouse is stone, too. She's curled up. She's comfortable.",
+        "A song's been carved along the wall, where you'd see it going in. It's a lullaby. The last verse has only got the first line, and then a mark, that you'd take for a breath."
+      ],
+      "light": -120,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "l": {
+      "like": "L",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5603, 5603] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "r": {
+      "name": "The Dwarves' Road",
+      "details": [
+        "Snow's blown in, from somewhere. There's a pinch of it, along the kerb.",
+        "It's so quiet that you can hear how long the road is.",
+        "Your steps go on ahead of you, and don't come back."
+      ],
+      "texts": [
+        "The road's twenty feet wide here, white, with a kerb. Lamp posts go off along it into the dark, and there's not one lit. It hasn't any dust. The wind that comes down it's cold, and it smells of snow.",
+        "There are barrow tracks here, worn in the good stone, one wheel wide. You think of how many times that is. They go north, deep, and south, not so deep.",
+        "A row of niches has been cut in the wall, to stand in when carts go by. Someone's put a loaf in one, carved in stone, with a bite out. It's a joke. It's a mason's idea of a joke."
+      ],
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5601, 5602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "u": {
+      "name": "The Deep",
+      "details": [
+        "Tap. Tap, tap. Then nothing, which is worse.",
+        "Your light leans over to one side, as if someone had breathed in.",
+        "A prop creaks. The next one takes it up.",
+        "Water's running, under the floor.",
+        "There's a crunching ahead, like somebody with a biscuit. It's a rail.",
+        "Cold air comes along the level, and goes back.",
+        "Somebody chalked an arrow here, and it points the way that you've come from."
+      ],
+      "texts": [
+        "This was never dug. It's a cave, as big as a cathedral, and the light doesn't get to it. There's an edge in front of your boots, and you kick a stone over, and wait, and you're waiting yet.",
+        "Stone's run down the walls here like tallow, in curtains. You put a hand to it, and it gives a note. A long way back another one gives the same. Then a third, and you stop doing it.",
+        "There's a forest here of stone needles, coming up, and a forest coming down, and in one place they've met, and there's a pillar. A dwarf's tied a ribbon to it, with a date. They were waiting for that.",
+        "Lamps lie here on their sides, by dozens, all with the glass gone cloudy. They've been sucked. You step between them. One of them's rolling, a little, to and fro.",
+        "A bridge crosses the dark, one stone wide, with no rail and an arch like an eyebrow. B.D., it says, on the first step, AGED 11. It rings under your foot, and it doesn't so much as shiver.",
+        "There's a beach, and a lake on it as still as a table. You throw your light on it and there's a roof down there. Something pale goes across under the roof, with a lot of legs, tapping.",
+        "There are troll beds here, in a hollow, with shiny stones round the edge, put in a pattern. A slate's lying in it with a dwarf's writing: DEAR SIR, THANK YOU FOR THE ORE. He's worn it blank, nearly, with his thumb."
+      ],
+      "light": -200,
+      "spawn": { "group": "Group13", "levels": [5600, 5603], "most": 1, "delay": 3 }
+    },
+    "y": {
+      "like": "R",
+      "id": "deep_foot",
+      "name": "The Foot of the Stair",
+      "desc": "You come off the last of the steps on to grit. The dark's got a size here, and it isn't the size that you'd have liked. There's a rope tied to the rail, going off across the floor. It's a clothes line. He'd use it to find his way back by.",
+      "light": -200
+    }
+  },
+  "links": [
+    { "from": "deep_foot", "dir": "up", "to": "deep_shaft" },
+    { "from": "road_south", "dir": "north", "to": "dwarf_road_1" },
+    { "from": "last_gate", "dir": "north", "to": "behind_the_gate" }
+  ]
+}

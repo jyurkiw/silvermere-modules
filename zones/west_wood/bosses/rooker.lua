@@ -4,7 +4,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
 local ROOKER = sm.id.monster('gib_rooker')
-sm.require('packs.west_wood.areas.rides')
 
 fight.on{ boss = ROOKER, room = 'rookers_chair', round = function(f)
     for i, share in ipairs{ 0.66, 0.33 } do

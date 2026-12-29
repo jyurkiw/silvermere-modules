@@ -5,7 +5,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local kit = sm.require('packs.winter_march.kit')
 local pay = sm.require('packs.winter_march.events.pay')
-sm.require('packs.winter_march.areas.f_walls')
 
 local ID, MAP = 'march_reckoning', kit.zone.map
 local COUNTS, STANDS, EXP = 8, 120, 600000      -- long ticks a party needs; long ticks the taken are there; experience

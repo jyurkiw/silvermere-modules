@@ -1,0 +1,33 @@
+{
+  "id": "causeway",
+  "notes": "the causeway, and the water beside it",
+  "map": "sallow_mere",
+  "at": [56, 73, 0],
+  "rows": [
+    "c",
+    " \\",
+    "  w",
+    "   \\",
+    "    c"
+  ],
+  "legend": {
+    "c": {
+      "name": "The Holm Causeway",
+      "texts": [
+        "Flat stones lie on the mud in a line, weedy, a stride apart. They were laid by somebody with longer legs. Out on either side it shines, all the way to the sky, and small things run about on it.",
+        "You're halfway, and it's a good way back. The stones are wet on top. A cork float hangs in the air on a stick, a yard higher than your head, to show where the water comes to."
+      ],
+      "spawn": { "group": "Group13", "levels": [3200, 3202], "most": 1, "delay": 5 }
+    },
+    "w": {
+      "id": "causeway_wreck",
+      "name": "A Wreck on the Causeway",
+      "desc": "A lugger lies right across the stones with her ribs open, and you go through her, in at one side and out at the other. She was carrying tea. There's a black sort of peat in the bottom of her that still smells of it. The name's been taken off with an axe.",
+      "spawn": { "group": "Group13", "levels": [3200, 3202], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "causeway_0_0", "dir": "northwest", "to": "holm_hard" },
+    { "from": "causeway_2_2", "dir": "southeast", "to": "near_holm" }
+  ]
+}

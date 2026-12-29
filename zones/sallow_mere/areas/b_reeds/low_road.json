@@ -1,0 +1,38 @@
+{
+  "id": "low_road",
+  "map": "sallow_mere",
+  "at": [57, 80, 0],
+  "rows": ["a-a-L-a-g"],
+  "legend": {
+    "L": {
+      "id": "last_lime",
+      "name": "The Last Lime",
+      "desc": "The biggest of the limes has a rope ladder in it, and a platform, high up, with a rail. A cage hangs from the lowest bough with a loaf in it, gone to stone. Bread for the road, it says, on a card. It's a very steady hand. A.H.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3200, 3202] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "a": {
+      "name": "The Low Road",
+      "texts": [
+        "It's a good road still, under an inch of silt. Dead limes stand along it, hung with green weed as if for a wedding. There's a milestone, and an oyster on it.",
+        "The road goes down, and the mud on either side goes up, and stands over you, wet and ribbed. You can see the line on the lime trunks where the water has its other edge. It's above the first fork.",
+        "Cartwheels have gone along here, and hooves, and a great many feet, all going the same way, out. They're forty yards, and then they're running, and then there aren't any."
+      ],
+      "spawn": { "group": "Group13", "levels": [3200, 3202], "most": 1, "delay": 5 }
+    },
+    "g": {
+      "id": "west_gate",
+      "name": "The West Gate of Sallow",
+      "desc": "Two stone posts, with a stone eel on one of them and a stone ferryman on the other. The road drops between them, by a hill that people used to complain about, and there, below you and running with water, is the end of a street. Somebody left a lamp in a window, and it isn't lit, but it's been polished.",
+      "spawn": { "group": "Group13", "levels": [3200, 3201], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "low_road_0_0", "dir": "west", "to": "low_road_head" },
+    { "from": "west_gate", "dir": "down", "to": "streets_0_8" }
+  ]
+}

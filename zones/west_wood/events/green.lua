@@ -6,7 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.west_wood.zone')
-sm.require('packs.west_wood.areas.camp')
 
 local MAP = zone.map
 local CREEPER, BEADLE = sm.id.monster('night_bramble'), sm.id.monster('green_beadle')

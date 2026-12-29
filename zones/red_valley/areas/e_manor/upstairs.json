@@ -1,0 +1,126 @@
+{
+  "id": "upstairs",
+  "map": "red_valley",
+  "at": [54, 46, 1],
+  "rows": [
+    "b-1 g b-2",
+    "|   |   |",
+    "g-g-3-g-g",
+    "|   |   |",
+    "b T-g   N",
+    "    |   |",
+    "1-g-g-3-g",
+    "    |   |",
+    "    S a-M"
+  ],
+  "legend": {
+    "1": {
+      "like": "b",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1051, 1051] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "b",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1051, 1051] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "g",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1053, 1053] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "M": {
+      "id": "dames_bedroom",
+      "name": "The Dame's Bedroom",
+      "desc": "There's a narrow bed, made, and a pair of muddy shoes that nobody has cleaned. She got as far as the chair by the window. The arms of it are scratched, in fours, right down to the wood.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "N": {
+      "id": "the_nursery",
+      "name": "The Nursery",
+      "desc": "A rocking horse, a doll's house, and forty small beds that don't belong here. There's a night light burning in a saucer. In the doll's house it's evening, and there's a long table, and they're all sitting at it.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1050, 1050] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "id": "the_study",
+      "name": "The Dame's Study",
+      "desc": "It's a small, plain room, much the coldest in the house. There's a big desk with one DRAWER, a chair, a map of the valley with a red thumbprint on the pass, and a candle that has been burned right down, all in one night. No one has dusted in here. They come as far as the door.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1053, 1053] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "T": {
+      "like": "g",
+      "id": "stair_head",
+      "name": "The Head of the Stair",
+      "desc": "You come up under the eyes of eleven aunts. They've been hung round the stairwell so that nobody can use it without being looked at. A twelfth frame, over the door, is empty, and the paint's wet."
+    },
+    "a": {
+      "like": "b",
+      "id": "attic_stair",
+      "name": "The Attic Stair",
+      "desc": "A steep little stair goes up behind a door that's papered to look like wall. It's for the maids. It's worn hollow, and you can hear them coming down it, in step, and there's a draught, in step, and then they've gone by."
+    },
+    "b": {
+      "name": "A Bedroom",
+      "details": [
+        "A bell rings, below. Feet go by, with nobody on them.",
+        "The candles lean over, as if someone had passed.",
+        "A picture has been straightened since you came in.",
+        "Someone has put out a napkin for you.",
+        "There's a dog somewhere, and it has heard you.",
+        "A floorboard gives, in the room above."
+      ],
+      "texts": [
+        "A four-poster stands here with its curtains drawn, and there are eight pairs of shoes lined up outside them, from a man's down to a baby's. Somebody inside turns over.",
+        "Every bed in this room's been pushed together to make one. It'd sleep twenty. It has been warmed, and there's a warming pan going slowly up and down it.",
+        "A washstand, a jug, and a window that looks out at the gardens. There's a face drawn in the breath on the glass, on the outside, and this is the first floor.",
+        "Wardrobes stand along the walls with their doors ajar, and nothing in them but hangers. The hangers are swinging. It's a gentle sort of noise, like cutlery."
+      ],
+      "spawn": { "group": "Group13", "levels": [1051, 1051], "most": 1, "delay": 2 }
+    },
+    "g": {
+      "name": "The Upstairs Gallery",
+      "details": [
+        "A bell rings, below. Feet go by, with nobody on them.",
+        "The candles lean over, as if someone had passed.",
+        "A picture has been straightened since you came in.",
+        "Someone has put out a napkin for you.",
+        "There's a dog somewhere, and it has heard you.",
+        "A floorboard gives, in the room above."
+      ],
+      "texts": [
+        "The passage is lit by candles in silver hands, and the hands turn to follow you. There's not a speck of dust. A duster comes round the corner by itself, sees you, and goes back.",
+        "Portraits hang down both sides, Vails for three hundred years, all with the same nose. There are more frames than there are people in them.",
+        "A runner of red carpet's been laid here for boots. A tray stands on a side table, with a hundred and one gilt cards on it, a silver pencil, and ticks beside most of the names.",
+        "There's a row of pegs along the wall with outdoor things on them: shawls, caps, a small pair of clogs. They're hung up wet. They've been wet for twenty-two years.",
+        "You can smell soup. Somebody's humming, and somebody's laying forks, and it's always in the next room."
+      ],
+      "spawn": { "group": "Group13", "levels": [1050, 1053], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "stair_head", "dir": "down", "to": "grand_stair" },
+    { "from": "attic_stair", "dir": "up", "to": "attic_landing" }
+  ]
+}

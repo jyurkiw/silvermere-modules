@@ -1,0 +1,90 @@
+{
+  "id": "scree",
+  "notes": "The griffon cliffs (design/sub_zones.md, 7): the screes under them, the ledges, the nests, and the keepers' perch on the top. For 37 and 38.",
+  "map": "high_fells",
+  "at": [-55, 123, 0],
+  "rows": [
+    "    s-s-B   s-s-s-s        ",
+    "   /|   |\\ /|     |\\       ",
+    "  s-s   s-s-S     s-s-s-G  ",
+    "  |     |  \\      |   |  \\ ",
+    "H-s-s   s-s-s-s-s-S-s-s-S-A",
+    "    |  /| |     |       |  ",
+    "    s-s-s-C-s-s-s       s  "
+  ],
+  "legend": {
+    "A": {
+      "id": "scree_east",
+      "name": "The Foot of the Screes",
+      "desc": "The path comes down off the moor, and the stones begin. A pole's been set up here with a carved griffon at the top. LOOK UP, it says on it. Somebody has worn a hollow in front of it, with their heels, by doing so.",
+      "spawn": { "group": "Group13", "levels": [5400, 5400], "most": 1, "delay": 3 }
+    },
+    "B": {
+      "id": "bone_fall",
+      "name": "The Bone Fall",
+      "desc": "This is where they drop things, so as to break them. It's a white hill, all ends and corners. You can climb it, and off the top there's a ledge. A brown puppy of a griffon's asleep half way up, on a horse.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5400] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "scree_gap",
+      "name": "The Gap in the Wall",
+      "desc": "A wall comes along the hill to stop the cattle, and there's a gap where one didn't. Down through it are green fields and smoke. There's a bell lying in the stones on this side, bent, with a bit of a yellow ribbon.",
+      "spawn": { "group": "Group13", "levels": [5401, 5401], "most": 1, "delay": 3 }
+    },
+    "G": {
+      "id": "scaffold_foot",
+      "name": "The Keepers' Scaffold",
+      "desc": "Larch poles have been roped together against the cliff, up and up, with planks across them. It's well kept. There's a bucket of sand, a bell with a cord, and a slate that says WIPE FEET, NO RED CLOTHES.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "H": {
+      "like": "G",
+      "id": "old_paving",
+      "name": "The Old Paving",
+      "desc": "There's a road here. It comes up out of the scree as if it had been waiting for you, white stone, and close joints, and it goes west round the shoulder of the hill. It's been swept by nothing but wind. In the middle a daisy's cut."
+    },
+    "S": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5401] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "s": {
+      "name": "The Screes",
+      "details": [
+        "A stone comes down, takes a big hop over your head, and goes on.",
+        "Something screams, high up, and it's answered.",
+        "A feather comes down past you, turning. It takes a long time.",
+        "Your shadow has a shadow on it.",
+        "The wind's got grit in it.",
+        "You can smell lion, and it smells like a warm cupboard."
+      ],
+      "texts": [
+        "Grey stones, sliding. You go up on all fours for a time, and then along, and then down, all without having meant to. Something up there drops a bone, to see what you'll do.",
+        "The cliff goes up from here until your hat falls off. It's all shelves, and on every shelf there's a bundle of sticks, and from most of the bundles there's a tail hanging down.",
+        "There's a sheep here, whole, on top of a boulder that you couldn't climb. It's looking about. It's evidently been put down for a moment by somebody who's coming back.",
+        "White splashes go all down the rocks. Someone's painted a number on a boulder, 14, and next to it a sort of a tally: DOVE. GOAT. GOAT. FARRIER.",
+        "Shade, all at once, and then sun again. You look up, and there's nothing. It'd be behind you, by now.",
+        "Broken eggshells are lying among the stones, brown and blue, each bit like a piece of a bath. The edges point in. These didn't hatch, then. They were opened.",
+        "A frying pan lies here that's four feet across, with a hole in it the shape of a beak.",
+        "There's a hide here of heaped stones, with a slot to look out of. A keeper's sat in it with a pencil. The wall's covered with little drawings of wings. PRIMULA, it says. BOSWELL. PRIMULA, LEFT, CROSS."
+      ],
+      "spawn": { "group": "Group13", "levels": [5400, 5401], "most": 1, "delay": 3 }
+    }
+  },
+  "links": [
+    { "from": "scree_east", "dir": "east", "to": "moor_edge" },
+    { "from": "scree_gap", "dir": "south", "to": "top_pasture" },
+    { "from": "scaffold_foot", "dir": "up", "to": "scaffold_top" },
+    { "from": "bone_fall", "dir": "up", "to": "bone_ledge" },
+    { "from": "old_paving", "dir": "west", "to": "forecourt_east" }
+  ]
+}

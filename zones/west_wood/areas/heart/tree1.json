@@ -1,0 +1,90 @@
+{
+  "id": "tree1",
+  "map": "west_wood",
+  "at": [-94, 79, 1],
+  "rows": [
+    "  N",
+    "  |",
+    "L-A-R",
+    "  |",
+    "  S"
+  ],
+  "legend": {
+    "A": {
+      "like": "L",
+      "id": "inside_the_tree",
+      "name": "Inside the Tree",
+      "desc": "The tree's hollow from top to bottom, and there's a floor of roots, and daylight a long way up, in shreds. One wall's living wood, red and wet. The other's grey, and black cords have come up it as high as your head. A stair winds up between the two."
+    },
+    "L": {
+      "id": "the_red_side",
+      "name": "The Red Side",
+      "desc": "The wall here's alive, and it's as warm as a horse. It has let in everything that was ever pushed into it: horseshoes, coins, nails, a crown, and teeth. If you lay your palm on it you hear her, not with your ears.",
+      "light": -50,
+      "lair": {
+        "band": { "group": "Group13", "levels": [2600, 2601] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "id": "her_things",
+      "name": "What She Brought",
+      "desc": "There's a niche, with an old woman's things in it: a bag, a stick, a shawl, a cup and saucer, half a seed cake as hard as slate. She'd packed for one night. A letter's folded under the saucer, and it has a crown on it.",
+      "light": -50,
+      "spawn": { "group": "Group13", "levels": [2601, 2601], "most": 1, "delay": 5 },
+      "commands": {
+        "look": {
+          "min": 1,
+          "ways": {
+            "letter": {
+              "you": [
+                "\"Mother Alder: Close the west road and keep it closed until I send word. Do it by the last night of the",
+                " month. I can't tell you why, and I'm sorry to ask it. Ask the wood to forgive me. - Aldric R.\"",
+                "Someone's written underneath, small and firm: \"What WORD? A.A.\""
+              ],
+              "room": "%s reads the letter under the saucer."
+            }
+          }
+        },
+        "read": {
+          "ways": {
+            "letter": {
+              "you": [
+                "\"Mother Alder: Close the west road and keep it closed until I send word. Do it by the last night of the",
+                " month. I can't tell you why, and I'm sorry to ask it. Ask the wood to forgive me. - Aldric R.\"",
+                "Someone's written underneath, small and firm: \"What WORD? A.A.\""
+              ],
+              "room": "%s reads the letter under the saucer."
+            }
+          }
+        }
+      }
+    },
+    "R": {
+      "id": "the_grey_side",
+      "name": "The Grey Side",
+      "desc": "This side's dead. It comes away in your hand, white and stringy, and there are caps on it, small, the colour of honey, thousands. One of the oldest of the askers has been trying to pick them off. She's done about a yard. They've grown up again behind her.",
+      "light": -50,
+      "lair": {
+        "monsters": ["west_wood_monsters:alder_ward", "west_wood_monsters:carr_wife"],
+        "always": ["west_wood_monsters:eldest_asker"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "like": "R",
+      "id": "the_empty_places",
+      "name": "The Empty Places",
+      "desc": "Seven hollows go along the wall, the height of a person, each with two worn places for the feet. The others stood here, to take turns with her. One's got a pair of slippers in it, and one a book. The turns got longer. There's nobody left to take the next."
+    }
+  },
+  "links": [
+    { "from": "inside_the_tree", "dir": "down", "to": "foot_of_the_tree" },
+    { "from": "inside_the_tree", "dir": "up", "to": "mother_alder" }
+  ]
+}

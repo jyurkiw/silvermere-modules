@@ -1,0 +1,81 @@
+{
+  "id": "cellars",
+  "map": "red_valley",
+  "at": [55, 42, -1],
+  "rows": [
+    "W-.-1-.",
+    "|  \\|  \\",
+    ".   .-.-2",
+    "|  /   \\|",
+    ".-F-.-C-."
+  ],
+  "legend": {
+    ".": {
+      "name": "The Manor Cellars",
+      "details": [
+        "A bell rings, below. Feet go by, with nobody on them.",
+        "The candles lean over, as if someone had passed.",
+        "A picture has been straightened since you came in.",
+        "Someone has put out a napkin for you.",
+        "There's a dog somewhere, and it has heard you.",
+        "A floorboard gives, in the room above."
+      ],
+      "texts": [
+        "Barrels go off into the dark on both sides, as high as the vault. There's a slate on each with a year on it. They stop at one year, and there's a barrel after that with a slate, and no year.",
+        "Salt pork, candles, coal, and sacks and sacks of flour. You could stand a siege here. That's what it's for. She'd laid in enough for a hundred and forty people, for as long as it took.",
+        "A gutter runs down the middle of the floor. The rats have been told to use it, by the look of them, and to keep to the left.",
+        "Empty bottles lie in racks with their necks all one way. Something sighs in one of them when you go by, and it's answered along the row."
+      ],
+      "light": -120,
+      "spawn": { "group": "Group13", "levels": [1050, 1052], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1052, 1052] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1052, 1052] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "coal_cellar",
+      "name": "The Coal Cellar",
+      "desc": "You come down the chute on a slope of coal. There's a shovel, a bath, and a long trail of paw prints, black on the flags, each the size of a saucer. They go off, and they come back, and there's a coal-black patch by the wall that's still warm.",
+      "light": -120,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "F": {
+      "id": "cellar_foot",
+      "name": "The Foot of the Cellar Stair",
+      "desc": "The stair comes down among hams and strings of onions. There's a hook for a lantern, and a board of hooks for keys, and all of the keys have gone with somebody.",
+      "light": -80,
+      "spawn": { "group": "Group13", "levels": [1050, 1050], "most": 1, "delay": 2 }
+    },
+    "W": {
+      "id": "wine_cellar",
+      "name": "The Best Cellar",
+      "desc": "There's sand on this floor, combed into waves, and a table with one candle, one glass and one white napkin. The bottles lie in alcoves with a pear tree on every cork. A chair's been drawn up to the table, and there's a tailcoat over the back of it, with its arms folded.",
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1058, 1058] },
+        "most": 1,
+        "cooldown": 10,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "cellar_foot", "dir": "up", "to": "the_pantry" },
+    { "from": "coal_cellar", "dir": "up", "to": "coal_store" }
+  ]
+}

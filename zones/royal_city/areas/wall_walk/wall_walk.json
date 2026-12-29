@@ -1,0 +1,106 @@
+{
+  "id": "wall_walk",
+  "notes": "The walk on top of the wall, round the Gate Ward (design/sub_zones.md, section 1). The sentries face in.",
+  "map": "royal_city",
+  "at": [19, 111, 1],
+  "rows": [
+    "          n-p-n-A",
+    "          |",
+    "          p",
+    "         /",
+    "        n                             B",
+    "        |                             |",
+    "        p                             n",
+    "        |                             |",
+    "        n                             p",
+    "       /                              |",
+    "      C                               n",
+    "      |                              /",
+    "      n                         p-n-D",
+    "     /                         /",
+    "    p                       n-n",
+    "    |                      /",
+    "    n                   p-n",
+    "    |                  /",
+    "    p             n-p-n",
+    "   /             /",
+    "  n           n-p",
+    "  |          /",
+    "  p     n-p-n",
+    " /     /",
+    "n   p-n",
+    "|  /",
+    "G-n"
+  ],
+  "legend": {
+    "A": {
+      "id": "wall_stairhead",
+      "name": "The Head of the Stair",
+      "desc": "The stair comes up through the walk under a small slate roof. A duty roster is nailed to the post. It has the same nine names on it for every watch, and they've been signed for by one hand."
+    },
+    "B": {
+      "id": "wall_ladder",
+      "name": "A Ladder on the Wall",
+      "desc": "The walk stops at a gap, where a tower was going to be. Somebody has roped a ladder to the edge. It has been let down from up here, and could be pulled up again."
+    },
+    "C": {
+      "id": "kite_tower",
+      "name": "The Kite Tower",
+      "desc": "The roof has fallen in, and the kites have done what they liked with the rest. The nest goes round the whole of the tower. It's made of sashes, washing, somebody's hair, and a great many letters.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4011, 4011] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "D": {
+      "id": "silver_tower",
+      "name": "The Paymaster's Tower",
+      "desc": "A warm round room with a carpet. There's a chest under the window, and a ledger on a chain. Each sentry has a line, and every month he has two payments: a small one from the king, and a large one from a drawing of a hand.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4010, 4012] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "over_the_gate",
+      "name": "Over the Gate",
+      "desc": "You're standing on top of the gate. The slots for boiling oil have been filled with earth, and planted with onions. A crank as tall as you are has rusted solid. Beyond the wall is the road, and all that sky."
+    },
+    "n": {
+      "name": "The Wall Walk",
+      "details": [
+        "Feathers blow along the walk.",
+        "Somebody below is singing, and you can hear every word.",
+        "A small silver hand has been scratched on the merlon, shut.",
+        "The mortar's loose, and you can see daylight between your feet.",
+        "A rope end has been cut here, on the inside."
+      ],
+      "texts": [
+        "The walk is six feet wide, with teeth of stone on one side of it and nothing on the other. The whole ward lies below, all roofs and no smoke. The wind never stops.",
+        "Outside, the northeast road comes over the hills as straight as a rule, and nothing is on it. Grass has closed over the last half mile. It looks very wide out there.",
+        "A brazier stands in the angle, warm. Bread, half a chicken and a pack of cards lie by it. There's more to eat here than in the whole of the lane underneath.",
+        "Arrows have been laid out along the top of the wall in bundles of twelve. All the bundles are on the city's side.",
+        "A row of iron cages hangs out from the wall on chains. They've been cleaned out by the kites. In the last there's a boot, and in the boot a ladder made of sheets.",
+        "The stone is scratched with sentries' names, regiment under regiment. The marshal's own are all in one place. A chisel has been along them, and got tired."
+      ],
+      "spawn": { "group": "Group13", "levels": [4010, 4011], "most": 2, "delay": 3 }
+    },
+    "p": {
+      "like": "n",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4010, 4012] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "wall_stairhead", "dir": "down", "to": "wall_stair" },
+    { "from": "wall_ladder", "dir": "down", "to": "gate_ward_19_2" }
+  ]
+}

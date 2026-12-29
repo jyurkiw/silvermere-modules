@@ -1,0 +1,418 @@
+{
+  "id": "palace",
+  "notes": "The palace (design/sub_zones.md, section 10): the great court, the state rooms along the middle, the galleries and the servants' passages on either side, the gardens to the north and the kitchens to the south.",
+  "map": "royal_city",
+  "at": [81, 162, 0],
+  "rows": [
+    "              g-g-L-g-g",
+    "              |       |",
+    "              g   g   L   g-g",
+    "              |   |   |     |",
+    "              g-L-M-g-g-g-g L",
+    "              |             |",
+    "              g   g   g     g",
+    "              |   |   |     |",
+    "              g-g-L-g-g-g-L-g",
+    "                  |",
+    "                  g",
+    "                  |",
+    "                A-g-B",
+    "                  |",
+    "                  g",
+    "                  |",
+    "    r C r R   E   g   r F R   H",
+    "    | | | |   |   |   | | |   |",
+    "  n-n-n-N-n-n-n-N-n-n-n-N-n-n-n-N-n",
+    "  |       |   |   |   |     | |   |",
+    "  n       I   r   n   J     V R   n",
+    "  |               |         |     |",
+    "  c-c-c   k-k     n       r-r     N",
+    "  | | |   | |     |               |",
+    "  c-K-c   k-P     n     t-t-t     n",
+    "  | | |     |     |     | | |     |",
+    "G-c-c-c=D-h-h-S-h-h=O-Q=t-t-t-U   n",
+    "  | | |           |     | | |     |",
+    "  c-c-c   m-m     n     t-t-t     n",
+    "  | | |   | |     |               |",
+    "  c-c-c   m-W     n               N",
+    "  |       |       |               |",
+    "  w   r   Y   r   w   R   r   Z   w",
+    "  |   |   |   |   |   |   |   |   |",
+    "  w-w-w-x-w-w-w-w-x-w-w-w-x-w-w-w-w",
+    "    |     | |   |   |   |   |   |",
+    "    r     b R   d   r   e   r   R",
+    "          |",
+    "        y-y-y",
+    "          | |",
+    "        y-f-y-y",
+    "              |",
+    "          y-y-i"
+  ],
+  "legend": {
+    "A": {
+      "like": "M",
+      "id": "west_lodge",
+      "name": "The Orangery Lodge",
+      "desc": "A gardener's lodge, with the door off. Shears hang in a row on the wall. There's a hook for every pair, and there's no pair on any of them."
+    },
+    "B": {
+      "id": "kings_potting_shed",
+      "name": "The King's Potting Shed",
+      "desc": "He comes here on Sundays, by himself. There's a very old coat on a nail, and a bench of seedlings, each with its label. They're plums. He's been trying to get one to go straight.",
+      "peaceful": true
+    },
+    "C": {
+      "id": "music_room",
+      "name": "The Music Room",
+      "desc": "Forty chairs, and a harp with a dust sheet on it, shaped like a woman weeping. A hand comes out from under the sheet, and plays one note.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4802, 4803] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "D": {
+      "id": "great_doors",
+      "name": "The Great Doors",
+      "desc": "Bronze doors, with the whole history of the realm on them, a panel to each king. The last panel's been left smooth. You can see yourself in it, a bit.",
+      "peaceful": true
+    },
+    "E": {
+      "id": "map_room",
+      "name": "The Map Room",
+      "desc": "A big table with a cloth over it. Under the cloth the whole realm's been modelled in clay, with a black horse at the pass. Somebody's stuck a pin through it. Somebody else has been in, since, and taken it out.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4800, 4803] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "id": "chapel_royal",
+      "name": "The Chapel Royal",
+      "desc": "A little gold chapel with one stall. The king prays here for the people of the city. The prayer's been written out for him, and it's been corrected, in another hand.",
+      "peaceful": true
+    },
+    "G": {
+      "id": "palace_gate",
+      "name": "The Palace Gate",
+      "desc": "Gates of gilded iron stand open on a white court. The guards cross their pikes, look at your boots, and uncross them, without quite knowing why. A bell's been hung here for anyone with a wrong to ring. The rope's been cut off, well out of reach.",
+      "peaceful": true
+    },
+    "H": {
+      "id": "cabinet",
+      "name": "The Cabinet of Curiosities",
+      "desc": "Shelves of wonders in jars: an orange, an ear of wheat, a horseshoe, some road. A card on the last one says GRAVEL, FROM BEYOND. DO NOT TOUCH.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4803] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "I": {
+      "id": "buttery",
+      "name": "The Porter's Buttery",
+      "desc": "A hatch with a shelf. Rope, torches and hard biscuit are given out from here to the palace's own people. The man at the hatch is asleep. You leave the money in the dish, like everybody else.",
+      "peaceful": true,
+      "shop": "palace_buttery"
+    },
+    "J": {
+      "id": "picture_room",
+      "name": "The Keeper of Pictures",
+      "desc": "Frames lean ten deep around the walls. In all of them there's a landscape with a grey smear across the middle. She's tried a corner of one with a wet sponge. There's a gate under it, and it's open.",
+      "peaceful": true,
+      "lair": { "monster": "agnes_lisle", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "K": {
+      "id": "petition_stone",
+      "name": "The Petition Stone",
+      "desc": "A block of blue stone stands in the court, with a slot in the top worn as smooth as a mouth. ANY OF MINE MAY ASK, it says. A rook's nest has been built in the slot, and it's lined with paper.",
+      "peaceful": true
+    },
+    "L": {
+      "like": "g",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4702, 4704] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "M": {
+      "id": "sundial_lawn",
+      "name": "The King's Oak",
+      "desc": "An oak stands in the middle of the lawn, hollow, big enough for two small boys. Letters are cut inside, A and C, and a crown over the wrong one.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4703, 4703] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "like": "n",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4800, 4804] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "O": {
+      "id": "lions_door",
+      "name": "The Lions' Door",
+      "desc": "Two stone lions sit on either side of a door of white oak. A man in white plate stands between them, with his hands on the hilt of a sword. He's hardly less still than they are.",
+      "peaceful": true,
+      "lair": { "monster": "kings_lion", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "P": {
+      "id": "heralds_office",
+      "name": "The Herald's Office",
+      "desc": "Trumpets hang on the wall, each in a bag. There's a stand with a book on it, and a very long list of the right way to say people's names. It's been twenty years since he had a new one. He's sharpened the pencil.",
+      "peaceful": true,
+      "lair": { "monster": "tobias_venn", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "Q": {
+      "id": "last_antechamber",
+      "name": "The Last Antechamber",
+      "desc": "A white room, with a row of chairs that have been waited in. A book lies on a stand, for appointments. Every day has got the same name on it, five times over. The doors to the throne are to the east.",
+      "peaceful": true
+    },
+    "R": {
+      "name": "A Council Apartment",
+      "texts": [
+        "Everything in the room is black, and new, and the drawers have been left open a finger's breadth, with a hair across each. You've broken one just by looking.",
+        "A mirror hangs here, with a small room behind it, and a chair, and a cushion on the chair with a dent in it. The dent's warm.",
+        "A conjuror's trunks are stacked against the wall. One's got a voice in it, saying, over and over, very softly, that all's well."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4804] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "id": "great_stair",
+      "name": "The Great Stair",
+      "desc": "A stair wide enough for a troop of horse goes up under a dome. The banister's a lion's back, forty feet long, worn smooth in the middle. That was the king and the marshal, when they were boys, says a footman. He looks round.",
+      "peaceful": true
+    },
+    "U": {
+      "id": "throne",
+      "name": "The Throne of Highcrown",
+      "desc": "Seven white steps go up to a plain wooden chair. The first king made it himself, and it rocks. Everything else in the room's gold. A window behind it has been painted black, and somebody's scratched a hole in the paint, low down, just big enough for one eye.",
+      "lair": { "monster": "king_aldric", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "V": {
+      "id": "council_chamber",
+      "name": "The Council Chamber",
+      "desc": "Five tall black chairs stand at a round black table. There's a sixth, much lower, for the king. A fire's burning, and has got letters in it. Behind the end chair a panel's been left on the latch, and a stair goes down.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4800, 4804] },
+        "most": 3,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "W": {
+      "id": "riding_school",
+      "name": "The Riding School",
+      "desc": "A floor of tan bark under a wooden roof. A black saddle hangs on the end wall, by itself, with crape round it. There's a sugar lump on the pommel. It's fresh."
+    },
+    "Y": {
+      "id": "tack_room",
+      "name": "The Back Stair",
+      "desc": "A narrow stair between the stables and the servants' side, with a smell of polish and mice. The third step's loose. Letters used to be left under it, for somebody."
+    },
+    "Z": {
+      "like": "R",
+      "id": "poisoners_closet",
+      "name": "The Still Room",
+      "desc": "Jam used to be made in here. The shelves have small grey bottles on them, now, in order of how long each takes."
+    },
+    "b": {
+      "id": "butlers_pantry",
+      "name": "The Butler's Pantry",
+      "desc": "Silver in green baize, and a sink, and a trapdoor for the wine. It has a draught coming up round it that has no smell of wine. It smells of wax."
+    },
+    "c": {
+      "name": "The Lion Court",
+      "peaceful": true,
+      "texts": [
+        "A great paved court, with a lion laid out in black and white stones from side to side. You're standing on its paw. Clerks go round it. Nobody walks over the face.",
+        "Guards drill in the court in four ranks. The front rank's young. The back's painted on boards, so as to look like more from upstairs.",
+        "Petitioners used to sleep in the court. There's a row of little brass numbers in the ground where they lay. Moss has filled in the one to a hundred.",
+        "A fountain with a bronze heron in it. It's got a fish in its beak. Somebody's put a small knitted hat on the fish."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "d": {
+      "like": "r",
+      "id": "linen_room",
+      "name": "The Linen Room",
+      "desc": "Sheets, from floor to ceiling, and lavender. A girl has been asleep in the pillowcases since Tuesday. She's not going back out there, she says, till he's stopped."
+    },
+    "e": {
+      "like": "H",
+      "id": "bell_board",
+      "name": "The Board of Bells",
+      "desc": "A hundred bells on springs, one to a room. The king's has been wrapped in flannel, and the flannel has been sewn on."
+    },
+    "f": {
+      "id": "great_kitchen",
+      "name": "The Great Kitchen",
+      "desc": "A kitchen as big as a barn, with a fire at each end that you could walk into. On the long table there's a tureen with a lion on the lid, and a chair next to it. A mouse in a cage has the first spoonful.",
+      "peaceful": true,
+      "lair": { "monster": "martha_dunn", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "g": {
+      "name": "The Palace Gardens",
+      "details": [
+        "Snip.",
+        "A window goes dark in the upper floor.",
+        "There's a glove in the hedge, and it's waving.",
+        "Something walks alongside, on the other side of the yew."
+      ],
+      "texts": [
+        "Gravel walks run between clipped hedges, as straight as a rule. The gardeners stopped coming. The hedges have been keeping themselves up.",
+        "A long canal lies here with swans on it. The swans are wood. They're wound up on Sundays, when the king walks.",
+        "White peacocks go along the terrace, with their tails cut off. The feathers are for hats.",
+        "A summerhouse with a table, and a game of draughts, half played. There's a card on it: \"Your move. C.A.\" The dust on the pieces is as thick as felt.",
+        "A row of plum trees has been planted by hand, crooked. ALDRIC AND CORVANE, says a slate, in a child's writing, OUR ORCARD.",
+        "The box here's been clipped into soldiers, a company of them, with spears. They were facing the house."
+      ],
+      "spawn": { "group": "Group13", "levels": [4702, 4703], "most": 2, "delay": 3 }
+    },
+    "h": {
+      "name": "The State Rooms",
+      "peaceful": true,
+      "texts": [
+        "Red damask, white marble, and doors the height of a house. Footsteps are swallowed by the carpet. Everybody you see is walking quickly, with an empty folder.",
+        "A painted ceiling shows the king opening a gate. It's been gone over. He's now opening a sort of large cupboard.",
+        "Maps of the realm hung all along here, on silk. They've been turned round. You can see the hills through the back of the cloth, the wrong way about."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "i": {
+      "id": "ice_house",
+      "name": "The Larder",
+      "desc": "Salmon lie here on blocks of ice, silver, all in a row, with grass still in their mouths. River weed, and a bit of green string. That's a ferryman's knot.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4801] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "k": {
+      "name": "The Guards' Lodging",
+      "texts": [
+        "Beds in rows, with the blankets boxed. On each there's a blue coat, folded, and a black sash. The sash is on top.",
+        "The duty board's on the wall. THE KING, it says, MUST NOT: and then a list. It runs down on to the floor."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [4800, 4804] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "m": {
+      "name": "The Royal Stables",
+      "texts": [
+        "Marble mangers, with a name in gold over each. There's one horse left, a very old grey, and forty grooms. They're reading to it.",
+        "The state coach takes up all of the stable. It hasn't been out since the wedding. There's rice in the lamps."
+      ],
+      "lair": { "levels": [4992, 4995], "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "n": {
+      "name": "The Long Gallery",
+      "details": [
+        "You'd swear that the last picture was a fat man.",
+        "A bell rings, a long way off, and four doors shut.",
+        "A voice in the next room says that all's well.",
+        "It smells of varnish.",
+        "Velvet feet go by, on the other side of the panel."
+      ],
+      "texts": [
+        "Kings hang along the gallery in gold frames, one after another. A few of the frames are empty. There are oily footprints on the carpet in front of those.",
+        "Doors of white and gold stand at every tenth step. There's an ear painted by each, very small, at the height of the keyhole. It isn't painted.",
+        "Suits of armour, clocks, and vases as high as a boy. One has a boy in it. He's on duty, he signs, and will you go away.",
+        "The windows look inwards, on to a court. All of the ones that looked out have been made into cupboards.",
+        "A carpet runs away down the gallery with a border of hands, each one holding the next one's wrist. It's newer than anything else here.",
+        "A table's got the day's letters to the king on it. They've been opened, and read, and put back. On the top is a form: \"Nothing of interest.\"",
+        "Candles stand along the wall in silver arms. Every third one's an arm. It turns to give you more light."
+      ],
+      "spawn": { "group": "Group13", "levels": [4800, 4803], "most": 2, "delay": 3 }
+    },
+    "r": {
+      "name": "A Courtier's Apartment",
+      "texts": [
+        "A lady-in-waiting has been waiting here since before the war. She's done the whole of the bed-hangings in cross-stitch. The last part says HELP, in a very pretty border.",
+        "An old general plays with tin soldiers on a tray. He's got to the pass. He puts out a finger, and doesn't move anything.",
+        "A gentleman of the bedchamber is packing. He does it every night. In the morning he unpacks, and hangs up his travelling cloak.",
+        "Two maids of honour share a room and a secret, and they stop talking when you come in. One's got straw in her hair. It's fresh straw.",
+        "The king's old tutor lives here. He's eighty-nine. \"He was never stupid,\" he tells you, before you've said a word. \"He was obliging.\""
+      ],
+      "lair": { "levels": [4992, 4995], "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "t": {
+      "name": "The Throne Hall",
+      "peaceful": true,
+      "texts": [
+        "White pillars go up into the dimness, and between them hang forty banners, each with a white lion on it. There's a Lion missing from under each. There used to be a man there.",
+        "The floor's a map in coloured marble, with the city in the middle and six roads going out from it in gold. A carpet's been laid over the roads. It doesn't quite reach.",
+        "Long windows let in a light like milk. They've been painted over, on the outside, up to the height of a tall man.",
+        "A row of gilt chairs for the council stands along the side. Five of them. They've all been moved a little nearer to the throne than they ought to be."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "w": {
+      "name": "A Servants' Passage",
+      "details": [
+        "A panel slides shut.",
+        "There's wire in a coil on the floor, very thin.",
+        "The dust's been swept, up the middle, by a train of velvet.",
+        "You smell almonds."
+      ],
+      "texts": [
+        "The passage runs along inside the wall, just wide enough for a tray. Pinholes of light come through at eye height. There's a stool under each.",
+        "Dishes are stacked down here as high as your head, dirty, with gold rims. The king's have a cross chalked on them. They're being kept.",
+        "A row of hooks, with a livery on each and a number. Number nine's has been folded, and laid on the floor, with a candle.",
+        "A chute comes down through the ceiling for coal, or for linen. There's a scrap of paper caught in it: \"I heard them again. I can't write it down, he's\"",
+        "Speaking tubes come out of the wall in a bunch, like a pipe organ. The labels say CHAPEL, BEDCHAMBER, BATH. Somebody's gone along and corked them. He's missed one."
+      ],
+      "spawn": { "group": "Group13", "levels": [4801, 4803], "most": 2, "delay": 3 }
+    },
+    "x": {
+      "like": "w",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4803] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "y": {
+      "name": "The Palace Kitchens",
+      "texts": [
+        "Forty copper pans hang here, from a thimble to a bath, and you can see your face in all of them. There's somebody else's in the last.",
+        "A spit long enough for an ox has got a quail on it. A boy's turning it, very fast, to keep warm.",
+        "The scullery's a foot deep in feathers and suds. A girl's washing one plate. When it's clean she hides it.",
+        "Barrels are ranged down the wall, with a rose on each, and the bung of one still wet. There's river weed on the hoops."
+      ],
+      "spawn": { "group": "Group13", "levels": [4801, 4801], "most": 1, "delay": 3 }
+    }
+  },
+  "ways": { "=": { "door": { "bonus": 20 } } },
+  "links": [
+    { "from": "palace_gate", "dir": "west", "to": "heights_21_10" },
+    { "from": "council_chamber", "dir": "down", "to": "council_stair" },
+    { "from": "butlers_pantry", "dir": "down", "to": "cellars_2_10" },
+    { "from": "great_stair", "dir": "up", "to": "royal_landing" }
+  ]
+}

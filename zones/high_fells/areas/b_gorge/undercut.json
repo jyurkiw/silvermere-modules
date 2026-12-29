@@ -1,0 +1,56 @@
+{
+  "id": "undercut",
+  "map": "high_fells",
+  "at": [-32, 103, -4],
+  "rows": [
+    "q-q   q-Q",
+    "|  \\  |  ",
+    "Q   q-q  ",
+    "    |\\   ",
+    "    q q  ",
+    "    |    ",
+    "    d    "
+  ],
+  "legend": {
+    "Q": {
+      "like": "q",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5000, 5009] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "d": {
+      "id": "undercut_foot",
+      "name": "Under the Slab",
+      "desc": "You come down on something soft, and it's hats. The passage goes on north, a good height, and wide, and there's a row of coat hooks. They're ten feet up.",
+      "light": -120,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "q": {
+      "name": "The Undercut",
+      "details": [
+        "It smells of wet slate.",
+        "A button rolls out from under your foot.",
+        "High up, a rope creaks, and somebody whistles.",
+        "There's a print in the shingle that you could have a bath in.",
+        "Something with feathers looks over an edge, and draws its head in.",
+        "A stone goes into the water, some way off. It's a big one, and it was thrown.",
+        "It's cold enough down here to see what you say."
+      ],
+      "texts": [
+        "The river lived in here before it moved. The walls are scooped and fluted, and they're as smooth as the inside of a shell, and as cold as the inside of a fish.",
+        "A shelf goes along at waist height, with sleepers' shapes worn in it, side by side, from very large to not so large. They've been lined with cart curtains.",
+        "You're walking on spokes. Hundreds, all sorted, and the best of them leaning on the wall with a rag beside them. There isn't one whole wheel.",
+        "Somebody has been drawing on the wall in blood and soot. It's bridges, bridges, bridges. There's one with a sun over it, and under that a family, all sizes, with their hands up, and it's dry.",
+        "There's a drip here that comes down on a tin plate, with a note like a bell. A ring of flat stones has been set round it. They come and listen to it."
+      ],
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [5000, 5002], "most": 1, "delay": 3 }
+    }
+  },
+  "links": [
+    { "from": "undercut_foot", "dir": "up", "to": "undercut_mouth" }
+  ]
+}

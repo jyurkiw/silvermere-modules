@@ -8,9 +8,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.high_fells.zone')
 local pay = sm.require('packs.high_fells.events.pay')
-local heather = sm.require('packs.high_fells.areas.d_heather')
-sm.require('packs.high_fells.areas.c_farside')
-sm.require('packs.high_fells.areas.g_tarn')
 
 local MAP = zone.map
 local function at(id) return { map = MAP, room = zone:room(id) } end
@@ -19,11 +16,9 @@ local EXP, GOLD, BURNS, GRIEF = 100000, 50, 320, 3 * 60 * 60
 
 -- the long line's the seventh row of the drawing, and the other goes across it from corner to corner
 local LINES = { long = {}, slant = {} }
-for _, letter in ipairs{ 'b', 'B' } do
-    for _, id in ipairs(heather.by[letter]) do
-        local v = zone.where[id][2]
-        LINES[v == 13 and 'long' or 'slant'][#LINES[v == 13 and 'long' or 'slant'] + 1] = id
-    end
+for _, id in ipairs(zone:tagged('burnt')) do
+    local line = zone.where[id][2] == 13 and LINES.long or LINES.slant
+    line[#line + 1] = id
 end
 for _, line in pairs(LINES) do line[#line + 1] = 'ashmanes_ring' end
 

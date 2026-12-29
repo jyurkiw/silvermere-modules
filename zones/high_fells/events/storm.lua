@@ -7,23 +7,18 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.high_fells.zone')
 local pay = sm.require('packs.high_fells.events.pay')
-for _, a in ipairs{ 'a_shelf', 'c_farside', 'd_heather', 'f_circles', 'h_cliffs' } do sm.require('packs.high_fells.areas.' .. a) end
 
 local MAP = zone.map
 local SINGER = sm.id.monster('storm_singer')
 local EXP, GOLD, STRIKE = 120000, 60, { 90, 150 }
 local STANDS = { 'orms_stone', 'the_wives', 'singers_stone' }
 
--- the high ground, by the areas' names: every room of it that has no name of its own
+-- the high ground
 local high
 local function exposed(room)
     if not high then
         high = {}
-        for id in pairs(zone.where) do
-            for _, area in ipairs{ 'circles_', 'ledges_', 'eyries_', 'perch_' } do
-                if id:sub(1, #area) == area and id ~= 'perch_ladder' then high[zone:room(id)] = true end
-            end
-        end
+        for _, id in ipairs(zone:tagged('exposed')) do high[zone:room(id)] = true end
     end
     return high[room]
 end

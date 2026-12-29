@@ -7,7 +7,6 @@ local kit = sm.require('packs.winter_march.kit')
 local cold = sm.require('packs.winter_march.cold')
 local pay = sm.require('packs.winter_march.events.pay')
 local words = sm.require('packs.winter_march.story.words')
-for _, a in ipairs{ 'c_field', 'd_halls', 'f_walls', 'h_country' } do sm.require('packs.winter_march.areas.' .. a) end
 
 local ID, MAP = 'march_storm', kit.zone.map
 local LULL, BLOWS, DRIFTED, EXP = 4, 28, 1800, 450000    -- long ticks; long ticks; seconds; experience

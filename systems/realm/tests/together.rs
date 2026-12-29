@@ -122,7 +122,6 @@ fn the_undelivered_post(z: &mut Zones) {
 }
 
 #[test]
-#[ignore = "nine minutes to load: run it by hand after a change to a zone's story, tags or marks"]
 fn all_six_zones_hold_together() {
     // it refuses a room on top of another zone's, or outside its own wedge
     let mut z = Zones::load(&ALL);
