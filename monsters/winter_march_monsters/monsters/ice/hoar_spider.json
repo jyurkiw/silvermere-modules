@@ -1,0 +1,44 @@
+{
+  "id": "hoar_spider",
+  "notes": "A common one for level 44: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "hoar spider",
+  "desc": "She's the size of a pony, and made mostly of rime. What you took for frost along the walls is what she's hung there. She has eight eyes like drops of water, and the lamp's in each of them, upside down.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 720,
+  "maxhp": 518,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6042,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "stabs a foot through",
+      "miss_verb": "stabs a foot at",
+      "pct": 100,
+      "accuracy": 128,
+      "min": 17,
+      "max": 45,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "rime_thread", "pct": 30 }
+  ],
+  "items": [
+    { "item": "rime_silk_slippers", "pct": 3 },
+    { "item": "heart_of_ice", "pct": 25 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The spider draws in her legs, one at a time, and is a snowflake, a big one, with a crack in it.",
+  "names": { "before": ["white", "glittering", "delicate"], "keep": true }
+}

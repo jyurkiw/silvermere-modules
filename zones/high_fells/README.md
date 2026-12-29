@@ -27,7 +27,8 @@ These give everything away. Whoever wants to play it shouldn't read them.
 |---|---|
 | `areas/` | the rooms, a file for each part, drawn as text |
 | `fells.lua` | the ways a room is filled, and which edge joins which |
-| `monsters/` | the kinds, by where they live, the people and who only comes with an event: a JSON file each |
+| `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
+| [`high_fells_monsters`](../../monsters/high_fells_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `items/reading.lua` is what READ shows. |
 | `story/` | `main.lua` and `side.lua`, the quests; `crossing.lua`, the gorge; `stones.lua`, the bridge's; `bosses.lua`, the tricks; `answers.lua`, what's said of other zones |
 | `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |

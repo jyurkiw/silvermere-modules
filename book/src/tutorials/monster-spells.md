@@ -17,7 +17,7 @@ You'll use:
 - the `monster_cast` hook, `round_tick`, `p:damage`, `p:end_spell`
 - an `arena-spawn` lair that keeps one of each
 
-The files are in `zones/old_trade_road/`: `monsters/road/goblin_hexer.json`,
+The files are in `monsters/old_trade_road_monsters/`: `monsters/road/goblin_hexer.json`,
 `monsters/road/giant_poison_toad.json` and `toad_venom.lua`. The two monsters are shown here as
 `build_monster` calls. Their JSON files have the same fields, and name the venom by its id:
 `"hitspell": "toad_venom"`. The spell is shown as `sm.define.spell`, and its JSON file is

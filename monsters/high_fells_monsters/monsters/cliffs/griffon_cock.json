@@ -1,0 +1,51 @@
+{
+  "id": "griffon_cock",
+  "notes": "An elite for level 37: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "griffon cock",
+  "desc": "He's got a crest like a coal shovel, and spurs. Four hens nest on this wall and he's proud of each of them. He's killed a horse, by the shoe in his nest, and the farrier.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1160,
+  "maxhp": 752,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 60,
+  "followpct": 60,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5409,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "spurs",
+      "miss_verb": "strikes out at",
+      "pct": 70,
+      "accuracy": 122,
+      "min": 20,
+      "max": 52,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "buffets",
+      "miss_verb": "beats his wings at",
+      "pct": 30,
+      "accuracy": 122,
+      "min": 53,
+      "max": 140,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "griffon_feather", "pct": 100 },
+    { "item": "spur_blade", "pct": 7 }
+  ],
+  "arrive": "%s lands, from %s, and the ledge shakes.",
+  "death": "The cock gives one scream, and every ledge on the wall answers it.",
+  "names": { "before": ["black-crested"], "keep": true }
+}

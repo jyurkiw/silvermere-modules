@@ -34,11 +34,11 @@ M.GOLD_EACH = 1
 
 -- the kinds that wear one wherever they are
 M.WEARERS = {
-    [sm.id.monster('half_orc_mercenary')] = true,
-    [sm.id.monster('goblin_stalker')] = true,
+    [sm.id.monster('old_trade_road_monsters:half_orc_mercenary')] = true,
+    [sm.id.monster('old_trade_road_monsters:goblin_stalker')] = true,
 }
 for _, file in ipairs({ 'tribe_fighters', 'tribe_casters' }) do
-    for _, number in pairs(sm.require('packs.old_trade_road.monsters.' .. file)) do M.WEARERS[number] = true end
+    for _, number in pairs(sm.require('packs.old_trade_road_monsters.monsters.' .. file)) do M.WEARERS[number] = true end
 end
 
 -- room numbers on the road's map, by the names the pack's files give them

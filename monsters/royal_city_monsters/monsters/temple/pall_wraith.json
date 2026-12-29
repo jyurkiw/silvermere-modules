@@ -1,0 +1,44 @@
+{
+  "id": "pall_wraith",
+  "notes": "A common one for level 32: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "pall wraith",
+  "desc": "A velvet cloth that's lain on a coffin, and got up with the shape of it still in it. There's a crown worked on it, in silver thread. It smells of lilies.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 369,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4512,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "smothers",
+      "miss_verb": "billows at",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 21,
+      "max": 57,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "pall_cold", "pct": 40 }
+  ],
+  "items": [
+    { "item": "pall_robe", "pct": 4 }
+  ],
+  "arrive": "%s slides in from %s, along the floor.",
+  "death": "The cloth falls, and it's only a cloth.",
+  "names": { "before": ["black", "cold", "billowing"], "keep": true }
+}

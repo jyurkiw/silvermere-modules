@@ -1,0 +1,51 @@
+{
+  "id": "harness_mule",
+  "notes": "A common one for level 40: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "mule in harness",
+  "desc": "It died in the traces and it's still leaning on them. There's a plume on its head in the royal colours. Behind it the chain goes back into the snow, and is tight.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 508,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 72,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6002,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "kicks",
+      "miss_verb": "lashes out at",
+      "pct": 60,
+      "accuracy": 114,
+      "min": 25,
+      "max": 67,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "leans its whole weight on",
+      "miss_verb": "leans at",
+      "pct": 40,
+      "accuracy": 114,
+      "min": 28,
+      "max": 73,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "harness_belt", "pct": 3 }
+  ],
+  "arrive": "From %s, a chain drags, and %s comes in at the end of it.",
+  "death": "The mule stops pulling. The chain goes slack for the first time in twenty-two years.",
+  "names": { "before": ["frozen", "straining", "grey"], "keep": true }
+}

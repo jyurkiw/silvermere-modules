@@ -1,0 +1,52 @@
+{
+  "id": "laid_guest",
+  "notes": "A common one for level 50: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "guest at the table",
+  "desc": "It was asked to dinner. It's sat down, and unfolded its napkin, and it's been waiting for the soup ever since, with its cuffs on the cloth. It turns to you. You're either late or you're the soup.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1030,
+  "maxhp": 765,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6074,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "puts a fork into",
+      "miss_verb": "jabs a fork at",
+      "pct": 50,
+      "accuracy": 142,
+      "min": 20,
+      "max": 53,
+      "energy": 250
+    },
+    {
+      "name": "blow2",
+      "verb": "overturns a chair on",
+      "miss_verb": "swings a chair at",
+      "pct": 50,
+      "accuracy": 142,
+      "min": 40,
+      "max": 106,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "guests_ring", "pct": 3 },
+    { "item": "name_tape", "pct": 20 }
+  ],
+  "cash": { "silver": 20, "gold": 76 },
+  "arrive": "%s comes in from %s.",
+  "death": "The guest folds its napkin.",
+  "names": { "before": ["silent", "well-bred", "waiting"], "keep": true }
+}

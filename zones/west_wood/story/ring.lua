@@ -23,7 +23,7 @@ story:quest{
         'want that back."' },
     waiting = '"In the yews, north and west of the stones," says Sister Elder. "Mind the ones on their knees. He drinks them, more or less. And fetch me that cup."',
     objectives = { { id = 'yew', kind = 'kill', count = 1, monsters = { sm.id.monster('father_yew') }, text = 'Father Yew silenced' },
-        { id = 'askers', kind = 'kill', count = 8, monsters = { sm.id.monster('asker') }, text = 'Askers stopped' } },
+        { id = 'askers', kind = 'kill', count = 8, monsters = { sm.id.monster('west_wood_monsters:asker') }, text = 'Askers stopped' } },
     bring = { { item = sm.id.item('yew_cup'), text = 'the cup from the ledge' } },
     done = function(p)
         p:tell('Sister Elder turns the cup up, and rubs the wax with her thumb. "Pear tree and a gate," she says. "That\'s Hesper VAIL. They sat up with it."')

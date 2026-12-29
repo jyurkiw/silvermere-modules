@@ -43,8 +43,8 @@
     }
   ],
   "items": [
-    { "item": "miners_lamp", "pct": 100 },
-    { "item": "fell_steel", "pct": 40 },
+    { "item": "high_fells_monsters:miners_lamp", "pct": 100 },
+    { "item": "high_fells_monsters:fell_steel", "pct": 40 },
     { "item": "lampeater_hood", "pct": 20 },
     { "item": "swallowed_lantern", "pct": 18 },
     { "item": "dark_robe", "pct": 18 }

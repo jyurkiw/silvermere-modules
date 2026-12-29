@@ -17,7 +17,7 @@ can change the rule. You'll use:
 - the `before_attack` hook, which can move an attack to another monster or refuse it
 
 Read [Monsters from scratch](monsters.md) first. The warlock is
-`zones/old_trade_road/monsters/maze/goblin_warlock.json`. The Lua version isn't in the pack, because the maze
+`monsters/old_trade_road_monsters/monsters/maze/goblin_warlock.json`. The Lua version isn't in the pack, because the maze
 only needs the one line. The tests run it straight from this page.
 
 ## 1. The one-line way
@@ -74,7 +74,7 @@ you want, stop here: it's one line, and there's nothing to go wrong.
 `before_attack` runs at the same moment, just after the game's own rule:
 
 ```lua
-local G = sm.require('packs.old_trade_road.monsters.maze_goblins')
+local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')
 
 sm.on('before_attack', function(player, monster, how)
   if monster.number ~= G.WARLOCK then return end
@@ -127,7 +127,7 @@ This is what the Lua is for. Here three quarters of attacks are met, by a tribes
 whichever has the most hit points, and each of them does it twice at most:
 
 ```lua
-local G = sm.require('packs.old_trade_road.monsters.maze_goblins')
+local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')
 
 local GUARDS = { [G.TRIBESMAN] = true, [G.HUNTSMAN] = true }
 local CHANCE = 75
@@ -178,7 +178,7 @@ Return a string instead of a monster. This one makes the warlock untouchable whi
 goblins are around it:
 
 ```lua
-local G = sm.require('packs.old_trade_road.monsters.maze_goblins')
+local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')
 
 sm.on('before_attack', function(player, monster)
   if monster.number ~= G.WARLOCK then return end

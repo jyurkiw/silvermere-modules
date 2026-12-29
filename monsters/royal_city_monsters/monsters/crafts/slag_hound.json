@@ -1,0 +1,50 @@
+{
+  "id": "slag_hound",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "slag hound",
+  "desc": "Something dog-shaped was poured out with the slag, and got up. Its coat is clinker. When it breathes in, you can see the fire between its ribs.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 309,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 60,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4202,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 75,
+      "accuracy": 106,
+      "min": 18,
+      "max": 47,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "breathes sparks over",
+      "miss_verb": "breathes sparks at",
+      "pct": 25,
+      "accuracy": 106,
+      "min": 36,
+      "max": 94,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "slag_mail", "pct": 3 }
+  ],
+  "arrive": "%s lopes in from %s, trailing smoke.",
+  "death": "The hound goes dull, and then grey, and is a heap of clinker.",
+  "names": { "before": ["smoking", "red-eyed", "clinkered"], "keep": true }
+}

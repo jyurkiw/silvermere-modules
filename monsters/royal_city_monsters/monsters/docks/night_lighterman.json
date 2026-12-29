@@ -1,0 +1,52 @@
+{
+  "id": "night_lighterman",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "night lighterman",
+  "desc": "His oars have rags round them, and so has his lantern. He has a barge hook over his shoulder, and there's orange peel in his beard.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 325,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4300,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "gaffs",
+      "miss_verb": "swings a barge hook at",
+      "pct": 70,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "cracks an oar across",
+      "miss_verb": "swings an oar at",
+      "pct": 30,
+      "accuracy": 106,
+      "min": 31,
+      "max": 81,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "bill_of_lading", "pct": 30 },
+    { "item": "lightermans_hook", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The lighterman goes down, and his lantern hisses out.",
+  "names": { "before": ["muffled", "black-gloved", "tarry"], "keep": true }
+}

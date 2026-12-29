@@ -1,5 +1,5 @@
 name = "winter_march"
-version = "0.2.0"
+version = "0.3.0"
 description = "The Winter March: the snowed pass north of Fourways, and what has been waiting on the far side of it. Levels 40 to 50"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
@@ -10,6 +10,7 @@ depends = [
   { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
   { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
   { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+  { name = "winter_march_monsters", source = "jyurkiw/silvermere-modules:monsters/winter_march_monsters" },
 ]
 
 # design/story.md

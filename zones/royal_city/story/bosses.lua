@@ -88,7 +88,7 @@ local T = {}
 
 function T.hob_strake(f, m)
     if past(f, m, { 50, 25 }) then
-        call_in(f, 'tollman', 2, 'Black Hob Strake puts the tin whistle to his lips. Boots come running, from the back.')
+        call_in(f, 'royal_city_monsters:tollman', 2, 'Black Hob Strake puts the tin whistle to his lips. Boots come running, from the back.')
     end
 end
 
@@ -192,14 +192,14 @@ end
 -- Pieces come off her. Any still in the room a while later crawl back in.
 function T.mother_suet(f, m)
     if past(f, m, { 85, 70, 55, 40, 25, 10 }) then
-        call_in(f, 'suet_ghast', 1, 'A piece of Mother Suet slides off, and lies there, and gets up.')
+        call_in(f, 'royal_city_monsters:suet_ghast', 1, 'A piece of Mother Suet slides off, and lies there, and gets up.')
         f.back = f.back or f.round + 6
     end
     if f.back and f.round >= f.back then
         f.back = nil
         local n = 0
         for _, g in ipairs(sm.room.monsters(zone.map, f.room)) do
-            if g.number == sm.id.monster('suet_ghast') then g:despawn('back into Mother Suet'); n = n + 1 end
+            if g.number == sm.id.monster('royal_city_monsters:suet_ghast') then g:despawn('back into Mother Suet'); n = n + 1 end
         end
         if n > 0 then
             m:heal(n * m.maxhp * 7 // 100)
@@ -211,9 +211,9 @@ end
 function T.chancellor_thane(f, m)
     local at = past(f, m, { 75, 50, 25 })
     if at == 75 then
-        call_in(f, 'cellar_guard', 2, '"I shouldn\'t have to do this myself," says the Chancellor. Two masks turn, in the dark behind him.')
+        call_in(f, 'royal_city_monsters:cellar_guard', 2, '"I shouldn\'t have to do this myself," says the Chancellor. Two masks turn, in the dark behind him.')
     elseif at == 50 then
-        call_in(f, 'sealed_dead', 2, 'The Chancellor snaps his fingers. Two of the messengers get up off their bench, and come in.')
+        call_in(f, 'royal_city_monsters:sealed_dead', 2, 'The Chancellor snaps his fingers. Two of the messengers get up off their bench, and come in.')
     elseif at == 25 then
         m:set_bonus{ damage_pct = 25, accuracy = 5 }
         say(f, '"He\'d have opened it," says the Chancellor, quite loudly. "He\'d have opened it, and let them all see!" He takes the sword in both hands.', 'red')

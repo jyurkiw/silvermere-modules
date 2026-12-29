@@ -1,0 +1,43 @@
+{
+  "id": "eft_spearman",
+  "notes": "A common one for level 22: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "eft spearman",
+  "desc": "A newt as tall as you, on his hind legs, black with an orange belly and a ragged crest from nose to tail. He has a spear set with pike's teeth. His lips move: he's counting you.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 245,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 3,
+  "magicres": 58,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3102,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "spears",
+      "miss_verb": "jabs at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 27,
+      "max": 71,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "eft_crest", "pct": 16 },
+    { "item": "eft_spear", "pct": 3 },
+    { "item": "eft_mitts", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 10 },
+  "arrive": "%s comes in from %s.",
+  "death": "The eft spearman says a number, and falls back into the water.",
+  "names": { "before": ["young", "crested", "spotted"], "keep": true }
+}

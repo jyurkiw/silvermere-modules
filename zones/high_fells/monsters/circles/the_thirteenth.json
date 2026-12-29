@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "heart_flint", "pct": 100 },
+    { "item": "high_fells_monsters:heart_flint", "pct": 100 },
     { "item": "thirteenth_helm", "pct": 20 },
     { "item": "still_ring", "pct": 18 },
     { "item": "counting_rod", "pct": 18 }

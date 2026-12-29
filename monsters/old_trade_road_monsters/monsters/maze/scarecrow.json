@@ -1,0 +1,50 @@
+{
+  "id": "scarecrow",
+  "notes": "A pile of hit points that walks into other people's fights (zones/old_trade_road/design/corn_maze.md, section 10, and zones/old_trade_road/maze/scarecrows.lua). Its critical hits and the calling of the crows are monsters/scarecrow.lua. NonLiving, as golems have: nothing alive to poison or charm, and nothing undead to turn.",
+  "name": "scarecrow",
+  "desc": "A man of rotten straw in a dead farmer's coat, hung on nothing. It turns its sacking face to you, and lurches.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group30",
+  "level": 9,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 5,
+  "energy": 1000,
+  "ac": 10,
+  "dr": 0,
+  "bsdefense": 0,
+  "followpct": 0,
+  "genindex": 1,
+  "attacks": [
+    {
+      "name": "claw",
+      "verb": "rakes",
+      "miss_verb": "flails a sleeve at",
+      "pct": 60,
+      "accuracy": 75,
+      "min": 3,
+      "max": 9,
+      "energy": 300
+    },
+    {
+      "name": "pole",
+      "verb": "bludgeons",
+      "miss_verb": "swings its broken pole at",
+      "pct": 40,
+      "accuracy": 75,
+      "min": 4,
+      "max": 10,
+      "energy": 600
+    }
+  ],
+  "spells": [
+    { "spell": "call_crows", "pct": 10 }
+  ],
+  "abilities": [
+    { "name": "NonLiving" }
+  ],
+  "arrive": "%s lurches in from %s, shedding straw.",
+  "death": "The scarecrow bursts, and there is nothing inside the coat but straw and beetles.",
+  "names": { "before": ["rotten", "sagging", "moth-eaten"], "keep": true }
+}

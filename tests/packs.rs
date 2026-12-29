@@ -82,6 +82,8 @@ mod kensei_jutsu;
 mod kensei_mongoose;
 #[path = "../classes/kensei/tests/world.rs"]
 mod kensei_world;
+#[path = "../monsters/tests/packs.rs"]
+mod monster_packs;
 #[path = "../zones/newhaven_arena/tests/arena.rs"]
 mod newhaven_arena;
 #[path = "../zones/old_trade_road/tests/road.rs"]

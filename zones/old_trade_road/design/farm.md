@@ -122,9 +122,9 @@ blood in time 99% of the time.
 | `areas/farm_lane.json`, `areas/farmhouse.json`, `areas/farm_path.json` | the rooms of the lane, the farmhouse and the path |
 | `areas/barn.json` | the barn, its stalls and the loft |
 | `areas/pond.json`, `farm/pond.lua` | the track and the pond, and when the warlock may come |
-| `farm/afflictions.lua`, `farm/reel.lua` | blinding, the rat plague and the stun: which hits take, and when they end |
-| `farm/bloods.lua` | the merging, and the greater blood's six rounds |
+| `monsters/old_trade_road_monsters/farm/afflictions.lua`, `monsters/old_trade_road_monsters/farm/reel.lua` | blinding, the rat plague and the stun: which hits take, and when they end |
+| `monsters/old_trade_road_monsters/farm/bloods.lua` | the merging, and the greater blood's six rounds |
 | `farm/toad_rider.lua` | the warlock's fight and what the toad does with him |
 | `items/etched/`, `farm/etched_weapons.lua` | the six weapons, and the list of them |
 | `monsters/farm/`, `spells/farm/` | the monsters and what they cast, a JSON file each |
-| `monsters/animated_bloods.lua`, `monsters/pond_warlock.lua` | their numbers, for the scripts |
+| `monsters/old_trade_road_monsters/monsters/animated_bloods.lua`, `monsters/pond_warlock.lua` | their numbers, for the scripts |

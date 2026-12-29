@@ -17,9 +17,9 @@ story:quest{
             .. 'behind the shelves on the left hand. I want to know what he\'s writing now."',
     },
     waiting = '"The librarians have some," says the Archivist, "or it may be in something that rustles. Do be polite. It won\'t help."',
-    objectives = { kill('shelves', 16, 'Things in the library shelved', 'bound_librarian', 'ink_familiar', 'page_wight') },
+    objectives = { kill('shelves', 16, 'Things in the library shelved', 'royal_city_monsters:bound_librarian', 'royal_city_monsters:ink_familiar', 'royal_city_monsters:page_wight') },
     places = { see('study', 'provosts_study', 'The Provost\'s study') },
-    bring = { item('cut_page', 1, 'the cut page', false) },
+    bring = { item('royal_city_monsters:cut_page', 1, 'the cut page', false) },
     done = {
         'The Archivist fits the page to its stub. It goes in as if it had never been away. He reads it, and his spectacles fall off, one pair after another.',
         '"Nineteen letters," he says. "He asked for bread. And they had it written down that he\'d turned." He blots the seal with his own handkerchief. "Keep the page with you. '
@@ -49,8 +49,8 @@ story:quest{
     ask = '"The ones who\'ve failed took it for the footnotes," says Tib. "They burn, do footnotes. And I left the window open, and the cats got in. Could you find me some '
         .. 'pages? Any pages. Nobody\'s going to read it. It only has to weigh enough."',
     waiting = '"It\'s about bees," says Tib. "They\'re a sort of outside thing. With stripes."',
-    objectives = { kill('students', 8, 'Failed students failed', 'failed_student'), kill('cats', 8, 'Ink familiars blotted', 'ink_familiar') },
-    bring = { item('thesis_page', 6, 'a page of the thesis') },
+    objectives = { kill('students', 8, 'Failed students failed', 'royal_city_monsters:failed_student'), kill('cats', 8, 'Ink familiars blotted', 'royal_city_monsters:ink_familiar') },
+    bring = { item('royal_city_monsters:thesis_page', 6, 'a page of the thesis') },
     done = 'Tib squares the pages up and weighs them in his hand. "That\'s a pass," he says. He takes the crust from behind his ear, breaks it, and gives you half.',
     pay = { exp = 130000, gold = 10 },
 }

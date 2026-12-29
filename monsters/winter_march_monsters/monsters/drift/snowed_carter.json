@@ -1,0 +1,53 @@
+{
+  "id": "snowed_carter",
+  "notes": "A common one for level 40: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "snowed-in carter",
+  "desc": "He has a whip in one hand and the other's been knocking on something. The knuckles have gone. He looks at your lantern the way you'd look at a door opening.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 470,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 72,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6003,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "knocks on",
+      "miss_verb": "swings a raw fist at",
+      "pct": 60,
+      "accuracy": 118,
+      "min": 25,
+      "max": 67,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "lays a whip across",
+      "miss_verb": "cracks a whip at",
+      "pct": 40,
+      "accuracy": 118,
+      "min": 17,
+      "max": 44,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "carters_whip", "pct": 4 },
+    { "item": "army_loaf", "pct": 12 }
+  ],
+  "cash": { "silver": 20, "gold": 28 },
+  "arrive": "%s comes in from %s.",
+  "death": "The carter says, \"Is that it open?\" and falls.",
+  "names": { "before": ["stiff", "blue", "muttering"], "keep": true }
+}

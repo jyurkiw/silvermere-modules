@@ -1,0 +1,51 @@
+{
+  "id": "black_charger",
+  "notes": "A common one for level 48: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "black charger",
+  "desc": "Seventeen hands, and black all over but for the frost on its lashes. It's been over the goat tracks and back more often than any goat. It'll stand to be patted by nobody but him, and he hasn't been down in years.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 745,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6063,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "comes down with both feet on",
+      "miss_verb": "comes down at",
+      "pct": 60,
+      "accuracy": 138,
+      "min": 37,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "savages",
+      "miss_verb": "bites at",
+      "pct": 40,
+      "accuracy": 138,
+      "min": 24,
+      "max": 64,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "charger_barding", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s, picking up its feet.",
+  "death": "The black charger goes over sideways, and shakes dust out of the roof.",
+  "names": { "before": ["red-eyed", "high-stepping", "iron-shod"], "keep": true }
+}

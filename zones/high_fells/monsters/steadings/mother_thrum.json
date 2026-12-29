@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "giants_buckle", "pct": 100 },
+    { "item": "high_fells_monsters:giants_buckle", "pct": 100 },
     { "item": "thrums_ladle", "pct": 20 },
     { "item": "cheesecloth_robe", "pct": 18 },
     { "item": "rind_breastplate", "pct": 18 }

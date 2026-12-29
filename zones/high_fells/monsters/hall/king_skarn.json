@@ -43,9 +43,9 @@
     }
   ],
   "items": [
-    { "item": "giants_buckle", "pct": 100 },
+    { "item": "high_fells_monsters:giants_buckle", "pct": 100 },
     { "item": "rent_book", "pct": 100 },
-    { "item": "fell_steel", "pct": 100 },
+    { "item": "high_fells_monsters:fell_steel", "pct": 100 },
     { "item": "skarns_gate", "pct": 25 },
     { "item": "cartwheel_crown", "pct": 25 },
     { "item": "kingsmail", "pct": 30 },

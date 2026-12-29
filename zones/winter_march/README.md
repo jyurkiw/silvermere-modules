@@ -24,7 +24,8 @@ their ranks. They'll stand till they're relieved.
 |---|---|
 | `zone.lua`, `kit.lua`, `cold.lua` | the zone, how a room is filled, words for what's in a room, and the cold |
 | `areas/` | the rooms, drawn, a file to a part |
-| `monsters/` | the kinds, by where they live, the people and who only comes with an event: a JSON file each |
+| `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
+| [`winter_march_monsters`](../../monsters/winter_march_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/`, `trainers/` | what's worn, what's carried, the monsters' spells, the shops, where to train: a JSON file each. `items/reading.lua` is what READ shows. |
 | `story/` | the way in, the quests, and what's done for them in the rooms |
 | `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |

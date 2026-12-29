@@ -10,7 +10,7 @@ local rb = kit.rb
 
 local WILD, MIXED = kit.wild(2000, 2002, 2), kit.wild(2000, 2011, 1)
 local THORNS, KERNS = kit.lair(2000, 2002, 3), kit.lair(2010, 2011, 2)
-local ELITE = kit.elite(sm.id.monster('kern_sergeant'), { sm.id.monster('woodkern'), sm.id.monster('kern_archer') }, 2)
+local ELITE = kit.elite(sm.id.monster('west_wood_monsters:kern_sergeant'), { sm.id.monster('west_wood_monsters:woodkern'), sm.id.monster('west_wood_monsters:kern_archer') }, 2)
 local DIM = -50
 
 local area = zone:area{

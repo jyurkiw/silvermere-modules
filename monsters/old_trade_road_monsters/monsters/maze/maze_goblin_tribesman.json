@@ -1,0 +1,44 @@
+{
+  "id": "maze_goblin_tribesman",
+  "notes": "The corn maze's goblins are for characters of level 10 to 12 (zones/old_trade_road/design/corn_maze.md, section 10): the farm's goblins by name, and monsters of their own. Group30 is a group no stock monster or room uses, so none turns up anywhere else. This one spawns only in the camps.",
+  "name": "goblin tribesman",
+  "desc": "A wiry goblin in patchwork hide armor, armed with a crude spear.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group30",
+  "level": 3,
+  "exp": 28,
+  "maxhp": 45,
+  "hpregen": 3,
+  "energy": 1000,
+  "ac": 22,
+  "dr": 1,
+  "bsdefense": 0,
+  "followpct": 40,
+  "attacks": [
+    {
+      "name": "stab",
+      "verb": "stabs",
+      "miss_verb": "lunges at",
+      "pct": 80,
+      "accuracy": 75,
+      "min": 4,
+      "max": 13,
+      "energy": 350
+    },
+    {
+      "name": "throw",
+      "verb": "throws offal at",
+      "pct": 20,
+      "accuracy": 54,
+      "min": 1,
+      "max": 7,
+      "energy": 200
+    }
+  ],
+  "cash": { "gold": 2 },
+  "arrive": "%s arrives from %s.",
+  "death": "The goblin tribesman collapses into a heap and expires!",
+  "names": { "before": ["small", "cowardly", "greasy"], "keep": true },
+  "greeting": "The goblin tribesman grins at you and says, \"I'll take your coin, and your life!\""
+}

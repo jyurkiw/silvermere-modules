@@ -9,7 +9,7 @@ local WANTED = {
     [sm.id.monster('the_lamplighter')] = { quest = 'stilts', item = sm.id.item('lamp_wick') },
     [sm.id.monster('the_dowager')] = { quest = 'pike', item = sm.id.item('silver_bridle') },
     [sm.id.monster('moll_dravitt')] = { quest = 'moll', item = sm.id.item('bell_clapper') },
-    [sm.id.monster('dravitts_boatswain')] = { quest = 'kegs', item = sm.id.item('kegs_ledger') },
+    [sm.id.monster('sallow_mere_monsters:dravitts_boatswain')] = { quest = 'kegs', item = sm.id.item('sallow_mere_monsters:kegs_ledger') },
     [sm.id.monster('the_bellman')] = { quest = 'town', item = sm.id.item('moot_key') },
     [sm.id.monster('abbot_sewell')] = { quest = 'abbot', item = sm.id.item('sluice_key') },
 }

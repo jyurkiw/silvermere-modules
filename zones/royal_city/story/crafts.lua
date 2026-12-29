@@ -17,8 +17,8 @@ story:quest{
             .. 'name at the bottom of it. There\'s always somebody who can\'t help signing."',
     },
     waiting = '"They\'ve houses of their own, with chains on the wall," says Hild Arkwright. "One of them will have the list."',
-    objectives = { kill('press', 14, 'Press-gangers stopped', 'press_ganger', 'press_master') },
-    bring = { item('press_list', 1, 'the press list') },
+    objectives = { kill('press', 14, 'Press-gangers stopped', 'royal_city_monsters:press_ganger', 'royal_city_monsters:press_master') },
+    bring = { item('royal_city_monsters:press_list', 1, 'the press list') },
     done = {
         'She reads the list from top to bottom, with her lips moving, and at the end she says it aloud. "O.T. Osric Thane. That\'s the Chancellor himself."',
         '"My father\'s on here," she says. "From before. LOCKSMITH, it says, HANDLE, and a tick." She sets the seal down as though it might break.',
@@ -34,8 +34,8 @@ story:quest{
     ask = '"It\'s a word on the tongue that makes them go," says Ned Fettle. "We were short of men, so we wrote a lot, fast. It should say CARRY. Bring me some '
         .. 'tongues, and I\'ll see what I did. You\'ll have to break them. They won\'t mind. I shall."',
     waiting = '"In the foundry, mostly," says Ned. "They go where it\'s warm."',
-    objectives = { kill('clay', 12, 'Clay journeymen broken', 'clay_journeyman') },
-    bring = { item('clay_tongue', 5, 'a clay tongue') },
+    objectives = { kill('clay', 12, 'Clay journeymen broken', 'royal_city_monsters:clay_journeyman') },
+    bring = { item('royal_city_monsters:clay_tongue', 5, 'a clay tongue') },
     done = '"CARRY," reads Ned. "CARRY. CARRY. And look, there. The kiln\'s taken off the end of it. It says CARR. That\'s nothing at all. They\'ve been trying to do '
         .. 'nothing at all, as hard as they could, for years."',
     pay = { exp = 110000, gold = 60, items = { sm.id.item('guild_bracers') } },

@@ -19,9 +19,9 @@ story:quest{
         'her own, I could make you a clew that went the other way. Cut a few of the SPINNERS, they carry it. And go down. There\'s a LARDER at',
         'the bottom. I had a sister. I\'d like to know if she\'s there. You needn\'t tell me how she looks."' },
     waiting = '"Her THREAD!" shouts Tib. "Off the spinners. And you\'ve got to go down the hole, and round to the larder, at the north end."',
-    objectives = { { id = 'spinners', kind = 'kill', count = 10, monsters = { sm.id.monster('hollow_spinner') }, text = 'Spinners cut down' } },
+    objectives = { { id = 'spinners', kind = 'kill', count = 10, monsters = { sm.id.monster('west_wood_monsters:hollow_spinner') }, text = 'Spinners cut down' } },
     places = { { id = 'larder', room = zone:room('the_larder'), text = 'The Larder seen' } },
-    bring = { { item = sm.id.item('grey_thread'), count = 3, text = 'hanks of grey thread' } },
+    bring = { { item = sm.id.item('west_wood_monsters:grey_thread'), count = 3, text = 'hanks of grey thread' } },
     done = {
         'Tib watches your mouth, and you tell her. The shuttle stops. It\'s the first time that it has, and the whole cottage seems to lean in.',
         '"Tucked in, though," she says. "And dusted. Well." She winds your thread round her hand and starts to knot. "Take this. It\'s Tuesday,',

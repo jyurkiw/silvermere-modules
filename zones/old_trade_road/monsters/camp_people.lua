@@ -5,7 +5,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 
 local M = {}
 
-M.SENTRY = sm.id.monster('camp_sentry')
+M.SENTRY = sm.id.monster('old_trade_road_monsters:camp_sentry')
 M.SERGEANT = sm.id.monster('camp_sergeant')
 M.LOOKOUT = sm.id.monster('camp_lookout')
 M.WAGONER = sm.id.monster('camp_wagoner')

@@ -45,7 +45,7 @@
   "items": [
     { "item": "housekeepers_keys", "pct": 35 },
     { "item": "bombazine_robe", "pct": 35 },
-    { "item": "vail_spoon", "pct": 100 }
+    { "item": "red_valley_monsters:vail_spoon", "pct": 100 }
   ],
   "arrive": "From %s, %s comes in to see what the noise is.",
   "death": "Mrs Harbottle takes off her apron, folds it over the back of a chair, and is gone. The soup goes cold."

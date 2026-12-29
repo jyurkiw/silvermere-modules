@@ -45,9 +45,9 @@
   "items": [
     { "item": "red_sword", "pct": 30 },
     { "item": "harls_torc", "pct": 30 },
-    { "item": "red_scale_coat", "pct": 40 },
+    { "item": "red_valley_monsters:red_scale_coat", "pct": 40 },
     { "item": "wolfskin", "pct": 30 },
-    { "item": "red_torc", "pct": 100 }
+    { "item": "red_valley_monsters:red_torc", "pct": 100 }
   ],
   "cash": { "gold": 250, "platinum": 2 },
   "arrive": "From %s, %s gets up out of his chair.",

@@ -13,7 +13,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local shamans = sm.require('packs.old_trade_road.shaman_fights')
-local G = sm.require('packs.old_trade_road.monsters.maze_goblins')
+local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')
 local S = sm.require('packs.old_trade_road.monsters.goblin_war_shaman')
 
 local MAP = sm.id.map('old_trade_road')

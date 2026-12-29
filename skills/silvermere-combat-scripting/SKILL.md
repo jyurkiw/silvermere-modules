@@ -58,7 +58,7 @@ Read first: `book/src/docs/hooks.md` (every hook, its tier and which pack uses i
 - **Hurting players from a script:** `p:damage{ amount, element }` (cut by `p:resist(element)`;
   the engine's knock-out and death; nothing said, so tell them). Damage over time is a
   lasting spell the player holds (`p:has_spell`) plus `round_tick` doing the damage, ended
-  early with `p:end_spell(n)`: the toad venom (`zones/old_trade_road/toad_venom.lua`).
+  early with `p:end_spell(n)`: the toad venom (`monsters/old_trade_road_monsters/toad_venom.lua`).
 - **A spell effect only sometimes** (a poisoned bite, a 10% proc): a `monster_cast` hook that
   returns `false` for the rest, checking `c.kind` so other casts of the spell are left alone.
 - **Monster behaviour the original lacks** (muted monsters failing casts, silenced bosses,

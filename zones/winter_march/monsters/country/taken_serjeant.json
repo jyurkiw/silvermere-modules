@@ -44,8 +44,8 @@
     }
   ],
   "items": [
-    { "item": "guard_sword", "pct": 25 },
-    { "item": "vine_stick", "pct": 25 }
+    { "item": "winter_march_monsters:guard_sword", "pct": 25 },
+    { "item": "winter_march_monsters:vine_stick", "pct": 25 }
   ],
   "cash": { "silver": 20, "gold": 1280 },
   "arrive": "From %s, %s comes in.",

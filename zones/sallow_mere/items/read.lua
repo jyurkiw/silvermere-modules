@@ -11,7 +11,7 @@ local texts = {
     [sm.id.item('paper_boat')] = {
         'You unfold it. It\'s a child\'s hand, and she has pressed very hard.',
         '"HELLO. I AM MINNOW. I LIVE ON POSTS. WHO LIVES WHERE YOU ARE. PLEASE SEND THE BOAT BACK."' },
-    [sm.id.item('kegs_ledger')] = {
+    [sm.id.item('sallow_mere_monsters:kegs_ledger')] = {
         '"Arrows, 40 sheaf, to them with the black horse on. Paid in rings. Didn\'t ask.',
         ' Arrows, 60 sheaf, to the town they\'re shooting at. Paid in gold. Did laugh. M.D."' },
     [sm.id.item('ferry_letter')] = {

@@ -1,0 +1,52 @@
+{
+  "id": "granary_bailiff",
+  "notes": "An elite for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "granary bailiff",
+  "desc": "He guards an empty granary with a flail and a mastiff's temper. That's a good deal of guarding for nothing at all.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 520,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4104,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "threshes",
+      "miss_verb": "swings a flail at",
+      "pct": 80,
+      "accuracy": 106,
+      "min": 21,
+      "max": 56,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "kicks",
+      "miss_verb": "kicks at",
+      "pct": 20,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "bailiffs_flail", "pct": 6 },
+    { "item": "flour_sack", "pct": 60 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The bailiff falls, and grain runs out of his sleeves.",
+  "names": { "before": ["red-faced", "well-fed", "grim"], "keep": true }
+}

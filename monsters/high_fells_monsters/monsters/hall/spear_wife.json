@@ -1,0 +1,53 @@
+{
+  "id": "spear_wife",
+  "notes": "A common one for level 41: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "spear-wife",
+  "desc": "Her spear was a ship's mast, up to the first yard. She stands with the wind behind her and lets you come to her. She's put a small bet on you, with her sister, and it isn't to win.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 660,
+  "maxhp": 532,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 68,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5703,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "spears",
+      "miss_verb": "thrusts a mast at",
+      "pct": 80,
+      "accuracy": 131,
+      "min": 30,
+      "max": 80,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "trips",
+      "miss_verb": "sweeps a mast at the knees of",
+      "pct": 20,
+      "accuracy": 131,
+      "min": 49,
+      "max": 128,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 30 },
+    { "item": "spear_wifes_gloves", "pct": 3 },
+    { "item": "white_plait", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 60 },
+  "arrive": "%s strides in from %s.",
+  "death": "The spear-wife leans on her spear, and it holds her up for a while after.",
+  "names": { "before": ["tall", "white-plaited", "laughing"], "keep": true }
+}

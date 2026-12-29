@@ -10,17 +10,17 @@ local EVERY, DRINKS = 5, 240
 
 fight.on{ boss = sm.id.monster('father_yew'), room = 'listening_yew', round = function(f)
     if f:once('kneel') then
-        local n = 3 - f:count(sm.id.monster('asker'))
-        if n > 0 then f:call(sm.id.monster('asker'), n) end
+        local n = 3 - f:count(sm.id.monster('west_wood_monsters:asker'))
+        if n > 0 then f:call(sm.id.monster('west_wood_monsters:asker'), n) end
         f:tell('"Hush," says Father Yew, and the askers who were kneeling along the wall get up.', 'yellow')
         return
     end
     if f:below(0.5) and f:once('more') then
-        f:call(sm.id.monster('asker'), 2)
+        f:call(sm.id.monster('west_wood_monsters:asker'), 2)
         f:tell('"They\'re only the other side," says Father Yew. "Can\'t you hear them?" Two more askers come in under the yew.', 'yellow')
     end
     if f:every(EVERY) and f:below(0.85) then
-        local a = f:of(sm.id.monster('asker'))[1]
+        local a = f:of(sm.id.monster('west_wood_monsters:asker'))[1]
         if a then
             a:despawn('father yew')
             f.m:heal(DRINKS)

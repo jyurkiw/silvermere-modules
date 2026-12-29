@@ -18,9 +18,9 @@ story:quest{
             .. 'register. I can\'t get past them. They used to know me."',
     },
     waiting = '"The field for the plates," says Sister Ebba. "The stair behind the temple for the rest. Take a light."',
-    objectives = { kill('robbers', 10, 'Grave robbers stopped', 'grave_robber'), kill('restless', 8, 'Restless dead laid down', 'restless_conscript') },
+    objectives = { kill('robbers', 10, 'Grave robbers stopped', 'royal_city_monsters:grave_robber'), kill('restless', 8, 'Restless dead laid down', 'royal_city_monsters:restless_conscript') },
     places = { see('register', 'plague_pit', 'The clerk\'s register') },
-    bring = { item('coffin_plate', 3, 'a coffin plate') },
+    bring = { item('royal_city_monsters:coffin_plate', 3, 'a coffin plate') },
     done = {
         '"Four thousand of these are turnips," says Sister Ebba. She says it several times. "Somebody knew. Somebody sat down there and wrote it, and he was frightened, and he wrote '
             .. 'it anyway." She wipes her nose on her sleeve, and leaves some earth there.',
@@ -51,7 +51,7 @@ story:quest{
     ask = '"They\'ve gone to the bad," whispers Luke Amory. "They looked at it for too long. I can\'t get up a ladder without one looking back. Would you send some of them back to '
         .. 'being stone? And look out on the leads, and tell me how many are left."',
     waiting = '"Up past the bells, for the leads," says the verger. "And mind the cloister."',
-    objectives = { kill('gargoyles', 12, 'Gargoyles turned to stone', 'temple_gargoyle') },
+    objectives = { kill('gargoyles', 12, 'Gargoyles turned to stone', 'royal_city_monsters:temple_gargoyle') },
     places = { see('leads', 'gargoyle_ledge', 'The leads') },
     done = 'The verger lights a candle, looks up, and waits. Nothing drops on him. "Oh," he says. He goes off down the nave, lighting them, faster and faster.',
     pay = { exp = 120000, gold = 60 },

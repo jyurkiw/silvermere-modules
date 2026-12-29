@@ -9,7 +9,7 @@ local rb = kit.rb
 
 local TUNNEL, HALL, ROAD, WET = kit.wild(2400, 2401, 1), kit.wild(2400, 2401, 2), kit.wild(2403, 2403, 1), kit.wild(2402, 2402, 1)
 local DARK, GLOW = -200, -50
-local ELDER = kit.elite(sm.id.monster('cap_elder'), { sm.id.monster('cap_man'), sm.id.monster('bootlace') }, 2)
+local ELDER = kit.elite(sm.id.monster('west_wood_monsters:cap_elder'), { sm.id.monster('west_wood_monsters:cap_man'), sm.id.monster('west_wood_monsters:bootlace') }, 2)
 
 zone:area{
     id = 'roots', at = { -55, 5 }, z = -1,
@@ -171,7 +171,7 @@ zone:area{
                 and past that the long bones, all pointing downstream.]],
             [[There's a beach here, black sand, and drag marks on it. A dozen men got out of the water at this place,
                 and sat in a circle. They're still in it.]] } },
-        ['1'] = { like = 'z', spawn = kit.elite(sm.id.monster('cap_elder'), { sm.id.monster('drowned_drover'), sm.id.monster('blind_lamprey') }, 2) },
+        ['1'] = { like = 'z', spawn = kit.elite(sm.id.monster('west_wood_monsters:cap_elder'), { sm.id.monster('west_wood_monsters:drowned_drover'), sm.id.monster('west_wood_monsters:blind_lamprey') }, 2) },
         D = { id = 'the_dry_end', name = 'The Dry End', spawn = kit.lair(2403, 2403, 4), light = DARK, desc = [[The
             cave ends in a dry shelf, with a wall across it made of saddles. A courier's horse lies behind it. So does
             the courier, with his back to the rock, and one arm through the strap of a bag that isn't there. He's put

@@ -33,7 +33,7 @@
   ],
   "items": [
     { "item": "burners_jerkin", "pct": 25 },
-    { "item": "kern_hood", "pct": 25 }
+    { "item": "west_wood_monsters:kern_hood", "pct": 25 }
   ],
   "cash": { "gold": 30 },
   "arrive": "From %s, %s comes in.",

@@ -151,7 +151,7 @@ story:quest{
         'still got them. I trained those lads to hang on to a pin if the roof came in. It did. There\'s two of them, both on the gear floor, one up in the PIN LOFT, and one down in the low',
         'bay. I\'ve told them that it\'s over. They say it\'s not on the sheet."' },
     waiting = '"Two PINS," says Adam. "Off the wardens. It\'s black oak, with an S burned in the end."',
-    bring = { { item = sm.id.item('gate_pin'), count = 2, text = 'gate pins' } },
+    bring = { { item = sm.id.item('sallow_mere_monsters:gate_pin'), count = 2, text = 'gate pins' } },
     done = {
         'Adam knocks the pins into the beam, one, two, three, and each goes in with a noise like a door shutting in a well-built house.',
         '"That\'s a job done," he says. He takes off his belt, and hangs it on you. "You\'ll want something to put your thumbs in, when you\'re looking at it."' },

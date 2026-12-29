@@ -17,9 +17,9 @@ story:quest{
             .. 'footmen. Don\'t tip them."',
     },
     waiting = '"Across the avenue, to the south," says Lady Isaura. "You\'ll hear the music. White book, gold lock."',
-    objectives = { kill('footmen', 18, 'Masked footmen put down', 'masked_footman', 'house_champion') },
+    objectives = { kill('footmen', 18, 'Masked footmen put down', 'royal_city_monsters:masked_footman', 'royal_city_monsters:house_champion') },
     places = { see('hall', 'verrel_hall', 'The House of Verrel') },
-    bring = { item('verrel_book', 1, 'the Treasurer\'s book') },
+    bring = { item('royal_city_monsters:verrel_book', 1, 'the Treasurer\'s book') },
     done = {
         'She reads it right through, with a finger under the line. "To the Almoner, for finding the plague. To the Provost, for writing it down." The finger stops. "Twelve oranges," says '
             .. 'Lady Isaura. "They sold four thousand men, and she\'s put in the oranges."',
@@ -49,7 +49,7 @@ story:quest{
     ask = '"It was my father\'s bear," says Silas. "I made it a lion. I\'d no business to. It\'s been wrong in its head ever since, and it\'s told the rest. Cut them right back. They\'ll come '
         .. 'again in the spring, and I\'ll let them say what they want to be. And look in where the giants stand, and see if they\'ve got my tools."',
     waiting = '"All up through the gardens," says Silas. "If a bush goes quiet, that\'s the one."',
-    objectives = { kill('beasts', 14, 'Topiary beasts cut back', 'topiary_beast') },
+    objectives = { kill('beasts', 14, 'Topiary beasts cut back', 'royal_city_monsters:topiary_beast') },
     places = { see('tools', 'hedge_heart', 'Where the giants stand') },
     done = 'Silas comes down the ladder, one rung at a time. He puts a foot on the grass, and nothing happens to it. "I\'ve one here says it\'d like to be a pear tree," he says. He looks '
         .. 'moved. "Well, why not?"',

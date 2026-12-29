@@ -1,5 +1,7 @@
 # The Red Valley: the monsters
 
+The ordinary ones are in [`red_valley_monsters`](../../../monsters/red_valley_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 What each is for, and what the engine measured with [tools/balance](../../../tools/balance). The ranges they were made to are in [numbers.md](../../../design/realm/numbers.md).
 
 **How to read the tables.** W is a warrior and M a mage, alone, in shop gear, with the level after it. A cell is: fights won, the share of the hit points a won fight took, and experience an hour of fighting and resting. 8 to 12 fights each, so ten points either way

@@ -43,7 +43,7 @@
   ],
   "items": [
     { "item": "duchess_ribbon", "pct": 40 },
-    { "item": "boar_hide_tunic", "pct": 40 }
+    { "item": "red_valley_monsters:boar_hide_tunic", "pct": 40 }
   ],
   "arrive": "From %s, %s gets up. It takes a while.",
   "death": "The Duchess sits down, and then lies down, and a whole row of trees shakes and lets go of its apples."

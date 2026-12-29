@@ -7,7 +7,7 @@
       "group": "Wanderer",
       "monsters": [
         { "monster": 18 },
-        { "monster": "half_orc_mercenary" }
+        { "monster": "old_trade_road_monsters:half_orc_mercenary" }
       ],
       "count": { "1": 1 },
       "delay": 5

@@ -33,7 +33,8 @@ These give everything away. Whoever wants to play it shouldn't read them.
 |---|---|
 | `zone.lua`, `city.lua` | the zone, how a room is filled, and the ways from one ward to the next |
 | `areas/` | the rooms, drawn, a file to a ward, and one each for what's over or under it |
-| `monsters/` | the kinds, by where they live, the people, the townspeople (`folk/`) and who only comes with an event: a JSON file each |
+| `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
+| [`royal_city_monsters`](../../monsters/royal_city_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/`, `trainers/` | what's worn, what's carried, the monsters' spells, the shops, where to train: a JSON file each. `items/reading.lua` is what READ shows. |
 | `story/` | the way in, and the quests, a file to a ward; `bosses.lua`, the bosses' tricks |
 | `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |

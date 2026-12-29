@@ -1,0 +1,46 @@
+{
+  "id": "staff_clerk",
+  "notes": "A common one for level 48: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "staff clerk",
+  "desc": "He copies out the orders of the day, in triplicate. There've been no orders. He copies out that. The ink froze years ago, and he scratches it on with a nail, and it bleeds a little.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 607,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6062,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "drives a pen into",
+      "miss_verb": "stabs a pen at",
+      "pct": 100,
+      "accuracy": 138,
+      "min": 20,
+      "max": 51,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "reprimand", "pct": 34 }
+  ],
+  "items": [
+    { "item": "clerks_sleeves", "pct": 3 },
+    { "item": "army_wand", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 64 },
+  "arrive": "%s comes in from %s.",
+  "death": "The clerk falls on his desk. \"In triplicate,\" he says, and you hear it twice more, from under it.",
+  "names": { "before": ["ink-stiffened", "narrow", "whispering"], "keep": true }
+}

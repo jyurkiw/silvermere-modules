@@ -11,7 +11,7 @@ story:quest{
     ask = '"It never used to get up," says Gil. "I\'d six men, and a cart. Now it comes at you. Take a few of them out of the side drains, would you? And look at the old '
         .. 'sluice. If that\'s jammed, then I know why nothing moves."',
     waiting = '"Side drains for the walking ones," says Gil. "The sluice is a bit south of here, over the big drain."',
-    objectives = { kill('ghasts', 14, 'Suet ghasts rendered', 'suet_ghast') },
+    objectives = { kill('ghasts', 14, 'Suet ghasts rendered', 'royal_city_monsters:suet_ghast') },
     places = { see('sluice', 'broken_sluice', 'The broken sluice') },
     done = '"A tree," says Gil. "In a sewer. How would you even?" He thinks about it. "There aren\'t any trees in the city. That\'s come in from outside, that has. On the '
         .. 'river." He\'s quiet for a bit. "What sort?" he says.',

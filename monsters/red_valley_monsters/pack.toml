@@ -1,0 +1,8 @@
+name = "red_valley_monsters"
+version = "0.1.0"
+description = "The ordinary monsters of the Red Valley, with what they drop and cast, for any zone to use"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"
+depends = [
+  { name = "commons", source = "jyurkiw/silvermere-modules:systems/commons" },
+]

@@ -1,0 +1,51 @@
+{
+  "id": "knife_sister",
+  "notes": "A common one for level 30: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "knife-sister",
+  "desc": "There are always two of them, and you've seen one. She has a thin knife in her left hand. The other sister has the right one.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 347,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4401,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "stabs",
+      "miss_verb": "darts a knife at",
+      "pct": 85,
+      "accuracy": 109,
+      "min": 14,
+      "max": 36,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "opens a long cut on",
+      "miss_verb": "draws a knife across the air at",
+      "pct": 15,
+      "accuracy": 109,
+      "min": 45,
+      "max": 118,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "knife_sisters_blade", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 22 },
+  "arrive": "%s comes in from %s.",
+  "death": "The knife-sister falls. Somewhere over your head, somebody says a name.",
+  "names": { "before": ["veiled", "left-handed", "silent"], "keep": true }
+}

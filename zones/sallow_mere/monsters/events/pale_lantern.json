@@ -32,10 +32,10 @@
     }
   ],
   "spells": [
-    { "spell": "false_dawn", "pct": 25 }
+    { "spell": "sallow_mere_monsters:false_dawn", "pct": 25 }
   ],
   "items": [
-    { "item": "wick_charm", "pct": 5 }
+    { "item": "sallow_mere_monsters:wick_charm", "pct": 5 }
   ],
   "arrive": "From %s, %s comes in.",
   "death": "The pale lantern goes out, and there's a white stone, just where you need one."

@@ -1,0 +1,55 @@
+{
+  "id": "nameless_pike",
+  "notes": "A common one for level 42: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "nameless pikeman",
+  "desc": "A soldier of the royal army, with a clean patch on his breast where the badge was. He walks up to the end of a line, and looks along it for a gap, and there isn't one. Then he sees you.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 630,
+  "maxhp": 520,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6010,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "thrusts a pike into",
+      "miss_verb": "thrusts a pike at",
+      "pct": 70,
+      "accuracy": 123,
+      "min": 28,
+      "max": 73,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes",
+      "miss_verb": "swings the butt of a pike at",
+      "pct": 30,
+      "accuracy": 123,
+      "min": 18,
+      "max": 48,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "army_pike", "pct": 3 },
+    { "item": "boot_chit", "pct": 20 },
+    { "item": "roll_leaf", "pct": 12 },
+    { "item": "unsent_letter", "pct": 14 }
+  ],
+  "cash": { "silver": 20, "gold": 36 },
+  "arrive": "%s comes in from %s.",
+  "death": "The pikeman lies down in the snow, with his heels together, like a man who's been told that he can.",
+  "names": { "before": ["frost-bitten", "wandering", "badgeless"], "keep": true }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "gibbet_kite",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "gibbet kite",
+  "desc": "A kite the size of a goose, gone bald about the neck from putting it in places. It isn't afraid of you. It looks as if it's trying to work out when.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 238,
+  "maxhp": 260,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 58,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4011,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rakes",
+      "miss_verb": "stoops at",
+      "pct": 60,
+      "accuracy": 106,
+      "min": 11,
+      "max": 30,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "tears at",
+      "miss_verb": "stabs its beak at",
+      "pct": 40,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s drops in from %s.",
+  "death": "The kite folds up like an old umbrella, and blows along the wall.",
+  "names": { "before": ["ragged", "red", "bald-necked"], "keep": true }
+}

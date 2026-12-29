@@ -1,0 +1,51 @@
+{
+  "id": "ice_adder",
+  "notes": "A common one for level 33: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "ice adder",
+  "desc": "It's as long as a rope and as cold as the river, and it lies in the shallows with its back out, being stepping stones.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 377,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 60,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5002,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "strikes",
+      "miss_verb": "strikes at",
+      "pct": 65,
+      "accuracy": 115,
+      "min": 17,
+      "max": 46,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "winds round and squeezes",
+      "miss_verb": "throws a coil at",
+      "pct": 35,
+      "accuracy": 115,
+      "min": 29,
+      "max": 76,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "adder_skin", "pct": 35 },
+    { "item": "adderskin_gloves", "pct": 3 }
+  ],
+  "arrive": "%s pours in from %s.",
+  "death": "The adder lets go of itself, a loop at a time, and the river takes it.",
+  "names": { "before": ["grey", "blue-lipped", "patient"], "keep": true }
+}

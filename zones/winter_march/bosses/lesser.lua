@@ -19,7 +19,7 @@ fight.on{ boss = 'wagon_master', room = 'lead_wagon', round = function(f)
     end
     if f:falls(0.6, 0.3) then
         f:tell('"HUP, Bessie," says Hugh Dray. A chain goes tight, back in the dark.', 'yellow')
-        return f:call('harness_mule', 1)
+        return f:call('winter_march_monsters:harness_mule', 1)
     end
     if f:every(6, 4) then
         f.roof = 2
@@ -43,7 +43,7 @@ local paying = fight.on{ boss = 'paymaster', room = 'pay_table', round = functio
     end
     if f:falls(0.5) then
         f:tell('"NEXT!" shouts the Paymaster. The rope sways. There\'s a queue in it.', 'yellow')
-        return f:call('nameless_pike', 2)
+        return f:call('winter_march_monsters:nameless_pike', 2)
     end
     if f:every(5, 3) then
         local p = f:one()
@@ -82,7 +82,7 @@ fight.on{ boss = 'skarde', room = 'burned_seat', round = function(f)
     end
     if f:falls(0.66) then
         f:tell('Skarde whistles through his teeth. They come out from behind the posts.', 'yellow')
-        return f:call('hill_reaver', 2)
+        return f:call('winter_march_monsters:hill_reaver', 2)
     end
     if f:every(5, 3) then
         f.roof = 2
@@ -95,8 +95,8 @@ end }
 local TABLE = 'rent_table'
 local paid = 0         -- until when somebody's rent holds good: her drakes keep to their nursery
 
-kit.on{ words = { 'put', 'pay', 'leave', 'give' }, rooms = { TABLE, 'foot_of_drain' }, item = 'heart_of_ice', run = function(p)
-    p:take(sm.id.item('heart_of_ice'), 1)
+kit.on{ words = { 'put', 'pay', 'leave', 'give' }, rooms = { TABLE, 'foot_of_drain' }, item = 'winter_march_monsters:heart_of_ice', run = function(p)
+    p:take(sm.id.item('winter_march_monsters:heart_of_ice'), 1)
     paid = sm.now() + 900
     p:tell('You put it down in the dish. It ticks, and all the others take up the time from it. A long way along the gallery something large stops, thinks, and settles its chin.', 'cyan')
 end }
@@ -116,7 +116,7 @@ fight.on{ boss = 'the_landlady', room = 'landladys_parlour', round = function(f)
     if f:falls(0.66, 0.33) then
         if sm.now() < paid then f:tell('The Landlady calls, down in her chest. Some way off a lot of small voices say that they\'re asleep.', 'yellow') return end
         f:tell('The Landlady calls, down in her chest. They come along the wall, squabbling, with their eyes shining.', 'yellow')
-        return f:call('cold_drake', 2)
+        return f:call('winter_march_monsters:cold_drake', 2)
     end
     if f:every(6, 4) then
         f.breath = 2
@@ -141,7 +141,7 @@ local mining = fight.on{ boss = 'captain_engineer', room = 'powder_room', round 
     end
     if f:falls(0.5) then
         f:tell('"SAPPERS!" roars Captain Hale. There\'s a scuffling in the wall, and it comes through the wall.', 'yellow')
-        return f:call('sapper', 2)
+        return f:call('winter_march_monsters:sapper', 2)
     end
     if f:every(6, 3) then
         f.fuse = 3
@@ -162,10 +162,10 @@ fight.on{ boss = 'adjutant', room = 'outer_office', round = function(f)
     local share = f:falls(0.75, 0.5, 0.25)
     if share == 0.75 or share == 0.5 then
         f:tell('Sefton Grey touches the bell on the desk. It doesn\'t ring: there\'s the felt. They come just the same.', 'yellow')
-        return f:call('marshals_own', share == 0.5 and 2 or 1)
+        return f:call('winter_march_monsters:marshals_own', share == 0.5 and 2 or 1)
     elseif share then
         f:tell('"I really can\'t have him disturbed," says Sefton Grey, and opens the side door. It\'s not a room for a horse.', 'yellow')
-        return f:call('black_charger', 1)
+        return f:call('winter_march_monsters:black_charger', 1)
     end
     if f.listed then
         local p = f:named(f.listed)
@@ -208,7 +208,7 @@ local dining = fight.on{ boss = 'chamberlain', room = 'dining_room', round = fun
     end
     if f:falls(0.6, 0.3) then
         f:tell('"Another place," says the Chamberlain. Two of the guests put down their napkins, and get up.', 'yellow')
-        return f:call('laid_guest', 2)
+        return f:call('winter_march_monsters:laid_guest', 2)
     end
     if f:every(5, 3) then
         f.form, f.waits, f.polite = f.turn and 'bow' or 'sit', 2, {}

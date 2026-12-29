@@ -1,0 +1,44 @@
+{
+  "id": "heath_drake",
+  "notes": "A common one for level 33: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "heath drake",
+  "desc": "A lizard as big as a calf, the colour of old pennies, with two stubs on its shoulders that never came to anything. It's sensitive about them.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 390,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5101,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 115,
+      "min": 18,
+      "max": 48,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "drake_spit", "pct": 30 }
+  ],
+  "items": [
+    { "item": "drake_gland", "pct": 45 },
+    { "item": "drakehide_leggings", "pct": 3 }
+  ],
+  "arrive": "%s scuttles in from %s, smoking.",
+  "death": "The drake goes out.",
+  "names": { "before": ["spitting", "copper", "sooty"], "keep": true }
+}

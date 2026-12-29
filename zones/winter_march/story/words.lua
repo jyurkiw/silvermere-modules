@@ -60,7 +60,7 @@ kit.on{ words = { 'light', 'burn' }, rooms = M.BRAZIERS, run = function(p, _, ro
     watching[p.id] = { room = p.room, name = room, left = WATCH }
     p:tell('Something\'s climbing. You can hear it: tick, tick, tick, up the outside of the wall.', 'red')
     for _ = 1, 2 do
-        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('rime_climber'), crowd = true, no_delay = true })
+        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('winter_march_monsters:rime_climber'), crowd = true, no_delay = true })
         if m then m:anger(p) end
     end
 end }
@@ -100,7 +100,7 @@ end }
 -- ---------------------------------------------------------------- reading
 
 for id, text in pairs(sm.require('packs.winter_march.items.reading')) do
-    local names = { waybill = { 'waybill' }, roll_leaf = { 'leaf', 'roll' }, unsent_letter = { 'letter' }, half_stave = { 'stave' }, whole_stave = { 'stave' }, day_book = { 'book', 'daybook' }, finch_note = { 'note' }, hatch_reply = { 'tooth' } }
+    local names = { waybill = { 'waybill' }, ['winter_march_monsters:roll_leaf'] = { 'leaf', 'roll' }, ['winter_march_monsters:unsent_letter'] = { 'letter' }, half_stave = { 'stave' }, whole_stave = { 'stave' }, day_book = { 'book', 'daybook' }, finch_note = { 'note' }, hatch_reply = { 'tooth' } }
     if names[id] then
         kit.on{ words = { 'read' }, item = id, what = names[id], run = function(p) kit.tell(p, text) end }
     end

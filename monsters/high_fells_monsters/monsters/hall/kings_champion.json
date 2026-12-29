@@ -1,0 +1,53 @@
+{
+  "id": "kings_champion",
+  "notes": "An elite for level 41: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "king's champion",
+  "desc": "There used to be six of these, one for each finger of the old king's right hand. Skarn had them fight it out. This is one of the two that he says won.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1320,
+  "maxhp": 896,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5709,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cleaves",
+      "miss_verb": "swings a ship's rudder at",
+      "pct": 75,
+      "accuracy": 131,
+      "min": 36,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "stamps on",
+      "miss_verb": "brings a boot down by",
+      "pct": 25,
+      "accuracy": 131,
+      "min": 73,
+      "max": 192,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 100 },
+    { "item": "rudder_blade", "pct": 7 },
+    { "item": "champions_belt", "pct": 7 }
+  ],
+  "cash": { "silver": 30, "gold": 180 },
+  "arrive": "%s ducks in from %s.",
+  "death": "The champion looks surprised. Then he looks relieved.",
+  "names": { "before": ["scarred", "silent"], "keep": true }
+}

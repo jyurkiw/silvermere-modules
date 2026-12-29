@@ -1,0 +1,40 @@
+{
+  "id": "clay_journeyman",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "clay journeyman",
+  "desc": "A man of baked clay in a real leather apron. It was made to carry hods. Whoever wrote the word on its tongue was in a hurry, and it says something else now.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 374,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 6,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4201,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "pounds",
+      "miss_verb": "swings a clay fist at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 16,
+      "max": 43,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "clay_tongue", "pct": 45 }
+  ],
+  "arrive": "%s grinds in from %s.",
+  "death": "The journeyman cracks from top to bottom, and stands there, and is two halves of a pot.",
+  "names": { "before": ["cracked", "thumb-marked", "heavy"], "keep": true }
+}

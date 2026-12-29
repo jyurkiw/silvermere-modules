@@ -12,7 +12,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local commons = sm.require('packs.commons.commons').at_least(2)
 local rb, spawns = commons.rooms, commons.spawns
 local feuds = sm.require('packs.old_trade_road.goblin_feud')
-local G = sm.require('packs.old_trade_road.monsters.maze_goblins')
+local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')
 
 -- mostly tribesmen, few rustlers
 local CAMP = { { G.TRIBESMAN, weight = 3 }, { G.HUNTSMAN, weight = 2 }, { G.RUSTLER, weight = 1 } }

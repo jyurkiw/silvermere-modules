@@ -529,8 +529,8 @@ twice at a start and again on a world reload, and each time must see the same ma
 | `maze/secrets.lua` | section 8 |
 | `maze/heart.lua` | section 9: the door, the room and his fight |
 | `monsters/maze/*.json` | what they all are: the tribesman, huntsman, rustler and warlock, the scarecrow, the crows, the Bull and the war-shaman |
-| `monsters/maze_goblins.lua` | the goblins' numbers, their group and the warlock's bolt |
-| `monsters/scarecrow.lua`, `maze/scarecrows.lua` | its call and its critical hits, and how it joins fights |
+| `monsters/old_trade_road_monsters/monsters/maze_goblins.lua` | the goblins' numbers, their group and the warlock's bolt |
+| `monsters/old_trade_road_monsters/monsters/scarecrow.lua`, `maze/scarecrows.lua` | its call and its critical hits, and how it joins fights |
 | `monsters/goblin_war_shaman.lua` | the athame and the chest |
 | `shaman_fights.lua` | the call for help, the wait between casts and the poison bolt, shared by both shamans |
 | `goblin_feud.lua` | camps and who fights whom, taken out of `bull_yard.lua` so both fields share it |

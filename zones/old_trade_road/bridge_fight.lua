@@ -28,12 +28,12 @@ local EMPTY_TICKS = 10          -- medium ticks with nobody on the bridge before
 local LONGEST = 10 * 60         -- seconds
 
 local ENGINEER = sm.id.monster('royal_army_engineer')
-local ARCHER = sm.id.monster('royal_army_archer')
+local ARCHER = sm.id.monster('old_trade_road_monsters:royal_army_archer')
 local SQUAD = {
     [ENGINEER] = true,
     [ARCHER] = true,
-    [sm.id.monster('royal_army_soldier')] = true,
-    [sm.id.monster('royal_army_witchunter')] = true,
+    [sm.id.monster('old_trade_road_monsters:royal_army_soldier')] = true,
+    [sm.id.monster('old_trade_road_monsters:royal_army_witchunter')] = true,
 }
 
 local MAP = forde.MAP

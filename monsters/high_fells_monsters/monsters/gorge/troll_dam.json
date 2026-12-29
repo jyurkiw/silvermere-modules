@@ -1,0 +1,52 @@
+{
+  "id": "troll_dam",
+  "notes": "An elite for level 33: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "troll dam",
+  "desc": "She has brought up five on this river and not one of them has a bridge of his own. She's carrying the parapet of the last one, with the lamp bracket on, for a club.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 656,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5009,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "flattens",
+      "miss_verb": "swings a length of parapet at",
+      "pct": 80,
+      "accuracy": 115,
+      "min": 26,
+      "max": 69,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "treads on",
+      "miss_verb": "lifts a foot over",
+      "pct": 20,
+      "accuracy": 115,
+      "min": 47,
+      "max": 124,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "troll_slate", "pct": 100 },
+    { "item": "parapet_club", "pct": 7 }
+  ],
+  "cash": { "silver": 30, "gold": 84 },
+  "arrive": "%s wades in from %s.",
+  "death": "The troll dam lies down across the river, and for a moment it has a bridge.",
+  "names": { "before": ["broad", "lichened"], "keep": true }
+}

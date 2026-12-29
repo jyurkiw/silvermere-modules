@@ -125,14 +125,24 @@ fn files() -> Vec<(String, String)> {
             }
         }
     }
-    let mut out = Vec::new();
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("zones/old_trade_road");
-    read(&root, "packs/old_trade_road", &mut out);
-    out.sort_by_cached_key(|(file, _)| {
-        let kind = Record::of(file).map_or(u8::MAX, |k| k as u8);
-        (!file.ends_with("pack.toml"), kind, file.clone())
-    });
-    out
+    let mut all = Vec::new();
+    for (dir, pack) in [
+        (
+            "monsters/old_trade_road_monsters",
+            "old_trade_road_monsters",
+        ),
+        ("zones/old_trade_road", "old_trade_road"),
+    ] {
+        let mut out = Vec::new();
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join(dir);
+        read(&root, &format!("packs/{pack}"), &mut out);
+        out.sort_by_cached_key(|(file, _)| {
+            let kind = Record::of(file).map_or(u8::MAX, |k| k as u8);
+            (!file.ends_with("pack.toml"), kind, file.clone())
+        });
+        all.extend(out);
+    }
+    all
 }
 
 /// The world with the pack defined, and the lock the definitions left.
@@ -466,7 +476,9 @@ fn the_goblin_tribesman_is_the_packs_own_monster() {
     // the pack's own name for it
     let id: Table = sm.get("id").unwrap();
     let monster: Function = id.get("monster").unwrap();
-    let own: i64 = monster.call("old_trade_road:goblin_tribesman").unwrap();
+    let own: i64 = monster
+        .call("old_trade_road_monsters:goblin_tribesman")
+        .unwrap();
     assert_eq!(i64::from(goblin.number.0), own);
     assert_ne!(goblin.attacks[0].hitmsg.0, 0, "its messages are defined");
     lua::stop();
@@ -755,7 +767,34 @@ fn number(kind: &str, id: &str) -> i32 {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let ids: Table = sm.get("id").unwrap();
     let of: Function = ids.get(kind).unwrap();
-    of.call(format!("old_trade_road:{id}")).unwrap()
+    of.call(full(&format!("{kind}s"), id)).unwrap()
+}
+
+/// A record's name in full, by its folder (`items`, `monsters` or `spells`) and its id: the road's ordinary monsters and
+/// their spells are in a pack of their own.
+pub fn full(folder: &str, id: &str) -> String {
+    fn has(dir: &Path, file: &str) -> bool {
+        std::fs::read_dir(dir).is_ok_and(|all| {
+            all.flatten()
+                .any(|e| e.file_name() == file || e.path().is_dir() && has(&e.path(), file))
+        })
+    }
+    let own = Path::new(env!("CARGO_MANIFEST_DIR")).join("monsters/old_trade_road_monsters");
+    if has(&own.join(folder), &format!("{id}.json")) {
+        format!("old_trade_road_monsters:{id}")
+    } else {
+        format!("old_trade_road:{id}")
+    }
+}
+
+/// A script's name in full, wherever of the two packs it is: `farm.afflictions`.
+pub fn module(file: &str) -> String {
+    let own = Path::new(env!("CARGO_MANIFEST_DIR")).join("monsters/old_trade_road_monsters");
+    if own.join(format!("{}.lua", file.replace('.', "/"))).exists() {
+        format!("packs.old_trade_road_monsters.{file}")
+    } else {
+        format!("packs.old_trade_road.{file}")
+    }
 }
 
 /// A monster's number by its id in the pack: `goblin_hexer`.
@@ -767,9 +806,7 @@ pub fn kind(id: &str) -> MonsterNo {
 fn script(file: &str) -> Table {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let require: Function = sm.get("require").unwrap();
-    require
-        .call(format!("packs.old_trade_road.{file}"))
-        .unwrap()
+    require.call(module(file)).unwrap()
 }
 
 /// A few numbers of the JSON records are in the scripts as well, because a script can't read them there.
@@ -1069,7 +1106,7 @@ fn item_named(name: &str) -> i32 {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let id: Table = sm.get("id").unwrap();
     let item: Function = id.get("item").unwrap();
-    let n: i64 = item.call(format!("old_trade_road:{name}")).unwrap();
+    let n: i64 = item.call(full("items", name)).unwrap();
     n as i32
 }
 

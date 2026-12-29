@@ -1,0 +1,41 @@
+{
+  "id": "ditch_eel",
+  "notes": "A common one for level 20: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "ditch eel",
+  "desc": "An eel as thick as your thigh, crossing the grass from one ditch to another with its head up. It has stopped to see what you are.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 113,
+  "maxhp": 194,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 55,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3000,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 92,
+      "min": 24,
+      "max": 64,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "eel_skin", "pct": 22 },
+    { "item": "eel_belt", "pct": 4 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The ditch eel ties itself in a knot, and the knot goes loose.",
+  "names": { "before": ["black", "long", "silver-bellied"], "keep": true }
+}

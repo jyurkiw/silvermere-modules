@@ -77,7 +77,7 @@ kit.area{
             [[The high seat. It was one tree. It burned from inside, for a week, and the shell is still standing, with the arms worn smooth at the ends.]],
             } },
         ['4'] = { like = 'w', spawn = kit.lair(6032, 6033, 3) },
-        ['5'] = { like = 'w', spawn = kit.elite('hall_warden', { 'hill_reaver', 'hill_bowwoman' }, 2) },
+        ['5'] = { like = 'w', spawn = kit.elite('winter_march_monsters:hall_warden', { 'winter_march_monsters:hill_reaver', 'winter_march_monsters:hill_bowwoman' }, 2) },
         q = { name = 'Hart Hall', spawn = kit.wild(6031, 6034, 2), details = HALL, texts = {
             [[This was the hall for singing in. There are forty pegs on the wall for harps. The wires have run, and hang down from every peg in a bright drop.]],
             [[Antlers have come down from the gable, wider than a cart, and they fill this end of the hall. You go through them as you would a hedge.]],
@@ -95,9 +95,9 @@ kit.area{
             [[A line of soldiers' boots stands along the wall, sixty or so, and all good. Nobody's wearing them. They're there to be counted.]],
             } },
         ['8'] = { like = 's', spawn = kit.lair(6030, 6031, 3) },
-        ['9'] = { like = 's', spawn = kit.elite('hall_warden', { 'hill_reaver', 'hearth_wight', 'ash_wife' }, 3) },
+        ['9'] = { like = 's', spawn = kit.elite('winter_march_monsters:hall_warden', { 'winter_march_monsters:hill_reaver', 'winter_march_monsters:hearth_wight', 'winter_march_monsters:ash_wife' }, 3) },
         A = N('halls_road', 'The Road to the Halls', [[The road climbs out of the white, and in about forty yards it's changed. The stones have cracked with heat. There's a line in the snow, on this side grey and on that side black, and it's as clean as if somebody had stood here with a rake.]]),
-        D = N('wolf_door', 'The Door of Wolf Hall', [[Two posts and a lintel, and no wall to either side. You could go round. No one does. There are eleven generations of knife marks up the left-hand post, for how tall people were.]], { spawn = kit.elite('hall_warden', { 'soot_wolf' }, 2) }),
+        D = N('wolf_door', 'The Door of Wolf Hall', [[Two posts and a lintel, and no wall to either side. You could go round. No one does. There are eleven generations of knife marks up the left-hand post, for how tall people were.]], { spawn = kit.elite('winter_march_monsters:hall_warden', { 'winter_march_monsters:soot_wolf' }, 2) }),
         H = N('wolf_hearth', 'The Hearth of Wolf Hall', [[A trench of black stones, thirty feet long, that three hundred people used to sit about. It's been out for twenty-two years. They'd carried the fire here from some other hearth, that had been carried from another, and it had never been out before
               that. There's a little warmth under the ASH, still, if you put your hand flat.]]),
         Y = N('hart_hearth', 'The Hearth of Hart Hall', [[It's round, this one, with a rim of white stones for the singers to sit on. Each stone's got a hollow in it. The ASH has been swept to the middle and smoothed over. There's one small hand-print in it, to show that somebody checked.]]),

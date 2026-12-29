@@ -26,9 +26,9 @@ M.NEED = 6            -- stalks of corn, one for each of them
 M.TOAD_PCT = 8        -- the chance that a poison toad is the one
 M.GIRL = sm.id.monster('ghostly_girl')
 
-local TOAD = sm.id.monster('giant_poison_toad')
+local TOAD = sm.id.monster('old_trade_road_monsters:giant_poison_toad')
 local WAR_SHAMAN = sm.require('packs.old_trade_road.monsters.goblin_war_shaman').WAR_SHAMAN
-local RAVENS = sm.id.monster('murder_of_ravens')
+local RAVENS = sm.id.monster('old_trade_road_monsters:murder_of_ravens')
 local ZOMBIE, WIGHT = 12, 17   -- stock
 
 local MAP = sm.id.map('old_trade_road')

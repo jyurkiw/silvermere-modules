@@ -82,7 +82,7 @@ local roofs = zone:area{
             eels, looking surprised. There's a wide stair down. It smells of beer and river, about half and half.]] },
         R = { id = 'tanners_loft', name = 'The Loft in Tanner\'s Row', spawn = ROOF, desc = [[Hides have been hanging up here for twenty-two years, and they've cured. Nobody'll ever want for boots. A ladder goes down through a hatch into the shop, and somebody's painted
             the rungs white, to be seen from below, in a hurry, in the dark.]] },
-        F = { id = 'foremans_roof', name = 'The Corn Exchange', spawn = kit.elite(sm.id.monster('lead_foreman'), { sm.id.monster('slate_thief') }, 3), desc = [[It had a dome, all lead, and they're three-quarters of the way round it. The gang's got a brazier going and a crane up. The plans are spread on a drawing board, held
+        F = { id = 'foremans_roof', name = 'The Corn Exchange', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:lead_foreman'), { sm.id.monster('sallow_mere_monsters:slate_thief') }, 3), desc = [[It had a dome, all lead, and they're three-quarters of the way round it. The gang's got a brazier going and a crane up. The plans are spread on a drawing board, held
             down with somebody's silver. MOOT HALL, it says, next, and there's a tick by everything before it.]] },
         M = { id = 'moot_roof', name = 'The Roof of the Moot Hall', spawn = kit.boss(sm.id.monster('the_black_back')), desc = [[It's the highest roof in Sallow, and it's white from end to end. The clock's under your feet, both hands straight up.
             Behind it hangs the bell, as big as a hut, a yard off the slates, with nothing in its mouth to ring it. That isn't white: there's a clean dry patch under it, and scratched on the

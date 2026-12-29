@@ -35,7 +35,7 @@
     { "spell": "storm_stroke", "pct": 40 }
   ],
   "items": [
-    { "item": "singing_staff", "pct": 15 },
+    { "item": "high_fells_monsters:singing_staff", "pct": 15 },
     { "item": "stormglass_pendant", "pct": 12 }
   ],
   "cash": { "silver": 30, "gold": 120 },

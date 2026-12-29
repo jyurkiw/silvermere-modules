@@ -35,7 +35,7 @@
     }
   ],
   "spells": [
-    { "spell": "false_dawn", "pct": 35 }
+    { "spell": "sallow_mere_monsters:false_dawn", "pct": 35 }
   ],
   "items": [
     { "item": "lamp_wick", "pct": 100 },

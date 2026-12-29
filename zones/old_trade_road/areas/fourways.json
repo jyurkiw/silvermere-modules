@@ -11,7 +11,7 @@
       "desc": "The gate is oak, and has been mended with whatever there was: a church door, a shop counter, half a boat. Arrows stand in it as thick as bristles. A tall signpost just inside points back the way you came. The road runs south, and a lane leads north into the post.",
       "arena": {
         "group": "Guard",
-        "always": ["fourways_guard"],
+        "always": ["old_trade_road_monsters:fourways_guard"],
         "least": 2,
         "most": 2,
         "per_round": 2,
@@ -78,7 +78,7 @@
       "desc": "The north gate stands open just wide enough for a man and a pike. A tree trunk lies beside it, ready to drop across, with a heap of paving stones. Cold air comes through. A road goes out to the north, and the lane leads back south.",
       "arena": {
         "group": "Guard",
-        "always": ["fourways_guard"],
+        "always": ["old_trade_road_monsters:fourways_guard"],
         "least": 2,
         "most": 2,
         "per_round": 2,
@@ -134,7 +134,7 @@
       "desc": "The west gate has been dragged open, and two wagons with their wheels off wait to be rolled across the gap. Buckets along the wall catch the rain, for the fires. Two roads go out, west and northwest. The street runs east.",
       "arena": {
         "group": "Guard",
-        "always": ["fourways_guard"],
+        "always": ["old_trade_road_monsters:fourways_guard"],
         "least": 2,
         "most": 2,
         "per_round": 2,
@@ -191,7 +191,7 @@
       "desc": "The east gate is open, and its bar stands against the wall with a horseshoe hung on it. A sail covers what's left of the gatehouse roof. Three roads go out, northeast, east and southeast. The street runs west.",
       "arena": {
         "group": "Guard",
-        "always": ["fourways_guard"],
+        "always": ["old_trade_road_monsters:fourways_guard"],
         "least": 2,
         "most": 2,
         "per_round": 2,

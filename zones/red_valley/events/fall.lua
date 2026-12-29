@@ -44,7 +44,7 @@ end
 -- something that was in there and didn't care for it
 local function comes_out(room)
     if #sm.room.monsters(MAP, room) >= 3 then return end
-    local kind = math.random(3) == 1 and sm.id.monster('mudcreeper') or sm.id.monster('prop_gnawer')
+    local kind = math.random(3) == 1 and sm.id.monster('red_valley_monsters:mudcreeper') or sm.id.monster('red_valley_monsters:prop_gnawer')
     if sm.room.spawn(MAP, room, { monster = kind, no_delay = true, crowd = true }) then
         sm.room.tell(MAP, room, 'The earth bulges, and something that was in it isn\'t.', 'red')
     end

@@ -41,9 +41,9 @@
       "arena": {
         "group": "Wanderer",
         "monsters": [
-          { "monster": "giant_cane_toad" },
+          { "monster": "old_trade_road_monsters:giant_cane_toad" },
           { "monster": 50 },
-          { "monster": "carniverous_giant_cicada" }
+          { "monster": "old_trade_road_monsters:carniverous_giant_cicada" }
         ],
         "least": 2,
         "most": 2,
@@ -66,9 +66,9 @@
       "arena": {
         "group": "Wanderer",
         "monsters": [
-          { "monster": "giant_cane_toad" },
+          { "monster": "old_trade_road_monsters:giant_cane_toad" },
           { "monster": 50 },
-          { "monster": "carniverous_giant_cicada" }
+          { "monster": "old_trade_road_monsters:carniverous_giant_cicada" }
         ],
         "least": 2,
         "most": 2,
@@ -91,9 +91,9 @@
       "arena": {
         "group": "Wanderer",
         "monsters": [
-          { "monster": "giant_cane_toad" },
-          { "monster": "goblin_tribesman" },
-          { "monster": "goblin_hexer" }
+          { "monster": "old_trade_road_monsters:giant_cane_toad" },
+          { "monster": "old_trade_road_monsters:goblin_tribesman" },
+          { "monster": "old_trade_road_monsters:goblin_hexer" }
         ],
         "least": 2,
         "most": 2,

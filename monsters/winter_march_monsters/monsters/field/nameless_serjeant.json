@@ -1,0 +1,54 @@
+{
+  "id": "nameless_serjeant",
+  "notes": "An elite for level 42: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "nameless serjeant",
+  "desc": "He's collected a dozen of the lost, and he's marching them somewhere. He doesn't know where. He's never let on. He looks you up and down for a badge, and hasn't one himself, and it makes him shout.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1260,
+  "maxhp": 832,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6015,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a halberd down on",
+      "miss_verb": "swings a halberd at",
+      "pct": 75,
+      "accuracy": 123,
+      "min": 34,
+      "max": 91,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "drives a shoulder into",
+      "miss_verb": "barges at",
+      "pct": 25,
+      "accuracy": 123,
+      "min": 23,
+      "max": 60,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "serjeants_halberd", "pct": 5 },
+    { "item": "boot_chit", "pct": 40 },
+    { "item": "roll_leaf", "pct": 30 }
+  ],
+  "cash": { "silver": 20, "gold": 108 },
+  "arrive": "%s comes in from %s.",
+  "death": "The serjeant says, \"Carry on,\" to nobody, and falls.",
+  "names": { "before": ["iron-voiced", "one-armed", "gaunt"], "keep": true }
+}

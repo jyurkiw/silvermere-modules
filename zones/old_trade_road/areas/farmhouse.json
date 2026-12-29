@@ -6,9 +6,9 @@
     "attic": {
       "group": "Wanderer",
       "monsters": [
-        { "monster": "goblin_tribesman", "weight": 3 },
-        { "monster": "carniverous_giant_cicada", "weight": 3 },
-        { "monster": "murder_of_ravens", "weight": 2 }
+        { "monster": "old_trade_road_monsters:goblin_tribesman", "weight": 3 },
+        { "monster": "old_trade_road_monsters:carniverous_giant_cicada", "weight": 3 },
+        { "monster": "old_trade_road_monsters:murder_of_ravens", "weight": 2 }
       ],
       "count": { "1": 2, "2": 1 },
       "delay": 5,
@@ -18,14 +18,14 @@
       "always": [12],
       "monsters": [
         { "monster": 50 },
-        { "monster": "carniverous_giant_cicada" }
+        { "monster": "old_trade_road_monsters:carniverous_giant_cicada" }
       ],
       "count": { "3": 1 },
       "delay": 5
     },
     "bloods": {
       "monsters": [
-        { "monster": "animated_blood" }
+        { "monster": "old_trade_road_monsters:animated_blood" }
       ],
       "count": { "1": 1, "2": 2, "3": 3, "4": 3 },
       "delay": 10
@@ -33,9 +33,9 @@
     "goblins": {
       "group": "Wanderer",
       "monsters": [
-        { "monster": "goblin_tribesman", "weight": 4 },
-        { "monster": "goblin_huntsman", "weight": 2 },
-        { "monster": "goblin_rustler" }
+        { "monster": "old_trade_road_monsters:goblin_tribesman", "weight": 4 },
+        { "monster": "old_trade_road_monsters:goblin_huntsman", "weight": 2 },
+        { "monster": "old_trade_road_monsters:goblin_rustler" }
       ],
       "count": { "1": 1, "2": 1 },
       "delay": 3

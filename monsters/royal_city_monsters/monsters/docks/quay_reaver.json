@@ -1,0 +1,41 @@
+{
+  "id": "quay_reaver",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "quay reaver",
+  "desc": "She has a boarding axe, and a map of the river on her arms, with crosses on it. She was a pilot. There's nowhere to pilot to.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 325,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4302,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews",
+      "miss_verb": "swings a boarding axe at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "reavers_coat", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The reaver sits down on a bollard, as if she were waiting for a boat.",
+  "names": { "before": ["tattooed", "scarred", "laughing"], "keep": true }
+}

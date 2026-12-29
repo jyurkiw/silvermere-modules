@@ -1,5 +1,7 @@
 # The Sallow Mere: its monsters
 
+The ordinary ones are in [`sallow_mere_monsters`](../../../monsters/sallow_mere_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 Twenty-six kinds that a lair makes, an elite in seven of the parts, seven bosses of the parts, Wat Sallow, and five that only the events bring. Each boss has a script (`bosses/`), and each can be worked out from what it says
 and what's in the room.
 
@@ -35,7 +37,7 @@ Wat needs at least one person away from the fight, and is better with one at eac
 
 ## How their numbers are made
 
-Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+Each is a JSON file, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
 What each column should be is in [numbers.md](../../../design/realm/numbers.md).
 
 | For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |

@@ -43,10 +43,10 @@
     }
   ],
   "items": [
-    { "item": "beard_bead", "pct": 100 },
+    { "item": "high_fells_monsters:beard_bead", "pct": 100 },
     { "item": "wardens_axe", "pct": 20 },
     { "item": "watch_plate", "pct": 18 },
-    { "item": "fell_steel", "pct": 40 }
+    { "item": "high_fells_monsters:fell_steel", "pct": 40 }
   ],
   "cash": { "silver": 30, "gold": 960 },
   "arrive": "From %s, %s comes in.",

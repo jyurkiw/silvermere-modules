@@ -9,9 +9,9 @@
     "pack": {
       "group": "Wanderer",
       "monsters": [
-        { "monster": "goblin_tribesman" },
+        { "monster": "old_trade_road_monsters:goblin_tribesman" },
         { "monster": 50 },
-        { "monster": "carniverous_giant_cicada" }
+        { "monster": "old_trade_road_monsters:carniverous_giant_cicada" }
       ],
       "count": { "2": 2, "3": 1 },
       "delay": 4

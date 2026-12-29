@@ -25,7 +25,7 @@ story:quest{
     waiting = '"The keys to their houses," says Jennet, "and the church, and that boy on the green. I can see his boots from up here."',
     places = { { id = 'green', room = zone:room('the_green'), text = 'The boy on the green seen' },
         { id = 'nave', room = zone:room('the_nave'), text = 'The church seen' } },
-    bring = { { item = sm.id.item('hollin_key'), count = 5, text = 'Hollinby door keys' } },
+    bring = { { item = sm.id.item('west_wood_monsters:hollin_key'), count = 5, text = 'Hollinby door keys' } },
     done = {
         'Jennet hangs the keys on nails, each one over its house on the wall, and stands back. "The Fosters," she says. "The Mabbs. Old Tysoe."',
         '"So they had time to go to church." You don\'t tell her about the nightshirts, but she looks at you, and she knows.',
@@ -115,7 +115,7 @@ book.act{ words = { { 'tell', 3 } }, things = { bees = true, bee = true, hive = 
     p:say_room(p.name .. ' knocks on the old hive, and tells it who has died. All down the garth the noise stops.')
     story:deed(p, 'bees', 'told')
     for _ = 1, 3 do
-        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('hollin_hound'), no_delay = true, crowd = true })
+        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('west_wood_monsters:hollin_hound'), no_delay = true, crowd = true })
         if m then m:anger(p) end
     end
 end }

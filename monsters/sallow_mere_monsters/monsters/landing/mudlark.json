@@ -1,0 +1,43 @@
+{
+  "id": "mudlark",
+  "notes": "A common one for level 20: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "mudlark",
+  "desc": "He's grey to the hair with mud, and he goes along bent over, feeling with his feet. There's a sack on his back that clinks. He has found that things come out of the living a good deal easier than out of the ground.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 131,
+  "maxhp": 215,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 55,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3002,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "stabs",
+      "miss_verb": "jabs at",
+      "pct": 100,
+      "accuracy": 92,
+      "min": 24,
+      "max": 64,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "wet_spoons", "pct": 15 },
+    { "item": "mudlark_gloves", "pct": 4 },
+    { "item": "found_ring", "pct": 2 }
+  ],
+  "cash": { "silver": 20, "gold": 13 },
+  "arrive": "%s comes in from %s.",
+  "death": "The mudlark goes face down, and his sack rings like a dropped tray.",
+  "names": { "before": ["thin", "whistling", "barefoot"], "keep": true }
+}

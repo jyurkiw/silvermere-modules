@@ -67,7 +67,7 @@ kit.area{
             'Something has slept here, curled up tight.' } },
         ['1'] = { like = '.', spawn = kit.lair(6000, 6001, 2) },
         ['2'] = { like = '.', spawn = kit.lair(6000, 6003, 3) },
-        ['3'] = { like = '.', spawn = kit.elite('hospice_hound', { 'pass_lynx', 'snow_tick' }, 2) },
+        ['3'] = { like = '.', spawn = kit.elite('winter_march_monsters:hospice_hound', { 'winter_march_monsters:pass_lynx', 'winter_march_monsters:snow_tick' }, 2) },
         M = N('drift_mouth', 'Inside the Snow', [[You're standing in the snow as you'd stand in a hall. It's blue in here. The wall that you came in by has a hand's print on this side of
               it as well, very small, and the edges of it are still wet. The way on goes north, and has to be stooped for.]], { spawn = kit.NOBODY }),
         N = N('monks_niche', 'A Monk\'s Niche', [[A stone hutch stands by the buried road, with a bench in it, a lamp, and a saint with no nose. The hospice built them a mile apart, for travellers to sit down in and be found. There's a

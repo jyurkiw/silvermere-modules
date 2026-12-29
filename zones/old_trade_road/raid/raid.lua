@@ -35,10 +35,10 @@ local army_back = sm.require('packs.old_trade_road.raid.counter_attack')
 local clues = sm.require('packs.old_trade_road.raid.clues')
 local dbg = sm.require('packs.debugger.debugger')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
-local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
-local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
-local MERCENARY = sm.id.monster('half_orc_mercenary')
-local function army(name) return sm.id.monster('royal_army_' .. name) end
+local fighters = sm.require('packs.old_trade_road_monsters.monsters.tribe_fighters')
+local casters = sm.require('packs.old_trade_road_monsters.monsters.tribe_casters')
+local MERCENARY = sm.id.monster('old_trade_road_monsters:half_orc_mercenary')
+local function army(name) return sm.id.monster('old_trade_road_monsters:royal_army_' .. name) end
 
 local WAR_SHAMAN = sm.id.monster('orc_war_shaman')
 
@@ -207,7 +207,7 @@ local RAIDER_KINDS = {
 city.set_raiders(RAIDER_KINDS)
 M.RAIDER_KINDS = RAIDER_KINDS   -- they go for the supply wagon too, if they meet it
 
-local crown = { army('soldier'), army('archer'), army('witchunter'), army('engineer') }
+local crown = { army('soldier'), army('archer'), army('witchunter'), sm.id.monster('royal_army_engineer') }
 table.move(city.KINDS, 1, #city.KINDS, #crown + 1, crown)
 
 local route = { at('raiders_camp_3'), at('trade_road_36'), at('goatpath_9'), at('goatpath_18'), at('trade_road_17') }

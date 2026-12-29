@@ -71,7 +71,7 @@ story:quest{
         'day, and he was coming HOME." She waits a moment. "You\'ve been under there. Bring me what the soldiers have round their necks. And',
         'that boy had a BAG. He came in here to get warm, and he wouldn\'t put it down. Look past where the water goes."' },
     waiting = '"The soldiers\' tokens," says Maud, "and the courier\'s bag. Look where the water goes, and then past that. One of them will have picked it up."',
-    bring = { { item = sm.id.item('army_token'), count = 6, text = 'soldiers\' tokens' }, { item = sm.id.item('dispatch_bag'), text = 'the courier\'s bag' } },
+    bring = { { item = sm.id.item('west_wood_monsters:army_token'), count = 6, text = 'soldiers\' tokens' }, { item = sm.id.item('dispatch_bag'), text = 'the courier\'s bag' } },
     done = {
         'Maud writes the names in, one under another. Then she cuts the oilskin, and it\'s one line, in a small firm hand. She reads it out.',
         '"To Aldric. It\'s begun. You haven\'t told me what the WORD is, and I can\'t stop without it. Send this boy back. A.A."',
@@ -86,7 +86,7 @@ local SUMP = { 'the_dry_end' }
 for x = 0, 4 do SUMP[#SUMP + 1] = ('sump_%d_0'):format(x); SUMP[#SUMP + 1] = ('sump_%d_1'):format(x) end
 local in_sump
 sm.on('monster_loot', function(m, killer)
-    if m.number ~= sm.id.monster('drowned_drover') or m.map ~= zone.map or not killer then return end
+    if m.number ~= sm.id.monster('west_wood_monsters:drowned_drover') or m.map ~= zone.map or not killer then return end
     if not in_sump then
         in_sump = {}
         for _, id in ipairs(SUMP) do if zone.where[id] then in_sump[zone:room(id)] = true end end

@@ -71,7 +71,7 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
    `lua54 tools/mock_sm/run.lua <file> [players] [rounds]`. And a zone's monsters through `commons.monsters.build_monster{ pack, ... }`, rather
    than one `sm.define` each (`systems/commons/README.md`). Each monster is a file of its own,
    `monsters/<id>.lua`, returning its number, loaded from the zone's file with
-   `sm.require('packs.<pack>.monsters.<id>')` (`zones/old_trade_road/monsters/`). How to
+   `sm.require('packs.<pack>.monsters.<id>')` (or a JSON file, as in `zones/old_trade_road/monsters/`). How to
    write the monsters themselves (attacks, drops, spells, groups): `skills/silvermere-monsters`.
    A room that keeps a fixed set of monsters (one of each) is an arena-spawn lair with
    `always`, `min = max` and a `regendelay` (room 13 of the road, before the bridge).

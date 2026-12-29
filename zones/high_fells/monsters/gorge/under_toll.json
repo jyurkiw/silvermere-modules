@@ -43,8 +43,8 @@
     }
   ],
   "items": [
-    { "item": "troll_slate", "pct": 100 },
-    { "item": "parapet_club", "pct": 22 },
+    { "item": "high_fells_monsters:troll_slate", "pct": 100 },
+    { "item": "high_fells_monsters:parapet_club", "pct": 22 },
     { "item": "underneath_shield", "pct": 20 },
     { "item": "drowned_lamp", "pct": 16 }
   ],

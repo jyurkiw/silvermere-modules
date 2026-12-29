@@ -87,7 +87,7 @@ zone:area{
             details = { 'There\'s a smell of good tobacco.', 'A dog doesn\'t bark.', 'Someone laughs, indoors, and is told to stop.', 'A rope has been stretched over the path at the height of a shin.',
                 'Boots have gone by here, all heel, carrying something.' } },
         ['2'] = { like = 't', name = 'A Landing Party', spawn = kit.lair(3300, 3301, 2) },
-        M = { id = 'tally_shed', name = 'The Tally Shed', spawn = kit.elite(sm.id.monster('dravitts_boatswain'), { sm.id.monster('wet_trader'), sm.id.monster('holm_archer') }, 3), desc = [[Everything that comes ashore comes through here to be counted. It's counted on strings, and there are hundreds, hung on
+        M = { id = 'tally_shed', name = 'The Tally Shed', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:dravitts_boatswain'), { sm.id.monster('sallow_mere_monsters:wet_trader'), sm.id.monster('sallow_mere_monsters:holm_archer') }, 3), desc = [[Everything that comes ashore comes through here to be counted. It's counted on strings, and there are hundreds, hung on
             nails, each knot a keg or a man. Some have one great big knot at the end and nothing after it. There's a high stool, a small desk, and a rope's end, worn shiny.]] },
         d = { id = 'tea_quay', name = 'The Tea Quay', spawn = kit.lair(3300, 3301, 3), desc = [[Here's a proper quay, built out of gravestones, face up. You walk on the beloved wives of half of Sallow. A crane, muffled with
             sheepskin, hangs over the water, and a net of kegs hangs from the crane, and it's still swinging.]] },
@@ -154,7 +154,7 @@ zone:area{
             table. You could see it from Fourways. It says, as plain as a light can, come in, it's deep here. It's about a foot.]] },
         H = { id = 'dravitts_gate', name = 'Dravitt\'s Gate', spawn = kit.lair(3300, 3301, 3), desc = [[Two whale's jawbones make an arch, and there's a brass bell, polished, and a mat. It says WIPE THEM. On the other side of the arch is a big, square, comfortable white
             house, with green shutters, and an archer's slit in every one of them.]] },
-        O = { id = 'dravitts_hall', name = 'Dravitt\'s Hall', spawn = kit.elite(sm.id.monster('dravitts_boatswain'), { sm.id.monster('wet_trader'), sm.id.monster('holm_archer') }, 2), desc = [[Black and white tiles, a ticking clock, and a stair with a red carpet on. It's the moot hall's carpet: you can see where the
+        O = { id = 'dravitts_hall', name = 'Dravitt\'s Hall', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:dravitts_boatswain'), { sm.id.monster('sallow_mere_monsters:wet_trader'), sm.id.monster('sallow_mere_monsters:holm_archer') }, 2), desc = [[Black and white tiles, a ticking clock, and a stair with a red carpet on. It's the moot hall's carpet: you can see where the
             brass said so. Portraits go up the wall, all of admirals, all in the same coat. There's a trapdoor by the clock with a bar over it, on this side.]] },
     },
     links = { { 'near_holm', rb.NW, 'causeway_2_2' }, { 'holm_beach', rb.NW, 'holm_water_3_2' }, { 'holms_16_0', rb.NE, 'south_water_0_3' },

@@ -24,7 +24,7 @@ story:quest{
             .. 'And whatever it is that lives down there, I\'d like there to be less of it."',
     },
     waiting = '"Lead wagon," says Orla. "That\'s the furthest north. TAKE the WAYBILL off the spike."',
-    objectives = { kill('drift', 12, 'What lives in the drift', 'snow_tick', 'pass_lynx', 'harness_mule', 'snowed_carter', 'hospice_hound') },
+    objectives = { kill('drift', 12, 'What lives in the drift', 'winter_march_monsters:snow_tick', 'winter_march_monsters:pass_lynx', 'winter_march_monsters:harness_mule', 'winter_march_monsters:snowed_carter', 'winter_march_monsters:hospice_hound') },
     bring = { item('waybill', 1, 'the lead wagon\'s waybill') },
     done = {
         'She reads the waybill standing up. "Forty wagons," says Orla. "Bread." She turns it over, as if there\'d be something on the back that would make it better.',
@@ -87,8 +87,8 @@ story:quest{
         '"The leaves blew that way. They\'ll have picked them up: you would. You\'d know that it was something to do with you. Get me my four LEAVES. And the ones who\'ve got too far gone to read their own, let them lie down."',
     },
     waiting = '"Four leaves," says Philippa, "and there\'ll be a good many who\'ll fight you for them. Do say that you\'re sorry. It costs nothing."',
-    objectives = { kill('nameless', 16, 'The nameless laid down', 'nameless_pike', 'nameless_bow', 'lost_drummer', 'nameless_serjeant') },
-    bring = { item('roll_leaf', 4, 'the lost leaves of the roll') },
+    objectives = { kill('nameless', 16, 'The nameless laid down', 'winter_march_monsters:nameless_pike', 'winter_march_monsters:nameless_bow', 'winter_march_monsters:lost_drummer', 'winter_march_monsters:nameless_serjeant') },
+    bring = { item('winter_march_monsters:roll_leaf', 4, 'the lost leaves of the roll') },
     done = {
         'She lays the four leaves down in order, and squares them to the edge. She\'s quite a while about it. Then she puts on her eyeshade, takes a mouthful of water, and stands up straight.',
         '"Abel, John," reads Philippa Rede. "Abel, William. Acton. Adder."',
@@ -166,7 +166,7 @@ story:quest{
         if p.room == kit.zone:room('half_hall') then return 'Ragna Halfhall looks at your hands. "You\'ve come up from the south with your hands empty," she says. "They mostly do."' end
         return '"Three hearths, three embers," says Will Finch. "DIG in the ash. Then find where there\'s smoke."'
     end,
-    objectives = { kill('halls', 12, 'Those who won\'t have it moved', 'hill_reaver', 'hill_bowwoman', 'hearth_wight', 'soot_wolf', 'ash_wife', 'hall_warden') },
+    objectives = { kill('halls', 12, 'Those who won\'t have it moved', 'winter_march_monsters:hill_reaver', 'winter_march_monsters:hill_bowwoman', 'winter_march_monsters:hearth_wight', 'winter_march_monsters:soot_wolf', 'winter_march_monsters:ash_wife', 'winter_march_monsters:hall_warden') },
     bring = { item('hearth_ember', 3, 'an ember from each of the three hearths') },
     done = {
         'You hold them out. The old woman looks for so long that you think that she hasn\'t understood. Then she takes them with her bare fingers, one after another, and says a name to each, and puts them on her fire.',
@@ -205,7 +205,7 @@ story:quest{
         '"His POST isn\'t there now. The ice has had it. There\'s a little man with a hat who goes about down there with a stick, he\'d know. If you should find it, bring me our lad\'s half. I\'ve got the other. It\'s all I did save, besides the fire."',
     },
     waiting = '"Under the ice," says Ragna. "It goes in by the black tarn. He\'ll have had a cairn, and a chair. He\'d been told that there\'d be a chair."',
-    objectives = { kill('ice', 14, 'What lives in the ice', 'glass_pike', 'ice_lodger', 'hoar_spider', 'cold_drake', 'frozen_pontooneer', 'old_guard') },
+    objectives = { kill('ice', 14, 'What lives in the ice', 'winter_march_monsters:glass_pike', 'winter_march_monsters:ice_lodger', 'winter_march_monsters:hoar_spider', 'winter_march_monsters:cold_drake', 'winter_march_monsters:frozen_pontooneer', 'winter_march_monsters:old_guard') },
     bring = { item('half_stave', 1, 'half a stave') },
     done = {
         'Ragna gets up, and goes to the shelf, and takes down half a stick. She lays the two together on her knee. They\'ve both shrunk. They fit.',
@@ -381,7 +381,7 @@ story:quest{
         '"He\'ll have it in his book. He\'d never be able not to. He sits outside the Marshal\'s own door. I\'d see what\'s in it before I told the Marshal anything at all."',
     },
     waiting = '"His day-book," says Will Finch. "He\'ll not lend it. He\'s got it under his arm."',
-    objectives = { kill('grey', 1, 'Adjutant Sefton Grey', 'adjutant'), kill('own', 14, 'The Marshal\'s Own', 'marshals_own', 'horse_lancer', 'staff_clerk', 'black_charger', 'colour_serjeant') },
+    objectives = { kill('grey', 1, 'Adjutant Sefton Grey', 'adjutant'), kill('own', 14, 'The Marshal\'s Own', 'winter_march_monsters:marshals_own', 'winter_march_monsters:horse_lancer', 'winter_march_monsters:staff_clerk', 'winter_march_monsters:black_charger', 'winter_march_monsters:colour_serjeant') },
     bring = { item('day_book', 1, 'the Adjutant\'s day-book') },
     done = {
         'You hold it up in front of him and turn the pages. He reads the end that says No Post Today. Then you turn it over, and he reads the other.',
@@ -565,7 +565,7 @@ story:quest{
         if p.room == kit.zone:room('north_porch') then return '"Not yet," says Orla. She\'s got her boots on. "I\'d know. They\'d move."' end
         return '"The hill with a chair on it," says the Marshal. "Take somebody."'
     end,
-    objectives = { kill('people', 16, 'The Hollow King\'s people', 'hollow_coat', 'frost_bailiff', 'white_stag', 'snow_bride', 'laid_guest', 'hollow_knight', 'crownsman', 'rime_herald', 'cold_lady', 'empty_champion'),
+    objectives = { kill('people', 16, 'The Hollow King\'s people', 'winter_march_monsters:hollow_coat', 'winter_march_monsters:frost_bailiff', 'winter_march_monsters:white_stag', 'winter_march_monsters:snow_bride', 'winter_march_monsters:laid_guest', 'winter_march_monsters:hollow_knight', 'winter_march_monsters:crownsman', 'winter_march_monsters:rime_herald', 'winter_march_monsters:cold_lady', 'winter_march_monsters:empty_champion'),
         kill('king', 1, 'The Hollow King', 'hollow_king') },
     bring = { item('hollow_crown', 1, 'his crown', false) },
     done = {

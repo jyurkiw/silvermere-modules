@@ -194,10 +194,10 @@ zone:area {
                 hit = 'Harl blows the horn, and you\'re the only thing standing up!',
                 phases = {
                     { at = 66, run = function(_, ctx)
-                        a.join(ctx, sm.id.monster('red_thane'), 2, 'Harl raps on the arm of his chair, twice, and two red men step down out of the wall.')
+                        a.join(ctx, sm.id.monster('red_valley_monsters:red_thane'), 2, 'Harl raps on the arm of his chair, twice, and two red men step down out of the wall.')
                     end },
                     { at = 33, run = function(_, ctx)
-                        a.join(ctx, sm.id.monster('red_thane'), 2, '"Mine," says Harl, and two more of them get up off the floor.')
+                        a.join(ctx, sm.id.monster('red_valley_monsters:red_thane'), 2, '"Mine," says Harl, and two more of them get up off the floor.')
                     end },
                 },
             } } },

@@ -218,9 +218,14 @@ impl Zones {
         }
     }
 
+    /// `red_valley:clayman` is found in `red_valley_monsters` too, where a zone's ordinary monsters and their things are.
     fn number(&self, kind: Kind, name: &str) -> i64 {
         self.lock
             .get(kind, name)
+            .or_else(|| {
+                let (zone, id) = name.split_once(':')?;
+                self.lock.get(kind, &format!("{zone}_monsters:{id}"))
+            })
             .unwrap_or_else(|| panic!("no {kind:?} {name}"))
     }
     pub fn room(&self, name: &str) -> RoomKey {

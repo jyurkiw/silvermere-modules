@@ -32,10 +32,10 @@
     }
   ],
   "items": [
-    { "item": "dry_tea", "pct": 100 },
-    { "item": "dry_tea", "pct": 40 },
-    { "item": "oilskin_breeches", "pct": 6 },
-    { "item": "trader_seaboots", "pct": 6 }
+    { "item": "sallow_mere_monsters:dry_tea", "pct": 100 },
+    { "item": "sallow_mere_monsters:dry_tea", "pct": 40 },
+    { "item": "sallow_mere_monsters:oilskin_breeches", "pct": 6 },
+    { "item": "sallow_mere_monsters:trader_seaboots", "pct": 6 }
   ],
   "cash": { "silver": 20, "gold": 42 },
   "arrive": "From %s, %s comes in.",

@@ -44,7 +44,7 @@
   "items": [
     { "item": "kiln_iron", "pct": 35 },
     { "item": "salamander_gloves", "pct": 35 },
-    { "item": "green_shard", "pct": 100 }
+    { "item": "red_valley_monsters:green_shard", "pct": 100 }
   ],
   "arrive": "From %s, %s settles onto her bricks.",
   "death": "The Kilnwife's door falls open. The light in her goes from white to red, and from red to nothing much."
