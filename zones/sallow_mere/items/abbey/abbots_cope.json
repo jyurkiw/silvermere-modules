@@ -1,0 +1,16 @@
+{
+  "id": "abbots_cope",
+  "like": 853,
+  "name": "the Abbot's cope",
+  "desc": "Cloth of gold, with four hundred little people in the hem, holding up their hands. It's older than that. It's only chance.",
+  "cost": 8200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 111,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "Mana", "value": 22 },
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

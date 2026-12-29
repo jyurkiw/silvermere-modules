@@ -33,6 +33,40 @@ Back an hour after they die, and Wat after three.
 
 Wat needs at least one person away from the fight, and is better with one at each windlass. The windlass rooms have their own monsters.
 
+## How their numbers are made
+
+Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+What each column should be is in [numbers.md](../../../design/realm/numbers.md).
+
+| For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |
+|---|---|---|---|---|---|---|---|---|
+| 20 | 1250 | 215 | 45 | 55 | 3 | 92 | 44 | 8 |
+| 22 | 2000 | 245 | 48 | 58 | 3 | 98 | 49 | 10 |
+| 24 | 2700 | 285 | 51 | 61 | 4 | 102 | 56 | 14 |
+| 26 | 3100 | 320 | 54 | 64 | 4 | 105 | 62 | 18 |
+| 28 | 3700 | 345 | 57 | 67 | 5 | 109 | 63 | 22 |
+
+| Times that | exp | hp | damage | gold | Back after | hpregen |
+|---|---|---|---|---|---|---|
+| an elite | 2 | 1.6 | 1.25 | 3 | its den's 8 minutes | 14 |
+| a part's boss | 15 | 5 | 1.6 | 15 | 1 hour | 35 |
+| Wat Sallow | 50 | 13 | 2.1 | 40 | 3 hours | 60 |
+
+- **`level`** is 10 for all of them, so `exp` is a tenth of what a kill gives.
+- **A blow** does from 0.55 to 1.45 of the damage a round, shared between the blows it has the energy for: 1000 is one blow a round, 500 two. A common one has one, because armour takes the same off each blow.
+- **`genindex`** is what rooms pick a kind by. Something only a den, an event or a fight brings has 0.
+
+| | genindex |
+|---|---|
+| The landing | 3000 ditch eel, 3001 bog bullock, 3002 mudlark |
+| The Reeds | 3100 lantern-man, 3101 butterbump, 3102 eft spearman, 3103 eft netter |
+| The Stilts | 3200 mud wels, 3201 elver knot, 3202 eft raider |
+| The Holms | 3300 wet trader, 3301 holm archer, 3302 holm crab |
+| The Roofs | 3400 slate thief, 3401 mob of gulls, 3402 drowned slater |
+| The Streets | 3500 drowned townsman, 3501 drowned goodwife, 3502 street conger, 3503 drowned watchman |
+| Saint Orrin's | 3600 tallow brother, 3601 choir shade, 3602 stone saint |
+| The Sluices | 3700 wheel-bound man, 3701 weed hag, 3702 blind crab |
+
 ## What was measured
 
 With `tools/balance`, on silvermere-lua's e105fa16, on 2026-12-23: 12 fights each, a character in shop gear of the level, nobody runs, drinks or rests in the fight, and the first of a party to fall loses it for all. Twelve fights is few: a cell can be out by a quarter.

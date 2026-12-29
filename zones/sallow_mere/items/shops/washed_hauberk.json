@@ -1,0 +1,14 @@
+{
+  "id": "washed_hauberk",
+  "like": 419,
+  "name": "washed-up hauberk",
+  "desc": "Somebody's mail, off the bottom of something. It's been scoured white with sand.",
+  "cost": 5200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 220,
+  "dr": 48,
+  "abilities": [
+    { "name": "MinLevel", "value": 21 }
+  ]
+}

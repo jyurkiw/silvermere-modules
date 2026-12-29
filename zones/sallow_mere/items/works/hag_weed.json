@@ -1,0 +1,15 @@
+{
+  "id": "hag_weed",
+  "like": 421,
+  "name": "cloak of long weed",
+  "desc": "Green, and growing. It lies all one way, as if there were a current.",
+  "cost": 3900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 24,
+  "abilities": [
+    { "name": "Mana", "value": 14 },
+    { "name": "ManaRate", "value": 4 },
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

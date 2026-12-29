@@ -1,0 +1,14 @@
+{
+  "id": "crab_plate",
+  "like": 1707,
+  "name": "crab-back plate",
+  "desc": "One shell, front and back, green-black, with hinges where the crab would have wanted them.",
+  "cost": 5200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 268,
+  "dr": 116,
+  "abilities": [
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

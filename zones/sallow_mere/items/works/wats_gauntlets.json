@@ -1,0 +1,15 @@
+{
+  "id": "wats_gauntlets",
+  "like": 1865,
+  "name": "wheel-worn gloves",
+  "desc": "Horsehide, with the palms gone through and patched, and gone through. Twenty-two years on one wheel.",
+  "cost": 8400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 80,
+  "dr": 17,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

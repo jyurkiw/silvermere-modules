@@ -9,9 +9,6 @@ local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local realm = sm.require('packs.realm.realm')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.west')
-local shops = sm.require('packs.sallow_mere.items.shops')
 local rb = kit.rb
 
 local ANSWERS, TIGHT = 6, 60        -- seconds till the rope comes up, and that it stays up
@@ -112,7 +109,7 @@ local LANDING = zone:area{
         F = { id = 'sunk_ferry', name = 'On the Sunk Ferry', flags = kit.SAFE, desc = [[You're in the middle of the river, up to the knees, on something flat. It's the
             roof of the ferry's cabin. She's sitting on the bottom on an even keel, forty foot of oak, with the ferry rope still run through her bow. An
             iron ring sticks up out of the brown water at your feet, and it's the handle of a hatch.]] },
-        L = { id = 'landing', name = 'Nan\'s Landing', flags = kit.SAFE, spawn = kit.person(people.NAN), desc = [[Stone steps come up out of the river to a winch, a bell, and
+        L = { id = 'landing', name = 'Nan\'s Landing', flags = kit.SAFE, spawn = kit.person(sm.id.monster('nan_ferrier')), desc = [[Stone steps come up out of the river to a winch, a bell, and
             a stove in half a barrel. An oak post stands in the water with nicks cut in it, one over another. Everything here has been put where a
             person could find it in the dark, and there's a lamp in the window as well.]],
             commands = kit.reads{ stove = { you = 'There\'s soup on it. There\'s always soup on it, in case.' } } },
@@ -122,13 +119,13 @@ local LANDING = zone:area{
         C = { id = 'causey_head', name = 'The Head of the Causey', flags = kit.SAFE, desc = [[The old road picks itself up here and goes on east, along a bank, with water winking
             on both sides. A milestone says SALLOW 2. Somebody plants marigolds round it. There's a gate with a bell on, to tell people inside
             when anything comes through that isn't people.]] },
-        H = { id = 'leech_house', name = 'The Leech House', flags = kit.SAFE, room_type = 'Shop', shopnum = shops.HEALER, spawn = kit.person(people.HESTER), desc = [[Green light
+        H = { id = 'leech_house', name = 'The Leech House', flags = kit.SAFE, room_type = 'Shop', shopnum = sm.id.shop('leech_house'), spawn = kit.person(sm.id.monster('hester_rudd')), desc = [[Green light
             comes through rows and rows of jars. In every jar something ties itself in a slow bow, and undoes it. There's a clean couch, a bucket,
             and a card in a frame that says NONE OF THEM HAS EVER DIED, and it means the leeches.]] },
-        I = { id = 'the_salvage', name = 'The Salvage', flags = kit.SAFE, room_type = 'Shop', shopnum = shops.SALVAGE, spawn = kit.person(people.SILAS), desc = [[It's all out of
+        I = { id = 'the_salvage', name = 'The Salvage', flags = kit.SAFE, room_type = 'Shop', shopnum = sm.id.shop('the_salvage'), spawn = kit.person(sm.id.monster('silas_wherry')), desc = [[It's all out of
             the water, dried, and sorted by kind. One shelf is nothing but left boots. There are eleven clocks' cases with fish in them, a rocking
             horse, and a wall of ladles. Each has a price tied on, in a beautiful hand.]] },
-        T = { id = 'the_dry_boots', name = 'The Dry Boots', flags = kit.SAFE, spawn = kit.person(people.BARNABY), desc = [[A low, warm room with a fire that's never been let out. Boots
+        T = { id = 'the_dry_boots', name = 'The Dry Boots', flags = kit.SAFE, spawn = kit.person(sm.id.monster('barnaby_tench')), desc = [[A low, warm room with a fire that's never been let out. Boots
             stand all along the hearth in pairs, steaming. The bar's a church door on two barrels. There are beds in the loft, and somebody has
             put a stone bottle in every one of them, on the chance.]] },
         K = { id = 'ferry_house', name = 'The Ferry House', flags = kit.SAFE, desc = [[One room, scrubbed. There's a bed that one person sleeps in, on the left of it. Two coats
@@ -191,7 +188,7 @@ local LANDING = zone:area{
             heron has been using the top of the frame to be sick from.]] },
         R = { id = 'hatch_south', name = 'The South Hatch', spawn = HERD, desc = [[The last drain runs out here, through a hatch, into a creek with no other side that you can see. HATCH THREE, it says. RAISE
             IF. Somebody has had the rest of the board for firewood.]] },
-        O = { id = 'bullocks_island', name = 'The Bullocks\' Island', spawn = kit.elite(kinds.BELLWETHER, { kinds.BULLOCK }, 3), desc = [[Here's a hump of dry ground, trodden to powder, the size of a barn floor.
+        O = { id = 'bullocks_island', name = 'The Bullocks\' Island', spawn = kit.elite(sm.id.monster('bell_bullock'), { sm.id.monster('bog_bullock') }, 3), desc = [[Here's a hump of dry ground, trodden to powder, the size of a barn floor.
             They all stand on it at night, with their tails out and their horns in. There's a drinking trough, and it says SALLOW MARKET on the side. It
             has been filled, by somebody, today.]] },
     },

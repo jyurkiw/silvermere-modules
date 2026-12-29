@@ -8,8 +8,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.east')
-local people = sm.require('packs.sallow_mere.monsters.people')
 local zone = sm.require('packs.sallow_mere.zone')
 sm.require('packs.sallow_mere.areas.h_works')
 
@@ -25,7 +23,7 @@ local function told(text, colour)
     for r in pairs(windlass) do sm.room.tell(zone.map, r, text, colour) end
 end
 
-M.fighting = fight.on{ boss = kinds.WAT, room = 'wats_wheel', round = function(f)
+M.fighting = fight.on{ boss = sm.id.monster('wat_sallow'), room = 'wats_wheel', round = function(f)
     f.water = f.water or 1
     if f:every(RISES) and f.water < TOP then
         f.water = f.water + 1
@@ -41,7 +39,7 @@ M.fighting = fight.on{ boss = kinds.WAT, room = 'wats_wheel', round = function(f
     for _, at in ipairs{ 0.66, 0.33 } do
         if f:below(at) and f:once(at) then
             f:tell('"There\'s people in there!" shouts Wat Sallow. Men come wading out of the dark, leaning, to help him.', 'yellow')
-            f:call(kinds.WHEELBOUND, 2)
+            f:call(sm.id.monster('wheel_bound'), 2)
         end
     end
 end }
@@ -62,7 +60,7 @@ end }
 -- ---------------------------------------------------------------- after
 
 sm.on('monster_loot', function(m)
-    if m.number ~= kinds.WAT then return end
+    if m.number ~= sm.id.monster('wat_sallow') then return end
     M.sits = sm.now() + SITS
     M.come = true
 end)
@@ -71,13 +69,13 @@ local ROOM = zone:room('wats_wheel')
 sm.on('medium_tick', function()
     if M.come then
         M.come = false
-        sm.room.spawn(zone.map, ROOM, { monster = people.WAT, no_delay = true, crowd = true })
+        sm.room.spawn(zone.map, ROOM, { monster = sm.id.monster('wat_at_rest'), no_delay = true, crowd = true })
         sm.room.tell(zone.map, ROOM, 'The coat gets up. There\'s a man in it, only a man, an old one, and he sits down on the edge of the pit and looks about for the rest of you.', 'cyan')
         dbg.log('sallow_mere', 'boss', 'info', 'Wat Sallow can be read to')
     elseif M.sits and sm.now() >= M.sits then
         M.sits = nil
         for _, m in ipairs(sm.room.monsters(zone.map, ROOM)) do
-            if m.number == people.WAT then
+            if m.number == sm.id.monster('wat_at_rest') then
                 m:despawn('nobody read to him')
                 sm.room.tell(zone.map, ROOM, '"I ought to get on," says Wat Sallow, and gets up, and goes to look for his wheel.', 'yellow')
             end

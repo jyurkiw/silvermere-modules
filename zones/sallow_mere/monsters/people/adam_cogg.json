@@ -1,0 +1,76 @@
+{
+  "id": "adam_cogg",
+  "name": "Adam Cogg",
+  "desc": "A broad man in a leather cap, a little thin at the edges, with a pencil behind each ear. He built all this. He was under it, with a grease pot, when it was opened. He says that it went like silk.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 60,
+  "maxhp": 320,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "mallet",
+      "verb": "thumps",
+      "miss_verb": "swings a mallet at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 16,
+      "max": 38,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Adam Cogg says \"Mind the,\" and doesn't finish.",
+  "greeting": "\"Don't touch that,\" says Adam Cogg. \"Nor that. You can touch that, it's a chair. Are you here about the NOISE? It's number two GATE. It's always number two gate.\"",
+  "answers": [
+    {
+      "keyword": "NOISE",
+      "text": "Adam Cogg feels the wall with the flat of his hand.",
+      "run": { "lua": "answers.adam", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "WAT",
+      "text": "Adam Cogg takes both pencils down, and puts them back.",
+      "run": { "lua": "answers.adam", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "KEY",
+      "text": "Adam Cogg feels the wall with the flat of his hand.",
+      "run": { "lua": "answers.adam", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "PIN",
+      "text": "Adam Cogg looks at three holes in a beam.",
+      "run": { "lua": "answers.adam_pins", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"There's three GATES. One, two and three. Shut the lot and the river stays in the river. But he will keep opening them.\""
+    },
+    { "keyword": "SILK", "text": "\"Like silk. I heard it go. I'd just time to be pleased.\"" },
+    {
+      "keyword": "OAK",
+      "text": "\"That's all Shut Wood oak, the ferry's and the gates'. Forty trees. The old lady there made him ask every one by name, and he ran out and started on his cousins.\""
+    },
+    {
+      "keyword": "WHEEL",
+      "text": "\"It takes two to stop that wheel, one at each WINDLASS, east and west. I built it so that no one man could drown a town. He's been managing.\""
+    },
+    {
+      "keyword": "WINDLASS",
+      "text": "\"East side and west side of the pit. HEAVE on it, and the water goes down. It's only a matter of there being somebody there.\""
+    }
+  ]
+}

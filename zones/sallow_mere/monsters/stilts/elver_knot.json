@@ -1,0 +1,39 @@
+{
+  "id": "elver_knot",
+  "notes": "A common one for level 24: design/monsters.md has how its numbers are made.",
+  "name": "elver knot",
+  "desc": "Ten thousand glass eels, each no longer than a needle, all going the same way. It's as high as your chest. You can see the far bank through it, bent.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 230,
+  "maxhp": 228,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 20,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3201,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "pours over",
+      "miss_verb": "pours past",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 29,
+      "max": 77,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "elver_ring", "pct": 3 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The elver knot falls, all at once, with a noise like rain, and is only wet."
+}

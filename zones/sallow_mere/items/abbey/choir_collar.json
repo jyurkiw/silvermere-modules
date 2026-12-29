@@ -1,0 +1,15 @@
+{
+  "id": "choir_collar",
+  "like": 1205,
+  "name": "chorister's ruff",
+  "desc": "Starched linen, and it hums, a little flat.",
+  "cost": 2900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 12,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 14 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

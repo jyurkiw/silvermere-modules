@@ -1,0 +1,15 @@
+{
+  "id": "aldermans_chain",
+  "like": 1205,
+  "name": "alderman's chain",
+  "desc": "Gilt links, and a badge: a ferry, on three waves. There are only the two waves you can see.",
+  "cost": 3800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 15,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

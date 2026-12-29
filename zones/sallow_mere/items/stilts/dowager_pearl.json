@@ -1,0 +1,16 @@
+{
+  "id": "dowager_pearl",
+  "like": 1205,
+  "name": "swallowed pearl",
+  "desc": "A pearl necklace, once somebody's good one. Most of the string's still on it.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 15 },
+    { "name": "MinLevel", "value": 23 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dowager_scales",
+  "like": 1707,
+  "name": "Dowager's scales",
+  "desc": "Each is the size of a saucer, and gold at the edge. She wore them for a hundred years and they're not scratched.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 282,
+  "dr": 122,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 23 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "aldermans_ring",
+  "like": 433,
+  "name": "alderman's seal ring",
+  "desc": "He'd been paid. It's set with a stone he couldn't have bought.",
+  "cost": 3400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 11,
+  "abilities": [
+    { "name": "Mana", "value": 8 },
+    { "name": "ManaRate", "value": 3 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

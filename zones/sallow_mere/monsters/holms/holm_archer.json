@@ -1,0 +1,43 @@
+{
+  "id": "holm_archer",
+  "notes": "A common one for level 24: design/monsters.md has how its numbers are made.",
+  "name": "holm archer",
+  "desc": "She keeps the lookout, with a tarred bow and a pocketful of sunflower seeds. She spits out a husk, and holds up a thumb to see how far off you are. It isn't far.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 270,
+  "maxhp": 242,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 20,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3301,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "shoots",
+      "miss_verb": "shoots at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 34,
+      "max": 89,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "holm_crossbow", "pct": 4 },
+    { "item": "trader_seaboots", "pct": 3 },
+    { "item": "dry_tea", "pct": 10 }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The holm archer looks at her thumb again. It's a good deal closer.",
+  "names": { "before": ["freckled", "one-eared", "bored"], "keep": true }
+}

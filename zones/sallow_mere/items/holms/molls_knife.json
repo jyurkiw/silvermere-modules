@@ -1,0 +1,19 @@
+{
+  "id": "molls_knife",
+  "like": 1904,
+  "name": "Moll Dravitt's other knife",
+  "desc": "Everybody was watching the first one.",
+  "cost": 6800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 24,
+  "speed": 1650,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "BackstabAv", "value": 14 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "oilcloth_hat",
+  "like": 1875,
+  "name": "paper-boat hat",
+  "desc": "Folded out of oilcloth, very exactly. Minnow says that it will float if you don't need it any more.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 41,
+  "dr": 3,
+  "abilities": [
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 22 }
+  ]
+}

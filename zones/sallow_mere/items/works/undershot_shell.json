@@ -1,0 +1,15 @@
+{
+  "id": "undershot_shell",
+  "like": 1707,
+  "name": "plate of the Undershot",
+  "desc": "Blue-black shell with a year in every ridge of it. There are more than you'd care to count.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 306,
+  "dr": 128,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "the_bellman",
+  "notes": "A boss for level 26: design/monsters.md has how its numbers are made.",
+  "name": "the Bellman",
+  "desc": "Jabez Gadd, bellman of Sallow, seven feet high in his hat. He was paid to wake them, and he was paid more to wait. He walks up and down the square with a bell as big as a bucket, and cries the hour, and that all's well.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4650,
+  "maxhp": 1600,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings his bell down on",
+      "miss_verb": "swings his bell at",
+      "pct": 100,
+      "accuracy": 105,
+      "min": 27,
+      "max": 72,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "moot_key", "pct": 100 },
+    { "item": "bellmans_bell", "pct": 35 },
+    { "item": "bellmans_coat", "pct": 30 },
+    { "item": "bellmans_lantern", "pct": 35 }
+  ],
+  "cash": { "silver": 20, "gold": 270 },
+  "arrive": "From %s, %s comes in.",
+  "death": "\"All's,\" says the Bellman, and stops, and thinks about it, and takes off his hat."
+}

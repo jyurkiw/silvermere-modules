@@ -1,0 +1,14 @@
+{
+  "id": "eelskin_jack",
+  "like": 854,
+  "name": "eelskin jack",
+  "desc": "Forty eels went into this. It's black, and close, and nothing gets a grip on it.",
+  "cost": 3200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 164,
+  "dr": 17,
+  "abilities": [
+    { "name": "MinLevel", "value": 21 }
+  ]
+}

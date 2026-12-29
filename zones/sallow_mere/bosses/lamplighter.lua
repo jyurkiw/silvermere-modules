@@ -4,13 +4,12 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.west')
 sm.require('packs.sallow_mere.areas.b_reeds')
 
 local HEALS, MOST, LIGHTS = 14, 4, 3      -- hit points a round for each lamp; lamps; rounds between two of them
 local COUNT = { 'one lamp', 'two lamps', 'three lamps', 'four lamps' }
 
-local fighting = fight.on{ boss = kinds.LAMPLIGHTER, room = 'last_lamp', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('the_lamplighter'), room = 'last_lamp', round = function(f)
     f.lamps = f.lamps or 0
     if f:every(LIGHTS, 2) and f.lamps < MOST then
         f.lamps = f.lamps + 1

@@ -1,0 +1,45 @@
+{
+  "id": "perrin_withy",
+  "name": "Perrin Withy",
+  "desc": "A young man with a mouth full of copper nails. He has a boat upside down on trestles, and is putting back a plank that something has bitten through.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 85,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Perrin Withy swallows a nail.",
+  "greeting": "\"Mmf,\" says Perrin Withy, and takes out the nails. \"Everything on that wall's for sale. LIST, BUY. If you're going round by the posts, would you look at my TRAPS?\"",
+  "answers": [
+    {
+      "keyword": "TRAP",
+      "text": "Perrin counts on his fingers, with a nail in each.",
+      "run": { "lua": "answers.perrin", "notes": "Gives and ends quests, or talks about them." }
+    },
+    { "keyword": "BITE", "text": "\"That? That's her. She was only turning round.\"" },
+    { "keyword": "BOAT", "text": "\"I've built nine. We've got two.\"" }
+  ]
+}

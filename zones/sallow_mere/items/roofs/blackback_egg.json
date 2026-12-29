@@ -1,0 +1,15 @@
+{
+  "id": "blackback_egg",
+  "like": 1205,
+  "name": "half an eggshell",
+  "desc": "Brown, with black spots, and hard as a plate. It hangs round your neck like a gorget. The other half's walking about somewhere.",
+  "cost": 5600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 17,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

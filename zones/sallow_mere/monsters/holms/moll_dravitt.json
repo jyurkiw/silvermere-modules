@@ -1,0 +1,55 @@
+{
+  "id": "moll_dravitt",
+  "notes": "A boss for level 24: design/monsters.md has how its numbers are made.",
+  "name": "Moll Dravitt",
+  "desc": "A handsome woman of forty in an admiral's coat, sitting on a barrel of lamp oil, peeling an apple. The knife's in her right hand, and you're watching it. \"You'll have come over the causeway,\" she says. \"It's not there now, love.\"",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4050,
+  "maxhp": 1425,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts",
+      "miss_verb": "feints at",
+      "pct": 60,
+      "accuracy": 102,
+      "min": 16,
+      "max": 43,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "stabs, with the other knife,",
+      "miss_verb": "feints at",
+      "pct": 40,
+      "accuracy": 102,
+      "min": 16,
+      "max": 43,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "bell_clapper", "pct": 100 },
+    { "item": "molls_knife", "pct": 35 },
+    { "item": "molls_coat", "pct": 30 },
+    { "item": "molls_hat", "pct": 35 }
+  ],
+  "cash": { "silver": 20, "gold": 210 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Moll Dravitt looks down at herself, and laughs, and says \"Well, that's the coat gone.\""
+}

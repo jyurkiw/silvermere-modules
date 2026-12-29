@@ -1,0 +1,91 @@
+{
+  "id": "pip_highwater",
+  "name": "Pip Highwater",
+  "desc": "A young man with very long toes, sitting on a chimney pot with a boathook over his knees. He was born on the ridge of the moot hall, at about two in the morning, twenty-two years ago. He's never stood on the ground.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 240,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "hook",
+      "verb": "hooks",
+      "miss_verb": "swings a boathook at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Pip Highwater slides down the slates, and goes in with hardly a splash.",
+  "greeting": "\"Mind the edge,\" says Pip Highwater. \"You've got ground-feet, I can hear them. If it's about the BELL, that isn't me. If it's about the TOWN, it's downstairs.\"",
+  "answers": [
+    {
+      "keyword": "BELL",
+      "text": "Pip looks across the roofs at the moot hall.",
+      "run": { "lua": "answers.pip", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "TOWN",
+      "text": "Pip looks down the chimney.",
+      "run": { "lua": "answers.pip", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "BOOK",
+      "text": "Pip looks down the chimney.",
+      "run": { "lua": "answers.pip", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "ABBOT",
+      "text": "Pip looks north, where the light is.",
+      "run": { "lua": "answers.pip", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "MOTHER",
+      "text": "Pip turns the boathook over and over.",
+      "run": {
+        "lua": "answers.pip_mother",
+        "notes": "Gives and ends quests, or talks about them."
+      }
+    },
+    {
+      "keyword": "GULL",
+      "text": "\"The big one? She's only got the one trick,\" says Pip. \"I was nine. I lived under that BELL for a week.\""
+    },
+    {
+      "keyword": "GROUND",
+      "text": "\"Is it true that it doesn't move at all? How do you know that you're awake?\""
+    },
+    {
+      "keyword": "DOWNSTAIRS",
+      "text": "\"I don't go. They're people, and I don't know what to say to them. The BELLMAN goes round. He's got a word he likes to hear, about what time it is. They say you just look at the CLOCK.\""
+    },
+    { "keyword": "CLOCK", "text": "\"On the moot hall. It stopped. It's right once a night.\"" },
+    {
+      "keyword": "BELLMAN",
+      "text": "\"All's well, he says. Every hour. He's never been right yet.\""
+    },
+    {
+      "keyword": "STAIRS",
+      "text": "\"The Eels has a stair, and there's one in the school, and the loft in Tanner's Row. When it's coming up, use them. The chimneys work as well, but it's hard on your hat.\""
+    },
+    {
+      "keyword": "GULL",
+      "text": "\"He sells people their own spoons. I like him. He came up here for a week, nine years ago.\""
+    }
+  ]
+}

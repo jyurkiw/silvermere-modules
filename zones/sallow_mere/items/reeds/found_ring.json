@@ -1,0 +1,14 @@
+{
+  "id": "found_ring",
+  "like": 433,
+  "name": "ring out of the mud",
+  "desc": "Thin gold. TO MY OWN, it says inside, and it doesn't say whose.",
+  "cost": 1300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 9,
+  "abilities": [
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

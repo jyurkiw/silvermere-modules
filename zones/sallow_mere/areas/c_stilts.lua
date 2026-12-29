@@ -5,9 +5,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.west')
-local shops = sm.require('packs.sallow_mere.items.shops')
 local reeds = sm.require('packs.sallow_mere.areas.b_reeds')
 local rb = kit.rb
 
@@ -55,13 +52,13 @@ zone:area{
             ever been taken off this end. A boy with a paddle turns the chips, and doesn't turn his back.]] },
         O = { id = 'the_hearthstone', name = 'The Hearthstone', flags = kit.SAFE, desc = [[In the middle of the village there's a real stone, as big as a table. They floated it here on nine boats. A fire's always burning
             on it, and it's the only thing on the Stilts that never moves. People touch it with a foot as they go by. An oak post goes down past it, with nicks cut in it.]] },
-        P = { id = 'withys_yard', name = 'Withy\'s Yard', flags = kit.SAFE, room_type = 'Shop', shopnum = shops.BOATYARD, spawn = kit.person(people.PERRIN), desc = [[Shavings, pitch, and a boat on trestles
+        P = { id = 'withys_yard', name = 'Withy\'s Yard', flags = kit.SAFE, room_type = 'Shop', shopnum = sm.id.shop('the_boatyard'), spawn = kit.person(sm.id.monster('perrin_withy')), desc = [[Shavings, pitch, and a boat on trestles
             with a bite out of it. Tools and weapons hang all together on one wall, because out here there isn't a lot of difference. A row of
             half-models goes along a beam, nine of them. Seven have a black thread round.]] },
-        g = { id = 'gammers_house', name = 'Gammer Hasp\'s House', flags = kit.SAFE, spawn = kit.person(people.GAMMER), desc = [[The room's lined with bread tins, bright as mirrors. They're from her sister's shop, they
+        g = { id = 'gammers_house', name = 'Gammer Hasp\'s House', flags = kit.SAFE, spawn = kit.person(sm.id.monster('gammer_hasp')), desc = [[The room's lined with bread tins, bright as mirrors. They're from her sister's shop, they
             floated. Thirty-one stools stand round the walls. A string comes up through the floor beside the chair, with a bell on it, and the
             other end's a long way down, tied on to nobody's quite sure what.]] },
-        h = { id = 'net_loft', name = 'The Net Loft', flags = kit.SAFE, spawn = kit.person(people.MINNOW), desc = [[Dry nets are heaped to the rafters, and it's the softest place for miles. Travellers sleep here. A small person
+        h = { id = 'net_loft', name = 'The Net Loft', flags = kit.SAFE, spawn = kit.person(sm.id.monster('minnow')), desc = [[Dry nets are heaped to the rafters, and it's the softest place for miles. Travellers sleep here. A small person
             has a corner of it, with a pot of ink, a lot of oiled paper, and a chart of the whole mere drawn from guesses. There's a
             question mark over almost everything.]] },
         H = { id = 'eel_house', name = 'The Eel House', flags = kit.SAFE, desc = [[A long tank with a lid runs down the middle, and it's full, and all of it's moving. Two women in leather sleeves are sorting, big, small, and "Oh, put that BACK." Supper's laid at
@@ -110,7 +107,7 @@ zone:area{
             [[The posts are scarred, all at one height. Scales are stuck in the grooves, each as big as a saucer, gold at the edge. They're quite fresh.]] },
             details = { 'A drip falls. The rings go out, and meet some others.', 'The whole village shifts its weight.', 'A plate comes down past you, turning, very white, and goes on down.' } },
         ['1'] = { like = 'u', name = 'A Hole Under the Boards', spawn = kit.lair(3200, 3201, 2) },
-        B = { id = 'dowagers_hall', name = 'The Dowager\'s Hall', spawn = kit.boss(kinds.DOWAGER), light = -100, desc = [[The floor drops away. It's the deep place in the middle, with the four great posts of the Hearthstone standing in it. Each of those has a rope round it at the
+        B = { id = 'dowagers_hall', name = 'The Dowager\'s Hall', spawn = kit.boss(sm.id.monster('the_dowager')), light = -100, desc = [[The floor drops away. It's the deep place in the middle, with the four great posts of the Hearthstone standing in it. Each of those has a rope round it at the
             waterline, with loops, for holding on to. They're new ropes. The old ones have been bitten through. A string goes down past you into the dark, and it's quite taut.]] },
     },
     links = { { 'under_2_0', rb.U, 'stilts_6_4' } },

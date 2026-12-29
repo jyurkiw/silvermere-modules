@@ -4,12 +4,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
 sm.require('packs.sallow_mere.areas.d_holms')
 
 local EVERY, BURNS, LASTS = 5, 30, 6
 
-local fighting = fight.on{ boss = kinds.MOLL, room = 'molls_room', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('moll_dravitt'), room = 'molls_room', round = function(f)
     f.alight = f.alight or {}
     for _, p in ipairs(f.players) do
         local left = f.alight[p.name]
@@ -22,8 +21,8 @@ local fighting = fight.on{ boss = kinds.MOLL, room = 'molls_room', round = funct
     for _, at in ipairs{ 0.66, 0.33 } do
         if f:below(at) and f:once(at) then
             f:tell('Moll Dravitt puts two fingers in her mouth, and whistles. There are boots on the red carpet.', 'yellow')
-            f:call(kinds.TRADER, 1)
-            f:call(kinds.ARCHER, 1)
+            f:call(sm.id.monster('wet_trader'), 1)
+            f:call(sm.id.monster('holm_archer'), 1)
             return
         end
     end

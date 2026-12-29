@@ -5,8 +5,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
-local kinds = sm.require('packs.sallow_mere.monsters.events')
-local things = sm.require('packs.sallow_mere.items.things')
 sm.require('packs.sallow_mere.areas.a_landing')
 sm.require('packs.sallow_mere.areas.b_reeds')
 
@@ -15,7 +13,7 @@ local LOTS, EACH, ENOUGH = 3, 3, 5       -- parties of them, how many in each, a
 local PAYS, PENNIES = 70, 3
 
 local function room(id) return { map = MAP, room = zone:room(id) } end
-local P, L = kinds.PASSENGER, kinds.PALE_LANTERN
+local P, L = sm.id.monster('drowned_passenger'), sm.id.monster('pale_lantern')
 
 local function done(ev)
     if ev.data.sent < LOTS or #ev:bands('passengers') > 0 then return end
@@ -76,7 +74,7 @@ events.define{
             local p = r.player
             if p and p.map == MAP then
                 p:give{ gold = PAYS }
-                for _ = 1, PENNIES do p:give(things.GRAVE_PENNY) end
+                for _ = 1, PENNIES do p:give(sm.id.item('grave_penny')) end
                 p:tell(('There\'s %d gold in your pocket that wasn\'t there, and it\'s wet, and %d pennies, for the ferry.'):format(PAYS, PENNIES), 'yellow')
             end
         end

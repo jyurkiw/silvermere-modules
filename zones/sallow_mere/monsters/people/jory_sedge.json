@@ -1,0 +1,61 @@
+{
+  "id": "jory_sedge",
+  "name": "Jory Sedge",
+  "desc": "A reed-cutter, brown as his reeds, and thin with being out all night. He's sitting with his back to the east and his hat pulled down. He asks you to stand between him and the lights.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 240,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "hook",
+      "verb": "hooks",
+      "miss_verb": "swings a reed-hook at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 10,
+      "max": 26,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Jory Sedge's hat comes off, and he looks at the lights, and smiles.",
+  "greeting": "\"Say something,\" says Jory Sedge. \"Say something they wouldn't say. All right. You're real. Did NAN send you? Sit where I can't see the LIGHTS.\"",
+  "answers": [
+    {
+      "keyword": "NAN",
+      "text": "Jory feels for his hat, and it's on.",
+      "run": { "lua": "answers.jory", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "LIGHTS",
+      "text": "Jory won't turn round.",
+      "run": { "lua": "answers.jory", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "STILTS",
+      "text": "Jory points with his thumb, over his shoulder.",
+      "run": { "lua": "answers.jory", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "EFTS",
+      "text": "\"They were here before us. They count in sixes and they don't like being asked. There's an OLD one, north side, that'll talk. I sold him a hat.\""
+    },
+    {
+      "keyword": "TRACK",
+      "text": "\"White stones is the track. It's got white stones on it because I put them there. If there's a lantern and no stones, that's not a track.\""
+    }
+  ]
+}

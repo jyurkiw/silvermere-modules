@@ -1,0 +1,18 @@
+{
+  "id": "gutting_knife",
+  "like": 68,
+  "name": "gutting knife",
+  "desc": "Thin, bright and curved the wrong way. It's opened more eels than there are stars.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 16,
+  "speed": 1100,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "BackstabAv", "value": 14 },
+    { "name": "MinLevel", "value": 21 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

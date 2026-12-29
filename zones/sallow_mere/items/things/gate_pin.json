@@ -1,0 +1,9 @@
+{
+  "id": "gate_pin",
+  "like": 1100,
+  "name": "gate pin",
+  "desc": "A pin of black oak as long as your forearm, with an S burned in the head. It holds up a gate, or it did.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sunday_shawl",
+  "like": 421,
+  "name": "Sunday shawl",
+  "desc": "Black lace, never quite dry. It was put on in a hurry over a nightgown.",
+  "cost": 2300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 23,
+  "abilities": [
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

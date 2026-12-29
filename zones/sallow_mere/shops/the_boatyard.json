@@ -1,0 +1,15 @@
+{
+  "id": "the_boatyard",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Withy's Yard",
+  "items": [
+    { "item": "eel_glaive", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "gutting_knife", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "stilt_mallet", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "eelskin_jack", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "eelskin_boots", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "washed_hauberk", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "punt_board", "stock": 2, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

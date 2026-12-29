@@ -1,0 +1,15 @@
+{
+  "id": "six_spot_charm",
+  "like": 1868,
+  "name": "six-spot bangle",
+  "desc": "Bog oak, with six orange dots. An eft that sees it will still try to spear you, but he'll be sorry.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 15,
+  "dr": 8,
+  "abilities": [
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 22 }
+  ]
+}

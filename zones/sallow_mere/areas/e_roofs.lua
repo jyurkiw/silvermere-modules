@@ -6,9 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
-local shops = sm.require('packs.sallow_mere.items.shops')
 local reeds = sm.require('packs.sallow_mere.areas.b_reeds')
 local rb = kit.rb
 
@@ -85,14 +82,14 @@ local roofs = zone:area{
             eels, looking surprised. There's a wide stair down. It smells of beer and river, about half and half.]] },
         R = { id = 'tanners_loft', name = 'The Loft in Tanner\'s Row', spawn = ROOF, desc = [[Hides have been hanging up here for twenty-two years, and they've cured. Nobody'll ever want for boots. A ladder goes down through a hatch into the shop, and somebody's painted
             the rungs white, to be seen from below, in a hurry, in the dark.]] },
-        F = { id = 'foremans_roof', name = 'The Corn Exchange', spawn = kit.elite(kinds.FOREMAN, { kinds.THIEF }, 3), desc = [[It had a dome, all lead, and they're three-quarters of the way round it. The gang's got a brazier going and a crane up. The plans are spread on a drawing board, held
+        F = { id = 'foremans_roof', name = 'The Corn Exchange', spawn = kit.elite(sm.id.monster('lead_foreman'), { sm.id.monster('slate_thief') }, 3), desc = [[It had a dome, all lead, and they're three-quarters of the way round it. The gang's got a brazier going and a crane up. The plans are spread on a drawing board, held
             down with somebody's silver. MOOT HALL, it says, next, and there's a tick by everything before it.]] },
-        M = { id = 'moot_roof', name = 'The Roof of the Moot Hall', spawn = kit.boss(kinds.BLACKBACK), desc = [[It's the highest roof in Sallow, and it's white from end to end. The clock's under your feet, both hands straight up.
+        M = { id = 'moot_roof', name = 'The Roof of the Moot Hall', spawn = kit.boss(sm.id.monster('the_black_back')), desc = [[It's the highest roof in Sallow, and it's white from end to end. The clock's under your feet, both hands straight up.
             Behind it hangs the bell, as big as a hut, a yard off the slates, with nothing in its mouth to ring it. That isn't white: there's a clean dry patch under it, and scratched on the
             inside, at about the height of a boy, five short lines, and "MISSED".]] },
-        P = { id = 'pips_loft', name = 'Pip\'s Loft', flags = kit.SAFE, spawn = kit.person(people.PIP), desc = [[It was the pigeon loft, and there are still some, and they pay rent. It has a stove, a bed that hangs from ropes, and a carpet up on the wall, because he'd heard that you
+        P = { id = 'pips_loft', name = 'Pip\'s Loft', flags = kit.SAFE, spawn = kit.person(sm.id.monster('pip_highwater')), desc = [[It was the pigeon loft, and there are still some, and they pay rent. It has a stove, a bed that hangs from ropes, and a carpet up on the wall, because he'd heard that you
             have them. In one corner there's a cradle made out of a drum. He's kept a hen in it.]] },
-        G = { id = 'the_high_shop', name = 'The High Shop', flags = kit.SAFE, room_type = 'Shop', shopnum = shops.HIGH_SHOP, spawn = kit.person(people.GULL), desc = [[A greenhouse, on a flat roof, with a counter. Everything hangs from the iron on
+        G = { id = 'the_high_shop', name = 'The High Shop', flags = kit.SAFE, room_type = 'Shop', shopnum = sm.id.shop('the_high_shop'), spawn = kit.person(sm.id.monster('jonas_gull')), desc = [[A greenhouse, on a flat roof, with a counter. Everything hangs from the iron on
             strings, out of the wet, and turns: coats, swords, a stuffed bear. It's the only shop in the world that's shut if it's windy. There's a coil of rope for customers.]] },
         T = { id = 'town_hatch', name = 'The Town Hatch', spawn = ROOF, desc = [[A brick turret stands up out of the water, with an iron door, and TOWN HATCH on it, and BY ORDER. Inside's a hand-wheel, painted red, as wide as your arms. A plate says:
             TO LET HER DOWN, TURN. Below, under the paint, it says, MAY WANT TWO. There's grease on the spindle.]] },

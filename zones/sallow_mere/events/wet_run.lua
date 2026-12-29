@@ -6,7 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
-local kinds = sm.require('packs.sallow_mere.monsters.events')
 sm.require('packs.sallow_mere.areas.a_landing')
 sm.require('packs.sallow_mere.areas.d_holms')
 
@@ -14,7 +13,7 @@ local MAP = zone.map
 local PAYS = 60
 
 local function room(id) return { map = MAP, room = zone:room(id) } end
-local C, R = kinds.COXSWAIN, kinds.RUNNER
+local C, R = sm.id.monster('dravitts_coxswain'), sm.id.monster('cargo_runner')
 
 events.define{
     id = 'wet_run', name = 'The wet run',

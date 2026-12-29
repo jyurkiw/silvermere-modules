@@ -1,0 +1,9 @@
+{
+  "id": "sluice_key",
+  "like": 1100,
+  "name": "sluice-house key",
+  "desc": "It's the shape of a crank more than of a key. The abbot wore it next his skin.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

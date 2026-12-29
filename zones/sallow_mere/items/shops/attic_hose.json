@@ -1,0 +1,13 @@
+{
+  "id": "attic_hose",
+  "like": 1847,
+  "name": "attic hose",
+  "desc": "Good grey wool. Moths have been at one knee, and drowned.",
+  "cost": 1200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 26,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

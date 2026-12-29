@@ -1,0 +1,21 @@
+{
+  "id": "abbots_crook",
+  "like": 871,
+  "name": "the Abbot's crook",
+  "desc": "Silver, with a lamp where the curl of it should close. It's very good at showing people where the door is.",
+  "cost": 8800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 18,
+  "speed": 1300,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "Mana", "value": 28 },
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Quality", "value": 4 },
+    { "name": "Spellcasting", "value": 5 }
+  ]
+}

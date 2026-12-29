@@ -1,0 +1,17 @@
+{
+  "id": "slaters_hammer",
+  "like": 1069,
+  "name": "slater's hammer",
+  "desc": "A pick at one end and a blade at the other. He never dropped it, all the way down.",
+  "cost": 2700,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 23,
+  "speed": 1950,
+  "accuracy": 9,
+  "abilities": [
+    { "name": "MinLevel", "value": 24 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

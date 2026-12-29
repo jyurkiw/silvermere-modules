@@ -1,0 +1,16 @@
+{
+  "id": "wardens_maul",
+  "like": 1208,
+  "name": "gate warden's maul",
+  "desc": "For persuading an oak gate in winter.",
+  "cost": 4600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 12,
+  "maxdmg": 40,
+  "speed": 3000,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

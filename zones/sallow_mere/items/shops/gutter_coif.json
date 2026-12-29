@@ -1,0 +1,14 @@
+{
+  "id": "gutter_coif",
+  "like": 1859,
+  "name": "leadwork coif",
+  "desc": "It comes down to the shoulders. The rain sounds different in it.",
+  "cost": 2900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 69,
+  "dr": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

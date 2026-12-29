@@ -1,0 +1,51 @@
+{
+  "id": "minnow",
+  "name": "Minnow",
+  "desc": "A girl of about nine, brown and quick, with ink on her nose. She's lying on her stomach with her arm through a gap in the boards, letting something go.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 90,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "foot",
+      "verb": "kicks",
+      "miss_verb": "kicks at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 1,
+      "max": 4,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "You did that. It's very quiet on the Stilts.",
+  "greeting": "\"Shh,\" says Minnow. \"There goes another one. That's a hundred and six. Have you come from where the BOATS go?\"",
+  "answers": [
+    {
+      "keyword": "BOAT",
+      "text": "Minnow gets up on her elbows.",
+      "run": { "lua": "answers.minnow", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "GAMMER",
+      "text": "\"She's my gran. She's everybody's gran. She says that there isn't anybody else, but where does the tea come from?\""
+    },
+    {
+      "keyword": "PIP",
+      "text": "\"Who's Pip? Is he somebody? How old is he? What does he live on?\""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "saints_hand",
+  "like": 1865,
+  "name": "saint's hands",
+  "desc": "Stone gauntlets with the fingers just parted, to bless you.",
+  "cost": 4000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 70,
+  "dr": 15,
+  "abilities": [
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

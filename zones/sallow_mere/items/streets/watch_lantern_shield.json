@@ -1,0 +1,14 @@
+{
+  "id": "watch_lantern_shield",
+  "like": 857,
+  "name": "watchman's shutter",
+  "desc": "A door shutter he took up when his shield went. THE WATCH, he's chalked on it.",
+  "cost": 3300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 81,
+  "dr": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

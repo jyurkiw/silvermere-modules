@@ -68,7 +68,7 @@ It stops the load, saying where, on a way that leads nowhere, a room out of the 
 | Call | Does |
 |---|---|
 | `story:quest{ ... }` | defines a quest, below. After the areas its places are in |
-| `story:giver{ clause, quests, starts, ends, idle }` | the `sm.clause` of a person's ASK answer. They talk about the first quest of the list that isn't finished: give it, say it again, or pay for it. `starts` lists quests somebody else pays for, `ends` those somebody else gave. `idle` is what they say with nothing left |
+| `story:giver{ clause, quests, starts, ends, idle }` | the `sm.clause` of a person's ASK answer. It also returns the function, for a person in JSON (below), and then `clause` is left out. They talk about the first quest of the list that isn't finished: give it, say it again, or pay for it. `starts` lists quests somebody else pays for, `ends` those somebody else gave. `idle` is what they say with nothing left |
 | `story:start(p, key)` | starts a quest without a giver: a letter found, a door opened |
 | `story:deed(p, key, id)` | the player has done a deed of the quest |
 | `story:state(p, key)`, `story:did(p, key, id)`, `story:ready(p, key)` | how far they are |
@@ -91,6 +91,24 @@ It stops the load, saying where, on a way that leads nowhere, a room out of the 
 | `on_start`, `on_finish` | `function(p)` |
 
 A character who must train before gaining any more experience is told so and keeps what they brought.
+
+### People in JSON
+
+A person's JSON file loads before the story does, so its `run` can't name a file of `story/`. It names the zone's `answers.lua`, and that
+finds the story's function when somebody asks:
+
+```lua
+-- answers.lua: story/main.lua and story/side.lua each return a table with these functions in it
+return realm.answers('red_valley', { main = { 'corrie', 'marl' }, side = { 'cook' } })
+```
+
+```lua
+-- story/main.lua
+M.corrie = story:giver{ quests = { 'props' }, idle = '"Mind the props."' }
+```
+
+and in `monsters/people/tam_corrie.json`, `"run": { "lua": "answers.corrie" }`. A name that isn't in `answers.lua` stops the load. One that
+its story file doesn't return is in `realm.unanswered()`, which the tests of every zone look at.
 
 `realm.has(p, 'pack:word')` and `realm.mark(p, 'pack:word')` read and give marks by hand, and `realm.installed('pack')` says whether a zone is
 installed, once play has begun.

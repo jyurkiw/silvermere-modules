@@ -1,0 +1,15 @@
+{
+  "id": "gull_cloak",
+  "like": 421,
+  "name": "gull-wing cloak",
+  "desc": "White and black, and it smells of herring. On a ridge in a wind you weigh about half.",
+  "cost": 2200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 23,
+  "dr": 1,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

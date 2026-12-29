@@ -1,0 +1,43 @@
+{
+  "id": "weed_hag",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "weed hag",
+  "desc": "A heap of green weed that has got hold of the idea of an old woman, from the ones who've gone by. It has the shawl nearly right. The face it leaves for you to fill in.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 370,
+  "maxhp": 293,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 67,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3701,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "wraps",
+      "miss_verb": "trails at",
+      "pct": 100,
+      "accuracy": 109,
+      "min": 24,
+      "max": 64,
+      "energy": 1000
+    }
+  ],
+  "spells": [
+    { "spell": "weed_cast", "pct": 42 }
+  ],
+  "items": [
+    { "item": "hag_weed", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The weed hag lies down all one way, and somebody might have left it there to dry.",
+  "names": { "before": ["long", "green", "whispering"], "keep": true }
+}

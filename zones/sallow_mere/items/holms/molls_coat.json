@@ -1,0 +1,15 @@
+{
+  "id": "molls_coat",
+  "like": 854,
+  "name": "admiral's coat",
+  "desc": "A blue coat with gold on the cuffs, off an admiral. It's been taken in at the waist, and there's mail under the lining.",
+  "cost": 7800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 186,
+  "dr": 20,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

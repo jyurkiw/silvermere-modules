@@ -1,0 +1,18 @@
+{
+  "id": "abbots_morningstar",
+  "like": 1069,
+  "name": "censer",
+  "desc": "Three pounds of silver, on a chain, full of hot coals. He swung it at the poor.",
+  "cost": 7800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 11,
+  "maxdmg": 27,
+  "speed": 1980,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

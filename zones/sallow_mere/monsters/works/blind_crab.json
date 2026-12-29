@@ -1,0 +1,41 @@
+{
+  "id": "blind_crab",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "blind crab",
+  "desc": "It's a crayfish, the size of a bull calf, and it's as white as a candle. It hasn't got eyes. It has feelers as long as whips, and has just put one of them, very lightly, on your face.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 389,
+  "maxhp": 362,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 8,
+  "magicres": 60,
+  "bsdefense": 25,
+  "followpct": 20,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3702,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "shuts a claw on",
+      "miss_verb": "clacks at",
+      "pct": 100,
+      "accuracy": 109,
+      "min": 35,
+      "max": 91,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "blind_claw", "pct": 4 },
+    { "item": "crab_meat", "pct": 20 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The blind crab feels all round itself for whatever it was, and stops.",
+  "names": { "before": ["white", "long-clawed", "dripping"], "keep": true }
+}

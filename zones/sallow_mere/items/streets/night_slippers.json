@@ -1,0 +1,14 @@
+{
+  "id": "night_slippers",
+  "like": 1845,
+  "name": "wet slippers",
+  "desc": "Carpet slippers. They leave prints that go on for a while after you've stopped.",
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 25,
+  "abilities": [
+    { "name": "ManaRate", "value": 3 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

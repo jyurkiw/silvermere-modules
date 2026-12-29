@@ -1,0 +1,15 @@
+{
+  "id": "boatswains_call",
+  "like": 1205,
+  "name": "boatswain's whistle",
+  "desc": "Silver, on a plaited cord. There's one note that only dogs and smugglers hear.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 14,
+  "dr": 2,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

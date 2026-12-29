@@ -1,0 +1,9 @@
+{
+  "id": "roof_lead",
+  "like": 1100,
+  "name": "roll of roof lead",
+  "desc": "Stripped off somebody's valley gutter, and rolled up like a carpet.",
+  "weight": 20,
+  "cost": 36,
+  "currency": "Gold"
+}

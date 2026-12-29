@@ -6,8 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.east')
 local reeds = sm.require('packs.sallow_mere.areas.b_reeds')
 local rb = kit.rb
 
@@ -65,7 +63,7 @@ zone:area{
             PLEASE.]] },
         d = { id = 'abbey_porch', name = 'Behind the Door', spawn = HOUSE, desc = [[Two bars as thick as your body lie across the great door in iron brackets. Behind you, and out there, somebody knocks. Two knocks, and not hard. The candles all lean towards it, and lean
             back.]] },
-        O = { id = 'porters_cell', name = 'The Porter\'s Cell', flags = kit.SAFE, spawn = kit.person(people.OSWIN), desc = [[A bed, a brazier, a crucifix, and a string running out through the keyhole with a cork on. It's the one place on the Rock that smells of people. He's cut a line in the door-post for every
+        O = { id = 'porters_cell', name = 'The Porter\'s Cell', flags = kit.SAFE, spawn = kit.person(sm.id.monster('brother_oswin')), desc = [[A bed, a brazier, a crucifix, and a string running out through the keyhole with a cork on. It's the one place on the Rock that smells of people. He's cut a line in the door-post for every
             knock that he heard. They go all the way round the room.]] },
         n = { name = 'The Nave', spawn = HOUSE, light = -20, detail_pct = 65, texts = {
             [[Pillars go up into the dark and don't seem to arrive. Candles stand on every ledge, hundreds, and all alight. There's nobody lighting them. The wax has come down over the
@@ -104,7 +102,7 @@ zone:area{
             strangers. It's very clear.]] },
         ['2'] = { id = 'refectory_end', name = 'The High Table', spawn = kit.lair(3600, 3600, 3), desc = [[The brothers sit in a row down one side, as in a painting, and all of them are lit. It's quite a cheerful sight, from the door. Then they all turn round, and the shadows go the other
             way.]] },
-        L = { id = 'the_stores', name = 'The Stores', spawn = kit.elite(kinds.CELLARER, { kinds.TALLOW }, 3), desc = [[Flour, hams, cheeses, forty barrels of beer. It's all here still. He never gave any of it out. There's an inventory on the door, in his writing, right up to the last week, and under OPENING
+        L = { id = 'the_stores', name = 'The Stores', spawn = kit.elite(sm.id.monster('the_cellarer'), { sm.id.monster('tallow_brother') }, 3), desc = [[Flour, hams, cheeses, forty barrels of beer. It's all here still. He never gave any of it out. There's an inventory on the door, in his writing, right up to the last week, and under OPENING
             STOCK and CLOSING STOCK it's the same number.]] },
         h = { name = 'The Abbot\'s Lodging', spawn = HOUSE, texts = {
             [[It's carpeted. There's a good fire, and good chairs, and a map of the abbey as it's going to be, with two more towers. They're marked, in pencil: 100. 150. That leaves fifty.]],
@@ -169,7 +167,7 @@ zone:area{
 zone:area{
     id = 'light', at = { 66, 15 }, z = 3,
     rows = { 'A' },
-    legend = { A = { id = 'the_long_light', name = 'The Long Light', spawn = kit.boss(kinds.ABBOT), light = 100, desc = [[A room made of glass. In the middle turns a lamp as big as a cottage, and all its shutters have been moved round to the inside, so that it doesn't show the abbey to the mere, but the abbot to
+    legend = { A = { id = 'the_long_light', name = 'The Long Light', spawn = kit.boss(sm.id.monster('abbot_sewell')), light = 100, desc = [[A room made of glass. In the middle turns a lamp as big as a cottage, and all its shutters have been moved round to the inside, so that it doesn't show the abbey to the mere, but the abbot to
         himself. Everything it's passed over has gone white, and smooth, and hasn't any edges. There's one chair, with its back to the causeway.]] } },
     links = { { 'the_long_light', rb.D, 'light_clockwork' } },
 }

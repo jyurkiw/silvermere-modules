@@ -1,0 +1,15 @@
+{
+  "id": "mudlark_gloves",
+  "like": 1852,
+  "name": "mudlark's gloves",
+  "desc": "Fingerless. The mud's gone into the grain of them and can't be told from the leather.",
+  "cost": 800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 36,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Thievery", "value": 3 }
+  ]
+}

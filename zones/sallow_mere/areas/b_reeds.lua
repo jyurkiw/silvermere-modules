@@ -6,8 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.west')
 local rb = kit.rb
 
 local DIM = -50
@@ -67,7 +65,7 @@ zone:area{
         t = { like = 's', name = 'Where the Stones Have Been Moved', spawn = kit.lair(3100, 3102, 2) },
         E = { id = 'low_road_head', name = 'The End of the Reeds', spawn = REED, desc = [[The reeds stop. There's the mere: miles of it, flat, brown and shining, with roofs standing up out of the middle, and past those a rock with a tower on. The
             old road goes straight down into it between two rows of dead limes. Weed hangs in the limes. A board says SALLOW WELCOMES.]] },
-        J = { id = 'jorys_hide', name = 'Jory\'s Hide', flags = kit.SAFE, spawn = kit.person(people.JORY), desc = [[Five bundles of reed, leaned together, make a room for one, and
+        J = { id = 'jorys_hide', name = 'Jory\'s Hide', flags = kit.SAFE, spawn = kit.person(sm.id.monster('jory_sedge')), desc = [[Five bundles of reed, leaned together, make a room for one, and
             here's the one. He has blocked up the east side with mud. There's a tin of white paint, a brush, and a heap of stones that he's not got
             round to. He doesn't light a fire. He isn't going to be mistaken for anything.]] },
         r = { name = 'The Reeds', spawn = REED, light = DIM, detail_pct = 62, texts = {
@@ -105,7 +103,7 @@ zone:area{
             details = { 'It\'s warm, the way a stable\'s warm.', 'Somebody says your name, or somebody\'s.', 'There aren\'t any stones.', 'Your shadow goes the wrong way.',
                 'It\'s further than it looks.', 'The nearest light dips, as if it had taken off a hat.' } },
         ['2'] = { like = 'l', name = 'A Ring of Lights', spawn = kit.lair(3100, 3100, 3) },
-        Z = { id = 'last_lamp', name = 'The Last Lamp in Sallow', spawn = kit.boss(kinds.LAMPLIGHTER), light = 0, desc = [[It's a lamp-post, a real one, black iron, with BY ORDER OF THE MOOT on the
+        Z = { id = 'last_lamp', name = 'The Last Lamp in Sallow', spawn = kit.boss(sm.id.monster('the_lamplighter')), light = 0, desc = [[It's a lamp-post, a real one, black iron, with BY ORDER OF THE MOOT on the
             base. It's a mile from any street. It must have come here by itself. All round it hang lights with nothing to hang on, and every one of them's
             been trimmed and wiped. There's room for a few more. A ladder leans on the air.]] },
         p = { name = 'The Eft Pools', spawn = POOL, detail_pct = 58, texts = {
@@ -123,11 +121,11 @@ zone:area{
             details = { 'Something plops.', 'Six ripples go out, one inside another.', 'The bottom\'s further down than it was.', 'Somebody has tied a ribbon of weed round a post.',
                 'You\'re being counted.', 'A tail goes round a corner, not fast.' } },
         ['3'] = { like = 'p', name = 'An Eft Hall', spawn = kit.lair(3102, 3103, 2) },
-        D = { id = 'singing_pool', name = 'The Singing Pool', spawn = kit.elite(kinds.CALLER, { kinds.SPEARMAN, kinds.NETTER }, 2), desc = [[It's quite round, and you can't see
+        D = { id = 'singing_pool', name = 'The Singing Pool', spawn = kit.elite(sm.id.monster('eft_caller'), { sm.id.monster('eft_spearman'), sm.id.monster('eft_netter') }, 2), desc = [[It's quite round, and you can't see
             the bottom. Shells have been hung over it on strings. When something moves down there, a long way down, they knock together, one after another, from the
             middle out. There's a flat stone at the edge with two worn places for knees.]] },
-        C = { like = 'p', name = 'The Callers\' Steps', spawn = kit.elite(kinds.CALLER, { kinds.SPEARMAN, kinds.NETTER }, 3) },
-        S = { id = 'old_eft_pool', name = 'An Old Eft\'s Pool', flags = kit.SAFE, spawn = kit.person(people.SPOT), desc = [[A warm, shallow pool with a south wall. An armchair stands in it, up to the
+        C = { like = 'p', name = 'The Callers\' Steps', spawn = kit.elite(sm.id.monster('eft_caller'), { sm.id.monster('eft_spearman'), sm.id.monster('eft_netter') }, 3) },
+        S = { id = 'old_eft_pool', name = 'An Old Eft\'s Pool', flags = kit.SAFE, spawn = kit.person(sm.id.monster('old_six_spot')), desc = [[A warm, shallow pool with a south wall. An armchair stands in it, up to the
             seat. There's a shelf with a straw hat's box, a clay pipe that he can't have worked out, and a row of six cups. He's polished the handles. He
             doesn't seem to drink from them.]] },
         G = { id = 'leech_pool', name = 'The Leech Pool', spawn = POOL, desc = [[It's green, still, and about as deep as your thighs. The edge is trodden, by bare feet, one size, going in

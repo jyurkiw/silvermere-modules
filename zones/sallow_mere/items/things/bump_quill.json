@@ -1,0 +1,9 @@
+{
+  "id": "bump_quill",
+  "like": 1100,
+  "name": "butterbump quills",
+  "desc": "Long brown quills. Clerks like them. They never sit quite still in the hand.",
+  "weight": 20,
+  "cost": 20,
+  "currency": "Gold"
+}

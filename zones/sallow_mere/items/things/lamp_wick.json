@@ -1,0 +1,9 @@
+{
+  "id": "lamp_wick",
+  "like": 1100,
+  "name": "lamplighter's wick",
+  "desc": "Three feet of plaited wick. It has been alight for twenty-two years and it isn't any shorter.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

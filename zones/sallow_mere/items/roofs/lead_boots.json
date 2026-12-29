@@ -1,0 +1,14 @@
+{
+  "id": "lead_boots",
+  "like": 1864,
+  "name": "lead-soled boots",
+  "desc": "Two pounds of lead a foot. He walked about on the bottom in these, before he had to.",
+  "cost": 2300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 70,
+  "dr": 17,
+  "abilities": [
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

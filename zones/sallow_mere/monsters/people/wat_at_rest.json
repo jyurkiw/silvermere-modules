@@ -1,0 +1,53 @@
+{
+  "id": "wat_at_rest",
+  "name": "Wat Sallow",
+  "desc": "He's only a man of sixty in a wet coat, sitting on the edge of a wheel pit with his hands open on his knees. They won't quite close. He looks up when you come near, and past you, to see who's with you.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 25,
+  "exp": 60,
+  "maxhp": 400,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "hand",
+      "verb": "pushes",
+      "miss_verb": "pushes at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 1,
+      "max": 6,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Wat Sallow lies down, as if he'd been waiting for somebody to say that he might.",
+  "greeting": "\"Is that all of you?\" says Wat Sallow. \"Did they get to the abbey? I heard the BELL, so I knew that they were out. Have you got the list? Somebody'd have a list. Would you READ it to me?\"",
+  "answers": [
+    {
+      "keyword": "BELL",
+      "text": "\"The moot bell. When it goes they're out, that's what we said. It went, and I opened.\" He looks at his hands. \"It wasn't Nan's. I'd know Nan's. I couldn't hear it, up here. I wish that I had.\""
+    },
+    { "keyword": "NAN", "text": "\"Is she still ringing? In this? She'll catch her death.\"" },
+    {
+      "keyword": "READ",
+      "text": "\"The town's book,\" says Wat Sallow. \"They're all in it. I'd like to hear them all. I'll stop if I hear them all.\""
+    },
+    {
+      "keyword": "LIST",
+      "text": "\"The town's book,\" says Wat Sallow. \"They're all in it. I'd like to hear them all. I'll stop if I hear them all.\""
+    },
+    { "keyword": "KING", "text": "\"He wrote that there was time,\" says Wat Sallow." }
+  ]
+}

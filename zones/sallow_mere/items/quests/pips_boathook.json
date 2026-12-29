@@ -1,0 +1,18 @@
+{
+  "id": "pips_boathook",
+  "like": 1293,
+  "name": "Pip's boathook",
+  "desc": "He's walked every roof in Sallow with this. He's cut a notch in it for each time he fell in, and there's one.",
+  "cost": 5600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 37,
+  "speed": 3200,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

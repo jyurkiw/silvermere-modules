@@ -1,0 +1,14 @@
+{
+  "id": "tallow_mitts",
+  "like": 1846,
+  "name": "waxed gloves",
+  "desc": "White wax, finger by finger. They fit very well, because it was done on somebody.",
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 26,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

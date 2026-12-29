@@ -1,0 +1,9 @@
+{
+  "id": "eft_eggs",
+  "like": 1100,
+  "name": "jar of eft eggs",
+  "desc": "A big glass jar, stopped with rag. There are six in it, each as big as a plum, and in each there's something with a tail, turning round.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

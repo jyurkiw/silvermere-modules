@@ -1,0 +1,15 @@
+{
+  "id": "school_slate",
+  "like": 857,
+  "name": "school slate",
+  "desc": "A big one, off the wall. GOOD, it says, in chalk that won't rub out.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 86,
+  "dr": 15,
+  "abilities": [
+    { "name": "MagicResist", "value": 3 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

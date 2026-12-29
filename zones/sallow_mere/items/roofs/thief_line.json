@@ -1,0 +1,16 @@
+{
+  "id": "thief_line",
+  "like": 1883,
+  "name": "slate thief's line",
+  "desc": "Sixty feet of thin cord and a hook, wound about the waist.",
+  "cost": 2000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 14,
+  "dr": 1,
+  "abilities": [
+    { "name": "AlterHp", "value": 4 },
+    { "name": "MinLevel", "value": 24 },
+    { "name": "Thievery", "value": 4 }
+  ]
+}

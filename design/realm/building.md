@@ -23,8 +23,8 @@
 zones/<pack>/
   pack.toml            depends on commons, old_trade_road, quest_tracker, realm (and events, debugger, if it uses them)
   zone.lua             return realm.zone{ ... }
-  monsters/*.lua       kinds, people
-  items/*.lua          gear, quest things, shops
+  monsters/*.lua       kinds, people. Or a JSON file each, in monsters/<folder>/, as sallow_mere has them
+  items/*.lua          gear, quest things, shops. The first two may be JSON too
   areas/*.lua          one drawing or a few to a file, up to 800 rooms a file. Every file loads by itself
   story/*.lua          quests and givers: loaded after areas, whose rooms they name
   events/*.lua         world events
@@ -33,7 +33,7 @@ zones/<pack>/
   tests/zone.rs, quests.rs, events.rs   listed in tests/packs.rs
 ```
 
-Files load in path order, and a `sm.require` runs what's needed sooner.
+Files load in path order, a pack's JSON before its Lua, and a `sm.require` runs what's needed sooner.
 
 ## Every zone has
 

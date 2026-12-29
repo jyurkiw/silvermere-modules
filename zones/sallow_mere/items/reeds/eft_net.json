@@ -1,0 +1,14 @@
+{
+  "id": "eft_net",
+  "like": 1205,
+  "name": "eft-net collar",
+  "desc": "Knotted cord with six stones in it. Efts do everything in sixes.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 22 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "two_hand_oar",
+  "like": 1070,
+  "name": "bladed oar",
+  "desc": "A ferry sweep with the blade ground to an edge and shod in lead. It's got a good long reach to it.",
+  "cost": 7000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 35,
+  "speed": 2400,
+  "accuracy": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

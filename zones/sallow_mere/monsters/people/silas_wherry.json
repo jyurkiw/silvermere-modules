@@ -1,0 +1,50 @@
+{
+  "id": "silas_wherry",
+  "name": "Silas Wherry",
+  "desc": "A small man in three waistcoats, all from different drownings. He weighs a spoon in his hand, and names a price, and then looks at it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 85,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Silas Wherry has left everything to himself.",
+  "greeting": "\"If it's been under water, I'll have it,\" says Silas Wherry. \"LIST, BUY, SELL. I don't ask whose it was. I used to, and I used to know.\"",
+  "answers": [
+    {
+      "keyword": "SPOONS",
+      "text": "\"Off the MUDLARKS, mostly. They go in at low water, up to the elbow. Everybody in Sallow had good spoons. I've never understood it.\""
+    },
+    {
+      "keyword": "MUDLARK",
+      "text": "\"Some of them come over from Fourways, for the wrecks. Some I went to school with. They've got so they'd put you in and look for you after.\""
+    },
+    {
+      "keyword": "SLATES",
+      "text": "\"There's a man on the roofs, name of Gull, sells better than I do, and he can. He doesn't pay for the walk.\""
+    }
+  ]
+}

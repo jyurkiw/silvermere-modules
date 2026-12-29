@@ -1,0 +1,50 @@
+{
+  "id": "jonas_gull",
+  "name": "Jonas Gull",
+  "desc": "A man with a sharp nose and a rope round his middle, and the other end of it round a chimney. Everything he sells is tied to something.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 85,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Jonas Gull runs out of rope.",
+  "greeting": "\"High quality,\" says Jonas Gull. \"High prices. You'll laugh, when you think about it. LIST, BUY, SELL. Don't lean on anything.\"",
+  "answers": [
+    {
+      "keyword": "ROPE",
+      "text": "\"Nine years, I've had it on. I sleep in it. I'm not like PIP.\""
+    },
+    {
+      "keyword": "PIP",
+      "text": "\"He keeps the thieves off me, and I tell him about cows. He doesn't believe in cows.\""
+    },
+    {
+      "keyword": "THIEVES",
+      "text": "\"They take the lead, and then the roof goes, and it's one less place to stand. They're not thinkers.\""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "church_candle",
+  "like": 1100,
+  "name": "great candle",
+  "desc": "Yellow wax, as thick as your leg. It's had a face.",
+  "weight": 20,
+  "cost": 44,
+  "currency": "Gold"
+}

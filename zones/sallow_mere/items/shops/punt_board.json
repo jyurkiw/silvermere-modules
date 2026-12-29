@@ -1,0 +1,14 @@
+{
+  "id": "punt_board",
+  "like": 857,
+  "name": "punt board",
+  "desc": "The middle plank of a punt, with a strap. There's an S burned in it, and part of an A.",
+  "cost": 2100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 72,
+  "dr": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 21 }
+  ]
+}

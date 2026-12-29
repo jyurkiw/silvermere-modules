@@ -1,0 +1,49 @@
+{
+  "id": "abbot_sewell",
+  "notes": "A boss for level 26: design/monsters.md has how its numbers are made.",
+  "name": "Abbot Sewell",
+  "desc": "A tall, sweet-faced old man in cloth of gold. He's made of wax to the elbows. He has three hundred crowns in the hem of his cope, for beds, and he looks at you as he looked at the causeway. He's so sorry. He has only the sixty.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 5115,
+  "maxhp": 1680,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 67,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings his crook into",
+      "miss_verb": "swings his crook at",
+      "pct": 100,
+      "accuracy": 105,
+      "min": 27,
+      "max": 72,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "low_verse", "pct": 30 }
+  ],
+  "items": [
+    { "item": "sluice_key", "pct": 100 },
+    { "item": "abbots_crook", "pct": 35 },
+    { "item": "abbots_cope", "pct": 35 },
+    { "item": "abbots_morningstar", "pct": 30 }
+  ],
+  "cash": { "silver": 20, "gold": 270 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Abbot Sewell holds up one hand, for quiet. \"There was somebody at the door,\" he says, and he goes to see."
+}

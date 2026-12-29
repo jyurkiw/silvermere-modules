@@ -1,0 +1,9 @@
+{
+  "id": "wels_oil",
+  "like": 1100,
+  "name": "bladder of wels oil",
+  "desc": "It burns blue, and it never quite stops smelling.",
+  "weight": 20,
+  "cost": 28,
+  "currency": "Gold"
+}
