@@ -1,0 +1,24 @@
+{
+  "id": "flametongue",
+  "notes": "Held by a Dodge of 0; its work is in flametongue.lua.",
+  "like": 129,
+  "name": "flametongue",
+  "short": "ftng",
+  "desc": [
+    "Sheathes your weapon in flame, burning what it",
+    "strikes and heating the air for frost jet."
+  ],
+  "magic": "Mage-2",
+  "level": 3,
+  "mana": 6,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "starts": "Your weapon bursts into flame!",
+    "ends": "The flames around your weapon die away."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

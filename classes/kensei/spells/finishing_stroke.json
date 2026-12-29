@@ -1,0 +1,16 @@
+{
+  "id": "finishing_stroke",
+  "notes": "jutsu.lua does its work.",
+  "like": 37,
+  "name": "finishing stroke jutsu",
+  "short": "fini",
+  "desc": ["Cut down a foe below a fifth of its health with", "one stroke."],
+  "magic": "Kai-1",
+  "level": 27,
+  "mana": 8,
+  "energy": 0,
+  "diff": 100,
+  "duration": 0,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

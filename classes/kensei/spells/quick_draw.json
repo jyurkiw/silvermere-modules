@@ -1,0 +1,16 @@
+{
+  "id": "quick_draw",
+  "notes": "jutsu.lua does its work.",
+  "like": 37,
+  "name": "quick draw jutsu",
+  "short": "quic",
+  "desc": ["You strike first next round, and your first blow", "is likelier to be critical."],
+  "magic": "Kai-1",
+  "level": 2,
+  "mana": 1,
+  "energy": 0,
+  "diff": 100,
+  "duration": 0,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

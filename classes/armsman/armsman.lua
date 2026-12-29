@@ -1,7 +1,7 @@
 -- The Armsman: the front-line fighter of the King's Bodyguard and the Royal Army, with ten
 -- tactics and five maneuvers (design/Armsman.md, design/armsman-plan.md's decisions).
 --
---   * class 21: 6-10 HP a level, 130% experience, no magic, fighting 4, any weapon, any armour
+--   * classes/armsman.json: 6-10 HP a level, 130% experience, no magic, fighting 4, any weapon, any armour
 --   * TACTIC: a stance kept with the character, changed at most once every 5 combat rounds
 --   * STRIKE, KICK, STOMP, THROW, SWEEP: maneuvers with cooldowns counted in combat rounds
 
@@ -30,23 +30,6 @@ local function log(feed, level, fmt, ...)
 end
 local function wanted(feed) return dbg ~= nil and dbg.wanted('armsman', feed) end
 
-sm.define.class{
-  id = 'armsman', number = 21, name = 'Armsman',
-  hp = '6-10', exp = 130, magic = 'None', fighting = 4,
-  weapons = 'All', armour = 'Platemail',
-  abilities = { { name = 'Bash', value = 0 } },
-  titles = {
-    { from = 1, title = 'Recruit' }, { from = 2, title = 'Levy' },
-    { from = 5, title = 'Footman' }, { from = 10, title = 'Man-at-Arms' },
-    { from = 15, title = 'Sergeant' }, { from = 20, title = 'Veteran' },
-    { from = 25, title = 'Shieldbearer' }, { from = 30, title = 'Lieutenant' },
-    { from = 35, title = 'Captain' }, { from = 40, title = 'Knight' },
-    { from = 45, title = 'Banneret' }, { from = 50, title = 'Commander' },
-    { from = 55, title = 'Marshal' }, { from = 60, title = 'Royal Guard' },
-    { from = 65, title = "King's Bodyguard" }, { from = 70, title = 'Armsman' },
-  },
-}
-
 sm.define.help{
   words = 'Armsmen Armsman',
   text = H.class_help{
@@ -62,25 +45,6 @@ sm.define.help{
     },
     abilities = 'Tactics, Maneuvers. (HELP TACTICS, HELP MANEUVERS)',
   },
-}
-
-sm.define.help{
-  words = 'Tactics',
-  text = table.concat({
-    'TACTICS (TAC) lists the tactics you know; TACTIC <name> takes another (once every',
-    '5 rounds).',
-    '  Balanced (1)      no change',
-    '  Aggressive (1)    +20% swing speed, +5 crit, the shield gives no armour but may',
-    '                    knock your foe down (10 x its DR + its AC percent a round)',
-    '  Defensive (1)     shield needed: its armour counts twice; -10% swing speed, no crits',
-    '  Precise (5)       no shield: +50% hit chance, +20% least damage, -10% most damage',
-    '  Threatening (8)   foes are likelier to attack you; Stomp recovers a round sooner',
-    '  Counter (12)      -5/1 armour; 25% chance to strike back when hit, once a round',
-    '  Duck and Cover (15) shield needed: +10 + level resistance to every element',
-    '  Tranquil (20)     +5% hit chance, swing speed, damage and crit; +5/1 armour',
-    '  Destroyer (25)    +20% hit chance; Strike, Sweep and Throw twice before resting',
-    '  Aegis (30)        foes hit 10% less often; Kick and Stomp twice before resting',
-  }, '\n'),
 }
 
 -- pack.toml's [settings]; a script loaded without the pack (the tests) gets the defaults

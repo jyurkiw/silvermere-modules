@@ -1,0 +1,10 @@
+{
+  "id": "mercy_scroll",
+  "like": 373,
+  "name": "scroll of mercy",
+  "cost": 0,
+  "currency": "Gold",
+  "abilities": [
+    { "name": "LinkSpell", "value": "mercy" }
+  ]
+}

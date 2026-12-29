@@ -1,0 +1,15 @@
+{
+  "id": "wolf_teeth_club",
+  "like": 100,
+  "name": "wolf-teeth club",
+  "desc": "A long, heavy club whose head swells into a thick barrel of hardwood, studded all over with iron spikes like a wolf's teeth. Its old name, langyabang, is burned into the haft.",
+  "weight": 220,
+  "cost": 15,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 6,
+  "maxdmg": 21,
+  "speed": 2100,
+  "accuracy": -1,
+  "strreq": 70
+}

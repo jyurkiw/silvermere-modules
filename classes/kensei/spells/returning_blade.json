@@ -1,0 +1,24 @@
+{
+  "id": "returning_blade",
+  "notes": "Its slot is held by a Dodge of 0, and its work is in jutsu.lua.",
+  "like": 37,
+  "name": "returning blade jutsu",
+  "short": "retu",
+  "desc": ["Each blow you dodge is answered with a cut,", "once a round."],
+  "magic": "Kai-1",
+  "level": 7,
+  "mana": 6,
+  "energy": 0,
+  "diff": 100,
+  "duration": 30,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "Your blade waits to answer every blow.",
+    "ends": "Your blade no longer answers."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

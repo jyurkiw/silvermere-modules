@@ -1,0 +1,24 @@
+{
+  "id": "ox",
+  "like": 106,
+  "name": "way of the ox",
+  "short": "ox",
+  "desc": ["The strength of the ox: +10 Strength, for", "the heaviest staves."],
+  "magic": "Kai-1",
+  "level": 5,
+  "mana": 3,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "You plant your feet and draw in the strength of the ox!",
+      "target": "",
+      "room": "%s plants their feet, as steady as an ox."
+    },
+    "ends": "The strength of the ox leaves you."
+  },
+  "abilities": [
+    { "name": "Strength", "value": 10 }
+  ]
+}

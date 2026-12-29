@@ -57,10 +57,14 @@ fn help_sohei_is_the_stock_class_box() {
     for n in [SWAN, MANTIS, PURIFY] {
         stock.add(Kind::Spell, i64::from(n.0), "stock");
     }
+    stock.add(Kind::Item, 100, "stock");
+    stock.add(Kind::Shop, 18, "stock");
+    stock.add(Kind::Shop, 168, "stock");
     let col = install(vm.lua(), IdLock::default(), stock).unwrap();
     let mut src = crate::commons::sources();
     src.retain(|(path, _)| path.ends_with(".lua"));
     src.push(crate::support::help_format());
+    src.extend(crate::support::records("classes/sohei"));
     src.push((
         "packs/sohei/forms.lua".into(),
         crate::sohei_world::FORMS.into(),

@@ -1,0 +1,21 @@
+{
+  "id": "tanto",
+  "like": 67,
+  "name": "tanto",
+  "desc": "A short, single-edged knife with a plain wooden hilt wrapped in dark cord. The blade is no longer than a hand, and wickedly keen.",
+  "weight": 40,
+  "cost": 10,
+  "currency": "Gold",
+  "weapon_type": "OneHandSharp",
+  "mindmg": 2,
+  "maxdmg": 8,
+  "speed": 1000,
+  "accuracy": 4,
+  "strreq": 30,
+  "abilities": [
+    { "name": "BackstabAv" },
+    { "name": "BackstabMin" },
+    { "name": "BackstabMax" }
+  ],
+  "tags": ["blade"]
+}

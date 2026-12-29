@@ -1,0 +1,21 @@
+{
+  "id": "tachi",
+  "like": 65,
+  "name": "tachi",
+  "desc": "A long, deeply curved sword meant to be worn edge-down, hung from a lacquered scabbard by two cords. The steel shows a wandering grain like wood.",
+  "weight": 100,
+  "cost": 195,
+  "currency": "Gold",
+  "weapon_type": "OneHandSharp",
+  "mindmg": 5,
+  "maxdmg": 15,
+  "speed": 1450,
+  "accuracy": 0,
+  "strreq": 50,
+  "abilities": [
+    { "name": "BackstabAv", "value": -15 },
+    { "name": "BackstabMin", "value": -4 },
+    { "name": "BackstabMax", "value": -10 }
+  ],
+  "tags": ["blade"]
+}

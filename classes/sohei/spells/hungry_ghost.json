@@ -1,0 +1,14 @@
+{
+  "id": "hungry_ghost",
+  "notes": "forms.lua does its work.",
+  "like": 36,
+  "name": "way of the hungry ghost",
+  "short": "ghst",
+  "desc": ["One blow that feeds on your foe: it takes", "a quarter, and you heal four times that."],
+  "magic": "Kai-1",
+  "level": 21,
+  "mana": 20,
+  "energy": 1000,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "athame_scroll",
+  "like": 373,
+  "name": "scroll of athame",
+  "cost": 500,
+  "currency": "Gold",
+  "classes": [11],
+  "abilities": [
+    { "name": "LinkSpell", "value": "athame" }
+  ]
+}

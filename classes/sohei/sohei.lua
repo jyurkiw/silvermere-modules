@@ -1,7 +1,7 @@
 -- The Sohei, the Warrior Monk (design/sohei.md): the temple guard who wears scale, swings a
 -- great two-handed staff or club, and gathers Kai to spend on the Ways of its order.
 --
---   * class 19: 7-11 HP a level, 180% experience, Kai-1, fighting 4, scalemail
+--   * classes/sohei.json: 7-11 HP a level, 180% experience, Kai-1, fighting 4, scalemail
 --   * Critical 10 (the Ninja's), and no stealth, dodge or martial arts
 --   * two-handed blunt weapons only, and no shield
 --   * Kai powers of its own, the forms (forms.lua), learned only by the Sohei; it learns no
@@ -14,31 +14,6 @@ local M = {}
 
 M.CLASS = forms.CLASS
 M.WEAPONS_ONLY = 'Sohei fight with two-handed staves and clubs.'
-
-sm.define.class{
-  id = 'sohei', number = M.CLASS, name = 'Sohei',
-  hp = '7-11', exp = 180, magic = 'Kai-1', fighting = 4,
-  weapons = 'All', armour = 'Scalemail',
-  abilities = { { name = 'Critical', value = 10 }, { name = 'Bash', value = 0 } },
-  titles = {
-    { from = 1, title = 'Acolyte' },
-    { from = 2, title = 'Temple Guard' },
-    { from = 5, title = 'Gate Warden' },
-    { from = 10, title = 'Iron Novice' },
-    { from = 15, title = 'Warrior Monk' },
-    { from = 20, title = 'Staff Brother' },
-    { from = 25, title = 'Temple Defender' },
-    { from = 30, title = 'Mountain Guard' },
-    { from = 35, title = 'Iron Monk' },
-    { from = 40, title = 'Temple Champion' },
-    { from = 45, title = 'Abbot\'s Fist' },
-    { from = 50, title = 'Warden of the Gate' },
-    { from = 55, title = 'Mountain Abbot' },
-    { from = 60, title = 'Iron Abbot' },
-    { from = 65, title = 'Grand Sohei' },
-    { from = 70, title = 'Warrior Saint' },
-  },
-}
 
 sm.define.help{
   -- not "Warrior Monk": HELP WARRIOR is the stock Warrior's

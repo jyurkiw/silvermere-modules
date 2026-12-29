@@ -1,0 +1,24 @@
+{
+  "id": "no_mind",
+  "notes": "Its slot is held by a Dodge of 0, and its work is in jutsu.lua.",
+  "like": 37,
+  "name": "no-mind jutsu",
+  "short": "nomi",
+  "desc": ["The flurry: cheaper blows, likelier to be", "critical."],
+  "magic": "Kai-1",
+  "level": 30,
+  "mana": 12,
+  "energy": 0,
+  "diff": 100,
+  "duration": 28,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "Your mind empties; only the blade remains.",
+    "ends": "Your mind returns to you."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

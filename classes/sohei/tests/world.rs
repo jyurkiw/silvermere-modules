@@ -226,19 +226,19 @@ pub fn unstarted(sources: Vec<(String, String)>) -> World {
         sources: src,
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
-        lock: IdLock::default(),
+        lock: IdLock::parse("class sohei:sohei = 19\n").unwrap(),
     }));
     w
 }
 
 /// The pack's own files, as a server loads them.
 pub fn pack_sources() -> Vec<(String, String)> {
-    vec![
-        ("packs/sohei/pack.toml".into(), PACK.into()),
-        ("packs/sohei/forms.lua".into(), FORMS.into()),
-        ("packs/sohei/gear.lua".into(), GEAR.into()),
-        ("packs/sohei/sohei.lua".into(), SOHEI.into()),
-    ]
+    let mut all = vec![("packs/sohei/pack.toml".into(), PACK.into())];
+    all.extend(crate::support::records("classes/sohei"));
+    all.push(("packs/sohei/forms.lua".into(), FORMS.into()));
+    all.push(("packs/sohei/gear.lua".into(), GEAR.into()));
+    all.push(("packs/sohei/sohei.lua".into(), SOHEI.into()));
+    all
 }
 
 /// The world with the pack running, seeded `seed`.

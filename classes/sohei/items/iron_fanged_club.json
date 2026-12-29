@@ -1,0 +1,19 @@
+{
+  "id": "iron_fanged_club",
+  "like": 100,
+  "name": "iron-fanged wolf-teeth club",
+  "desc": "A wolf-teeth club of seasoned ironwood, its spikes forged long and hooked like fangs. Old blood has darkened the grain between them.",
+  "weight": 220,
+  "cost": 800,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 8,
+  "maxdmg": 26,
+  "speed": 2200,
+  "accuracy": 0,
+  "strreq": 75,
+  "abilities": [
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

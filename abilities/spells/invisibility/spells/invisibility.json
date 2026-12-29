@@ -1,0 +1,18 @@
+{
+  "id": "invisibility",
+  "notes": "Held by a Dodge of 0; its work is in invisibility.lua.",
+  "like": 129,
+  "name": "invisibility",
+  "short": "invi",
+  "desc": ["You fade from view, and monsters look past", "you to your companions."],
+  "magic": "Mage-3",
+  "level": 14,
+  "mana": 8,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": { "starts": "You fade from view.", "ends": "You fade back into view." },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

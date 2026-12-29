@@ -34,18 +34,6 @@ end
 -- charm level 999 and above: the stock rules say never
 M.NEVER_CHARMED = 999
 
-sm.define.help{
-  words = 'Taming',
-  text = table.concat({
-    'TAME <monster> offers a beast your friendship, in place of your attacks this round.',
-    'Only some beasts can be tamed, and only at or below your level. The further below',
-    'you it is, the likelier it accepts. One that accepts becomes your companion, and',
-    'any companion you had leaves you. One that refuses attacks you.',
-    '',
-    'See HELP COMPANION for what a companion does.',
-  }, '\n'),
-}
-
 --- The chance, in percent, that a monster of `monster_level` accepts a Warden of `level`;
 --- nil above the Warden's level.
 function M.chance(level, monster_level)

@@ -8,6 +8,8 @@ use silvermere_types::enums::{Ability, ArmourType, Magery, WeaponClass};
 
 use crate::support::{screen_rows, vm};
 
+const PACK: &str = include_str!("../pack.toml");
+const CLASS: &str = include_str!("../classes/war_mage.json");
 const WAR_MAGE: &str = include_str!("../war_mage.lua");
 
 /// The script loaded in a definitions VM, with a helper file that returns its module.
@@ -18,10 +20,12 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
         &vm,
         &[
             crate::support::help_format(),
-            ("classes/war_mage.lua".into(), WAR_MAGE.into()),
+            ("packs/war_mage/pack.toml".into(), PACK.into()),
+            ("packs/war_mage/classes/war_mage.json".into(), CLASS.into()),
+            ("packs/war_mage/war_mage.lua".into(), WAR_MAGE.into()),
             (
                 "zz_test.lua".into(),
-                "WM = sm.require('classes.war_mage')".into(),
+                "WM = sm.require('packs.war_mage.war_mage')".into(),
             ),
         ],
         &mut SeededRng::new(0),
@@ -34,7 +38,7 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
 fn the_class_is_defined_as_designed() {
     let (_vm, col) = loaded();
     let (defs, lock) = col.finish().unwrap();
-    assert_eq!(lock.get(Kind::Class, "war_mage"), Some(16));
+    assert_eq!(lock.get(Kind::Class, "war_mage:war_mage"), Some(16));
     let c = &defs.classes[0];
     assert_eq!(c.target, Target::New(16));
     assert_eq!(c.name.as_deref(), Some("War Mage"));

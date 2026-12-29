@@ -110,14 +110,14 @@ pub fn unstarted(pack: &str) -> World {
     for (n, name) in [(AIKEN, "Mage Spell Shop"), (HOLY, "Holy Spell Shop")] {
         w.shops.insert(n, shop(n, name));
     }
+    let mut sources = vec![("packs/invisibility/pack.toml".to_string(), pack.to_string())];
+    sources.extend(crate::support::records("abilities/spells/invisibility"));
+    sources.push((
+        "packs/invisibility/invisibility.lua".to_string(),
+        SCRIPT.to_string(),
+    ));
     w.script_setup = Some(Arc::new(ScriptSetup {
-        sources: vec![
-            ("packs/invisibility/pack.toml".to_string(), pack.to_string()),
-            (
-                "packs/invisibility/invisibility.lua".to_string(),
-                SCRIPT.to_string(),
-            ),
-        ],
+        sources,
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
         lock: IdLock::default(),

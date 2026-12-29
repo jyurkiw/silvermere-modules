@@ -1,0 +1,21 @@
+{
+  "id": "chokuto",
+  "like": 64,
+  "name": "chokuto",
+  "desc": "A straight, single-edged sword of an older style, its blade marked along the edge with a cloudy temper line. The pommel is a plain ring of bronze.",
+  "weight": 90,
+  "cost": 84,
+  "currency": "Gold",
+  "weapon_type": "OneHandSharp",
+  "mindmg": 5,
+  "maxdmg": 13,
+  "speed": 1350,
+  "accuracy": 0,
+  "strreq": 45,
+  "abilities": [
+    { "name": "BackstabAv", "value": -10 },
+    { "name": "BackstabMin", "value": -4 },
+    { "name": "BackstabMax", "value": -8 }
+  ],
+  "tags": ["blade"]
+}

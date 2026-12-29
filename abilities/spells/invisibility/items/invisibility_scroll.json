@@ -1,0 +1,10 @@
+{
+  "id": "invisibility_scroll",
+  "like": 373,
+  "name": "scroll of invisibility",
+  "cost": 0,
+  "currency": "Gold",
+  "abilities": [
+    { "name": "LinkSpell", "value": "invisibility" }
+  ]
+}

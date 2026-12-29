@@ -1,0 +1,32 @@
+{
+  "id": "sohei",
+  "name": "Sohei",
+  "hp": "7-11",
+  "exp": 180,
+  "magic": "Kai-1",
+  "fighting": 4,
+  "weapons": "All",
+  "armour": "Scalemail",
+  "abilities": [
+    { "name": "Critical", "value": 10 },
+    { "name": "Bash" }
+  ],
+  "titles": [
+    { "from": 1, "title": "Acolyte" },
+    { "from": 2, "title": "Temple Guard" },
+    { "from": 5, "title": "Gate Warden" },
+    { "from": 10, "title": "Iron Novice" },
+    { "from": 15, "title": "Warrior Monk" },
+    { "from": 20, "title": "Staff Brother" },
+    { "from": 25, "title": "Temple Defender" },
+    { "from": 30, "title": "Mountain Guard" },
+    { "from": 35, "title": "Iron Monk" },
+    { "from": 40, "title": "Temple Champion" },
+    { "from": 45, "title": "Abbot's Fist" },
+    { "from": 50, "title": "Warden of the Gate" },
+    { "from": 55, "title": "Mountain Abbot" },
+    { "from": 60, "title": "Iron Abbot" },
+    { "from": 65, "title": "Grand Sohei" },
+    { "from": 70, "title": "Warrior Saint" }
+  ]
+}

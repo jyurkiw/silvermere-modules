@@ -1,0 +1,11 @@
+{
+  "id": "shining_strike_scroll",
+  "like": 373,
+  "name": "scroll of shining strike",
+  "cost": 125,
+  "currency": "Gold",
+  "classes": [11],
+  "abilities": [
+    { "name": "LinkSpell", "value": "shining_strike" }
+  ]
+}

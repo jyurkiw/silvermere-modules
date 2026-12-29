@@ -23,13 +23,7 @@ end
 M.ID = 'athame'
 M.ANOMALY = 'athame_anomaly'
 
-E.define{
-  id = M.ID, name = 'athame', short = 'atng', level = 17, mana = 24, rounds = 100,
-  desc = { 'Makes your weapon a ritual blade, surging with', 'arcane fire, frost and lightning.' },
-  on = 'Your weapon thrums with arcane power!',
-  off = 'The arcane power drains from your weapon.',
-  cost = 500, currency = 'Gold', shops = { E.BLUE_TOWER },
-}
+E.sell(M.ID, { E.BLUE_TOWER })
 
 E.proc_kind(M.ANOMALY, 'The anomaly settles on your skin. You feel energized!', function(p)
   p:add_mana(math.random(S.mana_min, S.mana_max))
