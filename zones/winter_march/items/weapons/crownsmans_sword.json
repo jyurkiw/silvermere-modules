@@ -1,0 +1,16 @@
+{
+  "id": "crownsmans_sword",
+  "like": 272,
+  "name": "sword of clear ice",
+  "desc": "You can see the bones of your hand through the hilt. He made it himself, kneeling, and gave it up when he was asked.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 30,
+  "speed": 1950,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

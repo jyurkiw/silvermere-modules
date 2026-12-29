@@ -1,0 +1,53 @@
+{
+  "id": "hollow_knight",
+  "notes": "An elite for level 50: design/monsters.md has how its numbers are made.",
+  "name": "hollow knight",
+  "desc": "There have been people before you who went to put an end to him. They'd horses, and mottoes. This one's armour has NEVER ALONE engraved on the breast, in gold, and when it moves you can hear that there's nobody inside.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 2060,
+  "maxhp": 1200,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6075,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a greatsword round on",
+      "miss_verb": "swings a greatsword at",
+      "pct": 75,
+      "accuracy": 142,
+      "min": 44,
+      "max": 115,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "slams a hollow helm into",
+      "miss_verb": "lowers a hollow helm at",
+      "pct": 25,
+      "accuracy": 142,
+      "min": 29,
+      "max": 77,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "knights_greatsword", "pct": 5 },
+    { "item": "knights_helm", "pct": 5 },
+    { "item": "name_tape", "pct": 30 }
+  ],
+  "cash": { "silver": 20, "gold": 228 },
+  "arrive": "%s comes in from %s.",
+  "death": "The armour comes down in a heap, a piece at a time. The visor falls open. There's a bit of ribbon tied inside.",
+  "names": { "before": ["towering", "rusted", "gilded"], "keep": true }
+}

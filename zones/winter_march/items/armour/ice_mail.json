@@ -1,0 +1,15 @@
+{
+  "id": "ice_mail",
+  "like": 419,
+  "name": "mail of ice",
+  "desc": "Ring in ring in ring, and all of it clear. Nobody riveted it. It grew.",
+  "cost": 15000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 242,
+  "dr": 53,
+  "abilities": [
+    { "name": "ColdDefence", "value": 8 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

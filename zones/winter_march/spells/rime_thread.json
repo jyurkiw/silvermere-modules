@@ -1,0 +1,22 @@
+{
+  "id": "rime_thread",
+  "notes": "Cast by the hoar spider. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "rime thread",
+  "short": "wmrt",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 44,
+  "maxval": 90,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s flings a loop of rime about you, and it closes, for %d damage!",
+      "room": "%s flings a loop of rime about %s, and it closes, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

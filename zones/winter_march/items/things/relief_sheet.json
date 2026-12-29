@@ -1,0 +1,9 @@
+{
+  "id": "relief_sheet",
+  "like": 486,
+  "name": "the Relief's sheet",
+  "desc": "One sheet of good paper, folded small, with room left at the foot of it for names.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

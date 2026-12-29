@@ -1,0 +1,9 @@
+{
+  "id": "cooks_ladle",
+  "like": 486,
+  "name": "cook's ladle",
+  "desc": "An iron ladle that would hold a quart. A.S. is punched in the handle, and M.S. next to it.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

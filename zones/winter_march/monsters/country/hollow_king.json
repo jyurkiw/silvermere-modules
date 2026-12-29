@@ -1,0 +1,55 @@
+{
+  "id": "hollow_king",
+  "notes": "The zone's own boss for level 50: design/monsters.md has how its numbers are made.",
+  "name": "the Hollow King",
+  "desc": "A crown, a coat of frost and nobody inside. The coat's a watchman's coat, with a hood. The crown's only a ring of ice that has grown there, a little each winter. In the front of the coat, where a hand would be, there's half of a stick.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 61800,
+  "maxhp": 9750,
+  "hpregen": 120,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 3,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "lays an empty sleeve on",
+      "miss_verb": "holds out an empty sleeve to",
+      "pct": 45,
+      "accuracy": 142,
+      "min": 56,
+      "max": 148,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "brings down the whole weight of the cold on",
+      "miss_verb": "brings down the cold at",
+      "pct": 55,
+      "accuracy": 142,
+      "min": 84,
+      "max": 222,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "hollow_blade", "pct": 20 },
+    { "item": "hollow_hammer", "pct": 20 },
+    { "item": "hollow_plate", "pct": 20 },
+    { "item": "hollow_robe", "pct": 20 },
+    { "item": "hollow_jack", "pct": 20 },
+    { "item": "hollow_staff", "pct": 20 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The coat falls in on itself, slowly, as snow does off a branch. The crown rolls a little way, and lies down. It's quite a small crown. It would have fitted anybody."
+}

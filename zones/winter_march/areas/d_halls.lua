@@ -2,8 +2,6 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local kit = sm.require('packs.winter_march.kit')
-sm.require('packs.winter_march.monsters.b_people')
-sm.require('packs.winter_march.monsters.d_halls')
 local rb, N, reads = kit.rb, kit.named, kit.reads
 
 local HALL = { 'It smells of cold smoke. It\'ll never stop.', 'Your boots leave white prints on the black floor.', 'A beam ticks, overhead, as if it were still cooling.', 'The snow comes in at the roof, one flake at a time.',

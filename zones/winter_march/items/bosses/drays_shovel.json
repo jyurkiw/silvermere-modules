@@ -1,0 +1,16 @@
+{
+  "id": "drays_shovel",
+  "like": 1208,
+  "name": "Dray's shovel",
+  "desc": "A long-handled shovel, with the blade worn down to half its length on snow.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 15,
+  "maxdmg": 43,
+  "speed": 2950,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "drays_oilskin",
+  "like": 854,
+  "name": "Dray's oilskin",
+  "desc": "It cracks when you move. In the pocket there's an order for forty wagons, and a bun.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 180,
+  "dr": 19,
+  "abilities": [
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

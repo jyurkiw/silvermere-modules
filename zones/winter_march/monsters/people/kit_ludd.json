@@ -1,0 +1,78 @@
+{
+  "id": "kit_ludd",
+  "name": "Kit Ludd",
+  "desc": "A long lad of twenty-one in a coat that's been cut down from a tent. He's got a tin whistle stuck in the band of his hat. He looks out of the window a good deal. It faces north.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Kit Ludd falls, and the whistle rolls away.",
+  "greeting": "\"I'm the baby of the Relief,\" says Kit Ludd. \"I wasn't born when they went. My dad's in the third line. He's twenty.\" He grins, and it doesn't last. \"I had my birthday up here. So I'm OLDER than him, now.\"",
+  "answers": [
+    {
+      "keyword": "OLDER",
+      "text": "He takes the whistle out of his hatband.",
+      "run": { "lua": "answers.kit", "notes": "Quests (story/sides.lua): gives and ends whistle." }
+    },
+    {
+      "keyword": "WHISTLE",
+      "text": "He takes the whistle out of his hatband.",
+      "run": { "lua": "answers.kit", "notes": "Quests (story/sides.lua): gives and ends whistle." }
+    },
+    {
+      "keyword": "DAD",
+      "text": "He takes the whistle out of his hatband.",
+      "run": { "lua": "answers.kit", "notes": "Quests (story/sides.lua): gives and ends whistle." }
+    },
+    {
+      "keyword": "FATHER",
+      "text": "He takes the whistle out of his hatband.",
+      "run": { "lua": "answers.kit", "notes": "Quests (story/sides.lua): gives and ends whistle." }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "He wipes his hands down his coat.",
+      "run": {
+        "lua": "answers.sign_kit",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "He wipes his hands down his coat.",
+      "run": {
+        "lua": "answers.sign_kit",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "RELIEF",
+      "text": "\"Well, that's what they're waiting for,\" says Kit. \"It'd be a shame to say that there wasn't one.\""
+    }
+  ]
+}

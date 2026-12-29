@@ -1,0 +1,127 @@
+{
+  "id": "will_finch",
+  "name": "Serjeant Will Finch",
+  "desc": "A serjeant of the Marshal's Own, six foot, in the front rank by the colours, at attention. The frost's an inch thick on his face. One of his hands has a glove on it. The other's bare, and black, and shut.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 2500,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 70,
+  "dr": 9,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Serjeant Finch falls out.",
+  "greeting": "He doesn't move. You'd say that he was dead, and you'd be right. But you have the idea that he's waiting for you to finish.",
+  "answers": [
+    {
+      "keyword": "GLOVE",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch",
+        "notes": "Quests (story/main.lua): gives and ends ember, daybook."
+      }
+    },
+    {
+      "keyword": "TERMS",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_terms",
+        "notes": "The Marshal's terms, once Finch has his glove."
+      }
+    },
+    {
+      "keyword": "HILLMEN",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch",
+        "notes": "Quests (story/main.lua): gives and ends ember, daybook."
+      }
+    },
+    {
+      "keyword": "KING",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch",
+        "notes": "Quests (story/main.lua): gives and ends ember, daybook."
+      }
+    },
+    {
+      "keyword": "ADJUTANT",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch",
+        "notes": "Quests (story/main.lua): gives and ends ember, daybook."
+      }
+    },
+    {
+      "keyword": "POST",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch",
+        "notes": "Quests (story/main.lua): gives and ends ember, daybook."
+      }
+    },
+    {
+      "keyword": "BREAD",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_bread",
+        "notes": "Quests (story/sides.lua): gives and ends thanks."
+      }
+    },
+    {
+      "keyword": "HATCH",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_bread",
+        "notes": "Quests (story/sides.lua): gives and ends thanks."
+      }
+    },
+    {
+      "keyword": "THANK",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_bread",
+        "notes": "Quests (story/sides.lua): gives and ends thanks."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and pays."
+      }
+    },
+    {
+      "keyword": "ORLA",
+      "text": "Nothing moves but his eyes.",
+      "run": {
+        "lua": "answers.finch_letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and pays."
+      }
+    }
+  ]
+}

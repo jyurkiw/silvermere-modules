@@ -1,0 +1,22 @@
+{
+  "id": "thrown_ash",
+  "notes": "Cast by the ash-wife. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "thrown ash",
+  "short": "wmta",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 46,
+  "maxval": 96,
+  "element": "hot",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s throws a handful of ash at you, and it's burning again, for %d damage!",
+      "room": "%s throws a handful of ash at %s, and it's burning again, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "marching_serjeant",
+  "notes": "An elite for level 44: design/monsters.md has how its numbers are made.",
+  "name": "marching serjeant",
+  "desc": "He's in front, with a pennon on a pike. There's a number on it, under the ice. He's promised them that it isn't far.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1440,
+  "maxhp": 920,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts at",
+      "miss_verb": "swings a halberd at",
+      "pct": 75,
+      "accuracy": 128,
+      "min": 38,
+      "max": 100,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "shoulders",
+      "miss_verb": "shoulders past",
+      "pct": 25,
+      "accuracy": 128,
+      "min": 25,
+      "max": 66,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "serjeants_halberd", "pct": 6 }
+  ],
+  "cash": { "silver": 20, "gold": 132 },
+  "arrive": "%s comes in from %s.",
+  "death": "The serjeant plants the pennon, and lets go of it. It stands.",
+  "names": { "before": ["hoarse", "bare-headed", "limping"], "keep": true }
+}

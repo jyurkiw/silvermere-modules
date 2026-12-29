@@ -1,0 +1,14 @@
+{
+  "id": "sappers_hood",
+  "like": 1859,
+  "name": "sapper's mail hood",
+  "desc": "Fine mail with a stub of candle stuck to the front. You'll be glad of either.",
+  "cost": 6500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 72,
+  "dr": 11,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

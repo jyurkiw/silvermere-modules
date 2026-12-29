@@ -1,0 +1,77 @@
+{
+  "id": "davy",
+  "name": "Davy Ferrier",
+  "desc": "A small, brown, frozen man in a boatman's jersey and an apron. He's got a pot on, over no fire. He stirs it, and tastes it, and shakes his head, and he's been doing it for twenty-two years.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Davy Ferrier says, \"Mind the pot.\"",
+  "greeting": "\"I'm not a cook,\" says Davy Ferrier. \"I'm a boatman. There's no work for a BOATMAN, it's all gone hard. It wants SALT. I've said so. What time is it? Is it NOON?\"",
+  "answers": [
+    {
+      "keyword": "SALT",
+      "text": "He holds out the spoon. You taste it, for you can't think how not to.",
+      "run": { "lua": "answers.davy", "notes": "Quests (story/sides.lua): gives and ends salt." }
+    },
+    {
+      "keyword": "STEW",
+      "text": "He holds out the spoon. You taste it, for you can't think how not to.",
+      "run": { "lua": "answers.davy", "notes": "Quests (story/sides.lua): gives and ends salt." }
+    },
+    {
+      "keyword": "NOON",
+      "text": "He puts down the spoon.",
+      "run": {
+        "lua": "answers.davy_noon",
+        "notes": "The bell of Sallow, if the player has let it ring (sallow_mere)."
+      }
+    },
+    {
+      "keyword": "NAN",
+      "text": "He puts down the spoon.",
+      "run": {
+        "lua": "answers.davy_noon",
+        "notes": "The bell of Sallow, if the player has let it ring (sallow_mere)."
+      }
+    },
+    {
+      "keyword": "BELL",
+      "text": "He puts down the spoon.",
+      "run": {
+        "lua": "answers.davy_noon",
+        "notes": "The bell of Sallow, if the player has let it ring (sallow_mere)."
+      }
+    },
+    {
+      "keyword": "BOATMAN",
+      "text": "\"Eighty of us,\" says Davy, \"up a mountain. They said that there'd be a river. There is. Look.\" He knocks on it with his heel."
+    }
+  ]
+}

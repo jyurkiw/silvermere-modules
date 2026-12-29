@@ -1,0 +1,16 @@
+{
+  "id": "vine_stick",
+  "like": 875,
+  "name": "serjeant's vine-stick",
+  "desc": "A knotted stick with a silver cap. It has been rapped on ten thousand helmets, and they were all the better for it.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 29,
+  "speed": 2300,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

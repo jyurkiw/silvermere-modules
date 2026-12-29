@@ -1,0 +1,50 @@
+{
+  "id": "badge_crow",
+  "notes": "A common one for level 42: design/monsters.md has how its numbers are made.",
+  "name": "badge crow",
+  "desc": "As big as a goose, and not afraid of anybody. It took the badges off the dead men's coats because they shone, and a man who's lost his badge begins to lose the rest. It's got a brass lion in its beak now.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 567,
+  "maxhp": 458,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 64,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6012,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "jabs at the eyes of",
+      "miss_verb": "stoops at",
+      "pct": 60,
+      "accuracy": 123,
+      "min": 25,
+      "max": 65,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "tears at",
+      "miss_verb": "flaps in the face of",
+      "pct": 40,
+      "accuracy": 123,
+      "min": 19,
+      "max": 49,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "brass_badge", "pct": 6 }
+  ],
+  "arrive": "%s comes down out of the white, from %s.",
+  "death": "The crow falls, and what's in its crop rings on the ice like small change.",
+  "names": { "before": ["bald", "glittering", "fat"], "keep": true }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "soot_wolf",
+  "notes": "A common one for level 44: design/monsters.md has how its numbers are made.",
+  "name": "soot-wolf",
+  "desc": "They were white once. They've denned in the ashes for eleven generations and the cubs are born black. She leaves prints like burnt paper on the snow. She used to sleep across somebody's feet.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 662,
+  "maxhp": 529,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6033,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "tears at",
+      "miss_verb": "springs at",
+      "pct": 70,
+      "accuracy": 128,
+      "min": 26,
+      "max": 69,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "hamstrings",
+      "miss_verb": "circles behind",
+      "pct": 30,
+      "accuracy": 128,
+      "min": 39,
+      "max": 104,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wolfskin_leggings", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The soot-wolf rolls over on her side, and leaves a black shape on the snow, like a door.",
+  "names": { "before": ["black", "ember-eyed", "mangy"], "keep": true }
+}

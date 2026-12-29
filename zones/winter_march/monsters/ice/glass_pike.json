@@ -1,0 +1,41 @@
+{
+  "id": "glass_pike",
+  "notes": "A common one for level 44: design/monsters.md has how its numbers are made.",
+  "name": "glass pike",
+  "desc": "It swims in the ice as other fish do in water. You see a crooked place in the wall go by, with teeth at one end of it. You can see right through it to its breakfast, which had a hat.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 720,
+  "maxhp": 518,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 66,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6040,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "comes out of the wall and bites",
+      "miss_verb": "comes out of the wall at",
+      "pct": 100,
+      "accuracy": 128,
+      "min": 32,
+      "max": 84,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "pike_tooth_knife", "pct": 3 },
+    { "item": "heart_of_ice", "pct": 25 }
+  ],
+  "arrive": "%s swims in through the ice, from %s.",
+  "death": "The pike goes to pieces on the floor, like a dropped decanter.",
+  "names": { "before": ["long", "clear", "needle-toothed"], "keep": true }
+}

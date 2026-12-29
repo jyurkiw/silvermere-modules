@@ -1,0 +1,16 @@
+{
+  "id": "eye_of_the_wyrm",
+  "like": 1205,
+  "name": "wyrm's-eye pendant",
+  "desc": "A drop of ice on a chain, with a lamp in it, upside down, that isn't in the room.",
+  "cost": 13000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 16 },
+    { "name": "Mana", "value": 16 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

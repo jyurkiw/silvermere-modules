@@ -1,0 +1,94 @@
+{
+  "id": "bess",
+  "name": "Farrier-Serjeant Bess Oram",
+  "desc": "A broad woman in a leather apron, grey to the lips, beating on an anvil with nothing on it. The forge behind her is full of snow. She brings the hammer down as gently as if the thing were hot.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 2000,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Bess Oram lays her hammer across the anvil, and herself beside it.",
+  "greeting": "\"It won't take,\" says Bess Oram. The hammer comes down. \"It wants HEAT, and I've none. I can work it COLD if it's the right IRON. There's knocking under the floor. It isn't me. It's the MINE.\"",
+  "answers": [
+    {
+      "keyword": "COLD",
+      "text": "She feels the edge of your sword, or your knife, or whatever you've brought.",
+      "run": { "lua": "answers.bess", "notes": "Quests (story/sides.lua): gives and ends forge." }
+    },
+    {
+      "keyword": "IRON",
+      "text": "She feels the edge of your sword, or your knife, or whatever you've brought.",
+      "run": { "lua": "answers.bess", "notes": "Quests (story/sides.lua): gives and ends forge." }
+    },
+    {
+      "keyword": "STEEL",
+      "text": "She feels the edge of your sword, or your knife, or whatever you've brought.",
+      "run": { "lua": "answers.bess", "notes": "Quests (story/sides.lua): gives and ends forge." }
+    },
+    {
+      "keyword": "SWORD",
+      "text": "She looks at what you've brought her.",
+      "run": { "lua": "answers.bess_sword", "notes": "Chooses the sword, for the quest forge." }
+    },
+    {
+      "keyword": "HAMMER",
+      "text": "She looks at what you've brought her.",
+      "run": { "lua": "answers.bess_hammer", "notes": "Chooses the hammer, for the quest forge." }
+    },
+    {
+      "keyword": "KNIFE",
+      "text": "She looks at what you've brought her.",
+      "run": { "lua": "answers.bess_knife", "notes": "Chooses the knife, for the quest forge." }
+    },
+    {
+      "keyword": "STAFF",
+      "text": "She looks at what you've brought her.",
+      "run": { "lua": "answers.bess_staff", "notes": "Chooses the staff, for the quest forge." }
+    },
+    {
+      "keyword": "MINE",
+      "text": "She stops, with the hammer in the air. Under the floor it goes on.",
+      "run": {
+        "lua": "answers.bess_mine",
+        "notes": "Quests (story/sides.lua): gives and ends mine."
+      }
+    },
+    {
+      "keyword": "KNOCK",
+      "text": "She stops, with the hammer in the air. Under the floor it goes on.",
+      "run": {
+        "lua": "answers.bess_mine",
+        "notes": "Quests (story/sides.lua): gives and ends mine."
+      }
+    },
+    {
+      "keyword": "HEAT",
+      "text": "\"The dwarves sent it up with the bread,\" says Bess. \"Coal, in the bottom of the barrow. Then there wasn't any more of either.\""
+    }
+  ]
+}

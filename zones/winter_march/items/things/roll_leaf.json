@@ -1,0 +1,9 @@
+{
+  "id": "roll_leaf",
+  "like": 486,
+  "name": "leaf of a muster roll",
+  "desc": "A big page, ruled in red, torn out along the stitching. The names run down it in fours.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

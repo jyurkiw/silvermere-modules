@@ -1,0 +1,14 @@
+{
+  "id": "brides_veil",
+  "like": 1320,
+  "name": "snow bride's veil",
+  "desc": "It's snowing in it, very lightly, all the time. It doesn't settle.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 32,
+  "abilities": [
+    { "name": "ManaRate", "value": 4 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

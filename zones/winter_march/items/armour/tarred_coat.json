@@ -1,0 +1,14 @@
+{
+  "id": "tarred_coat",
+  "like": 419,
+  "name": "pontooneer's tarred coat",
+  "desc": "Tar on canvas, and canvas on mail. It would float, or that was the theory.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 236,
+  "dr": 51,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

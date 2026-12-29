@@ -1,0 +1,17 @@
+{
+  "id": "hollow_staff",
+  "like": 871,
+  "name": "staff of the unrelieved",
+  "desc": "A shepherd's staff with four hundred notches in it, one to a winter. The last few are only scratches.",
+  "cost": 30000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 21,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 40 },
+    { "name": "MinLevel", "value": 50 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

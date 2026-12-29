@@ -1,0 +1,10 @@
+{
+  "id": "relief_answer",
+  "like": 486,
+  "name": "the Relief's answer",
+  "desc": "One sheet of good paper with eight names on it. The last of them is yours.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["relief_answer"]
+}

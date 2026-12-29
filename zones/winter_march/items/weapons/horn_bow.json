@@ -1,0 +1,16 @@
+{
+  "id": "horn_bow",
+  "like": 1229,
+  "name": "yew and horn bow",
+  "desc": "Short, for a longbow, and as stiff as a gate. Someone has cut a notch in it for each winter. There are no notches for anything else.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 24,
+  "speed": 1850,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

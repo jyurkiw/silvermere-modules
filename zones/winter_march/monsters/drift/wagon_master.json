@@ -1,0 +1,54 @@
+{
+  "id": "wagon_master",
+  "notes": "A boss for level 40: design/monsters.md has how its numbers are made.",
+  "name": "Wagon-Master Hugh Dray",
+  "desc": "A square man in a frozen oilskin, with a shovel. He has forty wagons behind him, and orders to be through by morning. He's dug eleven feet since the snow came down, and it comes down again. He takes you for some more of it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 8960,
+  "maxhp": 2585,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 72,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a shovel down on",
+      "miss_verb": "swings a shovel at",
+      "pct": 70,
+      "accuracy": 118,
+      "min": 43,
+      "max": 113,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "shoulders",
+      "miss_verb": "puts his shoulder to",
+      "pct": 30,
+      "accuracy": 118,
+      "min": 29,
+      "max": 76,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "drays_shovel", "pct": 25 },
+    { "item": "drays_oilskin", "pct": 25 },
+    { "item": "tally_gloves", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 560 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Hugh Dray puts his hand flat on the snow in front of him. \"They'll be wanting their breakfasts,\" he says. Then he sits down on the step of his wagon."
+}

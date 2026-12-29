@@ -1,0 +1,17 @@
+{
+  "id": "chamberlains_staff",
+  "like": 871,
+  "name": "chamberlain's staff",
+  "desc": "Black, with a silver foot. Knock it on the floor, and people stop talking.",
+  "cost": 15000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 20,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 30 },
+    { "name": "MinLevel", "value": 49 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

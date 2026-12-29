@@ -1,0 +1,9 @@
+{
+  "id": "half_stave",
+  "like": 486,
+  "name": "half a stave",
+  "desc": "Half of a split ash stick, as long as your forearm. The letters on it have been cut in two down their middles.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

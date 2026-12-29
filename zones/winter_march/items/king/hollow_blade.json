@@ -1,0 +1,16 @@
+{
+  "id": "hollow_blade",
+  "like": 1070,
+  "name": "Relief of the North",
+  "desc": "It was a watchman's sword, and he'd put it down somewhere in the first winter. It's been kept very clean by nobody at all.",
+  "cost": 30000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 14,
+  "maxdmg": 43,
+  "speed": 2350,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 50 }
+  ]
+}

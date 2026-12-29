@@ -1,0 +1,16 @@
+{
+  "id": "sappers_mattock",
+  "like": 1208,
+  "name": "sapper's mattock",
+  "desc": "A pick on one side, an adze on the other, and a man's whole weight behind it. Earth never quite comes off it.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 14,
+  "maxdmg": 43,
+  "speed": 3000,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "halfburned_coat",
+  "like": 419,
+  "name": "Halfburned's byrnie",
+  "desc": "Hill mail, with the links run together down the left side in one smooth sheet.",
+  "cost": 15000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 250,
+  "dr": 55,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

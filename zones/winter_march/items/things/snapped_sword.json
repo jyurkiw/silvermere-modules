@@ -1,0 +1,9 @@
+{
+  "id": "snapped_sword",
+  "like": 486,
+  "name": "snapped sword",
+  "desc": "A soldier's sword, broken off a foot below the hilt. It was good steel, and it got cold.",
+  "weight": 20,
+  "cost": 0,
+  "limit": 0
+}

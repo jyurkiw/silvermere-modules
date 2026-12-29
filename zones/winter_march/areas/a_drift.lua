@@ -3,8 +3,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local kit = sm.require('packs.winter_march.kit')
 sm.require('packs.winter_march.story.way_in')   -- first: it opens the road that this area is at the end of
-sm.require('packs.winter_march.monsters.a_drift')
-sm.require('packs.winter_march.monsters.b_people')
 local rb, N, reads = kit.rb, kit.named, kit.reads
 
 kit.area{

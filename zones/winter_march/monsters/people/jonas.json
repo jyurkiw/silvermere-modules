@@ -1,0 +1,68 @@
+{
+  "id": "jonas",
+  "name": "Jonas Breck",
+  "desc": "A stout, worried cobbler in a very good fur hat. He keeps a shop in what was the hospice's vestry, and a bill in his inside pocket. He takes the bill out and looks at it when he thinks that he's alone.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Jonas Breck falls, with a hand on his inside pocket.",
+  "greeting": "\"LIST it, BUY it, SELL it, and I'll be civil,\" says Jonas Breck. \"I'm owed for sixty pair of BOOTS. I came up to see the PAYMASTER. That was nine years ago. I didn't bring a great deal to read.\"",
+  "answers": [
+    {
+      "keyword": "BOOTS",
+      "text": "He has the bill out before you've finished the word.",
+      "run": { "lua": "answers.jonas", "notes": "Quests (story/sides.lua): gives and ends boots." }
+    },
+    {
+      "keyword": "CHIT",
+      "text": "He has the bill out before you've finished the word.",
+      "run": { "lua": "answers.jonas", "notes": "Quests (story/sides.lua): gives and ends boots." }
+    },
+    {
+      "keyword": "PAYMASTER",
+      "text": "He looks at the door, and lowers his voice.",
+      "run": {
+        "lua": "answers.jonas_pay",
+        "notes": "Quests (story/sides.lua): gives and ends arrears."
+      }
+    },
+    {
+      "keyword": "ARREARS",
+      "text": "He looks at the door, and lowers his voice.",
+      "run": {
+        "lua": "answers.jonas_pay",
+        "notes": "Quests (story/sides.lua): gives and ends arrears."
+      }
+    },
+    {
+      "keyword": "FAGGOT",
+      "text": "\"Pine, and dipped,\" says Jonas. \"It'll catch in a gale. It's had to.\""
+    }
+  ]
+}

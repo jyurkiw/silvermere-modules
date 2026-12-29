@@ -1,0 +1,15 @@
+{
+  "id": "riders_cloak",
+  "like": 421,
+  "name": "cloak of driven snow",
+  "desc": "It never hangs still. Indoors, with the windows shut, it leans to the south.",
+  "cost": 10000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 25,
+  "dr": 2,
+  "abilities": [
+    { "name": "ColdDefence", "value": 18 },
+    { "name": "MinLevel", "value": 45 }
+  ]
+}

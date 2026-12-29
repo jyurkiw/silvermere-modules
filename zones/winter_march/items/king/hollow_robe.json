@@ -1,0 +1,15 @@
+{
+  "id": "hollow_robe",
+  "like": 862,
+  "name": "coat of the first watch",
+  "desc": "A watchman's long coat with a hood. The frost on it won't brush off. It's warm, inside. It always was. That's what is so sad about it.",
+  "cost": 30000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 170,
+  "abilities": [
+    { "name": "ColdDefence", "value": 20 },
+    { "name": "Mana", "value": 25 },
+    { "name": "MinLevel", "value": 50 }
+  ]
+}

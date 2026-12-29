@@ -1,0 +1,22 @@
+{
+  "id": "drake_breath",
+  "notes": "Cast by the cold drake. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "cold breath",
+  "short": "wmdb",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 50,
+  "maxval": 100,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s breathes on you, and your coat goes white, for %d damage!",
+      "room": "%s breathes on %s, and their coat goes white, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

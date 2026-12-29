@@ -1,0 +1,53 @@
+{
+  "id": "taken_serjeant",
+  "notes": "A boss for level 48: design/monsters.md has how its numbers are made.",
+  "name": "the Taken Serjeant",
+  "desc": "He stood on the wall for twenty-two years, and nobody came, and then somebody did. He's still in the coat. There isn't any frost on his face now. There isn't very much face.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 14720,
+  "maxhp": 3795,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts down",
+      "miss_verb": "swings a broadsword at",
+      "pct": 70,
+      "accuracy": 138,
+      "min": 62,
+      "max": 164,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "calls",
+      "miss_verb": "calls out to",
+      "pct": 30,
+      "accuracy": 138,
+      "min": 41,
+      "max": 109,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "guard_sword", "pct": 25 },
+    { "item": "vine_stick", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 1280 },
+  "arrive": "From %s, %s comes in.",
+  "death": "He says his own name, and looks as pleased as a child with it, and falls."
+}

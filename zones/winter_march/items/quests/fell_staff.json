@@ -1,0 +1,17 @@
+{
+  "id": "fell_staff",
+  "like": 871,
+  "name": "fell-steel staff",
+  "desc": "Dwarves' steel, worked cold by a dead woman. It has a grain in it like still water. It's the best thing that she ever did, and she knew it.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 19,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 32 },
+    { "name": "MinLevel", "value": 46 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

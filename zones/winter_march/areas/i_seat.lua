@@ -2,7 +2,6 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local kit = sm.require('packs.winter_march.kit')
-sm.require('packs.winter_march.monsters.h_country')
 local rb, N, reads = kit.rb, kit.named, kit.reads
 
 kit.area{

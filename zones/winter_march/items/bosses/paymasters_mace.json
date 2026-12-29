@@ -1,0 +1,16 @@
+{
+  "id": "paymasters_mace",
+  "like": 875,
+  "name": "the pay-chest's persuader",
+  "desc": "Every pay office has something like it under the desk.",
+  "cost": 10000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 30,
+  "speed": 2250,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

@@ -3,14 +3,14 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.winter_march.story.book')
 local dbg = sm.require('packs.debugger.debugger')
-for _, f in ipairs{ 'a_drift', 'b_people', 'c_field', 'd_halls', 'e_ice', 'f_walls', 'g_hall', 'h_country' } do sm.require('packs.winter_march.monsters.' .. f) end
 local story, kill, item, kit, realm = book.story, book.kill, book.item, book.kit, book.realm
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SERIES = 'The Relief'
 
 -- who gives what, told to the library at the end of the file, when every quest is known
 local givers = {}
-local function giver(o) givers[#givers + 1] = o end
+local function giver(o) givers[#givers + 1] = o end   -- `name` is what the person's `run` calls
 
 -- ---------------------------------------------------------------- the snow
 
@@ -55,14 +55,14 @@ story:quest{
     },
     pay = { exp = 800000, gold = 200 },
 }
-giver{ clause = 'winter_march_ysolde', ends = { 'hands' }, quests = { 'thaw' },
+giver{ name = 'ysolde', ends = { 'hands' }, quests = { 'thaw' },
     idle = function(p)
         if book.over(p, 'thaw') then return 'She has her forehead against the snow. "I\'m letting it down slowly," says Ysolde. "A little each night. You can\'t just drop a thing like this. There are people underneath."' end
         if realm.has(p, 'red_valley:vail') then return '"Oriane Vail\'s gone quiet," says Ysolde. "I used to feel her pulling, from here, like a child on a blanket. That was you, was it? She had the same LETTER. We all had."' end
         return '"I can\'t let go," says Ysolde Merrin, quite reasonably. "He leans on it, you see, from the other side. He\'s so patient."'
     end }
 
-sm.clause('winter_march_others', function(p)
+function M.others(p)
     local lines, some = { '"We\'d meet of a Thursday," says Ysolde. "There was cake."' }, false
     local function line(mark, text) if realm.has(p, mark) then lines[#lines + 1], some = text, true end end
     line('red_valley:vail', '"Oriane, in the valley. That\'s one that I can\'t hear any more. It\'s a relief. She never could put a thing down."')
@@ -73,7 +73,7 @@ sm.clause('winter_march_others', function(p)
     line('high_fells:bridge', '"And there\'s a weight on the bridge again. I can feel the carts. I\'d forgotten that carts have a sort of tune."')
     if not some then lines[#lines + 1] = '"They\'re all still at it," she says, listening. "Every one of them. Nobody\'s told them that they can stop, either."' end
     kit.tell(p, lines)
-end)
+end
 
 -- ---------------------------------------------------------------- the field
 
@@ -97,12 +97,12 @@ story:quest{
     },
     pay = { exp = 1000000, gold = 240 },
 }
-giver{ clause = 'winter_march_philippa', quests = { 'roll' }, idle = '"A hundred and six leaves," says Philippa Rede. "Complete." She pats it. "I do wish that I\'d a better voice."' }
+giver{ name = 'philippa', quests = { 'roll' }, idle = '"A hundred and six leaves," says Philippa Rede. "Complete." She pats it. "I do wish that I\'d a better voice."' }
 
-sm.clause('winter_march_pask', function(p)
+function M.pask(p)
     kit.tell(p, { '"Pask, William. Hollinby. Private. Third company of the second battalion," says Philippa. "He comes on the nineteenth night, between Parr and Peake. There\'s a mark by him, that he was a good hand with a hedge."' })
     if realm.has(p, 'west_wood:alder') then p:tell('"There\'s someone at Hollinby still asking for him?" She takes the pen, and writes it in the margin, very small. "Well. I shall tell him so. On the nineteenth."') end
-end)
+end
 
 story:quest{
     key = 'glove', name = 'One Glove', short = 'One glove', series = SERIES, step = 4, level = 42, after = { 'roll' },
@@ -142,14 +142,14 @@ kit.on{ words = { 'give', 'put', 'hand' }, room = 'wills_place', item = 'fathers
     story:deed(p, 'glove', 'given')
 end }
 
-sm.clause('winter_march_finch_terms', function(p)
+function M.finch_terms(p)
     if not (book.over(p, 'glove') or story:did(p, 'glove', 'given')) then return p:tell('He\'s one of four thousand. The frost\'s an inch thick on him. He\'s only got the one glove.') end
     kit.tell(p, {
         '"The Marshal went out and sat on a stool," says Will Finch, "across from nobody. When he came back he fell us in. He said, lads, there\'s to be no more bread, and I can\'t take you home. But we needn\'t get up for HIM. We\'ve only to stand. Where we are, till we\'re relieved."',
         '"So he said, does any man want to fall out? And do you know, they did want to. You could hear it." The frost creaks. "Nobody did it, though."',
         '"It was the KING on the hill who agreed to it. Straight off, the Marshal said. Like a man who\'s bet on a certainty. You\'d want to know what he knows. The HILLMEN would tell you. They used to live next to him."',
     })
-end)
+end
 
 -- ---------------------------------------------------------------- the hillmen
 
@@ -245,7 +245,7 @@ story:quest{
     },
     pay = { exp = 1600000, gold = 400 },
 }
-giver{ clause = 'winter_march_ragna', ends = { 'ember' }, quests = { 'stave', 'sent' },
+giver{ name = 'ragna', ends = { 'ember' }, quests = { 'stave', 'sent' },
     idle = function(p)
         if book.over(p, 'sent') then return '"Sit," says Ragna. "You don\'t have to have a reason."' end
         if book.over(p, 'stave') then return '"He\'s got to be shown one," says Ragna. "One time that somebody came. Go on. I\'ll keep the fire in."' end
@@ -289,7 +289,7 @@ story:quest{
     },
     pay = { exp = 2000000, gold = 360 },
 }
-giver{ clause = 'winter_march_brannock', quests = { 'lines' }, idle = '"RELIEF. The word. DISMISS," says Brannock. "You\'ve got it. I\'d have you in the front rank."' }
+giver{ name = 'brannock', quests = { 'lines' }, idle = '"RELIEF. The word. DISMISS," says Brannock. "You\'ve got it. I\'d have you in the front rank."' }
 
 local STEPS = {}   -- [player] = { room, step, till }
 local AT = { wall_west_end = 'west_sentry', bastion = 'tower_sentry', wall_gate = 'gate_sentry', far_hole = 'far_sentry' }
@@ -391,7 +391,7 @@ story:quest{
     },
     pay = { exp = 2500000, gold = 400 },
 }
-giver{ clause = 'winter_march_finch', quests = { 'ember', 'daybook' },
+giver{ name = 'finch', quests = { 'ember', 'daybook' },
     idle = function(p)
         if book.over(p, 'here') then return '"Marshal\'s been along," says Will Finch. "He stopped at every man." He\'s still at attention. He\'s doing it because he\'d like to.' end
         if not book.over(p, 'glove') then return 'He looks straight in front of him. There\'s an inch of frost on him, and one of his hands is bare.' end
@@ -455,7 +455,7 @@ story:quest{
 book.either.answer = function(p) return kit.tagged(p, 'kings_answer') ~= nil end
 
 for _, who in ipairs(SIGNERS) do
-    sm.clause('winter_march_sign_' .. who, function(p)
+    M['sign_' .. who] = function(p)
         if not book.on(p, 'answer') or not (book.holds(p, 'relief_sheet') or story:did(p, 'answer', 'mine')) then
             return p:tell(book.over(p, 'answer') and 'It\'s been signed. It\'s been delivered.' or 'You\'ve nothing to be signed.')
         end
@@ -463,7 +463,7 @@ for _, who in ipairs(SIGNERS) do
         kit.tell(p, SIGN[who])
         dbg.log('winter_march', 'story', 'info', '%s signs the sheet for %s', who, p.name)
         story:deed(p, 'answer', who)
-    end)
+    end
 end
 
 sm.command{ word = 'sign', min = 4, run = function(p)
@@ -534,21 +534,21 @@ do
     end
 end
 
-sm.clause('winter_march_ash_sword', function(p)
+function M.ash_sword(p)
     if not book.over(p, 'ash') then return p:tell('"I made terms," says the Marshal. "One doesn\'t wear one, after that."') end
     if kit.tagged(p, 'marshals_sword') then return p:tell('"You\'ve got it on you," says the Marshal. "It\'s a comfort to see it out of the box."') end
     if realm.has(p, 'royal_city:answered') then return p:tell('"He\'s got it? He\'s got it on the WALL?" says the Marshal. "He would. He\'ll have hung it crooked."') end
     p:give(sm.id.item('marshals_sword'))
     kit.tell(p, { '"It came back," says the Marshal. "It does. A goat brought it, once." He gives it to you a second time, hilt first.' })
-end)
+end
 
-sm.clause('winter_march_ash_horse', function(p)
+function M.ash_horse(p)
     if book.over(p, 'daybook') then
         kit.tell(p, { 'You tell him where they\'ve been, under that banner, and with whom. He doesn\'t raise his voice. "With my horse on it," he says. "A town."', '"I never asked how the plum got on to the tray. I knew it was wax. I did wonder about that. I ought to have wondered about everything."' })
     else
         p:tell('"They ride out for exercise," says the Marshal. "Grey sees to it. He\'s very good with the horses." He looks up at the banner again. "They do come back so TIRED."')
     end
-end)
+end
 
 -- ---------------------------------------------------------------- the end
 
@@ -583,7 +583,7 @@ story:quest{
     pay = { exp = 13000000, gold = 2000 }, mark = 'answer',
     on_finish = function(p) dbg.log('winter_march', 'story', 'info', '%s has finished the story', p.name) end,
 }
-giver{ clause = 'winter_march_ash', ends = { 'ash' }, starts = { 'here' },
+giver{ name = 'ash', ends = { 'ash' }, starts = { 'here' },
     idle = function(p)
         if book.over(p, 'here') then return '"No post today," says the Marshal, and he smiles. "It\'s quite all right. I\'m going to write one."' end
         return '"No?" says the Marshal. "No. There generally isn\'t. Do sit down, you look cold. I\'ve asked Grey for a fire, and he says at six."'
@@ -620,7 +620,7 @@ sm.command{ word = 'knock', min = 5, run = function(p)
     story:deed(p, 'thaw', 'knock')
 end }
 
-giver{ clause = 'winter_march_orla', quests = { 'train' }, starts = { 'hands', 'glove', 'answer', 'ash' }, ends = { 'glove', 'answer', 'here' },
+giver{ name = 'orla', quests = { 'train' }, starts = { 'hands', 'glove', 'answer', 'ash' }, ends = { 'glove', 'answer', 'here' },
     idle = function(p)
         if book.over(p, 'here') then return '"He wants to know EVERYTHING," says Orla. "We\'ve got as far as when I was nine." She has a man\'s grey glove on, and he\'s got the other.' end
         if book.over(p, 'glove') then return '"I go out there, of an evening," says Orla. "I tell him what I had for my dinner. ' .. 'I know that he can hear. He\'s got a face on like when he\'s trying not to laugh."' end
@@ -628,6 +628,6 @@ giver{ clause = 'winter_march_orla', quests = { 'train' }, starts = { 'hands', '
         return '"I\'m all right," says Orla Finch. She isn\'t asked very often, you\'d say.'
     end }
 
-for _, o in ipairs(givers) do story:giver(o) end
+for _, o in ipairs(givers) do M[o.name] = story:giver(o) end
 
-return true
+return M

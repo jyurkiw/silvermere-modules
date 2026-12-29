@@ -1,0 +1,45 @@
+{
+  "id": "nameless_bow",
+  "notes": "A common one for level 42: design/monsters.md has how its numbers are made.",
+  "name": "nameless archer",
+  "desc": "Her fingers froze to the string, and she's been drawing it ever since. She has a sprig of something in her cap for luck. She looks at each of the standing men as she goes by, and says a name, with a question in it.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 630,
+  "maxhp": 468,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6011,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "puts an arrow into",
+      "miss_verb": "looses an arrow at",
+      "pct": 100,
+      "accuracy": 123,
+      "min": 22,
+      "max": 59,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "archers_bracer", "pct": 3 },
+    { "item": "boot_chit", "pct": 14 },
+    { "item": "roll_leaf", "pct": 12 },
+    { "item": "unsent_letter", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 36 },
+  "arrive": "%s comes in from %s.",
+  "death": "The string goes, at last, with a small clear note. The archer looks at her hand, and falls.",
+  "names": { "before": ["hollow-eyed", "wandering", "badgeless"], "keep": true }
+}

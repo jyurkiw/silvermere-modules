@@ -1,0 +1,9 @@
+{
+  "id": "pay_key",
+  "like": 486,
+  "name": "pay-chest key",
+  "desc": "A steel key on a chain. The chain has been cut from the inside.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ragna",
+  "name": "Ragna Halfhall",
+  "desc": "A tall old hillwoman with plaits like ropes, one white and one singed short. She has a roof over the half of her hall where the fire is. She's feeding it with a chair, a leg at a time.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ragna Halfhall falls across the hearth, and that's the last hall.",
+  "greeting": "\"No lions in here,\" says Ragna Halfhall. Then she looks harder. \"You're warm. Sit. There were three HEARTHS in these hills that had never been out, and this is the end of the last. If it's about the man on the hill with the CROWN, I've nothing to say.\"",
+  "answers": [
+    {
+      "keyword": "HEARTH",
+      "text": "She puts on a leg of the chair.",
+      "run": {
+        "lua": "answers.ragna",
+        "notes": "Quests (story/main.lua): gives and ends stave, sent; ends ember."
+      }
+    },
+    {
+      "keyword": "EMBER",
+      "text": "She puts on a leg of the chair.",
+      "run": {
+        "lua": "answers.ragna",
+        "notes": "Quests (story/main.lua): gives and ends stave, sent; ends ember."
+      }
+    },
+    {
+      "keyword": "CROWN",
+      "text": "She puts on a leg of the chair.",
+      "run": {
+        "lua": "answers.ragna",
+        "notes": "Quests (story/main.lua): gives and ends stave, sent; ends ember."
+      }
+    },
+    {
+      "keyword": "STAVE",
+      "text": "She puts on a leg of the chair.",
+      "run": {
+        "lua": "answers.ragna",
+        "notes": "Quests (story/main.lua): gives and ends stave, sent; ends ember."
+      }
+    },
+    {
+      "keyword": "POST",
+      "text": "She puts on a leg of the chair.",
+      "run": {
+        "lua": "answers.ragna",
+        "notes": "Quests (story/main.lua): gives and ends stave, sent; ends ember."
+      }
+    },
+    {
+      "keyword": "SKARDE",
+      "text": "Her mouth goes thin.",
+      "run": {
+        "lua": "answers.ragna_skarde",
+        "notes": "Quests (story/sides.lua): gives and ends skarde."
+      }
+    },
+    {
+      "keyword": "HALFBURNED",
+      "text": "Her mouth goes thin.",
+      "run": {
+        "lua": "answers.ragna_skarde",
+        "notes": "Quests (story/sides.lua): gives and ends skarde."
+      }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "She holds it well away from the fire, which is something.",
+      "run": {
+        "lua": "answers.sign_ragna",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "She holds it well away from the fire, which is something.",
+      "run": {
+        "lua": "answers.sign_ragna",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "BURN",
+      "text": "\"The one with the black horse did it. In one night. He came himself, I'll say that, and he stood there with his hat off. So that our dead shouldn't have a roof to meet under, he said.\" She spits. \"He was right, too. That's what I can't get past. SKARDE couldn't either.\""
+    }
+  ]
+}

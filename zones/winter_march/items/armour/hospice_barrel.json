@@ -1,0 +1,15 @@
+{
+  "id": "hospice_barrel",
+  "like": 1205,
+  "name": "hospice barrel",
+  "desc": "A little oak barrel on a collar, empty. It still smells of what was in it, and that does you nearly as much good.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 14 },
+    { "name": "MinLevel", "value": 38 }
+  ]
+}

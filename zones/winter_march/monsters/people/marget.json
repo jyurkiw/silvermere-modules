@@ -1,0 +1,75 @@
+{
+  "id": "marget",
+  "name": "Marget Sloe",
+  "desc": "A big woman with burned forearms, stirring a kettle that you could bath a child in. There's a second ladle's hook on the wall by her own. There's nothing on it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Marget Sloe falls, and the kettle goes on boiling.",
+  "greeting": "\"Get that in you, and don't look at it,\" says Marget Sloe. \"It's TEA. It was tea on Monday. My ABEL was cook to the third battalion, and he'd be ashamed of me.\"",
+  "answers": [
+    {
+      "keyword": "TEA",
+      "text": "She fills a can, and puts it in your hands, and shuts your hands round it.",
+      "run": { "lua": "answers.tea", "notes": "Holds the cold off for ten minutes." }
+    },
+    {
+      "keyword": "ABEL",
+      "text": "She stops stirring.",
+      "run": {
+        "lua": "answers.marget",
+        "notes": "Quests (story/sides.lua): gives and ends ladle."
+      }
+    },
+    {
+      "keyword": "LADLE",
+      "text": "She stops stirring.",
+      "run": {
+        "lua": "answers.marget",
+        "notes": "Quests (story/sides.lua): gives and ends ladle."
+      }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "She dries her hands, both sides.",
+      "run": {
+        "lua": "answers.sign_marget",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "She dries her hands, both sides.",
+      "run": {
+        "lua": "answers.sign_marget",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    }
+  ]
+}

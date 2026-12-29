@@ -1,0 +1,16 @@
+{
+  "id": "ringed_sword",
+  "like": 272,
+  "name": "ringed sword",
+  "desc": "Bronze, and it ought to bend, and doesn't. There are twelve gold rings in the hilt, one for each man who asked to serve. They chime.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 28,
+  "speed": 1950,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

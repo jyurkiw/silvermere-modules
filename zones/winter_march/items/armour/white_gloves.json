@@ -1,0 +1,14 @@
+{
+  "id": "white_gloves",
+  "like": 1836,
+  "name": "bailiff's white gloves",
+  "desc": "White kid, and never a mark on them. They always feel as if somebody had just let go of your hand.",
+  "cost": 8500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 42,
+  "abilities": [
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

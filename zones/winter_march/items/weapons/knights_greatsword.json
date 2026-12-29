@@ -1,0 +1,16 @@
+{
+  "id": "knights_greatsword",
+  "like": 1070,
+  "name": "greatsword of the last quest",
+  "desc": "Gilt all down the fuller, with a motto. NEVER ALONE, it says. It isn't, now.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 40,
+  "speed": 2400,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

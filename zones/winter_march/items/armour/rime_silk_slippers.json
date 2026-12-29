@@ -1,0 +1,13 @@
+{
+  "id": "rime_silk_slippers",
+  "like": 1837,
+  "name": "rime-silk slippers",
+  "desc": "Spun out of frost by something with eight feet, and she'd only the pattern for two. They fit very well.",
+  "cost": 6500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 42,
+  "abilities": [
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

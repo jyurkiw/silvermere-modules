@@ -1,0 +1,16 @@
+{
+  "id": "engineers_maul",
+  "like": 1211,
+  "name": "captain-engineer's maul",
+  "desc": "SOUND, it says on one face, and on the other, NOT SOUND. You hit it and see.",
+  "cost": 13000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 18,
+  "maxdmg": 49,
+  "speed": 3150,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

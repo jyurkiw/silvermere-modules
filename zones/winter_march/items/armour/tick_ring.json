@@ -1,0 +1,14 @@
+{
+  "id": "tick_ring",
+  "like": 433,
+  "name": "carter's button ring",
+  "desc": "A brass button on a loop of wire. It was in something's mouth for a long time. It isn't any the worse.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 10,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "MinLevel", "value": 38 }
+  ]
+}

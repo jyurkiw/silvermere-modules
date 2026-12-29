@@ -1,0 +1,52 @@
+{
+  "id": "reckoner",
+  "notes": "An elite for level 48: design/monsters.md has how its numbers are made.",
+  "name": "reckoner",
+  "desc": "He's got a slate and an abacus. He's worked it out. There's twenty-two years owing on every one of these, and nobody's come to redeem them.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1840,
+  "maxhp": 1104,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings an abacus down on",
+      "miss_verb": "swings an abacus at",
+      "pct": 60,
+      "accuracy": 138,
+      "min": 46,
+      "max": 121,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "draws a line through",
+      "miss_verb": "draws a line at",
+      "pct": 40,
+      "accuracy": 138,
+      "min": 30,
+      "max": 80,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "bailiffs_rod", "pct": 8 },
+    { "item": "white_gloves", "pct": 8 }
+  ],
+  "cash": { "silver": 20, "gold": 192 },
+  "arrive": "%s comes in from %s.",
+  "death": "The beads run off the wires and away over the ice, and the reckoner looks after them, and can't think what they came to.",
+  "names": { "before": ["soft-spoken", "stooping", "grey-gloved"], "keep": true }
+}

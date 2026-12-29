@@ -1,0 +1,14 @@
+{
+  "id": "knights_helm",
+  "like": 405,
+  "name": "gilded helm",
+  "desc": "It has a visor like a bird's face, and there's a bit of ribbon tied inside, where he could see it.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 83,
+  "dr": 31,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

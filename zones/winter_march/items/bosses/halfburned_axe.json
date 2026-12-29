@@ -1,0 +1,16 @@
+{
+  "id": "halfburned_axe",
+  "like": 1070,
+  "name": "Halfburned's axe",
+  "desc": "The one half of the haft is new, and the other's charcoal. It never breaks there. He'd stopped expecting it to.",
+  "cost": 13000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 40,
+  "speed": 2400,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

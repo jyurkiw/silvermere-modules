@@ -1,0 +1,16 @@
+{
+  "id": "engineers_spectacles",
+  "like": 401,
+  "name": "captain-engineer's spectacles",
+  "desc": "Two thick lenses on a band. Everything you look at has faint lines on it, showing where it'll break.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 33,
+  "dr": 5,
+  "abilities": [
+    { "name": "Mana", "value": 18 },
+    { "name": "MinLevel", "value": 46 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

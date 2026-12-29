@@ -3,8 +3,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local kit = sm.require('packs.winter_march.kit')
-sm.require('packs.winter_march.items.things')
-sm.require('packs.winter_march.items.gear')
 
 local M = { kit = kit, realm = realm, story = realm.story('winter_march') }
 

@@ -1,0 +1,14 @@
+{
+  "id": "coat_of_nobody",
+  "like": 862,
+  "name": "coat of nobody",
+  "desc": "A good plain coat. When you do it up it settles about you with a sort of sigh.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 152,
+  "abilities": [
+    { "name": "ColdDefence", "value": 8 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wyrmskin_robe",
+  "like": 862,
+  "name": "wyrmskin robe",
+  "desc": "She sheds once in an age, and leaves it lying about. It's as thin as an onion's, and nothing goes through it.",
+  "cost": 15000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 162,
+  "abilities": [
+    { "name": "ColdDefence", "value": 15 },
+    { "name": "Mana", "value": 12 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

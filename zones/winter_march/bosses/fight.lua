@@ -8,7 +8,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local kit = sm.require('packs.winter_march.kit')
-local make = sm.require('packs.winter_march.monsters.make')
 local zone = kit.zone
 
 local M = {}
@@ -95,6 +94,6 @@ function M.word(words, fighting, run)
     end
 end
 
-M.HOLD = make.hold('white_hold', 'white hold', 'wmwh', 2, 'You can\'t feel anything below the neck, and it\'s a relief. You can\'t move.', 'Your heart gives a great thump, like somebody at a door. You can move.')
+M.HOLD = sm.id.spell('white_hold')
 
 return M

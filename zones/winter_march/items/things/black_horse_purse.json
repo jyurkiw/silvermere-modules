@@ -1,0 +1,10 @@
+{
+  "id": "black_horse_purse",
+  "like": 486,
+  "name": "black horse purse",
+  "desc": "A purse with a black horse stamped on it, full of teeth, shells and clipped silver. It's what orcs use.",
+  "weight": 5,
+  "cost": 400,
+  "currency": "Gold",
+  "limit": 0
+}

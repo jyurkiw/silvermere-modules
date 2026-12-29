@@ -1,0 +1,16 @@
+{
+  "id": "wyrm_tooth_spear",
+  "like": 1293,
+  "name": "wyrm-tooth spear",
+  "desc": "It's a milk tooth. She'd kept it.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 47,
+  "speed": 3500,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

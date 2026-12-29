@@ -1,0 +1,15 @@
+{
+  "id": "chamberlains_chain",
+  "like": 1205,
+  "name": "chain of the household",
+  "desc": "Silver links, and on each one a little key. You don't know what any of them open.",
+  "cost": 16000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 19,
+  "dr": 4,
+  "abilities": [
+    { "name": "AlterHp", "value": 26 },
+    { "name": "MinLevel", "value": 49 }
+  ]
+}

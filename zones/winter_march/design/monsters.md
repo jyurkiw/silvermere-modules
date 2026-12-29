@@ -13,7 +13,7 @@ Forty-four kinds, elites among them, that the rooms make, seven bosses of the pa
 | The Hollow King's Country | hollow coat, frost bailiff, white stag, snow bride, guest at the table | hollow knight | the Chamberlain |
 | The Seat | crownsman, rime herald, lady of the cold | empty champion | the Hollow King |
 
-The numbers of a level are in `monsters/make.lua`, and a kind gives only what's its own. At least a third of the hunting rooms in every part are lairs, of two or three. An elite has one or two of the common kinds with it.
+The numbers of a level are [below](#how-their-numbers-are-made). At least a third of the hunting rooms in every part are lairs, of two or three. An elite has one or two of the common kinds with it.
 
 ## The bosses
 
@@ -182,3 +182,28 @@ Ten fights is few: a cell can be out by a quarter.
 - **A boss is for three,** and nobody alone has beaten one. **The Hollow King** beat a party of six half the time and of eight three in eight, with no script. He's for a full party. The scripts add a good deal to that for one that stands
   there, and take some of it off for one that does as the tables say.
 - **Not measured:** the events' kinds, the bosses' scripts in a fight, anything but warriors, mages and priests, and anybody in the zone's own gear.
+
+## How their numbers are made
+
+Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+What each column should be is in [numbers.md](../../../design/realm/numbers.md).
+
+| For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |
+|---|---|---|---|---|---|---|---|---|
+| 38 | 5000 | 430 | 58 | 70 | 5 | 114 | 84 | 22 |
+| 40 | 5600 | 470 | 60 | 72 | 5 | 118 | 92 | 28 |
+| 42 | 6300 | 520 | 61 | 74 | 6 | 123 | 100 | 36 |
+| 44 | 7200 | 575 | 63 | 76 | 6 | 128 | 110 | 44 |
+| 46 | 8100 | 630 | 65 | 78 | 7 | 133 | 121 | 54 |
+| 48 | 9200 | 690 | 67 | 80 | 7 | 138 | 133 | 64 |
+| 50 | 10300 | 750 | 69 | 82 | 8 | 142 | 146 | 76 |
+
+| Times that | exp | hp | damage | gold | Back after | hpregen |
+|---|---|---|---|---|---|---|
+| an elite | 2 | 1.6 | 1.25 | 3 | its room refills | 15 |
+| a part's boss | 16 | 5.5 | 1.7 | 20 | 1 hour | 60 |
+| the zone's own boss | 60 | 13 | 2.1 | 60 | 3 hours | 120 |
+
+- **`level`** is 10 for all of them, so `exp` is a tenth of what a kill gives.
+- **A blow** does from 0.55 to 1.45 of its share of the damage a round. `energy` is 1000 for one blow a round, 500 for two.
+- **`genindex`** is what rooms pick a kind by. Something only a den, an event or a fight brings has 0.

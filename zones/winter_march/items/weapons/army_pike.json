@@ -1,0 +1,16 @@
+{
+  "id": "army_pike",
+  "like": 1293,
+  "name": "army pike",
+  "desc": "Ash, and fourteen feet of it, and a foot of good plain steel. A name has been burned in the butt, and then a different one.",
+  "cost": 5500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 12,
+  "maxdmg": 42,
+  "speed": 3600,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

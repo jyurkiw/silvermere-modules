@@ -1,0 +1,14 @@
+{
+  "id": "climbers_gloves",
+  "like": 1852,
+  "name": "climber's gloves",
+  "desc": "A dead man's gloves that have learned to climb. You've only to put your hands somewhere near the wall.",
+  "cost": 7000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 42,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

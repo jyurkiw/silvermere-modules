@@ -1,0 +1,13 @@
+{
+  "id": "ladys_tunic",
+  "like": 862,
+  "name": "cold lady's bodice",
+  "desc": "White brocade, stiff with pearls. They aren't pearls.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 156,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

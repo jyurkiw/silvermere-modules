@@ -1,0 +1,55 @@
+{
+  "id": "adjutant",
+  "notes": "A boss for level 48: design/monsters.md has how its numbers are made.",
+  "name": "Adjutant Sefton Grey",
+  "desc": "A slight, neat, grey man with a book under his arm. He looks after everything. He looks after the Marshal most of all. He'd have you know that the Marshal isn't to be disturbed, and he has a little crossbow in the hand under the book.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 14720,
+  "maxhp": 3795,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "shoots a bolt into",
+      "miss_verb": "shoots a bolt at",
+      "pct": 45,
+      "accuracy": 138,
+      "min": 62,
+      "max": 164,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "opens the arm of",
+      "miss_verb": "flicks a paper-knife at",
+      "pct": 55,
+      "accuracy": 138,
+      "min": 31,
+      "max": 82,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "adjutants_knife", "pct": 25 },
+    { "item": "adjutants_coat", "pct": 25 },
+    { "item": "adjutants_robe", "pct": 25 },
+    { "item": "adjutants_plate", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 1280 },
+  "arrive": "From %s, %s comes in.",
+  "death": "\"He'll want his fire made up at six,\" says Sefton Grey. He tries to write it down."
+}

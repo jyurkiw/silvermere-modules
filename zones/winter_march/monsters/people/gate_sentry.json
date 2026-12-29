@@ -1,0 +1,37 @@
+{
+  "id": "gate_sentry",
+  "name": "Gate Sentry",
+  "desc": "He's got a list in his hand of who may pass. There's nobody on it. He's turned it over, now and then, to look on the back.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 1800,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 68,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The sentry goes over like a post.",
+  "greeting": "The sentry comes round, all in one piece, with a sound like a branch. \"HALT,\" says the sentry. \"WHO COMES THERE?\""
+}

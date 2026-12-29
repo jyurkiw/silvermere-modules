@@ -1,0 +1,46 @@
+{
+  "id": "ambry",
+  "name": "Lord Ambry",
+  "desc": "An old man with a fine straight nose is doing the washing. He holds each shirt up to the light and looks for the place where it was mended, as if there might be a signature.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Lord Ambry folds himself up, neatly, and dies.",
+  "greeting": "\"One has to do something with one's hands,\" says Lord Ambry. \"I brought a valet, and he didn't care for it. My SON carries the colours of the second battalion.\"",
+  "answers": [
+    {
+      "keyword": "SON",
+      "text": "\"Eighteen. He writes a shocking hand. He would go, and I said that he'd my permission. I needn't have, you know. He was only being polite.\" He wrings out a sleeve. \"I go out on Sundays and brush the snow off him. He has his mother's ears.\""
+    },
+    {
+      "keyword": "WASH",
+      "text": "\"I find it answers,\" says Lord Ambry. \"They get dirty, and one gets them clean. I had no idea.\""
+    }
+  ]
+}

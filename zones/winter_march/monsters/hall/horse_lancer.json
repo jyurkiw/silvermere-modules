@@ -1,0 +1,54 @@
+{
+  "id": "horse_lancer",
+  "notes": "A common one for level 48: design/monsters.md has how its numbers are made.",
+  "name": "black horse lancer",
+  "desc": "One of those who ride out. There's goat hair on her boots, and a purse at her belt with foreign coins in it, and she smells of campfires. She's the only thing in this place with mud on it.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 690,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6061,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "runs a lance into",
+      "miss_verb": "runs a lance at",
+      "pct": 65,
+      "accuracy": 138,
+      "min": 38,
+      "max": 100,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "spurs",
+      "miss_verb": "kicks at",
+      "pct": 35,
+      "accuracy": 138,
+      "min": 25,
+      "max": 67,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "black_lance", "pct": 3 },
+    { "item": "riders_boots", "pct": 3 },
+    { "item": "black_horse_purse", "pct": 10 }
+  ],
+  "cash": { "silver": 20, "gold": 64 },
+  "arrive": "%s comes in from %s.",
+  "death": "The lancer's purse bursts on the floor. It's all orc money.",
+  "names": { "before": ["spurred", "cloaked", "scar-lipped"], "keep": true }
+}

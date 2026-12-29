@@ -1,0 +1,54 @@
+{
+  "id": "wall_pikeman",
+  "notes": "A common one for level 46: design/monsters.md has how its numbers are made.",
+  "name": "wall pikeman",
+  "desc": "He's on duty. You've come up behind him, from the south, where nobody comes from but a relief, and you haven't given the word. He's sorry about it. He brings the pike round.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 810,
+  "maxhp": 630,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6050,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "puts a pike into",
+      "miss_verb": "thrusts a pike at",
+      "pct": 75,
+      "accuracy": 133,
+      "min": 33,
+      "max": 88,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "treads on",
+      "miss_verb": "stamps at",
+      "pct": 25,
+      "accuracy": 133,
+      "min": 22,
+      "max": 58,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "army_pike", "pct": 3 },
+    { "item": "wall_cuirass", "pct": 2 },
+    { "item": "snapped_sword", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The pikeman falls inwards, off the wall. He'd always thought that it would be the other way.",
+  "names": { "before": ["rime-bearded", "stiff", "watchful"], "keep": true }
+}

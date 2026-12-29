@@ -1,0 +1,22 @@
+{
+  "id": "long_roll",
+  "notes": "Cast by the lost drummer. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "long roll",
+  "short": "wmlr",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 44,
+  "maxval": 92,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s beats the long roll, and it goes through your chest for %d damage!",
+      "room": "%s beats the long roll at %s, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

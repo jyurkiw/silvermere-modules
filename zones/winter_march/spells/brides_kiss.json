@@ -1,0 +1,22 @@
+{
+  "id": "brides_kiss",
+  "notes": "Cast by the snow bride. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "white kiss",
+  "short": "wmwk",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 56,
+  "maxval": 112,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s lifts her veil and blows you a kiss, and it burns like iron, for %d damage!",
+      "room": "%s lifts her veil and blows %s a kiss, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wall_cuirass",
+  "like": 860,
+  "name": "wall cuirass",
+  "desc": "Black iron, and it's been to the smith eleven times. It's thickest in front. They never expected anything from behind.",
+  "cost": 20000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 318,
+  "dr": 110,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}
