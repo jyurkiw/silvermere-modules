@@ -1,0 +1,9 @@
+{
+  "id": "honey_cap",
+  "like": 1100,
+  "name": "honey cap",
+  "desc": "A cap the colour of honey, as wide as your hand. It smells of cellars. Pym will know whether it can be eaten.",
+  "weight": 20,
+  "cost": 12,
+  "currency": "Gold"
+}

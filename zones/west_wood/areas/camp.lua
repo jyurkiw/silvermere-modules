@@ -7,9 +7,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local people = sm.require('packs.west_wood.monsters.people')
-local shops = sm.require('packs.west_wood.items.shops')
-sm.require('packs.west_wood.monsters.rides')
 local rb = kit.rb
 
 -- Asked, the wood stands open for as long as it takes a party to go in; after that it's shut again.
@@ -100,30 +97,30 @@ zone:area{
             morning.]] },
         D = { id = 'camp', name = 'Tarrant\'s Hearths', desc = [[Turf huts and one patched tent stand about a clearing
             that's black from edge to edge. The stacks are out in the trees all round, like sleeping cattle, and a
-            thread of white smoke goes up from each. Everybody here has half an eye on one of them.]], spawn = kit.person(people.HOB), flags = kit.SAFE },
+            thread of white smoke goes up from each. Everybody here has half an eye on one of them.]], spawn = kit.person(sm.id.monster('hob_tarrant')), flags = kit.SAFE },
         E = { id = 'tally_hut', name = 'The Tally Hut', desc = [[Shelves have been cut into the turf, and there's
             something on every one of them. The walls are covered in strokes of charcoal, in fives, and they've
             started on the ceiling.]],
-            room_type = 'Shop', shopnum = shops.TALLY, spawn = kit.person(people.DILLY), flags = kit.SAFE },
+            room_type = 'Shop', shopnum = sm.id.shop('tally_hut'), spawn = kit.person(sm.id.monster('dilly_crouch')), flags = kit.SAFE },
         F = { id = 'healers_tent', name = 'Mother Pym\'s Tent', desc = [[It smells of comfrey, smoke and wet dog.
             There's a bed of bracken with a clean blanket on it, and a wet dog on the blanket. It'll move if it's
             asked.]],
-            room_type = 'Shop', shopnum = shops.HEALER, spawn = kit.person(people.PYM), flags = kit.SAFE },
+            room_type = 'Shop', shopnum = sm.id.shop('camp_healer'), spawn = kit.person(sm.id.monster('mother_pym')), flags = kit.SAFE },
         G = { id = 'long_turf', name = 'The Long Turf', desc = [[It's a long low hut, half dug into the ground and as
             warm as a loaf. Bracken beds run down both sides. There are nineteen, and seven of them have had the
             blankets folded up and left at the foot.]], flags = kit.SAFE },
         H = { id = 'cook_fire', name = 'The Cook Fire', desc = [[A black pot hangs over the only open fire they allow.
             Logs have been drawn up round it, worn to the shape of the people who sit there. One has a cushion, and
             nobody will say whose.]],
-            spawn = kit.person(people.NELL), flags = kit.SAFE },
+            spawn = kit.person(sm.id.monster('big_nell')), flags = kit.SAFE },
         I = { id = 'toolmaker', name = 'The Toolmaker\'s Bench', desc = [[A lean-to, with a grindstone, a shaving
             horse, and a drift of white shavings to the knee. Heads hang along the back in order of size. Every handle
             points to the door, to be taken up in a hurry.]],
-            room_type = 'Shop', shopnum = shops.TOOLS, spawn = kit.person(people.JEM), flags = kit.SAFE },
+            room_type = 'Shop', shopnum = sm.id.shop('camp_tools'), spawn = kit.person(sm.id.monster('jem_adze')), flags = kit.SAFE },
         J = { id = 'camp_edge', name = 'The Edge of the Camp', desc = [[A ring of ash has been laid on the ground, a
             hand wide, right round the clearing. Inside it there's nothing growing at all. Outside, things have grown
             up to the line and are leaning over it. The sled way goes on to the west.]],
-            spawn = kit.person(people.BURNER), flags = kit.SAFE },
+            spawn = kit.person(sm.id.monster('burner')), flags = kit.SAFE },
         r = { name = 'The Sled Way', spawn = kit.wild(2000, 2001, 1), light = 0, texts = {
             [[The sled way goes on between the banks, and the ruts are polished like slate. Roots have been hacked
                 back along both sides. The stumps have each put up a new one, thinner, and there are a great many more
@@ -195,10 +192,10 @@ zone:area{
             and the pool below is as black as a boot. The minnows in it are black too.]], spawn = CUT },
         h = { id = 'hearth_1', name = 'The Widow', desc = [[This stack is a dome of turf and bracken as high as your
             head, and it's breathing. A lazy white smoke comes out at the top. They all have names. The old ones are
-            named after somebody, and it's best to ask first.]], spawn = kit.person(people.BURNER) },
+            named after somebody, and it's best to ask first.]], spawn = kit.person(sm.id.monster('burner')) },
         k = { id = 'hearth_2', name = 'Long Tom', desc = [[A tall stack, just lit, with yellow smoke rolling off it as
             thick as wool. A ladder leans on the turf, and a shovel's stuck in beside it, for when it breaks out. It
-            has broken out a good many times.]], spawn = kit.person(people.BURNER) },
+            has broken out a good many times.]], spawn = kit.person(sm.id.monster('burner')) },
         j = { id = 'hearth_3', name = 'The Cold Hearth', desc = [[There was a stack here. It's been pulled down, and
             pulled apart, and the turf has been laid back over the ground, green side up, and patted flat. Bramble has
             been planted in it. It's in a row.]], spawn = kit.lair(2000, 2000, 2) },

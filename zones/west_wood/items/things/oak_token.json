@@ -1,0 +1,9 @@
+{
+  "id": "oak_token",
+  "like": 1100,
+  "name": "oak-apple",
+  "desc": "A hard brown gall on a loop of wool. The druids wear one for every year they've been listened to.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

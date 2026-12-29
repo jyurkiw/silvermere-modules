@@ -1,0 +1,65 @@
+{
+  "id": "dickon_marl",
+  "name": "Dickon Marl",
+  "desc": "A burner, by the hands. He's tied to a tent pole with his own bootlaces, and he's been given a turnip.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 120,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "turnip",
+      "verb": "hits",
+      "miss_verb": "throws a turnip at",
+      "pct": 100,
+      "accuracy": 60,
+      "min": 2,
+      "max": 8,
+      "energy": 1000
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Dickon Marl drops his turnip.",
+  "greeting": "\"They're not so bad,\" whispers Dickon Marl. \"They fed me. Are you from Hob? Tell him I'm all RIGHT. Tell him about AMOS. I don't want to.\"",
+  "answers": [
+    {
+      "keyword": "RIGHT",
+      "text": "\"I could have had these knots off days ago. But where'd I go? The rides have all moved. Mine used to come out by the sled way, and now it doesn't come out.\"",
+      "run": { "lua": "answers.dickon", "notes": "A deed of the quest burners." }
+    },
+    {
+      "keyword": "AMOS",
+      "text": "\"He had his axe in his hand. I said put it down. He's under the big OAK, up the Gallows Ride. ROOKER never touched him. It was the oak.\"",
+      "run": { "lua": "answers.dickon", "notes": "A deed of the quest burners." }
+    },
+    { "keyword": "OAK", "text": "\"Don't stand under it. I'm not joking.\"" },
+    {
+      "keyword": "WILL",
+      "text": "\"Wilkin went after the SMOKE. He saw a chimney going, over west. There's no chimneys over west. There's nobody there.\""
+    },
+    {
+      "keyword": "SMOKE",
+      "text": "\"Straight up, out of the trees, like somebody cooking breakfast. He'd gone before I could say.\""
+    },
+    {
+      "keyword": "ROOKER",
+      "text": "\"He's got a MAP. He looks at it all night, and then he crosses something out.\""
+    },
+    {
+      "keyword": "MAP",
+      "text": "\"Off the old verderer's wall, he says. Maud's not dead, you know. He just thinks she ought to be.\""
+    }
+  ]
+}

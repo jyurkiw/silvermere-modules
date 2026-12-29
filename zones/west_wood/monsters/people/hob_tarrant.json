@@ -1,0 +1,98 @@
+{
+  "id": "hob_tarrant",
+  "name": "Hob Tarrant",
+  "desc": "A wide old man, black to the eyes, with a rake over his shoulder. He's watching the smoke. He goes on watching it while he talks to you, and once he stops talking altogether to do it better.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 300,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "rake",
+      "verb": "rakes",
+      "miss_verb": "swings a rake at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Hob Tarrant looks round for somebody to mind the smoke, and falls.",
+  "greeting": "\"You asked it, then. Good,\" says Hob Tarrant. \"Most don't. They come at it with axes, and then they go home. If you want WORK there's work. If you want to know about the WOOD, so do I.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Hob looks at the smoke for a while.",
+      "run": {
+        "lua": "answers.hob",
+        "notes": "Quests (story/camp.lua): gives and ends stack, burners; gives rooker."
+      }
+    },
+    {
+      "keyword": "STACKS",
+      "text": "Hob looks at the smoke for a while.",
+      "run": {
+        "lua": "answers.hob",
+        "notes": "Quests (story/camp.lua): gives and ends stack, burners; gives rooker."
+      }
+    },
+    {
+      "keyword": "ROOKER",
+      "text": "Hob spits, away from the hearth.",
+      "run": {
+        "lua": "answers.hob",
+        "notes": "Quests (story/camp.lua): gives and ends stack, burners; gives rooker."
+      }
+    },
+    {
+      "keyword": "BROTHERS",
+      "text": "Hob counts something on his fingers, and it comes out short.",
+      "run": {
+        "lua": "answers.hob",
+        "notes": "Quests (story/camp.lua): gives and ends stack, burners; gives rooker."
+      }
+    },
+    {
+      "keyword": "ALDER",
+      "text": "Hob puts the rake down. It's the first time you've seen him do it.",
+      "run": {
+        "lua": "answers.hob",
+        "notes": "Quests (story/camp.lua): gives and ends stack, burners; gives rooker."
+      }
+    },
+    {
+      "keyword": "WOOD",
+      "text": "\"Twenty-two winters back it was twelve mile through, with a ROAD down the middle and an inn. Then one night it shut. It's come forty yards this year. It came forty last. You see this clearing? It was twice this.\""
+    },
+    {
+      "keyword": "ROAD",
+      "text": "\"The king had it shut. For the deer, if you ask me. He was always a one for the deer. He got an old DRUID to do it, and I don't suppose that he told her when to stop.\""
+    },
+    {
+      "keyword": "DRUID",
+      "text": "\"Mother ALDER, they called her. She came by with a stick and a bag, and she had a cup of tea with my dad. A nice woman. She said she was sorry for the trouble. We thought she meant the tea.\""
+    },
+    {
+      "keyword": "CAMP",
+      "text": "\"Dilly buys and sells, in the hut. PYM has the tent, if you're hurt. JEM makes tools, and don't ask him what for. There's a bed in the long turf. Nothing comes in here while the hearths are lit.\""
+    },
+    {
+      "keyword": "HEARTHS",
+      "text": "\"Fire under turf, and you keep it just hungry. It doesn't like them. So we've always one lit. I wouldn't like to say what comes in if they all go out.\""
+    }
+  ]
+}

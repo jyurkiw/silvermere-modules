@@ -1,0 +1,13 @@
+{
+  "id": "burners_jerkin",
+  "like": 12,
+  "name": "burner's jerkin",
+  "desc": "Two hides thick, stiff with smoke, and burned here and there in small round holes. No thorn has got through it yet.",
+  "cost": 900,
+  "currency": "Gold",
+  "ac": 155,
+  "dr": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

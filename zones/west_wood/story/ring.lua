@@ -4,13 +4,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.west_wood.story.book')
-local kinds = sm.require('packs.west_wood.monsters.ring')
-local heart = sm.require('packs.west_wood.monsters.heart')
-local things = sm.require('packs.west_wood.items.things')
-local gear = sm.require('packs.west_wood.items.gear')
 sm.require('packs.west_wood.areas.ring')
 sm.require('packs.west_wood.story.hollinby')
 local story = book.story
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SERIES = 'The Shut Wood'
 
@@ -25,9 +22,9 @@ story:quest{
         'He takes it out of the others when he\'s tired. They kneel down to it. Get them up, or see to them first. There\'s a cup of hers there. I',
         'want that back."' },
     waiting = '"In the yews, north and west of the stones," says Sister Elder. "Mind the ones on their knees. He drinks them, more or less. And fetch me that cup."',
-    objectives = { { id = 'yew', kind = 'kill', count = 1, monsters = { kinds.FATHER_YEW }, text = 'Father Yew silenced' },
-        { id = 'askers', kind = 'kill', count = 8, monsters = { kinds.ASKER }, text = 'Askers stopped' } },
-    bring = { { item = things.YEW_CUP, text = 'the cup from the ledge' } },
+    objectives = { { id = 'yew', kind = 'kill', count = 1, monsters = { sm.id.monster('father_yew') }, text = 'Father Yew silenced' },
+        { id = 'askers', kind = 'kill', count = 8, monsters = { sm.id.monster('asker') }, text = 'Askers stopped' } },
+    bring = { { item = sm.id.item('yew_cup'), text = 'the cup from the ledge' } },
     done = function(p)
         p:tell('Sister Elder turns the cup up, and rubs the wax with her thumb. "Pear tree and a gate," she says. "That\'s Hesper VAIL. They sat up with it."')
         if realm.has(p, 'red_valley:vail') then
@@ -50,7 +47,7 @@ story:quest{
         'thought of taking her the bill-hook, and that would be a kindness as well. She might want neither. You could ASK her. It\'d make a change for',
         'somebody to ask HER." She gives you the onion. "If she wants you to stay with her, say NO. Say it out loud."' },
     waiting = '"South, over the water," says Sister Elder. "I\'d come. I would. But I know what I\'d do if she asked me."',
-    objectives = { { id = 'alder', kind = 'kill', count = 1, monsters = { heart.ALDER }, text = 'Mother Alder brought to where she can hear' } },
+    objectives = { { id = 'alder', kind = 'kill', count = 1, monsters = { sm.id.monster('mother_alder') }, text = 'Mother Alder brought to where she can hear' } },
     deeds = { { id = 'answered', text = 'Mother Alder given her answer' } },
     -- it's paid where it ends, in the tree (story/heart.lua). This is for whoever had to go away and train first
     done = '"I heard it," says Sister Elder. "The whole wood did. Sit down. You look like I feel."',
@@ -58,7 +55,7 @@ story:quest{
     on_finish = function(p) sm.require('packs.west_wood.story.heart').given(p) end,
 }
 
-story:giver{ clause = 'west_wood_elder', quests = { 'ring', 'alder' }, idle = book.news{
+M.elder = story:giver{ quests = { 'ring', 'alder' }, idle = book.news{
     { 'winter_march:answer', '"Four thousand of them," says Sister Elder, "and all it wanted was somebody to go and SAY so. I\'m going to be sick, or have some soup."' },
     { 'west_wood:alder_cut', '"Red all the way through," says Sister Elder, looking at your hand. "She always was." She gives you the bigger bowl.' },
     { 'west_wood:alder_quiet', '"Listen," says Sister Elder. You listen. "That\'s it," she says. "That\'s what it used to sound like."' },
@@ -89,9 +86,9 @@ story:quest{
     done = {
         '"I could tell," says Sister Elder. "The roof\'s been in a good mood." She feels about in the thatch, over the door, and pulls a root,',
         'and it comes away in her fingers as a ring. "From them," she says. "I only live here."' },
-    pay = { exp = 45000, gold = 100, items = { gear.LISTENERS_RING } },
+    pay = { exp = 45000, gold = 100, items = { sm.id.item('listeners_ring') } },
 }
-story:giver{ clause = 'west_wood_elder_trees', quests = { 'trees' }, idle = '"They\'re all right," says Sister Elder, looking up. "You were very nice about it."' }
+M.elder_trees = story:giver{ quests = { 'trees' }, idle = '"They\'re all right," says Sister Elder, looking up. "You were very nice about it."' }
 
 local rooms = {}
 for id in pairs(TREES) do rooms[#rooms + 1] = id end
@@ -107,4 +104,4 @@ book.act{ words = { { 'thank', 4 } }, things = { you = true, oak = true, beech =
         story:deed(p, 'trees', room)
     end }
 
-return true
+return M

@@ -1,0 +1,18 @@
+{
+  "id": "woodkern_bill",
+  "like": 461,
+  "name": "woodkern's bill",
+  "desc": "A hedger's bill beaten out longer, with a hook on the back for pulling people off horses. There have been no horses for years.",
+  "weight": 180,
+  "cost": 700,
+  "currency": "Gold",
+  "mindmg": 7,
+  "maxdmg": 24,
+  "speed": 1900,
+  "accuracy": 2,
+  "strreq": 60,
+  "abilities": [
+    { "name": "MinLevel", "value": 16 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

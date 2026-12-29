@@ -1,0 +1,36 @@
+{
+  "id": "moon_wolf",
+  "notes": "The wolf moon's (events/moon.lua)",
+  "name": "moon-wolf",
+  "desc": "A wolf with no shadow under it, and the moon is very bright.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 110,
+  "maxhp": 170,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 2,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 10,
+      "max": 26,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The moon-wolf goes out."
+}

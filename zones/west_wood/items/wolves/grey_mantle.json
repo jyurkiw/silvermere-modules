@@ -1,0 +1,16 @@
+{
+  "id": "grey_mantle",
+  "like": 53,
+  "name": "mantle of the grey dam",
+  "desc": "Heavy, scarred, and very warm. Whelps have been asleep in this.",
+  "weight": 90,
+  "cost": 2200,
+  "currency": "Gold",
+  "ac": 25,
+  "dr": 3,
+  "abilities": [
+    { "name": "ColdDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 17 }
+  ]
+}

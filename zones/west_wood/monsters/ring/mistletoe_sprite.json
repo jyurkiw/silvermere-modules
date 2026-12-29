@@ -1,0 +1,43 @@
+{
+  "id": "mistletoe_sprite",
+  "name": "mistletoe sprite",
+  "desc": "It's hung upside down in the branches, yellow-green, as thin as a twig, with one white berry in each eye. It's never touched the ground, and doesn't think much of those who have.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 175,
+  "maxhp": 175,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 1,
+  "magicres": 64,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2502,
+  "attacks": [
+    {
+      "name": "twig",
+      "verb": "stabs",
+      "miss_verb": "swings down at",
+      "pct": 100,
+      "accuracy": 92,
+      "min": 9,
+      "max": 25,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "sap_scald", "pct": 60 }
+  ],
+  "items": [
+    { "item": "mistletoe_pin", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 6 },
+  "arrive": "%s comes in from %s.",
+  "death": "The mistletoe sprite lets go at last, and falls, and seems surprised to land.",
+  "names": { "before": ["thin", "pale", "laughing"], "keep": true }
+}

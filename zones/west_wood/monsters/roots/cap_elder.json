@@ -1,0 +1,40 @@
+{
+  "id": "cap_elder",
+  "name": "crowned cap-man",
+  "desc": "Taller than the rest, with a cap like a table and a second one growing out of it. The others lean towards this one.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 340,
+  "maxhp": 370,
+  "hpregen": 26,
+  "energy": 1000,
+  "ac": 46,
+  "dr": 5,
+  "magicres": 58,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 27,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "pounds",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 15,
+      "max": 38,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "honey_cap", "pct": 100 },
+    { "item": "cap_shield", "pct": 10 },
+    { "item": "foxfire_rod", "pct": 8 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The crowned cap-man leans a little further, and further, and goes over."
+}

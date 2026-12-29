@@ -1,0 +1,15 @@
+{
+  "id": "silk_robes",
+  "like": 9,
+  "name": "grey silk robes",
+  "desc": "Hollow-spun, in one piece. There's no seam in it, and no way of telling how they got you out of the last person to wear it.",
+  "weight": 40,
+  "cost": 1600,
+  "currency": "Gold",
+  "ac": 92,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

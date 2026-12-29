@@ -1,0 +1,15 @@
+{
+  "id": "oak_plate",
+  "like": 16,
+  "name": "heart-of-oak breastplate",
+  "desc": "Plates of heartwood, black as iron with age, shaped to somebody who sat very upright.",
+  "weight": 1300,
+  "cost": 3800,
+  "currency": "Gold",
+  "ac": 262,
+  "dr": 115,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "dispatch_bag",
+  "like": 1100,
+  "name": "dispatch bag",
+  "desc": "A royal courier's bag, sealed in red wax with a black horse. The strap's been cut through from in front. Water has had everything in it but one oilskin packet, and that's marked: ALDRIC. BY HAND. WAIT FOR AN ANSWER.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

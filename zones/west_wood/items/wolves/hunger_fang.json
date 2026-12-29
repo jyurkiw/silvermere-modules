@@ -1,0 +1,18 @@
+{
+  "id": "hunger_fang",
+  "like": 68,
+  "name": "white fang",
+  "desc": "A fang as long as your hand, set in a bone grip. It's so white that it hurts, and the cold comes off it like a smell.",
+  "cost": 1800,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 15,
+  "speed": 1100,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "BackstabAv", "value": 15 },
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 17 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

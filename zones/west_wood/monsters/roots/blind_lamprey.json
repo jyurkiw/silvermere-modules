@@ -1,0 +1,39 @@
+{
+  "id": "blind_lamprey",
+  "name": "blind lamprey",
+  "desc": "A white thing, longer than a man, with no eyes and no jaw. The mouth is round, and the teeth go all the way back.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 145,
+  "maxhp": 190,
+  "hpregen": 13,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 2,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 10,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2402,
+  "attacks": [
+    {
+      "name": "rasp",
+      "verb": "fastens onto",
+      "miss_verb": "strikes at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 28,
+      "max": 62,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "lamprey_ring", "pct": 2 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The blind lamprey lets go, one row of teeth at a time.",
+  "names": { "before": ["white", "thrashing", "scarred"], "keep": true }
+}

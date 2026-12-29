@@ -1,0 +1,15 @@
+{
+  "id": "heron_cloak",
+  "like": 53,
+  "name": "heron-feather cloak",
+  "desc": "Grey feathers that shed the water. You find that you can stand still in it for a very long time.",
+  "cost": 2200,
+  "currency": "Gold",
+  "ac": 22,
+  "dr": 2,
+  "abilities": [
+    { "name": "BackstabAv", "value": 5 },
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

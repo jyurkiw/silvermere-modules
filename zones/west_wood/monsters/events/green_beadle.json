@@ -1,0 +1,41 @@
+{
+  "id": "green_beadle",
+  "name": "the Green Beadle",
+  "desc": "A hedge, walking, clipped to the shape of a stout man in a hat, as somebody in a manor garden once clipped it for a joke. He's carrying a bucket.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 700,
+  "maxhp": 620,
+  "hpregen": 44,
+  "energy": 1000,
+  "ac": 46,
+  "dr": 5,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bucket",
+      "verb": "brings the bucket down on",
+      "miss_verb": "swings the bucket at",
+      "pct": 100,
+      "accuracy": 90,
+      "min": 14,
+      "max": 36,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "burners_jerkin", "pct": 25 },
+    { "item": "kern_hood", "pct": 25 }
+  ],
+  "cash": { "gold": 30 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Green Beadle tips over, and he's a hedge, and there's the bucket."
+}

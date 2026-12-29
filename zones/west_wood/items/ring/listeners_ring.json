@@ -1,0 +1,16 @@
+{
+  "id": "listeners_ring",
+  "like": 161,
+  "name": "listener's ring",
+  "desc": "A ring of living root. If you put it to your ear there's somebody talking, a long way off, too tired to stop.",
+  "cost": 2500,
+  "currency": "Gold",
+  "ac": 10,
+  "dr": 1,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

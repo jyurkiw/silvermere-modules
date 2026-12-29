@@ -1,0 +1,54 @@
+{
+  "id": "thrum",
+  "name": "the Thrum",
+  "desc": "The hum in the walls is her. She fills the middle of the web, grey and soft, as big as a cottage, with a great many hands. Every thread in the hollows comes in here, and she has hold of all of them.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 1700,
+  "maxhp": 1100,
+  "hpregen": 27,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 4,
+  "magicres": 58,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "strikes at",
+      "pct": 80,
+      "accuracy": 100,
+      "min": 16,
+      "max": 38,
+      "energy": 500
+    },
+    {
+      "name": "fang",
+      "verb": "sinks her fangs into",
+      "miss_verb": "strikes at",
+      "pct": 20,
+      "accuracy": 100,
+      "min": 16,
+      "max": 38,
+      "energy": 500,
+      "hitspell": "spinner_venom"
+    }
+  ],
+  "items": [
+    { "item": "thrum_shuttle", "pct": 100 },
+    { "item": "thrum_robes", "pct": 35 },
+    { "item": "thrum_cord", "pct": 35 }
+  ],
+  "cash": { "gold": 80 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The hum stops. All over the hollows, things that were standing up fall down."
+}

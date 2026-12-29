@@ -1,0 +1,21 @@
+{
+  "id": "spinner_venom",
+  "notes": "Left by a blow of the hollow spinner or the weaving spinner or the the Thrum. So much every 3 seconds, for its duration. Any cure poison ends it. spells.lua says what it's worth to a lair.",
+  "like": 80,
+  "name": "spinner venom",
+  "short": "wspv",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 20,
+  "minval": 4,
+  "maxval": 7,
+  "element": "poison",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "It burns, and the burning goes on in.",
+    "ends": "The burning in your blood dies down."
+  },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

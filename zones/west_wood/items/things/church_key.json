@@ -1,0 +1,9 @@
+{
+  "id": "church_key",
+  "like": 1100,
+  "name": "church key",
+  "desc": "As long as your hand, with a cross cut in the bow. It's been kept oiled.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

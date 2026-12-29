@@ -1,0 +1,35 @@
+{
+  "id": "night_bramble",
+  "name": "night bramble",
+  "desc": "It comes over the ground like something poured. There's a wet leaf at the end of every stem, and it's holding each of them out towards the fire.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 75,
+  "maxhp": 140,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 36,
+  "dr": 2,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stems",
+      "verb": "whips",
+      "miss_verb": "whips at",
+      "pct": 100,
+      "accuracy": 82,
+      "min": 9,
+      "max": 25,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The night bramble catches, and goes up like paper."
+}

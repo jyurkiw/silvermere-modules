@@ -1,0 +1,14 @@
+{
+  "id": "bootlace_belt",
+  "like": 281,
+  "name": "bootlace belt",
+  "desc": "A flat black cord that goes twice about the waist. You buckle it, and it takes up the slack.",
+  "cost": 1000,
+  "currency": "Gold",
+  "ac": 13,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 4 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

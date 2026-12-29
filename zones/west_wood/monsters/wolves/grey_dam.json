@@ -1,0 +1,43 @@
+{
+  "id": "grey_dam",
+  "name": "the Grey Dam",
+  "desc": "A she-wolf as tall as a pony, and old, with a grey face and a coat full of scars that have been licked clean. She has whelps behind her. She's never far from them, and they're never far from her.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 1300,
+  "maxhp": 950,
+  "hpregen": 23,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 4,
+  "magicres": 55,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "closes her jaws on",
+      "miss_verb": "lunges at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 16,
+      "max": 38,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "dam_collar", "pct": 100 },
+    { "item": "dams_tooth", "pct": 35 },
+    { "item": "grey_mantle", "pct": 35 }
+  ],
+  "cash": { "gold": 60 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Grey Dam lies down across the mouth of the den, as she always has."
+}

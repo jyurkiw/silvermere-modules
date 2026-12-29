@@ -1,0 +1,14 @@
+{
+  "id": "water_pearl",
+  "like": 1984,
+  "name": "black pearls",
+  "desc": "Two river pearls the colour of the water they were in.",
+  "cost": 2000,
+  "currency": "Gold",
+  "ac": 3,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

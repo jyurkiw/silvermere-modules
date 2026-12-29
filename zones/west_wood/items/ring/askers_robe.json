@@ -1,0 +1,16 @@
+{
+  "id": "askers_robe",
+  "like": 9,
+  "name": "asker's robe",
+  "desc": "Undyed wool, green to the knee with standing in one place.",
+  "weight": 70,
+  "cost": 1800,
+  "currency": "Gold",
+  "ac": 95,
+  "dr": 3,
+  "abilities": [
+    { "name": "Mana", "value": 5 },
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 19 }
+  ]
+}

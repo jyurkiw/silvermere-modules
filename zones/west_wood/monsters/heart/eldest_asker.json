@@ -1,0 +1,44 @@
+{
+  "id": "eldest_asker",
+  "name": "eldest asker",
+  "desc": "She came in with Mother Alder, the first night. She's rooted to the knee, and she has no voice left at all. Her lips still move, exactly in time with something you can feel through the ground.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 480,
+  "maxhp": 400,
+  "hpregen": 28,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 4,
+  "magicres": 68,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 30,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "strikes",
+      "miss_verb": "swings a staff at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 14,
+      "max": 34,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "barbed_word", "pct": 60 }
+  ],
+  "items": [
+    { "item": "askers_robe", "pct": 8 },
+    { "item": "hawthorn_circlet", "pct": 8 },
+    { "item": "oak_token", "pct": 100 }
+  ],
+  "cash": { "gold": 35 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The eldest asker shuts her mouth. She looks as though it's the nicest thing that has ever happened to her."
+}

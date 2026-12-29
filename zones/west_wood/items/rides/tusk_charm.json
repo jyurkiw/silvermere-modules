@@ -1,0 +1,13 @@
+{
+  "id": "tusk_charm",
+  "like": 165,
+  "name": "boar-tusk charm",
+  "desc": "Half a tusk on a thong, polished by being worried at.",
+  "cost": 450,
+  "currency": "Gold",
+  "ac": 4,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "carr_wife",
+  "name": "carr-wife",
+  "desc": "She's up to the waist in black water with her hair spread out on it. She has something wrapped in rushes in her arms and she's rocking it. It's a log.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 235,
+  "maxhp": 240,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 2,
+  "magicres": 64,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2601,
+  "attacks": [
+    {
+      "name": "hands",
+      "verb": "claws",
+      "miss_verb": "reaches for",
+      "pct": 100,
+      "accuracy": 96,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "marsh_light", "pct": 60 },
+    { "spell": "root_hold", "pct": 6 }
+  ],
+  "items": [
+    { "item": "rush_gown", "pct": 3 },
+    { "item": "water_pearl", "pct": 3 }
+  ],
+  "cash": { "silver": 60, "gold": 12 },
+  "arrive": "%s comes in from %s.",
+  "death": "The carr-wife goes under with the log held up over her head.",
+  "names": { "before": ["crooning", "drowned", "green"], "keep": true }
+}

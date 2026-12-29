@@ -1,0 +1,21 @@
+{
+  "id": "yew_sting",
+  "notes": "Left by a blow of the Father Yew. So much every 3 seconds, for its duration. Any cure poison ends it. spells.lua says what it's worth to a lair.",
+  "like": 80,
+  "name": "yew sting",
+  "short": "wyew",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 20,
+  "minval": 5,
+  "maxval": 8,
+  "element": "poison",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "It burns, and the burning goes on in.",
+    "ends": "The burning in your blood dies down."
+  },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

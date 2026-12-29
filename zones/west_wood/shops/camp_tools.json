@@ -1,0 +1,14 @@
+{
+  "id": "camp_tools",
+  "notes": "Like the city's armour shop, which adds 100% to a price.",
+  "like": 6,
+  "name": "Adze's Tools",
+  "items": [
+    { "item": "burners_axe", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "slashing_hook", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "stake_mallet", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "spar_knife", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "ash_pole", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "burners_jerkin", "stock": 2, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "burner",
+  "name": "charcoal burner",
+  "desc": "Black, hoarse and half asleep. They sleep in turns and an hour at a time, so as not to lose the stacks, and it shows.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 160,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "shovel",
+      "verb": "swings a shovel into",
+      "miss_verb": "swings a shovel at",
+      "pct": 100,
+      "accuracy": 78,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The charcoal burner falls. Somebody shouts to mind the vent.",
+  "names": { "before": ["sleepy", "coughing", "grizzled"], "keep": true },
+  "greeting": "\"Is it my turn?\" says the charcoal burner."
+}

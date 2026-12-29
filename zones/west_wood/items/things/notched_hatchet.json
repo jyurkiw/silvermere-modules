@@ -1,0 +1,9 @@
+{
+  "id": "notched_hatchet",
+  "like": 1100,
+  "name": "notched hatchet",
+  "desc": "A burner's hatchet. There are three notches in the helve, for three brothers, and a fourth that's been started.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

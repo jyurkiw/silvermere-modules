@@ -1,0 +1,43 @@
+{
+  "id": "reeve",
+  "name": "the Reeve of Hollinby",
+  "desc": "He's sitting behind his table with a pen, and the oak has grown up through the chair, and through him, and through the roof. He's counting the village. He's been one short for twenty-two years, and he looks up at you.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 2100,
+  "maxhp": 1300,
+  "hpregen": 32,
+  "energy": 1000,
+  "ac": 52,
+  "dr": 6,
+  "magicres": 60,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bough",
+      "verb": "brings a bough down on",
+      "miss_verb": "brings a bough down at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 17,
+      "max": 41,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "reeves_book", "pct": 100 },
+    { "item": "reeves_staff", "pct": 35 },
+    { "item": "oak_plate", "pct": 35 }
+  ],
+  "cash": { "gold": 110 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Reeve writes down one more, looks at the sum, and puts the cap on the ink."
+}

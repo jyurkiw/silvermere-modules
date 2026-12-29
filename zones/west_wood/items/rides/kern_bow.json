@@ -1,0 +1,16 @@
+{
+  "id": "kern_bow",
+  "like": 591,
+  "name": "kern's yew bow",
+  "desc": "Yew, a little over a man's height, with a grip bound in blue thread out of an army coat.",
+  "cost": 750,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 19,
+  "speed": 1625,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 16 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

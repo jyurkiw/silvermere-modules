@@ -9,8 +9,7 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
-local kinds = sm.require('packs.west_wood.monsters.heart')
-local ROOTS = sm.require('packs.west_wood.spells').ROOT_HOLD
+local ROOTS = sm.id.spell('root_hold')
 sm.require('packs.west_wood.areas.heart')
 
 local ROOTS_EVERY, SUCKERS_EVERY, MOST, ASKS_EVERY = 5, 7, 4, 6
@@ -28,7 +27,7 @@ local function asked(f)
     for _, p in ipairs(f.players) do if p.name == f.asked then return p end end
 end
 
-local fighting = fight.on{ boss = kinds.ALDER, room = 'mother_alder', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('mother_alder'), room = 'mother_alder', round = function(f)
     if f.asked then
         f.waits = f.waits - 1
         if f.waits > 0 then return end
@@ -45,10 +44,10 @@ local fighting = fight.on{ boss = kinds.ALDER, room = 'mother_alder', round = fu
         return
     end
     if f:below(0.66) and f:every(SUCKERS_EVERY) then
-        local n = math.min(2, MOST - f:count(kinds.SUCKER))
+        local n = math.min(2, MOST - f:count(sm.id.monster('alder_sucker')))
         if n > 0 then
             f:tell('The floor splits, and green shoots come up out of it as fast as you could pull a rope.', 'yellow')
-            f:call(kinds.SUCKER, n)
+            f:call(sm.id.monster('alder_sucker'), n)
             return
         end
     end

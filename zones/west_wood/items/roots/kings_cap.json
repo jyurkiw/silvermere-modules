@@ -1,0 +1,16 @@
+{
+  "id": "kings_cap",
+  "like": 33,
+  "name": "honey-cap crown",
+  "desc": "Seven small caps on one stem, the colour of honey, in a ring. It's comfortable. That's what worries you.",
+  "weight": 80,
+  "cost": 3000,
+  "currency": "Gold",
+  "ac": 72,
+  "dr": 12,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

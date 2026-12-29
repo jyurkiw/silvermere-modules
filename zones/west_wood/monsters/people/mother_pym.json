@@ -1,0 +1,55 @@
+{
+  "id": "mother_pym",
+  "name": "Mother Pym",
+  "desc": "A very thin old woman with very warm hands. There are bundles hung all round the tent pole, and she takes a pinch of one without looking which.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 160,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 6,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Mother Pym feels her own wrist, and nods, and lies down.",
+  "greeting": "\"Burns, bites or falls?\" says Mother Pym. \"BUY HEALING, and hold still. Spiders' work I can't do in here: you want a bottle with you for that. And I could use some EARS.\"",
+  "answers": [
+    {
+      "keyword": "EARS",
+      "text": "Mother Pym looks at yours, to be clear.",
+      "run": { "lua": "answers.pym", "notes": "Quests (story/camp.lua): gives and ends ears." }
+    },
+    {
+      "keyword": "BOTTLE",
+      "text": "\"Dilly has them. Drink it when it starts to burn. Not after.\""
+    },
+    {
+      "keyword": "CAPS",
+      "text": "\"The honey-coloured ones? They come up where something's dying. A big tree, mostly. There's been more of them every year, and I've not found the TREE.\""
+    },
+    {
+      "keyword": "TREE",
+      "text": "\"I don't know. But when you press your hand on the ground, first thing, it's got a pulse. It's been slow since the spring.\""
+    }
+  ]
+}

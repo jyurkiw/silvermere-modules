@@ -1,0 +1,42 @@
+{
+  "id": "waywarden",
+  "name": "the Waywarden",
+  "desc": "Something like a man made of signposts, twelve feet high, walking down the ride with a hedge under each arm. He sets one down across a gap, stands back, and moves it a foot to the left.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 900,
+  "maxhp": 700,
+  "hpregen": 50,
+  "energy": 1000,
+  "ac": 46,
+  "dr": 5,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "post",
+      "verb": "swings a post into",
+      "miss_verb": "swings a post at",
+      "pct": 100,
+      "accuracy": 92,
+      "min": 16,
+      "max": 40,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "kern_boots", "pct": 30 },
+    { "item": "thorn_bracers", "pct": 30 },
+    { "item": "hawthorn_spray", "pct": 100 }
+  ],
+  "cash": { "gold": 40 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Waywarden falls down in all seven directions."
+}

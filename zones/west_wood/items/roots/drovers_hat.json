@@ -1,0 +1,14 @@
+{
+  "id": "drovers_hat",
+  "like": 33,
+  "name": "drover's hat",
+  "desc": "A leather hat with a brim, stiff as a pan from twenty-two years in the wet.",
+  "weight": 60,
+  "cost": 900,
+  "currency": "Gold",
+  "ac": 46,
+  "dr": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "hollin_key",
+  "like": 1100,
+  "name": "Hollinby door key",
+  "desc": "An iron key with a wooden tag, and a house's name burned into the tag. It was on the inside of the door, where it had been turned.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

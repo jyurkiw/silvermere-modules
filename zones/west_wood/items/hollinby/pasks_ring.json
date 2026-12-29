@@ -1,0 +1,14 @@
+{
+  "id": "pasks_ring",
+  "like": 161,
+  "name": "tin wedding ring",
+  "desc": "Two tin rings, one inside the other. It was all he could get on a private's pay.",
+  "cost": 1500,
+  "currency": "Gold",
+  "ac": 12,
+  "dr": 1,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

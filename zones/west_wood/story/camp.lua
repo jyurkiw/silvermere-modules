@@ -4,13 +4,11 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.west_wood.story.book')
 local zone = sm.require('packs.west_wood.zone')
-local rides = sm.require('packs.west_wood.monsters.rides')
-local ROOKER = sm.require('packs.west_wood.monsters.rooker')
-local things = sm.require('packs.west_wood.items.things')
-local gear = sm.require('packs.west_wood.items.gear')
+local ROOKER = sm.id.monster('gib_rooker')
 local STUMPS = sm.require('packs.west_wood.areas.rides').STUMPS
 sm.require('packs.west_wood.areas.camp')
 local story, here = book.story, book.here
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SERIES = 'The Shut Wood'
 
@@ -23,7 +21,7 @@ story:quest{
         'Go and LOOK at them. It isn\'t rain does that. And there\'s THORNLINGS about in the coppice, that I never used to see',
         'inside of a mile. You might thin them. Don\'t cut anything that isn\'t trying to cut you."' },
     waiting = '"Seen both hearths?" says Hob. "One\'s south of the camp, and the other\'s past that, by the beck. And I can still hear those thornlings."',
-    objectives = { { id = 'thorns', kind = 'kill', count = 12, monsters = { rides.THORNLING }, text = 'Thornlings cut back' } },
+    objectives = { { id = 'thorns', kind = 'kill', count = 12, monsters = { sm.id.monster('thornling') }, text = 'Thornlings cut back' } },
     places = { { id = 'cold', room = zone:room('hearth_3'), text = 'The Cold Hearth seen' },
         { id = 'jack', room = zone:room('hearth_4'), text = 'Jack-by-the-Beck seen' } },
     done = {
@@ -41,7 +39,7 @@ story:quest{
         'Dickon it\'s those men in the BLIND Ride, that goes nowhere. Bring me something of Amos\'s, if it\'s that. I\'d know it."' },
     waiting = '"Gallows Ride for Amos," says Hob, "and if Dickon\'s alive somebody has him. That Blind Ride\'s got too many boots going in."',
     deeds = { { id = 'dickon', text = 'Dickon Marl found' } },
-    bring = { { item = things.NOTCHED_HATCHET, text = 'Amos\'s hatchet' } },
+    bring = { { item = sm.id.item('notched_hatchet'), text = 'Amos\'s hatchet' } },
     done = {
         'Hob takes the hatchet, and runs his thumb over the notches, and stops at the fourth.',
         '"He\'d just asked Joan Pym to marry him," he says. "That\'d be what that was." He hangs it on the post by the smoke.',
@@ -59,7 +57,7 @@ story:quest{
         'and I\'d not bet against her, she\'s at the lodge, up Verderer\'s Ride to the north. Take it to her. She\'ll know what\'s moved."' },
     waiting = '"Rooker," says Hob. "Behind the blackthorn, end of the Blind Ride. And the map goes to Maud, up north at the lodge. Not to me. I can\'t read it."',
     objectives = { { id = 'rooker', kind = 'kill', count = 1, monsters = { ROOKER }, text = 'Gib Rooker dead' } },
-    bring = { { item = things.VERDERERS_MAP, text = 'the verderer\'s map' } },
+    bring = { { item = sm.id.item('verderers_map'), text = 'the verderer\'s map' } },
     done = {
         'Maud Verrill spreads the map on the table and puts the cup on one corner. She looks at the charcoal for a long time.',
         '"He was good at this," she says. "He\'s got it moving. See, every ride\'s gone round the same way, like cream in a churn, and here\'s',
@@ -73,9 +71,9 @@ local WEST = book.news{
     { 'west_wood:alder', '"It came in half a yard this week," says Hob. "Half a yard! And there\'s a primrose come up on the Cold Hearth. I don\'t know what you said to her."' },
     { '"I\'ve my eye on it," says Hob, and he has. "Go careful. If you\'re off NORTH, mind the wolves. If you\'re off SOUTH, mind the thread."' },
 }
-story:giver{ clause = 'west_wood_hob', quests = { 'stack', 'burners' }, starts = { 'rooker' }, idle = WEST }
+M.hob = story:giver{ quests = { 'stack', 'burners' }, starts = { 'rooker' }, idle = WEST }
 
-sm.clause('west_wood_dickon', function(p) story:deed(p, 'burners', 'dickon') end)
+function M.dickon(p) story:deed(p, 'burners', 'dickon') end
 
 -- Amos sits under the Gallows Oak with his axe on his knees, and the notched hatchet at his belt
 book.act{ words = { { 'take', 3 }, { 'get', 1 } }, things = { hatchet = true, axe = true }, rooms = { 'gallows_oak' }, run = function(p, thing)
@@ -83,12 +81,12 @@ book.act{ words = { { 'take', 3 }, { 'get', 1 } }, things = { hatchet = true, ax
         p:tell('It doesn\'t move. The oak has the handle. There\'s a HATCHET at his belt that it hasn\'t got to yet.')
         return
     end
-    for _, i in ipairs(p:carries()) do if i == things.NOTCHED_HATCHET then p:tell('You\'ve got it already.') return end end
+    for _, i in ipairs(p:carries()) do if i == sm.id.item('notched_hatchet') then p:tell('You\'ve got it already.') return end end
     if story:state(p, 'burners') ~= 'active' then
         p:tell('You put your hand out, and find that you don\'t like to. It\'s his.')
         return
     end
-    p:give(things.NOTCHED_HATCHET)
+    p:give(sm.id.item('notched_hatchet'))
     p:tell('You ease the hatchet out of his belt. There are notches in the helve. Above you, the long bough creaks, and thinks better of it.')
     p:say_room(p.name .. ' takes a hatchet from the dead man\'s belt.')
 end }
@@ -104,14 +102,14 @@ story:quest{
         'cold, and just like yours. There are stumps out among the rides. TAKE the EARS off for me, and don\'t say anything over them that',
         'you wouldn\'t want repeated."' },
     waiting = '"Elder stumps," says Mother Pym. "In the tangle, between the rides. They\'ll be listening for you."',
-    bring = { { item = things.LADYS_EAR, count = 4, text = 'lady\'s ears' } },
+    bring = { { item = sm.id.item('ladys_ear'), count = 4, text = 'lady\'s ears' } },
     done = {
         'Mother Pym holds one up against her own, with her eyes shut, and the tent is very quiet.',
         '"It isn\'t a wood, that noise," she says at last. "Woods don\'t say please." She puts them in a jar, and screws the lid down.' },
     pay = { exp = 15000, gold = 40 },
     again = { exp = 400, gold = 4, done = '"More? Good," says Mother Pym. "The last lot heard something, and went off."' },
 }
-story:giver{ clause = 'west_wood_pym', quests = { 'ears' }, idle = '"I\'ve ears enough for now," says Mother Pym, "but I always want more by the week\'s end."' }
+M.pym = story:giver{ quests = { 'ears' }, idle = '"I\'ve ears enough for now," says Mother Pym, "but I always want more by the week\'s end."' }
 
 local GROWS = 600       -- seconds till a stump that a player has picked has another for them
 book.act{ words = { { 'take', 3 }, { 'get', 1 }, { 'pick', 3 } }, things = { ear = true, ears = true, fungus = true, ladys = true }, rooms = STUMPS,
@@ -126,7 +124,7 @@ book.act{ words = { { 'take', 3 }, { 'get', 1 }, { 'pick', 3 } }, things = { ear
             return
         end
         picked[key] = sm.now() + GROWS
-        p:give(things.LADYS_EAR)
+        p:give(sm.id.item('ladys_ear'))
         p:tell('It comes away with a small cold kiss. It\'s exactly like an ear. You find you\'ve lowered your voice.')
         p:say_room(p.name .. ' picks something off the stump.')
     end }
@@ -142,13 +140,14 @@ story:quest{
         'like to see her in it. SOW\'S RIDE, southwest off the fingerpost, down in the wallow. Go in a crowd. I don\'t expect you\'ll be able to',
         'carry her, so bring me a TUSK, and I\'ll know, and I\'ll put it over the fire."' },
     waiting = '"I can hear her from here some nights," says Big Nell. "Southwest off the fingerpost. Mind the mud."',
-    objectives = { { id = 'sow', kind = 'kill', count = 1, monsters = { rides.OLD_SOW }, text = 'The Old Sow dead' } },
-    bring = { { item = things.SOW_TUSK, text = 'her tusk' } },
+    objectives = { { id = 'sow', kind = 'kill', count = 1, monsters = { sm.id.monster('old_sow') }, text = 'The Old Sow dead' } },
+    bring = { { item = sm.id.item('sow_tusk'), text = 'her tusk' } },
     done = {
         'Big Nell turns the tusk over and over. "Eleven little ones, you said? All in a row?" She looks at the pot.',
         '"I\'ll tell you what," she says. "It\'ll be rabbit tonight. And nobody\'s to go down that ride till the spring."' },
-    pay = { exp = 20000, gold = 70, items = { gear.TUSK_CHARM } },
+    pay = { exp = 20000, gold = 70, items = { sm.id.item('tusk_charm') } },
 }
-story:giver{ clause = 'west_wood_nell', quests = { 'sow' }, idle = '"It\'s rabbit," says Big Nell. "Don\'t ask me about bacon. I\'ve gone off it."' }
+M.nell = story:giver{ quests = { 'sow' }, idle = '"It\'s rabbit," says Big Nell. "Don\'t ask me about bacon. I\'ve gone off it."' }
 
-return { here = here }
+M.here = here
+return M

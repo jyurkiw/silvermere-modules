@@ -1,0 +1,13 @@
+{
+  "id": "lamprey_ring",
+  "like": 161,
+  "name": "ring of teeth",
+  "desc": "Round, bone, and with all the teeth pointing in. It fits everybody.",
+  "cost": 1000,
+  "currency": "Gold",
+  "ac": 8,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

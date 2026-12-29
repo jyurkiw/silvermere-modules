@@ -1,0 +1,17 @@
+{
+  "id": "hawthorn_circlet",
+  "like": 32,
+  "name": "hawthorn circlet",
+  "desc": "Hawthorn, twisted green, and in flower. It isn't lucky to bring it indoors.",
+  "weight": 10,
+  "cost": 1700,
+  "currency": "Gold",
+  "ac": 30,
+  "dr": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 19 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

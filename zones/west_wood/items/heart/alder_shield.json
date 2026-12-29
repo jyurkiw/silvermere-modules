@@ -1,0 +1,14 @@
+{
+  "id": "alder_shield",
+  "like": 59,
+  "name": "red alder shield",
+  "desc": "White where it's whole and red where it's cut. It was a door, and it still stands like one.",
+  "weight": 260,
+  "cost": 2000,
+  "currency": "Gold",
+  "ac": 66,
+  "dr": 12,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

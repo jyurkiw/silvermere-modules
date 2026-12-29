@@ -1,0 +1,44 @@
+{
+  "id": "wolf_wife",
+  "name": "wolf-wife",
+  "desc": "A tall woman in a wolfskin, barefoot. When she turns her head the skin's head turns, and it's hard to say which of them started it.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 130,
+  "maxhp": 180,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 44,
+  "dr": 2,
+  "magicres": 56,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2102,
+  "attacks": [
+    {
+      "name": "nails",
+      "verb": "tears at",
+      "miss_verb": "claws at",
+      "pct": 100,
+      "accuracy": 84,
+      "min": 7,
+      "max": 21,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "cold_moon", "pct": 60 }
+  ],
+  "items": [
+    { "item": "moon_beads", "pct": 4 },
+    { "item": "wolfskin", "pct": 4 }
+  ],
+  "cash": { "silver": 30, "gold": 5 },
+  "arrive": "%s comes in from %s.",
+  "death": "There's a dead wolf on the ground, and a woman's cloak, and nobody in it.",
+  "names": { "before": ["grey", "barefoot", "humming"], "keep": true }
+}

@@ -5,7 +5,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
-local kinds = sm.require('packs.west_wood.monsters.hollinby')
 local zone = sm.require('packs.west_wood.zone')
 sm.require('packs.west_wood.areas.hollinby')
 
@@ -15,7 +14,7 @@ local M = { until_ = 0 }
 
 function M.ringing() return sm.now() < M.until_ end
 
-M.fighting = fight.on{ boss = kinds.REEVE, room = 'reeves_hall', round = function(f)
+M.fighting = fight.on{ boss = sm.id.monster('reeve'), room = 'reeves_hall', round = function(f)
     local open = M.ringing()
     if open ~= f.open then
         f.open = open
@@ -44,7 +43,7 @@ sm.command{ word = 'ring', min = 3, run = function(p, words)
     p:say_room(p.name .. ' hauls on the bell rope, and the bell speaks.')
     for _, id in ipairs(HEARS) do sm.room.tell(zone.map, zone:room(id), 'The church bell is ringing.', 'cyan') end
     if math.random(100) <= COMES then
-        local m = sm.room.spawn(p.map, p.room, { monster = math.random(2) == 1 and kinds.NEIGHBOUR or kinds.GOODWIFE, no_delay = true, crowd = true })
+        local m = sm.room.spawn(p.map, p.room, { monster = math.random(2) == 1 and sm.id.monster('rooted_neighbour') or sm.id.monster('ivied_goodwife'), no_delay = true, crowd = true })
         if m then
             m:anger(p)
             p:tell('Somebody has come up the stair in a nightshirt to see who it is.')

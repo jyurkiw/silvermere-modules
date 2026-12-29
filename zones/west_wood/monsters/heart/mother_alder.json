@@ -1,0 +1,41 @@
+{
+  "id": "mother_alder",
+  "name": "Mother Alder",
+  "desc": "She's in the wood of the wall, up to the breastbone, with her arms out, and it's hard to see where her hair stops. A broad old woman with a plain, tired face. Her eyes are open. She's in the middle of asking.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 4750,
+  "maxhp": 3000,
+  "hpregen": 75,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 6,
+  "magicres": 70,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 2,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "boughs",
+      "verb": "strikes",
+      "miss_verb": "brings the boughs down at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 24,
+      "max": 60,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "sap_scald", "pct": 40 }
+  ],
+  "cash": { "gold": 200 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The boughs come down, and stay down. In the wall the old woman has stopped, in the middle of a word."
+}

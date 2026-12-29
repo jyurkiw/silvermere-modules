@@ -1,0 +1,14 @@
+{
+  "id": "mistletoe_pin",
+  "like": 1984,
+  "name": "mistletoe berries",
+  "desc": "Two white berries on wire. They never shrivel.",
+  "cost": 1500,
+  "currency": "Gold",
+  "ac": 2,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 19 }
+  ]
+}

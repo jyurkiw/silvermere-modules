@@ -1,0 +1,43 @@
+{
+  "id": "grey_wolf",
+  "name": "grey wolf",
+  "desc": "A long-legged wolf, thin in the flank and thick in the neck. It isn't looking at you. It's looking at where you'd run to.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 90,
+  "maxhp": 170,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 2,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 80,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2100,
+  "grouprole": "follower",
+  "group": 1200,
+  "maxfollow": 4,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 18,
+      "max": 48,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "wolf_pelt", "pct": 25 },
+    { "item": "wolfskin", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The grey wolf turns to go home, and gets a yard.",
+  "names": { "before": ["lean", "limping", "yellow-eyed"], "keep": true }
+}

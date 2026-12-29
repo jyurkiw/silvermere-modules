@@ -1,0 +1,9 @@
+{
+  "id": "moth_dust",
+  "like": 1100,
+  "name": "twist of moth dust",
+  "desc": "Ash-grey dust in a twist of leaf. Dyers want it, and won't say what for.",
+  "weight": 20,
+  "cost": 14,
+  "currency": "Gold"
+}

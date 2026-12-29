@@ -1,0 +1,78 @@
+{
+  "id": "alder_woman",
+  "name": "an old woman",
+  "desc": "A broad old woman sits on the floor against the wall with her hands open in her lap. She's got leaves in her hair, and she's in the wall still, at one wrist. She's got no voice. She's looking at each of you as if you might be somebody.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 400,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 6,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "The old woman says, \"Oh, well,\" and is a drift of leaves.",
+  "greeting": "\"Is it morning?\" says the old woman. \"I was asking. I've got to go on asking, he said, until he sent WORD. Is that you? Are you the BOY?\"",
+  "answers": [
+    {
+      "keyword": "BOY",
+      "text": "She looks past you, at the stair.",
+      "run": {
+        "lua": "answers.alder_boy",
+        "notes": "Whether the player found him (the quest tokens)."
+      }
+    },
+    {
+      "keyword": "WORD",
+      "text": "\"Is there one?\" says the old woman. \"It could be any word. If somebody told me it was ENOUGH I'd know that one. Or there's a root at my wrist, here, that I could never reach. You could CUT it.\" She thinks. \"Nobody's ever asked me what I WANT.\""
+    },
+    {
+      "keyword": "SEAL",
+      "text": "\"Hesper's,\" she says. \"We drank the good wine. She said, how will we know when to stop? I said they'd tell us.\""
+    },
+    {
+      "keyword": "ENOUGH",
+      "text": "The old woman holds quite still.",
+      "run": {
+        "lua": "answers.alder_quiet",
+        "notes": "One of the three ends of the wood's story: it's enough."
+      }
+    },
+    {
+      "keyword": "CUT",
+      "text": "The old woman holds out her wrist.",
+      "run": {
+        "lua": "answers.alder_cut",
+        "notes": "One of the three ends of the wood's story: the root is cut."
+      }
+    },
+    {
+      "keyword": "WANT",
+      "text": "The old woman opens her mouth, and nothing comes out, and she starts to laugh.",
+      "run": {
+        "lua": "answers.alder_asks",
+        "notes": "One of the three ends of the wood's story: what she wants."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "button",
+  "like": 1100,
+  "name": "brass button",
+  "desc": "A button off somebody's coat. Something has chewed it to see whether it was good.",
+  "weight": 20,
+  "cost": 4,
+  "currency": "Gold"
+}

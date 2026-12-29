@@ -5,12 +5,11 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local kinds = sm.require('packs.west_wood.monsters.roots')
 local rb = kit.rb
 
 local TUNNEL, HALL, ROAD, WET = kit.wild(2400, 2401, 1), kit.wild(2400, 2401, 2), kit.wild(2403, 2403, 1), kit.wild(2402, 2402, 1)
 local DARK, GLOW = -200, -50
-local ELDER = kit.elite(kinds.CAP_ELDER, { kinds.CAP_MAN, kinds.BOOTLACE }, 2)
+local ELDER = kit.elite(sm.id.monster('cap_elder'), { sm.id.monster('cap_man'), sm.id.monster('bootlace') }, 2)
 
 zone:area{
     id = 'roots', at = { -55, 5 }, z = -1,
@@ -144,7 +143,7 @@ zone:area{
             royal soldier's sitting against the wall, dead a good while. There's a wet rag tied over his nose and
             mouth. It wasn't enough. He's scratched something on the floor with a buckle, and it's got worse as it
             goes along: WHEN IT SHAKES HOLD YOUR BREATH.]] },
-        K = { id = 'kings_hall', name = 'The Honey Hall', light = GLOW, spawn = kit.boss(kinds.LACE_KING), desc = [[Honey-coloured
+        K = { id = 'kings_hall', name = 'The Honey Hall', light = GLOW, spawn = kit.boss(sm.id.monster('bootlace_king')), desc = [[Honey-coloured
             light, and a hall like the inside of a hive. The dust hangs so thick in it that it has layers. Tier over
             tier the caps go up. Behind, going up through the roof, is the biggest root in the wood, and it's been
             eaten through to a post.]] },
@@ -172,7 +171,7 @@ zone:area{
                 and past that the long bones, all pointing downstream.]],
             [[There's a beach here, black sand, and drag marks on it. A dozen men got out of the water at this place,
                 and sat in a circle. They're still in it.]] } },
-        ['1'] = { like = 'z', spawn = kit.elite(kinds.CAP_ELDER, { kinds.DROVER, kinds.LAMPREY }, 2) },
+        ['1'] = { like = 'z', spawn = kit.elite(sm.id.monster('cap_elder'), { sm.id.monster('drowned_drover'), sm.id.monster('blind_lamprey') }, 2) },
         D = { id = 'the_dry_end', name = 'The Dry End', spawn = kit.lair(2403, 2403, 4), light = DARK, desc = [[The
             cave ends in a dry shelf, with a wall across it made of saddles. A courier's horse lies behind it. So does
             the courier, with his back to the rock, and one arm through the strap of a bag that isn't there. He's put

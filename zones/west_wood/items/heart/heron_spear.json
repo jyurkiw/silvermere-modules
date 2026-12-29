@@ -1,0 +1,16 @@
+{
+  "id": "heron_spear",
+  "like": 78,
+  "name": "heron spear",
+  "desc": "A long grey bill on a long grey pole. It's no use for anything but one quick stab, and that's all it's ever needed.",
+  "cost": 2400,
+  "currency": "Gold",
+  "mindmg": 11,
+  "maxdmg": 33,
+  "speed": 2350,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

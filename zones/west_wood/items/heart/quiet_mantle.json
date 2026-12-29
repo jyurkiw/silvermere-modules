@@ -1,0 +1,17 @@
+{
+  "id": "quiet_mantle",
+  "like": 53,
+  "name": "mantle of quiet",
+  "desc": "Dead leaves, every kind there is, fallen into the shape of a cloak. No sound comes from under it at all.",
+  "cost": 6000,
+  "currency": "Gold",
+  "ac": 28,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 14 },
+    { "name": "MagicResist", "value": 6 },
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 21 },
+    { "name": "Stealth", "value": 5 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "thrums_daughter",
+  "name": "weaving spinner",
+  "desc": "She's the size of a calf, black, and she's working. The pattern goes on between her front feet the whole time she's looking at you. It has people in it.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 270,
+  "maxhp": 320,
+  "hpregen": 22,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 3,
+  "magicres": 55,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 27,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "strikes at",
+      "pct": 80,
+      "accuracy": 98,
+      "min": 14,
+      "max": 35,
+      "energy": 500
+    },
+    {
+      "name": "fang",
+      "verb": "sinks her fangs into",
+      "miss_verb": "strikes at",
+      "pct": 20,
+      "accuracy": 98,
+      "min": 14,
+      "max": 35,
+      "energy": 500,
+      "hitspell": "spinner_venom"
+    }
+  ],
+  "items": [
+    { "item": "grey_thread", "pct": 100 },
+    { "item": "silk_robes", "pct": 8 },
+    { "item": "silk_gloves", "pct": 8 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The weaving spinner dies with the row unfinished."
+}

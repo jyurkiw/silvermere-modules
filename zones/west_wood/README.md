@@ -32,9 +32,10 @@ These give everything away. Whoever wants to play it shouldn't read them.
 |---|---|
 | `zone.lua`, `kit.lua` | the zone, how a room is filled, and the things in it to read or handle |
 | `areas/` | the rooms, drawn, a file to a part |
-| `monsters/` | the kinds, by where they live, and the people; `events.lua`, who come with an event; `make.lua` has how they're made |
-| `items/`, `spells.lua` | what's worn, what's carried, the shops, and the monsters' spells |
+| `monsters/` | the kinds, by where they live, the people and who only comes with an event: a JSON file each |
+| `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `spells.lua` is what the lingering ones are worth to a lair. |
 | `story/` | the quests, a file to each place they're given; `heart.lua` is the ending |
+| `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |
 | `bosses/` | what each boss does; `fight.lua` is what they share, and `share.lua` gives a whole party what a quest wants |
 | `events/` | the three events |
 | `debug.lua` | the zone's feeds for the debugger |

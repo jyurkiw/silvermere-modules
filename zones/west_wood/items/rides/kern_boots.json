@@ -1,0 +1,14 @@
+{
+  "id": "kern_boots",
+  "like": 49,
+  "name": "soft-soled boots",
+  "desc": "Deerskin, with the hair left on the soles. You can't hear yourself in them, and it takes some getting used to.",
+  "cost": 450,
+  "currency": "Gold",
+  "ac": 33,
+  "dr": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

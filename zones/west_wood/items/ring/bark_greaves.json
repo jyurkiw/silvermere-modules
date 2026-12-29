@@ -1,0 +1,14 @@
+{
+  "id": "bark_greaves",
+  "like": 23,
+  "name": "bark greaves",
+  "desc": "Oak bark, softened, bent, and dried to the leg.",
+  "weight": 260,
+  "cost": 1600,
+  "currency": "Gold",
+  "ac": 62,
+  "dr": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 19 }
+  ]
+}

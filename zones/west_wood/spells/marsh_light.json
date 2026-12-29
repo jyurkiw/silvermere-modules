@@ -1,0 +1,22 @@
+{
+  "id": "marsh_light",
+  "notes": "Cast by the carr-wife, the corpse moth. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "marsh light",
+  "short": "wmlt",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 18,
+  "maxval": 38,
+  "element": "hot",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s throws a %s at you for %d damage!",
+      "room": "%s throws a %s at %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

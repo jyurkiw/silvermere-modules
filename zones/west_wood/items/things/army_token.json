@@ -1,0 +1,9 @@
+{
+  "id": "army_token",
+  "like": 1100,
+  "name": "soldier's token",
+  "desc": "A lead disc on a cord, stamped with a black horse, and on the back a name and a village. The royal army gives a man two. One's for whoever finds him.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

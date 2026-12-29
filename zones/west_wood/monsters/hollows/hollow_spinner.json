@@ -1,0 +1,51 @@
+{
+  "id": "hollow_spinner",
+  "name": "hollow spinner",
+  "desc": "A grey spider with a body like a bolster and legs that take their time. It has a thread out behind it, and keeps one foot on it, as you'd keep a hand on a purse.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 125,
+  "maxhp": 200,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 46,
+  "dr": 2,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2200,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "strikes at",
+      "pct": 85,
+      "accuracy": 93,
+      "min": 22,
+      "max": 56,
+      "energy": 1000
+    },
+    {
+      "name": "fang",
+      "verb": "sinks its fangs into",
+      "miss_verb": "strikes at",
+      "pct": 15,
+      "accuracy": 93,
+      "min": 22,
+      "max": 56,
+      "energy": 1000,
+      "hitspell": "spinner_venom"
+    }
+  ],
+  "items": [
+    { "item": "grey_thread", "pct": 35 },
+    { "item": "silk_gloves", "pct": 4 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The hollow spinner folds up its legs, neatly, one after another.",
+  "names": { "before": ["fat", "pale", "slow"], "keep": true }
+}

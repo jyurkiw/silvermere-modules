@@ -1,0 +1,14 @@
+{
+  "id": "kern_hood",
+  "like": 32,
+  "name": "leaf-sewn hood",
+  "desc": "Green rag with leaves sewn on it, tip over stalk, like slates. They've been changed for the season.",
+  "cost": 400,
+  "currency": "Gold",
+  "ac": 33,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Stealth", "value": 3 }
+  ]
+}

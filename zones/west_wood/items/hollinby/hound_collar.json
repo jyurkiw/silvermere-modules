@@ -1,0 +1,13 @@
+{
+  "id": "hound_collar",
+  "like": 165,
+  "name": "spiked dog collar",
+  "desc": "A sheepdog's collar with iron spikes, against wolves. The plate says FLY, HOLLINBY.",
+  "cost": 900,
+  "currency": "Gold",
+  "ac": 11,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

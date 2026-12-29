@@ -1,0 +1,42 @@
+{
+  "id": "woodkern",
+  "name": "woodkern",
+  "desc": "A lean man in green rags with leaves sewn on them. He's been in here so long that he looks at your boots first, then your pack, and only then at your face.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 90,
+  "maxhp": 180,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 3,
+  "magicres": 46,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2010,
+  "attacks": [
+    {
+      "name": "bill",
+      "verb": "hooks",
+      "miss_verb": "swings a billhook at",
+      "pct": 100,
+      "accuracy": 82,
+      "min": 10,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "kern_hood", "pct": 4 },
+    { "item": "woodkern_bill", "pct": 3 }
+  ],
+  "cash": { "silver": 40, "gold": 6 },
+  "arrive": "%s comes in from %s.",
+  "death": "The woodkern sits down against a tree as if he were tired, and he was.",
+  "names": { "before": ["hungry", "grinning", "scarred"], "keep": true },
+  "greeting": "\"Toll,\" says the woodkern."
+}

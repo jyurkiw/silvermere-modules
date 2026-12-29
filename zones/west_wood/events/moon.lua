@@ -4,11 +4,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.west_wood.zone')
-local wolves = sm.require('packs.west_wood.monsters.wolves')
 sm.require('packs.west_wood.areas.wolf')
 
 local MAP = zone.map
-local WOLF, HUNGER = wolves.MOON_WOLF, wolves.WHITE_HUNGER
+local WOLF, HUNGER = sm.id.monster('moon_wolf'), sm.id.monster('white_hunger')
 local SAFE = { 'verderers_lodge', 'lodge_yard' }
 local PACKS = { { WOLF, WOLF, WOLF }, { WOLF, WOLF, WOLF }, { HUNGER, WOLF, WOLF } }      -- a minute apart
 local PAYS = 60      -- gold for whoever was in it, when it's won

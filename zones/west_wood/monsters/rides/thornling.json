@@ -1,0 +1,39 @@
+{
+  "id": "thornling",
+  "name": "thornling",
+  "desc": "A knot of bramble as high as your belt that has got up on four of its own stems. It has no face. It turns its thickest side towards you, and that does.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 60,
+  "maxhp": 130,
+  "hpregen": 9,
+  "energy": 1000,
+  "ac": 34,
+  "dr": 2,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2000,
+  "attacks": [
+    {
+      "name": "rake",
+      "verb": "rakes",
+      "miss_verb": "rakes at",
+      "pct": 100,
+      "accuracy": 82,
+      "min": 18,
+      "max": 46,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "thorn_bracers", "pct": 4 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The thornling comes undone, and it's only a heap of bramble.",
+  "names": { "before": ["ragged", "flowering", "thick"], "keep": true }
+}

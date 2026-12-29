@@ -1,0 +1,15 @@
+{
+  "id": "catskin_gloves",
+  "like": 41,
+  "name": "catskin gloves",
+  "desc": "Tawny fur outside, and the claws left in.",
+  "weight": 50,
+  "cost": 600,
+  "currency": "Gold",
+  "ac": 36,
+  "dr": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 16 },
+    { "name": "Thievery", "value": 3 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "reels_shawl",
+  "like": 53,
+  "name": "Tib Reel's shawl",
+  "desc": "Plain grey, plain weave, and there isn't a mistake in it.",
+  "cost": 1500,
+  "currency": "Gold",
+  "ac": 22,
+  "dr": 1,
+  "abilities": [
+    { "name": "MagicResist", "value": 3 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

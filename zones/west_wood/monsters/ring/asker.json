@@ -1,0 +1,46 @@
+{
+  "id": "asker",
+  "name": "asker",
+  "desc": "A druid in a robe gone green at the hem. His lips are moving. He's been saying the same thing under his breath for so long that his beard has grown round the shape of it.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 185,
+  "maxhp": 225,
+  "hpregen": 16,
+  "energy": 1000,
+  "ac": 46,
+  "dr": 2,
+  "magicres": 62,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2500,
+  "attacks": [
+    {
+      "name": "sickle",
+      "verb": "cuts",
+      "miss_verb": "swings a sickle at",
+      "pct": 100,
+      "accuracy": 90,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "barbed_word", "pct": 55 },
+    { "spell": "root_hold", "pct": 6 }
+  ],
+  "items": [
+    { "item": "oak_token", "pct": 25 },
+    { "item": "askers_robe", "pct": 3 },
+    { "item": "hawthorn_circlet", "pct": 3 }
+  ],
+  "cash": { "silver": 40, "gold": 10 },
+  "arrive": "%s comes in from %s.",
+  "death": "The asker stops in the middle of a word. For a moment the whole wood seems to be waiting for the rest.",
+  "names": { "before": ["hoarse", "swaying", "grey"], "keep": true }
+}

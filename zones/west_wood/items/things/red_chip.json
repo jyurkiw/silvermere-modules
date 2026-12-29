@@ -1,0 +1,9 @@
+{
+  "id": "red_chip",
+  "like": 1100,
+  "name": "chip of red alder",
+  "desc": "Alder goes from white to red where it's cut. This is still warm.",
+  "weight": 20,
+  "cost": 18,
+  "currency": "Gold"
+}

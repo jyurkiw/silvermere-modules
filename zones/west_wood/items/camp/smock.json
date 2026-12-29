@@ -1,0 +1,13 @@
+{
+  "id": "smock",
+  "like": 9,
+  "name": "charcoal smock",
+  "desc": "A long linen smock. It was white. Every pocket has something useful in the bottom of it, and none of it can be got out.",
+  "cost": 400,
+  "currency": "Gold",
+  "ac": 82,
+  "abilities": [
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

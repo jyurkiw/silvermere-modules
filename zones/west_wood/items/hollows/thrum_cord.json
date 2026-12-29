@@ -1,0 +1,15 @@
+{
+  "id": "thrum_cord",
+  "like": 817,
+  "name": "humming cord",
+  "desc": "A grey thread with a great many knots in it, tied about the wrist. It tells you when somebody else has touched something.",
+  "cost": 2000,
+  "currency": "Gold",
+  "ac": 4,
+  "abilities": [
+    { "name": "Dodge", "value": 4 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 18 },
+    { "name": "Perception", "value": 5 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "burners_hood",
+  "like": 32,
+  "name": "burner's hood",
+  "desc": "A leather hood with a cape to it, to keep sparks off the neck.",
+  "cost": 300,
+  "currency": "Gold",
+  "ac": 35,
+  "dr": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

@@ -5,13 +5,11 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local people = sm.require('packs.west_wood.monsters.people')
-local kinds = sm.require('packs.west_wood.monsters.hollows')
 local rb = kit.rb
 
 local WILD, SPUN = kit.wild(2200, 2202, 1), kit.wild(2200, 2202, 2)
 local SPINNERS, CAUGHT = kit.lair(2200, 2200, 2), kit.lair(2201, 2202, 2)
-local WEAVER = kit.elite(kinds.DAUGHTER, { kinds.SPINNER, kinds.SILK_BOUND }, 2)
+local WEAVER = kit.elite(sm.id.monster('thrums_daughter'), { sm.id.monster('hollow_spinner'), sm.id.monster('silk_bound') }, 2)
 local DIM, DARK = -100, -200
 
 zone:area{
@@ -100,7 +98,7 @@ zone:area{
         G = { id = 'reels_garden', name = 'Tib Reel\'s Garden', light = 0, flags = kit.SAFE, desc = [[Cabbages, in a
             row, with a net over them. It's an exceptionally fine net. A path of broken plates goes down to a cottage
             door. All the webs stop at the hedge, as if they'd been asked to.]] },
-        T = { id = 'reels_cottage', name = 'Tib Reel\'s Cottage', light = 0, flags = kit.SAFE, spawn = kit.person(people.TIB), desc = [[A
+        T = { id = 'reels_cottage', name = 'Tib Reel\'s Cottage', light = 0, flags = kit.SAFE, spawn = kit.person(sm.id.monster('tib_reel')), desc = [[A
             loom fills the room from wall to wall, and there's a bed under it. The cloth on it is plain and grey. The
             warp threads go up over the beam, and along the ceiling, and out through a hole in the wall, and they're
             pulled quite tight from the other end.]] },
@@ -156,7 +154,7 @@ zone:area{
             tunnel opens on a hall. You can't see across it, for the threads: they come in from everywhere, up, down
             and sideways, and draw together to one place in the middle, a little way south. The hum stops while
             something thinks about you.]] },
-        B = { id = 'the_loom', name = 'The Loom', spawn = kit.boss(kinds.THRUM), light = DARK, desc = [[It's a web
+        B = { id = 'the_loom', name = 'The Loom', spawn = kit.boss(sm.id.monster('thrum')), light = DARK, desc = [[It's a web
             like a wheel, sixty feet from side to side, and hung on it, finished but for one corner, is a cloth. It's
             got the whole wood in it. There's the camp, with its smoke, and the seven rides, and a tree in the middle
             with a face. The pattern's still moving.]] },

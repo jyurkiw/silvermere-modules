@@ -1,0 +1,20 @@
+{
+  "id": "foxfire_rod",
+  "like": 100,
+  "name": "foxfire rod",
+  "desc": "A rotten branch that has never been quite rotten enough to break. It glows green, enough to see your hand by.",
+  "cost": 1800,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 17,
+  "speed": 1300,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "Mana", "value": 10 },
+    { "name": "ManaRate", "value": 5 },
+    { "name": "MinLevel", "value": 19 },
+    { "name": "Spellcasting", "value": 4 },
+    { "name": "UserLight", "value": 75 }
+  ]
+}
