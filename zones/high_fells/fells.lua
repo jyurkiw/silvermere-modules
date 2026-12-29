@@ -1,7 +1,7 @@
 -- What the areas are drawn with: ways to fill a room, and every way from one area to the next, in one place so that each has its way back.
 --
 --   c.hunt(first, last, n)     kinds by their genindex, met now and then and wandering, n at most (2)
---   c.lair(first, last, n)     a lair: n of them (2), there when somebody walks in
+--   c.lair(first, last, n)     a lair: from 1 to n of them (2) for one character, there when they walk in, and more for a party
 --   c.den(kind, minutes)       a boss's room
 --   c.home(who)                somebody who lives there
 --   c.named(id, name, desc, more)   a room of its own; more.who lives there, more.shop is what's sold, more.reads = { what, lines }
@@ -23,7 +23,7 @@ function M.hunt(first, last, n)
 end
 
 function M.lair(first, last, n, minutes)
-    return rb.lair{ group = HUNTED, minlevel = first, maxlevel = last or first, maxmonsters = n or 2, regendelay = minutes or 4 }
+    return rb.lair{ type = 'budget', group = HUNTED, band = { group = HUNTED, minlevel = first, maxlevel = last or first }, most = n or 2, cooldown = minutes or 4 }
 end
 
 function M.den(kind, minutes)

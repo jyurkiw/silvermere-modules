@@ -40,7 +40,7 @@ Files load in path order, and a `sm.require` runs what's needed sooner.
 - **3 to 10 sub-zones,** each with its own look, its own kinds, a lair to work, somebody or something worth finding, and a stretch of the band. Harder outward.
 - **A main story** from a person near the entrance, through every sub-zone, 8 or more quests long, with side quests off it.
 - **At least two world events,** through [events](../../systems/events).
-- **Lairs:** at least a third of the hunting rooms, a stock `rooms.lair`. A den or a script's lair only where a place needs one: they cost a hook each.
+- **Lairs:** at least a third of the hunting rooms, a `rooms.lair { type = 'budget' }` with a `most` of 2 or 3, which has more in it for a party ([design/lairs](../lairs/README.md)). A den only where a place needs one: it costs a hook. What a monster's scripts or lasting spells do, tell `lairs.worth` or `lairs.spell`.
 - **A boss at the end of each large sub-zone,** and one for the zone, for a party. The better the reward, the more people it takes. Bosses have mechanics that show in the text.
 - **Items:** gear for warriors, mages, priests and thieves through the band, from monsters, bosses, quests and a shop or two. Power and price as in [numbers.md](numbers.md). No quest item is sold.
 - **A healer and a place to rest** (`Protected`) near the entrance, and somewhere to sell.

@@ -17,17 +17,16 @@ function M.wild(lo, hi, n)
     return rb.spawn_group{ group = HUNTED, minlevel = lo, maxlevel = hi, maxmonsters = n or 1, regendelay = 4 }
 end
 
---- A stock lair of `n`.
+--- A lair of 1 to `n` for one character, and more for a party.
 function M.lair(lo, hi, n, delay)
-    return rb.lair{ group = HUNTED, minlevel = lo, maxlevel = hi, maxmonsters = n or 2, regendelay = delay or 4 }
+    return rb.lair{ type = 'budget', group = HUNTED, band = { group = HUNTED, minlevel = lo, maxlevel = hi }, most = n or 2, cooldown = delay or 4 }
 end
 
---- A lair that always has `always` in it, with one to `n` - 1 of `with`.
+--- A lair that always has `always` in it, with one to `n` - 1 of `with`, and more of those for a party.
 function M.elite(always, with, n)
-    local count, ids = {}, {}
-    for i = 2, n do count[i] = 1 end
+    local ids = {}
     for i, w in ipairs(with) do ids[i] = sm.id.monster(w) end
-    return rb.lair{ type = 'den', group = HUNTED, monsters = ids, count = count, always = { sm.id.monster(always) }, delay = 8 }
+    return rb.lair{ type = 'budget', group = HUNTED, monsters = ids, always = { sm.id.monster(always) }, min = 2, most = n, cooldown = 8 }
 end
 
 --- A boss, alone. The hours before it's back are its own `regenhrs`; the den only looks every ten minutes.

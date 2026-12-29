@@ -4,6 +4,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local lairs = sm.require('packs.commons.commons').lairs
 
 local M = {}
 
@@ -36,6 +37,8 @@ local function venom(id, name, short, min, max, duration, start, stop)
         abilities = { { name = 'Poison', value = 0 }, { name = 'DescMsg', value = sm.id.message(id .. '_lines') } },
     }
     M[id:upper()] = sm.id.spell(id)
+    -- for what a lair pays: all of it, over its beats of 3 seconds, in rounds of 5
+    lairs.spell(M[id:upper()], function() return min * duration, max * duration, duration * 3 / 5 end)
 end
 
 venom('mere_fever', 'mere fever', 'smfv', 5, 9, 18, 'The bite\'s gone hot, and your teeth begin to knock together.', 'The fever goes out of you, and leaves you cold.')

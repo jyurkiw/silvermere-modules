@@ -19,9 +19,10 @@ M.HUNTED = 'Group13'      -- what the realm's own monsters are (design/realm/bui
 M.PEOPLE = 'NPC'
 local NPC = rb.GROUPS.NPC
 
--- A lair of the kinds whose genindex is `lo` to `hi`, `n` of them, back `delay` minutes after a kill.
+-- A lair of the kinds whose genindex is `lo` to `hi`: from 1 to `n` of them for one character and more for a party, `delay` minutes
+-- after it last filled.
 function M.lair(lo, hi, n, delay)
-    return rb.lair{ group = M.HUNTED, minlevel = lo, maxlevel = hi, maxmonsters = n or 3, regendelay = delay or 4 }
+    return rb.lair{ type = 'budget', group = M.HUNTED, band = { group = M.HUNTED, minlevel = lo, maxlevel = hi }, most = n or 3, cooldown = delay or 4 }
 end
 
 -- A street or a passage they're met in, and wander through.

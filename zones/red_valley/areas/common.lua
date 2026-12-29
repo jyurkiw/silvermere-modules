@@ -2,7 +2,7 @@
 --
 --   local a = sm.require('packs.red_valley.areas.common')
 --   a.wander(first, last, n)   a room where something of the band turns up now and then, n at most (1)
---   a.lair(first, last, n)     a lair: n of them, there when somebody walks in
+--   a.lair(first, last, n)     a lair: from 1 to n of them (2) for one character, there when they walk in, and more for a party
 --   a.home(who, n)             somebody who lives there, n of them (1), back 10 minutes after they're killed
 --   a.keeper(who)             the same, for a shop
 --   a.den(who, minutes)        one of its own, back that many minutes after its death
@@ -21,7 +21,7 @@ function M.wander(first, last, n)
 end
 
 function M.lair(first, last, n, minutes)
-    return rb.lair{ group = 'Group13', minlevel = first, maxlevel = last or first, maxmonsters = n or 2, regendelay = minutes or 3 }
+    return rb.lair{ type = 'budget', group = 'Group13', band = { group = 'Group13', minlevel = first, maxlevel = last or first }, most = n or 2, cooldown = minutes or 3 }
 end
 
 function M.home(who, n)

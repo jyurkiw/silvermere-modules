@@ -11,16 +11,15 @@ function M.wild(lo, hi, n)
     return rb.spawn_group{ group = 'Group13', minlevel = lo, maxlevel = hi, maxmonsters = n or 1, regendelay = 5 }
 end
 
---- A stock lair of `n`.
+--- A lair of 1 to `n` for one character, and more for a party.
 function M.lair(lo, hi, n, delay)
-    return rb.lair{ group = 'Group13', minlevel = lo, maxlevel = hi, maxmonsters = n, regendelay = delay or 4 }
+    return rb.lair{ type = 'budget', group = 'Group13', band = { group = 'Group13', minlevel = lo, maxlevel = hi }, most = n, cooldown = delay or 4 }
 end
 
---- An elite and its company, drawn anew each time: `boss` is always there, with one to `n` - 1 of `with`.
+--- An elite and its company, drawn anew each time: `boss` is always there, with one to `n` - 1 of `with`, and
+--- more of those for a party.
 function M.elite(boss, with, n)
-    local count = {}
-    for i = 2, n do count[i] = 1 end
-    return rb.lair{ type = 'den', group = 'Group13', monsters = with, count = count, always = { boss }, delay = 8 }
+    return rb.lair{ type = 'budget', group = 'Group13', monsters = with, always = { boss }, min = 2, most = n, cooldown = 8 }
 end
 
 --- A boss, alone. The hour before it's back is its own `regenhrs`; the den only looks every ten minutes.

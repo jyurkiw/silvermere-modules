@@ -1,6 +1,6 @@
 # Lairs with a budget
 
-Status: **built**, in `commons` 0.10.0 ([lairs.lua](../../systems/commons/lairs.lua)). The zones follow: see [What's next](#whats-next).
+Status: **built**, in `commons` 0.10.0 ([lairs.lua](../../systems/commons/lairs.lua)). The six zones past Fourways use it for all their lairs.
 
 - [What it's for](#what-its-for)
 - [How it goes](#how-it-goes)
@@ -146,6 +146,6 @@ The formula's numbers go the same way, in `formula` and `[settings.lair.formula]
 
 ## What's next
 
-- **The Old Trade Road.** The six zones past Fourways are moved in a change of their own. The Old Trade Road's 70 dens each say how often two come and how often three, so they need looking at one by one.
+- **The Old Trade Road.** The six zones past Fourways are moved: 1,566 rooms. The Old Trade Road's 70 dens each say how often two come and how often three, so they need looking at one by one.
 - **Balance for parties.** The zones were measured with one fighter. A party of three or five hasn't been.
 - **A standard way to summon,** which would tell `worth` by itself. Each boss's script calls its own now.
