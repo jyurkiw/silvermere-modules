@@ -1,0 +1,110 @@
+{
+  "id": "philippa",
+  "name": "Philippa Rede",
+  "desc": "A thin, exact woman of fifty with ink on her lip, in two shawls and a clerk's eyeshade. There's a book in front of her as big as a paving stone. She has a voice like a gate by now. She keeps a cup of hot water by her, for it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Philippa Rede falls across the page, and it's turned.",
+  "greeting": "\"Harl, Thomas. Harl, Wystan. Harle with an E, Benedict,\" reads Philippa Rede. She puts her finger on the place. \"Yes? I'm on duty. It's the ROLL. A hundred and eighty a night, and that's twenty-two nights, and then I start again.\"",
+  "answers": [
+    {
+      "keyword": "ROLL",
+      "text": "She lays her hand flat on the page.",
+      "run": {
+        "lua": "answers.philippa",
+        "notes": "Quests (story/main.lua): gives and ends roll."
+      }
+    },
+    {
+      "keyword": "LEAVES",
+      "text": "She lays her hand flat on the page.",
+      "run": {
+        "lua": "answers.philippa",
+        "notes": "Quests (story/main.lua): gives and ends roll."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "She takes off her eyeshade.",
+      "run": {
+        "lua": "answers.philippa_letters",
+        "notes": "Quests (story/sides.lua): gives and ends unsent."
+      }
+    },
+    {
+      "keyword": "TREE",
+      "text": "She takes off her eyeshade.",
+      "run": {
+        "lua": "answers.philippa_letters",
+        "notes": "Quests (story/sides.lua): gives and ends unsent."
+      }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "She reads the sheet, and then reads it again for the spelling.",
+      "run": {
+        "lua": "answers.sign_philippa",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "She reads the sheet, and then reads it again for the spelling.",
+      "run": {
+        "lua": "answers.sign_philippa",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "BURN",
+      "text": "\"I was a clerk in the pay office. They sent round a note: the muster roll of the Marshal's army, to be burned, as no longer required.\" She lifts the book an inch, and lets it down. \"I took it home on a coal cart. Nobody's 'no longer required'. It isn't a category.\""
+    },
+    {
+      "keyword": "NAMELESS",
+      "text": "\"Listen to them, out there. The ones who stand still, I've got. They're in the book. I read them, and they know who they are. The ones who walk about are on the LEAVES I've lost.\""
+    },
+    {
+      "keyword": "PASK",
+      "text": "She doesn't need to look.",
+      "run": {
+        "lua": "answers.pask",
+        "notes": "William Pask, for whoever knows of him from Hollinby (west_wood)."
+      }
+    },
+    {
+      "keyword": "FERRIER",
+      "text": "\"Ferrier, David, boatman, the bridging train. That's the lot who are under the ice.\" She turns down a corner. \"I say him a bit louder.\""
+    },
+    {
+      "keyword": "READ",
+      "text": "\"Out loud. You needn't shout. You've only got to mean each of them. That's the tiring part.\""
+    }
+  ]
+}

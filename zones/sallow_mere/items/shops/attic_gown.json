@@ -1,0 +1,14 @@
+{
+  "id": "attic_gown",
+  "like": 853,
+  "name": "attic gown",
+  "desc": "Out of a trunk. Somebody was married in it, and somebody dyed it black after.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 103,
+  "abilities": [
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

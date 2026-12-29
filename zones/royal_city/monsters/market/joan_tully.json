@@ -1,0 +1,59 @@
+{
+  "id": "joan_tully",
+  "name": "Joan Tully",
+  "desc": "The keeper of the Weigh House is broad and slow, and looks at you as if she were reading you off a scale. Her own scales hang behind her. They're level.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Joan Tully falls, and the great scales swing.",
+  "greeting": "\"Weights are true in here,\" says Joan Tully. \"It's the only place in the Market where they are. Did QUILL send you? About the SEAL?\"",
+  "answers": [
+    {
+      "keyword": "SEAL",
+      "text": "She puts a hand flat on the counter, and thinks.",
+      "run": {
+        "lua": "answers.joan",
+        "notes": "Quests (story/market.lua): gives and ends seal_mkt."
+      }
+    },
+    { "keyword": "QUILL", "text": "\"I was ten. He used to let me stamp the parcels.\"" },
+    {
+      "keyword": "MOULD",
+      "text": "\"He's corn factor to the council. He writes down what's in the GRANARY. He writes down that it's nothing.\""
+    },
+    {
+      "keyword": "GRANARY",
+      "text": "\"North side of the square, with the big bins. It's been empty for six years.\" She looks at the scales. \"I weighed one of the bailiffs, for a bet. He'd put on two stone.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I don't say why, because I don't know. I do know that they're all selling something.\""
+    }
+  ]
+}

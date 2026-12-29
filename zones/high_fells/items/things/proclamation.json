@@ -1,0 +1,10 @@
+{
+  "id": "proclamation",
+  "like": 486,
+  "name": "king's proclamation",
+  "desc": "A sheet of stiff paper with four nail holes, a lion on the top, and rain down the middle. It can be READ.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

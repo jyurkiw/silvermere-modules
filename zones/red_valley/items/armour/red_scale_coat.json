@@ -1,0 +1,17 @@
+{
+  "id": "red_scale_coat",
+  "like": 15,
+  "name": "red scale coat",
+  "desc": "A coat of red bronze scales to the knee, each cut like a leaf. One is missing, on the left side, under the arm.",
+  "weight": 900,
+  "cost": 1800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 235,
+  "dr": 90,
+  "abilities": [
+    { "name": "Dodge", "value": -6 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Stealth", "value": -10 }
+  ]
+}

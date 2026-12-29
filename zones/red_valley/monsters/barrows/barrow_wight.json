@@ -1,0 +1,50 @@
+{
+  "id": "barrow_wight",
+  "name": "barrow wight",
+  "desc": "A long grey shape in rotted wool, folded so as to fit under a low roof. Its hands are black to the wrist. It moves toward warm things, slowly, as you'd go to a fire.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 1080,
+  "maxhp": 200,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 54,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1062,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "hand",
+      "verb": "lays a black hand on",
+      "miss_verb": "stretches a black hand to",
+      "pct": 80,
+      "accuracy": 92,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    },
+    {
+      "name": "breath",
+      "verb": "breathes on",
+      "miss_verb": "bends over",
+      "pct": 20,
+      "accuracy": 88,
+      "min": 15,
+      "max": 33,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "red_torc", "pct": 12 }
+  ],
+  "arrive": "%s unfolds itself in from %s.",
+  "death": "The barrow wight sinks to the floor, and there's only wool.",
+  "names": { "before": ["tall", "whispering"], "keep": true }
+}

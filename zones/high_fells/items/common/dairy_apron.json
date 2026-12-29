@@ -1,0 +1,15 @@
+{
+  "id": "dairy_apron",
+  "like": 858,
+  "name": "dairymaid's apron",
+  "desc": "One pocket of a giant dairymaid's apron, with armholes cut in it. It's spotless. It stays spotless.",
+  "cost": 1800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 113,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

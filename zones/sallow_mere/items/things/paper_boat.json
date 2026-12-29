@@ -1,0 +1,10 @@
+{
+  "id": "paper_boat",
+  "notes": "What READ shows of it is in items/read.lua.",
+  "like": 1100,
+  "name": "paper boat",
+  "desc": "It's folded out of oiled paper, and there's writing inside.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

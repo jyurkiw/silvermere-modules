@@ -1,0 +1,45 @@
+{
+  "id": "ivied_goodwife",
+  "name": "ivied goodwife",
+  "desc": "An old woman in a nightcap, sweeping. There's no broom. The ivy has her by both wrists and does the sweeping, and she's gone along with it for twenty-two years.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 150,
+  "maxhp": 215,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 2,
+  "magicres": 58,
+  "bsdefense": 10,
+  "followpct": 10,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2301,
+  "attacks": [
+    {
+      "name": "ivy",
+      "verb": "whips",
+      "miss_verb": "flails at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "sap_scald", "pct": 50 },
+    { "spell": "root_hold", "pct": 5 }
+  ],
+  "items": [
+    { "item": "hollin_key", "pct": 20 },
+    { "item": "hollin_shawl", "pct": 4 }
+  ],
+  "cash": { "silver": 50, "gold": 8 },
+  "arrive": "%s comes in from %s.",
+  "death": "The ivy lets go. The goodwife looks at her two hands, surprised, and falls.",
+  "names": { "before": ["humming", "bent", "tidy"], "keep": true }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "slashing_hook",
+  "like": 78,
+  "name": "slashing hook",
+  "desc": "Three feet of hooked blade on four of ash. It's for hedges. Out here the hedges have it coming.",
+  "cost": 950,
+  "currency": "Gold",
+  "mindmg": 8,
+  "maxdmg": 26,
+  "speed": 2150,
+  "accuracy": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "dry_tea",
+  "like": 1100,
+  "name": "brick of dry tea",
+  "desc": "It's stamped with a mark that has been filed off. Whoever brought it here kept it drier than themselves.",
+  "weight": 20,
+  "cost": 34,
+  "currency": "Gold"
+}

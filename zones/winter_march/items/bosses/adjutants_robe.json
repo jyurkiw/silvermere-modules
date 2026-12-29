@@ -1,0 +1,15 @@
+{
+  "id": "adjutants_robe",
+  "like": 1320,
+  "name": "staff mantle",
+  "desc": "It has loops for eleven pens.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 34,
+  "abilities": [
+    { "name": "Mana", "value": 18 },
+    { "name": "ManaRate", "value": 4 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

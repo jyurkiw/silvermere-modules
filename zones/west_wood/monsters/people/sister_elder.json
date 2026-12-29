@@ -1,0 +1,95 @@
+{
+  "id": "sister_elder",
+  "name": "Sister Elder",
+  "desc": "A brown, square, cross-looking woman in a druid's robe with the sleeves cut off. She's chopping an onion. She walked out of the ring four winters ago, forty paces, and she's been looking at it from here.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 18,
+  "exp": 1200,
+  "maxhp": 380,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 80,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "waves an onion knife at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Sister Elder says \"Well, really,\" and falls.",
+  "greeting": "\"If you've come to be told something wise,\" says Sister Elder, \"there's a man in the YEWS does that. I do soup. I stopped ASKING. It's allowed.\"",
+  "answers": [
+    {
+      "keyword": "ASKING",
+      "text": "Sister Elder cuts the onion in half, rather hard.",
+      "run": {
+        "lua": "answers.elder",
+        "notes": "Quests (story/ring.lua): gives and ends ring, alder."
+      }
+    },
+    {
+      "keyword": "YEWS",
+      "text": "Sister Elder cuts the onion in half, rather hard.",
+      "run": {
+        "lua": "answers.elder",
+        "notes": "Quests (story/ring.lua): gives and ends ring, alder."
+      }
+    },
+    {
+      "keyword": "ALDER",
+      "text": "Sister Elder wipes her eyes. It's the onion.",
+      "run": {
+        "lua": "answers.elder",
+        "notes": "Quests (story/ring.lua): gives and ends ring, alder."
+      }
+    },
+    {
+      "keyword": "TREES",
+      "text": "Sister Elder looks up at the roof, which is alive.",
+      "run": {
+        "lua": "answers.elder_trees",
+        "notes": "Quests (story/ring.lua): gives and ends trees."
+      }
+    },
+    {
+      "keyword": "RING",
+      "text": "\"Nine stones, and she used to sit on the ninth. You ask the wood for something. It's slow, so you go on asking till it's done. Then you say THANK you, and you stop. That's all the mystery there is.\""
+    },
+    { "keyword": "THANK", "text": "\"Nobody's ever said it to her,\" says Sister Elder." },
+    {
+      "keyword": "LETTER",
+      "text": "\"It had a crown on it. The boy read it out, because he'd been told to. 'Close the road, and keep it closed until I send word.' She asked him what the WORD was, and he didn't know. So she wrote it down, and he said that he'd go and ask.\""
+    },
+    {
+      "keyword": "WORD",
+      "text": "\"He never came back. She thinks that he's on his way. I think somebody forgot. I said so in the ring, and YEW stopped speaking to me.\""
+    },
+    {
+      "keyword": "YEW",
+      "text": "\"He hears marching. He's had his ear to it for twenty-two years, and he says that they're just the other side. If she stops they'll come through, four thousand of them, and none of them breathing. He might be right. He's often right. It's the worst thing about him.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "\"She'll ask you to stay. She's got nobody left to take a turn. When she ASKS you something, for pity's sake ANSWER her. It's standing there with your mouth open that puts the roots on you.\""
+    },
+    {
+      "keyword": "SEAL",
+      "text": "\"On the cup? That's Hesper Vail's. She sat up all night with Alder, before. They'd both been written to. They didn't tell us what they'd decided, but they drank the good wine.\""
+    }
+  ]
+}

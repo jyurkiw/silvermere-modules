@@ -5,12 +5,11 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local kinds = sm.require('packs.west_wood.monsters.heart')
 local rb = kit.rb
 
 local CARR, SHORE, WAY = kit.wild(2600, 2601, 1), kit.wild(2601, 2602, 1), kit.wild(2600, 2602, 2)
 local STAND = kit.lair(2600, 2601, 2)
-local ELDEST = kit.elite(kinds.ELDEST, { kinds.WARD, kinds.CARR_WIFE }, 2)
+local ELDEST = kit.elite(sm.id.monster('eldest_asker'), { sm.id.monster('alder_ward'), sm.id.monster('carr_wife') }, 2)
 local DIM = -50
 
 zone:area{
@@ -133,7 +132,7 @@ zone:area{
             rail that has grown there for somebody to lean on. You can get your breath here. She's in the next
             chamber, north. You can hear that she's got no voice left, that it's only the shape of the words, and that
             everything's listening to it.]] },
-        B = { id = 'mother_alder', name = 'Mother Alder', light = 0, spawn = kit.boss(kinds.ALDER), desc = [[A round
+        B = { id = 'mother_alder', name = 'Mother Alder', light = 0, spawn = kit.boss(sm.id.monster('mother_alder')), desc = [[A round
             room in the heart of the tree, open to the sky. The wood of the wall has come forward here in the shape of
             a woman, and there's a good deal of woman left in it. Every root there is comes to this place, and goes
             out from it. The whole wood bends in to hear her.]] },

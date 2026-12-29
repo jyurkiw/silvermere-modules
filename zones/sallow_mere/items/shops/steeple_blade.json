@@ -1,0 +1,17 @@
+{
+  "id": "steeple_blade",
+  "like": 272,
+  "name": "weathercock sword",
+  "desc": "Beaten out of the moot hall's weathercock. It always comes round to face the wind.",
+  "cost": 6600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 25,
+  "speed": 1950,
+  "accuracy": 9,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

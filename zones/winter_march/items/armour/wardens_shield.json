@@ -1,0 +1,14 @@
+{
+  "id": "wardens_shield",
+  "like": 857,
+  "name": "warden's shield",
+  "desc": "Lime planks and a boss like a cooking-pot. It has a door painted on it, shut.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 96,
+  "dr": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 43 }
+  ]
+}

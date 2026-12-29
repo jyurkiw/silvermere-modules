@@ -1,0 +1,52 @@
+{
+  "id": "red_thane",
+  "name": "red thane",
+  "desc": "A broad dead man in a coat of red scales, with his beard in two plaits. The clay has kept him beautifully. He has his axe, his shield and his place by the door, and it's your turn.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 1180,
+  "maxhp": 215,
+  "hpregen": 21,
+  "energy": 1000,
+  "ac": 49,
+  "dr": 4,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1063,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "axe",
+      "verb": "hews",
+      "miss_verb": "swings an axe at",
+      "pct": 75,
+      "accuracy": 94,
+      "min": 11,
+      "max": 31,
+      "energy": 500
+    },
+    {
+      "name": "shield",
+      "verb": "rams a shield into",
+      "miss_verb": "shoves a shield at",
+      "pct": 25,
+      "accuracy": 88,
+      "min": 9,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "red_torc", "pct": 14 },
+    { "item": "thanes_axe", "pct": 3 },
+    { "item": "red_scale_leggings", "pct": 3 }
+  ],
+  "arrive": "%s marches in from %s.",
+  "death": "The red thane goes down on one knee, and then on his face.",
+  "names": { "before": ["broad", "grim"], "keep": true }
+}

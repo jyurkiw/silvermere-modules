@@ -1,0 +1,16 @@
+{
+  "id": "coggs_belt",
+  "like": 1883,
+  "name": "Adam Cogg's belt",
+  "desc": "Everything on it has a use. You know what about half of them are.",
+  "cost": 5600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

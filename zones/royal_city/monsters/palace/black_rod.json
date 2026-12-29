@@ -1,0 +1,52 @@
+{
+  "id": "black_rod",
+  "notes": "An elite for level 34: design/monsters.md has how its numbers are made.",
+  "name": "black-rod usher",
+  "desc": "He decides who's announced. The rod is six feet of ebony, with a shut hand on the end. He taps the floor with it, once, and waits for you to be ashamed.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 720,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4804,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a black rod down on",
+      "miss_verb": "swings a black rod at",
+      "pct": 80,
+      "accuracy": 117,
+      "min": 30,
+      "max": 78,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "raps the knuckles of",
+      "miss_verb": "flicks a black rod at",
+      "pct": 20,
+      "accuracy": 117,
+      "min": 15,
+      "max": 39,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "council_halberd", "pct": 6 },
+    { "item": "poison_vial", "pct": 40 }
+  ],
+  "cash": { "silver": 20, "gold": 105 },
+  "arrive": "%s comes in from %s.",
+  "death": "The usher announces himself, and is gone.",
+  "names": { "before": ["towering", "icy", "immaculate"], "keep": true }
+}

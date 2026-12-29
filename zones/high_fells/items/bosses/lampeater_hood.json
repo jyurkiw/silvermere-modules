@@ -1,0 +1,17 @@
+{
+  "id": "lampeater_hood",
+  "like": 1875,
+  "name": "lamp-eater's hood",
+  "desc": "You can't see your own face in a mirror with it on. You can see the mirror. You can see right to the back of it.",
+  "cost": 13000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 50,
+  "dr": 6,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 30 },
+    { "name": "MinLevel", "value": 40 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

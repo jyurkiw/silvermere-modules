@@ -1,0 +1,45 @@
+{
+  "id": "dairymaid",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "giant dairymaid",
+  "desc": "She has two churns on a yoke, forearms like mill beams and a clean apron. She sings at her work. She'll sing at you too, and you'll feel it in your teeth.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 520,
+  "maxhp": 418,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5203,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a churn into",
+      "miss_verb": "swings a churn at",
+      "pct": 100,
+      "accuracy": 118,
+      "min": 19,
+      "max": 50,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "churning_song", "pct": 30 }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 20 },
+    { "item": "dairy_apron", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 33 },
+  "arrive": "%s comes in from %s, humming.",
+  "death": "The dairymaid sits down in the milk.",
+  "names": { "before": ["pink", "humming", "cross"], "keep": true }
+}

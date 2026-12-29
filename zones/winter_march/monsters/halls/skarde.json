@@ -1,0 +1,53 @@
+{
+  "id": "skarde",
+  "notes": "A boss for level 44: design/monsters.md has how its numbers are made.",
+  "name": "Skarde Halfburned",
+  "desc": "He went back in for his sister. That was twenty-two years ago, and he was sixteen, and he's burned down one whole side of him. He sits in the one chair with an axe across his knees and a torch in his hand, and he's quite calm.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 11520,
+  "maxhp": 3163,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cleaves",
+      "miss_verb": "swings a great axe at",
+      "pct": 65,
+      "accuracy": 128,
+      "min": 51,
+      "max": 136,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "thrusts a torch into the face of",
+      "miss_verb": "thrusts a torch at",
+      "pct": 35,
+      "accuracy": 128,
+      "min": 34,
+      "max": 90,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "halfburned_axe", "pct": 25 },
+    { "item": "halfburned_coat", "pct": 25 },
+    { "item": "halfburned_mask", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 880 },
+  "arrive": "From %s, %s comes in.",
+  "death": "\"There,\" says Skarde. \"I'm coming out.\" He looks past you, at a door that isn't there, and somebody seems to be in it."
+}

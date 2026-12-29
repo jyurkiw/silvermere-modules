@@ -1,0 +1,53 @@
+{
+  "id": "stone_thane",
+  "notes": "An elite for level 39: design/monsters.md has how its numbers are made.",
+  "name": "stone thane",
+  "desc": "This one sat a hundred years before the rest of them, on a chair with a canopy, and it was woken with a pickaxe. It has the pickaxe now. It has the chair as well.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1280,
+  "maxhp": 800,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 8,
+  "magicres": 76,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5509,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "picks",
+      "miss_verb": "swings a pickaxe at",
+      "pct": 70,
+      "accuracy": 126,
+      "min": 32,
+      "max": 85,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "throws a chair at",
+      "miss_verb": "throws a chair past",
+      "pct": 30,
+      "accuracy": 126,
+      "min": 65,
+      "max": 170,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "beard_bead", "pct": 100 },
+    { "item": "thanes_helm", "pct": 7 },
+    { "item": "fell_steel", "pct": 8 }
+  ],
+  "cash": { "silver": 30, "gold": 144 },
+  "arrive": "%s walks in from %s, and dust comes down.",
+  "death": "The thane goes back to its chair, or to where it was, and sits, and cracks across.",
+  "names": { "before": ["crowned", "long-bearded"], "keep": true }
+}

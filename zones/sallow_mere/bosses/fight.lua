@@ -1,6 +1,6 @@
 -- What the mere's bosses share: a round of the fight for the boss's own script, while there's somebody in the room with it.
 --
---   fight.on{ boss = kinds.DOWAGER, room = 'dowagers_hall', round = function(f) ... end }
+--   fight.on{ boss = sm.id.monster('the_dowager'), room = 'dowagers_hall', round = function(f) ... end }
 --
 -- `f` has the monster `m`, the `players` in the room, `n` (rounds since somebody came in), and whatever the script puts on it. It's
 -- forgotten, and the fight begins again, once there's nobody there. f:tell(text, colour), f:one() (a player at random),

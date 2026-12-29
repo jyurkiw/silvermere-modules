@@ -1,0 +1,52 @@
+{
+  "id": "crownsman",
+  "notes": "A common one for level 50: design/monsters.md has how its numbers are made.",
+  "name": "crownsman",
+  "desc": "One of those who came up the hill of their own accord, and knelt. It's got ice for mail, and it made that itself. It's the nearest thing to happy that you've met since the hospice.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1030,
+  "maxhp": 780,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6080,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cleaves",
+      "miss_verb": "swings a sword of ice at",
+      "pct": 70,
+      "accuracy": 142,
+      "min": 40,
+      "max": 106,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes with the pommel at",
+      "miss_verb": "strikes the air by",
+      "pct": 30,
+      "accuracy": 142,
+      "min": 27,
+      "max": 71,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "ice_mail", "pct": 3 },
+    { "item": "crownsmans_sword", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 76 },
+  "arrive": "%s comes in from %s.",
+  "death": "The crownsman kneels. It's the thing that it knows how to do.",
+  "names": { "before": ["white-mailed", "faceless", "tireless"], "keep": true }
+}

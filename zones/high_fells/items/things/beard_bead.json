@@ -1,0 +1,10 @@
+{
+  "id": "beard_bead",
+  "like": 486,
+  "name": "stone beard-bead",
+  "desc": "A bead for a plait, turned to stone with the hair still in it. There's a letter cut on it, for a name.",
+  "weight": 5,
+  "cost": 30,
+  "currency": "Gold",
+  "limit": 0
+}

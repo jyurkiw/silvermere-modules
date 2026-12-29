@@ -1,0 +1,18 @@
+{
+  "id": "singing_staff",
+  "like": 871,
+  "name": "singing-staff",
+  "desc": "A pole of black rowan with a stone ring loose at the top of it. The ring turns by itself, and it hums.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 18,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 25 },
+    { "name": "MinLevel", "value": 37 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "householder",
+  "name": "householder",
+  "desc": "He stands up when you come in, and puts his hand over the lid of the pot. He'd offer you something. You can see him working out what it would be.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 4992,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The householder falls against the table, and the pot comes down after him.",
+  "names": { "before": ["grey", "polite", "startled"], "keep": true },
+  "greeting": "\"If it's about the TICKETS, we've handed them in,\" says the householder.",
+  "answers": [
+    {
+      "keyword": "TICKETS",
+      "text": "\"Bread is blue, coal's black, and lamp oil's green. We've not had a green one since the spring.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"It's the dead. They walk about out there, by the thousand, and they've all got our faces.\" He looks into the pot. \"It's in the prayers, if you listen.\""
+    }
+  ]
+}

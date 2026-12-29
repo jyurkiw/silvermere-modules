@@ -1,0 +1,15 @@
+{
+  "id": "cellarers_keys",
+  "like": 1883,
+  "name": "cellarer's girdle",
+  "desc": "Thirty keys on a rope. All of them are to things that were kept shut.",
+  "cost": 3400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "dr": 2,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

@@ -6,8 +6,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.orchards')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, D = a.zone, a.rb, a.BAND.ORCHARDS
 
@@ -77,13 +75,13 @@ zone:area {
         G = { id = 'orchard_gate', name = 'The Orchard Gate', spawn = a.NOTHING,
             desc = [[A gate with a pear tree carved on it leans on one hinge, and beyond it's all leaves. A notice on the post offers a penny a basket and dinner. The barrels of the camp are
               behind you to the west. It's very quiet, and then you hear that it isn't: it's humming.]] },
-        H = { id = 'cider_house', name = 'Hanna\'s Cider House', flags = { 'Protected' }, spawn = a.home(people.QUINCE),
+        H = { id = 'cider_house', name = 'Hanna\'s Cider House', flags = { 'Protected' }, spawn = a.home(sm.id.monster('hanna_quince')),
             desc = [[It's a long low barn with barrels down both sides, and a screw press like a gallows in the middle. The door has been mended with a pew. There are two chairs. One has a crossbow on it,
               and the other's for you. A shelf of mugs, each with a chalked name, goes all round the wall.]] },
         Q = { id = 'cider_yard', name = 'The Cider Yard', spawn = a.NOTHING,
             desc = [[Pulp lies in heaps all round the yard, and wasps lie in heaps on the pulp. There are tusk marks in the barn wall as high as a man, and there's a bucket of something by the door with
               a sign on it: NOT FOR DRINKING. NOT EVEN YOU, OSRIC.]] },
-        W = { id = 'wasp_tree', name = 'The Wasp Tree', spawn = a.den(kinds.QUEEN, 20),
+        W = { id = 'wasp_tree', name = 'The Wasp Tree', spawn = a.den(sm.id.monster('wasp_queen'), 20),
             desc = [[A dead apple tree has been papered over from root to crown in grey, in frills, like a wedding cake. It hums so low that you feel it in your teeth. There's a way in at the bottom, and
               a carpet of legs in front of it.]] },
         L = { id = 'orchard_ford', name = 'The Lantern Path', spawn = a.NOTHING,
@@ -92,11 +90,11 @@ zone:area {
         F = { id = 'pickers_camp', name = 'The Pickers\' Camp', spawn = a.lair(D + 3, D + 3, 3),
             desc = [[Rows of straw beds lie under an awning that has gone to lace. There are thirty or so, each with a tin plate at the end. A tally board leans on a tree, and it's up to date, and it must have taken
               somebody a month to count that high.]] },
-        S = { id = 'sows_wallow', name = 'The Wallow', spawn = a.den(kinds.DUCHESS, 90),
+        S = { id = 'sows_wallow', name = 'The Wallow', spawn = a.den(sm.id.monster('duchess'), 90),
             desc = [[The trees stop, and there's a pit of red mud as wide as a market square, trampled smooth, with a low bough hanging over it. Barrel staves are trodden into it, and cartwheels, and a
               crossbow, and a satin rosette the size of a plate.]],
             on = { tick = tells.boss {
-                kind = kinds.DUCHESS, every = 4, word = 'climb', damage = { 15, 28 },
+                kind = sm.id.monster('duchess'), every = 4, word = 'climb', damage = { 15, 28 },
                 warn = 'The Duchess paws the mud, puts her head down and comes for you like a barn. There\'s that bough.',
                 room = 'The Duchess puts her head down and comes for %s!',
                 safe = 'You\'re up on the bough with your knees round your ears, and she goes by underneath.', others = '%s goes up into the tree.',
@@ -213,7 +211,7 @@ zone:area {
             desc = [[The hedge gives way to grey trunks, and the light goes green and tall, like a church. Something's glittering in the moss a little way in. When you get there it's half of a buckle.]] },
         f = { id = 'perry_foot', name = 'The Foot of the Perry Wood', spawn = a.wander(D + 4),
             desc = [[The last pear tree stands on the lip of the terraces with its roots hanging down the wall. The vines have come up to meet them. It's hard to see who has hold of whom.]] },
-        J = { id = 'old_jacks_tree', name = 'The Tallest Pear', spawn = a.den(kinds.OLD_JACK, 10),
+        J = { id = 'old_jacks_tree', name = 'The Tallest Pear', spawn = a.den(sm.id.monster('old_jack'), 10),
             desc = [[It goes up, and up, and there's a nest in the top of it like a wrecked ship. Spoons stick out, and candlesticks, and a weathercock. The branches make a stair, worn shiny. A
               good many people have climbed it. Some of their buttons are here.]] },
     },

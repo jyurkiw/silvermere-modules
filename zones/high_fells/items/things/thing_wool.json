@@ -1,0 +1,10 @@
+{
+  "id": "thing_wool",
+  "like": 486,
+  "name": "unlikely wool",
+  "desc": "It's wool at one end.",
+  "weight": 20,
+  "cost": 24,
+  "currency": "Gold",
+  "limit": 0
+}

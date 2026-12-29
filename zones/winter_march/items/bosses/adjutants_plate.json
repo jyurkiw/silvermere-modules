@@ -1,0 +1,14 @@
+{
+  "id": "adjutants_plate",
+  "like": 1867,
+  "name": "staff greaves",
+  "desc": "Blued steel, and very quiet. One liked to know who was about, before they knew that one was.",
+  "cost": 16000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 118,
+  "dr": 28,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

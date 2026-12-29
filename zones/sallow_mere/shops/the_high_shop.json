@@ -1,0 +1,18 @@
+{
+  "id": "the_high_shop",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The High Shop",
+  "items": [
+    { "item": "steeple_blade", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "ridge_mace", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "two_hand_oar", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "gutter_mail", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "gutter_coif", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "attic_gown", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "attic_hose", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "attic_gloves", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 223, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 269, "stock": 10, "restock": 180, "by": 2, "chance": 50 }
+  ]
+}

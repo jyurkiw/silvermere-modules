@@ -1,0 +1,17 @@
+{
+  "id": "rudder_blade",
+  "like": 1070,
+  "name": "ship's rudder",
+  "desc": "Black oak, with an iron edge let into it. It came a long way uphill, and nobody has said what became of the ship.",
+  "cost": 8500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 39,
+  "speed": 2420,
+  "accuracy": 5,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

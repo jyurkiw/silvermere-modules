@@ -1,0 +1,44 @@
+{
+  "id": "storm_singer",
+  "notes": "An elite for level 37: design/monsters.md has how its numbers are made.",
+  "name": "storm-singer",
+  "desc": "She's standing in the ring with her hair straight up and her arms out, and it's coming down to her from every side, like dogs to a whistle. She's a very old giantess and she's having a lovely time.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1160,
+  "maxhp": 752,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "strikes",
+      "miss_verb": "swings a singing-staff at",
+      "pct": 100,
+      "accuracy": 122,
+      "min": 27,
+      "max": 70,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "storm_stroke", "pct": 40 }
+  ],
+  "items": [
+    { "item": "singing_staff", "pct": 15 },
+    { "item": "stormglass_pendant", "pct": 12 }
+  ],
+  "cash": { "silver": 30, "gold": 120 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The storm-singer brings her arms down, slowly, and the wind goes down with them. \"Well,\" she says. \"That was a good one.\""
+}

@@ -1,0 +1,54 @@
+{
+  "id": "paymaster",
+  "notes": "A boss for level 42: design/monsters.md has how its numbers are made.",
+  "name": "Paymaster Ebbet Crole",
+  "desc": "He's sitting at a table in the snow with a strongbox on it, a ledger, and a pen. He has a cap with a gold band. He's twenty-two years behind with the pay of four thousand men, and he's determined to begin somewhere.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 10080,
+  "maxhp": 2860,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "flings a fistful of frozen silver at",
+      "miss_verb": "flings a fistful of frozen silver past",
+      "pct": 55,
+      "accuracy": 123,
+      "min": 31,
+      "max": 82,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "brings the ledger down on",
+      "miss_verb": "swings a ledger at",
+      "pct": 45,
+      "accuracy": 123,
+      "min": 47,
+      "max": 123,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "paymasters_ring", "pct": 25 },
+    { "item": "paymasters_mace", "pct": 25 },
+    { "item": "strongbox_plate", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 720 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Ebbet Crole draws a line under the last figure, very neatly, and puts down his pen. He's got it to come out."
+}

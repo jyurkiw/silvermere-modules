@@ -1,0 +1,15 @@
+{
+  "id": "glow_robe",
+  "like": 853,
+  "name": "marsh-lit robe",
+  "desc": "Grey stuff, thin as smoke. There's a light in the weave that goes from one end of it to the other, looking for a way out.",
+  "cost": 2300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 99,
+  "abilities": [
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 22 },
+    { "name": "UserLight", "value": 50 }
+  ]
+}

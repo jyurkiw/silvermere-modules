@@ -1,0 +1,17 @@
+{
+  "id": "tally_hut",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The Tally Hut",
+  "items": [
+    { "item": 282, "stock": 20, "restock": 180, "by": 4, "chance": 50 },
+    { "item": 283, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 175, "stock": 20, "restock": 180, "by": 4, "chance": 50 },
+    { "item": 176, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 191, "stock": 5, "restock": 180, "by": 1, "chance": 50 },
+    { "item": 223, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": 269, "stock": 10, "restock": 180, "by": 2, "chance": 50 },
+    { "item": "smock", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "burners_hood", "stock": 2, "restock": 180, "by": 1, "chance": 50 }
+  ]
+}

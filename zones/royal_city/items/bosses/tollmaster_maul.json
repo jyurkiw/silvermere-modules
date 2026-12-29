@@ -1,0 +1,15 @@
+{
+  "id": "tollmaster_maul",
+  "like": 1208,
+  "name": "strongbox maul",
+  "desc": "A strongbox on a post. Something rattles in it. It has never been got open.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 43,
+  "speed": 3000,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

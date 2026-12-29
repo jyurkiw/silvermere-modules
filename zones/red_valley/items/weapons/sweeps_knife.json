@@ -1,0 +1,19 @@
+{
+  "id": "sweeps_knife",
+  "like": 68,
+  "name": "sweep's knife",
+  "desc": "A thin black blade for getting round corners. It doesn't shine at all, whichever way it's turned.",
+  "cost": 120,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 2,
+  "maxdmg": 8,
+  "speed": 900,
+  "accuracy": 4,
+  "abilities": [
+    { "name": "BackstabAv", "value": 12 },
+    { "name": "BackstabMax", "value": 5 },
+    { "name": "MinLevel", "value": 10 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

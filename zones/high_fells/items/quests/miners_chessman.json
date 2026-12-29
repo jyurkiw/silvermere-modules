@@ -1,0 +1,16 @@
+{
+  "id": "miners_chessman",
+  "like": 433,
+  "name": "the last miner",
+  "desc": "A small fell-steel dwarf with a lamp, off a gaming board, on a loop of wire. The lamp's a diamond. It isn't a very big one.",
+  "cost": 5500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 15,
+  "abilities": [
+    { "name": "MagicResist", "value": 5 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

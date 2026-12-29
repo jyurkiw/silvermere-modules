@@ -1,0 +1,11 @@
+{
+  "id": "mercer",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The Mercer's",
+  "items": [
+    { "item": "scholars_hose", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "scholars_slippers", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "scholars_gloves", "stock": 2, "restock": 240, "by": 1, "chance": 50 }
+  ]
+}

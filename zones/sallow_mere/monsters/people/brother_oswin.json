@@ -1,0 +1,73 @@
+{
+  "id": "brother_oswin",
+  "name": "Brother Oswin",
+  "desc": "An old monk with a brown face and a broken nose. He's the only thing here that's warm. He sits with his back against the inside of a door and one hand flat on it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 240,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "strikes",
+      "miss_verb": "swings a staff at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Brother Oswin keeps his hand on the door.",
+  "greeting": "\"I was porter,\" says Brother Oswin. \"I'd know a knock from inside or out. Yours was out. Come in and be warm. Have you brought the BOOK? No? Then I'll tell you about the DOOR, and you can go away again if you like.\"",
+  "answers": [
+    {
+      "keyword": "BOOK",
+      "text": "Brother Oswin holds out both hands for it.",
+      "run": { "lua": "answers.oswin", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "ABBOT",
+      "text": "Brother Oswin doesn't take his hand off the door.",
+      "run": { "lua": "answers.oswin", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "SLUICE",
+      "text": "Brother Oswin cocks his head. You can hear it from here, when he stops talking.",
+      "run": { "lua": "answers.oswin", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "DOOR",
+      "text": "Brother Oswin pats it, as you'd pat a horse.",
+      "run": {
+        "lua": "answers.oswin_door",
+        "notes": "Gives and ends quests, or talks about them."
+      }
+    },
+    {
+      "keyword": "BROTHERS",
+      "text": "\"They were hungry, by the third winter. There was a great deal of tallow. I don't eat it. I fish.\" He shows you the line. It goes out by the keyhole."
+    },
+    {
+      "keyword": "LIGHT",
+      "text": "\"The Long Light. It turned, and you could see it from Fourways. Father Abbot has it turned inward now. When it comes round the brothers cover their EYES. You'll see them on the wall, in the paintings. So should you.\""
+    },
+    {
+      "keyword": "KNOCK",
+      "text": "\"They knocked till about four. I could tell you every one. There was a man who only knocked twice, and said that he was sorry to be a trouble.\""
+    }
+  ]
+}

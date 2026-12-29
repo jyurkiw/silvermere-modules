@@ -1,0 +1,52 @@
+{
+  "id": "reiver_captain",
+  "notes": "An elite for level 35: design/monsters.md has how its numbers are made.",
+  "name": "reiver captain",
+  "desc": "It's he who does the shushing. He has a cow bell round his neck with a sock in it, as an example to the others, and a list, and he can't read it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1040,
+  "maxhp": 704,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clubs",
+      "miss_verb": "swings a yoke at",
+      "pct": 80,
+      "accuracy": 118,
+      "min": 28,
+      "max": 73,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "kicks",
+      "miss_verb": "aims a boot at",
+      "pct": 20,
+      "accuracy": 118,
+      "min": 50,
+      "max": 131,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 100 },
+    { "item": "drovers_goad", "pct": 7 }
+  ],
+  "cash": { "silver": 30, "gold": 99 },
+  "arrive": "%s comes over the rise from %s.",
+  "death": "The captain says \"Shh,\" and takes his own advice.",
+  "names": { "before": ["whispering"], "keep": true }
+}

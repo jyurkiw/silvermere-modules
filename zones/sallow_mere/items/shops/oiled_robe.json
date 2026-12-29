@@ -1,0 +1,14 @@
+{
+  "id": "oiled_robe",
+  "like": 853,
+  "name": "oiled robe",
+  "desc": "Linen and linseed. Rain runs off it, and so do most people.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 97,
+  "abilities": [
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

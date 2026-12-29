@@ -1,0 +1,14 @@
+{
+  "id": "conger_greaves",
+  "like": 1867,
+  "name": "conger-ring greaves",
+  "desc": "Backbone, ring on ring, wired at the knee.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 101,
+  "dr": 22,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

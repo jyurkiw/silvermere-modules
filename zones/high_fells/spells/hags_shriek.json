@@ -1,0 +1,22 @@
+{
+  "id": "hags_shriek",
+  "notes": "Cast by the cliff hag. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "shriek",
+  "short": "hfsk",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 26,
+  "maxval": 58,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s lets go a %s in your ear, and it does you %d damage!",
+      "room": "%s lets go a %s at %s, for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

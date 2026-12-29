@@ -1,0 +1,20 @@
+{
+  "id": "hearts_blood",
+  "notes": "What's done about Mother Alder (story/heart.lua): one of the three for everybody, by class.",
+  "like": 71,
+  "name": "heart's blood",
+  "desc": "A slab of red alder that took an edge as soon as it was cut, and has never needed another. It weeps a little at the grain.",
+  "cost": 6000,
+  "currency": "Gold",
+  "mindmg": 9,
+  "maxdmg": 25,
+  "speed": 1625,
+  "accuracy": 8,
+  "strreq": 50,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "Magical", "value": 3 },
+    { "name": "MinLevel", "value": 21 },
+    { "name": "Quality", "value": 4 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "thanes_axe",
+  "like": 868,
+  "name": "red thane's axe",
+  "desc": "A bearded axe, as red as the clay it lay in. There's a knot of silver wire hammered into the cheek of it, without an end or a beginning.",
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 19,
+  "speed": 1650,
+  "accuracy": 4,
+  "strreq": 60,
+  "abilities": [
+    { "name": "BackstabAv", "value": -20 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

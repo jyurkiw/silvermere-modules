@@ -1,0 +1,14 @@
+{
+  "id": "elver_ring",
+  "like": 433,
+  "name": "glass-eel ring",
+  "desc": "It goes round your finger as if it had been poured. You can see the bone through it.",
+  "cost": 2000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 10,
+  "abilities": [
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 22 }
+  ]
+}

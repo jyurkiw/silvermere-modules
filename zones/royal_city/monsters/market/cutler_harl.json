@@ -1,0 +1,36 @@
+{
+  "id": "cutler_harl",
+  "name": "Harl the Cutler",
+  "desc": "A silent man with nine fingers. He puts each blade away as if it were asleep.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Harl falls without a sound.",
+  "greeting": "\"They're for looking at, mostly,\" says Harl. \"I'd like to see one go somewhere.\""
+}

@@ -1,0 +1,52 @@
+{
+  "id": "housekeeper",
+  "notes": "The boss of the house, for three or four of level 15. She rings for help (tells.lua: CUT the bell rope)",
+  "name": "Mrs Harbottle",
+  "desc": "A tall woman in black bombazine, with a ring of forty keys. Supper was at seven. She had places laid for two hundred and three. A hundred and forty came, and she has been keeping the rest warm.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 24000,
+  "maxhp": 1100,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 5,
+  "magicres": 60,
+  "bsdefense": 40,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "keys",
+      "verb": "swings forty keys into",
+      "miss_verb": "swings her keys at",
+      "pct": 65,
+      "accuracy": 92,
+      "min": 10,
+      "max": 24,
+      "energy": 400
+    },
+    {
+      "name": "ladle",
+      "verb": "ladles something boiling over",
+      "miss_verb": "flings a ladleful at",
+      "pct": 35,
+      "accuracy": 86,
+      "min": 8,
+      "max": 23,
+      "energy": 400
+    }
+  ],
+  "items": [
+    { "item": "housekeepers_keys", "pct": 35 },
+    { "item": "bombazine_robe", "pct": 35 },
+    { "item": "vail_spoon", "pct": 100 }
+  ],
+  "arrive": "From %s, %s comes in to see what the noise is.",
+  "death": "Mrs Harbottle takes off her apron, folds it over the back of a chair, and is gone. The soup goes cold."
+}

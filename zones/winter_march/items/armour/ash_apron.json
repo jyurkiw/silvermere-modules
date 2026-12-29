@@ -1,0 +1,14 @@
+{
+  "id": "ash_apron",
+  "like": 1320,
+  "name": "ash-wife's mantle",
+  "desc": "It was an apron. She carried a house about in it. It weighs nothing, and it isn't empty.",
+  "cost": 7000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 31,
+  "abilities": [
+    { "name": "Mana", "value": 14 },
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

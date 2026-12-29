@@ -1,0 +1,21 @@
+{
+  "id": "root_hold",
+  "notes": "Nobody walks or strikes till it lets go. A boss does it (bosses/).",
+  "like": 395,
+  "name": "root hold",
+  "short": "wrth",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 3,
+  "minval": 1,
+  "maxval": 1,
+  "element": "normal",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "Roots come up round your ankles, and close!",
+    "ends": "The roots let go of you."
+  },
+  "abilities": [
+    { "name": "HoldPerson" }
+  ]
+}

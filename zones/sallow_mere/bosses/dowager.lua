@@ -4,12 +4,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.west')
 sm.require('packs.sallow_mere.areas.c_stilts')
 
 local EVERY, LOW, HIGH = 6, 60, 95
 
-local fighting = fight.on{ boss = kinds.DOWAGER, room = 'dowagers_hall', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('the_dowager'), room = 'dowagers_hall', round = function(f)
     if f.drawn then
         f.drawn = false
         f:tell('It all comes back at once, with the Dowager in front of it, and every board in the village jumps.', 'yellow')

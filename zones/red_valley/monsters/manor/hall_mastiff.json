@@ -1,0 +1,47 @@
+{
+  "id": "hall_mastiff",
+  "name": "hall mastiff",
+  "desc": "A dog like a bolster, brindled, with a brass collar that says BRUTUS. He was a good dog. He was told to stay, and he stayed, and nobody came back to tell him anything else.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 900,
+  "maxhp": 180,
+  "hpregen": 18,
+  "energy": 1000,
+  "ac": 43,
+  "dr": 3,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 60,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1052,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "sinks his teeth into",
+      "miss_verb": "lunges at",
+      "pct": 75,
+      "accuracy": 88,
+      "min": 11,
+      "max": 29,
+      "energy": 500
+    },
+    {
+      "name": "weight",
+      "verb": "puts both paws on and flattens",
+      "miss_verb": "jumps up at",
+      "pct": 25,
+      "accuracy": 82,
+      "min": 10,
+      "max": 32,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s pads in from %s.",
+  "death": "The mastiff lies down with his chin on his paws, and looks at the door.",
+  "names": { "keep": true }
+}

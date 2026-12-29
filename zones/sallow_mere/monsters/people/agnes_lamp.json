@@ -1,0 +1,48 @@
+{
+  "id": "agnes_lamp",
+  "name": "Agnes",
+  "desc": "An old woman in a man's nightcap, on a rock, with a lantern. She trims it, and holds it up, and swings it three times, and trims it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stick",
+      "verb": "whacks",
+      "miss_verb": "swings a stick at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 6,
+      "max": 18,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Agnes puts the lantern down first, carefully, where it can be seen.",
+  "greeting": "\"Did you come by my LIGHT?\" says Agnes. \"You did? This one? Oh, good. That's one, then.\"",
+  "answers": [
+    {
+      "keyword": "LIGHT",
+      "text": "Agnes holds it up, and has a look at you by it.",
+      "run": { "lua": "answers.agnes", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "ONE",
+      "text": "\"I was asleep, that night. My light was out. There was a boat, with people in it, and they'd nothing to steer by. I found the boat.\""
+    },
+    { "keyword": "BOAT", "text": "\"Eleven. I don't want to tell you about the boat.\"" }
+  ]
+}

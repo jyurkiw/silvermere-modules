@@ -1,0 +1,51 @@
+{
+  "id": "cutpurse",
+  "notes": "A common one for level 26: design/monsters.md has how its numbers are made.",
+  "name": "market cutpurse",
+  "desc": "She has a basket with a cloth on it, like everybody else, and a third hand coming out from under the cloth. The other two are holding knives.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 261,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4100,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts",
+      "miss_verb": "flicks a knife at",
+      "pct": 80,
+      "accuracy": 102,
+      "min": 12,
+      "max": 33,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "stabs",
+      "miss_verb": "lunges at",
+      "pct": 20,
+      "accuracy": 102,
+      "min": 19,
+      "max": 49,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "cutpurse_gloves", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The cutpurse drops, and eleven purses drop with her.",
+  "names": { "before": ["slight", "smiling", "quick"], "keep": true }
+}

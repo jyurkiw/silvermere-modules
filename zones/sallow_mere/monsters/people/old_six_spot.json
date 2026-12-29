@@ -1,0 +1,63 @@
+{
+  "id": "old_six_spot",
+  "name": "Old Six-Spot",
+  "desc": "An eft, tall as you, grey with age, with six orange spots down his chest and a straw hat on over his crest. He sits up to the waist in the water, for his joints.",
+  "gender": "he",
+  "alignment": "neutral",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 260,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "spear",
+      "verb": "jabs",
+      "miss_verb": "jabs at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Old Six-Spot lies back in the water, and the hat goes on by itself.",
+  "greeting": "The old eft counts your fingers, and is polite about it. \"Sit,\" he says. \"One, two, sit. I have the EGGS on my mind. You are not who gave us the LAKE?\"",
+  "answers": [
+    {
+      "keyword": "EGGS",
+      "text": "Old Six-Spot shuts one pair of eyelids, and then the other.",
+      "run": { "lua": "answers.spot", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "LAKE",
+      "text": "\"We had a ditch. Six sixes of us in a ditch. One morning, a lake! We've sent to ask whom to thank. The YOUNG ones say that you want it back, and so they carry spears. I say, who'd ask for a present back?\""
+    },
+    {
+      "keyword": "YOUNG",
+      "text": "\"They'll spear you. Spear them. It's how they learn. But not the CALLERS, if you can help it. Well. You can't help it.\""
+    },
+    {
+      "keyword": "CALLER",
+      "text": "\"She sings to what's in the deep place. It likes to be sung to. If it isn't, it comes up to find out why.\""
+    },
+    {
+      "keyword": "BELL",
+      "text": "\"When the big bell goes the drowned ones walk by here to the landing, with money in their hands. The lights try to have them. It isn't kind. We throw stones at the lights.\""
+    },
+    {
+      "keyword": "WHEEL",
+      "text": "\"There's a man under the water who opens and shuts it. All day, all night. I've listened to him since I was so long. He's very sad and very regular.\""
+    }
+  ]
+}

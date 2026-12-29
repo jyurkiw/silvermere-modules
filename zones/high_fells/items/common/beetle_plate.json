@@ -1,0 +1,15 @@
+{
+  "id": "beetle_plate",
+  "like": 1707,
+  "name": "iron-eater's plate",
+  "desc": "A rust-red wing case, as thick as your thumb. If you leave it by the fire tongs, there are fewer fire tongs.",
+  "cost": 5500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 312,
+  "dr": 122,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

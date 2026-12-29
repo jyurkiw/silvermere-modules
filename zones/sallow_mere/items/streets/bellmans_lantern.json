@@ -1,0 +1,17 @@
+{
+  "id": "bellmans_lantern",
+  "like": 1984,
+  "name": "last lantern",
+  "desc": "A lantern no bigger than a thimble. It shows you what's round the corner, and it's always the same thing.",
+  "cost": 5600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 4,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 15 },
+    { "name": "MinLevel", "value": 26 },
+    { "name": "Perception", "value": 6 }
+  ]
+}

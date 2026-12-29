@@ -1,0 +1,16 @@
+{
+  "id": "hollow_jack",
+  "like": 854,
+  "name": "watchman's jerkin",
+  "desc": "Goatskin, sewn by somebody's mother. She'd allowed for him to grow.",
+  "cost": 30000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 192,
+  "dr": 20,
+  "abilities": [
+    { "name": "ColdDefence", "value": 20 },
+    { "name": "MinLevel", "value": 50 },
+    { "name": "Stealth", "value": 6 }
+  ]
+}

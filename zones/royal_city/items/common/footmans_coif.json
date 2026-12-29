@@ -1,0 +1,14 @@
+{
+  "id": "footmans_coif",
+  "like": 1859,
+  "name": "footman's coif",
+  "desc": "Fine mail made to go under a wig.",
+  "cost": 1300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 70,
+  "dr": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "eelskin_boots",
+  "like": 1853,
+  "name": "eelskin boots",
+  "desc": "Sewn with the seam inside, and greased. They've been under water more than you have.",
+  "cost": 1300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 38,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 21 }
+  ]
+}

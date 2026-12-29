@@ -1,0 +1,53 @@
+{
+  "id": "chamberlain",
+  "notes": "A boss for level 50: design/monsters.md has how its numbers are made.",
+  "name": "the Chamberlain",
+  "desc": "A suit of black livery, with silver lace, stands at the head of the table with a staff in one glove and a list in the other. There's no head. It has a very strong sense of what's done. It's been wanting a full table for four hundred years.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 16480,
+  "maxhp": 4125,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a silver-shod staff down on",
+      "miss_verb": "swings a silver-shod staff at",
+      "pct": 60,
+      "accuracy": 142,
+      "min": 63,
+      "max": 166,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "corrects",
+      "miss_verb": "reaches to correct",
+      "pct": 40,
+      "accuracy": 142,
+      "min": 42,
+      "max": 110,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "chamberlains_staff", "pct": 25 },
+    { "item": "chamberlains_livery", "pct": 25 },
+    { "item": "chamberlains_chain", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 1520 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The livery sinks down behind the chair, and the staff knocks once on the floor. \"Dinner,\" says somebody, a long way down the table, \"is over.\""
+}

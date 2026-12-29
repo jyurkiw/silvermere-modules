@@ -1,0 +1,22 @@
+{
+  "id": "students_bolt",
+  "notes": "Cast by the failed student. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "wrong answer",
+  "short": "wrng",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 24,
+  "maxval": 54,
+  "element": "lightning",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s gives you the wrong answer, in lightning, for %d damage!",
+      "room": "%s gives %s the wrong answer, in lightning, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

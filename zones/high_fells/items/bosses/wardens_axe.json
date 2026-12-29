@@ -1,0 +1,17 @@
+{
+  "id": "wardens_axe",
+  "like": 272,
+  "name": "doorward's axe",
+  "desc": "NOT PAST ME, it says, down the haft, in small square letters. It was true for twenty-two years.",
+  "cost": 16000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 31,
+  "speed": 2000,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

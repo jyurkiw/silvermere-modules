@@ -1,0 +1,52 @@
+{
+  "id": "hearth_wight",
+  "notes": "A common one for level 44: design/monsters.md has how its numbers are made.",
+  "name": "hearth-wight",
+  "desc": "One of the hillmen's grandfathers, burned black, sitting on his heels in front of a hearth that's gone out. He holds his hands out to it. When you come between them and the ashes he looks up, and you see how cold he is.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 720,
+  "maxhp": 610,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6032,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "takes hold of",
+      "miss_verb": "reaches both hands to",
+      "pct": 60,
+      "accuracy": 128,
+      "min": 20,
+      "max": 53,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "drags a burnt roof-tree across",
+      "miss_verb": "swings a burnt roof-tree at",
+      "pct": 40,
+      "accuracy": 128,
+      "min": 30,
+      "max": 80,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wights_torc", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 44 },
+  "arrive": "%s comes in from %s.",
+  "death": "The hearth-wight folds up small. There's a little warmth in the ash where he was sitting.",
+  "names": { "before": ["charred", "crouching", "cold"], "keep": true }
+}

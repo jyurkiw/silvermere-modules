@@ -1,0 +1,55 @@
+{
+  "id": "gully",
+  "name": "Gully",
+  "desc": "A boy of about fifteen, brown as a nut, sitting on the stores with his legs over the edge. He sells what's under him. He's watching a cloud, the way that you'd watch a dog.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 300,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 8,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Gully says something about the wind.",
+  "greeting": "\"Rope, lamps and biscuit,\" says Gully. \"And I do the WEATHER. That's free.\"",
+  "answers": [
+    {
+      "keyword": "WEATHER",
+      "text": "\"There's wind, and there's STORMS. Wind's all right. It only wants to push you. When there's a storm on she won't turn the chair for anybody.\""
+    },
+    {
+      "keyword": "STORM",
+      "text": "\"My dad says somebody SINGS them in, up at the stones. If you could get her to stop you'd have a nice day. My dad fell off.\""
+    },
+    { "keyword": "SING", "text": "\"You hear it first in your teeth.\"" },
+    {
+      "keyword": "BIRD",
+      "text": "\"When they all stop at once, that isn't weather.\" He looks at his feet for a bit. \"I don't do that one. You could ask on the other side.\""
+    },
+    {
+      "keyword": "ROPE",
+      "text": "\"It's good rope. It's all ends. That's what you get, when people fall off.\""
+    }
+  ]
+}

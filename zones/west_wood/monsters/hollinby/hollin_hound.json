@@ -1,0 +1,39 @@
+{
+  "id": "hollin_hound",
+  "name": "hollin hound",
+  "desc": "It was a sheepdog. Now it's mostly holly. It's going round and round you, close in, and always the same way, as though there were a gate somewhere it meant you to go through.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 135,
+  "maxhp": 190,
+  "hpregen": 13,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 3,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 70,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2302,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 20,
+      "max": 52,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "hound_collar", "pct": 4 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The hollin hound lies down with its chin on its paws, and looks up the street.",
+  "names": { "before": ["prickly", "panting", "old"], "keep": true }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "chain_hauberk_giant",
+  "like": 419,
+  "name": "cart-chain hauberk",
+  "desc": "It was one sleeve of a king's man's coat. Each link has pulled a cart.",
+  "cost": 4500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 254,
+  "dr": 54,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

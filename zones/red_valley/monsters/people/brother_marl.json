@@ -1,0 +1,85 @@
+{
+  "id": "brother_marl",
+  "name": "Brother Marl",
+  "desc": "A bald, stooping curate in a cassock that has been let down twice with sacking. He lives in the top of his own church, among the bells, and he's writing on the back of a hymn.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 130,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 80,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "book",
+      "verb": "hits with a hymn book and startles",
+      "miss_verb": "swings a hymn book at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 3,
+      "max": 12,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Brother Marl shuts his book on his finger, to keep the place.",
+  "greeting": "\"Mind the bell,\" says Brother Marl. \"You'll have come in by the window. Everybody does. There are PRAYERS on Sunday, for those who can stay lying down. I'm making a LIST.\"",
+  "answers": [
+    {
+      "keyword": "LIST",
+      "text": "Marl turns the hymn over, and then over again.",
+      "run": {
+        "lua": "answers.marl",
+        "notes": "Quests (story/main.lua): gives and ends names; gives supper."
+      }
+    },
+    {
+      "keyword": "PRAYER",
+      "text": "\"Nobody read the service over them, you see. That's why they walk. So I read it.\" He coughs. \"Nineteen times. I may be mispronouncing something.\""
+    },
+    {
+      "keyword": "CHURCH",
+      "text": "\"You're in the top of it. The rest is down the stair. The clay came in as gently as you like, and stopped at the hymn board. The CEILING isn't even cracked.\""
+    },
+    {
+      "keyword": "CEILING",
+      "text": "\"The winter sky! My predecessor's. He was very exact, you'll find it all in the parish book, how many to each. The children used to count them in the sermon. I did. And do you know, one night I counted, and there was one too MANY.\""
+    },
+    {
+      "keyword": "MANY",
+      "text": "\"I couldn't tell you which. My eyes. And every time I ask somebody they say another.\""
+    },
+    {
+      "keyword": "SUPPER",
+      "text": "\"The night it fell, there was a supper at the manor. That's why there's anybody left. I'd a chapter to finish, so I was in my tower. I've sometimes wondered what I'd have done with the ending.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Marl looks up.",
+      "run": {
+        "lua": "answers.answer_marl",
+        "notes": "What Marl makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    },
+    {
+      "keyword": "REEVE",
+      "text": "\"Still collecting. Don't argue with him, he's got it all written down. PAY him, and he has to look for his pen.\""
+    },
+    {
+      "keyword": "WREN",
+      "text": "\"Dabney's girl. She was three hours old. They dug her out of a drawer on the third day, bawling. I baptised her with my hat.\""
+    },
+    {
+      "keyword": "VAIL",
+      "text": "\"Dame Hesper sat in the front pew and never slept. I can't say that of anybody since.\""
+    }
+  ]
+}

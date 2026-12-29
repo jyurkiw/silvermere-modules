@@ -1,0 +1,50 @@
+{
+  "id": "white_stag",
+  "notes": "A common one for level 48: design/monsters.md has how its numbers are made.",
+  "name": "white stag",
+  "desc": "There's ice on his antlers, a candelabra of it, and it chimes. He'd lead you a dance. There are people who followed one of these into the snow and never minded. He turns round, to see if you're coming, and puts his head down.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 704,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6072,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "gores",
+      "miss_verb": "drives a rack of ice at",
+      "pct": 65,
+      "accuracy": 138,
+      "min": 37,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes",
+      "miss_verb": "strikes out at",
+      "pct": 35,
+      "accuracy": 138,
+      "min": 24,
+      "max": 64,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "stag_circlet", "pct": 3 }
+  ],
+  "arrive": "%s comes stepping out of the white, from %s.",
+  "death": "The stag goes down, and his antlers break, with a sound like every glass in a house.",
+  "names": { "before": ["tall", "ice-tined", "ghost-white"], "keep": true }
+}

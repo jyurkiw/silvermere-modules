@@ -1,0 +1,14 @@
+{
+  "id": "adjutants_coat",
+  "like": 854,
+  "name": "adjutant's undress coat",
+  "desc": "Grey, and you wouldn't notice it in a room. He counted on that.",
+  "cost": 17000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 185,
+  "dr": 19,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

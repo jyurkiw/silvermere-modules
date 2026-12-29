@@ -1,0 +1,53 @@
+{
+  "id": "ash_herd",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "ash shepherd",
+  "desc": "He was out with the flock on the wrong evening, and he's kept his shape, crook and all, in cinders. He whistles. The dog that comes is cinders too, and only the front half.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 520,
+  "maxhp": 427,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5102,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hooks",
+      "miss_verb": "reaches a crook for",
+      "pct": 60,
+      "accuracy": 118,
+      "min": 25,
+      "max": 65,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "sets a burning hand on",
+      "miss_verb": "puts out a burning hand to",
+      "pct": 40,
+      "accuracy": 118,
+      "min": 27,
+      "max": 71,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "shepherds_crook", "pct": 3 },
+    { "item": "sheep_bell", "pct": 25 }
+  ],
+  "cash": { "silver": 30, "gold": 33 },
+  "arrive": "%s walks in from %s, and the heather smokes behind him.",
+  "death": "The shepherd falls into a heap, and the wind takes it. The whistle goes on a bit longer.",
+  "names": { "before": ["black", "whistling", "crumbling"], "keep": true }
+}

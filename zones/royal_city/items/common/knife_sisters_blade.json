@@ -1,0 +1,15 @@
+{
+  "id": "knife_sisters_blade",
+  "like": 1904,
+  "name": "sister's knife",
+  "desc": "Thin as a leaf. It comes from a pair.",
+  "cost": 2200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 22,
+  "speed": 1700,
+  "abilities": [
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

@@ -4,12 +4,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.east')
 sm.require('packs.sallow_mere.areas.g_abbey')
 
 local EVERY, LOW, HIGH, HEALS = 6, 80, 125, 90
 
-local fighting = fight.on{ boss = kinds.ABBOT, room = 'the_long_light', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('abbot_sewell'), room = 'the_long_light', round = function(f)
     if f.coming then
         f.coming = false
         f:tell('The Long Light goes across the room like a hand across a slate.', 'yellow')

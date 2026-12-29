@@ -1,0 +1,9 @@
+{
+  "id": "chancellors_chain",
+  "like": 486,
+  "name": "chancellor's chain",
+  "desc": "Gold links, each in the shape of a hand holding the next one's wrist.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

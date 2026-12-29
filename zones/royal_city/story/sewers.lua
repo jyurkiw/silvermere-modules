@@ -2,8 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.monsters.below')
 local story, kill, see = book.story, book.kill, book.see
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'suet', name = 'What the Heights Throw Out', short = 'What the Heights throw out', level = 28,
@@ -17,7 +17,7 @@ story:quest{
         .. 'river." He\'s quiet for a bit. "What sort?" he says.',
     pay = { exp = 130000, gold = 60 },
 }
-story:giver{ clause = 'royal_city_gil', quests = { 'suet' }, idle = '"It\'s flowing," says Gil. "Hark at it. Lovely."' }
+M.gil = story:giver{ quests = { 'suet' }, idle = '"It\'s flowing," says Gil. "Hark at it. Lovely."' }
 
 story:quest{
     key = 'mother', name = 'Mother Suet', short = 'Mother Suet', level = 28, after = { 'suet' },
@@ -31,4 +31,6 @@ story:quest{
         .. 'down."',
     pay = { exp = 180000, gold = 150 }, mark = 'suet',
 }
-story:giver{ clause = 'royal_city_gil_suet', quests = { 'mother' }, idle = '"The wells are coming clear," says Gil. "Nobody\'ll thank you. They\'ll say it was the weather."' }
+M.gil_suet = story:giver{ quests = { 'mother' }, idle = '"The wells are coming clear," says Gil. "Nobody\'ll thank you. They\'ll say it was the weather."' }
+
+return M

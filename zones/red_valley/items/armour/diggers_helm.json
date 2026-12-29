@@ -1,0 +1,16 @@
+{
+  "id": "diggers_helm",
+  "like": 33,
+  "name": "digger's helm",
+  "desc": "Boiled leather with an iron band, and a stub of candle stuck to the front in its own wax.",
+  "weight": 120,
+  "cost": 60,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 40,
+  "dr": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 9 },
+    { "name": "UserLight", "value": 25 }
+  ]
+}

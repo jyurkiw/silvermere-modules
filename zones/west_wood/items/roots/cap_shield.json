@@ -1,0 +1,14 @@
+{
+  "id": "cap_shield",
+  "like": 59,
+  "name": "cap shield",
+  "desc": "The cap of something that stood as high as you, dried as hard as horn. It weighs hardly anything.",
+  "weight": 150,
+  "cost": 1100,
+  "currency": "Gold",
+  "ac": 58,
+  "dr": 9,
+  "abilities": [
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

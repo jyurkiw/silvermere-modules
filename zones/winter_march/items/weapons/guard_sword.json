@@ -1,0 +1,16 @@
+{
+  "id": "guard_sword",
+  "like": 272,
+  "name": "sword of the Own",
+  "desc": "Straight, plain, and polished every night for twenty-two years. It has got thinner. It has got a good deal sharper.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 29,
+  "speed": 1950,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

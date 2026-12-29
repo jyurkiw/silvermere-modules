@@ -1,0 +1,13 @@
+{
+  "id": "brides_slippers",
+  "like": 1837,
+  "name": "snow bride's slippers",
+  "desc": "White satin, worn through on the ball of the foot, from standing about.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 43,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "the_unnamed",
+  "notes": "A boss for level 32: design/monsters.md has how its numbers are made.",
+  "name": "the Unnamed",
+  "desc": "When they chiselled the names off, the names had to go somewhere. This is all of them, in the shape of a tall man in a hood made out of small torn sounds. It'd like one more.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 6000,
+  "maxhp": 2255,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "reaps",
+      "miss_verb": "sweeps a scythe at",
+      "pct": 70,
+      "accuracy": 113,
+      "min": 36,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "whispers to",
+      "miss_verb": "whispers at",
+      "pct": 30,
+      "accuracy": 113,
+      "min": 66,
+      "max": 173,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "unnamed_scythe", "pct": 25 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Unnamed says a name, and then another. It goes on for some time. When it's finished there's nobody there."
+}

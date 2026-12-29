@@ -1,0 +1,16 @@
+{
+  "id": "caller_drum",
+  "like": 1868,
+  "name": "caller's beads",
+  "desc": "Snail shells on a gut string. There's a sound in them like something large, a long way down, turning over.",
+  "cost": 2400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "dr": 6,
+  "abilities": [
+    { "name": "Mana", "value": 10 },
+    { "name": "ManaRate", "value": 3 },
+    { "name": "MinLevel", "value": 23 }
+  ]
+}

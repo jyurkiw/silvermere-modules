@@ -1,0 +1,14 @@
+{
+  "id": "city_shield",
+  "like": 857,
+  "name": "city shield",
+  "desc": "A tall shield in the city's colours, blue and white. The city's motto is on it: WE KEEP.",
+  "cost": 4500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 94,
+  "dr": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

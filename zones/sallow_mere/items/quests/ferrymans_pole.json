@@ -1,0 +1,19 @@
+{
+  "id": "ferrymans_pole",
+  "like": 1208,
+  "name": "the ferryman's pole",
+  "desc": "Eighteen feet of ash, once. It broke when he sank her, and this is the half that he kept. It knows where the bottom is.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 44,
+  "speed": 2900,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "Magical", "value": 3 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Quality", "value": 4 }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "the_thirteenth",
+  "notes": "A boss for level 37: design/monsters.md has how its numbers are made.",
+  "name": "the Thirteenth",
+  "desc": "There are twelve in the ring. There have always been twelve. You've counted them three times now, and this is the one you keep getting to last. It has no lichen on it at all.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 8700,
+  "maxhp": 2585,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 8,
+  "magicres": 74,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "falls on",
+      "miss_verb": "falls past",
+      "pct": 60,
+      "accuracy": 122,
+      "min": 76,
+      "max": 201,
+      "energy": 1000
+    },
+    {
+      "name": "blow2",
+      "verb": "closes on",
+      "miss_verb": "closes in on",
+      "pct": 40,
+      "accuracy": 122,
+      "min": 40,
+      "max": 106,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "heart_flint", "pct": 100 },
+    { "item": "thirteenth_helm", "pct": 20 },
+    { "item": "still_ring", "pct": 18 },
+    { "item": "counting_rod", "pct": 18 }
+  ],
+  "cash": { "silver": 30, "gold": 800 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Thirteenth falls outward, and breaks. You count. Twelve. You count them again, for the pleasure of it."
+}

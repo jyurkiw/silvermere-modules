@@ -1,0 +1,14 @@
+{
+  "id": "tallow_habit",
+  "like": 853,
+  "name": "tallow habit",
+  "desc": "A monk's habit so soaked with candle that it cracks at the elbows.",
+  "cost": 1900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 101,
+  "abilities": [
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

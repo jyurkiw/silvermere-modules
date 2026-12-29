@@ -1,0 +1,51 @@
+{
+  "id": "old_chain",
+  "notes": "A boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "Old Chain",
+  "desc": "It was put in the river small, to eat rats. Now the river chain goes in at one side of its jaw and out of the other, and it's grown round that. When it moves, the water gate moves.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4200,
+  "maxhp": 1788,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "strikes at",
+      "pct": 55,
+      "accuracy": 106,
+      "min": 29,
+      "max": 76,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "whips a length of chain across",
+      "miss_verb": "whips a length of chain at",
+      "pct": 45,
+      "accuracy": 106,
+      "min": 29,
+      "max": 76,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "chain_link_shield", "pct": 20 },
+    { "item": "serpent_bow", "pct": 18 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Old Chain goes slack, link by link. The water gate sinks an inch, and sighs."
+}

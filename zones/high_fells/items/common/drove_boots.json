@@ -1,0 +1,15 @@
+{
+  "id": "drove_boots",
+  "like": 1864,
+  "name": "giant-child's boots",
+  "desc": "Iron-shod, with a brass toe. A giant had them when he was two. They're a little large.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 83,
+  "dr": 20,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

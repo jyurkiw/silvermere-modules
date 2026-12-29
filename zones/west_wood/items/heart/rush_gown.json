@@ -1,0 +1,16 @@
+{
+  "id": "rush_gown",
+  "like": 9,
+  "name": "rush gown",
+  "desc": "Plaited rushes, green and always wet at the hem.",
+  "weight": 60,
+  "cost": 2200,
+  "currency": "Gold",
+  "ac": 98,
+  "dr": 4,
+  "abilities": [
+    { "name": "Mana", "value": 10 },
+    { "name": "ManaRate", "value": 5 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

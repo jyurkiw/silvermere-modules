@@ -1,0 +1,37 @@
+{
+  "id": "kings_lion",
+  "name": "King's Lion",
+  "desc": "The Lions are the king's own guard. There were forty. The council let them die off, and didn't replace them. This one's sixty, in white plate, with both hands on his sword.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 40,
+  "exp": 1500,
+  "maxhp": 1400,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 70,
+  "dr": 8,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a greatsword into",
+      "miss_verb": "swings a greatsword at",
+      "pct": 100,
+      "accuracy": 118,
+      "min": 30,
+      "max": 85,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The Lion falls at the foot of the door. He'd always meant to.",
+  "names": { "before": ["grizzled", "scarred", "huge"], "keep": true },
+  "greeting": "\"Seals?\" says the Lion. He looks at them. He looks at you, and moves his feet an inch apart. It's a salute."
+}

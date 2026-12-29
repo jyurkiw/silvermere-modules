@@ -1,0 +1,14 @@
+{
+  "id": "quiet_breeches",
+  "like": 1195,
+  "name": "quiet breeches",
+  "desc": "Black leather, cut close. There are eleven pockets. You will find nine.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 47,
+  "dr": 5,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

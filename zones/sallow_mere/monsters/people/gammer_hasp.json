@@ -1,0 +1,79 @@
+{
+  "id": "gammer_hasp",
+  "name": "Gammer Hasp",
+  "desc": "A tiny old woman in a chair with its feet nailed down. There's an eel spear across her knees. When the boards move she lifts one finger, and everybody in the room stops talking until they've stopped.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 260,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "spear",
+      "verb": "spears",
+      "miss_verb": "jabs an eel spear at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 14,
+      "max": 32,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Gammer Hasp lifts one finger.",
+  "greeting": "\"Walk soft,\" says Gammer Hasp. \"She's asleep. If JORY's sent you, he took his time. I'm the head of the Stilts, because I sat down first. We've work, and there's one or two of us that need TELLING things.\"",
+  "answers": [
+    {
+      "keyword": "JORY",
+      "text": "Gammer Hasp puts her head on one side.",
+      "run": { "lua": "answers.gammer", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "WICK",
+      "text": "Gammer Hasp puts her head on one side.",
+      "run": { "lua": "answers.gammer", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "DOWAGER",
+      "text": "Gammer Hasp lifts one finger, and listens to the floor.",
+      "run": { "lua": "answers.gammer", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "DRAVITT",
+      "text": "Gammer Hasp spits through a gap in the boards.",
+      "run": { "lua": "answers.gammer", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "BELL",
+      "text": "Gammer Hasp doesn't look at the window.",
+      "run": { "lua": "answers.gammer", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "STILTS",
+      "text": "\"There were thirty-one of us out on the eel boats that night. Thirty-one, out of all that. We tied the boats together, and then we put posts under them. We'd none of us stand on ground now if you paid us.\""
+    },
+    {
+      "keyword": "WAT",
+      "text": "\"He did it for gold. There was a CHEST of it, my sister saw it go by the bakery. I hope he's enjoying it.\""
+    },
+    {
+      "keyword": "SISTER",
+      "text": "\"Ann. She'd the bakery, on Moot Street. She'd been baking since noon, that last day, and wouldn't say who for. All those loaves.\""
+    },
+    {
+      "keyword": "BOAT",
+      "text": "\"There's a punt at each end of us. You'll only float her when the mere's IN. When it's out you can walk, to some places. It evens up.\""
+    }
+  ]
+}

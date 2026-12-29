@@ -5,7 +5,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local c = sm.require('packs.high_fells.fells')
-sm.require('packs.high_fells.monsters.steadings')
 local zone, N = c.zone, c.named
 
 local DROVE = {

@@ -1,0 +1,15 @@
+{
+  "id": "press_gang_maul",
+  "like": 1208,
+  "name": "press maul",
+  "desc": "A shipwright's maul with a leather cover, for people who are wanted alive.",
+  "cost": 1600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 12,
+  "maxdmg": 39,
+  "speed": 3000,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

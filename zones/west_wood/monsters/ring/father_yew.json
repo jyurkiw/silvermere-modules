@@ -1,0 +1,57 @@
+{
+  "id": "father_yew",
+  "name": "Father Yew",
+  "desc": "A very old druid with a very straight back, in a robe the red of yew wood. He's done the listening for all of them for twenty-two years, and there's a root in his ear. \"Hush,\" he says, not to you.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 2600,
+  "maxhp": 1350,
+  "hpregen": 33,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 70,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "strikes",
+      "miss_verb": "swings a staff at",
+      "pct": 85,
+      "accuracy": 104,
+      "min": 15,
+      "max": 37,
+      "energy": 500
+    },
+    {
+      "name": "needles",
+      "verb": "drives a fistful of needles into",
+      "miss_verb": "swings a staff at",
+      "pct": 15,
+      "accuracy": 104,
+      "min": 15,
+      "max": 37,
+      "energy": 500,
+      "hitspell": "yew_sting"
+    }
+  ],
+  "spells": [
+    { "spell": "barbed_word", "pct": 45 }
+  ],
+  "items": [
+    { "item": "yew_cup", "pct": 100 },
+    { "item": "yew_bow", "pct": 30 },
+    { "item": "yew_sickle", "pct": 30 }
+  ],
+  "cash": { "gold": 100 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Father Yew puts up a hand for quiet. It is quiet. \"There,\" he says."
+}

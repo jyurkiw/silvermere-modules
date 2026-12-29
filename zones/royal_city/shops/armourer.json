@@ -1,0 +1,12 @@
+{
+  "id": "armourer",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Vane and Daughter, Armourers",
+  "items": [
+    { "item": "watch_hauberk", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "watch_chausses", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "watch_coif", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "city_shield", "stock": 2, "restock": 240, "by": 1, "chance": 50 }
+  ]
+}

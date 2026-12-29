@@ -1,0 +1,14 @@
+{
+  "id": "suet_boots",
+  "like": 1853,
+  "name": "boots of mother suet",
+  "desc": "Nothing sticks to them. Nothing could.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 50,
+  "dr": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

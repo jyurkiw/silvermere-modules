@@ -1,0 +1,20 @@
+{
+  "id": "kiln_iron",
+  "like": 87,
+  "name": "kiln iron",
+  "desc": "The bar from a kiln door. It was red hot for so many years that it has never quite got over it, and it's warm to hold.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 18,
+  "speed": 1550,
+  "accuracy": 4,
+  "strreq": 50,
+  "abilities": [
+    { "name": "BackstabAv", "value": -15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 13 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "letter_royal_city",
+  "like": 486,
+  "name": "letter for the warrens",
+  "desc": "Tansy Rook, Lamp Court, the Warrens. The sender has drawn a small bird beside the name.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_royal_city"]
+}

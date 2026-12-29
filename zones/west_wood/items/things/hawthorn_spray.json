@@ -1,0 +1,9 @@
+{
+  "id": "hawthorn_spray",
+  "like": 1100,
+  "name": "spray of hawthorn",
+  "desc": "White flower on a black twig. It never quite drops its petals.",
+  "weight": 20,
+  "cost": 15,
+  "currency": "Gold"
+}

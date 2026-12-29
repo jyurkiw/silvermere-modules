@@ -1,0 +1,36 @@
+{
+  "id": "cairn_crow",
+  "name": "cairn crow",
+  "desc": "A crow with a bald red face, as big as a goose. It's holding something shiny down with one foot, and it doesn't mean to share.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 640,
+  "maxhp": 140,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 1,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1060,
+  "attacks": [
+    {
+      "name": "beak",
+      "verb": "opens a cut on",
+      "miss_verb": "stabs at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 19,
+      "max": 51,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s flaps heavily in from %s.",
+  "death": "The cairn crow says nothing for once.",
+  "names": { "before": ["bald", "fat"], "keep": true }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "jennet_pask",
+  "name": "Jennet Pask",
+  "desc": "A woman of fifty with flour in her hair. There's been nothing to grind since she was twenty-eight, but the wheel has to turn, so she grinds acorns, and then she has flour in her hair.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 220,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "scoop",
+      "verb": "hits",
+      "miss_verb": "swings a scoop at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Jennet Pask puts out a hand to the wheel, and it stops.",
+  "greeting": "\"Oh!\" says the woman. She's dropped the scoop. \"Oh, you're not one of the NEIGHBOURS. You can sit down. Do people still sit down? I'm Jennet. That's the WHEEL you can hear. I don't let it stop.\"",
+  "answers": [
+    {
+      "keyword": "NEIGHBOURS",
+      "text": "Jennet looks out of the hatch, along the lane, and shuts it.",
+      "run": {
+        "lua": "answers.jennet",
+        "notes": "Quests (story/hollinby.lua): gives and ends hollinby, reeve."
+      }
+    },
+    {
+      "keyword": "REEVE",
+      "text": "Jennet looks out of the hatch, along the lane, and shuts it.",
+      "run": {
+        "lua": "answers.jennet",
+        "notes": "Quests (story/hollinby.lua): gives and ends hollinby, reeve."
+      }
+    },
+    {
+      "keyword": "BEES",
+      "text": "Jennet puts her hand over her mouth.",
+      "run": {
+        "lua": "answers.jennet_bees",
+        "notes": "Quests (story/hollinby.lua): gives and ends bees."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Jennet wipes her hands down her apron, twice.",
+      "run": {
+        "lua": "answers.jennet_letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and pays with Pask's ring."
+      }
+    },
+    {
+      "keyword": "WHEEL",
+      "text": "\"It was running that night. There'd been rain. I couldn't sleep, so I'd come down to grease it. And it came up the lane like, like water, only green. And it stopped at the race. It doesn't like the wheel. So I've kept it TURNING.\""
+    },
+    {
+      "keyword": "TURNING",
+      "text": "\"Twenty-two years. I sleep between the four bells and the six.\" She listens. \"There aren't any bells, of course. I sort of do them myself.\""
+    },
+    {
+      "keyword": "WILL",
+      "text": "\"My husband. He went for a soldier with Marshal ASH. Eleven weeks married. He'd only to go up the road and come back down it.\""
+    },
+    {
+      "keyword": "ASH",
+      "text": "\"The soldiers came through a month before the wood did. Four thousand, and it took them all day, and they sang. The boy who rode through after them wasn't singing. He said to Sexton ORME, what comes back down that road won't be them. I thought he meant that they'd be TIRED.\""
+    },
+    { "keyword": "TIRED", "text": "\"Well, you would, wouldn't you?\" says Jennet." },
+    {
+      "keyword": "ORME",
+      "text": "\"He's up the tower. He's not quite gone. I shout to him, Sundays.\""
+    },
+    {
+      "keyword": "ALDER",
+      "text": "\"She came to the mill and asked for a drink of water. She sat there where you are and cried. I'd like to say that I'd have her head for it. I've had time to think about it, and I'd like to know whether she ever got to STOP.\""
+    },
+    {
+      "keyword": "STOP",
+      "text": "\"I know something about not being able to,\" says Jennet. The wheel goes round."
+    }
+  ]
+}

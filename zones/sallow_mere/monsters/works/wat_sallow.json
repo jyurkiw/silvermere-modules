@@ -1,0 +1,56 @@
+{
+  "id": "wat_sallow",
+  "notes": "The zone's own boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "Wat Sallow",
+  "desc": "A big man in a ferryman's coat, with a mayor's chain on over it. The water runs out of him and doesn't stop. He has both hands on a wheel three times his height. He won't look round. If he lets go, they'll all be drowned.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 18500,
+  "maxhp": 4485,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 67,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 3,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "strikes, with one hand,",
+      "miss_verb": "swings an arm at",
+      "pct": 60,
+      "accuracy": 109,
+      "min": 36,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "throws his whole weight on",
+      "miss_verb": "throws his weight at",
+      "pct": 40,
+      "accuracy": 109,
+      "min": 36,
+      "max": 96,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wats_boots", "pct": 40 },
+    { "item": "wats_gauntlets", "pct": 40 },
+    { "item": "mayors_chain", "pct": 40 },
+    { "item": "ferry_letter", "pct": 100 }
+  ],
+  "cash": { "silver": 20, "gold": 880 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The wheel stops. It's so quiet that you can hear the river, a long way up, being a river. Wat Sallow looks at his hands."
+}

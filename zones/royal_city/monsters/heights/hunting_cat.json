@@ -1,0 +1,47 @@
+{
+  "id": "hunting_cat",
+  "notes": "A common one for level 32: design/monsters.md has how its numbers are made.",
+  "name": "hunting cat",
+  "desc": "A spotted cat as long as a sofa, with emeralds in its collar and its ribs showing. The family can't afford to feed it. They haven't said so to anyone but the cat.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 377,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 70,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4702,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rakes",
+      "miss_verb": "swipes at",
+      "pct": 70,
+      "accuracy": 113,
+      "min": 15,
+      "max": 40,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "bites",
+      "miss_verb": "springs at",
+      "pct": 30,
+      "accuracy": 113,
+      "min": 45,
+      "max": 120,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s slips in from %s, low to the ground.",
+  "death": "The cat stretches out on its side, as if there were sun.",
+  "names": { "before": ["spotted", "jewelled", "starved"], "keep": true }
+}

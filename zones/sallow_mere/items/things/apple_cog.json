@@ -1,0 +1,9 @@
+{
+  "id": "apple_cog",
+  "like": 1100,
+  "name": "applewood cog",
+  "desc": "One tooth of a very big wheel. It's been greased every day of its life, and after.",
+  "weight": 20,
+  "cost": 48,
+  "currency": "Gold"
+}

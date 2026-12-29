@@ -1,0 +1,16 @@
+{
+  "id": "cinder_ring",
+  "like": 433,
+  "name": "cinder ring",
+  "desc": "A ring of black clinker. Breathe on it and it goes orange, and then thinks better of it.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 15 },
+    { "name": "MinLevel", "value": 35 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

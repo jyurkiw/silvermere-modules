@@ -1,0 +1,14 @@
+{
+  "id": "riders_boots",
+  "like": 1864,
+  "name": "black rider's boots",
+  "desc": "High black boots, iron-shod, spurs and all. There's goat on them. They know a road, and pull a little to the south.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 82,
+  "dr": 20,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

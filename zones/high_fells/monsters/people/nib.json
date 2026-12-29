@@ -1,0 +1,118 @@
+{
+  "id": "nib",
+  "name": "Nib",
+  "desc": "He's a dwarf of about thirty with a boy's haircut that he's done himself. He's got a clean apron on, and somebody else's boots. He keeps starting to say something, and then being polite.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 420,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "hits with a rolling pin and apologises to",
+      "miss_verb": "swings a rolling pin at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 18,
+      "max": 46,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Nib says that he's sorry, he did try.",
+  "greeting": "\"Oh,\" says Nib. \"Oh! You're a, you talk, don't you? You're not one of the. Have you eaten? Sit down. No! Don't, not for LONG. I mean, have a stool. I'm Nib. I do the KITCHEN. I do everything, really. Nobody's told me what I'm to do NEXT.\"",
+  "answers": [
+    {
+      "keyword": "NEXT",
+      "text": "Nib straightens the spoons.",
+      "run": {
+        "lua": "answers.nib",
+        "notes": "Quests (story/main.lua): gives and ends bread, sitting, north; gives king; ends door."
+      }
+    },
+    {
+      "keyword": "WORK",
+      "text": "Nib straightens the spoons.",
+      "run": {
+        "lua": "answers.nib",
+        "notes": "Quests (story/main.lua): gives and ends bread, sitting, north; gives king; ends door."
+      }
+    },
+    {
+      "keyword": "LAMP",
+      "text": "Nib looks at the row of hooks by the door.",
+      "run": {
+        "lua": "answers.nib_lamps",
+        "notes": "Quests (story/side.lua): gives and ends lamps."
+      }
+    },
+    {
+      "keyword": "GAME",
+      "text": "Nib gets a board down off the dresser, and dusts it.",
+      "run": {
+        "lua": "answers.nib_game",
+        "notes": "Quests (story/side.lua): gives and ends game."
+      }
+    },
+    {
+      "keyword": "KITCHEN",
+      "text": "\"I keep it hot. They'll want something hot. I do soup, and then it's gone off, and I do it again. It's mushroom.\""
+    },
+    {
+      "keyword": "LONG",
+      "text": "\"The Long SIT. They all did it, the whole hold, after the bread went. You sit down and hold hands, and you don't move, and you stop being hungry. I was nine. I did try.\" He looks at the floor. \"I fidgeted.\""
+    },
+    {
+      "keyword": "SIT",
+      "text": "\"They're down past the mines. I used to go and DUST them. Then something came, and it ate the lamps, and I haven't been able. It'll be shocking, the dust.\""
+    },
+    {
+      "keyword": "BREAD",
+      "text": "\"There wasn't any. There was, and then we gave it to the LADS, and then there wasn't.\""
+    },
+    {
+      "keyword": "LAD",
+      "text": "\"At the north DOOR. They knocked, the first winter. They were ever so cold. The Quartermaster said, is it any of our business? And Mistress BRUNNA said, they're hungry. I pushed the barrow. There's a hatch. You could only see hands.\""
+    },
+    {
+      "keyword": "BRUNNA",
+      "text": "\"She was last. She did the round, and saw that everyone was comfortable, and she sat down by the gate with the PIN in her lap. She said to me, Nib, you're in charge. I don't think that she meant for so long.\""
+    },
+    {
+      "keyword": "PIN",
+      "text": "\"It's holding the last GATE. She said nobody's to have it off her but one person, and she'd know the name when she heard it.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"It goes up to the king's, the giants' king. We took the RENT up by it, midwinters. It was lovely, they'd give you a nut. Then Skarn came down it with a hammer.\""
+    },
+    {
+      "keyword": "RENT",
+      "text": "\"A cask, a cheese and a song,\" says Nib. \"We hadn't a cask. We hadn't a cheese. We did send the song, but it was only me by then, and I don't think he heard.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Nib takes his apron off, and folds it.",
+      "run": {
+        "lua": "answers.answer_nib",
+        "notes": "What Nib makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    },
+    {
+      "keyword": "DOOR",
+      "text": "\"I still take a barrow down there, some midwinters,\" says Nib. \"There's only soup in it. Nobody comes to the hatch. But I knock, so they'll know.\""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "soot_robe",
+  "like": 858,
+  "name": "chimney-black robe",
+  "desc": "Soot, all of it, with a red lining that you only see when you turn quickly.",
+  "cost": 2800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 124,
+  "abilities": [
+    { "name": "HotDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

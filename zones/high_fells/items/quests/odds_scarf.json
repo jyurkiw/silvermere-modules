@@ -1,0 +1,16 @@
+{
+  "id": "odds_scarf",
+  "like": 421,
+  "name": "odd's scarf",
+  "desc": "Eleven feet of yellow wool with some bees in it. He'd dropped a stitch near the beginning, and gone back for it.",
+  "cost": 3500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 25,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "ColdDefence", "value": 15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "stilt_mallet",
+  "like": 1069,
+  "name": "pile mallet",
+  "desc": "For driving posts, standing up in a boat. You learn to hit once.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 22,
+  "speed": 1950,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 21 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "yew_cup",
+  "like": 1100,
+  "name": "silver cup",
+  "desc": "A plain silver cup, black with age. There's a seal pressed in the wax round the foot: a pear tree, over a gate, and the gate's shut.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

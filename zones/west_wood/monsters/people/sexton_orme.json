@@ -1,0 +1,74 @@
+{
+  "id": "sexton_orme",
+  "name": "Sexton Orme",
+  "desc": "He's sitting against the bell frame with a root through him from side to side, and he's gone the same colour as the oak. His eyes are quite bright. He has the bell rope wound round one hand.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 240,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 6,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "rope",
+      "verb": "cracks the bell rope across",
+      "miss_verb": "cracks the bell rope at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Sexton Orme lets go of the rope. Below you, very softly, the bell says something.",
+  "greeting": "\"Don't get up,\" says Sexton Orme. \"That's my joke. I've one more, about the ROOTS, and then I'm done. Is Jennet well? I heard her shout, a while back. Tuesday, or the spring.\"",
+  "answers": [
+    {
+      "keyword": "ROOTS",
+      "text": "Orme shuts his eyes. He seems to be listening to his own back.",
+      "run": {
+        "lua": "answers.orme",
+        "notes": "Quests (story/hollinby.lua): gives and ends roots."
+      }
+    },
+    {
+      "keyword": "CRYPT",
+      "text": "Orme shuts his eyes. He seems to be listening to his own back.",
+      "run": {
+        "lua": "answers.orme",
+        "notes": "Quests (story/hollinby.lua): gives and ends roots."
+      }
+    },
+    {
+      "keyword": "BELL",
+      "text": "\"I'd time for one pull. If I'd got up when I woke I'd have had three, and they'd all have been out of doors.\" He looks at the rope. \"It stops them. Still does. They think it's church. And the REEVE stops to count.\""
+    },
+    {
+      "keyword": "REEVE",
+      "text": "\"Aubrey Stott. He was a good reeve and a bad neighbour. He can't abide anybody missing. You'd have to have somebody up here pulling this, to get a word in.\""
+    },
+    {
+      "keyword": "JENNET",
+      "text": "\"She's held that wheel for twenty-two years,\" says Orme. \"I've only sat here.\""
+    },
+    {
+      "keyword": "BOY",
+      "text": "\"The king's rider? He went up to the druids with a letter, and he was crying so hard that he'd lost his hat. He came by again that last night with one from HER, going home, as fast as he could ride. I called out good night. I expect that he got through. I've always liked to think so.\""
+    },
+    {
+      "keyword": "ALDER",
+      "text": "\"I can feel her. It's all one root, you know, once you're in it. She's so tired. Would you tell her that Hollinby doesn't, well. Tell her we slept very well.\""
+    }
+  ]
+}

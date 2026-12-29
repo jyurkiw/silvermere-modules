@@ -1,0 +1,14 @@
+{
+  "id": "gutter_mail",
+  "like": 419,
+  "name": "leadwork hauberk",
+  "desc": "Mail, dipped in roof lead. It's as heavy as it looks and stops more than it ought to.",
+  "cost": 7600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 230,
+  "dr": 52,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

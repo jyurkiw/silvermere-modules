@@ -1,0 +1,46 @@
+{
+  "id": "topiary_hound",
+  "name": "topiary hound",
+  "desc": "It was clipped out of yew to look like a hound. That was a good many summers back. It's shaggy now, and it has filled out, and there's a wren's nest in one ear.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 720,
+  "maxhp": 160,
+  "hpregen": 16,
+  "energy": 1000,
+  "ac": 39,
+  "dr": 4,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1040,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "closes its twigs on",
+      "miss_verb": "snaps its twigs at",
+      "pct": 75,
+      "accuracy": 84,
+      "min": 9,
+      "max": 24,
+      "energy": 500
+    },
+    {
+      "name": "leap",
+      "verb": "jumps up and scratches",
+      "miss_verb": "jumps up at",
+      "pct": 25,
+      "accuracy": 78,
+      "min": 10,
+      "max": 27,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s rustles in from %s.",
+  "death": "The topiary hound comes apart into clippings.",
+  "names": { "before": ["shaggy", "lopsided"], "keep": true }
+}

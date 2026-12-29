@@ -1,0 +1,77 @@
+{
+  "id": "dame_vail",
+  "name": "Dame Hesper Vail",
+  "desc": "A small, upright woman in a good grey gown. She's sitting on the edge of a stone shelf with her back to the door, and leaning on it. You can see the wall through her, and what's written there. She has a nail in her hand.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 100,
+  "maxhp": 900,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 8,
+  "magicres": 150,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "nail",
+      "verb": "scratches",
+      "miss_verb": "raises the nail to",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 10,
+      "max": 30,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Dame Vail puts the nail down. Behind her, the door creaks.",
+  "greeting": "\"I can't get up,\" says the Dame. \"If I do, he'll come through. You'll have to excuse me. Have you read my WALL?\"",
+  "answers": [
+    {
+      "keyword": "WALL",
+      "text": "She doesn't look at it. She doesn't have to.",
+      "run": { "lua": "answers.vail", "notes": "Quests (story/main.lua): gives child; ends wall." }
+    },
+    {
+      "keyword": "NAME",
+      "text": "She doesn't look at the wall. She doesn't have to.",
+      "run": { "lua": "answers.vail", "notes": "Quests (story/main.lua): gives child; ends wall." }
+    },
+    {
+      "keyword": "WREN",
+      "text": "She has gone very still.",
+      "run": { "lua": "answers.vail", "notes": "Quests (story/main.lua): gives child; ends wall." }
+    },
+    {
+      "keyword": "CHILD",
+      "text": "She has gone very still.",
+      "run": { "lua": "answers.vail", "notes": "Quests (story/main.lua): gives child; ends wall." }
+    },
+    {
+      "keyword": "ORDER",
+      "text": "\"He asked for a road to be shut, and not to be asked why. I'd known him as a boy. He used to steal my pears.\" She turns the nail over. \"I ought to have asked why.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"He was a kind boy, and he was frightened. It's a dreadful thing to put on a horse and send.\""
+    },
+    {
+      "keyword": "PELL",
+      "text": "\"I told him that they were all at supper. It's the only lie I ever told a tradesman.\" She nearly smiles. \"He'd his slippers on.\""
+    },
+    {
+      "keyword": "SUPPER",
+      "text": "\"I swore that I'd tell nobody. So I told them there was pie.\""
+    },
+    {
+      "keyword": "HARL",
+      "text": "\"He says that they're his, whoever's under this hill. I say that they're my tenants.\""
+    }
+  ]
+}

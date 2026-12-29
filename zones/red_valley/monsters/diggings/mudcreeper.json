@@ -1,0 +1,46 @@
+{
+  "id": "mudcreeper",
+  "name": "mudcreeper",
+  "desc": "It has forty legs or so, and a flat brown shell as long as a door. It came for the oxen that were under here. That was a long time ago, and it has got used to eating well.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 370,
+  "maxhp": 112,
+  "hpregen": 11,
+  "energy": 1000,
+  "ac": 38,
+  "dr": 3,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1002,
+  "attacks": [
+    {
+      "name": "pincer",
+      "verb": "pinches",
+      "miss_verb": "clicks its pincers at",
+      "pct": 70,
+      "accuracy": 86,
+      "min": 9,
+      "max": 25,
+      "energy": 1000
+    },
+    {
+      "name": "legs",
+      "verb": "walks all over",
+      "miss_verb": "rears up at",
+      "pct": 30,
+      "accuracy": 86,
+      "min": 5,
+      "max": 31,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s pours out of a crack to %s.",
+  "death": "The mudcreeper curls up as tight as a cartwheel.",
+  "names": { "before": ["long", "pale", "dripping"], "keep": true }
+}

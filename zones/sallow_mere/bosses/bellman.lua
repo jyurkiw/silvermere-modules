@@ -4,7 +4,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
 sm.require('packs.sallow_mere.areas.f_streets')
 
 local EVERY, WAITS, LOW, HIGH = 7, 2, 75, 115
@@ -17,7 +16,7 @@ local function toll(f, line)
     for _, p in ipairs(f.players) do p:damage(math.random(LOW, HIGH)) end
 end
 
-local fighting = fight.on{ boss = kinds.BELLMAN, room = 'the_bellmans_round', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('the_bellman'), room = 'the_bellmans_round', round = function(f)
     if f.asked then
         f.asked = f.asked - 1
         if f.asked <= 0 then toll(f, 'Nobody tells him. "Past the hour," says the Bellman.') end

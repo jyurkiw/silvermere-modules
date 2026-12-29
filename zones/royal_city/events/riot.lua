@@ -10,14 +10,10 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.royal_city.zone')
 sm.require('packs.royal_city.areas.market')
-sm.require('packs.royal_city.monsters.called')
 local city = sm.require('packs.royal_city.city')
 local pay = sm.require('packs.royal_city.events.pay')
 
 local M = { ID = 'highcrown_riot', LASTS = 40, SHUT = 120, EXP = 40000 }   -- long ticks of 30 seconds
-
-sm.define.item{ id = 'thursday_loaf', like = 282, name = 'hot loaf',
-    desc = { 'A round brown loaf, still too hot to hold for long. There\'s a lion', 'pressed in the top. It isn\'t Thursday.' } }
 
 local AGITATOR, RIOTER = sm.id.monster('agitator'), sm.id.monster('hired_rioter')
 local function at(id) return { map = zone.map, room = zone:room(id) } end

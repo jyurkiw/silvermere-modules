@@ -1,0 +1,14 @@
+{
+  "id": "dams_tooth",
+  "like": 165,
+  "name": "grey tooth",
+  "desc": "A wolf's back tooth as big as a walnut, worn smooth. When you've gone quiet you can feel a pulse in it.",
+  "cost": 2000,
+  "currency": "Gold",
+  "ac": 8,
+  "abilities": [
+    { "name": "AlterHp", "value": 14 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 17 }
+  ]
+}

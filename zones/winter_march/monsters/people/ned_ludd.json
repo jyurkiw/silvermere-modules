@@ -1,0 +1,40 @@
+{
+  "id": "ned_ludd",
+  "name": "Private Ned Ludd",
+  "desc": "A lad of twenty in the third line, with frost on a moustache that he'd only just started. He's standing very straight. He's got his weight on the wrong foot.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Private Ludd falls. He's no weight at all.",
+  "greeting": "Private Ludd looks straight in front of him.",
+  "answers": [
+    { "keyword": "KIT", "text": "He looks straight in front of him. Nobody has told him." }
+  ]
+}

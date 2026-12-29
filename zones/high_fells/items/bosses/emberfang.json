@@ -1,0 +1,17 @@
+{
+  "id": "emberfang",
+  "like": 1904,
+  "name": "emberfang",
+  "desc": "A tooth, black at the root and red at the point. It lights your hand up from underneath.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 27,
+  "speed": 1700,
+  "accuracy": 11,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

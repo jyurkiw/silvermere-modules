@@ -1,0 +1,10 @@
+{
+  "id": "old_cask",
+  "like": 486,
+  "name": "cask of old ale",
+  "desc": "A dwarf's quarter-cask with an arch branded on the end. It's twenty-two years old, and it's been lying still, thinking.",
+  "weight": 150,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

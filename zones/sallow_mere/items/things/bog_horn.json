@@ -1,0 +1,9 @@
+{
+  "id": "bog_horn",
+  "like": 1100,
+  "name": "bog bullock horn",
+  "desc": "Black at the tip and full of peat. It'd make a good cup, or a loud noise.",
+  "weight": 20,
+  "cost": 18,
+  "currency": "Gold"
+}

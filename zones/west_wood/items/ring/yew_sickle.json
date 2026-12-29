@@ -1,0 +1,19 @@
+{
+  "id": "yew_sickle",
+  "like": 87,
+  "name": "yew-hafted rod",
+  "desc": "A short rod of red yew with a knot at the head, dark with being held. Druids and priests know how to say no with one.",
+  "cost": 3300,
+  "currency": "Gold",
+  "mindmg": 7,
+  "maxdmg": 21,
+  "speed": 1450,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Quality", "value": 3 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

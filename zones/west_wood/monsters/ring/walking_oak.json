@@ -1,0 +1,39 @@
+{
+  "id": "walking_oak",
+  "name": "walking oak",
+  "desc": "It isn't a big oak. It takes a step while you're looking at the one next to it. There's a rope swing on the lowest bough.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 380,
+  "maxhp": 400,
+  "hpregen": 28,
+  "energy": 1000,
+  "ac": 52,
+  "dr": 7,
+  "magicres": 55,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 28,
+  "charmres": 80,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bough",
+      "verb": "brings a bough down on",
+      "miss_verb": "swings a bough at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 34,
+      "max": 84,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "oakheart_maul", "pct": 7 },
+    { "item": "bark_greaves", "pct": 8 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The walking oak puts down its roots where it stands, and it's a tree."
+}

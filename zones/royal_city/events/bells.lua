@@ -13,7 +13,6 @@ local events = sm.require('packs.events.events')
 local dbg = sm.require('packs.debugger.debugger')
 local zone = sm.require('packs.royal_city.zone')
 for _, area in ipairs{ 'temple', 'docks', 'market', 'gate_ward', 'bell_tower' } do sm.require('packs.royal_city.areas.' .. area) end
-sm.require('packs.royal_city.monsters.called')
 local city = sm.require('packs.royal_city.city')
 local pay = sm.require('packs.royal_city.events.pay')
 

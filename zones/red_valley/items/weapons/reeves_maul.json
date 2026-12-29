@@ -1,0 +1,20 @@
+{
+  "id": "reeves_maul",
+  "like": 91,
+  "name": "staff of office",
+  "desc": "Three feet of black oak with a brass crown at the end that has been brought down on a great many tables. It carries the right to be listened to.",
+  "cost": 700,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 17,
+  "speed": 1550,
+  "accuracy": 3,
+  "strreq": 50,
+  "abilities": [
+    { "name": "BackstabAv", "value": -15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

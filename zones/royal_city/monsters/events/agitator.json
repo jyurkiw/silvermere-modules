@@ -1,0 +1,48 @@
+{
+  "id": "agitator",
+  "notes": "An elite for level 28: design/monsters.md has how its numbers are made.",
+  "name": "agitator",
+  "desc": "He's got up on a barrel, in a baker's apron that still has the creases from the shop. He knows all the words. Under the apron there's a black sash.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 520,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cracks a stave across",
+      "miss_verb": "swings a stave at",
+      "pct": 75,
+      "accuracy": 106,
+      "min": 21,
+      "max": 56,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "punches",
+      "miss_verb": "throws a punch at",
+      "pct": 25,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The agitator comes down off his barrel. A little card falls out of his hat, with the words on it, and where to breathe.",
+  "names": { "before": ["red-faced", "bright-eyed", "loud"], "keep": true }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bullhide_shield",
+  "like": 857,
+  "name": "bullhide shield",
+  "desc": "Seven thicknesses of red hide on a hazel hoop, with the hair left on. It turns to face loud noises.",
+  "cost": 3200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 92,
+  "dr": 16,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

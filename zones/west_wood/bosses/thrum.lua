@@ -4,8 +4,7 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
-local kinds = sm.require('packs.west_wood.monsters.hollows')
-local SILK = sm.require('packs.west_wood.spells').SILK_HOLD
+local SILK = sm.id.spell('silk_hold')
 sm.require('packs.west_wood.areas.hollows')
 
 local EVERY, FEEDS, SLIPS = 6, 12, 40   -- rounds between two; damage a round; the chance in a hundred that a struggle works
@@ -15,7 +14,7 @@ local function loose(f, p)
     if p:has_spell(SILK) then p:end_spell(SILK) end
 end
 
-local fighting = fight.on{ boss = kinds.THRUM, room = 'the_loom', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('thrum'), room = 'the_loom', round = function(f)
     if f.wound then
         local p
         for _, x in ipairs(f.players) do if x.name == f.wound then p = x end end

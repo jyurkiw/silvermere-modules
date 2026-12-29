@@ -1,0 +1,17 @@
+{
+  "id": "ferrymans_lamp",
+  "like": 1984,
+  "name": "the ferryman's light",
+  "desc": "The little lamp off the ferry's bow. It isn't lit, and there's light on your hands.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 5,
+  "abilities": [
+    { "name": "Magical", "value": 3 },
+    { "name": "Mana", "value": 26 },
+    { "name": "ManaRate", "value": 8 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Spellcasting", "value": 6 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "boar_hide",
+  "like": 1100,
+  "name": "hedge boar hide",
+  "desc": "Stiff, brown, and with ivy in it that will have to be picked out by hand.",
+  "weight": 20,
+  "cost": 9,
+  "currency": "Gold"
+}

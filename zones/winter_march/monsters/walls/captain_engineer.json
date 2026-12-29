@@ -1,0 +1,54 @@
+{
+  "id": "captain_engineer",
+  "notes": "A boss for level 46: design/monsters.md has how its numbers are made.",
+  "name": "Captain-Engineer Rufus Hale",
+  "desc": "A burly man in a singed coat with the pockets full of string. He's packed forty barrels of blasting powder under the wall, against the day it's taken, and he's got the end of the match in his fingers. He's been waiting a long time for somebody to say that it's today.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 12960,
+  "maxhp": 3465,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a maul into",
+      "miss_verb": "swings a maul at",
+      "pct": 60,
+      "accuracy": 133,
+      "min": 57,
+      "max": 149,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "drives a boring-iron at",
+      "miss_verb": "jabs a boring-iron at",
+      "pct": 40,
+      "accuracy": 133,
+      "min": 38,
+      "max": 99,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "engineers_maul", "pct": 25 },
+    { "item": "powder_gauntlets", "pct": 25 },
+    { "item": "engineers_spectacles", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 1080 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Rufus Hale lays the match across his knee, and pinches it out. \"Sound as a bell,\" he says of the wall. \"I should have hated to.\""
+}

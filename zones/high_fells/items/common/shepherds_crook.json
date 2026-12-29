@@ -1,0 +1,18 @@
+{
+  "id": "shepherds_crook",
+  "like": 871,
+  "name": "burnt shepherd's crook",
+  "desc": "Black from end to end, and it leaves black on your hands, and yet it's sound. It's got the crook worn bright by a great many necks.",
+  "cost": 2800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 17,
+  "speed": 1300,
+  "abilities": [
+    { "name": "HotDefence", "value": 5 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 20 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

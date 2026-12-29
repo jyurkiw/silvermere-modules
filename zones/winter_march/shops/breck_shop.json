@@ -1,0 +1,22 @@
+{
+  "id": "breck_shop",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Breck, Boots and Sundries",
+  "items": [
+    { "item": "faggot", "stock": 12, "restock": 60, "by": 4, "chance": 80 },
+    { "item": "army_loaf", "stock": 6, "restock": 120, "by": 2, "chance": 60 },
+    { "item": "army_pike", "stock": 1, "restock": 480, "by": 1, "chance": 40 },
+    { "item": "horn_bow", "stock": 1, "restock": 480, "by": 1, "chance": 40 },
+    { "item": "lynx_boots", "stock": 1, "restock": 480, "by": 1, "chance": 40 },
+    { "item": "wolf_cloak", "stock": 1, "restock": 480, "by": 1, "chance": 40 },
+    { "item": 282, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 283, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 191, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 570, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 223, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 269, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

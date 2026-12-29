@@ -1,0 +1,17 @@
+{
+  "id": "reeves_staff",
+  "like": 91,
+  "name": "reeve's mace",
+  "desc": "The village's own mace: oak, with a brass acorn. It's grown a leaf. Everybody of Hollinby would know it.",
+  "cost": 3200,
+  "currency": "Gold",
+  "mindmg": 8,
+  "maxdmg": 23,
+  "speed": 1600,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 19 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

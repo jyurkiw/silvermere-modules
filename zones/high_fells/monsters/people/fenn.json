@@ -1,0 +1,53 @@
+{
+  "id": "fenn",
+  "name": "Fenn",
+  "desc": "A thin girl with straw in her hair and a bucket of something red. She has bites up both her arms, and she can tell you who did each of them, and that they didn't mean it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 300,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "buckets",
+      "miss_verb": "swings a bucket at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Fenn puts the bucket down so that it won't spill.",
+  "greeting": "\"Keep your fingers in,\" says Fenn. \"That's Primula. That's Boswell. He's sorry in advance. I could do with some FEATHERS, if you're out on the ledges. And if you ever find an EGG, don't shake it.\"",
+  "answers": [
+    {
+      "keyword": "FEATHER",
+      "text": "Fenn holds up a cloak with a hole in it.",
+      "run": {
+        "lua": "answers.fenn",
+        "notes": "Quests (story/side.lua): gives and ends feathers."
+      }
+    },
+    {
+      "keyword": "EGG",
+      "text": "Fenn puts her bucket down.",
+      "run": { "lua": "answers.fenn_egg", "notes": "Quests (story/side.lua): gives and ends egg." }
+    },
+    { "keyword": "BOSWELL", "text": "\"He had a sheep. It was going to be everybody's sheep.\"" },
+    { "keyword": "BITE", "text": "\"It's how they look at things,\" says Fenn." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sows_ear_purse",
+  "like": 281,
+  "name": "sow's-ear purse",
+  "desc": "A belt purse, lined with silk and stitched as fine as anything in Silvermere. It can be done. It takes Hanna Quince a winter.",
+  "weight": 15,
+  "cost": 350,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 12,
+  "dr": 1,
+  "abilities": [
+    { "name": "Dodge", "value": 1 },
+    { "name": "MinLevel", "value": 12 }
+  ]
+}

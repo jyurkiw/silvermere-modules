@@ -1,0 +1,114 @@
+{
+  "id": "tam_corrie",
+  "name": "Tam Corrie",
+  "desc": "A short, wide man, red to the hair, with a mason's hammer through his belt and his head on one side. He's listening to the hill. He never altogether stops.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 220,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "hammer",
+      "verb": "hammers",
+      "miss_verb": "swings a mason's hammer at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 10,
+      "max": 28,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Tam Corrie puts a hand on the nearest prop, and it holds, and he doesn't.",
+  "greeting": "\"Walk in the middle and don't cough,\" says Corrie. \"I've WORK, if you've a strong stomach. Else ask me about the HILL, or the CAMP, or what's on the other SIDE.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Corrie holds up a finger, listens, and lowers it again.",
+      "run": {
+        "lua": "answers.corrie",
+        "notes": "Quests (story/main.lua): gives and ends props, wagon."
+      }
+    },
+    {
+      "keyword": "HILL",
+      "text": "\"Came down in one night, twenty-two winters back. RAIN. It gets in behind the clay, see, and it only wants the once.\" He rubs some between his fingers. \"Dry as biscuit now, mind. All through. You'd think there'd be a wet seam.\""
+    },
+    {
+      "keyword": "RAIN",
+      "text": "\"Must have been. Hills don't fall down for nothing. We'd a stout party in a dressing gown up here the first year, stood and looked at it and cried like a tap. WIZARD, somebody said. He never told us it was rain either.\""
+    },
+    {
+      "keyword": "WIZARD",
+      "text": "\"From the post. He asked had we found any STARS. I told him, friend, we're digging DOWN.\""
+    },
+    {
+      "keyword": "STAR",
+      "text": "\"Little silver ones, off his gown. I've not got them. Everything that comes out of this hill goes to Redford or it goes to the birds.\""
+    },
+    {
+      "keyword": "CAMP",
+      "text": "\"Bunks at the bottom, Ansa for the cuts, Dolan for the shopping, and BET for the stew. If the tunnel goes, sit tight. It goes. We dig it out again.\""
+    },
+    {
+      "keyword": "JEM",
+      "text": "Corrie knocks the clay off his hammer.",
+      "run": {
+        "lua": "answers.letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and reads it."
+      }
+    },
+    {
+      "keyword": "BROTHER",
+      "text": "Corrie knocks the clay off his hammer.",
+      "run": {
+        "lua": "answers.letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and reads it."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Corrie wipes his hands down his front, which doesn't help.",
+      "run": {
+        "lua": "answers.letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and reads it."
+      }
+    },
+    { "keyword": "BET", "text": "\"She cooks. Don't ask her what.\"" },
+    {
+      "keyword": "SIDE",
+      "text": "\"REDFORD's south, what you can see of it. East it's all apples and pigs. There's a big house a good way on with a light in it, and I've told the lads that it's the sunset.\""
+    },
+    {
+      "keyword": "REDFORD",
+      "text": "\"My mother's sister lived in Redford, and my BROTHER was bringing a wagon down to her.\" He looks at the hill. \"I was nine. That's how I came to be digging.\""
+    },
+    {
+      "keyword": "VAIL",
+      "text": "\"The Dame? Dead, they say. Or she's shut up in that house. She never sent us so much as a spade.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Corrie takes his cap off, and looks in it.",
+      "run": {
+        "lua": "answers.answer_corrie",
+        "notes": "What Corrie makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    },
+    {
+      "keyword": "PROP",
+      "text": "\"Oak, from the old wagons. When there's no more wagons there's no more tunnel.\""
+    }
+  ]
+}

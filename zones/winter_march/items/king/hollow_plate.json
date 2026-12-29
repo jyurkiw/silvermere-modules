@@ -1,0 +1,16 @@
+{
+  "id": "hollow_plate",
+  "like": 860,
+  "name": "watch-plate of the high pass",
+  "desc": "Old hill work, riveted by hand. Four hundred winters have gone into it and it's stopped letting them through.",
+  "cost": 40000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 350,
+  "dr": 124,
+  "abilities": [
+    { "name": "AlterHp", "value": 20 },
+    { "name": "ColdDefence", "value": 20 },
+    { "name": "MinLevel", "value": 50 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "council_halberdier",
+  "notes": "A common one for level 34: design/monsters.md has how its numbers are made.",
+  "name": "council halberdier",
+  "desc": "He's in the king's blue, with a black sash on over it, and the sash is the part that pays. He's got orders to say that the king's not at home. He's got a halberd to say it with.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 450,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4800,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews",
+      "miss_verb": "swings a halberd at",
+      "pct": 75,
+      "accuracy": 117,
+      "min": 24,
+      "max": 62,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "jabs",
+      "miss_verb": "jabs a halberd at",
+      "pct": 25,
+      "accuracy": 117,
+      "min": 16,
+      "max": 42,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "council_halberd", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 35 },
+  "arrive": "%s comes in from %s.",
+  "death": "The halberdier falls to attention.",
+  "names": { "before": ["black-sashed", "straight-backed", "hard-faced"], "keep": true }
+}

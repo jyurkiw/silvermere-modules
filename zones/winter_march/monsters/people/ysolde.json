@@ -1,0 +1,110 @@
+{
+  "id": "ysolde",
+  "name": "Ysolde Merrin",
+  "desc": "A small old woman, the colour of the snow, with frost to the elbows. She doesn't turn round. If she turned round she'd have to take her hands away. Her eyes are shut, and going to and fro under the lids, as if she were reading.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ysolde Merrin takes her hands away. All down the pass there's a sound like an indrawn breath.",
+  "greeting": "\"Live one,\" says Ysolde Merrin, to the snow. \"Good hand. You'll have come about the KNOCKING. Or it's only to look at me. Aldous used to bring people to look at me.\"",
+  "answers": [
+    {
+      "keyword": "KNOCK",
+      "text": "She moves her head a little against the wall, for no.",
+      "run": {
+        "lua": "answers.ysolde",
+        "notes": "Quests (story/main.lua): gives and ends thaw; ends hands."
+      }
+    },
+    {
+      "keyword": "BREAD",
+      "text": "She moves her head a little against the wall, for no.",
+      "run": {
+        "lua": "answers.ysolde",
+        "notes": "Quests (story/main.lua): gives and ends thaw; ends hands."
+      }
+    },
+    {
+      "keyword": "STOP",
+      "text": "Her eyes stop moving.",
+      "run": {
+        "lua": "answers.ysolde",
+        "notes": "Quests (story/main.lua): gives and ends thaw; ends hands."
+      }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "She listens to the paper.",
+      "run": {
+        "lua": "answers.sign_ysolde",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "She listens to the paper.",
+      "run": {
+        "lua": "answers.sign_ysolde",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "PELL",
+      "text": "\"Aldous? He's got a good heart, and he never checks. I said to him, always check. A live hand's warm. It's not hard.\" She thinks. \"Then I didn't.\""
+    },
+    {
+      "keyword": "ALDOUS",
+      "text": "\"Aldous? He's got a good heart, and he never checks. I said to him, always check. A live hand's warm. It's not hard.\" She thinks. \"Then I didn't.\""
+    },
+    {
+      "keyword": "ORDER",
+      "text": "\"One page. It had the lion on it. Shut the pass on the last night of the month, it said, and be easy in your mind: there's nobody the other side who isn't dead already. I thought that was civil, to put my mind at rest. You'd wonder that they'd TROUBLE.\""
+    },
+    {
+      "keyword": "TROUBLE",
+      "text": "\"I ought to have. Yes,\" says Ysolde. \"There were OTHERS had the same page, that night. I'd feel them go, one by one, all round. Like doors.\""
+    },
+    {
+      "keyword": "OTHER",
+      "text": "She tilts her head, the way you would to hear another room.",
+      "run": {
+        "lua": "answers.others",
+        "notes": "The other four, by what the player has done for them in the other zones."
+      }
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Which? The one with the lion never came to see. The other one comes and stands on the north side and puts his glove against it. There isn't a hand in the glove. So it stays shut.\""
+    },
+    {
+      "keyword": "HAND",
+      "text": "\"Take your glove off first,\" says Ysolde. \"People don't. You'd be amazed.\""
+    }
+  ]
+}

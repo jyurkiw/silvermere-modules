@@ -1,0 +1,16 @@
+{
+  "id": "pike_tooth_knife",
+  "like": 1904,
+  "name": "pike-tooth knife",
+  "desc": "One tooth, a foot long and as clear as water, in a handle of string. It's easily lost. Put it down on something dark.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 24,
+  "speed": 1700,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

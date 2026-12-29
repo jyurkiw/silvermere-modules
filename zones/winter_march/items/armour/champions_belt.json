@@ -1,0 +1,14 @@
+{
+  "id": "champions_belt",
+  "like": 1883,
+  "name": "champion's belt",
+  "desc": "It went round a giant. It'll go round you three times, and it's glad to be round somebody.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 20,
+  "abilities": [
+    { "name": "AlterHp", "value": 24 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

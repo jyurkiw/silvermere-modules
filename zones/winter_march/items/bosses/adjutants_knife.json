@@ -1,0 +1,16 @@
+{
+  "id": "adjutants_knife",
+  "like": 1904,
+  "name": "adjutant's paper-knife",
+  "desc": "It opened nineteen letters. He read every one of them. Then he sealed them up again, and sent them on.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 27,
+  "speed": 1650,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

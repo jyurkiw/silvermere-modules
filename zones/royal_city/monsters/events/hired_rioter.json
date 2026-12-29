@@ -1,0 +1,48 @@
+{
+  "id": "hired_rioter",
+  "notes": "A common one for level 26: design/monsters.md has how its numbers are made.",
+  "name": "hired rioter",
+  "desc": "He's shouting for bread, and he's had some. There's butter on his chin. He has half a brick in either hand, and there's a neat number painted on each of them.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 290,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings half a brick down on",
+      "miss_verb": "swings half a brick at",
+      "pct": 70,
+      "accuracy": 102,
+      "min": 15,
+      "max": 39,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "kicks",
+      "miss_verb": "kicks at",
+      "pct": 30,
+      "accuracy": 102,
+      "min": 13,
+      "max": 33,
+      "energy": 500
+    }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The rioter sits down, and says that he was only paid until four.",
+  "names": { "before": ["well-fed", "hoarse", "clean-shaven"], "keep": true }
+}

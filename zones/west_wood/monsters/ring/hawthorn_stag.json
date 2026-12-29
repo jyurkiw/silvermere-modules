@@ -1,0 +1,40 @@
+{
+  "id": "hawthorn_stag",
+  "name": "hawthorn stag",
+  "desc": "A stag of fourteen points, and every point is in flower. Petals come off when he shakes his head. He was here first, and he's prepared to discuss it.",
+  "gender": "he",
+  "alignment": "neutral",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 190,
+  "maxhp": 265,
+  "hpregen": 18,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 3,
+  "magicres": 55,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2501,
+  "attacks": [
+    {
+      "name": "antlers",
+      "verb": "catches you with his antlers and gores",
+      "miss_verb": "sweeps his antlers at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 27,
+      "max": 71,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "antler_knife", "pct": 4 },
+    { "item": "hawthorn_spray", "pct": 30 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The hawthorn stag goes down on his knees in the petals.",
+  "names": { "before": ["white", "watchful", "scarred"], "keep": true }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "palace_buttery",
+  "notes": "Like the city's general store.",
+  "like": 3,
+  "name": "The Buttery",
+  "items": [
+    { "item": 282, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 283, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 191, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 570, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

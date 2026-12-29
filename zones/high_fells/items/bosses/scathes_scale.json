@@ -1,0 +1,16 @@
+{
+  "id": "scathes_scale",
+  "like": 857,
+  "name": "red scale",
+  "desc": "One scale, the red of the inside of a kiln. The straps have to be changed every month or so, because they char.",
+  "cost": 30000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 122,
+  "dr": 25,
+  "abilities": [
+    { "name": "HotDefence", "value": 25 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

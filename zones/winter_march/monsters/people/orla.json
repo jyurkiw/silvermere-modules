@@ -1,0 +1,114 @@
+{
+  "id": "orla",
+  "name": "Sergeant Orla Finch",
+  "desc": "A square young woman in a royal sergeant's coat, twenty-eight or so, with a scarf up to the eyes. She's sharpening a sword that's sharp already. There's a man's glove tucked through her belt, just the one, a left hand, darned at the thumb.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Sergeant Finch falls on her side, with the glove in her hand.",
+  "greeting": "\"Sergeant Finch,\" says the woman. \"No, not relieving anybody. I'm on leave. I've been on leave three weeks, and it was for four days.\" She tries the edge on her thumb. \"I'm looking for my FATHER. Everybody here is looking for somebody. KEEP MOVING, that's all the advice there is.\"",
+  "answers": [
+    {
+      "keyword": "FATHER",
+      "text": "She puts the whetstone down.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "GLOVE",
+      "text": "She puts a hand on her belt, to see that it's there.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "BREAD",
+      "text": "She looks at the snow, back the way you came.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Sergeant Finch folds her arms.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "MARSHAL",
+      "text": "Sergeant Finch folds her arms.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "Sergeant Finch folds her arms.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "HERE",
+      "text": "Sergeant Finch gets up.",
+      "run": {
+        "lua": "answers.orla",
+        "notes": "Quests (story/main.lua): gives and ends train; gives hands, glove, answer, ash; ends glove, answer, here."
+      }
+    },
+    {
+      "keyword": "KEEP",
+      "text": "\"Out on the field. You stop, and it stops hurting, and you think, that's better, I'll just stand here a bit. Well.\" She jerks her head at the north door. \"Go and see how that worked out. There's FIRES, here and there, if you carry your own wood.\""
+    },
+    {
+      "keyword": "MOVING",
+      "text": "\"Out on the field. You stop, and it stops hurting, and you think, that's better, I'll just stand here a bit. Well.\" She jerks her head at the north door. \"Go and see how that worked out. There's FIRES, here and there, if you carry your own wood.\""
+    },
+    {
+      "keyword": "FIRE",
+      "text": "\"Four pits, going north. Jonas sells faggots. You LIGHT one and it'll last you while you get your breath. Don't mind it when they turn their heads.\""
+    },
+    {
+      "keyword": "TOOTH",
+      "text": "She shows you. She's got all of them. \"It was the front one. I was six. I wrote him a letter, and I said that I wouldn't let it grow back till he'd come home and looked at the hole.\" She does up her scarf. \"You can't stop them, it turns out. I tried. I held it in with my thumb.\""
+    },
+    {
+      "keyword": "RELIEF",
+      "text": "\"That's us,\" says Orla. \"It's Kit's joke. There were four thousand went up, and there's nine of us to relieve them. I said that we'd want longer rations.\""
+    }
+  ]
+}

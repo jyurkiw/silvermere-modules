@@ -1,0 +1,16 @@
+{
+  "id": "pickers_gloves",
+  "like": 40,
+  "name": "picker's gloves",
+  "desc": "Soft leather, with the fingertips cut off and the palms black with sap. They grip.",
+  "weight": 40,
+  "cost": 150,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 28,
+  "dr": 3,
+  "abilities": [
+    { "name": "Dodge", "value": 1 },
+    { "name": "MinLevel", "value": 11 }
+  ]
+}

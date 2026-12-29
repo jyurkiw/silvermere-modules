@@ -1,0 +1,10 @@
+{
+  "id": "miners_lamp",
+  "like": 486,
+  "name": "miner's lamp",
+  "desc": "A brass lamp with a hook. There's a name on the bottom of it, and SHIFT TWO.",
+  "weight": 15,
+  "cost": 24,
+  "currency": "Gold",
+  "limit": 0
+}

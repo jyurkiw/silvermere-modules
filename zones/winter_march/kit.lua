@@ -161,11 +161,10 @@ end
 function M.wild_here(p)
     local out = {}
     for _, m in ipairs(sm.room.monsters(p.map, p.room)) do
-        if not M.friends[m.number] then out[#out + 1] = m end
+        if sm.monster_kind(m.number).montype ~= 'Npc' then out[#out + 1] = m end
     end
     return out
 end
-M.friends = {}   -- [a person's number] = true, from monsters/make.lua
 
 --- The player's party in the room with them, themselves included.
 function M.party(p)

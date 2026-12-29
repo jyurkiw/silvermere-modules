@@ -1,0 +1,36 @@
+{
+  "id": "armourer_vane",
+  "name": "Mistress Vane",
+  "desc": "She's a girl of nineteen in a smith's apron, and she has been running the shop since she was twelve. Her father sits in the corner, and nods when she's right.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Mistress Vane falls, and the old man stops nodding.",
+  "greeting": "\"Watch pattern,\" says Mistress Vane, and slaps a mail shirt. \"The watch can't afford it.\""
+}

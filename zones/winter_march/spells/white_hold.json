@@ -1,0 +1,21 @@
+{
+  "id": "white_hold",
+  "notes": "Nobody walks or strikes till it lets go. A boss does it (bosses/).",
+  "like": 395,
+  "name": "white hold",
+  "short": "wmwh",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 2,
+  "minval": 1,
+  "maxval": 1,
+  "element": "cold",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "You can't feel anything below the neck, and it's a relief. You can't move.",
+    "ends": "Your heart gives a great thump, like somebody at a door. You can move."
+  },
+  "abilities": [
+    { "name": "HoldPerson" }
+  ]
+}

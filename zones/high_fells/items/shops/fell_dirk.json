@@ -1,0 +1,17 @@
+{
+  "id": "fell_dirk",
+  "like": 1904,
+  "name": "fell-steel dirk",
+  "desc": "Two feet of grey steel, made for somebody four feet tall. He'd have called it a sword.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 25,
+  "speed": 1700,
+  "accuracy": 9,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

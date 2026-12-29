@@ -6,8 +6,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.pits')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, D = a.zone, a.rb, a.BAND.PITS
 
@@ -99,7 +97,7 @@ zone:area {
         R = { id = 'pits_rim', name = 'The Steps into the Pits', spawn = a.NOTHING,
             desc = [[Steps go down from here that were cut for carts. There's a hut with a board for the men's names, and all of the pegs are on OUT. Under it, very neat, is a row of clay
               thumbs, one for each man that came in after.]] },
-        g = { id = 'garrows_pottery', name = 'Ned Garrow\'s Pottery', flags = { 'Protected' }, spawn = a.home(people.GARROW),
+        g = { id = 'garrows_pottery', name = 'Ned Garrow\'s Pottery', flags = { 'Protected' }, spawn = a.home(sm.id.monster('ned_garrow')),
             desc = [[It's a long shed with one wheel in it and one stool, and a window over the pit. There's a jug on the wheel. There are squashed jugs in the barrel beside it, all of the one shape. A second
               stool hangs on the wall, dusted.]] },
         K = { id = 'kiln_yard', name = 'The Kiln Yard', spawn = a.NOTHING,
@@ -108,16 +106,16 @@ zone:area {
         D = { id = 'drain_mouth', name = 'The Mouth of the Drain', spawn = a.wander(D + 3),
             desc = [[It's a brick arch as high as a house, in the north wall of the pit, with an iron ladder going down inside. It must have been the finest drain in the kingdom. It goes in under the hill, and it slopes
               the wrong way.]] },
-        W = { id = 'kilnwifes_hearth', name = 'The Great Kiln\'s Place', spawn = a.den(kinds.KILNWIFE, 80),
+        W = { id = 'kilnwifes_hearth', name = 'The Great Kiln\'s Place', spawn = a.den(sm.id.monster('kilnwife'), 80),
             desc = [[A ring of scorched brick, twenty paces over, where the biggest kiln used to stand. It's about two feet to the left of where it was. There are jugs all round the edge, set out for a child's tea, and
               what's in them has boiled dry. There's a low wall to get behind.]],
             on = { tick = tells.boss {
-                kind = kinds.KILNWIFE, every = 5, word = 'duck', all = true, damage = { 14, 26 }, element = 'fire',
+                kind = sm.id.monster('kilnwife'), every = 5, word = 'duck', all = true, damage = { 14, 26 }, element = 'fire',
                 warn = 'The Kilnwife takes a deep breath, and her door swings open. It\'s white in there. Everything above the wall is about to be cooked.',
                 safe = 'You duck behind the wall, and the fire goes over like a river.', others = '%s ducks.',
                 hit = 'The fire comes out of her door and all over you!',
                 phases = { { at = 50, run = function(_, ctx)
-                    a.join(ctx, kinds.KILN_IMP, 2, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.')
+                    a.join(ctx, sm.id.monster('kiln_imp'), 2, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.')
                 end } },
             } } },
         M = { id = 'drying_shed', name = 'The Drying Shed', spawn = a.lair(D, D, 3),

@@ -1,0 +1,11 @@
+{
+  "id": "pells_hall",
+  "name": "Aldous Pell's Hall",
+  "minlevel": 11,
+  "maxlevel": 11,
+  "markup": 1000,
+  "refuse": {
+    "lua": "answers.pell_refuses",
+    "notes": "Until the player has given Pell back his buttons."
+  }
+}

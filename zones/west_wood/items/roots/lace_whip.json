@@ -1,0 +1,18 @@
+{
+  "id": "lace_whip",
+  "like": 67,
+  "name": "black lash",
+  "desc": "Nine feet of bootlace, with a handle where somebody has held it. It has an idea of its own about where it's going, and it's a good one.",
+  "cost": 3200,
+  "currency": "Gold",
+  "mindmg": 6,
+  "maxdmg": 21,
+  "speed": 1450,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "BackstabAv", "value": 8 },
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

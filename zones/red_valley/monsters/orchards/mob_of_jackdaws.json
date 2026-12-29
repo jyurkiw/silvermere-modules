@@ -1,0 +1,36 @@
+{
+  "id": "mob_of_jackdaws",
+  "name": "mob of jackdaws",
+  "desc": "Thirty or forty birds with pale eyes, who do everything together. They look at your face, and then at your buckles, and then at your purse.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 340,
+  "maxhp": 88,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 39,
+  "dr": 1,
+  "magicres": 40,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1020,
+  "attacks": [
+    {
+      "name": "peck",
+      "verb": "pecks",
+      "miss_verb": "flaps round",
+      "pct": 100,
+      "accuracy": 92,
+      "min": 11,
+      "max": 30,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s comes over the trees from %s.",
+  "death": "The jackdaws have had enough, and there are feathers everywhere.",
+  "names": { "before": ["loud", "ragged"], "keep": true }
+}

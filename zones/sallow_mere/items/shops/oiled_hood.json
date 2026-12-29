@@ -1,0 +1,15 @@
+{
+  "id": "oiled_hood",
+  "like": 1875,
+  "name": "oiled hood",
+  "desc": "It has a long back to it, to send the wet somewhere else.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 38,
+  "dr": 3,
+  "abilities": [
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

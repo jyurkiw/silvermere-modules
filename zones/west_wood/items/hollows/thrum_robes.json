@@ -1,0 +1,18 @@
+{
+  "id": "thrum_robes",
+  "like": 9,
+  "name": "robes of the Thrum",
+  "desc": "Grey, until it moves, and then there are people in the pattern. If you hold your breath you can hear it hum.",
+  "weight": 40,
+  "cost": 3400,
+  "currency": "Gold",
+  "ac": 102,
+  "dr": 4,
+  "abilities": [
+    { "name": "Dodge", "value": 3 },
+    { "name": "Magical", "value": 2 },
+    { "name": "Mana", "value": 10 },
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 19 }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "lamp_eater",
+  "notes": "A boss for level 39: design/monsters.md has how its numbers are made.",
+  "name": "the Lamp-Eater",
+  "desc": "You can see where it is, because there's nothing there. It has eaten four hundred lamps, and the men's names for them. Round the edge of it, a long way in, they're all still burning.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 9600,
+  "maxhp": 2750,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "folds over",
+      "miss_verb": "spreads itself over",
+      "pct": 60,
+      "accuracy": 126,
+      "min": 44,
+      "max": 116,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "puts cold fingers into",
+      "miss_verb": "puts cold fingers past",
+      "pct": 40,
+      "accuracy": 126,
+      "min": 29,
+      "max": 77,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "miners_lamp", "pct": 100 },
+    { "item": "fell_steel", "pct": 40 },
+    { "item": "lampeater_hood", "pct": 20 },
+    { "item": "swallowed_lantern", "pct": 18 },
+    { "item": "dark_robe", "pct": 18 }
+  ],
+  "cash": { "silver": 30, "gold": 960 },
+  "arrive": "From %s, %s comes in.",
+  "death": "It's like a door opening. Four hundred small yellow flames come out of the Lamp-Eater, and go off down the galleries, each to its own hook."
+}

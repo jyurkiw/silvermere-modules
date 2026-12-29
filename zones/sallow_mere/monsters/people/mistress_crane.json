@@ -1,0 +1,57 @@
+{
+  "id": "mistress_crane",
+  "name": "Mistress Crane",
+  "desc": "A thin, upright woman with her hair pinned up, and a pointer. She's quite transparent. There's weed in her cuffs, and she has tucked it in. She's looking at your boots, and at the floor, and at your boots.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 60,
+  "maxhp": 300,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "pointer",
+      "verb": "raps",
+      "miss_verb": "raps at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 14,
+      "max": 34,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Mistress Crane says \"Quietly,\" and is gone, and none of the children makes a sound.",
+  "greeting": "\"You're late,\" says Mistress Crane, \"but you've come, and I shall put that down. Sit. We were just doing the ROLL. I can't let them go HOME till it's been called. That's the rule.\"",
+  "answers": [
+    {
+      "keyword": "ROLL",
+      "text": "Mistress Crane opens a book that isn't there.",
+      "run": { "lua": "answers.crane", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "HOME",
+      "text": "Mistress Crane opens a book that isn't there.",
+      "run": { "lua": "answers.crane", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "SCHOOL",
+      "text": "\"I brought them here when the water came under the doors. It has an upstairs. I had them all by the hand, in twos. It was a very good upstairs,\" says Mistress Crane. \"It wasn't high enough.\""
+    },
+    {
+      "keyword": "CART",
+      "text": "\"There were to be carts at dusk. I had them all in their coats. We sang.\""
+    }
+  ]
+}

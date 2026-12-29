@@ -1,0 +1,14 @@
+{
+  "id": "wardens_coat",
+  "like": 16,
+  "name": "churchwarden's coat",
+  "desc": "A long black coat, and under the cloth the bark is an inch thick and laps like slates.",
+  "weight": 1200,
+  "cost": 2400,
+  "currency": "Gold",
+  "ac": 238,
+  "dr": 85,
+  "abilities": [
+    { "name": "MinLevel", "value": 19 }
+  ]
+}

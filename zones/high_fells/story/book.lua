@@ -5,7 +5,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local zone = sm.require('packs.high_fells.zone')
 local words = sm.require('packs.high_fells.story.words')
-sm.require('packs.high_fells.items.shops')
 
 local M = { story = realm.story('high_fells'), zone = zone, SERIES = 'The Bridge' }
 

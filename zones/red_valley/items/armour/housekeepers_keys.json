@@ -1,0 +1,18 @@
+{
+  "id": "housekeepers_keys",
+  "like": 439,
+  "name": "housekeeper's keys",
+  "desc": "Forty keys on a steel ring, to hang from a belt. None of them jingles unless it means to.",
+  "weight": 60,
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 12,
+  "dr": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 14 },
+    { "name": "Perception", "value": 6 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

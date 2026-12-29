@@ -1,0 +1,73 @@
+{
+  "id": "the_coat",
+  "name": "a Coat by the Fire",
+  "desc": "An old brown travelling coat is sitting in the chair with its sleeves held out to the hearth. There's nobody in it. The collar turns to you, politely. One of its buttons doesn't match the others.",
+  "gender": "it",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The coat falls down in the chair, and is a coat.",
+  "greeting": "\"Do come in,\" says the coat. \"You'll forgive my not getting up. I was somebody, you know. It's quite gone. One's NAME goes first. Then it's breakfasts. There was a DINNER, I believe. There's always a dinner.\"",
+  "answers": [
+    {
+      "keyword": "NAME",
+      "text": "It turns its collar down, with an empty cuff, to show you.",
+      "run": { "lua": "answers.coat", "notes": "Quests (story/sides.lua): gives and ends collar." }
+    },
+    {
+      "keyword": "COLLAR",
+      "text": "It turns its collar down, with an empty cuff, to show you.",
+      "run": { "lua": "answers.coat", "notes": "Quests (story/sides.lua): gives and ends collar." }
+    },
+    {
+      "keyword": "TAPE",
+      "text": "It turns its collar down, with an empty cuff, to show you.",
+      "run": { "lua": "answers.coat", "notes": "Quests (story/sides.lua): gives and ends collar." }
+    },
+    {
+      "keyword": "DINNER",
+      "text": "The coat draws its chair nearer to the fire.",
+      "run": {
+        "lua": "answers.coat_dinner",
+        "notes": "Quests (story/sides.lua): gives and ends dinner."
+      }
+    },
+    {
+      "keyword": "CHAMBERLAIN",
+      "text": "The coat draws its chair nearer to the fire.",
+      "run": {
+        "lua": "answers.coat_dinner",
+        "notes": "Quests (story/sides.lua): gives and ends dinner."
+      }
+    },
+    {
+      "keyword": "KING",
+      "text": "\"He's perfectly charming,\" says the coat. \"He came to the door, when nobody else had. That's how it's done. You'd not believe how glad you are.\""
+    }
+  ]
+}

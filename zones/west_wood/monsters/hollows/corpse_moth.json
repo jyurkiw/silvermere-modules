@@ -1,0 +1,43 @@
+{
+  "id": "corpse_moth",
+  "name": "corpse moth",
+  "desc": "A moth the size of a barn owl, the colour of ash. There's a pattern on its wings that looks like a face. When the wings shut, so do the eyes.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 120,
+  "maxhp": 150,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 52,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 10,
+  "followpct": 15,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2202,
+  "attacks": [
+    {
+      "name": "wings",
+      "verb": "beats about",
+      "miss_verb": "flutters at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "marsh_light", "pct": 45 }
+  ],
+  "items": [
+    { "item": "moth_slippers", "pct": 4 },
+    { "item": "moth_dust", "pct": 25 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The corpse moth comes apart in a puff of grey dust, and the dust hangs there.",
+  "names": { "before": ["pale", "ragged", "enormous"], "keep": true }
+}

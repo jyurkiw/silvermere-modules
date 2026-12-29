@@ -1,0 +1,49 @@
+{
+  "id": "wasp_queen",
+  "notes": "Hanna's quest: alone, for a careful level 12.",
+  "name": "queen of the wasp tree",
+  "desc": "She's as long as your leg, and too full of eggs to fly. She doesn't need to. Everything in the tree comes when she hums, and she has started to hum.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 1700,
+  "maxhp": 235,
+  "hpregen": 23,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "sting",
+      "verb": "drives her sting into",
+      "miss_verb": "stabs her sting at",
+      "pct": 45,
+      "accuracy": 88,
+      "min": 8,
+      "max": 23,
+      "energy": 500
+    },
+    {
+      "name": "workers",
+      "verb": "sends a cloud of workers over",
+      "miss_verb": "sends her workers at",
+      "pct": 55,
+      "accuracy": 90,
+      "min": 5,
+      "max": 13,
+      "energy": 330
+    }
+  ],
+  "items": [
+    { "item": "amber_drop", "pct": 25 }
+  ],
+  "arrive": "From %s, %s crawls out of the wood.",
+  "death": "The queen stops humming. All through the orchard, so does everything else."
+}

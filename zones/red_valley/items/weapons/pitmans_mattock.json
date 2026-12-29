@@ -1,0 +1,18 @@
+{
+  "id": "pitmans_mattock",
+  "like": 81,
+  "name": "pitman's mattock",
+  "desc": "A mattock with one end for clay and one for whatever's in the clay. It never quite dries.",
+  "cost": 260,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 26,
+  "speed": 2300,
+  "accuracy": 0,
+  "strreq": 75,
+  "abilities": [
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

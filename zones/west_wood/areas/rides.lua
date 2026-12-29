@@ -5,14 +5,12 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local people = sm.require('packs.west_wood.monsters.people')
-local kinds = sm.require('packs.west_wood.monsters.rides')
-local ROOKER = sm.require('packs.west_wood.monsters.rooker')
+local ROOKER = sm.id.monster('gib_rooker')
 local rb = kit.rb
 
 local WILD, MIXED = kit.wild(2000, 2002, 2), kit.wild(2000, 2011, 1)
 local THORNS, KERNS = kit.lair(2000, 2002, 3), kit.lair(2010, 2011, 2)
-local ELITE = kit.elite(kinds.KERN_REEVE, { kinds.WOODKERN, kinds.KERN_ARCHER }, 2)
+local ELITE = kit.elite(sm.id.monster('kern_sergeant'), { sm.id.monster('woodkern'), sm.id.monster('kern_archer') }, 2)
 local DIM = -50
 
 local area = zone:area{
@@ -128,7 +126,7 @@ local area = zone:area{
                 stuck in the sap, as long as knitting needles.]],
             [[Small striped shapes go across the ride in single file. They go on and on. The last one stops to look at
                 you, and squeals.]] } },
-        W = { id = 'sows_wallow', name = 'The Sow\'s Wallow', light = DIM, spawn = kit.boss(kinds.OLD_SOW), desc = [[A
+        W = { id = 'sows_wallow', name = 'The Sow\'s Wallow', light = DIM, spawn = kit.boss(sm.id.monster('old_sow')), desc = [[A
             basin of black mud, the size of a barn, steams in the cool. There's a bank of clean bracken along the dry
             side, trodden into a bed as long as a wagon. Eleven smaller ones have been trodden along the edge of it,
             in a row.]] },
@@ -228,7 +226,7 @@ local area = zone:area{
         R = { id = 'kern_fire', name = 'The Woodkerns\' Fire', spawn = ELITE, light = DIM, desc = [[A fire in a pit,
             with no smoke. Benches stand round it, and they've come out of a church. A deer is on the spit. A long
             table's been laid for forty, with forty different plates, and about a dozen of them are clean.]] },
-        D = { id = 'kern_store', name = 'What Rooker Has Kept', spawn = kit.person(people.DICKON), light = DIM, desc = [[It's
+        D = { id = 'kern_store', name = 'What Rooker Has Kept', spawn = kit.person(sm.id.monster('dickon_marl')), light = DIM, desc = [[It's
             under an awning made of somebody's best curtains: wheels, saddles, a crate of clocks, a harp, a pulpit.
             Nothing's been sold. There's been nobody to sell it to. A tent pole holds the middle up.]] },
         B = { id = 'kern_beds', name = 'The Woodkerns\' Beds', spawn = KERNS, light = DIM, desc = [[Forty beds, off

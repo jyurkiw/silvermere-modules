@@ -4,8 +4,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.winter_march.story.book')
 local cold = sm.require('packs.winter_march.cold')
 local dbg = sm.require('packs.debugger.debugger')
-local things = sm.require('packs.winter_march.items.things')
-sm.require('packs.winter_march.monsters.f_walls')
 local story, kit = book.story, book.kit
 
 local M = {}
@@ -14,10 +12,10 @@ local M = {}
 
 local TEA = 600   -- seconds it holds the cold off
 
-sm.clause('winter_march_tea', function(p)
+function M.tea(p)
     cold.warmed(p, TEA)
     p:tell('It\'s brown, and there\'s something in it. It goes down like a hot nail, and stays there, about the third button. You\'ll be warm for a bit.', 'yellow')
-end)
+end
 
 -- ---------------------------------------------------------------- fires
 
@@ -101,7 +99,7 @@ end }
 
 -- ---------------------------------------------------------------- reading
 
-for id, text in pairs(things.TEXTS) do
+for id, text in pairs(sm.require('packs.winter_march.items.reading')) do
     local names = { waybill = { 'waybill' }, roll_leaf = { 'leaf', 'roll' }, unsent_letter = { 'letter' }, half_stave = { 'stave' }, whole_stave = { 'stave' }, day_book = { 'book', 'daybook' }, finch_note = { 'note' }, hatch_reply = { 'tooth' } }
     if names[id] then
         kit.on{ words = { 'read' }, item = id, what = names[id], run = function(p) kit.tell(p, text) end }

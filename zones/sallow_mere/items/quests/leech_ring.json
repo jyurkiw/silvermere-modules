@@ -1,0 +1,14 @@
+{
+  "id": "leech_ring",
+  "like": 433,
+  "name": "leech-bitten ring",
+  "desc": "Three little marks on a silver band. Hester says it's better out than in.",
+  "cost": 1600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 9,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

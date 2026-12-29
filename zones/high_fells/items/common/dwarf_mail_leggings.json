@@ -1,0 +1,15 @@
+{
+  "id": "dwarf_mail_leggings",
+  "like": 1857,
+  "name": "dented fell leggings",
+  "desc": "Good mail that somebody has worn as a glove. It's gone back into shape by itself, nearly.",
+  "cost": 2800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 92,
+  "dr": 12,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

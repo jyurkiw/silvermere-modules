@@ -1,0 +1,53 @@
+{
+  "id": "dravitts_boatswain",
+  "notes": "An elite for level 24: design/monsters.md has how its numbers are made.",
+  "name": "Dravitt's boatswain",
+  "desc": "He's as wide as he's high, with a silver whistle, and a rope's end that he hits things with while he thinks. He does the counting for Dravitt. He does it in knots, and he never forgets who owes.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 540,
+  "maxhp": 456,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 999,
+  "charmres": 85,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "lashes",
+      "miss_verb": "swings a rope's end at",
+      "pct": 50,
+      "accuracy": 102,
+      "min": 19,
+      "max": 51,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "slashes",
+      "miss_verb": "swings a cutlass at",
+      "pct": 50,
+      "accuracy": 102,
+      "min": 19,
+      "max": 51,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "kegs_ledger", "pct": 100 },
+    { "item": "boatswains_call", "pct": 9 },
+    { "item": "trader_cutlass", "pct": 10 },
+    { "item": "oilskin_breeches", "pct": 8 }
+  ],
+  "cash": { "silver": 20, "gold": 42 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The boatswain reaches for his whistle, and gets one note out of it."
+}

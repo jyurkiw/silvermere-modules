@@ -1,0 +1,68 @@
+{
+  "id": "ansel",
+  "name": "Master Ansel Thwaite",
+  "desc": "A little man in three coats and a hat with a lamp on it. He's a natural philosopher, he'll tell you. He came to measure the ice. He's lying on his stomach with one eye shut, looking along a stick.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ansel Thwaite says \"Fascinating,\" and dies.",
+  "greeting": "\"Don't breathe on it!\" says Ansel Thwaite. \"Four inches a year. South. Everyone in it is walking home, you see, at four inches a year. They'll be there in nine hundred. I pay RENT for the room, in RODS. There's a LANDLADY.\"",
+  "answers": [
+    {
+      "keyword": "RENT",
+      "text": "He sits up, and his hat falls off.",
+      "run": { "lua": "answers.ansel", "notes": "Quests (story/sides.lua): gives and ends rent." }
+    },
+    {
+      "keyword": "ROD",
+      "text": "He sits up, and his hat falls off.",
+      "run": { "lua": "answers.ansel", "notes": "Quests (story/sides.lua): gives and ends rent." }
+    },
+    {
+      "keyword": "LANDLADY",
+      "text": "He looks at the floor, and moves his feet off it.",
+      "run": {
+        "lua": "answers.ansel_wyrm",
+        "notes": "Quests (story/sides.lua): gives and ends wyrm."
+      }
+    },
+    {
+      "keyword": "SALT",
+      "text": "\"The blue sort? It's in the lower galleries. Bitter, and then sweet. The COOK's mad for it, down at the boats. I told him, you're dead, man. He said that it was no excuse.\""
+    },
+    {
+      "keyword": "COOK",
+      "text": "\"Down at the pontoons. Not a word about the stew, please. He's sensitive.\""
+    },
+    {
+      "keyword": "POST",
+      "text": "\"There's an old cairn in the ice, very fine, down the west gallery. I didn't like to measure it. There was a chair,\" says Ansel. \"It was warm. I've not written that down.\""
+    }
+  ]
+}

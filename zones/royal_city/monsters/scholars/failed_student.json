@@ -1,0 +1,45 @@
+{
+  "id": "failed_student",
+  "notes": "A common one for level 32: design/monsters.md has how its numbers are made.",
+  "name": "failed student",
+  "desc": "He has sat his last examination eleven times. He knows one spell. It wasn't on the paper. He's going to show somebody that he knows it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 381,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4601,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "beats",
+      "miss_verb": "swings a dictionary at",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 20,
+      "max": 54,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "students_bolt", "pct": 30 }
+  ],
+  "items": [
+    { "item": "inkstained_gloves", "pct": 4 },
+    { "item": "thesis_page", "pct": 40 }
+  ],
+  "cash": { "silver": 20, "gold": 28 },
+  "arrive": "%s comes in from %s.",
+  "death": "The student says, \"Is that the time?\" and drops his pen.",
+  "names": { "before": ["unshaven", "muttering", "burning-eyed"], "keep": true }
+}

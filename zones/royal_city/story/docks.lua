@@ -2,9 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.docks')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_dck', name = 'Entered as Ballast', short = 'Entered as ballast', series = 'The Seals of Highcrown', step = 4, level = 27,
@@ -30,7 +29,7 @@ story:quest{
     },
     pay = { exp = 230000, gold = 100, items = { sm.id.item('seal_docks') } }, mark = 'barges',
 }
-story:giver{ clause = 'royal_city_moll', quests = { 'seal_dck' }, idle = '"I\'ve put them on the board," says Moll Carver. "Arrivals: seven. Let her come down and rub it out."' }
+M.moll = story:giver{ quests = { 'seal_dck' }, idle = '"I\'ve put them on the board," says Moll Carver. "Arrivals: seven. Let her come down and rub it out."' }
 
 story:quest{
     key = 'drown', name = 'Pennies for Three', short = 'Pennies for three', level = 27,
@@ -44,7 +43,7 @@ story:quest{
         .. 'chair.',
     pay = { exp = 110000, gold = 20 },
 }
-story:giver{ clause = 'royal_city_nell', quests = { 'drown' }, idle = '"I slept," says Nell Strand. "All night. I didn\'t know what it was."' }
+M.nell = story:giver{ quests = { 'drown' }, idle = '"I slept," says Nell Strand. "All night. I didn\'t know what it was."' }
 
 story:quest{
     key = 'chain', name = 'One Bite', short = 'One bite', level = 28,
@@ -56,4 +55,6 @@ story:quest{
     done = '"Is it, though?" says Abel. He puts down the net, and picks up the end of it, and starts to pull the hole together. "Then I\'d best get on," he says.',
     pay = { exp = 170000, gold = 150 }, mark = 'chain',
 }
-story:giver{ clause = 'royal_city_abel', quests = { 'chain' }, idle = '"Two bream," says Abel Reed. "And a boot. It\'s coming back."' }
+M.abel = story:giver{ quests = { 'chain' }, idle = '"Two bream," says Abel Reed. "And a boot. It\'s coming back."' }
+
+return M

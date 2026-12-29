@@ -1,0 +1,17 @@
+{
+  "id": "molls_hat",
+  "like": 1875,
+  "name": "three-cornered hat",
+  "desc": "Black felt, and a gull's feather. It never blows off.",
+  "cost": 5200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 45,
+  "dr": 4,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Stealth", "value": 3 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "boar_helm",
+  "like": 405,
+  "name": "boar-crested helm",
+  "desc": "Bronze, with a gold boar over each cheek. There's a dent in the brow that goes with a dent in somebody.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 82,
+  "dr": 30,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

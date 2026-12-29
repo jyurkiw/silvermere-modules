@@ -1,0 +1,16 @@
+{
+  "id": "parapet_club",
+  "like": 1211,
+  "name": "length of parapet",
+  "desc": "Four feet of the parapet of a very good bridge, with a lamp bracket for a grip. The masons had cut a daisy on the end, where nobody would see it.",
+  "cost": 4000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 16,
+  "maxdmg": 46,
+  "speed": 3150,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

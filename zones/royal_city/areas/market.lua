@@ -4,7 +4,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local c = sm.require('packs.royal_city.city')
-sm.require('packs.royal_city.monsters.market')
 local N = c.named
 
 local SAFE = { 'Protected' }

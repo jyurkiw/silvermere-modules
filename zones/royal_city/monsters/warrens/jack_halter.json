@@ -1,0 +1,53 @@
+{
+  "id": "jack_halter",
+  "notes": "A boss for level 30: design/monsters.md has how its numbers are made.",
+  "name": "Jack Halter",
+  "desc": "He was the city's hangman, till the council found that it was cheaper to have him as king of the Crows. He's tall and mild, with a rope over his shoulder. He's looking at your neck, and doing a sum.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 5250,
+  "maxhp": 2008,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "flicks a noose at the throat of",
+      "miss_verb": "flicks a noose at",
+      "pct": 40,
+      "accuracy": 109,
+      "min": 59,
+      "max": 155,
+      "energy": 1000
+    },
+    {
+      "name": "blow2",
+      "verb": "cuts",
+      "miss_verb": "slashes a hooked knife at",
+      "pct": 60,
+      "accuracy": 109,
+      "min": 22,
+      "max": 58,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "halters_knife", "pct": 20 },
+    { "item": "crow_kings_jack", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 440 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Jack Halter's own rope catches on a beam as he falls. He'd have been pleased with the drop.",
+  "greeting": "\"Five foot nine,\" says Jack Halter. \"Or are those heels?\""
+}

@@ -1,0 +1,39 @@
+{
+  "id": "white_hunger",
+  "name": "the White Hunger",
+  "desc": "It's white, and you can count its ribs from here. Some hard winter a long time ago it was the last thing a good many people saw. It has come to see whether this is another.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1400,
+  "maxhp": 850,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 4,
+  "magicres": 60,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "jaws",
+      "verb": "tears at",
+      "miss_verb": "leaps at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 18,
+      "max": 46,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "hunger_fang", "pct": 100 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The White Hunger opens its mouth to howl, and the cloud goes over the moon."
+}

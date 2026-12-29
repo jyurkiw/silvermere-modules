@@ -1,0 +1,16 @@
+{
+  "id": "hollow_hammer",
+  "like": 1069,
+  "name": "the Knock at the Door",
+  "desc": "A black iron hammer, for doors. After you've struck with it there's a silence, as if somebody were getting up to come.",
+  "cost": 28000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 30,
+  "speed": 2000,
+  "accuracy": 18,
+  "abilities": [
+    { "name": "MinLevel", "value": 50 }
+  ]
+}

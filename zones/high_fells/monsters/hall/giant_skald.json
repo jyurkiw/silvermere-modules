@@ -1,0 +1,46 @@
+{
+  "id": "giant_skald",
+  "notes": "A common one for level 41: design/monsters.md has how its numbers are made.",
+  "name": "giant skald",
+  "desc": "He sings the king's praises at every meal, and the king has them by heart, and corrects him. The harp's a dwarf's bed frame. He can do frost on it, and he can do heartburn.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 660,
+  "maxhp": 493,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5702,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brains with a harp",
+      "miss_verb": "swings a harp at",
+      "pct": 100,
+      "accuracy": 131,
+      "min": 20,
+      "max": 54,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "winter_verse", "pct": 45 }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 30 },
+    { "item": "skalds_harpstring", "pct": 3 },
+    { "item": "skald_breeches", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 60 },
+  "arrive": "%s wanders in from %s, clearing his throat.",
+  "death": "The skald holds the last note as long as he can.",
+  "names": { "before": ["hoarse", "drunken", "gold-toothed"], "keep": true }
+}

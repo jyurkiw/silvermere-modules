@@ -1,0 +1,49 @@
+{
+  "id": "old_jack",
+  "notes": "One of Pell's stars (design/quests.md): alone, for a warrior or a mage of level 10 who's in good order.",
+  "name": "Old Jack",
+  "desc": "A jackdaw the size of a pony, with one white eye and one gold one. The gold one is a coin. He's sitting on spoons, buckles, a spur, somebody's teeth and a thing that twinkles, and he shifts so that you can't see it.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 420,
+  "maxhp": 135,
+  "hpregen": 13,
+  "energy": 1000,
+  "ac": 33,
+  "dr": 2,
+  "magicres": 40,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "beak",
+      "verb": "jabs a beak like a pick into",
+      "miss_verb": "jabs a beak at",
+      "pct": 55,
+      "accuracy": 86,
+      "min": 11,
+      "max": 29,
+      "energy": 1000
+    },
+    {
+      "name": "wing",
+      "verb": "buffets",
+      "miss_verb": "beats his wings at",
+      "pct": 45,
+      "accuracy": 86,
+      "min": 7,
+      "max": 22,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "star_nest", "pct": 100 }
+  ],
+  "arrive": "From %s, %s drops out of the sky, and the whole tree bends.",
+  "death": "Old Jack says a word, quite clearly, and falls out of the tree."
+}

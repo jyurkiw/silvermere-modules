@@ -1,0 +1,47 @@
+{
+  "id": "temple_gargoyle",
+  "notes": "A common one for level 30: design/monsters.md has how its numbers are made.",
+  "name": "gargoyle",
+  "desc": "It was carved to frighten off evil, and it was good at it. Then it looked down at what went on in the cloister, and got off the roof.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 383,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 7,
+  "magicres": 66,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4503,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rakes stone claws over",
+      "miss_verb": "swipes stone claws at",
+      "pct": 70,
+      "accuracy": 109,
+      "min": 18,
+      "max": 48,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "drops on",
+      "miss_verb": "drops at",
+      "pct": 30,
+      "accuracy": 109,
+      "min": 37,
+      "max": 96,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s drops down from %s.",
+  "death": "The gargoyle hardens, with a crack, in the middle of a snarl.",
+  "names": { "before": ["lead-spouted", "mossy", "dog-faced"], "keep": true }
+}

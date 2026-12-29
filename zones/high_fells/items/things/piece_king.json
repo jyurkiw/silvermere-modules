@@ -1,0 +1,10 @@
+{
+  "id": "piece_king",
+  "like": 486,
+  "name": "grey giant",
+  "desc": "A gaming piece of grey stone, a giant with a crown on. The base is worn. He's always been the one to be moved first.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

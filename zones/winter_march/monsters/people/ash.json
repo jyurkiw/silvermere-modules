@@ -1,0 +1,113 @@
+{
+  "id": "ash",
+  "name": "Marshal Corvane Ash",
+  "desc": "A long, lean man in plain black mail, at a table, with a clean sheet of paper in front of him. He'd be sixty. He's got frost in his beard and very tired eyes. He has the look of somebody listening for a horse.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 60,
+  "exp": 8000,
+  "maxhp": 11000,
+  "hpregen": 150,
+  "energy": 1000,
+  "ac": 78,
+  "dr": 11,
+  "magicres": 88,
+  "bsdefense": 90,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "regenhrs": 3,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts",
+      "miss_verb": "cuts at",
+      "pct": 75,
+      "accuracy": 150,
+      "min": 55,
+      "max": 130,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "puts his shoulder into",
+      "miss_verb": "steps into",
+      "pct": 25,
+      "accuracy": 145,
+      "min": 30,
+      "max": 80,
+      "energy": 250
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Marshal looks surprised. Then he looks something else, and it might be grateful. \"That isn't an answer,\" he says.",
+  "greeting": "\"Is there any POST?\" says Marshal Ash. He says it before he looks up. He's said it every morning for twenty-two years, and he's taught himself not to mind how it comes out.",
+  "answers": [
+    {
+      "keyword": "POST",
+      "text": "He looks at your hands.",
+      "run": { "lua": "answers.ash", "notes": "Quests (story/main.lua): gives here; ends ash." }
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "He looks at your hands.",
+      "run": { "lua": "answers.ash", "notes": "Quests (story/main.lua): gives here; ends ash." }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "He looks at your hands.",
+      "run": { "lua": "answers.ash", "notes": "Quests (story/main.lua): gives here; ends ash." }
+    },
+    {
+      "keyword": "SWORD",
+      "text": "He looks at the hook by the door, where a sword would hang.",
+      "run": {
+        "lua": "answers.ash_sword",
+        "notes": "Gives the Marshal's sword again to somebody who's lost it."
+      }
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Aldric? We'd an orchard,\" says the Marshal. \"He planted them crooked. He'd not have left a man standing in the road. So he can't have had my LETTERS. Or he had them. I go round it, you see. There's room to walk.\""
+    },
+    {
+      "keyword": "ORCHARD",
+      "text": "\"Plums,\" says the Marshal. \"It's been the word for the night ever since. I couldn't think of a better.\""
+    },
+    {
+      "keyword": "TERMS",
+      "text": "\"They stand till they're relieved. He was very quick to agree,\" says Ash. \"I ought to have asked myself why. I think that he was being kind.\""
+    },
+    {
+      "keyword": "HORSE",
+      "text": "The Marshal looks up at the banner.",
+      "run": {
+        "lua": "answers.ash_horse",
+        "notes": "His horses, before and after the quest daybook."
+      }
+    },
+    {
+      "keyword": "BANNER",
+      "text": "The Marshal looks up at the banner.",
+      "run": {
+        "lua": "answers.ash_horse",
+        "notes": "His horses, before and after the quest daybook."
+      }
+    },
+    {
+      "keyword": "ROAD",
+      "text": "The Marshal looks up at the banner.",
+      "run": {
+        "lua": "answers.ash_horse",
+        "notes": "His horses, before and after the quest daybook."
+      }
+    },
+    {
+      "keyword": "HALLS",
+      "text": "\"I burned three,\" says Ash. \"I can tell you what they were called. I can tell you what was on the tables. It was the right thing to do, and I'd be glad if you didn't tell anybody that I said so.\""
+    }
+  ]
+}

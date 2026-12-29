@@ -1,0 +1,46 @@
+{
+  "id": "avice",
+  "name": "Sister Avice Holm",
+  "desc": "A brisk nun with her sleeves pinned up. She's laid out her bandages in rows, by width. She was twelve when her brother went north as a surgeon's mate, and he'd taught her how to fold them.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Sister Avice sits down, says \"How silly,\" and dies.",
+  "greeting": "\"Sit. Show me. Is that all? BUY HEALING, and stop making that face,\" says Sister Avice. \"It's mostly toes. I've a bucket.\"",
+  "answers": [
+    {
+      "keyword": "TOES",
+      "text": "\"They stood still,\" says Sister Avice. \"Black ones come off. Blue ones we argue about.\""
+    },
+    {
+      "keyword": "BROTHER",
+      "text": "\"I found him the first week. He's in the surgeons' tents, with his sleeves rolled up. He'd gone on working. I tied his apron for him. It had come undone.\" She rolls a bandage. \"I might have gone home, then. But look at your hands.\""
+    }
+  ]
+}

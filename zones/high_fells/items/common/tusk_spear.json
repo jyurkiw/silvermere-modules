@@ -1,0 +1,18 @@
+{
+  "id": "tusk_spear",
+  "like": 1293,
+  "name": "shod tusk",
+  "desc": "Seven feet of yellow ivory with an iron point. There's a face carved near the grip, by somebody who was fond of the animal.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 15,
+  "maxdmg": 55,
+  "speed": 3300,
+  "accuracy": 0,
+  "strreq": 95,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

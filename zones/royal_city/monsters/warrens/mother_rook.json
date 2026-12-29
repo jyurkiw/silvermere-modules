@@ -1,0 +1,70 @@
+{
+  "id": "mother_rook",
+  "name": "Mother Rook",
+  "desc": "She's very old and very small, in a chair by a very big stove, with a baby on each knee and another in the coal scuttle. There isn't a door in the Warrens that she hasn't had somebody out of by the ear.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Mother Rook falls, and every baby in the Warrens starts to cry.",
+  "greeting": "\"Wipe your nose,\" says Mother Rook. \"Now. You're the one with the SEALS. Sit. Not there, that's Alfred.\"",
+  "answers": [
+    {
+      "keyword": "SEALS",
+      "text": "\"I've got one,\" says Mother Rook. \"They forgot that we'd ever had it. I didn't.\"",
+      "run": {
+        "lua": "answers.mother_rook",
+        "notes": "Quests (story/warrens.lua): gives and ends seal_war."
+      }
+    },
+    {
+      "keyword": "CROWS",
+      "text": "\"I wiped all their noses. Now they come round with a cane, and ask for a penny a door.\" She shifts a baby. \"They're not bad. They're paid to be.\""
+    },
+    {
+      "keyword": "HALTER",
+      "text": "\"He hanged my eldest,\" says Mother Rook. \"For climbing the wall. He was very civil about it. If you mean to do something, ask at the STOVE.\""
+    },
+    {
+      "keyword": "STOVE",
+      "text": "Mother Rook opens the stove door and shuts it again, so that nobody will hear what she says next.",
+      "run": {
+        "lua": "answers.mother_halter",
+        "notes": "Quests (story/warrens.lua): gives and ends halter."
+      }
+    },
+    {
+      "keyword": "TANSY",
+      "text": "\"My grand-daughter. She's in Lamp Court. She keeps one lit, for a boy that went with the army. You'll not say anything clever to her.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I'll tell you why,\" says Mother Rook. \"Somebody did something, and he's ashamed of it. It's always that.\""
+    }
+  ]
+}

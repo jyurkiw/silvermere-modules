@@ -1,0 +1,17 @@
+{
+  "id": "trader_cutlass",
+  "like": 272,
+  "name": "wet trader's cutlass",
+  "desc": "Short, wide and blacked with lamp soot, so it won't shine.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 23,
+  "speed": 1950,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 23 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

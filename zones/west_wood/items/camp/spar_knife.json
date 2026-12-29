@@ -1,0 +1,17 @@
+{
+  "id": "spar_knife",
+  "like": 68,
+  "name": "spar knife",
+  "desc": "The short hooked knife that thatching spars are split with. It goes along the grain of most things.",
+  "cost": 600,
+  "currency": "Gold",
+  "mindmg": 3,
+  "maxdmg": 11,
+  "speed": 1050,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "BackstabAv", "value": 15 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

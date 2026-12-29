@@ -1,0 +1,36 @@
+{
+  "id": "chandler_oakes",
+  "name": "Chandler Oakes",
+  "desc": "His shop has everything for a long voyage. He's been on short ones all his life, from the counter to the shelf.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The chandler falls against the shelf, and biscuit comes down like tiles.",
+  "greeting": "\"Rope, lamps, biscuit,\" says the chandler. \"Bows. You're not going anywhere? No. Nobody is.\""
+}

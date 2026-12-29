@@ -1,0 +1,14 @@
+{
+  "id": "heralds_robe",
+  "like": 862,
+  "name": "rime herald's tabard",
+  "desc": "Every arms there ever was is on it, very small, in white on white.",
+  "cost": 14000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 155,
+  "abilities": [
+    { "name": "Mana", "value": 14 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

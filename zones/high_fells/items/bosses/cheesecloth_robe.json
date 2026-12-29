@@ -1,0 +1,16 @@
+{
+  "id": "cheesecloth_robe",
+  "like": 858,
+  "name": "cheesecloth robe",
+  "desc": "One corner of the cloth that the big cheese is pressed in, boiled white. It smells faintly of Thursdays.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 134,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 20 },
+    { "name": "ManaRate", "value": 5 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

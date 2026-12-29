@@ -1,0 +1,22 @@
+{
+  "id": "reprimand",
+  "notes": "Cast by the staff clerk. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "written reprimand",
+  "short": "wmwr",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 54,
+  "maxval": 108,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s reads out what's on your record, and it goes in like a nail, for %d damage!",
+      "room": "%s reads out what's on the record of %s, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

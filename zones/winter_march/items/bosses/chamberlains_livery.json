@@ -1,0 +1,14 @@
+{
+  "id": "chamberlains_livery",
+  "like": 862,
+  "name": "chamberlain's livery",
+  "desc": "Black with silver lace. It stands up straighter than you do.",
+  "cost": 18000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 165,
+  "abilities": [
+    { "name": "Mana", "value": 14 },
+    { "name": "MinLevel", "value": 49 }
+  ]
+}

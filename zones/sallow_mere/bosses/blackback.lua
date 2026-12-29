@@ -4,12 +4,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
 sm.require('packs.sallow_mere.areas.e_roofs')
 
 local EVERY, LOW, HIGH = 6, 65, 100
 
-local fighting = fight.on{ boss = kinds.BLACKBACK, room = 'moot_roof', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('the_black_back'), room = 'moot_roof', round = function(f)
     if f.up then
         f.up = false
         f:tell('There\'s a whistle, going down the scale, and then the whole roof jumps.', 'yellow')

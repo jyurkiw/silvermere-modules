@@ -1,0 +1,18 @@
+{
+  "id": "deepdelve_signet",
+  "like": 433,
+  "name": "deepdelve signet",
+  "desc": "An iron ring with an arch on it, forty-one tiny stones. One of them's brighter than the others, and it isn't the one in the middle.",
+  "cost": 16000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 1,
+  "abilities": [
+    { "name": "AlterHp", "value": 12 },
+    { "name": "Damage", "value": 1 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 12 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "cash_box",
+  "like": 1100,
+  "name": "ferry's cash box",
+  "desc": "Iron, with a slot. FARES. It's shut, and it chinks, and weed has grown through the handle.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

@@ -7,7 +7,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local dbg = sm.require('packs.debugger.debugger')
 local zone = sm.require('packs.west_wood.zone')
-local WAYWARDEN = sm.require('packs.west_wood.monsters.events').WAYWARDEN
+local WAYWARDEN = sm.id.monster('waywarden')
 sm.require('packs.west_wood.areas.rides')
 
 local MAP, HUB = zone.map, zone:room('seven_rides')

@@ -1,0 +1,21 @@
+{
+  "id": "maids_dust",
+  "notes": "Cast by the grey maid. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "whirl of dust",
+  "short": "rvmd",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 9,
+  "maxval": 24,
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s shakes a %s over you for %d damage!",
+      "room": "%s shakes a %s over %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

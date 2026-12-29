@@ -1,0 +1,10 @@
+{
+  "id": "bread_book",
+  "like": 486,
+  "name": "bread book",
+  "desc": "The quartermaster's ledger, bound in flour sack. It can be READ.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

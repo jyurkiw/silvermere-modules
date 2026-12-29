@@ -1,0 +1,16 @@
+{
+  "id": "still_ring",
+  "like": 433,
+  "name": "ring of standing still",
+  "desc": "A stone ring with nothing carved on it. If you listen, there's a note.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "MagicResist", "value": 6 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

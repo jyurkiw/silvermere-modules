@@ -1,0 +1,9 @@
+{
+  "id": "thrum_shuttle",
+  "like": 1100,
+  "name": "bone shuttle",
+  "desc": "A weaver's shuttle, made of a shin. It's a very good one.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

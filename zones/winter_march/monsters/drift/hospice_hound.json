@@ -1,0 +1,50 @@
+{
+  "id": "hospice_hound",
+  "notes": "An elite for level 40: design/monsters.md has how its numbers are made.",
+  "name": "hospice hound",
+  "desc": "The monks bred them to dig for travellers. The monks went away. She's the great-granddaughter of the last ones, and she's still got the barrel on her collar, and it's empty. She means to dig you out. She thinks that you're in there somewhere.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1120,
+  "maxhp": 752,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 72,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6004,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "digs at",
+      "miss_verb": "paws at",
+      "pct": 60,
+      "accuracy": 118,
+      "min": 21,
+      "max": 56,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "takes hold of",
+      "miss_verb": "snaps at the collar of",
+      "pct": 40,
+      "accuracy": 118,
+      "min": 32,
+      "max": 83,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "hospice_barrel", "pct": 5 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The hound puts her head on your boot, as she was bred to, and dies.",
+  "names": { "before": ["enormous", "matted", "anxious"], "keep": true }
+}

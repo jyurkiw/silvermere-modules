@@ -1,0 +1,9 @@
+{
+  "id": "supper_card",
+  "like": 486,
+  "name": "card for a supper",
+  "desc": "A card with a gilt edge, gone brown. It's addressed to a whole household, in a steward's hand. It could be READ.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold"
+}

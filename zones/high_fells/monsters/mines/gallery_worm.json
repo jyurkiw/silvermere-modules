@@ -1,0 +1,52 @@
+{
+  "id": "gallery_worm",
+  "notes": "An elite for level 39: design/monsters.md has how its numbers are made.",
+  "name": "gallery worm",
+  "desc": "A good many of these galleries weren't dug by dwarves. They only put the props in after. It has a mouth like the business end of a drain, and it's come back for the props.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1280,
+  "maxhp": 864,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5609,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "grinds",
+      "miss_verb": "closes its mouth on where you were, and not on",
+      "pct": 65,
+      "accuracy": 126,
+      "min": 32,
+      "max": 85,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "rolls over",
+      "miss_verb": "heaves past",
+      "pct": 35,
+      "accuracy": 126,
+      "min": 65,
+      "max": 170,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "raw_ore", "pct": 100 },
+    { "item": "wormtooth_pick", "pct": 7 },
+    { "item": "fell_steel", "pct": 10 }
+  ],
+  "arrive": "%s comes through the wall, near %s.",
+  "death": "The worm stops, all along its length, one ring after another.",
+  "names": { "before": ["ringed"], "keep": true }
+}

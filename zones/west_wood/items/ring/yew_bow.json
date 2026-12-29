@@ -1,0 +1,18 @@
+{
+  "id": "yew_bow",
+  "like": 591,
+  "name": "Father Yew's bow",
+  "desc": "Heartwood and sapwood, red and white. It draws like a held breath.",
+  "cost": 3600,
+  "currency": "Gold",
+  "mindmg": 7,
+  "maxdmg": 24,
+  "speed": 1550,
+  "accuracy": 12,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

@@ -3,15 +3,12 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.west_wood.story.book')
-local wolves = sm.require('packs.west_wood.monsters.wolves')
-local roots = sm.require('packs.west_wood.monsters.roots')
-local things = sm.require('packs.west_wood.items.things')
-local gear = sm.require('packs.west_wood.items.gear')
 local zone = sm.require('packs.west_wood.zone')
 sm.require('packs.west_wood.areas.wolf')
 sm.require('packs.west_wood.areas.roots')
 sm.require('packs.west_wood.story.camp')
 local story = book.story
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SERIES = 'The Shut Wood'
 
@@ -24,8 +21,8 @@ story:quest{
         'the crags, northwest, over the heath, under the hill." She shuts the book. "There\'s something she wears round her neck. I\'ve seen it',
         'through a glass. I\'d like to know that I\'m wrong about it. She won\'t be alone, and she\'ll not go down while she\'s young to feed."' },
     waiting = '"Over the heath and up the crags," says Maud. "See to the whelps before the dam. I don\'t like it either."',
-    objectives = { { id = 'dam', kind = 'kill', count = 1, monsters = { wolves.GREY_DAM }, text = 'The Grey Dam dead' } },
-    bring = { { item = things.DAM_COLLAR, text = 'what she wore' } },
+    objectives = { { id = 'dam', kind = 'kill', count = 1, monsters = { sm.id.monster('grey_dam') }, text = 'The Grey Dam dead' } },
+    bring = { { item = sm.id.item('dam_collar'), text = 'what she wore' } },
     done = {
         'Maud holds the mitten flat in her hand. "The winter before, there was a cottar\'s child lost on the heath," she says. "Three weeks we looked.',
         'And this has been let out, look, and mended. Twice. For a bigger hand." She writes it in the ledger, and it takes her two tries.',
@@ -50,7 +47,7 @@ story:quest{
     done = {
         '"I heard you knock," says Maud. She goes to the door, and stands looking at the end of the fence, quite straight.',
         '"There," she says. "That\'s the king\'s pale. Anybody could see that." She gives you a pair of boots that somebody else has grown out of.' },
-    pay = { exp = 25000, gold = 60, items = { gear.VERDERERS_BOOTS } },
+    pay = { exp = 25000, gold = 60, items = { sm.id.item('verderers_boots') } },
 }
 
 book.act{ words = { { 'mend', 3 }, { 'repair', 3 } }, things = { pale = true, fence = true, gap = true, ['break'] = true },
@@ -74,7 +71,7 @@ story:quest{
         'day, and he was coming HOME." She waits a moment. "You\'ve been under there. Bring me what the soldiers have round their necks. And',
         'that boy had a BAG. He came in here to get warm, and he wouldn\'t put it down. Look past where the water goes."' },
     waiting = '"The soldiers\' tokens," says Maud, "and the courier\'s bag. Look where the water goes, and then past that. One of them will have picked it up."',
-    bring = { { item = things.ARMY_TOKEN, count = 6, text = 'soldiers\' tokens' }, { item = things.DISPATCH_BAG, text = 'the courier\'s bag' } },
+    bring = { { item = sm.id.item('army_token'), count = 6, text = 'soldiers\' tokens' }, { item = sm.id.item('dispatch_bag'), text = 'the courier\'s bag' } },
     done = {
         'Maud writes the names in, one under another. Then she cuts the oilskin, and it\'s one line, in a small firm hand. She reads it out.',
         '"To Aldric. It\'s begun. You haven\'t told me what the WORD is, and I can\'t stop without it. Send this boy back. A.A."',
@@ -89,7 +86,7 @@ local SUMP = { 'the_dry_end' }
 for x = 0, 4 do SUMP[#SUMP + 1] = ('sump_%d_0'):format(x); SUMP[#SUMP + 1] = ('sump_%d_1'):format(x) end
 local in_sump
 sm.on('monster_loot', function(m, killer)
-    if m.number ~= roots.DROVER or m.map ~= zone.map or not killer then return end
+    if m.number ~= sm.id.monster('drowned_drover') or m.map ~= zone.map or not killer then return end
     if not in_sump then
         in_sump = {}
         for _, id in ipairs(SUMP) do if zone.where[id] then in_sump[zone:room(id)] = true end end
@@ -98,9 +95,9 @@ sm.on('monster_loot', function(m, killer)
     for _, p in ipairs(killer:group()) do
         if p.map == m.map and p.room == m.room and story:state(p, 'tokens') == 'active' then
             local has = false
-            for _, i in ipairs(p:carries()) do has = has or i == things.DISPATCH_BAG end
+            for _, i in ipairs(p:carries()) do has = has or i == sm.id.item('dispatch_bag') end
             if not has and math.random(100) <= 40 then
-                p:give(things.DISPATCH_BAG)
+                p:give(sm.id.item('dispatch_bag'))
                 p:tell('He\'s been holding something against his chest, out of the wet. You take a courier\'s bag out of his arms.')
                 return
             end
@@ -108,15 +105,15 @@ sm.on('monster_loot', function(m, killer)
     end
 end)
 
-story:giver{ clause = 'west_wood_maud', quests = { 'wolves', 'pale', 'tokens' }, idle = book.news{
+M.maud = story:giver{ quests = { 'wolves', 'pale', 'tokens' }, idle = book.news{
     { 'winter_march:answer', '"Four thousand and one, then, in the road book," says Maud. "Gone out by the north. I\'ll put it in ink."' },
     { 'west_wood:alder', '"It\'s stopped at the ditch," says Maud. "Where I\'d have told it to stop, if it had asked." She pours you the first cup.' },
     { '"I\'ve my rounds," says Maud. "If it\'s the WOLVES or the PALE, I\'ll tell you when I\'ve something. Did you shut the gate?"' },
 } }
 -- the map is Hob's errand, and hers to be glad of
-story:giver{ clause = 'west_wood_maud_map', ends = { 'rooker' }, idle = function(p)
+M.maud_map = story:giver{ ends = { 'rooker' }, idle = function(p)
     if story:state(p, 'rooker') == 'complete' then return '"It\'s on the wall," says Maud. "I look at it instead of the window."' end
     return '"It hung there," says Maud, looking at the pale patch. "One of Rooker\'s boys had it while I was out with the hounds. When I had hounds."'
 end }
 
-return true
+return M

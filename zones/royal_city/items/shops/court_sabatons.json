@@ -1,0 +1,14 @@
+{
+  "id": "court_sabatons",
+  "like": 1864,
+  "name": "court plate boots",
+  "desc": "White steel boots, square in the toe. They ring on marble.",
+  "cost": 2000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 84,
+  "dr": 21,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

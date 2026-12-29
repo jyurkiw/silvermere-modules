@@ -1,0 +1,14 @@
+{
+  "id": "sprite_ring",
+  "like": 161,
+  "name": "curtain ring",
+  "desc": "Something small has worn this as a belt. It tingles.",
+  "cost": 600,
+  "currency": "Gold",
+  "ac": 6,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

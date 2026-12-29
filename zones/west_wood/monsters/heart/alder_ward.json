@@ -1,0 +1,40 @@
+{
+  "id": "alder_ward",
+  "name": "alder ward",
+  "desc": "An alder that stands like somebody at a door. Where it's been cut the wood has gone from white to red, as alder does, and it has been cut a good deal.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 220,
+  "maxhp": 290,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 5,
+  "magicres": 58,
+  "bsdefense": 10,
+  "followpct": 10,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2600,
+  "attacks": [
+    {
+      "name": "limb",
+      "verb": "strikes",
+      "miss_verb": "swings a limb at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 17,
+      "max": 43,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "alder_shield", "pct": 4 },
+    { "item": "red_chip", "pct": 25 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The alder ward splits, red as meat inside, and is only a tree somebody has cut down.",
+  "names": { "before": ["tall", "dripping", "scarred"], "keep": true }
+}

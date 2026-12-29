@@ -1,0 +1,52 @@
+{
+  "id": "hollow_coat",
+  "notes": "A common one for level 48: design/monsters.md has how its numbers are made.",
+  "name": "hollow coat",
+  "desc": "A coat, done up to the neck, with nobody in it. It has a hat over it, at about the right height. It lifts the hat to you. It must have been a habit of whoever it was, and it's what's left.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 920,
+  "maxhp": 662,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 7,
+  "magicres": 80,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6070,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "wraps a sleeve about",
+      "miss_verb": "throws a sleeve at",
+      "pct": 60,
+      "accuracy": 138,
+      "min": 24,
+      "max": 64,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "buffets",
+      "miss_verb": "swings an empty cuff at",
+      "pct": 40,
+      "accuracy": 138,
+      "min": 37,
+      "max": 96,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "coat_of_nobody", "pct": 3 },
+    { "item": "name_tape", "pct": 16 }
+  ],
+  "cash": { "silver": 20, "gold": 64 },
+  "arrive": "%s comes in from %s.",
+  "death": "The coat falls on the snow, and there's nothing in it but the shape.",
+  "names": { "before": ["patched", "buttoned", "bowing"], "keep": true }
+}

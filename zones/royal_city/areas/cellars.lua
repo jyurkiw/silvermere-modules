@@ -3,7 +3,6 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local c = sm.require('packs.royal_city.city')
-sm.require('packs.royal_city.monsters.below')
 local N = c.named
 
 local DARK = -100

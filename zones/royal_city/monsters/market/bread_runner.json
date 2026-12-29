@@ -1,0 +1,52 @@
+{
+  "id": "bread_runner",
+  "notes": "A common one for level 26: design/monsters.md has how its numbers are made.",
+  "name": "bread runner",
+  "desc": "Flour in his hair, flour on his boots, and a sack over his shoulder with a lion on it. He isn't a baker. Bakers don't carry a hatchet.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 290,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4102,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "chops",
+      "miss_verb": "swings a hatchet at",
+      "pct": 75,
+      "accuracy": 102,
+      "min": 15,
+      "max": 39,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "butts",
+      "miss_verb": "puts his head down at",
+      "pct": 25,
+      "accuracy": 102,
+      "min": 12,
+      "max": 31,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "flour_sack", "pct": 45 },
+    { "item": "runners_boots", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The runner falls in a white cloud. Pigeons come down at once.",
+  "names": { "before": ["white-dusted", "wiry", "winded"], "keep": true }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kern_jerkin",
+  "like": 15,
+  "name": "horn-scale coat",
+  "desc": "Slices of antler and horn sewn on to an army coat, close, like a fish. The lion on the breast has been covered up first.",
+  "weight": 720,
+  "cost": 1100,
+  "currency": "Gold",
+  "ac": 212,
+  "dr": 63,
+  "abilities": [
+    { "name": "MinLevel", "value": 16 }
+  ]
+}

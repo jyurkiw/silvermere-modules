@@ -6,7 +6,7 @@ local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local M = { rb = rb, SAFE = { 'Protected' } }
 
---- Wanderers of the band `lo` to `hi` of genindex (monsters/*.lua), `n` of them at most.
+--- Wanderers of the band `lo` to `hi` of genindex (design/monsters.md), `n` of them at most.
 function M.wild(lo, hi, n)
     return rb.spawn_group{ group = 'Group13', minlevel = lo, maxlevel = hi, maxmonsters = n or 1, regendelay = 5 }
 end

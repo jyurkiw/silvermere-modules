@@ -1,0 +1,49 @@
+{
+  "id": "marching_man",
+  "notes": "A common one for level 42: design/monsters.md has how its numbers are made.",
+  "name": "marching man",
+  "desc": "He's in step. He's got his eyes on the neck of the man in front, and his lips are moving. It's left, and right, and the name of a village.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 630,
+  "maxhp": 520,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "thrusts a pike into",
+      "miss_verb": "thrusts a pike at",
+      "pct": 60,
+      "accuracy": 123,
+      "min": 28,
+      "max": 73,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "marches over",
+      "miss_verb": "marches at",
+      "pct": 40,
+      "accuracy": 123,
+      "min": 18,
+      "max": 48,
+      "energy": 333
+    }
+  ],
+  "cash": { "silver": 20, "gold": 36 },
+  "arrive": "%s comes in from %s.",
+  "death": "The marching man falls out, at the side of the road, and sits down as if it were summer.",
+  "names": { "before": ["grey", "staring", "footsore"], "keep": true }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "clayman",
+  "name": "clayman",
+  "desc": "A man of raw red clay, thumbprints and all. Whoever made him had seen men, but not from the front. He's carrying a hod, and he walks like somebody who's paid by the day.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 620,
+  "maxhp": 152,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 39,
+  "dr": 5,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1030,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "punches",
+      "miss_verb": "throws a fist at",
+      "pct": 70,
+      "accuracy": 84,
+      "min": 7,
+      "max": 21,
+      "energy": 500
+    },
+    {
+      "name": "hod",
+      "verb": "empties a hod of bricks over",
+      "miss_verb": "swings a hod at",
+      "pct": 30,
+      "accuracy": 80,
+      "min": 9,
+      "max": 26,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s tramps in from %s.",
+  "death": "The clayman cracks across the middle, and stops being anybody.",
+  "names": { "before": ["left-handed", "thumb-marked", "unfinished"], "keep": true }
+}

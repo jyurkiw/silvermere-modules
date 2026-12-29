@@ -1,0 +1,9 @@
+{
+  "id": "grave_penny",
+  "like": 1100,
+  "name": "wet penny",
+  "desc": "A penny for the ferry. She was holding it very tightly.",
+  "weight": 20,
+  "cost": 30,
+  "currency": "Gold"
+}

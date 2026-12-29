@@ -1,0 +1,14 @@
+{
+  "id": "tally_gloves",
+  "like": 1836,
+  "name": "wagon-master's mitts",
+  "desc": "Grey wool, fingerless, for counting in. They know how many there ought to be.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 44,
+  "abilities": [
+    { "name": "Mana", "value": 12 },
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "troll_slate",
+  "like": 486,
+  "name": "troll's roof-slate",
+  "desc": "A flat stone, worn hollow on the underside to fit the top of a head.",
+  "weight": 40,
+  "cost": 24,
+  "currency": "Gold",
+  "limit": 0
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mammoth_wool",
+  "like": 486,
+  "name": "hank of mammoth wool",
+  "desc": "It's russet and greasy and warm, and it'll need washing. In a river. For a week.",
+  "weight": 40,
+  "cost": 42,
+  "currency": "Gold",
+  "limit": 0
+}

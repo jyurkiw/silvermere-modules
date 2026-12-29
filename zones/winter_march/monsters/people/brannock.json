@@ -1,0 +1,130 @@
+{
+  "id": "brannock",
+  "name": "Brannock Tew",
+  "desc": "He's eighty-one, and as upright as a post, with a stick under his arm. He was drill-serjeant to the royal army for thirty years. When you come in he looks at your feet.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Brannock Tew goes down at attention.",
+  "greeting": "\"Heels,\" says Brannock Tew. You find that you've moved them. \"That's better. I'll TRAIN anybody who can stand still while I shout. If you're here for the other thing, I can teach you a RELIEF, and I can teach you the word for a COMPANY. I taught most of them out there. LEFT from RIGHT.\"",
+  "answers": [
+    {
+      "keyword": "RELIEF",
+      "text": "The old man takes the stick from under his arm.",
+      "run": {
+        "lua": "answers.brannock",
+        "notes": "Quests (story/main.lua): gives and ends lines."
+      }
+    },
+    {
+      "keyword": "SENTR",
+      "text": "The old man takes the stick from under his arm.",
+      "run": {
+        "lua": "answers.brannock",
+        "notes": "Quests (story/main.lua): gives and ends lines."
+      }
+    },
+    {
+      "keyword": "WALL",
+      "text": "The old man takes the stick from under his arm.",
+      "run": {
+        "lua": "answers.brannock",
+        "notes": "Quests (story/main.lua): gives and ends lines."
+      }
+    },
+    {
+      "keyword": "HORSE",
+      "text": "He looks a good deal less upright.",
+      "run": {
+        "lua": "answers.brannock_horses",
+        "notes": "Quests (story/sides.lua): gives and ends nosebag."
+      }
+    },
+    {
+      "keyword": "NOSEBAG",
+      "text": "He looks a good deal less upright.",
+      "run": {
+        "lua": "answers.brannock_horses",
+        "notes": "Quests (story/sides.lua): gives and ends nosebag."
+      }
+    },
+    {
+      "keyword": "FIRE",
+      "text": "He looks north, though there's a wall in the way.",
+      "run": {
+        "lua": "answers.brannock_fires",
+        "notes": "Quests (story/sides.lua): gives and ends fires."
+      }
+    },
+    {
+      "keyword": "WATCH",
+      "text": "He looks north, though there's a wall in the way.",
+      "run": {
+        "lua": "answers.brannock_fires",
+        "notes": "Quests (story/sides.lua): gives and ends fires."
+      }
+    },
+    {
+      "keyword": "SIGN",
+      "text": "He holds the sheet out at arm's length.",
+      "run": {
+        "lua": "answers.sign_brannock",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "SHEET",
+      "text": "He holds the sheet out at arm's length.",
+      "run": {
+        "lua": "answers.sign_brannock",
+        "notes": "Signs the Relief's sheet, for the quest answer."
+      }
+    },
+    {
+      "keyword": "COMPANY",
+      "text": "\"They'll walk, some nights, whole companies of them, all together. They want to go home. You can't have that. You can fight them,\" says Brannock, \"or you can do it right. It's on their pennon which they are. So you sing out whose company it is: THIRD COMPANY! Then you give them one breath, to know that you mean them. And then: HALT. Too quick, and they'll fall over it. Too slow, and they've forgotten that you spoke.\""
+    },
+    {
+      "keyword": "LEFT",
+      "text": "\"Hay on the one foot and straw on the other,\" says Brannock. \"Hay foot. Straw foot. There was a lad called Oster took eleven days. Best man I ever had.\""
+    },
+    {
+      "keyword": "RIGHT",
+      "text": "\"Hay on the one foot and straw on the other,\" says Brannock. \"Hay foot. Straw foot. There was a lad called Oster took eleven days. Best man I ever had.\""
+    },
+    {
+      "keyword": "BOOTS",
+      "text": "\"I passed the boots,\" says Brannock Tew. \"Sixty pair at a time. I put my thumb on every one, and I said, they'll do for a summer.\" He doesn't say anything else."
+    },
+    {
+      "keyword": "TRAIN",
+      "text": "\"Forty and over,\" says Brannock. \"If you've lived to forty you've only the bad habits left to lose. TRAIN, and mind the step.\""
+    }
+  ]
+}

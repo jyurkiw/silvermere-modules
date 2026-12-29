@@ -4,13 +4,13 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local words = sm.require('packs.high_fells.story.words')
-sm.require('packs.high_fells.monsters.people')
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 -- ---------------------------------------------------------------- royal_city's undelivered letter, found by its tag
 
 local LETTER, POST = 'post_high_fells', 'high_fells:post'
 
-sm.clause('high_fells_letter', function(p)
+function M.letter(p)
     if realm.has(p, POST) then
         return p:tell('It\'s pinned up over her bed, next to the first of the arches. She\'s drawn a pin in on that one now, very small, and an arrow.')
     end
@@ -29,11 +29,11 @@ sm.clause('high_fells_letter', function(p)
         end
     end
     p:tell('"Nobody writes to me," says Dagna. "There\'s no post, this side. There\'s a bag of it down at the city that never went out, a carter said. I expect that it\'s all bills."')
-end)
+end
 
 -- ---------------------------------------------------------------- west_wood's sprig
 
-sm.clause('high_fells_sprig', function(p)
+function M.sprig(p)
     local found, sprig = false, nil
     if realm.installed('west_wood') then found, sprig = pcall(sm.id.item, 'west_wood:alder_sprig') end
     if found and words.carries(p, sprig) then
@@ -42,15 +42,15 @@ sm.clause('high_fells_sprig', function(p)
         return
     end
     p:tell('"Alder," says Marit. "It\'s what they\'ll sleep on. It\'s got to be given, you can\'t cut it. I haven\'t seen a green bit in twenty years."')
-end)
+end
 
 -- ---------------------------------------------------------------- winter_march's answer
 
 local ANSWER = 'winter_march:answer'
 local function answer(who, heard, not_heard)
-    sm.clause('high_fells_answer_' .. who, function(p)
+    M['answer_' .. who] = function(p)
         for _, line in ipairs(realm.has(p, ANSWER) and (type(heard) == 'function' and heard(p) or heard) or not_heard) do p:tell(line) end
-    end)
+    end
 end
 answer('dagna', { '"So it was only soldiers," says Dagna. "And nobody had told them why, either." She lets the handle go round by itself. "All that way up there, and they never knew that there was a bridge down for it. I\'ll build it wider. They\'ll want to come home four abreast."' },
     { '"I\'ve only questions," says Dagna. "They\'re mostly about arches."' })
@@ -67,3 +67,5 @@ answer('nib', function(p)
     end
     return lines
 end, { '"I don\'t know any answers," says Nib. "I only know where things go."' })
+
+return M

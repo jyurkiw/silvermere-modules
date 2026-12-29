@@ -1,0 +1,13 @@
+{
+  "id": "verderers_boots",
+  "like": 49,
+  "name": "verderer's boots",
+  "desc": "Good brown boots, resoled so often that nothing is left of the first pair but the laces.",
+  "cost": 1200,
+  "currency": "Gold",
+  "ac": 38,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 17 }
+  ]
+}

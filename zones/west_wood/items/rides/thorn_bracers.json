@@ -1,0 +1,13 @@
+{
+  "id": "thorn_bracers",
+  "like": 424,
+  "name": "thorn bracers",
+  "desc": "Bramble stems plaited about the forearm with the thorns turned out. Most of the thorns.",
+  "cost": 500,
+  "currency": "Gold",
+  "ac": 17,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

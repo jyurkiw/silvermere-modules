@@ -1,0 +1,9 @@
+{
+  "id": "waybill",
+  "like": 486,
+  "name": "lead wagon's waybill",
+  "desc": "A sheet of army paper on a loop of string, stiff with frost.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

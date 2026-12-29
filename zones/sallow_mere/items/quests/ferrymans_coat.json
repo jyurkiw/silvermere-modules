@@ -1,0 +1,18 @@
+{
+  "id": "ferrymans_coat",
+  "like": 421,
+  "name": "the ferryman's coat",
+  "desc": "Blue serge, much mended, and dry. It's been hanging behind Nan's door for him. It's kept its shoulders.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 30,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 16 },
+    { "name": "Dodge", "value": 3 },
+    { "name": "Magical", "value": 2 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Stealth", "value": 5 }
+  ]
+}

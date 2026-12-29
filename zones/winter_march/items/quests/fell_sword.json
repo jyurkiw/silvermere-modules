@@ -1,0 +1,16 @@
+{
+  "id": "fell_sword",
+  "like": 272,
+  "name": "fell-steel sword",
+  "desc": "Dwarves' steel, worked cold by a dead woman. It has a grain in it like still water. It's the best thing that she ever did, and she knew it.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 11,
+  "maxdmg": 31,
+  "speed": 1900,
+  "accuracy": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

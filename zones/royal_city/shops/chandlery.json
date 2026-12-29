@@ -1,0 +1,15 @@
+{
+  "id": "chandlery",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Quayside Chandlery",
+  "items": [
+    { "item": "watch_longbow", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": 282, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 283, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 191, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 570, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

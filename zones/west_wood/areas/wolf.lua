@@ -5,14 +5,12 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local people = sm.require('packs.west_wood.monsters.people')
-local kinds = sm.require('packs.west_wood.monsters.wolves')
 local rb = kit.rb
 
 local WOLVES, CRAG = kit.wild(2100, 2100, 2), kit.wild(2101, 2102, 1)
 local PACK = kit.lair(2100, 2100, 2)
 local CATS = kit.lair(2101, 2102, 2)
-local LEADER = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF }, 2)
+local LEADER = kit.elite(sm.id.monster('pack_leader'), { sm.id.monster('grey_wolf') }, 2)
 
 zone:area{
     id = 'wolf', at = { -50, 18 }, z = 0,
@@ -42,7 +40,7 @@ zone:area{
         '                            C',
     },
     legend = {
-        V = { id = 'verderers_lodge', name = 'The Verderer\'s Lodge', flags = kit.SAFE, spawn = kit.person(people.MAUD), desc = [[A
+        V = { id = 'verderers_lodge', name = 'The Verderer\'s Lodge', flags = kit.SAFE, spawn = kit.person(sm.id.monster('maud_verrill')), desc = [[A
             square stone lodge with one room, one chair and one cup, and all three have been scrubbed. Antlers go up
             the wall to the roof, each with a date. There's a pale patch over the hearth where something as big as a
             map used to hang.]] },
@@ -148,11 +146,11 @@ zone:area{
                 corner. It smells of milk and blood, about equally.]],
             [[The passage bends here, and there's a grey light at the end. Something in there is breathing, and it
                 takes much too long over it.]] } },
-        ['4'] = { like = 'e', spawn = kit.elite(kinds.PACK_LEADER, { kinds.GREY_WOLF, kinds.WOLF_WIFE }, 3) },
+        ['4'] = { like = 'e', spawn = kit.elite(sm.id.monster('pack_leader'), { sm.id.monster('grey_wolf'), sm.id.monster('wolf_wife') }, 3) },
         F = { id = 'wolf_wifes_fire', name = 'The Wolf-wives\' Fire', spawn = kit.lair(2102, 2102, 3), light = -100, desc = [[There's
             a fire here, and a pot, and a row of wolfskins on pegs. There's one peg empty. A mirror hangs by it, so
             that you can see whether you've got it on straight.]] },
-        D = { id = 'dams_den', name = 'The Den', spawn = kit.boss(kinds.GREY_DAM), light = -100, desc = [[A round
+        D = { id = 'dams_den', name = 'The Den', spawn = kit.boss(sm.id.monster('grey_dam')), light = -100, desc = [[A round
             chamber under the hill, with one shaft of daylight in it. Everything here is worn soft. Along the wall are
             things that somebody has kept: a rattle, a wooden horse, a child's cup, and a small bed of clean straw
             with nobody in it.]] },

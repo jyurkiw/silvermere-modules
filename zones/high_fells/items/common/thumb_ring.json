@@ -1,0 +1,16 @@
+{
+  "id": "thumb_ring",
+  "like": 1205,
+  "name": "giant's thumb-ring",
+  "desc": "A silver band, big enough for a neck. There's wolf hair in the chasing.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 17,
+  "dr": 3,
+  "abilities": [
+    { "name": "Damage", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

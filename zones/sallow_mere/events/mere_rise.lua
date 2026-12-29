@@ -7,7 +7,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
 local tide = sm.require('packs.sallow_mere.tide')
-local kinds = sm.require('packs.sallow_mere.monsters.events')
 sm.require('packs.sallow_mere.areas.a_landing')
 
 local MAP = zone.map
@@ -24,7 +23,7 @@ local function room(id) return { map = MAP, room = zone:room(id) } end
 local function protect(on) for _, id in ipairs(HOUSES) do sm.room.set_protected(MAP, zone:room(id), on) end end
 local function eels(id)
     local n = 0
-    for _, m in ipairs(sm.room.monsters(MAP, zone:room(id))) do if m.number == kinds.RIVER_EEL then n = n + 1 end end
+    for _, m in ipairs(sm.room.monsters(MAP, zone:room(id))) do if m.number == sm.id.monster('river_eel') then n = n + 1 end end
     return n
 end
 
@@ -36,7 +35,7 @@ end
 
 local function eel_in(ev, id, text)
     if eels(id) >= 2 then return end
-    if sm.room.spawn(MAP, zone:room(id), { monster = kinds.RIVER_EEL, no_delay = true, crowd = true }) then ev:say(room(id), text, 'yellow') end
+    if sm.room.spawn(MAP, zone:room(id), { monster = sm.id.monster('river_eel'), no_delay = true, crowd = true }) then ev:say(room(id), text, 'yellow') end
 end
 
 events.define{
@@ -78,7 +77,7 @@ events.define{
         local ids = { table.unpack(HOUSES) }
         for id in pairs(HATCHES) do ids[#ids + 1] = id end
         for _, id in ipairs(ids) do
-            for _, m in ipairs(sm.room.monsters(MAP, zone:room(id))) do if m.number == kinds.RIVER_EEL then m:despawn('the water has gone down') end end
+            for _, m in ipairs(sm.room.monsters(MAP, zone:room(id))) do if m.number == sm.id.monster('river_eel') then m:despawn('the water has gone down') end end
         end
         if how ~= 'won' then
             ev:say({ map = MAP }, 'The thud takes hold again, slow and tired. The water goes down, and leaves its line on everything.', 'yellow')
@@ -123,7 +122,7 @@ for _, word in ipairs{ 'raise', 'lift', 'turn' } do
 end
 
 sm.on('monster_loot', function(m, killer)
-    if m.map ~= MAP or m.number ~= kinds.RIVER_EEL then return end
+    if m.map ~= MAP or m.number ~= sm.id.monster('river_eel') then return end
     local ev = events.running('mere_rise')
     if not ev or not killer then return end
     for _, p in ipairs(killer:group()) do if p.map == m.map and p.room == m.room then ev:credit(p, 1) end end

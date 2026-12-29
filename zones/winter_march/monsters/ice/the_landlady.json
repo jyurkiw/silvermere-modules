@@ -1,0 +1,53 @@
+{
+  "id": "the_landlady",
+  "notes": "A boss for level 46: design/monsters.md has how its numbers are made.",
+  "name": "the Landlady",
+  "desc": "An ice wyrm, as long as a street, and older than the hills on top of her. You could walk past her for some time before you noticed that the wall was breathing. An eye opens. It's as big as a cartwheel, and has a man in it, very small. It's you.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 15552,
+  "maxhp": 4158,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 70,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "closes her jaws on",
+      "miss_verb": "snaps her jaws at",
+      "pct": 50,
+      "accuracy": 133,
+      "min": 59,
+      "max": 157,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "rakes",
+      "miss_verb": "rakes at",
+      "pct": 50,
+      "accuracy": 133,
+      "min": 40,
+      "max": 104,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "wyrmscale_plate", "pct": 25 },
+    { "item": "wyrm_tooth_spear", "pct": 25 },
+    { "item": "eye_of_the_wyrm", "pct": 25 },
+    { "item": "wyrmskin_robe", "pct": 25 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Landlady puts her great head down along the floor, sighs, and is part of the mountain. All through the ice you can hear people turning over in their beds."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "black_lance",
+  "like": 1068,
+  "name": "black horse lance",
+  "desc": "A lance of black ash with a black pennon. It wants a strong arm. There ought to be a horse as well.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 16,
+  "maxdmg": 57,
+  "speed": 3300,
+  "accuracy": -12,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

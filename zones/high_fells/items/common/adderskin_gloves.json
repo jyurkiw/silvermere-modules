@@ -1,0 +1,16 @@
+{
+  "id": "adderskin_gloves",
+  "like": 1852,
+  "name": "adderskin gloves",
+  "desc": "Grey scales, as fine as sand. They're cold for a moment every time you put them on.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 43,
+  "dr": 4,
+  "abilities": [
+    { "name": "ColdDefence", "value": 8 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 33 }
+  ]
+}

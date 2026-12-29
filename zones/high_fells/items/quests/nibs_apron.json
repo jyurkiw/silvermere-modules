@@ -1,0 +1,15 @@
+{
+  "id": "nibs_apron",
+  "like": 1883,
+  "name": "clean apron",
+  "desc": "It's been ironed. He's embroidered a small spoon on the pocket, and then, after some thought, your initials.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 19,
+  "abilities": [
+    { "name": "AlterHp", "value": 15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

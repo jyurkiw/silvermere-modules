@@ -1,0 +1,119 @@
+{
+  "id": "nan_ferrier",
+  "name": "Nan Ferrier",
+  "desc": "A long-boned woman of fifty in a man's oilskin. She has one hand on a bell rope and doesn't know it. Every so often she looks over your shoulder at the river, and back.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 320,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "oar",
+      "verb": "clouts",
+      "miss_verb": "swings an oar at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Nan Ferrier falls across the winch, and the rope runs out, and out.",
+  "greeting": "\"You held on, then,\" says Nan Ferrier. \"Most let go about the middle. I'll ring that BELL till somebody comes who'll do some WORK, or till I drop. I've soup, if it's only soup you want.\"",
+  "answers": [
+    {
+      "keyword": "BELL",
+      "text": "Nan looks at the rope in her hand.",
+      "run": { "lua": "answers.nan", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "WORK",
+      "text": "Nan looks at you, and at what you're carrying.",
+      "run": { "lua": "answers.nan", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "REEDS",
+      "text": "Nan looks east.",
+      "run": { "lua": "answers.nan", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "WAT",
+      "text": "Nan doesn't say anything for a bit.",
+      "run": { "lua": "answers.nan", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "NAMES",
+      "text": "Nan sits down on the winch.",
+      "run": { "lua": "answers.nan", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Nan wipes her hands down her coat.",
+      "run": {
+        "lua": "answers.nan_letter",
+        "notes": "Takes the letter from the undelivered post, and reads it."
+      }
+    },
+    {
+      "keyword": "POLE",
+      "text": "Nan looks at the door behind her.",
+      "run": {
+        "lua": "answers.nan_pole",
+        "notes": "Gives the pole, once in a character's life, and none of the other two."
+      }
+    },
+    {
+      "keyword": "COAT",
+      "text": "Nan looks at the door behind her.",
+      "run": {
+        "lua": "answers.nan_coat",
+        "notes": "Gives the coat, once in a character's life, and none of the other two."
+      }
+    },
+    {
+      "keyword": "LAMP",
+      "text": "Nan looks at the door behind her.",
+      "run": {
+        "lua": "answers.nan_lamp",
+        "notes": "Gives the lamp, once in a character's life, and none of the other two."
+      }
+    },
+    {
+      "keyword": "FERRY",
+      "text": "\"She's under your feet, in the middle. Forty oaks, she was. My brother WAT built her, and he sank her on a Friday, with his chain of office on. You can stand on the roof.\""
+    },
+    {
+      "keyword": "SALLOW",
+      "text": "\"Four hundred and eleven. It was the 28th. I'd gone over the river to a lying-in, that's why there's me.\" She pulls the rope. It's only a small bell, close to. \"The rest is WAT's business.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"He wanted the ROAD shut. There was a letter, with a crown on it. WAT read it four times and put it in his boot.\""
+    },
+    {
+      "keyword": "ROAD",
+      "text": "\"It went through Sallow and out the other side. It still does, I suppose. You'd want to go when the water's down.\""
+    },
+    {
+      "keyword": "WATER",
+      "text": "\"She breathes. She's out twice as long as she's in. There's a POST by the steps with nicks on it, and that's all the clock you'll get.\""
+    },
+    {
+      "keyword": "DAVY",
+      "text": "\"My husband. He went north with the marshal, to work the boats, the spring before. There's been no post.\""
+    }
+  ]
+}

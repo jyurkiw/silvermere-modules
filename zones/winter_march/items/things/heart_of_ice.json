@@ -1,0 +1,10 @@
+{
+  "id": "heart_of_ice",
+  "like": 486,
+  "name": "heart of ice",
+  "desc": "A knot of clear ice as big as a fist. It ticks.",
+  "weight": 5,
+  "cost": 250,
+  "currency": "Gold",
+  "limit": 0
+}

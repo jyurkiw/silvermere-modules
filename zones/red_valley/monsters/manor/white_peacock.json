@@ -1,0 +1,39 @@
+{
+  "id": "white_peacock",
+  "name": "white peacock",
+  "desc": "There used to be twelve, and a boy to look after them. They looked after the boy, in the end. The eyes on its tail follow you about, and one of them blinks.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 740,
+  "maxhp": 138,
+  "hpregen": 13,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 1,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1042,
+  "attacks": [
+    {
+      "name": "spur",
+      "verb": "kicks a spur into",
+      "miss_verb": "kicks out at",
+      "pct": 100,
+      "accuracy": 84,
+      "min": 7,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "peacock_scream", "pct": 40 }
+  ],
+  "arrive": "%s stalks in from %s.",
+  "death": "The white peacock folds its tail, all at once, like a fan.",
+  "names": { "keep": true }
+}

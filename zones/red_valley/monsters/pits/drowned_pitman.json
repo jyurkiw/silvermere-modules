@@ -1,0 +1,51 @@
+{
+  "id": "drowned_pitman",
+  "name": "drowned pitman",
+  "desc": "He dug the drain, and he was in it when it did what it was for. His lamp is still in his hand, and it's full of water, and it's lit.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 660,
+  "maxhp": 142,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 41,
+  "dr": 3,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1033,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "mattock",
+      "verb": "swings a mattock into",
+      "miss_verb": "swings a mattock at",
+      "pct": 75,
+      "accuracy": 92,
+      "min": 14,
+      "max": 38,
+      "energy": 1000
+    },
+    {
+      "name": "cough",
+      "verb": "coughs a bucket of cold water over",
+      "miss_verb": "coughs at",
+      "pct": 25,
+      "accuracy": 92,
+      "min": 9,
+      "max": 31,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "pitmans_mattock", "pct": 4 },
+    { "item": "pitmans_boots", "pct": 4 }
+  ],
+  "arrive": "%s wades in from %s.",
+  "death": "The drowned pitman's lamp goes out.",
+  "names": { "before": ["dripping", "stooped", "silent"], "keep": true }
+}

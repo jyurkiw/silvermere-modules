@@ -1,0 +1,15 @@
+{
+  "id": "bullock_hide",
+  "like": 421,
+  "name": "bog-hide cape",
+  "desc": "Red-brown and shaggy, and still so full of peat that it stands up by itself.",
+  "weight": 90,
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 22,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 }
+  ]
+}

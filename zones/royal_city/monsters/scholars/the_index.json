@@ -1,0 +1,51 @@
+{
+  "id": "the_index",
+  "notes": "A boss for level 32: design/monsters.md has how its numbers are made.",
+  "name": "the Index",
+  "desc": "It was made to know where everything is. Then they started taking things out of it. It's a tower of small drawers on brass legs, and it has a card with your name on. It's reading it.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 6000,
+  "maxhp": 2255,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "slams a hundred drawers on",
+      "miss_verb": "snaps a hundred drawers at",
+      "pct": 60,
+      "accuracy": 113,
+      "min": 36,
+      "max": 96,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "files",
+      "miss_verb": "reaches a brass hand for",
+      "pct": 40,
+      "accuracy": 113,
+      "min": 33,
+      "max": 87,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "index_hood", "pct": 20 },
+    { "item": "index_staff", "pct": 20 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "All the drawers slide out at once. Every card is blank but one, and it says SEE UNDER: SHUT."
+}

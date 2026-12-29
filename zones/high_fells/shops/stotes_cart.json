@@ -1,0 +1,21 @@
+{
+  "id": "stotes_cart",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Jess Stote's Cart",
+  "items": [
+    { "item": "fell_hammer", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "fell_axe", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "fell_dirk", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "fell_hauberk", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "fell_leggings", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "fell_coif", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "drover_jack", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "drover_boots", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": 282, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 283, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 223, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

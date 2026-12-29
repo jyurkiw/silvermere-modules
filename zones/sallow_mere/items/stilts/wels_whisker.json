@@ -1,0 +1,17 @@
+{
+  "id": "wels_whisker",
+  "like": 1904,
+  "name": "wels whisker",
+  "desc": "Four feet, and it tapers to nothing. Stiffened with pitch at the thick end, for a handle.",
+  "cost": 2500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 21,
+  "speed": 1650,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 22 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

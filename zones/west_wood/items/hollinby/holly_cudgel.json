@@ -1,0 +1,16 @@
+{
+  "id": "holly_cudgel",
+  "like": 87,
+  "name": "holly cudgel",
+  "desc": "White holly wood with the knots left on. It's the heaviest wood there is that still floats, and it only just does.",
+  "cost": 1000,
+  "currency": "Gold",
+  "mindmg": 6,
+  "maxdmg": 19,
+  "speed": 1450,
+  "accuracy": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 18 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

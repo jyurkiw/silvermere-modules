@@ -1,0 +1,53 @@
+{
+  "id": "frozen_pontooneer",
+  "notes": "A common one for level 46: design/monsters.md has how its numbers are made.",
+  "name": "frozen pontooneer",
+  "desc": "A boatman of the bridging train, in a tarred coat, up to the knees in the floor. He gets his legs out one after another to come at you. He thinks that you've come about the boats. He's been told that nobody's to touch the boats.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 810,
+  "maxhp": 630,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6044,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a boathook down on",
+      "miss_verb": "swings a boathook at",
+      "pct": 70,
+      "accuracy": 133,
+      "min": 33,
+      "max": 88,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "cuffs",
+      "miss_verb": "cuffs at",
+      "pct": 30,
+      "accuracy": 133,
+      "min": 22,
+      "max": 58,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "tarred_coat", "pct": 3 },
+    { "item": "blue_salt", "pct": 20 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The pontooneer sits down on the ice, and takes up an oar that isn't there, and pulls.",
+  "names": { "before": ["blue", "bearded", "heavy-handed"], "keep": true }
+}

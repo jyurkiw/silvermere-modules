@@ -1,0 +1,9 @@
+{
+  "id": "eft_crest",
+  "like": 1100,
+  "name": "shed crest",
+  "desc": "An eft's crest, orange and black. They lose them every spring, and take no notice.",
+  "weight": 20,
+  "cost": 24,
+  "currency": "Gold"
+}

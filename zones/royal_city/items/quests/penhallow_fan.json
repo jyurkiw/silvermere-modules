@@ -1,0 +1,16 @@
+{
+  "id": "penhallow_fan",
+  "like": 1205,
+  "name": "penhallow brooch",
+  "desc": "A garnet the size of a quail's egg. Her grandmother wore it to be rude to a king in.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

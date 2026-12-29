@@ -1,0 +1,54 @@
+{
+  "id": "maud_verrel",
+  "notes": "A boss for level 32: design/monsters.md has how its numbers are made.",
+  "name": "Lady Maud Verrel",
+  "desc": "The Lady Treasurer is dressed for a ball that's been going on for twenty-two years. She has two masks, and a rapier with every petal on it. With the gold face on, steel slides off her. With the silver, she stops being polite.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 6000,
+  "maxhp": 2255,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "pinks",
+      "miss_verb": "lunges at",
+      "pct": 70,
+      "accuracy": 113,
+      "min": 18,
+      "max": 48,
+      "energy": 250
+    },
+    {
+      "name": "blow2",
+      "verb": "slaps a fan of razors across",
+      "miss_verb": "flutters a fan of razors at",
+      "pct": 30,
+      "accuracy": 113,
+      "min": 73,
+      "max": 192,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "verrel_book", "pct": 100 },
+    { "item": "verrels_mask", "pct": 20 },
+    { "item": "rose_rapier", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 560 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Both masks fall off. What's under them looks tired, and quite ordinary, and surprised.",
+  "greeting": "\"One can't simply tell people,\" says Lady Verrel. \"They'd want their money.\""
+}

@@ -1,0 +1,43 @@
+{
+  "id": "silk_bound",
+  "name": "silk-bound man",
+  "desc": "Somebody has been wound from head to foot in grey silk, a long time ago, and emptied. It's walking. There's a thread from the back of its neck, and it goes up into the trees.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 145,
+  "maxhp": 260,
+  "hpregen": 18,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 4,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 10,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2201,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "arms",
+      "verb": "clubs",
+      "miss_verb": "swings both arms at",
+      "pct": 100,
+      "accuracy": 86,
+      "min": 24,
+      "max": 58,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "grey_thread", "pct": 35 },
+    { "item": "silk_sash", "pct": 4 },
+    { "item": "army_token", "pct": 12 }
+  ],
+  "cash": { "silver": 60, "gold": 8 },
+  "arrive": "%s comes in from %s.",
+  "death": "The thread goes slack. What was in the silk wouldn't fill a hat.",
+  "names": { "before": ["stumbling", "tall", "dusty"], "keep": true }
+}

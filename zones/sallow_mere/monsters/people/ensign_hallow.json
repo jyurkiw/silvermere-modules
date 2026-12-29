@@ -1,0 +1,60 @@
+{
+  "id": "ensign_hallow",
+  "name": "Ensign Hallow",
+  "desc": "A young officer of the royal army, in half a uniform, chained by the ankle to a tea chest. He's shaved. You can't think with what. He gets up when you come in.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 220,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "chain",
+      "verb": "swings a chain into",
+      "miss_verb": "swings a chain at",
+      "pct": 100,
+      "accuracy": 95,
+      "min": 10,
+      "max": 26,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ensign Hallow falls at attention.",
+  "greeting": "\"Philip Hallow, quartermaster's ensign, the camp on the old trade road,\" he says. \"I came about some ARROWS. I'd get up, but I have. I could go whenever I liked, you know, it's only a chain. I haven't FINISHED.\"",
+  "answers": [
+    {
+      "keyword": "ARROWS",
+      "text": "Ensign Hallow takes out a pencil half an inch long.",
+      "run": { "lua": "answers.ensign", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "FINISHED",
+      "text": "Ensign Hallow takes out a pencil half an inch long.",
+      "run": { "lua": "answers.ensign", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "CHAIN",
+      "text": "\"It has been very useful. Nobody's careful what they say to a man on a chain.\""
+    },
+    {
+      "keyword": "DRAVITT",
+      "text": "\"She brings me my dinner herself. I believe she's sorry for me. She's sold eleven thousand arrows, and she cuts up my meat.\""
+    },
+    {
+      "keyword": "BELL",
+      "text": "\"There's an iron bell-tongue in the next cellar, as long as I am. They tie the boats to it. Did they not know what it was?\""
+    }
+  ]
+}

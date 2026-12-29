@@ -1,0 +1,62 @@
+{
+  "id": "tansy_rook",
+  "name": "Tansy Rook",
+  "desc": "A woman of forty, trimming a lamp in a window. There are forty windows on the court, and it's the only one with the shutters open.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Tansy Rook falls, and the lamp burns on.",
+  "greeting": "\"It's not for reading by,\" says Tansy Rook. \"It's so he can see the DRAIN.\"",
+  "answers": [
+    {
+      "keyword": "DRAIN",
+      "text": "She wipes the glass with her sleeve.",
+      "run": {
+        "lua": "answers.tansy",
+        "notes": "Quests (story/warrens.lua): gives and ends tansy."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Tansy Rook looks at your hands.",
+      "run": {
+        "lua": "answers.tansy",
+        "notes": "Quests (story/warrens.lua): gives and ends tansy."
+      }
+    },
+    {
+      "keyword": "COL",
+      "text": "\"Col Barrow. He was in the Marshal's Own. He's got my gloves.\" She turns the flame down a hair. \"They'll be past wearing, by now.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"People tell me things about it,\" says Tansy. \"I say, well, then he'll be late.\""
+    }
+  ]
+}

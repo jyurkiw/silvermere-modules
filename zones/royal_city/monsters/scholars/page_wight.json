@@ -1,0 +1,43 @@
+{
+  "id": "page_wight",
+  "notes": "An elite for level 32: design/monsters.md has how its numbers are made.",
+  "name": "page-wight",
+  "desc": "All the pages that the Provost cut out were put in one box. In the dark they've come together into a tall man made of leaves, and he has things to say, and can't get them in order.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 800,
+  "maxhp": 656,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4604,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "flays",
+      "miss_verb": "whirls round",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 18,
+      "max": 47,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "cut_page", "pct": 60 },
+    { "item": "thesis_page", "pct": 60 }
+  ],
+  "cash": { "silver": 20, "gold": 84 },
+  "arrive": "%s comes in from %s.",
+  "death": "The wight blows apart, and it's snowing words.",
+  "names": { "before": ["rustling", "tattered", "many-leaved"], "keep": true }
+}

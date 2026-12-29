@@ -1,0 +1,52 @@
+{
+  "id": "gorge_troll",
+  "notes": "A common one for level 33: design/monsters.md has how its numbers are made.",
+  "name": "gorge troll",
+  "desc": "Nine feet of wet slate with a face. He used to have a place under the bridge, and now there's nothing to be under. He holds a flat stone over his own head while he thinks.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 451,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 58,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5000,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clouts",
+      "miss_verb": "swings a flat stone at",
+      "pct": 75,
+      "accuracy": 115,
+      "min": 21,
+      "max": 55,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 25,
+      "accuracy": 115,
+      "min": 23,
+      "max": 61,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "troll_slate", "pct": 45 },
+    { "item": "river_iron_mace", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 28 },
+  "arrive": "%s wades in from %s.",
+  "death": "The troll sits down in the water, and is a rock with a sad expression.",
+  "names": { "before": ["mossy", "dripping", "homesick"], "keep": true }
+}

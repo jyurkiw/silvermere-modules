@@ -1,0 +1,50 @@
+{
+  "id": "under_butler",
+  "name": "under-butler",
+  "desc": "A black tailcoat with a napkin over one arm and a sword cane in the other. There's a chain round where his neck would be, with a key on it, and the key's for the wine.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 1750,
+  "maxhp": 245,
+  "hpregen": 24,
+  "energy": 1000,
+  "ac": 44,
+  "dr": 3,
+  "magicres": 55,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1058,
+  "attacks": [
+    {
+      "name": "cane",
+      "verb": "runs a sword cane through",
+      "miss_verb": "lunges a sword cane at",
+      "pct": 75,
+      "accuracy": 96,
+      "min": 11,
+      "max": 29,
+      "energy": 400
+    },
+    {
+      "name": "cork",
+      "verb": "takes the cork out of a bottle at",
+      "miss_verb": "aims a bottle at",
+      "pct": 25,
+      "accuracy": 88,
+      "min": 9,
+      "max": 24,
+      "energy": 400
+    }
+  ],
+  "items": [
+    { "item": "sword_cane", "pct": 10 },
+    { "item": "vail_spoon", "pct": 60 }
+  ],
+  "arrive": "%s glides in from %s.",
+  "death": "The under-butler bows, and doesn't come up again.",
+  "names": { "keep": true }
+}

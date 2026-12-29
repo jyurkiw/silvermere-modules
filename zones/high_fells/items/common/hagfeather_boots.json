@@ -1,0 +1,16 @@
+{
+  "id": "hagfeather_boots",
+  "like": 1853,
+  "name": "hag-feather boots",
+  "desc": "Grey down on the outside and grey down on the inside, and buttons all the way up, no two alike.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 43,
+  "dr": 4,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 33 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

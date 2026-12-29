@@ -1,0 +1,62 @@
+{
+  "id": "hild_arkwright",
+  "name": "Hild Arkwright",
+  "desc": "The Guildmistress is a locksmith, small and grey, with a loupe on her forehead like a third eye. Her chain of office has a picklock on the end.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Hild Arkwright falls, and forty locks click.",
+  "greeting": "\"If you've come for somebody,\" says Hild Arkwright, \"there's nobody left but me, and I bite. If you've come about the SEAL, sit down.\"",
+  "answers": [
+    {
+      "keyword": "SEAL",
+      "text": "She pushes the loupe up, and looks at you with all three eyes.",
+      "run": {
+        "lua": "answers.hild",
+        "notes": "Quests (story/crafts.lua): gives and ends seal_crf."
+      }
+    },
+    {
+      "keyword": "PRESS",
+      "text": "\"They come for whoever's good. Forty-one, since midsummer. It's for the Works under the HILL, they say. Nobody's come back to say what the works are.\""
+    },
+    {
+      "keyword": "HILL",
+      "text": "\"The palace. There's a second city under it, near enough. They'll be wanting locks for something.\""
+    },
+    {
+      "keyword": "HANDLE",
+      "text": "\"My father made it. A ring of plain iron, on a plate. I was there when they came to have it off. He said, what'll I do with it? And they took it with them, wrapped in a cloth, like a baby.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I'm a locksmith,\" says Hild Arkwright. \"I know a thing that's been shut to keep folk out. That one isn't.\""
+    }
+  ]
+}

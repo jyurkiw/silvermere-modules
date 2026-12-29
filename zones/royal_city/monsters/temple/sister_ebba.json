@@ -1,0 +1,62 @@
+{
+  "id": "sister_ebba",
+  "name": "Sister Ebba",
+  "desc": "The sexton's a tall nun in gumboots, with earth to the elbows. She's leaning on a spade, and she's angry, and has been for years, and it's kept her warm.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Sister Ebba falls. She'd dug one for herself, and it has people in it.",
+  "greeting": "\"Are you burying, or visiting?\" says Sister Ebba. \"If it's one of the MARSHAL's, there's no need to take your hat off.\"",
+  "answers": [
+    {
+      "keyword": "MARSHAL",
+      "text": "\"Four thousand graves, in seven days,\" she says. \"Plague. No opening the lids. I was a novice, and I was on the ropes. I weigh nine stone. I let one down by myself.\" She looks at you. \"It's about the SEAL?\""
+    },
+    {
+      "keyword": "SEAL",
+      "text": "She puts the spade into the ground, and leaves it standing there.",
+      "run": {
+        "lua": "answers.ebba",
+        "notes": "Quests (story/temple.lua): gives and ends seal_tmp."
+      }
+    },
+    {
+      "keyword": "ALMONER",
+      "text": "\"He read the service over them. All four thousand. Then he went and signed for the pensions.\" She spits. \"He's in the chapter house, off the cloister, counting.\"",
+      "run": {
+        "lua": "answers.ebba_almoner",
+        "notes": "Quests (story/temple.lua): gives and ends almoner."
+      }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I don't know why it was shut. I know what I buried,\" says Sister Ebba. \"It was turnips.\""
+    }
+  ]
+}

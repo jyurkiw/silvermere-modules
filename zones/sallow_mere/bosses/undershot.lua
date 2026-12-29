@@ -6,7 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-local kinds = sm.require('packs.sallow_mere.monsters.east')
 local zone = sm.require('packs.sallow_mere.zone')
 sm.require('packs.sallow_mere.areas.h_works')
 
@@ -14,7 +13,7 @@ local CLOSES, ROUND, SHUT = 80, 9, 5               -- of damage in a hundred, gi
 local HITS, PINNED, WINDS = 260, 8, 60             -- what the gate does; rounds it's open; seconds to wind the gate up again
 local M = { ready = 0 }
 
-M.fighting = fight.on{ boss = kinds.UNDERSHOT, room = 'undershots_pit', round = function(f)
+M.fighting = fight.on{ boss = sm.id.monster('the_undershot'), room = 'undershots_pit', round = function(f)
     if f.pinned then
         f.pinned = f.pinned - 1
         if f.pinned <= 0 then

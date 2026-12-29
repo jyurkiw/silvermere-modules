@@ -23,4 +23,6 @@ return {
     story = story.for_pack,
     has = story.has,
     mark = story.mark,
+    answers = story.answers,
+    unanswered = story.unanswered,
 }

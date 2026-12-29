@@ -1,0 +1,50 @@
+{
+  "id": "silas_thorne",
+  "name": "Silas Thorne",
+  "desc": "The head gardener, in a leather coat that's been cut to ribbons. He's got a ladder, and he's sitting at the top, and he's pulled it up as far as it'll go.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Silas Thorne falls into a flower bed. He'd have minded that.",
+  "greeting": "\"Are you taller than a HEDGE?\" says Silas Thorne. \"They go for the tall ones.\"",
+  "answers": [
+    {
+      "keyword": "HEDGE",
+      "text": "He leans down from the ladder.",
+      "run": {
+        "lua": "answers.silas",
+        "notes": "Quests (story/heights.lua): gives and ends topiary."
+      }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I'll tell you what I've seen,\" says Silas. \"Swallows. They come over that wall every spring. They're fat. You don't get fat on nothing.\""
+    }
+  ]
+}

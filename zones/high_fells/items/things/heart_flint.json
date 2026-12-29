@@ -1,0 +1,10 @@
+{
+  "id": "heart_flint",
+  "like": 486,
+  "name": "heart-flint",
+  "desc": "A round flint, out of the middle of a stone that walked. It's warm, and there's a very slow tick in it, about one a day.",
+  "weight": 20,
+  "cost": 40,
+  "currency": "Gold",
+  "limit": 0
+}

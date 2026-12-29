@@ -1,0 +1,22 @@
+{
+  "id": "thorn_dart",
+  "notes": "Cast by the bramble sprite. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "thorn dart",
+  "short": "wthd",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 8,
+  "maxval": 18,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s spits a %s at you for %d damage!",
+      "room": "%s spits a %s at %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

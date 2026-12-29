@@ -1,0 +1,16 @@
+{
+  "id": "wall_arbalest",
+  "like": 1229,
+  "name": "wall arbalest",
+  "desc": "It's wound with a crank. There's a groove in the stock from somebody's cheek, and it fits yours.",
+  "cost": 6500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 25,
+  "speed": 1850,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

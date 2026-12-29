@@ -1,0 +1,15 @@
+{
+  "id": "kingsmail",
+  "like": 419,
+  "name": "mail of the hill kings",
+  "desc": "Dwarf work, given for a wedding, when the hill and the hold were friends. It was one glove of a pair.",
+  "cost": 26000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 286,
+  "dr": 60,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

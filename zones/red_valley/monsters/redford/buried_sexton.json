@@ -1,0 +1,51 @@
+{
+  "id": "buried_sexton",
+  "name": "buried sexton",
+  "desc": "He has his spade over his shoulder. He dug every grave in Redford for thirty years, and he has never seen such shoddy work as this. He'd like to start again from the beginning.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 750,
+  "maxhp": 175,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 38,
+  "dr": 3,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 20,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1018,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "spade",
+      "verb": "brings a spade down on",
+      "miss_verb": "swings a spade at",
+      "pct": 70,
+      "accuracy": 86,
+      "min": 12,
+      "max": 32,
+      "energy": 1000
+    },
+    {
+      "name": "dig",
+      "verb": "shovels wet clay over",
+      "miss_verb": "shovels clay at",
+      "pct": 30,
+      "accuracy": 80,
+      "min": 7,
+      "max": 20,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "sextons_spade", "pct": 12 },
+    { "item": "clay_ring", "pct": 15 }
+  ],
+  "arrive": "%s comes in from %s with his spade on his shoulder.",
+  "death": "The buried sexton measures his length, exactly.",
+  "names": { "keep": true }
+}

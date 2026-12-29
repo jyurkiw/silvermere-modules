@@ -1,0 +1,49 @@
+{
+  "id": "painted_aunt",
+  "name": "painted aunt",
+  "desc": "She has come out of her frame as far as the waist, in oils, with a lace cap and a lapdog. The lapdog is worse. She never approved of anybody who came in at that door.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 960,
+  "maxhp": 150,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 39,
+  "dr": 2,
+  "magicres": 58,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1053,
+  "attacks": [
+    {
+      "name": "fan",
+      "verb": "raps",
+      "miss_verb": "taps her fan at",
+      "pct": 60,
+      "accuracy": 84,
+      "min": 6,
+      "max": 18,
+      "energy": 500
+    },
+    {
+      "name": "lapdog",
+      "verb": "sets the lapdog on",
+      "miss_verb": "holds the lapdog out at",
+      "pct": 40,
+      "accuracy": 86,
+      "min": 9,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "aunts_look", "pct": 45 }
+  ],
+  "arrive": "%s leans out of a frame to %s.",
+  "death": "The painted aunt runs, from the top downwards.",
+  "names": { "before": ["great", "deaf"], "keep": true }
+}

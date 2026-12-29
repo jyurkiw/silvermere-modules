@@ -1,0 +1,44 @@
+{
+  "id": "the_dowager",
+  "notes": "A boss for level 24: design/monsters.md has how its numbers are made.",
+  "name": "the Dowager",
+  "desc": "A pike, thirty feet from her chin to her tail, green and gold. She hangs under the boards without moving a fin. Spears are stuck in her back, so old that there's weed on them. One of her eyes is on you, and it isn't in a hurry.",
+  "gender": "she",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4050,
+  "maxhp": 1354,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 49,
+      "max": 130,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "silver_bridle", "pct": 100 },
+    { "item": "pike_helm", "pct": 35 },
+    { "item": "dowager_scales", "pct": 30 },
+    { "item": "dowager_pearl", "pct": 35 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Dowager turns on her side, a little at a time, like a barge going over, and the whole village drops an inch."
+}

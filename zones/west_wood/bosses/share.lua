@@ -4,17 +4,16 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local story = sm.require('packs.west_wood.story.book').story
-local things = sm.require('packs.west_wood.items.things')
-local kinds = function(file) return sm.require('packs.west_wood.monsters.' .. file) end
+local kind = sm.id.monster
 
 local WANTED = {
-    [kinds('rooker')] = { quest = 'rooker', item = things.VERDERERS_MAP },
-    [kinds('rides').OLD_SOW] = { quest = 'sow', item = things.SOW_TUSK },
-    [kinds('wolves').GREY_DAM] = { quest = 'wolves', item = things.DAM_COLLAR },
-    [kinds('hollows').THRUM] = { quest = 'thrum', item = things.THRUM_SHUTTLE },
-    [kinds('hollinby').REEVE] = { quest = 'reeve', item = things.REEVES_BOOK },
-    [kinds('roots').LACE_KING] = { quest = 'roots', item = things.HEARTROT },
-    [kinds('ring').FATHER_YEW] = { quest = 'ring', item = things.YEW_CUP },
+    [kind('gib_rooker')] = { quest = 'rooker', item = sm.id.item('verderers_map') },
+    [kind('old_sow')] = { quest = 'sow', item = sm.id.item('sow_tusk') },
+    [kind('grey_dam')] = { quest = 'wolves', item = sm.id.item('dam_collar') },
+    [kind('thrum')] = { quest = 'thrum', item = sm.id.item('thrum_shuttle') },
+    [kind('reeve')] = { quest = 'reeve', item = sm.id.item('reeves_book') },
+    [kind('bootlace_king')] = { quest = 'roots', item = sm.id.item('heartrot') },
+    [kind('father_yew')] = { quest = 'ring', item = sm.id.item('yew_cup') },
 }
 
 local function carries(p, item)

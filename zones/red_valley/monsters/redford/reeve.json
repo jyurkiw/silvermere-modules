@@ -1,0 +1,52 @@
+{
+  "id": "reeve",
+  "notes": "The boss of the village under the clay, for two of level 12. He's owed (tells.lua: PAY)",
+  "name": "Reeve of Redford",
+  "desc": "He sits behind a table with a slate and a box, in a good coat full of clay. It's quarter day. It has been quarter day for twenty-two years, and hardly anybody has been in.",
+  "gender": "he",
+  "alignment": "lawful evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 6800,
+  "maxhp": 560,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 52,
+  "bsdefense": 40,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "staff",
+      "verb": "lays a staff of office across",
+      "miss_verb": "swings a staff of office at",
+      "pct": 75,
+      "accuracy": 80,
+      "min": 4,
+      "max": 14,
+      "energy": 400
+    },
+    {
+      "name": "box",
+      "verb": "slams the box shut on",
+      "miss_verb": "snaps the box at",
+      "pct": 25,
+      "accuracy": 74,
+      "min": 6,
+      "max": 15,
+      "energy": 400
+    }
+  ],
+  "items": [
+    { "item": "reeves_maul", "pct": 35 },
+    { "item": "reeves_coat", "pct": 35 }
+  ],
+  "cash": { "silver": 90, "gold": 50 },
+  "arrive": "From %s, %s comes in and sits down.",
+  "death": "The Reeve rules a line under the last name, and lays his head on the table."
+}

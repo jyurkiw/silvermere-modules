@@ -2,10 +2,9 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.market')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
 local SERIES = 'The Seals of Highcrown'
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_mkt', name = 'A Pound Is a Pound', short = 'A pound is a pound', series = SERIES, step = 2, level = 26, after = { 'post' },
@@ -27,7 +26,7 @@ story:quest{
     },
     pay = { exp = 170000, gold = 80, items = { sm.id.item('seal_market') } }, mark = 'granary',
 }
-story:giver{ clause = 'royal_city_joan', quests = { 'seal_mkt' }, idle = '"Level," says Joan Tully, looking at the scales. She sounds surprised, every time."' }
+M.joan = story:giver{ quests = { 'seal_mkt' }, idle = '"Level," says Joan Tully, looking at the scales. She sounds surprised, every time."' }
 
 story:quest{
     key = 'bread', name = 'The Baker\'s Dozen', short = 'The baker\'s dozen', level = 26,
@@ -41,7 +40,7 @@ story:quest{
         .. 'them till it\'s baked."',
     pay = { exp = 100000, gold = 40 },
 }
-story:giver{ clause = 'royal_city_oddie', quests = { 'bread' }, idle = '"Two ovens," says the baker. "Two! I\'ve a boy on the bellows."' }
+M.oddie = story:giver{ quests = { 'bread' }, idle = '"Two ovens," says the baker. "Two! I\'ve a boy on the bellows."' }
 
 story:quest{
     key = 'mould', name = 'Stock in Hand', short = 'Stock in hand', level = 27, after = { 'seal_mkt' },
@@ -54,4 +53,6 @@ story:quest{
     done = '"Resisted," writes the clerk, in the very small book, and blots it. "Oh, that\'s good," he says. He tries on his chain, let out a link.',
     pay = { exp = 130000, gold = 150 }, mark = 'mould',
 }
-story:giver{ clause = 'royal_city_rudge', quests = { 'mould' }, idle = '"I\'ve fined two people today," says the clerk. "They paid."' }
+M.rudge = story:giver{ quests = { 'mould' }, idle = '"I\'ve fined two people today," says the clerk. "They paid."' }
+
+return M

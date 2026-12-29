@@ -1,0 +1,14 @@
+{
+  "id": "guard_greaves",
+  "like": 1867,
+  "name": "greaves of the Own",
+  "desc": "You could shave in them, and he had. They're cut for a man of six foot, standing up.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 111,
+  "dr": 26,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

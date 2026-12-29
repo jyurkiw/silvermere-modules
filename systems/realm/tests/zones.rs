@@ -140,7 +140,8 @@ fn in_order(
     }
 }
 
-/// A pack that says what's wrong with the lairs that have a budget (commons.lairs).
+/// A pack that says what's wrong with the lairs that have a budget (commons.lairs), and which people have nothing to
+/// answer with (realm.answers).
 const LAIRS: [(&str, &str); 2] = [
     (
         "packs/lairs_wrong/pack.toml",
@@ -150,7 +151,7 @@ const LAIRS: [(&str, &str); 2] = [
         "packs/lairs_wrong/lairs_wrong.lua",
         "sm.on('lairs_wrong', function()
            local l, out = sm.require('packs.commons.commons').lairs, {}
-           for _, list in ipairs{ l.problems(), l.untold() } do
+           for _, list in ipairs{ l.problems(), l.untold(), sm.require('packs.realm.realm').unanswered() } do
              for _, line in ipairs(list) do out[#out + 1] = line end
            end
            return table.concat(out, '\\n')

@@ -1,0 +1,14 @@
+{
+  "id": "crab_gauntlets",
+  "like": 1865,
+  "name": "crab-claw gauntlets",
+  "desc": "You can't button anything in them. You can crack a walnut.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 65,
+  "dr": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

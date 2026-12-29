@@ -1,0 +1,50 @@
+{
+  "id": "martha_dunn",
+  "name": "Martha Dunn",
+  "desc": "The king's cook is built like her own oven. She's tasting the soup. She waits. She looks at the clock. She tastes it again.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Martha Dunn falls, and the soup boils over.",
+  "greeting": "\"Don't touch the SOUP,\" says Martha Dunn. \"It's not you I mind. It's it.\"",
+  "answers": [
+    {
+      "keyword": "SOUP",
+      "text": "She puts a lid on it, and sits on the lid.",
+      "run": {
+        "lua": "answers.martha",
+        "notes": "Quests (story/palace.lua): gives and ends kitchen."
+      }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"Things come in,\" says Martha. \"I cook them. Fresh trout, on a Friday. I said to the page, where's that swum from? He only looked at me.\""
+    }
+  ]
+}

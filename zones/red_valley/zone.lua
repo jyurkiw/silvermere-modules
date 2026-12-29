@@ -7,7 +7,7 @@
 --   story/     the quests, and what's asked of whom
 --   events/    the fall in the cutting, and the night of the supper
 --
--- genindex 1000-1999 is the zone's, ten to a sub-zone's kinds: monsters/common.lua has the list.
+-- genindex 1000-1999 is the zone's, ten to a sub-zone's kinds: areas/common.lua has the list.
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')

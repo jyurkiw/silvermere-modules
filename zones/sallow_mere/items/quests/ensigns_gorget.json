@@ -1,0 +1,14 @@
+{
+  "id": "ensigns_gorget",
+  "like": 1205,
+  "name": "ensign's gorget",
+  "desc": "Brass, with the lion on it. He's polished it every morning in that cellar, with spit.",
+  "cost": 4000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "dr": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 24 }
+  ]
+}

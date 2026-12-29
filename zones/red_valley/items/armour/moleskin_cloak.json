@@ -1,0 +1,17 @@
+{
+  "id": "moleskin_cloak",
+  "like": 53,
+  "name": "moleskin cloak",
+  "desc": "One black skin, with no seam in it. Clay won't stick to it, and light doesn't much either.",
+  "weight": 90,
+  "cost": 500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 20,
+  "dr": 2,
+  "abilities": [
+    { "name": "ColdDefence", "value": 5 },
+    { "name": "MinLevel", "value": 10 },
+    { "name": "Stealth", "value": 5 }
+  ]
+}

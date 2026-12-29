@@ -1,0 +1,14 @@
+{
+  "id": "wolfskin",
+  "like": 53,
+  "name": "wolfskin cloak",
+  "desc": "The whole skin, with the head for a hood. The dogs in any village will have an opinion about it.",
+  "weight": 60,
+  "cost": 900,
+  "currency": "Gold",
+  "ac": 20,
+  "dr": 2,
+  "abilities": [
+    { "name": "MinLevel", "value": 16 }
+  ]
+}

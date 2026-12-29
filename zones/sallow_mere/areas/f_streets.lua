@@ -6,9 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
-local things = sm.require('packs.sallow_mere.items.things')
 local roofs = sm.require('packs.sallow_mere.areas.e_roofs')
 local rb = kit.rb
 
@@ -75,13 +72,13 @@ local streets = zone:area{
             details = { 'The shutters over there have just been closed.', 'Something long goes down a grating.', 'It\'s wet to above your head, and drying from the top.', 'Someone calls a name. It isn\'t yours. You nearly answer.',
                 'A chimney breathes out.', 'There\'s a child\'s hoop, and it\'s rolling.', 'Mussels have grown over the keyholes.', 'A knocker knocks.' } },
         ['1'] = { like = 'l', name = 'A Yard Full of People', spawn = kit.lair(3500, 3502, 3) },
-        O = { id = 'the_school', name = 'The School', flags = kit.SAFE, spawn = kit.person(people.CRANE), desc = [[Eighteen desks, in rows, and eighteen small coats on pegs, buttoned. It's dry in here, somehow, for as long as she's looking. The board says THURSDAY, and then a sum, and then a drawing of
+        O = { id = 'the_school', name = 'The School', flags = kit.SAFE, spawn = kit.person(sm.id.monster('mistress_crane')), desc = [[Eighteen desks, in rows, and eighteen small coats on pegs, buttoned. It's dry in here, somehow, for as long as she's looking. The board says THURSDAY, and then a sum, and then a drawing of
             a cart, with everybody in it, waving. A stair goes up at the back.]] },
         D = { id = 'hasps_bakery', name = 'Hasp\'s Bakery', spawn = kit.lair(3500, 3501, 2), desc = [[The shutters are down, and the ovens are open. She'd baked for four hundred. The racks go up to the ceiling, and on every one is a row of loaves, turned to stone, and perfectly
             good loaves they were. There's a pencil and a list. Every name on it has a tick.]] },
         V = { id = 'the_blue_door', name = 'The House with the Blue Door', spawn = kit.wild(3501, 3501, 1), desc = [[One room down and one up, with a door that somebody painted in a hurry, for a surprise, on the wrong day. It's still got a drip in it. There's a cradle by the stove, new, never slept in, and a ribbon's
             tied on the hood. A chair's on the table, under the skylight, and the skylight's broken, outwards.]] },
-        A = { id = 'munts_garden', name = 'Alderman Munt\'s Garden', spawn = kit.elite(kinds.ALDERMAN, { kinds.TOWNSMAN, kinds.WATCHMAN }, 3), desc = [[Box hedges, a sundial, and a good carriage with the horses in it. It's loaded with trunks. It was going to go at eleven. It says so on the
+        A = { id = 'munts_garden', name = 'Alderman Munt\'s Garden', spawn = kit.elite(sm.id.monster('drowned_alderman'), { sm.id.monster('drowned_townsman'), sm.id.monster('drowned_watchman') }, 3), desc = [[Box hedges, a sundial, and a good carriage with the horses in it. It's loaded with trunks. It was going to go at eleven. It says so on the
             label: M. MUNT, HIGHCROWN, NOT WANTED ON THE CAUSEWAY. The wheels are up to the axles, in what had been roses.]] },
         q = { name = 'The Moot Square', spawn = kit.wild(3500, 3503, 2), light = -20, detail_pct = 60, texts = {
             [[It's the biggest open place in Sallow, and people have stood in it. They're standing in it now, till you look at them properly. Then it's bollards, and a pump, and
@@ -93,7 +90,7 @@ local streets = zone:area{
                 halfway in.]] },
             details = { 'A bell, somewhere very near. All\'s well, somebody says.', 'You can hear feet. They keep step with you.', 'There are sixty stands painted on the ground, for sixty carts.', 'The pump handle moves up.' } },
         ['4'] = { like = 'q', name = 'The Watch-House Steps', spawn = kit.lair(3503, 3503, 2) },
-        J = { id = 'the_bellmans_round', name = 'Under the Clock', spawn = kit.boss(kinds.BELLMAN), light = 0, desc = [[In front of the moot hall there's a round stone, for crying the news from, with two footprints worn in it. The stone's been walked round, and round, and round, till there's
+        J = { id = 'the_bellmans_round', name = 'Under the Clock', spawn = kit.boss(sm.id.monster('the_bellman')), light = 0, desc = [[In front of the moot hall there's a round stone, for crying the news from, with two footprints worn in it. The stone's been walked round, and round, and round, till there's
             a trench. Lanterns full of water hang on all four sides. The clock looks down at it, and says what it says.]] },
         M = { id = 'moot_door', name = 'The Moot Hall', spawn = kit.wild(3503, 3503, 2), light = -60, desc = [[Pillars, a gallery, and a ceiling with the king on it, coming to open a bridge. The benches have all been stacked against the main doors. It was on the inside, so it's nobody's business but theirs. There's an
             iron door in the floor behind the mayor's chair, and it's locked.]] },
@@ -158,7 +155,7 @@ local under = zone:area{
                 penny now.]],
             [[A chest stands here with its lid up. It's big enough to have held twelve hundred crowns, and the shape of them's still there, in the lining. There's a crown on the lid. There's one on the
                 floor, as well, that rolled.]] } },
-        m = { id = 'moot_cells', name = 'The Lock-Up', spawn = kit.elite(kinds.ALDERMAN, { kinds.WATCHMAN }, 2), light = -80, desc = [[Two cells, for drunks. A bed in each, with a clean blanket. Alderman Hathersage has got into the left-hand one and shut the door after him, and he'd the only key. He's got a good solid door between
+        m = { id = 'moot_cells', name = 'The Lock-Up', spawn = kit.elite(sm.id.monster('drowned_alderman'), { sm.id.monster('drowned_watchman') }, 2), light = -80, desc = [[Two cells, for drunks. A bed in each, with a clean blanket. Alderman Hathersage has got into the left-hand one and shut the door after him, and he'd the only key. He's got a good solid door between
             him and everybody. He's looking at you through it, and then the lock clicks.]] },
         P = { id = 'the_strongroom', name = 'The Strongroom', flags = kit.SAFE, desc = [[A small stone room, with a desk and a high stool, and Clerk Pyle on the stool. He's been here since it got in under the door. You can see the ink through him. He's got one finger on the last line of a big sealskin book, holding his
             place, and he's looking up at the ceiling, to where the bell would be.]] },
@@ -186,7 +183,7 @@ local race = zone:area{
 -- the iron door in the moot hall's floor
 sm.exit.on('before_pass', { map = zone.map, room = zone:room('moot_door'), dir = 'down' }, function(_, who)
     if who.number then return end
-    for _, i in ipairs(who:carries()) do if i == things.MOOT_KEY then return end end
+    for _, i in ipairs(who:carries()) do if i == sm.id.item('moot_key') then return end end
     return 'It\'s iron, and it\'s locked. There\'s a keyhole as long as your thumb, with a rust mark round it the shape of a belt buckle.'
 end)
 

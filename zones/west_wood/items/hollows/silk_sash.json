@@ -1,0 +1,14 @@
+{
+  "id": "silk_sash",
+  "like": 281,
+  "name": "grey silk sash",
+  "desc": "It goes round you three times, and you never did tie it.",
+  "cost": 800,
+  "currency": "Gold",
+  "ac": 11,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 17 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

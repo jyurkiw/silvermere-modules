@@ -1,0 +1,47 @@
+{
+  "id": "citizen",
+  "name": "citizen",
+  "desc": "His coat has been turned, and turned back, and the elbows are somebody else's coat. He has a ration ticket pinned to the front of it, where he can keep an eye on it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 4990,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The citizen's ration ticket goes into the gutter, and three people look at it.",
+  "names": { "before": ["thin", "neat", "tired"], "keep": true },
+  "greeting": "\"Is that a new HAT?\" says the citizen. \"It isn't one of ours. Where did you get a new hat?\"",
+  "answers": [
+    {
+      "keyword": "HAT",
+      "text": "He looks at the road behind you, and up at the wall, and hurries off without moving his arms."
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"Plague,\" says the citizen, very quietly. \"Everybody knows that. Don't breathe on me.\""
+    }
+  ]
+}

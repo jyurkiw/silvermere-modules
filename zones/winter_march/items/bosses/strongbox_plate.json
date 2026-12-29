@@ -1,0 +1,14 @@
+{
+  "id": "strongbox_plate",
+  "like": 860,
+  "name": "strongbox cuirass",
+  "desc": "It was made out of the lid of one. There's a keyhole over the heart.",
+  "cost": 24000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 330,
+  "dr": 116,
+  "abilities": [
+    { "name": "MinLevel", "value": 42 }
+  ]
+}

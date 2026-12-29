@@ -1,0 +1,18 @@
+{
+  "id": "blind_claw",
+  "like": 1904,
+  "name": "white claw",
+  "desc": "As white as a candle, and sharp on the inside.",
+  "cost": 4000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 23,
+  "speed": 1680,
+  "accuracy": 9,
+  "abilities": [
+    { "name": "BackstabAv", "value": 10 },
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

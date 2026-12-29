@@ -1,6 +1,6 @@
 # Highcrown: its monsters
 
-A kind gives only what's its own: the numbers come from its tier in `monsters/make.lua`, inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two, and there's at most one to a
+A kind's numbers started from its tier, [below](#how-their-numbers-are-made), inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two, and there's at most one to a
 lair now and then. Everything here is in the group `Group13` with a genindex of its own, 4000 to 4999; bosses and those who come with an event are of the type `Lair`, which never wanders.
 
 | Tier | Exp | Hp | AC | DR | MR | Accuracy | Damage a round | Gold, most |
@@ -229,3 +229,26 @@ What came out badly:
 The king, with his Lions left out: 0 of 3 for six or eight at level 34; at 40, 66% for six and 100% for eight. With two Lions beside him nobody won, at 40 either.
 
 A file of the called dead, and an agitator with his rioters, are 66% and 83% for a warrior and a mage of 32; 83% and 100% with a priest.
+
+## How their numbers are made
+
+Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+What each column should be is in [numbers.md](../../../design/realm/numbers.md).
+
+| For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |
+|---|---|---|---|---|---|---|---|---|
+| 26 | 2400 | 290 | 53 | 62 | 3 | 102 | 54 | 14 |
+| 28 | 2800 | 325 | 56 | 64 | 4 | 106 | 62 | 18 |
+| 30 | 3500 | 365 | 57 | 66 | 5 | 109 | 70 | 22 |
+| 32 | 4000 | 410 | 59 | 69 | 5 | 113 | 78 | 28 |
+| 34 | 4600 | 450 | 61 | 72 | 6 | 117 | 86 | 35 |
+
+| Times that | exp | hp | damage | gold | Back after | hpregen |
+|---|---|---|---|---|---|---|
+| an elite | 2 | 1.6 | 1.25 | 3 | its room refills | 12 |
+| a part's boss | 15 | 5.5 | 1.7 | 20 | 1 hour | 40 |
+| the zone's own boss | 50 | 11 | 2.4 | 60 | 3 hours | 80 |
+
+- **`level`** is 10 for all of them, so `exp` is a tenth of what a kill gives.
+- **A blow** does from 0.55 to 1.45 of its share of the damage a round. `energy` is 1000 for one blow a round, 500 for two.
+- **`genindex`** is what rooms pick a kind by. Something only a den, an event or a fight brings has 0.

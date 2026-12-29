@@ -1,0 +1,16 @@
+{
+  "id": "cutlers_poignard",
+  "like": 1904,
+  "name": "cutler's poignard",
+  "desc": "Three edges, and no more than a foot of it. It goes up a sleeve as if it lived there.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 24,
+  "speed": 1700,
+  "accuracy": 9,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

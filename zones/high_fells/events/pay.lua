@@ -4,7 +4,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
-sm.require('packs.high_fells.monsters.comers')
 
 local OF = {}
 for kind, id in pairs{ giant_reiver = 'lifting', reiver_captain = 'lifting', storm_singer = 'storm', cinder_thing = 'flight' } do OF[sm.id.monster(kind)] = id end

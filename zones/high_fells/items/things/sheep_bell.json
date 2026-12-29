@@ -1,0 +1,10 @@
+{
+  "id": "sheep_bell",
+  "like": 486,
+  "name": "blackened sheep bell",
+  "desc": "It has a crack in it, so it doesn't ring. It clacks.",
+  "weight": 10,
+  "cost": 18,
+  "currency": "Gold",
+  "limit": 0
+}

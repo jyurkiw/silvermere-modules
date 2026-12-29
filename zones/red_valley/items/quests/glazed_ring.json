@@ -1,0 +1,17 @@
+{
+  "id": "glazed_ring",
+  "like": 163,
+  "name": "green-glazed ring",
+  "desc": "A plain ring of fired clay under a deep green glaze. It was the first thing she ever got to come out right.",
+  "weight": 5,
+  "cost": 500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 8,
+  "dr": 0,
+  "abilities": [
+    { "name": "HotDefence", "value": 5 },
+    { "name": "Mana", "value": 4 },
+    { "name": "MinLevel", "value": 13 }
+  ]
+}

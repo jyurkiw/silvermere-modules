@@ -1,0 +1,41 @@
+{
+  "id": "rooted_neighbour",
+  "name": "rooted neighbour",
+  "desc": "A man in his nightshirt, with a holly tree. It went in at the foot and it's come out at the shoulder, and it's in berry. His eyes are shut. He nods to you, as one does.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 160,
+  "maxhp": 250,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 44,
+  "dr": 4,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 10,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2300,
+  "attacks": [
+    {
+      "name": "limb",
+      "verb": "clubs",
+      "miss_verb": "swings a limb at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 26,
+      "max": 62,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "hollin_key", "pct": 20 },
+    { "item": "holly_cudgel", "pct": 4 }
+  ],
+  "cash": { "silver": 50, "gold": 8 },
+  "arrive": "%s comes in from %s.",
+  "death": "The rooted neighbour lies down, turns over, and pulls the leaves up to his chin.",
+  "names": { "before": ["nodding", "stout", "barefoot"], "keep": true }
+}

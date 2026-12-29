@@ -1,0 +1,59 @@
+{
+  "id": "gil_sparrow",
+  "name": "Gil Sparrow",
+  "desc": "A nightman, in boots to the hip, and as cheerful as a robin. You notice him first with your nose. He's got used to people standing over there.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Gil Sparrow falls with a splash. He'd have laughed.",
+  "greeting": "\"Stand upwind,\" says Gil Sparrow. \"There isn't one. Never mind. You'll have come about the FAT.\"",
+  "answers": [
+    {
+      "keyword": "FAT",
+      "text": "He looks along the drain, and drops his voice.",
+      "run": { "lua": "answers.gil", "notes": "Quests (story/sewers.lua): gives and ends suet." }
+    },
+    {
+      "keyword": "MOTHER",
+      "text": "\"Mother Suet. She's where the big drain bends. She's blocked it, you see. That's why the WELLS are bad.\"",
+      "run": {
+        "lua": "answers.gil_suet",
+        "notes": "Quests (story/sewers.lua): gives and ends mother."
+      }
+    },
+    {
+      "keyword": "WELLS",
+      "text": "\"What can't get out by the river goes round, and comes up in the wells,\" says Gil. \"Not the Heights' wells. Theirs are filtered.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"There was a way out, down here,\" says Gil. \"They bricked it, from our side, and guess who had to carry the bricks. They weren't keeping anything from getting in, I'll tell you that. The spikes point inwards.\""
+    }
+  ]
+}

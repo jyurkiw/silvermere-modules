@@ -1,0 +1,16 @@
+{
+  "id": "stake_mallet",
+  "like": 87,
+  "name": "stake mallet",
+  "desc": "An elm head bound in iron, for driving stakes. There's a dent in the middle of it where the elm has met something harder.",
+  "cost": 700,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 16,
+  "speed": 1400,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

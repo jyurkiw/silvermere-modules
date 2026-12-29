@@ -1,0 +1,14 @@
+{
+  "id": "golden_apron",
+  "like": 419,
+  "name": "corn factor's mail",
+  "desc": "Gilded mail that has been worn under an apron. There is flour in every ring.",
+  "cost": 10000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 250,
+  "dr": 56,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

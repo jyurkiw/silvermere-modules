@@ -1,0 +1,51 @@
+{
+  "id": "hill_reaver",
+  "notes": "A common one for level 44: design/monsters.md has how its numbers are made.",
+  "name": "hill reaver",
+  "desc": "He has soot rubbed into his cheeks, in two lines, and he puts it on fresh every morning out of what was his grandmother's roof. He's twenty-five. He's never slept in a house. He sees the royal make of your belt.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 720,
+  "maxhp": 575,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6030,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews at",
+      "miss_verb": "swings a bearded axe at",
+      "pct": 70,
+      "accuracy": 128,
+      "min": 30,
+      "max": 80,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "drives a knee into",
+      "miss_verb": "grabs for",
+      "pct": 30,
+      "accuracy": 128,
+      "min": 20,
+      "max": 53,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "bearded_axe", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 44 },
+  "arrive": "%s comes in from %s.",
+  "death": "The reaver falls, and there's nothing written on his face at all, under the soot.",
+  "names": { "before": ["soot-faced", "scarred", "long-haired"], "keep": true }
+}

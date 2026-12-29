@@ -1,0 +1,18 @@
+{
+  "id": "sextons_spade",
+  "like": 82,
+  "name": "sexton's spade",
+  "desc": "A long iron spade, bright along the edge and black everywhere else. The handle is worn to fit two hands, both of them patient.",
+  "cost": 180,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 22,
+  "speed": 2100,
+  "accuracy": 0,
+  "strreq": 65,
+  "abilities": [
+    { "name": "MinLevel", "value": 11 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

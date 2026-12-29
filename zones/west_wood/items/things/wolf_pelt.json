@@ -1,0 +1,9 @@
+{
+  "id": "wolf_pelt",
+  "like": 1100,
+  "name": "grey wolf pelt",
+  "desc": "A good winter pelt. It's always winter for somebody.",
+  "weight": 20,
+  "cost": 12,
+  "currency": "Gold"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pitmans_boots",
+  "like": 50,
+  "name": "pitman's boots",
+  "desc": "Iron-shod boots to the knee. A little cold water comes out of them every time they're taken off.",
+  "weight": 170,
+  "cost": 260,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 58,
+  "dr": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Stealth", "value": -7 }
+  ]
+}

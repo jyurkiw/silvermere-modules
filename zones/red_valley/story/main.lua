@@ -7,9 +7,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local zone = sm.require('packs.red_valley.zone')
 local words = sm.require('packs.red_valley.story.words')
-local digs = sm.require('packs.red_valley.monsters.diggings')
-local manor = sm.require('packs.red_valley.monsters.manor')
-local barrows = sm.require('packs.red_valley.monsters.barrows')
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local story = realm.story('red_valley')
 local SERIES = 'The Red Valley'
@@ -38,7 +36,7 @@ story:quest{
         '"Kill me half a dozen. And there\'s a shaft at the bottom of the lower working, southwest from the Wet Place. We broke through into something and the lads won\'t go back. '
             .. 'Go down the ladder, and tell me what you\'re standing on."' },
     waiting = '"Half a dozen of the brutes," says Corrie, "and what\'s at the foot of the shaft."',
-    objectives = { { id = 'gnawers', kind = 'kill', count = 6, monsters = { digs.GNAWER, digs.OLD_GNAWER }, text = 'Prop gnawers killed' } },
+    objectives = { { id = 'gnawers', kind = 'kill', count = 6, monsters = { sm.id.monster('prop_gnawer'), sm.id.monster('old_gnawer') }, text = 'Prop gnawers killed' } },
     places = { { id = 'shaft', room = room('road_shaft'), text = 'The foot of the shaft' } },
     done = { '"Cobbles?" says Corrie. He sits down on a barrow. "With a gutter?"',
         '"That\'s the road. That\'s the old road, down there. We\'ve been digging twenty-two years to get past it, and it\'s been under us the whole way."' },
@@ -64,7 +62,7 @@ words.find{ room = 'dabneys_wagon', what = { 'bag', 'satchel' }, item = 'carters
     line = 'You lift the bag off its peg, past the carter\'s shoulder. It\'s stiff, and it comes away with the shape of the peg in it. There\'s a paper inside.',
     no = 'You\'ve a hand on the strap. He looks as if he\'d mind, and you\'ve nobody to take it to.' }
 
-story:giver{ clause = 'red_valley_corrie', quests = { 'props', 'wagon' },
+M.corrie = story:giver{ quests = { 'props', 'wagon' },
     idle = '"The hill\'s quiet," says Corrie. "I don\'t like it when it\'s quiet. Go and see BROTHER MARL, he\'s in the belfry."' }
 
 -- ---------------------------------------------------------------- Brother Marl
@@ -107,7 +105,7 @@ story:quest{
     pay = { exp = 8000, gold = 40, items = { item('pickers_gloves') } },
 }
 
-story:giver{ clause = 'red_valley_marl', quests = { 'names' }, starts = { 'supper' },
+M.marl = story:giver{ quests = { 'names' }, starts = { 'supper' },
     idle = '"I\'ve a list," says Marl, "and nobody to read it to that isn\'t on it."' }
 
 -- ---------------------------------------------------------------- Hanna Quince, and Ned Garrow
@@ -135,7 +133,7 @@ words.find{ room = 'pitmens_bothy', what = { 'book', 'pit-book', 'pitbook' }, it
     line = 'You untie the pit-book. The pencil goes on swinging on its string.',
     no = 'It\'s yards and hours, and it\'s none of your business.' }
 
-story:giver{ clause = 'red_valley_quince', ends = { 'supper' }, starts = { 'drain' },
+M.quince = story:giver{ ends = { 'supper' }, starts = { 'drain' },
     idle = '"I tell them all it was good pie," says Hanna. "It was, too."' }
 
 story:quest{
@@ -147,7 +145,7 @@ story:quest{
         '"CORBET LISLE keeps the gate. He\'ll tell you that she isn\'t receiving. Do something about those gardens first, eight or so of whatever\'s walking about in them, and he might look up '
             .. 'from his book."' },
     waiting = '"Eight of what\'s in those gardens," says Ned, "and then you go and be polite to CORBET LISLE."',
-    objectives = { { id = 'garden', kind = 'kill', count = 8, monsters = { manor.TOPIARY, manor.STATUE, manor.PEACOCK, manor.HEDGE_BULL }, text = 'Garden things put down' } },
+    objectives = { { id = 'garden', kind = 'kill', count = 8, monsters = { sm.id.monster('topiary_hound'), sm.id.monster('garden_statue'), sm.id.monster('white_peacock'), sm.id.monster('topiary_bull') }, text = 'Garden things put down' } },
     places = { { id = 'gate', room = room('manor_gate'), text = 'The gate of Vail Manor' } },
     done = { 'The old man looks past you at the garden, where it\'s quiet. He dips his pen. He writes your name in the visitors\' book, under the last one, and blots it.',
         '"The gentleman before you came from the king," he says. "He had been riding for five days. He wouldn\'t sit down. Her ladyship read what he\'d brought, standing up, and sent for her '
@@ -155,7 +153,7 @@ story:quest{
     pay = { exp = 14000, gold = 80, items = { item('holly_shield') } },
 }
 
-story:giver{ clause = 'red_valley_garrow', ends = { 'drain' }, starts = { 'gate' },
+M.garrow = story:giver{ ends = { 'drain' }, starts = { 'gate' },
     idle = '"I\'ve thrown that jug every day since," says Ned. "I can\'t get the handle to go on."' }
 
 -- ---------------------------------------------------------------- Corbet Lisle
@@ -215,7 +213,7 @@ for _, id in ipairs{ 'lamp_east', 'lamp_west', 'lamp_far', 'lamp_south' } do
         p:tell('The wick spits, and catches. It\'s a very small light for so much hill.')
         p:say_room(('%s lights the lamp.'):format(p.name))
         story:deed(p, 'lamps', id)
-        if sm.room.spawn(p.map, p.room, { monster = barrows.WIGHT, no_delay = true, crowd = true }) then
+        if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('barrow_wight'), no_delay = true, crowd = true }) then
             sm.room.tell(p.map, p.room, 'The turf at the edge of the light sits up.', 'red')
         end
     end }
@@ -230,7 +228,7 @@ story:quest{
         '"There\'s someone sitting in front of that door. She used to say that every family has one. I should take friends."' },
     on_start = function(p) p:give(item('seal_iron')) end,
     waiting = lent('seal_iron', '"The big barrow," says Lisle. "The door behind his chair. Tell her that I kept the book up."', '"You\'ve lost her ladyship\'s seal. There were two. There are not three."'),
-    objectives = { { id = 'harl', kind = 'kill', count = 1, monsters = { barrows.HARL }, text = 'Harl put down' } },
+    objectives = { { id = 'harl', kind = 'kill', count = 1, monsters = { sm.id.monster('harl') }, text = 'Harl put down' } },
     deeds = { { id = 'wall', text = 'The Dame\'s wall' } },
     done = { '"You\'ve read it," says the Dame. "Then somebody has. Sixty-three. I put it down in the order that they\'d have come in to supper."',
         '"I sent them a card, and I didn\'t say why. I\'d given my word. I thought, I\'ve only to ask, they always come. And I\'d have had to say one thing, one, to one of them, and it\'d have been '
@@ -239,7 +237,7 @@ story:quest{
     pay = { exp = 30000, gold = 200, items = { item('housekeepers_keys') } },
 }
 
-story:giver{ clause = 'red_valley_lisle', ends = { 'gate' }, quests = { 'order', 'lamps' }, starts = { 'wall' },
+M.lisle = story:giver{ ends = { 'gate' }, quests = { 'order', 'lamps' }, starts = { 'wall' },
     idle = function(p)
         if story:state(p, 'child') == 'complete' then
             p:tell('Lisle has turned to a new page in the visitors\' book. It says MISS W. DABNEY, REDFORD, and the ink\'s hardly dry.')
@@ -283,7 +281,7 @@ story:quest{
     pay = { exp = 90000, gold = 300, items = { item('vail_seal') } }, mark = 'vail',
 }
 
-story:giver{ clause = 'red_valley_vail', ends = { 'wall' }, starts = { 'child' },
+M.vail = story:giver{ ends = { 'wall' }, starts = { 'child' },
     idle = function(p)
         if story:state(p, 'child') == 'complete' then
             p:tell('"She came," says the Dame. "She walked straight past him. She was so cross that I don\'t think he liked to say anything." She\'s still leaning on the door. "She has her father\'s chin. She\'s coming '
@@ -295,7 +293,7 @@ story:giver{ clause = 'red_valley_vail', ends = { 'wall' }, starts = { 'child' }
         end
     end }
 
-story:giver{ clause = 'red_valley_wren_name', ends = { 'child' },
+M.wren_name = story:giver{ ends = { 'child' },
     idle = function(p)
         if story:state(p, 'child') == 'complete' then
             p:tell('"Sixty-two," says Wren. "She\'s done it again underneath, neat. I watched her."')
@@ -304,4 +302,5 @@ story:giver{ clause = 'red_valley_wren_name', ends = { 'child' },
         end
     end }
 
-return story
+M.story = story
+return M

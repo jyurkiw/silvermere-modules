@@ -1,0 +1,21 @@
+{
+  "id": "hair_strung_wand",
+  "like": 867,
+  "name": "singer's bow",
+  "desc": "A bow for a harp, not for arrows: a yellow bone strung with long grey hair. It hums when somebody nearby is lying.",
+  "cost": 1200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 4,
+  "maxdmg": 14,
+  "speed": 1250,
+  "accuracy": 4,
+  "strreq": 30,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 },
+    { "name": "Spellcasting", "value": 5 }
+  ]
+}

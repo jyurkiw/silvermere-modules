@@ -1,0 +1,16 @@
+{
+  "id": "undershot_eye",
+  "like": 433,
+  "name": "eye on a stalk",
+  "desc": "It fits round a finger, and it looks where you're looking, a moment before.",
+  "cost": 6400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 14 },
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

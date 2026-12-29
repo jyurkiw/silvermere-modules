@@ -1,0 +1,22 @@
+{
+  "id": "weed_cast",
+  "notes": "Cast by the weed hag. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "a cast of weed",
+  "short": "swcs",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 32,
+  "maxval": 68,
+  "element": "water",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s throws %s at you for %d damage!",
+      "room": "%s throws %s at %s for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

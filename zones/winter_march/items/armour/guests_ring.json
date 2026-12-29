@@ -1,0 +1,14 @@
+{
+  "id": "guests_ring",
+  "like": 433,
+  "name": "dinner guest's ring",
+  "desc": "A gold ring with a crest on it, turned round to the palm. It was on an empty cuff.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 11,
+  "abilities": [
+    { "name": "AlterHp", "value": 18 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "empty_footman",
+  "name": "empty footman",
+  "desc": "A plum-coloured coat, white gloves and a powdered wig, all in the right places. There's nobody in them. He looks you up and down, and you're not on the list.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 880,
+  "maxhp": 172,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1050,
+  "attacks": [
+    {
+      "name": "glove",
+      "verb": "boxes the ears of",
+      "miss_verb": "aims a white glove at",
+      "pct": 65,
+      "accuracy": 88,
+      "min": 9,
+      "max": 25,
+      "energy": 450
+    },
+    {
+      "name": "tray",
+      "verb": "brings a silver tray down on",
+      "miss_verb": "swings a silver tray at",
+      "pct": 35,
+      "accuracy": 84,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "livery_coat", "pct": 4 },
+    { "item": "vail_spoon", "pct": 25 }
+  ],
+  "arrive": "%s enters from %s, and doesn't announce himself.",
+  "death": "The coat falls down, and the gloves fold themselves on top of it.",
+  "names": { "before": ["tall", "moth-eaten"], "keep": true }
+}

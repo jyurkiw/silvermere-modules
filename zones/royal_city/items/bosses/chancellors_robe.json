@@ -1,0 +1,15 @@
+{
+  "id": "chancellors_robe",
+  "like": 853,
+  "name": "robe of the seventh seal",
+  "desc": "Black silk, with seven wax seals down the front. Six are broken.",
+  "cost": 15000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 115,
+  "abilities": [
+    { "name": "Mana", "value": 30 },
+    { "name": "MinLevel", "value": 33 },
+    { "name": "Spellcasting", "value": 5 }
+  ]
+}

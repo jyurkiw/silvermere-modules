@@ -6,9 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local zone = sm.require('packs.royal_city.zone')
-for _, f in ipairs{ 'gate', 'market', 'docks', 'crafts', 'warrens', 'temple', 'scholars', 'heights', 'palace', 'below' } do
-    sm.require('packs.royal_city.monsters.' .. f)
-end
 
 local M = {}
 

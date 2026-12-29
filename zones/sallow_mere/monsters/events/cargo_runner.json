@@ -1,0 +1,43 @@
+{
+  "id": "cargo_runner",
+  "notes": "A common one for level 24: design/monsters.md has how its numbers are made.",
+  "name": "cargo runner",
+  "desc": "He's got a keg on either end of a pole, and he's going at a sort of trot, with his mouth shut. He knows exactly how far it is, and how long he's got.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 270,
+  "maxhp": 299,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 0,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a keg into",
+      "miss_verb": "swings a keg at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 31,
+      "max": 81,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "dry_tea", "pct": 100 },
+    { "item": "dry_tea", "pct": 40 },
+    { "item": "oilskin_breeches", "pct": 6 },
+    { "item": "trader_seaboots", "pct": 6 }
+  ],
+  "cash": { "silver": 20, "gold": 42 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The cargo runner goes down between his kegs, and they roll off without him."
+}

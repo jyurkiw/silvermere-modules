@@ -1,0 +1,50 @@
+{
+  "id": "strangling_vine",
+  "name": "strangling vine",
+  "desc": "It's a vine, as thick as a wrist, with small black grapes. It has come down off its wires. There are bones in it at about the height where it'd keep something it was saving.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 560,
+  "maxhp": 148,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 33,
+  "dr": 4,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1024,
+  "attacks": [
+    {
+      "name": "lash",
+      "verb": "lashes",
+      "miss_verb": "lashes at",
+      "pct": 60,
+      "accuracy": 90,
+      "min": 11,
+      "max": 30,
+      "energy": 1000
+    },
+    {
+      "name": "squeeze",
+      "verb": "winds round and squeezes",
+      "miss_verb": "gropes for",
+      "pct": 40,
+      "accuracy": 90,
+      "min": 12,
+      "max": 32,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "vine_staff", "pct": 5 },
+    { "item": "supper_card", "pct": 20 }
+  ],
+  "arrive": "%s comes creeping along the ground from %s.",
+  "death": "The strangling vine lets go of everything it had.",
+  "names": { "before": ["black", "creaking"], "keep": true }
+}

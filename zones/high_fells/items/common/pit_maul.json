@@ -1,0 +1,16 @@
+{
+  "id": "pit_maul",
+  "like": 1211,
+  "name": "pit-prop maul",
+  "desc": "Five feet of pine with an iron shoe, and half of the instructions on it: DO NOT REM.",
+  "cost": 3800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 17,
+  "maxdmg": 47,
+  "speed": 3200,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

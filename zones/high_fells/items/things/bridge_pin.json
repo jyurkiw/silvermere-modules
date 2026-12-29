@@ -1,0 +1,10 @@
+{
+  "id": "bridge_pin",
+  "like": 486,
+  "name": "iron pin",
+  "desc": "As long as your arm and as thick as your wrist, with a flat on one side, and a mark like a small arch. It's been polished by one hand, in one place.",
+  "weight": 60,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

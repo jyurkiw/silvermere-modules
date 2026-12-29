@@ -2,13 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local kit = sm.require('packs.winter_march.kit')
-sm.require('packs.winter_march.monsters.b_people')
-sm.require('packs.winter_march.items.shops')
 local rb, N, reads = kit.rb, kit.named, kit.reads
 local SAFE = kit.SAFE
-
---- Any class, from 40 to 50 (design/realm/README.md, "Training to 50").
-sm.define.trainer{ id = 'relief_drill', name = 'Brannock Tew', minlevel = 40, maxlevel = 50, markup = 9000 }
 
 kit.area{
     id = 'relief', at = { -7, 22 }, z = 0, spawn = kit.NOBODY,

@@ -1,0 +1,20 @@
+{
+  "id": "askers_branch",
+  "like": 100,
+  "name": "asking branch",
+  "desc": "A green branch, in leaf, with catkins on it. She gave it to you. When you speak near it, the leaves turn over to listen.",
+  "cost": 6000,
+  "currency": "Gold",
+  "mindmg": 6,
+  "maxdmg": 20,
+  "speed": 1300,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "Magical", "value": 3 },
+    { "name": "Mana", "value": 18 },
+    { "name": "ManaRate", "value": 10 },
+    { "name": "MinLevel", "value": 21 },
+    { "name": "Quality", "value": 4 },
+    { "name": "Spellcasting", "value": 8 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "court_plate",
+  "like": 1707,
+  "name": "court plate",
+  "desc": "White steel, made to be seen in and good enough to be hit in. The lion on the breast is only an outline.",
+  "cost": 19000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 300,
+  "dr": 124,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

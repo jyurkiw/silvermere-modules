@@ -1,0 +1,15 @@
+{
+  "id": "wick_charm",
+  "like": 1984,
+  "name": "burnt wick",
+  "desc": "An inch of black wick on a wire. In the dark, the end of it's red.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 21 }
+  ]
+}

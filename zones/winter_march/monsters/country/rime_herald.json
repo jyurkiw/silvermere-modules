@@ -1,0 +1,45 @@
+{
+  "id": "rime_herald",
+  "notes": "A common one for level 50: design/monsters.md has how its numbers are made.",
+  "name": "rime herald",
+  "desc": "It goes in front of the King, and says who he is. There's a great deal of it: every lord and lad and lost child he's ever had in, one after another, and every one's him. Its breath rings when it lands.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1030,
+  "maxhp": 675,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6081,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rings a staff on",
+      "miss_verb": "swings a staff at",
+      "pct": 100,
+      "accuracy": 142,
+      "min": 21,
+      "max": 56,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "calling_out", "pct": 36 }
+  ],
+  "items": [
+    { "item": "heralds_robe", "pct": 3 },
+    { "item": "heralds_hose", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 76 },
+  "arrive": "%s comes in from %s.",
+  "death": "The herald opens its mouth for the next name, and it's only wind.",
+  "names": { "before": ["silver-tongued", "pale", "long-winded"], "keep": true }
+}

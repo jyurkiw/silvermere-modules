@@ -1,0 +1,48 @@
+{
+  "id": "called_bailiff",
+  "notes": "A common one for level 46: design/monsters.md has how its numbers are made.",
+  "name": "bailiff's man",
+  "desc": "He carries the ladder, and the sack. He holds the sack open for you to look in. It's a good deal bigger inside.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 810,
+  "maxhp": 630,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a sack at",
+      "miss_verb": "swings a sack by",
+      "pct": 60,
+      "accuracy": 133,
+      "min": 33,
+      "max": 88,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "catches hold of",
+      "miss_verb": "catches at",
+      "pct": 40,
+      "accuracy": 133,
+      "min": 22,
+      "max": 58,
+      "energy": 333
+    }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The bailiff's man falls in his own sack, and is quite some time landing.",
+  "names": { "before": ["polite", "long-armed", "silent"], "keep": true }
+}

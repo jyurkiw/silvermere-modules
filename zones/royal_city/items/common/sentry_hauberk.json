@@ -1,0 +1,14 @@
+{
+  "id": "sentry_hauberk",
+  "like": 419,
+  "name": "sentry's hauberk",
+  "desc": "Good mail with the badge cut off.",
+  "cost": 3500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 224,
+  "dr": 48,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

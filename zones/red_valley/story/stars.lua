@@ -8,9 +8,9 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
-local story = sm.require('packs.red_valley.story.main')
+local story = sm.require('packs.red_valley.story.main').story
 local words = sm.require('packs.red_valley.story.words')
-local redford = sm.require('packs.red_valley.monsters.redford')
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local STARS = { sm.id.item('star_nest'), sm.id.item('star_ceiling'), sm.id.item('star_cradle') }
 local MARK = 'red_valley:stars'
@@ -97,10 +97,10 @@ sm.command{ word = 'ask', run = function(p, said, rest)
     return false
 end }
 
-sm.define.trainer{ id = 'pells_hall', name = 'Aldous Pell\'s Hall', minlevel = 11, maxlevel = 11, markup = 1000,
-    refuse = function(p)
-        if not realm.has(p, MARK) then return '"I\'m not dressed for it," says Pell, with his hand over his buttons.' end
-    end }
+-- the line that trainers/pells_hall.json refuses them with, until they've the mark
+function M.pell_refuses(p)
+    if not realm.has(p, MARK) then return '"I\'m not dressed for it," says Pell, with his hand over his buttons.' end
+end
 sm.define.room{ change = { map = HILL, room = HALL }, trainer = sm.id.trainer('pells_hall') }
 
 -- ---------------------------------------------------------------- the star in the ceiling
@@ -138,7 +138,7 @@ for i, c in ipairs(SKY) do
             end
             p:tell('You pick at a star, and it\'s paint, and it comes off, and so does a good deal of the ceiling.')
             p:damage{ amount = math.random(12, 24) }
-            if sm.room.spawn(p.map, p.room, { monster = redford.BURIED, no_delay = true, crowd = true }) then
+            if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('buried_villager'), no_delay = true, crowd = true }) then
                 sm.room.tell(p.map, p.room, 'The noise gets somebody up from their knees.', 'red')
             end
         end }
@@ -178,7 +178,7 @@ words.find{ room = 'dabneys_wagon', what = { 'stick', 'tally' }, item = 'tally_s
     line = 'You take down the tally stick. It\'s only a hazel stick. You find that you\'ve said thank you.',
     no = 'It\'s a hazel stick with notches in. It was somebody\'s, and it means nothing to you.' }
 
-story:giver{ clause = 'red_valley_wren', quests = { 'cradle' }, idle = function(p)
+M.wren = story:giver{ quests = { 'cradle' }, idle = function(p)
     if not words.carries(p, STARS[3]) and story:state(p, 'stars') ~= 'complete' then
         p:tell('"You dropped this," says Wren. "Down my chimney. Is that what you do with things?"')
         p:give(STARS[3])
@@ -186,3 +186,5 @@ story:giver{ clause = 'red_valley_wren', quests = { 'cradle' }, idle = function(
     end
     p:tell('Wren has the tally stick through her belt. "I\'m thinking of starting one," she says.')
 end }
+
+return M

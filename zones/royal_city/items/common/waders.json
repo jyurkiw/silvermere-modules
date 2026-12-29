@@ -1,0 +1,14 @@
+{
+  "id": "waders",
+  "like": 1853,
+  "name": "nightman's waders",
+  "desc": "Tarred to the thigh. You know what they have been in, and so does everybody else.",
+  "cost": 1100,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 42,
+  "dr": 5,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

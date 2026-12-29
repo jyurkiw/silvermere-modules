@@ -1,0 +1,17 @@
+{
+  "id": "climbing_iron",
+  "like": 1904,
+  "name": "climbing iron",
+  "desc": "A spike with a wrist loop. It goes into a crack in a cliff, or anything else with a crack in it.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 25,
+  "speed": 1700,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

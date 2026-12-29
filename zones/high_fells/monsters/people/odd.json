@@ -1,0 +1,84 @@
+{
+  "id": "odd",
+  "name": "Odd",
+  "desc": "He's nine feet tall, and he's twenty, so that's all he's going to be. The other giants call him that to his face. He's in a hat made from a beehive, and he's knitting.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 900,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 6,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "pats, much too hard,",
+      "miss_verb": "takes a swing at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 30,
+      "max": 80,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Odd falls down very carefully, so as not to land on anybody.",
+  "greeting": "\"HELLO,\" says Odd. He tries again, a good deal quieter. \"Hello. You're little! Nobody's ever littler. Do you want some CHEESE? There's WORK, only it isn't mine, it's yours, really.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Odd puts his knitting down, and looks over both his shoulders.",
+      "run": { "lua": "answers.odd", "notes": "Quests (story/main.lua): gives and ends press." }
+    },
+    {
+      "keyword": "RENT",
+      "text": "Odd counts on his fingers.",
+      "run": {
+        "lua": "answers.odd_rent",
+        "notes": "Quests (story/side.lua): gives and ends rent."
+      }
+    },
+    {
+      "keyword": "CALF",
+      "text": "Odd's lip begins to go.",
+      "run": {
+        "lua": "answers.odd_calf",
+        "notes": "Quests (story/side.lua): gives and ends calf."
+      }
+    },
+    {
+      "keyword": "CHEESE",
+      "text": "\"Mother THRUM's. She does one a year. I'm not to have any, on account of my size. I had some.\""
+    },
+    {
+      "keyword": "THRUM",
+      "text": "\"She's my aunt,\" says Odd. \"She sent for a nephew to do the lifting, and she got me.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"SKARN. He's got a cartwheel on his head. The old king was better, he used to do voices. Old Orm, he was called. He went up to the stones to have a THINK, and he hasn't finished.\""
+    },
+    {
+      "keyword": "THINK",
+      "text": "\"You sit down, and you keep still, and you think till you're done. Then you're a stone. My gran's started. Go and see her, up on the moor. She's called BERA. You have to wait a bit for the ends of things.\""
+    },
+    {
+      "keyword": "DWARF",
+      "text": "\"They owed us. It was the RENT, for having the hill. And then they pulled up their bridge, and went in and shut the door, so as not to pay. That's what Skarn says.\" He thinks. \"It's a lot of trouble to go to, over a cheese.\""
+    },
+    {
+      "keyword": "SONG",
+      "text": "\"It went, dum, dum, da dum,\" says Odd. A bird falls out of a tree."
+    },
+    { "keyword": "HAT", "text": "\"They're still in it,\" says Odd. \"It hums.\"" }
+  ]
+}

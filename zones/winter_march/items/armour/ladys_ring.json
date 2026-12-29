@@ -1,0 +1,14 @@
+{
+  "id": "ladys_ring",
+  "like": 433,
+  "name": "cold lady's ring",
+  "desc": "A queen's ring. If you kiss it your lip will stick.",
+  "cost": 10000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 11,
+  "abilities": [
+    { "name": "Mana", "value": 16 },
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

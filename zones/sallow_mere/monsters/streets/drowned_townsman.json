@@ -1,0 +1,54 @@
+{
+  "id": "drowned_townsman",
+  "notes": "A common one for level 26: design/monsters.md has how its numbers are made.",
+  "name": "drowned townsman",
+  "desc": "He's in his shirt, with one boot on and the other in his hand. He goes from door to door, trying the latches. When he sees you his whole face opens, because he thinks that you've come with the cart.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 310,
+  "maxhp": 320,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3500,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clings to",
+      "miss_verb": "reaches for",
+      "pct": 70,
+      "accuracy": 105,
+      "min": 34,
+      "max": 90,
+      "energy": 1000
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes, with his boot,",
+      "miss_verb": "swings a boot at",
+      "pct": 30,
+      "accuracy": 105,
+      "min": 34,
+      "max": 90,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "slate", "pct": 7 },
+    { "item": "grave_penny", "pct": 18 },
+    { "item": "night_slippers", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The drowned townsman sits down on a step, and puts on the other boot.",
+  "names": { "before": ["barefoot", "grey", "weeping"], "keep": true }
+}

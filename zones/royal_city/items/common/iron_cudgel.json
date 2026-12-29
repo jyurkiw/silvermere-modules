@@ -1,0 +1,15 @@
+{
+  "id": "iron_cudgel",
+  "like": 1069,
+  "name": "iron-shod cudgel",
+  "desc": "A table leg with a wagon tyre round the end of it.",
+  "cost": 2200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 23,
+  "speed": 1950,
+  "abilities": [
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

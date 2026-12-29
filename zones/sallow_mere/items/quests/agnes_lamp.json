@@ -1,0 +1,16 @@
+{
+  "id": "agnes_lamp",
+  "like": 1883,
+  "name": "Agnes's lamp",
+  "desc": "A true light, on a belt hook. It doesn't move about.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 24 },
+    { "name": "UserLight", "value": 125 }
+  ]
+}

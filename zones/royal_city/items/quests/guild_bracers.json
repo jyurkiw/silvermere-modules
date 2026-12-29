@@ -1,0 +1,14 @@
+{
+  "id": "guild_bracers",
+  "like": 1868,
+  "name": "guild bracers",
+  "desc": "Every guild has scratched its mark on them: a shuttle, a last, a hammer, a very small cake.",
+  "cost": 2000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 11,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

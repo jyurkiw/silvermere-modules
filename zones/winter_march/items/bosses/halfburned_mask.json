@@ -1,0 +1,15 @@
+{
+  "id": "halfburned_mask",
+  "like": 1875,
+  "name": "Halfburned's hood",
+  "desc": "Black leather, cut to cover one side of a face.",
+  "cost": 10000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 44,
+  "dr": 6,
+  "abilities": [
+    { "name": "HotDefence", "value": 10 },
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

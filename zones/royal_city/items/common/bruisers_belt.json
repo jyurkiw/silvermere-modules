@@ -1,0 +1,14 @@
+{
+  "id": "bruisers_belt",
+  "like": 1883,
+  "name": "bruiser's belt",
+  "desc": "Nine inches of oxhide, with the marks of teeth.",
+  "cost": 1400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

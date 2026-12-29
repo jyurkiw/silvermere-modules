@@ -23,9 +23,10 @@ It starts with **Tam Corrie,** the diggers' foreman, who wants his props looked 
 | Folder | Has |
 |---|---|
 | `areas/` | the rooms, a file for each sub-zone, drawn as text. `common.lua` has the ways a room is filled: wander, lair, den, somebody's home |
-| `monsters/` | the kinds, a file for each sub-zone; `people.lua`, who can be asked; `tells.lua`, a boss that shows what it's about to do, and the word that gets out of its way |
-| `items/` | gear, the story's things, shops |
+| `monsters/` | the kinds, by where they live, the people and who only comes with an event: a JSON file each. `tells.lua` is a boss that shows what it's about to do, and the word that gets out of its way |
+| `items/`, `spells/`, `shops/`, `trainers/` | what's worn, what's carried, the monsters' spells, the shops, where to train: a JSON file each. |
 | `story/` | `main.lua` and `side.lua`, the quests; `stars.lua`, Pell's; `papers.lua`, what can be READ; `words.lua`, a command that works in one room |
+| `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |
 | `events/` | the two world events |
 | `tests/` | the check, every quest from the asking to the pay, both events won and lost, every boss's word |
 

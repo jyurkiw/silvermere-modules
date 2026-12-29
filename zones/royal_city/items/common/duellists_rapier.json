@@ -1,0 +1,15 @@
+{
+  "id": "duellists_rapier",
+  "like": 1904,
+  "name": "duellist's rapier",
+  "desc": "The guard is a silver rose. Four of the petals have been cut off, one at a time.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 6,
+  "maxdmg": 23,
+  "speed": 1650,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

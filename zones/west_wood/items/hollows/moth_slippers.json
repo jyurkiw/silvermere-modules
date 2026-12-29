@@ -1,0 +1,14 @@
+{
+  "id": "moth_slippers",
+  "like": 45,
+  "name": "moth-down slippers",
+  "desc": "Soft and ash-coloured. They leave a little dust behind at every step, and no print in it.",
+  "cost": 700,
+  "currency": "Gold",
+  "ac": 18,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 17 },
+    { "name": "Stealth", "value": 3 }
+  ]
+}

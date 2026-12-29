@@ -1,0 +1,51 @@
+{
+  "id": "storm_rider",
+  "notes": "An elite for level 46: design/monsters.md has how its numbers are made.",
+  "name": "white rider",
+  "desc": "There's a horse in the wind, and something on it. When it goes over a drift you can see the whole of it, and when it stops there's only the snow coming down.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 1620,
+  "maxhp": 1109,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rides down",
+      "miss_verb": "rides at",
+      "pct": 60,
+      "accuracy": 133,
+      "min": 42,
+      "max": 110,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "lashes",
+      "miss_verb": "cracks a whip of sleet at",
+      "pct": 40,
+      "accuracy": 133,
+      "min": 28,
+      "max": 73,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "riders_cloak", "pct": 10 }
+  ],
+  "cash": { "silver": 20, "gold": 162 },
+  "arrive": "%s comes in from %s.",
+  "death": "The rider goes by you, and goes on going by you, for some time, and then the wind drops.",
+  "names": { "before": ["howling", "streaming", "tall"], "keep": true }
+}

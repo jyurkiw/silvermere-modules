@@ -1,0 +1,15 @@
+{
+  "id": "wyrmscale_plate",
+  "like": 860,
+  "name": "wyrmscale plate",
+  "desc": "Five scales make a suit. They're clear at the edges, and blue in the middle, and there's something moving in them, very slowly.",
+  "cost": 28000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 338,
+  "dr": 120,
+  "abilities": [
+    { "name": "ColdDefence", "value": 15 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "tib_reel",
+  "name": "Tib Reel",
+  "desc": "A tiny woman at a very large loom. She's stone deaf. She's watching your mouth. Her hands haven't stopped, and one of them is holding a thread that goes out through the wall.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "shuttle",
+      "verb": "throws a shuttle at",
+      "miss_verb": "throws a shuttle at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Tib Reel ties off the thread before she lets go of it.",
+  "greeting": "\"You'll have to face me,\" says Tib Reel, too loudly. \"I can't hear it. They say it hums. It's in the THREAD, I can feel it, but I've never had to listen to it, and that's why I'm here and nobody else is.\"",
+  "answers": [
+    {
+      "keyword": "THREAD",
+      "text": "Tib puts your hand on the thread that goes out through the wall. It's trembling.",
+      "run": {
+        "lua": "answers.tib",
+        "notes": "Quests (story/hollows.lua): gives and ends thread, thrum."
+      }
+    },
+    {
+      "keyword": "THRUM",
+      "text": "Tib puts your hand on the thread that goes out through the wall. It's trembling.",
+      "run": {
+        "lua": "answers.tib",
+        "notes": "Quests (story/hollows.lua): gives and ends thread, thrum."
+      }
+    },
+    {
+      "keyword": "SPIDERS",
+      "text": "\"They leave me be. I'm in the trade.\" She holds up a hem. \"Hers is better. I've been trying to see how she does the corners.\""
+    },
+    {
+      "keyword": "HOLLINBY",
+      "text": "\"I took them cloth on Tuesdays. Then I couldn't find it. It's only over the lane there! You go up the hollow way and you come to where it was, and there's a hedge, and it's got windows.\""
+    },
+    {
+      "keyword": "NIGHT",
+      "text": "\"The night it shut? I slept through it. I would, wouldn't I?\""
+    }
+  ]
+}

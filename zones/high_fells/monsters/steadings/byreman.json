@@ -1,0 +1,52 @@
+{
+  "id": "byreman",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "giant byreman",
+  "desc": "Fourteen feet of farm hand in a smock made out of a sail. He's got a muck fork, and somebody's front door for a clog. He's sorry about this, but you're on the clover.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 520,
+  "maxhp": 475,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5200,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "forks",
+      "miss_verb": "jabs a muck fork at",
+      "pct": 70,
+      "accuracy": 118,
+      "min": 22,
+      "max": 58,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "kicks",
+      "miss_verb": "swings a clog at",
+      "pct": 30,
+      "accuracy": 118,
+      "min": 40,
+      "max": 104,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 25 },
+    { "item": "muck_fork", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 33 },
+  "arrive": "%s climbs over the wall from %s.",
+  "death": "The byreman falls across a wall. That'll want mending, before the bull finds it.",
+  "names": { "before": ["slow", "mud-booted", "bull-necked"], "keep": true }
+}

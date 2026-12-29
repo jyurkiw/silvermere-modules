@@ -1,0 +1,14 @@
+{
+  "id": "runners_boots",
+  "like": 1853,
+  "name": "runner's boots",
+  "desc": "Boots soled with felt, for carrying flour about at three in the morning.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 39,
+  "dr": 5,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

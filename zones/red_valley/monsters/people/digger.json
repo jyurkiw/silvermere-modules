@@ -1,0 +1,44 @@
+{
+  "id": "digger",
+  "name": "digger",
+  "desc": "A lanky man with a shovel, the same red all over as the hill, his boots and his bread. He'd be hard to pick out if he stood still.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 60,
+  "maxhp": 110,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "shovel",
+      "verb": "whacks",
+      "miss_verb": "swings a shovel at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 5,
+      "max": 18,
+      "energy": 600
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The digger falls over his shovel.",
+  "names": { "before": ["tall", "cheerful", "yawning"], "keep": true },
+  "greeting": "\"Twenty-two years, and we got through in the spring,\" says the digger. \"The wife thinks I'm having her on.\" He nods at the hill. \"It GROANS first. When it groans, get out from under.\"",
+  "answers": [
+    {
+      "keyword": "GROAN",
+      "text": "\"Like a big dog dreaming. Then you've about as long as it takes to say it. If you're this side when it goes you can give us a hand and DIG, and there's a bit of silver in it. Or there's the rope up over the slip, if you're in a hurry to be eaten.\""
+    },
+    { "keyword": "DIG", "text": "\"Take a shovel, there's dozens. Anybody can DIG.\"" },
+    { "keyword": "SLIP", "text": "\"Up the ladder. There's dogs.\"" }
+  ]
+}

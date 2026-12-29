@@ -1,0 +1,16 @@
+{
+  "id": "peat_torc",
+  "like": 1205,
+  "name": "peat-black torc",
+  "desc": "A twist of bog oak and gold wire. Two thousand years in the wet have done it nothing but good.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 3,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

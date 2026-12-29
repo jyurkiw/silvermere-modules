@@ -1,0 +1,15 @@
+{
+  "id": "bellmans_coat",
+  "like": 419,
+  "name": "the Bellman's coat",
+  "desc": "A caped coat to the ankles, sewn inside with a ring for every hour he's cried.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 248,
+  "dr": 56,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

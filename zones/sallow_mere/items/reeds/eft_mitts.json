@@ -1,0 +1,14 @@
+{
+  "id": "eft_mitts",
+  "like": 1858,
+  "name": "crest-scale mitts",
+  "desc": "Rows of little shed crests, orange and black, sewn on like slates.",
+  "cost": 1700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 50,
+  "dr": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 22 }
+  ]
+}

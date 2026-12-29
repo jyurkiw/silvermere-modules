@@ -1,0 +1,43 @@
+{
+  "id": "jem_adze",
+  "name": "Jem Adze",
+  "desc": "A young man with a missing finger and a great pile of handles. He's fitting a head to one, and he's talking to it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 160,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "adze",
+      "verb": "hacks",
+      "miss_verb": "swings an adze at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 9,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Jem Adze says he'll be along in a minute, and isn't.",
+  "greeting": "\"They're TOOLS,\" says Jem Adze. \"I make tools. I can't help it if you're going to be rude to somebody with one.\"",
+  "answers": [
+    {
+      "keyword": "TOOLS",
+      "text": "\"The wood doesn't mind them in here. It's only at the edge. You go up to it with that in your hand and it's all thorns. Would you like it?\""
+    },
+    { "keyword": "FINGER", "text": "\"I was in a hurry,\" says Jem." }
+  ]
+}

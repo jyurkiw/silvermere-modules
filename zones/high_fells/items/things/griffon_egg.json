@@ -1,0 +1,10 @@
+{
+  "id": "griffon_egg",
+  "like": 486,
+  "name": "griffon egg",
+  "desc": "It's as big as a bucket, brown and blue. If you put your ear to it, something puts its ear to you.",
+  "weight": 80,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

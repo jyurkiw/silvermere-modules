@@ -1,0 +1,16 @@
+{
+  "id": "army_wand",
+  "like": 871,
+  "name": "staff of orders",
+  "desc": "A white rod, for pointing at maps. The end is worn from being tapped on one place, on the same map, every morning.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 18,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 22 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

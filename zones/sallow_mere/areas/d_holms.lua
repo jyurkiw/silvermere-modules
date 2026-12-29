@@ -6,8 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
 local reeds = sm.require('packs.sallow_mere.areas.b_reeds')
 local rb = kit.rb
 
@@ -89,7 +87,7 @@ zone:area{
             details = { 'There\'s a smell of good tobacco.', 'A dog doesn\'t bark.', 'Someone laughs, indoors, and is told to stop.', 'A rope has been stretched over the path at the height of a shin.',
                 'Boots have gone by here, all heel, carrying something.' } },
         ['2'] = { like = 't', name = 'A Landing Party', spawn = kit.lair(3300, 3301, 2) },
-        M = { id = 'tally_shed', name = 'The Tally Shed', spawn = kit.elite(kinds.BOATSWAIN, { kinds.TRADER, kinds.ARCHER }, 3), desc = [[Everything that comes ashore comes through here to be counted. It's counted on strings, and there are hundreds, hung on
+        M = { id = 'tally_shed', name = 'The Tally Shed', spawn = kit.elite(sm.id.monster('dravitts_boatswain'), { sm.id.monster('wet_trader'), sm.id.monster('holm_archer') }, 3), desc = [[Everything that comes ashore comes through here to be counted. It's counted on strings, and there are hundreds, hung on
             nails, each knot a keg or a man. Some have one great big knot at the end and nothing after it. There's a high stool, a small desk, and a rope's end, worn shiny.]] },
         d = { id = 'tea_quay', name = 'The Tea Quay', spawn = kit.lair(3300, 3301, 3), desc = [[Here's a proper quay, built out of gravestones, face up. You walk on the beloved wives of half of Sallow. A crane, muffled with
             sheepskin, hangs over the water, and a net of kegs hangs from the crane, and it's still swinging.]] },
@@ -112,7 +110,7 @@ zone:area{
             count them again. A paper boat has come ashore in between the last two, just where you'd have to reach.]] },
         L = { id = 'false_light_crab', name = 'A Light on the Crab Holm', spawn = kit.lair(3300, 3302, 2), desc = FALSE .. [[Below it is the prettiest little cove, with a beach of white sand, and a reef
             across the mouth like a jaw. Seven stern-boards have been nailed up along the bank, with names on: Patience, Two Friends, Home.]] },
-        A = { id = 'agnes_rock', name = 'Agnes\'s Rock', flags = kit.SAFE, spawn = kit.person(people.AGNES), desc = [[A rock, with an upturned boat on it for a house. There's a stovepipe, a geranium, a rope to hold on by, and one lantern, and you could eat your dinner off
+        A = { id = 'agnes_rock', name = 'Agnes\'s Rock', flags = kit.SAFE, spawn = kit.person(sm.id.monster('agnes_lamp')), desc = [[A rock, with an upturned boat on it for a house. There's a stovepipe, a geranium, a rope to hold on by, and one lantern, and you could eat your dinner off
             it. Eleven stones stand along the top of the boat, small and white. They're not all the same size.]] },
         n = { name = 'The Thorn Holm', spawn = kit.wild(3300, 3302, 1), detail_pct = 60, texts = {
             [[Blackthorn, higher than your head, and so thick that it's been cut like a cheese: tunnels go off through it, square, and just wide enough for a man
@@ -156,7 +154,7 @@ zone:area{
             table. You could see it from Fourways. It says, as plain as a light can, come in, it's deep here. It's about a foot.]] },
         H = { id = 'dravitts_gate', name = 'Dravitt\'s Gate', spawn = kit.lair(3300, 3301, 3), desc = [[Two whale's jawbones make an arch, and there's a brass bell, polished, and a mat. It says WIPE THEM. On the other side of the arch is a big, square, comfortable white
             house, with green shutters, and an archer's slit in every one of them.]] },
-        O = { id = 'dravitts_hall', name = 'Dravitt\'s Hall', spawn = kit.elite(kinds.BOATSWAIN, { kinds.TRADER, kinds.ARCHER }, 2), desc = [[Black and white tiles, a ticking clock, and a stair with a red carpet on. It's the moot hall's carpet: you can see where the
+        O = { id = 'dravitts_hall', name = 'Dravitt\'s Hall', spawn = kit.elite(sm.id.monster('dravitts_boatswain'), { sm.id.monster('wet_trader'), sm.id.monster('holm_archer') }, 2), desc = [[Black and white tiles, a ticking clock, and a stair with a red carpet on. It's the moot hall's carpet: you can see where the
             brass said so. Portraits go up the wall, all of admirals, all in the same coat. There's a trapdoor by the clock with a bar over it, on this side.]] },
     },
     links = { { 'near_holm', rb.NW, 'causeway_2_2' }, { 'holm_beach', rb.NW, 'holm_water_3_2' }, { 'holms_16_0', rb.NE, 'south_water_0_3' },
@@ -167,7 +165,7 @@ zone:area{
     id = 'upstairs', at = { 53, -21 }, z = 1,
     rows = { 'm' },
     legend = {
-        m = { id = 'molls_room', name = 'The Quarterdeck', spawn = kit.boss(kinds.MOLL), desc = [[The whole top floor's one room, with windows all round, and a ship's wheel in the middle of it, that turns, and isn't fixed to anything.
+        m = { id = 'molls_room', name = 'The Quarterdeck', spawn = kit.boss(sm.id.monster('moll_dravitt')), desc = [[The whole top floor's one room, with windows all round, and a ship's wheel in the middle of it, that turns, and isn't fixed to anything.
             There's a table laid for one, a feather bed, and a great many barrels of lamp oil. The floor's sanded. You can see everything from here, and so could she.]] },
     },
     links = { { 'molls_room', rb.D, 'dravitts_hall' } },
@@ -189,7 +187,7 @@ zone:area{
                 crown. They're the same arrows.]],
             [[The steps come down here from a trapdoor. Someone's hung a lantern, a leg of mutton and a pair of handcuffs all on one hook.]] } },
         ['6'] = { like = 'k', name = 'Among the Casks', spawn = kit.lair(3300, 3301, 2) },
-        P = { id = 'ensigns_cell', name = 'The Tea Cellar', flags = kit.SAFE, spawn = kit.person(people.ENSIGN), desc = [[Tea chests line the walls, and one of them has an officer chained to it. He's made himself a desk, a shelf and a washstand. All
+        P = { id = 'ensigns_cell', name = 'The Tea Cellar', flags = kit.SAFE, spawn = kit.person(sm.id.monster('ensign_hallow')), desc = [[Tea chests line the walls, and one of them has an officer chained to it. He's made himself a desk, a shelf and a washstand. All
             the plaster within reach has been covered with sums, small and neat. A tray stands by the door, with a napkin.]] },
         C = { id = 'clapper_cellar', name = 'The Boat Cellar', spawn = kit.lair(3300, 3302, 2), desc = [[A slip runs down out of here into black water, under an arch. The boats are tied up to a ring, and it's in the end of a great rusty iron tongue, let into the
             floor. There's a scrape in the stone beside it, where it's swung, all by itself, when the water comes in.]] },

@@ -1,0 +1,17 @@
+{
+  "id": "hill_kings_maul",
+  "like": 1070,
+  "name": "hill king's maul",
+  "desc": "A block of the hill with a tree through it. Orm used it to knock on the hold's door with, twice, softly, at midwinter.",
+  "cost": 27000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 14,
+  "maxdmg": 41,
+  "speed": 2400,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

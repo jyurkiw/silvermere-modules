@@ -1,0 +1,59 @@
+{
+  "id": "sib_crake",
+  "name": "Sib Crake",
+  "desc": "A hard-faced woman with a coil of rope and a caged finch. She's robbed graves in four counties, and she has a rule about it, and the rule is that you don't go in where the finch won't.",
+  "gender": "she",
+  "alignment": "neutral",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 190,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 36,
+  "dr": 2,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "spade",
+      "verb": "chops",
+      "miss_verb": "swings a turf spade at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 9,
+      "max": 26,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Sib Crake gets a hand to the cage and opens it before she falls.",
+  "greeting": "\"This one's taken,\" says the woman, and then looks at you properly. \"No. You're not trade. TORCS, is it, or have you come about the FINCH?\"",
+  "answers": [
+    {
+      "keyword": "TORC",
+      "text": "Sib Crake rubs a thumb and finger together.",
+      "run": { "lua": "answers.crake", "notes": "Quests (story/side.lua): gives and ends torcs." }
+    },
+    {
+      "keyword": "FINCH",
+      "text": "\"He goes in ahead, on a string. If he sings, I dig. He's sung in every barrow on this hill but the big one.\""
+    },
+    {
+      "keyword": "BIG",
+      "text": "\"Two doors, one behind the other. The first is old, and it's been opened from inside. The second's only twenty-odd years old and it's got a SEAL on it, and whoever's behind that one, she's holding it SHUT.\""
+    },
+    {
+      "keyword": "SEAL",
+      "text": "\"Pear tree over a gate. I don't carry the right iron for it. Somebody at the house might.\""
+    },
+    { "keyword": "SHUT", "text": "\"I put my ear to it. She was counting.\"" },
+    {
+      "keyword": "HORN",
+      "text": "\"I heard it once. My knees went before I'd told them. Best thing they ever did for me, it went over my head like a door.\""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "chancellors_blade",
+  "like": 1070,
+  "name": "the closing hand",
+  "desc": "A black two-handed sword. The crossguard is a pair of hands. You can't quite see how they come open.",
+  "cost": 16000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 12,
+  "maxdmg": 39,
+  "speed": 2400,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "MinLevel", "value": 33 }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rope_slippers",
+  "like": 1853,
+  "name": "rope-soled slippers",
+  "desc": "For going up a wall in the dark, with a basket. They smell of egg.",
+  "cost": 2000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 46,
+  "dr": 5,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 },
+    { "name": "Stealth", "value": 6 }
+  ]
+}

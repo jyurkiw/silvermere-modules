@@ -1,0 +1,17 @@
+{
+  "id": "ridge_mace",
+  "like": 875,
+  "name": "finial mace",
+  "desc": "A stone acorn off a gable end, on an iron pin.",
+  "cost": 6200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 11,
+  "maxdmg": 26,
+  "speed": 2200,
+  "accuracy": 7,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

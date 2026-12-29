@@ -3,7 +3,6 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
-sm.require('packs.royal_city.monsters.called')
 
 local OF = { [sm.id.monster('agitator')] = 'highcrown_riot', [sm.id.monster('hired_rioter')] = 'highcrown_riot',
     [sm.id.monster('called_dead')] = 'highcrown_bells', [sm.id.monster('called_serjeant')] = 'highcrown_bells' }

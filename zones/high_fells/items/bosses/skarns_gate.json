@@ -1,0 +1,15 @@
+{
+  "id": "skarns_gate",
+  "like": 857,
+  "name": "skarn's gate",
+  "desc": "The wicket out of the hold's front door, a hand thick, bound with fell steel. The giants' king used it for swatting.",
+  "cost": 22000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 116,
+  "dr": 23,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

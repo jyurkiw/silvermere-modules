@@ -1,0 +1,17 @@
+{
+  "id": "antler_knife",
+  "like": 68,
+  "name": "antler knife",
+  "desc": "One tine, ground to an edge. A few petals are stuck to the grip, and won't brush off.",
+  "cost": 1400,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 15,
+  "speed": 1100,
+  "accuracy": 5,
+  "abilities": [
+    { "name": "BackstabAv", "value": 14 },
+    { "name": "MinLevel", "value": 19 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "toll_belt",
+  "like": 281,
+  "name": "toll-taker's belt",
+  "desc": "A broad belt with forty buckles let into it, off forty other belts.",
+  "cost": 1200,
+  "currency": "Gold",
+  "ac": 14,
+  "dr": 2,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 16 }
+  ]
+}

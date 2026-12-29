@@ -1,0 +1,14 @@
+{
+  "id": "cog_shield",
+  "like": 857,
+  "name": "cogwheel shield",
+  "desc": "An apple-wood gear with a strap across the hub. Things catch in the teeth.",
+  "cost": 4200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 88,
+  "dr": 15,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

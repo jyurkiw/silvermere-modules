@@ -1,0 +1,14 @@
+{
+  "id": "wheel_chain",
+  "like": 1857,
+  "name": "lifting-chain leggings",
+  "desc": "Gate chain, let out a bit at the seat.",
+  "cost": 4300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 84,
+  "dr": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

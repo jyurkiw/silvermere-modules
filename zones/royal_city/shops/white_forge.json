@@ -1,0 +1,13 @@
+{
+  "id": "white_forge",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The White Forge",
+  "items": [
+    { "item": "court_plate", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "court_greaves", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "court_helm", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "court_gauntlets", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "court_sabatons", "stock": 2, "restock": 240, "by": 1, "chance": 50 }
+  ]
+}

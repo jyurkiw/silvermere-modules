@@ -1,0 +1,22 @@
+{
+  "id": "winter_verse",
+  "notes": "Cast by the giant skald. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "winter verse",
+  "short": "hfwv",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 42,
+  "maxval": 94,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s sings a %s at you, and it takes %d off you!",
+      "room": "%s sings a %s at %s, and it takes %s off them!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

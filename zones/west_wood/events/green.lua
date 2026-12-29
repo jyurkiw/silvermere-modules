@@ -6,11 +6,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.west_wood.zone')
-local kinds = sm.require('packs.west_wood.monsters.events')
 sm.require('packs.west_wood.areas.camp')
 
 local MAP = zone.map
-local CREEPER, BEADLE = kinds.CREEPER, kinds.GREEN_MAN
+local CREEPER, BEADLE = sm.id.monster('night_bramble'), sm.id.monster('green_beadle')
 local HEARTHS = { hearth_1 = 'the Widow', hearth_2 = 'Long Tom', cook_fire = 'the cook fire' }
 local CAMP = { 'camp', 'tally_hut', 'healers_tent', 'long_turf', 'cook_fire', 'toolmaker', 'camp_edge' }
 local PUTS_OUT = 4      -- long ticks they need at a hearth

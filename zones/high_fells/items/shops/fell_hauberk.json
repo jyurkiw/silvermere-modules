@@ -1,0 +1,15 @@
+{
+  "id": "fell_hauberk",
+  "like": 419,
+  "name": "fell-steel hauberk",
+  "desc": "Rings so small that water has to think about it. Jess Stote has let it out at the sides with something not so good.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 252,
+  "dr": 54,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "street_conger",
+  "notes": "A common one for level 26: design/monsters.md has how its numbers are made.",
+  "name": "street conger",
+  "desc": "It's a conger, as grey as the cobbles, coming out of a cellar grating a yard at a time. When the water goes down it lies along the gutter and waits. The end that bites isn't always the one that you're looking at.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 316,
+  "maxhp": 336,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 25,
+  "followpct": 20,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3502,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "strikes at",
+      "pct": 100,
+      "accuracy": 105,
+      "min": 36,
+      "max": 94,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "conger_greaves", "pct": 3 },
+    { "item": "eel_skin", "pct": 25 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The street conger slides back down the grating, and gets stuck halfway.",
+  "names": { "before": ["huge", "pale-eyed", "grey"], "keep": true }
+}

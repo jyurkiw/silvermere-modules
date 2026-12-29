@@ -1,0 +1,21 @@
+{
+  "id": "mere_fever",
+  "notes": "Left by a blow of the mud wels. So much every 3 seconds, for its duration. Any cure poison ends it. spells.lua says what it's worth to a lair.",
+  "like": 80,
+  "name": "mere fever",
+  "short": "smfv",
+  "magic": "Mon-0",
+  "mana": 0,
+  "duration": 18,
+  "minval": 5,
+  "maxval": 9,
+  "element": "poison",
+  "texts": {
+    "cast": { "you": "", "target": "", "room": "" },
+    "starts": "The bite's gone hot, and your teeth begin to knock together.",
+    "ends": "The fever goes out of you, and leaves you cold."
+  },
+  "abilities": [
+    { "name": "Poison" }
+  ]
+}

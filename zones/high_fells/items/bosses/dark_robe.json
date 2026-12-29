@@ -1,0 +1,16 @@
+{
+  "id": "dark_robe",
+  "like": 858,
+  "name": "robe of the four hundredth",
+  "desc": "Black, till you look closer. A long way in, in rows, there are small yellow lights.",
+  "cost": 24000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 162,
+  "abilities": [
+    { "name": "ColdDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 25 },
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "blackback_hood",
+  "like": 1875,
+  "name": "the Black-Back's down",
+  "desc": "A hood of white down, so thick that you can only hear what you want to.",
+  "cost": 5400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 44,
+  "dr": 4,
+  "abilities": [
+    { "name": "ColdDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 16 },
+    { "name": "MinLevel", "value": 25 }
+  ]
+}

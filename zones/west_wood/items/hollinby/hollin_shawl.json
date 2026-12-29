@@ -1,0 +1,14 @@
+{
+  "id": "hollin_shawl",
+  "like": 53,
+  "name": "ivied shawl",
+  "desc": "Knitted, and the ivy has gone in and out of every stitch. It's still growing, but only a little.",
+  "cost": 900,
+  "currency": "Gold",
+  "ac": 19,
+  "dr": 1,
+  "abilities": [
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 18 }
+  ]
+}

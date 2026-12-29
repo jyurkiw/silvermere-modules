@@ -1,0 +1,58 @@
+{
+  "id": "luke_amory",
+  "name": "Verger Luke Amory",
+  "desc": "A little old verger with a long pole for lighting candles. He keeps glancing up into the roof, as you do in a room with a wasp.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The verger falls, and his pole puts out a candle as it goes.",
+  "greeting": "\"Eleven came down off the roof on Tuesday,\" whispers the verger. \"There's a lot of ROOF.\"",
+  "answers": [
+    {
+      "keyword": "ROOF",
+      "text": "He draws you behind a pillar.",
+      "run": {
+        "lua": "answers.luke",
+        "notes": "Quests (story/temple.lua): gives and ends candle."
+      }
+    },
+    {
+      "keyword": "BELLS",
+      "text": "\"We rang all night, when they marched, to call them HOME,\" says the verger. \"It's in the ringing book, up the tower. The council had them stopped at dawn. Nobody ever rang them down. You're supposed to ring down.\""
+    },
+    {
+      "keyword": "HOME",
+      "text": "\"There's a peal for it. And there's a peal to say that they've come, and may stand down. Some nights the ropes start up by themselves. Then there's somebody walking about downstairs.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"It's the end of the world,\" says the verger. \"It happened out there first. We'll get it later on. Things reach us late.\""
+    }
+  ]
+}

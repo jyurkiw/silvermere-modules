@@ -1,0 +1,42 @@
+{
+  "id": "ham_oster",
+  "name": "Ham Oster",
+  "desc": "A huge, slow man with a broad wooden shovel. Every morning he clears the path from the north door to the edge of the field. Every night it fills. He doesn't seem to have a view about it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 30,
+  "exp": 60,
+  "maxhp": 700,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 5,
+  "magicres": 75,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 110,
+      "min": 20,
+      "max": 55,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ham Oster lies down in the path. It's swept.",
+  "greeting": "Ham Oster stops, and leans on his shovel, and smiles. \"BROTHER,\" he says, and points with his chin. It took him some time to learn that one. Then he goes on.",
+  "answers": [
+    {
+      "keyword": "BROTHER",
+      "text": "He puts one foot in front of the other, and then the other, with great care. \"Hay,\" says Ham. \"Straw.\" He beams at you."
+    }
+  ]
+}

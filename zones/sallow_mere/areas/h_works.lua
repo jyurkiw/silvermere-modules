@@ -6,9 +6,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.sallow_mere.zone')
 local kit = sm.require('packs.sallow_mere.kit')
 local tide = sm.require('packs.sallow_mere.tide')
-local people = sm.require('packs.sallow_mere.monsters.people')
-local kinds = sm.require('packs.sallow_mere.monsters.east')
-local things = sm.require('packs.sallow_mere.items.things')
 local reeds = sm.require('packs.sallow_mere.areas.b_reeds')
 local rb = kit.rb
 
@@ -63,7 +60,7 @@ zone:area{
                 it.]] },
             details = { 'The floor goes up and down under you like a chest.', 'Water comes down the wall in one long sheet.', 'Someone goes by, leaning, and doesn\'t see you, and then does.', 'Everything\'s been greased.' } },
         ['2'] = { like = 'H', name = 'A Shaft Room', spawn = kit.lair(3700, 3701, 3) },
-        C = { id = 'coggs_shop', name = 'Cogg\'s Shop', flags = kit.SAFE, spawn = kit.person(people.ADAM), desc = [[Shavings to the ankle, and a smell of apple. All the tools hang on the wall in their own painted shadows. Half a wheel's on the bench, every tooth cut by hand, and the door shuts properly. It's quiet in here. He made
+        C = { id = 'coggs_shop', name = 'Cogg\'s Shop', flags = kit.SAFE, spawn = kit.person(sm.id.monster('adam_cogg')), desc = [[Shavings to the ankle, and a smell of apple. All the tools hang on the wall in their own painted shadows. Half a wheel's on the bench, every tooth cut by hand, and the door shuts properly. It's quiet in here. He made
             sure of that.]] },
         S = { id = 'works_stair', name = 'The Head of the Stair', spawn = kit.wild(3700, 3700, 1), light = -30, desc = [[An open stair goes down beside a shaft as thick as a church pillar. MIND YOUR SLEEVES. There's a rag of sleeve on the shaft, and it comes round, and it goes round. A candle's burning on the
             top step in somebody's cap.]] },
@@ -104,8 +101,8 @@ zone:area{
         ['4'] = { like = 'g', name = 'A Flooded Bay', spawn = kit.lair(3701, 3702, 2) },
         R = { id = 'gate_three', name = 'Gate Three', spawn = kit.lair(3700, 3700, 2), light = -60, desc = [[The low gate, the big one. It's all under the ground, black and streaming, and it's what the river leans on. NO. 3. NOT TO BE OPENED WITH FOLK BELOW. The crank's as long as an oar, and it's meant for two,
             or for one that doesn't stop.]] },
-        P = { id = 'pin_loft', name = 'The Upper Pin Loft', spawn = kit.elite(kinds.WARDEN, { kinds.WHEELBOUND }, 2), light = -60, desc = [[A platform, hung on chains, where they knocked the pins out. There's a beam with three holes in, and beside each of them there's a man's name, and a cross where he'd signed for it.]] },
-        E = { id = 'pin_bay', name = 'The Lower Pin Bay', spawn = kit.elite(kinds.WARDEN, { kinds.WHEELBOUND, kinds.HAG }, 3), light = -60, desc = [[Mauls hang here in a rack, three, and two have been taken. There's a stool, a lantern, and a list of who's on and who's off. Everybody's on. The one in the corner looks up, and looks at the
+        P = { id = 'pin_loft', name = 'The Upper Pin Loft', spawn = kit.elite(sm.id.monster('gate_warden'), { sm.id.monster('wheel_bound') }, 2), light = -60, desc = [[A platform, hung on chains, where they knocked the pins out. There's a beam with three holes in, and beside each of them there's a man's name, and a cross where he'd signed for it.]] },
+        E = { id = 'pin_bay', name = 'The Lower Pin Bay', spawn = kit.elite(sm.id.monster('gate_warden'), { sm.id.monster('wheel_bound'), sm.id.monster('weed_hag') }, 3), light = -60, desc = [[Mauls hang here in a rack, three, and two have been taken. There's a stool, a lantern, and a list of who's on and who's off. Everybody's on. The one in the corner looks up, and looks at the
             clock, and he hopes that it's you.]] },
         N = { id = 'chain_room', name = 'The Chain Room', spawn = kit.lair(3700, 3702, 2), light = -60, desc = [[The floor's an iron grating, and you can see down through it into the wheel pit, where something very big, and blue, is keeping still. A gate hangs over it, on a chain, and the chain comes up here
             to a ratchet. PULL, somebody's painted, and an arrow, and MIND OUT BELOW.]] },
@@ -139,7 +136,7 @@ zone:area{
             details = { 'It\'s so loud that it\'s quiet.', 'White feelers come round the corner, and wait.', 'A wave goes along the race, the wrong way.', 'One of the paddles has a brass number on. 14.' } },
         ['5'] = { like = 'p', name = 'A Tail Race', spawn = kit.lair(3701, 3702, 3) },
         ['6'] = { like = 'p', name = 'A Wheel-Slot', spawn = kit.lair(3700, 3702, 3) },
-        V = { id = 'undershots_pit', name = 'The Undershot\'s Pit', spawn = kit.boss(kinds.UNDERSHOT), light = -40, desc = [[The big wheel's race, forty feet of it. There's a shell in here, from one wall to the other, and the wheel goes round just over its back, and has worn a shine on it. The way on is past it, by
+        V = { id = 'undershots_pit', name = 'The Undershot\'s Pit', spawn = kit.boss(sm.id.monster('the_undershot')), light = -40, desc = [[The big wheel's race, forty feet of it. There's a shell in here, from one wall to the other, and the wheel goes round just over its back, and has worn a shine on it. The way on is past it, by
             the wall. High up, through a grating, there's a bit of light, and a gate on a chain, hanging.]] },
         a = { name = 'The Old Works', spawn = kit.wild(3700, 3700, 2), light = -80, detail_pct = 60, texts = {
             [[This is the first of it, two hundred years old, all oak. Shut Wood oak: there are leaves on it, small ones, green, down here. They turn as you go past.]],
@@ -149,7 +146,7 @@ zone:area{
                 same name, and starts again.]] },
             details = { 'He\'s counting, out loud, in there.', 'A coat brushes past you, and there\'s water in it.', 'The wheel slows, and you hold your breath, and it goes on.' } },
         ['7'] = { like = 'a', name = 'A Capstan', spawn = kit.lair(3700, 3700, 3) },
-        W = { id = 'wats_wheel', name = 'Under the Sluice House', spawn = kit.boss(kinds.WAT), light = -20, desc = [[One wheel, three times the height of a man. All the others come down to this. There's a man at it. He's got his back to you, and his feet have worn two holes in the stone. The water's at his ankles. East and
+        W = { id = 'wats_wheel', name = 'Under the Sluice House', spawn = kit.boss(sm.id.monster('wat_sallow')), light = -20, desc = [[One wheel, three times the height of a man. All the others come down to this. There's a man at it. He's got his back to you, and his feet have worn two holes in the stone. The water's at his ankles. East and
             west there are arches, with a windlass in each, and there's nobody at either.]] },
         w = { id = 'windlass_west', name = 'The West Windlass', spawn = kit.wild(3700, 3700, 1), light = -40, desc = [[An iron windlass, with two handles, under an arch. A notice says THIS TO BE MANNED AT ALL TIMES. There's a chair for whoever it was, and he's put a cushion on it. You can see the wheel from here, and
             the water round it.]] },
@@ -161,7 +158,7 @@ zone:area{
 -- the sluice house is locked, and the abbot has the key
 sm.exit.on('before_pass', { map = zone.map, room = zone:room('sluice_door'), dir = 'east' }, function(_, who)
     if who.number then return end
-    for _, i in ipairs(who:carries()) do if i == things.SLUICE_KEY then return end end
+    for _, i in ipairs(who:carries()) do if i == sm.id.item('sluice_key') then return end end
     return 'It doesn\'t move, and it isn\'t rust: it\'s locked. You\'d want something the shape of a crank to turn that.'
 end)
 

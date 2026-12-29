@@ -1,0 +1,16 @@
+{
+  "id": "oakheart_maul",
+  "like": 451,
+  "name": "oakheart maul",
+  "desc": "A lump of oak with a branch for a handle, just as it broke. There's a yard of old rope round it.",
+  "cost": 2300,
+  "currency": "Gold",
+  "mindmg": 10,
+  "maxdmg": 33,
+  "speed": 2400,
+  "accuracy": 0,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

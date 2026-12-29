@@ -1,0 +1,46 @@
+{
+  "id": "wet_slip",
+  "name": "wet slip",
+  "desc": "Clay with too much water in it, standing up by itself. Every now and then there's a face, and it's a different one.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 480,
+  "maxhp": 122,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 33,
+  "dr": 4,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1031,
+  "attacks": [
+    {
+      "name": "slap",
+      "verb": "slaps",
+      "miss_verb": "slops over",
+      "pct": 75,
+      "accuracy": 90,
+      "min": 12,
+      "max": 33,
+      "energy": 1000
+    },
+    {
+      "name": "fill",
+      "verb": "tries to get down the throat of",
+      "miss_verb": "reaches for the face of",
+      "pct": 25,
+      "accuracy": 90,
+      "min": 15,
+      "max": 40,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s oozes in from %s.",
+  "death": "The wet slip runs away in all directions.",
+  "names": { "before": ["dribbling", "grey"], "keep": true }
+}

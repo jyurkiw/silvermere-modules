@@ -1,0 +1,15 @@
+{
+  "id": "drakescale_gauntlets",
+  "like": 1865,
+  "name": "drakescale gauntlets",
+  "desc": "Milk-white scales, each no bigger than a thumbnail. They smoke a little on a warm day.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 77,
+  "dr": 15,
+  "abilities": [
+    { "name": "ColdDefence", "value": 6 },
+    { "name": "MinLevel", "value": 44 }
+  ]
+}

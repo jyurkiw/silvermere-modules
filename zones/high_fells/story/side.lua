@@ -7,6 +7,7 @@ local words = sm.require('packs.high_fells.story.words')
 sm.require('packs.high_fells.story.main')
 local story, see, item, items = book.story, book.see, book.item, book.items
 local function on(key) return function(p) return story:state(p, key) == 'active' end end
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'salve', name = 'Good for Burns', short = 'Fire glands', level = 33,
@@ -19,7 +20,7 @@ story:quest{
     pay = { exp = 250000, gold = 55 },
     again = { exp = 20000, gold = 30, done = 'Wenna sits on the lid, with a book. "Same again whenever you like," she says. Thump.' },
 }
-story:giver{ clause = 'high_fells_wenna', quests = { 'salve' }, idle = '"Five at a time," says Wenna.' }
+M.wenna = story:giver{ quests = { 'salve' }, idle = '"Five at a time," says Wenna.' }
 
 story:quest{
     key = 'buckles', name = 'Barrel Hoops', short = 'Buckles', level = 34,
@@ -32,7 +33,7 @@ story:quest{
     pay = { exp = 300000, gold = 70 },
     again = { exp = 25000, gold = 40, done = 'Bang, bang, bang, bang, bang. "I\'ll need a longer wall," says Colm.' },
 }
-story:giver{ clause = 'high_fells_colm', quests = { 'buckles' }, idle = '"Five a time," says Colm.' }
+M.colm = story:giver{ quests = { 'buckles' }, idle = '"Five a time," says Colm.' }
 
 story:quest{
     key = 'calf', name = 'Short, One Calf', short = 'The bell', level = 35,
@@ -45,7 +46,7 @@ story:quest{
     pay = { exp = 350000, gold = 40 },
 }
 words.find{ room = 'scree_gap', what = { 'bell' }, item = 'calf_bell', may = on('calf'), line = 'You pick the bell out of the stones. Tonk.', no = 'It\'s a cow\'s. She might come back for it.' }
-story:giver{ clause = 'high_fells_odd_calf', quests = { 'calf' }, idle = '"What calf?" says Odd, and winks. It\'s like a barn door.' }
+M.odd_calf = story:giver{ quests = { 'calf' }, idle = '"What calf?" says Odd, and winks. It\'s like a barn door.' }
 
 story:quest{
     key = 'names', name = 'Who They Were', short = 'The wren', level = 35,
@@ -57,7 +58,7 @@ story:quest{
     done = { '"How was he?" says Old Bera. You say that he had his chin on his fist. "He always does that," she says. "It means that he\'s asleep."', 'The wren brings you a hazelnut. It\'s had to go some way for it.' },
     pay = { exp = 350000, gold = 35 },
 }
-story:giver{ clause = 'high_fells_bera_names', quests = { 'names' }, idle = '"They liked you," says Old Bera. A cloud goes by. "Not Drum."' }
+M.bera_names = story:giver{ quests = { 'names' }, idle = '"They liked you," says Old Bera. A cloud goes by. "Not Drum."' }
 
 story:quest{
     key = 'feathers', name = 'A Hole in a Cloak', short = 'Feathers', level = 36,
@@ -70,7 +71,7 @@ story:quest{
     pay = { exp = 400000, gold = 60 },
     again = { exp = 30000, gold = 40, done = 'There\'s another hole. "That\'s Boswell," says Fenn. "He\'s sorry."' },
 }
-story:giver{ clause = 'high_fells_fenn', quests = { 'feathers' }, idle = '"Six to a hole," says Fenn.' }
+M.fenn = story:giver{ quests = { 'feathers' }, idle = '"Six to a hole," says Fenn.' }
 
 story:quest{
     key = 'egg', name = 'Don\'t Shake It', short = 'The egg', level = 36,
@@ -83,7 +84,7 @@ story:quest{
         'It takes about a minute. There\'s a tap, and a crack, and something wet and furious puts its head out and bites the first thing that it sees. That\'s you. "Oh, you\'re LUCKY," says Fenn. "That\'s for life."' },
     pay = { exp = 500000, gold = 55, items = items('keepers_ring') },
 }
-story:giver{ clause = 'high_fells_fenn_egg', quests = { 'egg' }, idle = '"She\'s eaten a boot," says Fenn. She\'s proud of it. "She asks after you."' }
+M.fenn_egg = story:giver{ quests = { 'egg' }, idle = '"She\'s eaten a boot," says Fenn. She\'s proud of it. "She asks after you."' }
 
 story:quest{
     key = 'steel', name = 'It Hums', short = 'Fell steel', level = 38,
@@ -96,7 +97,7 @@ story:quest{
         .. 'gently. "Well, THEN."' },
     pay = { exp = 600000, gold = 135 },
 }
-story:giver{ clause = 'high_fells_jess', quests = { 'steel' }, idle = '"I\'ve waited this long," says Jess. "I might get my hair done."' }
+M.jess = story:giver{ quests = { 'steel' }, idle = '"I\'ve waited this long," says Jess. "I might get my hair done."' }
 
 story:quest{
     key = 'lamps', name = 'Four Hundred Hooks', short = 'Lamps', level = 38, after = { 'bread' },
@@ -109,7 +110,7 @@ story:quest{
     pay = { exp = 600000, gold = 70 },
     again = { exp = 60000, gold = 60, done = 'Nib hangs them along the row, and stands on the stool to get the last one straight. He knew all of them. He tells you something about each.' },
 }
-story:giver{ clause = 'high_fells_nib_lamps', quests = { 'lamps' }, idle = '"Eight at a time," says Nib, "or I lose count."' }
+M.nib_lamps = story:giver{ quests = { 'lamps' }, idle = '"Eight at a time," says Nib, "or I lose count."' }
 
 story:quest{
     key = 'game', name = 'Dwarves and Giants', short = 'The game', level = 38, after = { 'bread' },
@@ -127,7 +128,7 @@ words.find{ room = 'school_corner', what = { 'giantess', 'queen', 'piece' }, ite
 words.find{ room = 'armoury_end', what = { 'dwarf', 'smith', 'piece' }, item = 'piece_smith', may = on('game'), line = 'You get two fingers in under the glass, where a giant couldn\'t, and hook him out.', no = 'He\'s the last one in there. It\'d be a shame, with nowhere to put him.' }
 words.find{ room = 'foremans_hut', what = { 'dwarf', 'cook', 'piece' }, item = 'piece_cook', may = on('game'), line = 'You take the cook, and put a stone on the papers instead.', no = 'The papers would only blow about.' }
 words.find{ room = 'skarns_seat', what = { 'king', 'giant', 'piece' }, item = 'piece_king', may = on('game'), line = 'You take the grey king off the stump. There\'s a clean round place under him in the frost.', no = 'It looks as if whoever it is hasn\'t finished.' }
-story:giver{ clause = 'high_fells_nib_game', quests = { 'game' }, idle = '"Again?" says Nib. The board\'s out already.' }
+M.nib_game = story:giver{ quests = { 'game' }, idle = '"Again?" says Nib. The board\'s out already.' }
 
 story:quest{
     key = 'rent', name = 'A Cask, a Cheese and a Song', short = 'The rent', level = 39, after = { 'press' },
@@ -152,6 +153,6 @@ words.on{ word = 'sing', room = 'orms_stone', what = { 'song', 'rent' }, bare = 
     p:say_room(p.name .. ' sings to a stone. It ought to be sillier than it is.')
     story:deed(p, 'rent', 'sung')
 end }
-story:giver{ clause = 'high_fells_odd_rent', quests = { 'rent' }, idle = '"It\'s all paid UP," says Odd, to everybody.' }
+M.odd_rent = story:giver{ quests = { 'rent' }, idle = '"It\'s all paid UP," says Odd, to everybody.' }
 
-return story
+return M

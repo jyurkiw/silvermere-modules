@@ -5,12 +5,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.sallow_mere.story.book')
 local zone = sm.require('packs.sallow_mere.zone')
-local kinds = sm.require('packs.sallow_mere.monsters.town')
-local things = sm.require('packs.sallow_mere.items.things')
-local gear = sm.require('packs.sallow_mere.items.gear')
 sm.require('packs.sallow_mere.areas.f_streets')
 sm.require('packs.sallow_mere.story.west')
 local story = book.story
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SERIES = 'The Sallow Mere'
 
@@ -23,9 +21,9 @@ story:quest{
         'now, going round the square, saying that all\'s well. The BELLMAN. He\'s got a key on his belt, and there\'s an iron door in the moot hall, and that\'s where they wrote',
         'things down. When he stops and asks you, there\'s a right answer. You just LOOK at the CLOCK, and SAY it. If you don\'t, he tolls you."' },
     waiting = '"Down the stairs, when it\'s out," says Pip. "In the square. What\'s the hour? he says. And you SAY it. It\'s always the same one."',
-    objectives = { { id = 'bellman', kind = 'kill', count = 1, monsters = { kinds.BELLMAN }, text = 'The Bellman silenced' },
-        { id = 'watch', kind = 'kill', count = 8, monsters = { kinds.WATCHMAN }, text = 'Drowned watchmen relieved' } },
-    bring = { { item = things.MOOT_KEY, text = 'the moot hall key', take = false } },
+    objectives = { { id = 'bellman', kind = 'kill', count = 1, monsters = { sm.id.monster('the_bellman') }, text = 'The Bellman silenced' },
+        { id = 'watch', kind = 'kill', count = 8, monsters = { sm.id.monster('drowned_watchman') }, text = 'Drowned watchmen relieved' } },
+    bring = { { item = sm.id.item('moot_key'), text = 'the moot hall key', take = false } },
     done = {
         '"Paid?" says Pip. "He was PAID? To wait till somebody told him?" He looks down the chimney, for a good while.',
         '"They\'d have been in their nightshirts," he says. "They ARE in their nightshirts. I thought it was just what they wore."' },
@@ -41,7 +39,7 @@ story:quest{
         'Read it to him. And if my mother\'s in it, would you tell me what she was called?"' },
     waiting = '"The iron door in the moot hall," says somebody, "and down, and west, and right to the end. The BOOK. Then Brother Oswin, at the abbey\'s door."',
     places = { { id = 'room', room = zone:room('the_strongroom'), text = 'The strongroom found' } },
-    bring = { { item = things.REGISTER, text = 'the register of Sallow', take = false } },
+    bring = { { item = sm.id.item('register'), text = 'the register of Sallow', take = false } },
     done = {
         'Brother Oswin reads the last page with his finger under it. When he gets to the abbot he reads that line twice.',
         '"Three hundred crowns," he says. "For beds. He told us that nobody\'d asked. I stood here. I said, Father, they\'re knocking, and he said, it\'s the wind, Oswin." He',
@@ -49,19 +47,19 @@ story:quest{
     pay = { exp = 160000, gold = 220 },
 }
 
-story:giver{ clause = 'sallow_mere_pip', quests = { 'town' }, ends = { 'moll' }, starts = { 'book' }, idle = book.news{
+M.pip = story:giver{ quests = { 'town' }, ends = { 'moll' }, starts = { 'book' }, idle = book.news{
     { 'winter_march:answer', '"Gull says that you went to the top of the world," says Pip. "Does it move? No? Not even there?"' },
     { 'sallow_mere:sluice', '"I went down," says Pip. "I put my foot on it. It\'s HARD. And then I couldn\'t think of anything else to do, so I came back up. I\'ll try again tomorrow."' },
     { '"They walk about just the same," says Pip. "But he doesn\'t tell them it\'s all right any more. I think that it\'s better."' },
 } }
 
 book.act{ words = { { 'take', 3 }, { 'get', 1 } }, things = { book = true, register = true }, rooms = { 'the_strongroom' }, run = function(p)
-    if book.has(p, things.REGISTER) > 0 then p:tell('You\'ve got it. He\'s still got his finger out, on the place where the line was.') return end
+    if book.has(p, sm.id.item('register')) > 0 then p:tell('You\'ve got it. He\'s still got his finger out, on the place where the line was.') return end
     if story:state(p, 'book') == nil then
         p:tell('You put your hand out for it. Clerk Pyle looks at you, and at the door, and shakes his head. He\'d want to know who sent you.')
         return
     end
-    p:give(things.REGISTER)
+    p:give(sm.id.item('register'))
     p:tell('Clerk Pyle lifts his finger off the line. He blots it. He turns the book round on the desk so that it faces you, and for the first time in twenty-two years he puts down his pen.', 'green')
     p:say_room(p.name .. ' takes the register from the desk, and the clerk lets it go.')
 end }
@@ -77,15 +75,15 @@ story:quest{
         'better arrows than I had. I\'ve nearly the whole of it, out of what they say in front of me. I want her boatswain\'s TALLY. He keeps it on him. If you could also see to it',
         'that a dozen or so of these TRADERS weren\'t able to lift anything, it\'d be the first good night that the camp\'s had this year."' },
     waiting = '"The boatswain\'s TALLY," says the Ensign, "and a dozen of the traders. I\'ll carry on here. I\'m up to October."',
-    objectives = { { id = 'traders', kind = 'kill', count = 12, monsters = { kinds.TRADER }, text = 'Wet traders stopped' } },
-    bring = { { item = things.KEGS_LEDGER, text = 'the boatswain\'s tally' } },
+    objectives = { { id = 'traders', kind = 'kill', count = 12, monsters = { sm.id.monster('wet_trader') }, text = 'Wet traders stopped' } },
+    bring = { { item = sm.id.item('kegs_ledger'), text = 'the boatswain\'s tally' } },
     done = {
         'The Ensign runs the string through his fingers with his lips moving. "It balances," he says. "To the arrow. She\'s scrupulous, you know."',
         'He puts his foot against the tea chest, and pulls, and the staple comes out of the wood like a tooth. He\'s been able to do that for a month.',
         '"There," he says. "Now I\'m finished. Would you take this? I shan\'t be properly dressed without it, but then, look at me."' },
-    pay = { exp = 90000, gold = 200, items = { gear.ENSIGNS_GORGET } },
+    pay = { exp = 90000, gold = 200, items = { sm.id.item('ensigns_gorget') } },
 }
-story:giver{ clause = 'sallow_mere_ensign', quests = { 'kegs' }, idle = '"I\'m only waiting for the tide," says the Ensign, "and for somebody to tell me it\'s Thursday. I go on a Thursday."' }
+M.ensign = story:giver{ quests = { 'kegs' }, idle = '"I\'m only waiting for the tide," says the Ensign, "and for somebody to tell me it\'s Thursday. I go on a Thursday."' }
 
 -- ---------------------------------------------------------------- Agnes's one light
 
@@ -103,9 +101,9 @@ story:quest{
         'Agnes stands on her rock, and turns all the way round, slowly, with her hand up to her eyes. It\'s dark everywhere, but here.',
         '"One," she says. "Oh, that\'s right. That\'s how you do it." She sits down next to the eleven stones. "I was ASLEEP," she tells them, and it\'s just a thing that happened.',
         'By and by she gets up, and trims it. "You have the other lamp," she says. "I only need the one."' },
-    pay = { exp = 85000, gold = 80, items = { gear.AGNES_LAMP } },
+    pay = { exp = 85000, gold = 80, items = { sm.id.item('agnes_lamp') } },
 }
-story:giver{ clause = 'sallow_mere_agnes', quests = { 'lights' }, idle = book.news{
+M.agnes = story:giver{ quests = { 'lights' }, idle = book.news{
     { 'sallow_mere:sluice', '"There were two boats, last night," says Agnes. "They both came in here. That\'s two. That\'s thirteen, if you count from the other side."' },
     { '"That\'s one," says Agnes. She holds it up, and swings it three times.' },
 } }
@@ -129,23 +127,23 @@ story:quest{
         'And he turned back. There must be a blue door down there. Is there anything in it that\'s SMALL?"' },
     waiting = '"A blue door," says Pip. "It\'ll be off Abbey Street. The slater came from that side. Only something small."',
     places = { { id = 'door', room = zone:room('the_blue_door'), text = 'The blue door found' } },
-    bring = { { item = things.BLUE_RIBBON, text = 'something of hers' } },
+    bring = { { item = sm.id.item('blue_ribbon'), text = 'something of hers' } },
     done = {
         'You tell him about the drip in the paint. You tell him the chair\'s still on the table. In the register, you say, there\'s a Rose Wharton, Abbey Lane, one expected.',
         '"Rose," says Pip. He tries it, up and down. He ties the ribbon round his wrist, and then he looks at it as if it might say something.',
         '"She painted it for me," he says. "I was the visitor."' },
-    pay = { exp = 90000, gold = 60, items = { gear.PIPS_BOATHOOK } },
+    pay = { exp = 90000, gold = 60, items = { sm.id.item('pips_boathook') } },
 }
-story:giver{ clause = 'sallow_mere_pip_mother', quests = { 'mother' }, idle = function(p)
+M.pip_mother = story:giver{ quests = { 'mother' }, idle = function(p)
     p:tell(story:state(p, 'mother') == 'complete' and '"Rose Wharton\'s boy," says Pip. "That\'s who I am. I looked it up. I mean, you did."'
         or '"I had one," says Pip. "Everybody\'s got to have had one. I don\'t know you well enough yet."')
 end }
 
 book.act{ words = { { 'take', 3 }, { 'get', 1 }, { 'untie', 3 } }, things = { ribbon = true, blue = true, bow = true }, rooms = { 'the_blue_door' }, run = function(p)
-    if book.has(p, things.BLUE_RIBBON) > 0 then p:tell('You\'ve got it.') return end
+    if book.has(p, sm.id.item('blue_ribbon')) > 0 then p:tell('You\'ve got it.') return end
     if story:state(p, 'mother') ~= 'active' then p:tell('It\'s for somebody. It\'s been tied by a person who was thinking about them.') return end
     if not book.alone(p) then return end
-    p:give(things.BLUE_RIBBON)
+    p:give(sm.id.item('blue_ribbon'))
     p:tell('It\'s a proper bow, and it comes undone with one pull, as it was meant to.')
     p:say_room(p.name .. ' unties a blue ribbon from the cradle.')
 end }
@@ -162,25 +160,25 @@ story:quest{
         'not at school then his parents have him. That\'s where I should look. They\'ll have picked up the SLATE. They won\'t want to give it to you, and who could blame them?',
         'I need FIVE. And then I can CALL the ROLL. No. I can\'t. Every time I get to the end of it I start to," and she looks at her cuffs. "Would you CALL it?"' },
     waiting = '"Five slates," says Mistress Crane, "and then, if you\'d be so kind, CALL the ROLL. Clearly. They\'re at the back."',
-    bring = { { item = things.SLATE, count = 5, text = 'children\'s slates' } },
+    bring = { { item = sm.id.item('slate'), count = 5, text = 'children\'s slates' } },
     deeds = { { id = 'called', text = 'The roll called' } },
     done = {
         'There are eighteen empty pegs. The door\'s open, on to the lane, and there\'s a bit of sun in it, that you\'d swear wasn\'t there. You can hear them, going off up the hill.',
         '"No running," says Mistress Crane. She takes the pins out of her hair, one by one, and lays them in the tray for the chalk. "You\'ve a good voice," she says. "You may be',
         'monitor." When you look up from what she\'s put in your hand she\'s wiping the board. She stops at the cart. She leaves that.' },
-    pay = { exp = 125000, gold = 80, items = { gear.SCHOOL_SLATE } },
+    pay = { exp = 125000, gold = 80, items = { sm.id.item('school_slate') } },
     again = { exp = 6000, gold = 40, done = '"Another?" says Mistress Crane. "I wondered whose that peg was."' },
 }
-story:giver{ clause = 'sallow_mere_crane', quests = { 'roll' }, idle = '"School\'s over," says Mistress Crane. "I\'m only tidying up. But if there should be any more slates, I\'d like to have them all."' }
+M.crane = story:giver{ quests = { 'roll' }, idle = '"School\'s over," says Mistress Crane. "I\'m only tidying up. But if there should be any more slates, I\'d like to have them all."' }
 
 book.act{ words = { { 'call', 3 }, { 'read', 4 } }, things = { roll = true, names = true, register = true }, rooms = { 'the_school' }, run = function(p, thing)
     if thing == 'register' then return false end
     if story:state(p, 'roll') ~= 'active' then p:tell('"In a moment," says Mistress Crane. "We\'re not all here."') return end
-    if book.has(p, things.SLATE) < 5 then p:tell('You begin. "Here, miss." "Here, miss." Then there\'s one that doesn\'t say anything, and Mistress Crane puts her hand on your arm. You haven\'t got all the slates.') return end
+    if book.has(p, sm.id.item('slate')) < 5 then p:tell('You begin. "Here, miss." "Here, miss." Then there\'s one that doesn\'t say anything, and Mistress Crane puts her hand on your arm. You haven\'t got all the slates.') return end
     if story:did(p, 'roll', 'called') then p:tell('You\'ve called it. They\'ve gone.') return end
     for _, line in ipairs(ROLL) do p:tell(line, 'cyan') end
     p:say_room(p.name .. ' calls a list of children\'s names, and they\'re answered.')
     story:deed(p, 'roll', 'called')
 end }
 
-return true
+return M

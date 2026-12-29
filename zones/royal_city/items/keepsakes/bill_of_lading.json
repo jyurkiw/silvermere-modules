@@ -1,0 +1,9 @@
+{
+  "id": "bill_of_lading",
+  "like": 486,
+  "name": "bill of lading",
+  "desc": "It has been wet, and dried flat under something heavy.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

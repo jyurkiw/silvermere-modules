@@ -1,0 +1,18 @@
+{
+  "id": "rookers_knife",
+  "like": 67,
+  "name": "Rooker's persuader",
+  "desc": "A long thin knife with a grip of black horn. Fifty-one small notches go up the back of the blade, in fives, and one over.",
+  "cost": 1600,
+  "currency": "Gold",
+  "mindmg": 5,
+  "maxdmg": 17,
+  "speed": 1250,
+  "accuracy": 6,
+  "abilities": [
+    { "name": "BackstabAv", "value": 12 },
+    { "name": "BackstabMax", "value": 5 },
+    { "name": "MinLevel", "value": 17 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

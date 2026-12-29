@@ -5,13 +5,11 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local zone = sm.require('packs.west_wood.zone')
 local kit = sm.require('packs.west_wood.kit')
-local people = sm.require('packs.west_wood.monsters.people')
-local kinds = sm.require('packs.west_wood.monsters.ring')
 local rb = kit.rb
 
 local WILD, OAKS = kit.wild(2500, 2502, 1), kit.wild(2501, 2502, 2)
 local ASKERS = kit.lair(2500, 2500, 2)
-local OAK = kit.elite(kinds.WALKING_OAK, { kinds.MISTLETOE }, 2)
+local OAK = kit.elite(sm.id.monster('walking_oak'), { sm.id.monster('mistletoe_sprite') }, 2)
 local DIM = -50
 
 zone:area{
@@ -113,7 +111,7 @@ zone:area{
             [[A long staff has been driven into the ground with a cord on it, and the cord's got a knot for every time
                 he heard them. It's all knots. There's a second staff next to it.]] } },
         ['4'] = { like = 'y', spawn = ASKERS },
-        F = { id = 'listening_yew', name = 'The Listening Yew', light = -100, spawn = kit.boss(kinds.FATHER_YEW), desc = [[One
+        F = { id = 'listening_yew', name = 'The Listening Yew', light = -100, spawn = kit.boss(sm.id.monster('father_yew')), desc = [[One
             yew, hollow, forty feet round, and a man could lie down in it. He's worn a place at the bottom for his
             head. Three askers kneel by the wall. A silver cup's on a ledge, by itself, with a clean cloth under it.
             If you hold quite still you can hear it: left, right, left, right.]] },
@@ -125,7 +123,7 @@ zone:area{
             [[Alders have begun to stand among the oaks, with their feet wet. They're all leaning over the way to look
                 at whoever's coming. A few have been wounded, and it's red.]] } },
         ['6'] = { like = 'd', spawn = ASKERS },
-        E = { id = 'elders_hut', name = 'Sister Elder\'s Hut', light = 0, flags = kit.SAFE, spawn = kit.person(people.ELDER), desc = [[Six
+        E = { id = 'elders_hut', name = 'Sister Elder\'s Hut', light = 0, flags = kit.SAFE, spawn = kit.person(sm.id.monster('sister_elder')), desc = [[Six
             live hazels have been bent over and tied for a roof, and it's in leaf. There's a pot on a fire, a stool,
             and a bed. A string of onions hangs by the door. It's so ordinary that you want to sit down, and there's a
             second stool.]] },

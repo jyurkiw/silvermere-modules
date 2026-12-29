@@ -4,12 +4,11 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
-local kinds = sm.require('packs.west_wood.monsters.roots')
 sm.require('packs.west_wood.areas.roots')
 
 local EVERY, LOW, HIGH = 6, 45, 75
 
-local fighting = fight.on{ boss = kinds.LACE_KING, room = 'kings_hall', round = function(f)
+local fighting = fight.on{ boss = sm.id.monster('bootlace_king'), room = 'kings_hall', round = function(f)
     if f.shaking then
         f.shaking = false
         f:tell('The Bootlace King shakes. The dust comes down off every tier at once, yellow and slow, till you can\'t see your hands.', 'yellow')

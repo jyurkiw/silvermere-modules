@@ -1,0 +1,54 @@
+{
+  "id": "dilly_crouch",
+  "name": "Dilly Crouch",
+  "desc": "A small brisk woman with charcoal behind both ears. She does the tally on the wall, because paper burns, and she's run out of one wall.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 160,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 75,
+      "min": 6,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Dilly Crouch falls, and takes a shelf of mugs with her.",
+  "greeting": "\"I'll buy it if it's dead, and I'll sell it if it isn't nailed down,\" says Dilly. \"SELL, BUY, LIST. HIDES are dear. BUTTONS aren't, but bring them, they're ours.\"",
+  "answers": [
+    {
+      "keyword": "HIDES",
+      "text": "\"Boar or wolf. The boar goes for boots, and the wolf goes to Fourways, and comes back as a hat.\""
+    },
+    {
+      "keyword": "BUTTONS",
+      "text": "\"Those SPRITES. They've had every button in the camp. We're all on string.\""
+    },
+    {
+      "keyword": "SPRITES",
+      "text": "\"They won't hurt you if you've nothing shiny. You've a sword? Well, then.\""
+    },
+    {
+      "keyword": "OUTSIDE",
+      "text": "\"Hob goes out to the crossroads with a sled, once a month. He asks, and it lets him. It's never been told not to let us OUT.\""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "unsent_letter",
+  "like": 486,
+  "name": "letter that couldn't be sent",
+  "desc": "A soldier's letter, folded in three, and sealed with candle. There's no stamp on it. There wasn't a post.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

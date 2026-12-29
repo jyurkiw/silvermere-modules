@@ -1,0 +1,53 @@
+{
+  "id": "the_undershot",
+  "notes": "A boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "the Undershot",
+  "desc": "When they built the wheel pit there was something in it already, about as long as your hand. It's had two hundred years of whatever comes down a mill race. It fills the pit from wall to wall now, blue-black, and the wheel turns over the top of it. It's got used to the noise.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 5550,
+  "maxhp": 1811,
+  "hpregen": 35,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 7,
+  "magicres": 67,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 85,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "closes a claw on",
+      "miss_verb": "snaps a claw at",
+      "pct": 60,
+      "accuracy": 109,
+      "min": 55,
+      "max": 146,
+      "energy": 1000
+    },
+    {
+      "name": "blow2",
+      "verb": "sweeps its tail through",
+      "miss_verb": "sweeps its tail at",
+      "pct": 40,
+      "accuracy": 109,
+      "min": 55,
+      "max": 146,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "undershot_shell", "pct": 30 },
+    { "item": "undershot_claw", "pct": 35 },
+    { "item": "undershot_eye", "pct": 35 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Undershot settles, and goes on settling, and the wheel comes down on it, and stops, and then turns again."
+}

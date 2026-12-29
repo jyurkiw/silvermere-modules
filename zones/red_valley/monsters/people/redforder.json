@@ -1,0 +1,51 @@
+{
+  "id": "redforder",
+  "name": "villager",
+  "desc": "A woman with her skirts pinned up, carrying a bucket across the roofs by a plank. She doesn't look down. It isn't that she minds the height. She knew them.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 50,
+  "maxhp": 80,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bucket",
+      "verb": "swings a bucket into",
+      "miss_verb": "swings a bucket at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 3,
+      "max": 12,
+      "energy": 600
+    }
+  ],
+  "arrive": "%s walks in from %s.",
+  "death": "The villager's bucket goes rolling down the thatch.",
+  "names": { "before": ["sunburnt", "elderly", "broad"], "keep": true },
+  "greeting": "\"You'll want the BELFRY, for the brother, or OSRIC in the loft,\" says the woman. \"If you hear a door go, underneath, it's only the wind.\" She thinks. \"There's no wind underneath.\"",
+  "answers": [
+    {
+      "keyword": "BELFRY",
+      "text": "\"Sticks up in the middle. You can't miss it, it's the only thing we've got that does.\""
+    },
+    { "keyword": "OSRIC", "text": "\"He'll sharpen anything.\"" },
+    {
+      "keyword": "BELL",
+      "text": "\"That's the supper bell. Up at the manor. Nobody rings it. And some nights they GO.\""
+    },
+    {
+      "keyword": "GO",
+      "text": "\"Ours. Out of the ground, with their hair combed, up through the apples. They're only late.\" She shifts the bucket. \"I'd not get in their way, and I'd not think much of anybody who did.\""
+    }
+  ]
+}

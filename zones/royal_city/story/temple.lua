@@ -2,9 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.temple')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_tmp', name = 'The Weight of a Coffin', short = 'The weight of a coffin', series = 'The Seals of Highcrown', step = 5, level = 28,
@@ -30,7 +29,7 @@ story:quest{
     },
     pay = { exp = 260000, gold = 110, items = { sm.id.item('seal_temple') } }, mark = 'turnips',
 }
-story:giver{ clause = 'royal_city_ebba', quests = { 'seal_tmp' }, idle = '"I\'m putting them back," says Sister Ebba. "One at a time. I\'ve done nine."' }
+M.ebba = story:giver{ quests = { 'seal_tmp' }, idle = '"I\'m putting them back," says Sister Ebba. "One at a time. I\'ve done nine."' }
 
 story:quest{
     key = 'almoner', name = 'A Little Previous', short = 'A little previous', level = 29, after = { 'seal_tmp' },
@@ -44,7 +43,7 @@ story:quest{
         .. 'difference between us."',
     pay = { exp = 200000, gold = 200 }, mark = 'almoner',
 }
-story:giver{ clause = 'royal_city_ebba_almoner', quests = { 'almoner' }, idle = '"He\'s on the end of the row," says Sister Ebba. "Nobody\'s nicked the plate."' }
+M.ebba_almoner = story:giver{ quests = { 'almoner' }, idle = '"He\'s on the end of the row," says Sister Ebba. "Nobody\'s nicked the plate."' }
 
 story:quest{
     key = 'candle', name = 'Down off the Roof', short = 'Down off the roof', level = 28,
@@ -57,4 +56,6 @@ story:quest{
     done = 'The verger lights a candle, looks up, and waits. Nothing drops on him. "Oh," he says. He goes off down the nave, lighting them, faster and faster.',
     pay = { exp = 120000, gold = 60 },
 }
-story:giver{ clause = 'royal_city_luke', quests = { 'candle' }, idle = '"It rained on Friday," says the verger, "and it all went down the walls. I didn\'t like to complain."' }
+M.luke = story:giver{ quests = { 'candle' }, idle = '"It rained on Friday," says the verger, "and it all went down the walls. I didn\'t like to complain."' }
+
+return M

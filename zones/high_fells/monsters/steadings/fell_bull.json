@@ -1,0 +1,51 @@
+{
+  "id": "fell_bull",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "fell bull",
+  "desc": "A bull that a giant can look in the eye. It has hair down to its knees, and a crow asleep on it. The crow has just got up.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 520,
+  "maxhp": 506,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5202,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "gores",
+      "miss_verb": "hooks a horn at",
+      "pct": 65,
+      "accuracy": 118,
+      "min": 22,
+      "max": 59,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "tramples",
+      "miss_verb": "thunders past",
+      "pct": 35,
+      "accuracy": 118,
+      "min": 47,
+      "max": 124,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "bull_horn", "pct": 30 },
+    { "item": "bullhide_shield", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s, and so does some of the wall.",
+  "death": "The bull goes down on its knees, and then over, and the ground jumps.",
+  "names": { "before": ["red", "shaggy", "one-horned"], "keep": true }
+}

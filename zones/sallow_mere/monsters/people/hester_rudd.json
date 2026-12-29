@@ -1,0 +1,51 @@
+{
+  "id": "hester_rudd",
+  "name": "Hester Rudd",
+  "desc": "A round, pink, cheerful woman with her sleeves pinned up. There's a leech on each forearm, and she's talking to one of them.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 15,
+  "exp": 60,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 35,
+  "dr": 3,
+  "magicres": 65,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "cuts",
+      "miss_verb": "swings a knife at",
+      "pct": 100,
+      "accuracy": 85,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Hester Rudd says \"Oh, now,\" and goes down among the jars.",
+  "greeting": "\"In you come, mind the jars,\" says Hester Rudd. \"BUY HEALING, and I'll have you mended while you count to ten. It's the LEECHES. They're wonderful. I'm nearly out.\"",
+  "answers": [
+    {
+      "keyword": "LEECH",
+      "text": "Hester's face lights up.",
+      "run": { "lua": "answers.hester", "notes": "Gives and ends quests, or talks about them." }
+    },
+    {
+      "keyword": "FEVER",
+      "text": "\"Off the wels, that is, and the clouds of midge. Silas keeps a bottle for it. I'd have it by me, past the reeds.\""
+    },
+    {
+      "keyword": "ABBEY",
+      "text": "\"They were spared, weren't they? The water stopped at the door. It was all that praying.\" She sounds as if she's heard somebody say so, and wasn't sure.\""
+    }
+  ]
+}

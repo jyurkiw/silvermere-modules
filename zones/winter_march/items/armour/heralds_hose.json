@@ -1,0 +1,13 @@
+{
+  "id": "heralds_hose",
+  "like": 830,
+  "name": "rime herald's hose",
+  "desc": "One leg's white, and so is the other. They'd tell you that there's a difference.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 52,
+  "abilities": [
+    { "name": "MinLevel", "value": 48 }
+  ]
+}

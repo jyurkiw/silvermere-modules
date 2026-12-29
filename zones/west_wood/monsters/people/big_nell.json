@@ -1,0 +1,49 @@
+{
+  "id": "big_nell",
+  "name": "Big Nell",
+  "desc": "She's stirring a pot you could bath in. She tastes it, thinks, and puts in a handful of something that was growing next to the fire.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 200,
+  "maxhp": 260,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "ladle",
+      "verb": "ladles",
+      "miss_verb": "swings a ladle at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Big Nell says that somebody will have to watch that, and falls.",
+  "greeting": "\"It's stew,\" says Big Nell. \"Ask me what's in it if you like. It'd be BACON, if anybody round here had any nerve.\"",
+  "answers": [
+    {
+      "keyword": "BACON",
+      "text": "Big Nell stops stirring.",
+      "run": { "lua": "answers.nell", "notes": "Quests (story/camp.lua): gives and ends sow." }
+    },
+    {
+      "keyword": "SOW",
+      "text": "Big Nell stops stirring.",
+      "run": { "lua": "answers.nell", "notes": "Quests (story/camp.lua): gives and ends sow." }
+    },
+    { "keyword": "STEW", "text": "\"Rabbit. It was a big rabbit.\"" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "raw_ore",
+  "like": 486,
+  "name": "lump of raw ore",
+  "desc": "Grey and heavy, with a bloom on it like a plum.",
+  "weight": 120,
+  "cost": 34,
+  "currency": "Gold",
+  "limit": 0
+}

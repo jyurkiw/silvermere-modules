@@ -1,0 +1,16 @@
+{
+  "id": "ash_pole",
+  "like": 100,
+  "name": "ash pole",
+  "desc": "A straight pole out of the coppice, peeled, with the bark left on for a grip. It has a hum in it if you hold it lightly.",
+  "cost": 600,
+  "currency": "Gold",
+  "mindmg": 4,
+  "maxdmg": 14,
+  "speed": 1250,
+  "abilities": [
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

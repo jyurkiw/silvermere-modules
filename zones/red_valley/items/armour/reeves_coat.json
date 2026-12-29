@@ -1,0 +1,17 @@
+{
+  "id": "reeves_coat",
+  "like": 14,
+  "name": "reeve's mail coat",
+  "desc": "Fine mail, worn for twenty years under a good coat by a man who collected rents. There's a dent over each kidney.",
+  "weight": 550,
+  "cost": 800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 200,
+  "dr": 50,
+  "abilities": [
+    { "name": "Dodge", "value": -5 },
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Stealth", "value": -5 }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "moleskin_gloves",
+  "like": 40,
+  "name": "moleskin gloves",
+  "desc": "Black, and as soft as breath, and much too large until you put them on.",
+  "weight": 30,
+  "cost": 350,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 30,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 10 },
+    { "name": "Stealth", "value": 3 }
+  ]
+}

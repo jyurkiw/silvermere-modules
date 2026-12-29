@@ -1,0 +1,17 @@
+{
+  "id": "duchess_ribbon",
+  "like": 190,
+  "name": "first-prize ribbon",
+  "desc": "A blue satin ribbon with FIRST on it in gold thread. It has been round the neck of the biggest pig in the world, and it has made itself at home there.",
+  "weight": 5,
+  "cost": 600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 12,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 12 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "eft_spear",
+  "like": 1293,
+  "name": "eft spear",
+  "desc": "Bog oak, black as coal, with a row of pike's teeth let in down each side.",
+  "cost": 2300,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 32,
+  "speed": 3100,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 22 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "furnace_imp",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "furnace imp",
+  "desc": "It's about knee high, and lives in the draught of a furnace, and it's bored. It has a pair of tongs. It wants to see what you look like when you're soft.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 276,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4203,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "nips",
+      "miss_verb": "snaps red-hot tongs at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 11,
+      "max": 28,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "imp_sparks", "pct": 30, "level": 28 }
+  ],
+  "arrive": "%s hops in from %s.",
+  "death": "The imp goes out with a small, rude noise.",
+  "names": { "before": ["cackling", "soot-black", "white-hot"], "keep": true }
+}

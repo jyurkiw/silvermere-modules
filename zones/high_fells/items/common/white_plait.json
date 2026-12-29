@@ -1,0 +1,15 @@
+{
+  "id": "white_plait",
+  "like": 1883,
+  "name": "white plait",
+  "desc": "A plait of white hair, as thick as a wrist and long enough for a belt. She'd cut it off herself, for a bet.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "abilities": [
+    { "name": "Damage", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

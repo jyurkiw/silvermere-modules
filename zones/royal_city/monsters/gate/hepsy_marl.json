@@ -1,0 +1,47 @@
+{
+  "id": "hepsy_marl",
+  "name": "Widow Hepsy Marl",
+  "desc": "A small woman in a leather apron that's all tooth marks. Three old dogs lie on her feet, and a fourth is trying to.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The widow falls, and the dogs start to howl.",
+  "greeting": "\"Mind the step, that's Duchess,\" says the widow. \"It's the DOGS you'll have noticed. You'll have noticed them with your legs.\"",
+  "answers": [
+    {
+      "keyword": "DOGS",
+      "text": "The widow scratches the nearest one behind what's left of its ear.",
+      "run": { "lua": "answers.hepsy", "notes": "Quests (story/gate.lua): gives and ends dogs." }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"There's no plague. It's wolves, that's what they shut it for. Wolves that walk upright. My husband went up on the wall to look, and they told him to come down.\""
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "chancellor_thane",
+  "notes": "The zone's own boss for level 34: design/monsters.md has how its numbers are made.",
+  "name": "Chancellor Osric Thane",
+  "desc": "He's very tall, all in black plate, and has a quiet voice. A chain of gold hands lies over it, each holding the next by the wrist. He was going to say so, he says. There was never a good moment.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 23000,
+  "maxhp": 4950,
+  "hpregen": 80,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 3,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings the Closing Hand down on",
+      "miss_verb": "swings the Closing Hand at",
+      "pct": 70,
+      "accuracy": 117,
+      "min": 32,
+      "max": 85,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "closes a gauntlet on",
+      "miss_verb": "reaches a gauntlet for",
+      "pct": 30,
+      "accuracy": 117,
+      "min": 43,
+      "max": 114,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "chancellors_chain", "pct": 100 },
+    { "item": "gate_handle", "pct": 100 },
+    { "item": "chancellors_blade", "pct": 30 },
+    { "item": "chancellors_plate", "pct": 25 },
+    { "item": "chancellors_robe", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 2100 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Chancellor falls to his knees. The gold hands let go, one at a time, all the way round.",
+  "greeting": "\"I kept a city alive,\" says the Chancellor. \"What have you kept?\""
+}

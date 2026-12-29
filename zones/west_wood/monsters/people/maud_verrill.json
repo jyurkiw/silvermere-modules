@@ -1,0 +1,91 @@
+{
+  "id": "maud_verrill",
+  "name": "Maud Verrill",
+  "desc": "A spare, grey, upright woman in what was once a green uniform. She's the King's Verderer. She has a bow, a kettle, and a ledger with every wolf in it by name.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 18,
+  "exp": 1200,
+  "maxhp": 420,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 52,
+  "dr": 5,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "arrow",
+      "verb": "puts an arrow into",
+      "miss_verb": "looses an arrow at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 16,
+      "max": 38,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Maud Verrill closes the ledger before she falls.",
+  "greeting": "\"Verrill. King's Verderer,\" says the old woman. \"It's my wood. I've not been told otherwise. You'll have seen that the PALE is down, and you'll have met the WOLVES. Sit, if you like. The kettle's on.\"",
+  "answers": [
+    {
+      "keyword": "PALE",
+      "text": "Maud turns back a page of the ledger.",
+      "run": {
+        "lua": "answers.maud",
+        "notes": "Quests (story/wolf.lua): gives and ends wolves, pale, tokens."
+      }
+    },
+    {
+      "keyword": "MAP",
+      "text": "Maud looks at the pale patch on the wall.",
+      "run": { "lua": "answers.maud_map", "notes": "Quests (story/wolf.lua): ends rooker." }
+    },
+    {
+      "keyword": "WOLVES",
+      "text": "Maud turns over a page of the ledger, and it takes her a while.",
+      "run": {
+        "lua": "answers.maud",
+        "notes": "Quests (story/wolf.lua): gives and ends wolves, pale, tokens."
+      }
+    },
+    {
+      "keyword": "TOKENS",
+      "text": "Maud gets up, and takes down another book. It's thinner.",
+      "run": {
+        "lua": "answers.maud",
+        "notes": "Quests (story/wolf.lua): gives and ends wolves, pale, tokens."
+      }
+    },
+    {
+      "keyword": "ORDER",
+      "text": "\"I had one. 'The verderers to be clear of the wood by dusk.' By dusk! It came at noon the next day. The boy who brought it had to be cut out of a hedge.\" She pours the tea. \"PLAGUE, I took it for. You shut a road for plague.\""
+    },
+    {
+      "keyword": "PLAGUE",
+      "text": "\"They were burying nobody. I did look. But why else would he do it? He's not a cruel man. He used to come here for the nightingales.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Aldric. He was a thin boy who couldn't shoot, and he asked me whether the deer minded. I've wondered since what he was told.\""
+    },
+    {
+      "keyword": "HOLLINBY",
+      "text": "\"Eighty hearths, a church, a mill, and not one of them could keep a dog off my deer. West along the King's Ride. I've been to the gate. I've not been in.\" She looks at the kettle. \"I knew them all, you see.\""
+    },
+    {
+      "keyword": "MOON",
+      "text": "\"When it's full and they all sing the same note, stop indoors. That's not my wolves. That's something they're afraid of.\""
+    },
+    {
+      "keyword": "ALDER",
+      "text": "\"I'd have had her for the hazel she cut, only she always asked it first. What are you supposed to put in the ledger for that?\""
+    }
+  ]
+}

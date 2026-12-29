@@ -1,0 +1,54 @@
+{
+  "id": "drowned_alderman",
+  "notes": "An elite for level 26: design/monsters.md has how its numbers are made.",
+  "name": "drowned alderman",
+  "desc": "He's fat, and well shod, and he has a chain round his neck, and twenty crowns sewn into his hem. It took him straight to the bottom. He'd like it understood that he was told there was time.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 620,
+  "maxhp": 512,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 54,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 999,
+  "charmres": 85,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "beats, with his staff,",
+      "miss_verb": "swings a staff at",
+      "pct": 60,
+      "accuracy": 105,
+      "min": 21,
+      "max": 56,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "throttles",
+      "miss_verb": "grabs at",
+      "pct": 40,
+      "accuracy": 105,
+      "min": 21,
+      "max": 56,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "aldermans_chain", "pct": 10 },
+    { "item": "aldermans_ring", "pct": 9 },
+    { "item": "grave_penny", "pct": 100 },
+    { "item": "slate", "pct": 15 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The alderman comes apart at the hem, and twenty crowns run away down the gutter."
+}

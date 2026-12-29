@@ -1,0 +1,16 @@
+{
+  "id": "burners_axe",
+  "like": 71,
+  "name": "burner's axe",
+  "desc": "A felling axe with a long hickory helve, black with other people's hands. The edge has been stoned until it looks wet.",
+  "cost": 900,
+  "currency": "Gold",
+  "mindmg": 6,
+  "maxdmg": 18,
+  "speed": 1650,
+  "accuracy": 3,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

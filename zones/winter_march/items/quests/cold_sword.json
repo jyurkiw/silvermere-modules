@@ -1,0 +1,16 @@
+{
+  "id": "cold_sword",
+  "like": 272,
+  "name": "cold-worked sword",
+  "desc": "It was beaten out of six men's broken swords, without a fire. If you look along it you can see where each of them ends.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 30,
+  "speed": 1950,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

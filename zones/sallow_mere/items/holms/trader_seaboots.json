@@ -1,0 +1,15 @@
+{
+  "id": "trader_seaboots",
+  "like": 1853,
+  "name": "felt-bound boots",
+  "desc": "Sailcloth and felt over leather. You could walk about on somebody's roof in these, and somebody has.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 39,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 23 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

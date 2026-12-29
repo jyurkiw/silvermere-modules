@@ -1,0 +1,44 @@
+{
+  "id": "gib_rooker",
+  "name": "Gib Rooker",
+  "desc": "A long, stooping, cheerful man in a black feathered coat, with a horn at his belt. He's looking at a map, and he's got a piece of charcoal behind each ear. \"You wouldn't happen to know,\" he says, \"which way is out?\"",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 20,
+  "exp": 900,
+  "maxhp": 850,
+  "hpregen": 21,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 4,
+  "magicres": 52,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "maxalive": 1,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "knife",
+      "verb": "opens you up with a long knife and cuts",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 11,
+      "max": 29,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "verderers_map", "pct": 100 },
+    { "item": "rookers_knife", "pct": 35 },
+    { "item": "toll_belt", "pct": 35 }
+  ],
+  "cash": { "silver": 200, "gold": 80 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Gib Rooker folds up his map, along the wrong creases, and laughs, and dies.",
+  "greeting": "\"There's forty bushels of the king's gold in here somewhere,\" says Rooker. \"He'd never have shut it up else, would he? Stands to reason.\""
+}

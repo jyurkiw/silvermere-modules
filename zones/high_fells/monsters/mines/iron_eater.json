@@ -1,0 +1,42 @@
+{
+  "id": "iron_eater",
+  "notes": "A common one for level 39: design/monsters.md has how its numbers are made.",
+  "name": "iron-eater",
+  "desc": "A beetle the size of an anvil, and it has eaten the anvil. It ate forty yards of rail this week. It doesn't want you at all. It wants your buckles.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 640,
+  "maxhp": 470,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 10,
+  "magicres": 76,
+  "bsdefense": 35,
+  "followpct": 30,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5602,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "shears at",
+      "miss_verb": "shuts its jaws by",
+      "pct": 100,
+      "accuracy": 126,
+      "min": 25,
+      "max": 65,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "fell_steel", "pct": 2 },
+    { "item": "raw_ore", "pct": 20 },
+    { "item": "beetle_plate", "pct": 3 }
+  ],
+  "arrive": "%s clanks in from %s.",
+  "death": "The iron-eater tips over on its back, and nails fall out of it for some time.",
+  "names": { "before": ["rust-red", "clinking", "greedy"], "keep": true }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "wild_picker",
+  "name": "wild picker",
+  "desc": "A man with a ladder on his back and a billhook in his hand. The pickers came every autumn, for a penny a basket. These are the ones who were up the trees that night. They're still picking. Nobody has paid them.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 520,
+  "maxhp": 122,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 41,
+  "dr": 3,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 13,
+  "charmres": 65,
+  "genindex": 1023,
+  "attacks": [
+    {
+      "name": "hook",
+      "verb": "runs a billhook into",
+      "miss_verb": "swings a billhook at",
+      "pct": 70,
+      "accuracy": 90,
+      "min": 10,
+      "max": 29,
+      "energy": 1000
+    },
+    {
+      "name": "ladder",
+      "verb": "swings the ladder round into",
+      "miss_verb": "swings the ladder over",
+      "pct": 30,
+      "accuracy": 90,
+      "min": 10,
+      "max": 32,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "orchard_billhook", "pct": 5 },
+    { "item": "pickers_gloves", "pct": 5 },
+    { "item": "supper_card", "pct": 35 }
+  ],
+  "cash": { "copper": 60, "silver": 20 },
+  "arrive": "%s climbs down out of a tree to %s.",
+  "death": "The wild picker drops, and an apple rolls out of his hand.",
+  "names": { "before": ["bearded", "barefoot", "muttering"], "keep": true }
+}

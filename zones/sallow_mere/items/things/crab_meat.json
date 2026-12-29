@@ -1,0 +1,9 @@
+{
+  "id": "crab_meat",
+  "like": 1100,
+  "name": "holm crab claw",
+  "desc": "As long as your arm. It would feed six, or one who was serious.",
+  "weight": 20,
+  "cost": 30,
+  "currency": "Gold"
+}

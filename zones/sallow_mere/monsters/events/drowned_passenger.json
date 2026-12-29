@@ -1,0 +1,37 @@
+{
+  "id": "drowned_passenger",
+  "notes": "A common one for level 22: design/monsters.md has how its numbers are made.",
+  "name": "drowned passenger",
+  "desc": "An old woman with a bundle, or a man with a clock under his arm, or somebody with a child by the hand. It's hard to keep hold of which. They've each got a penny, held out in front of them. They're looking at the white stones, and going very carefully.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 10,
+  "maxhp": 441,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 3,
+  "magicres": 58,
+  "bsdefense": 25,
+  "followpct": 0,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "pushes away",
+      "miss_verb": "pushes at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 16,
+      "max": 43,
+      "energy": 1000
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The drowned passenger looks round at the light, and smiles, and goes after it. The penny rolls a little way."
+}

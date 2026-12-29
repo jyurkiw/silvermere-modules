@@ -1,0 +1,47 @@
+{
+  "id": "lost_drummer",
+  "notes": "A common one for level 42: design/monsters.md has how its numbers are made.",
+  "name": "lost drummer",
+  "desc": "He's beating the step for a company that isn't behind him. When he stops, he looks round, every time. The skin of the drum has frozen so tight that you feel it in your teeth.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 630,
+  "maxhp": 468,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6013,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cracks a drumstick across",
+      "miss_verb": "swings a drumstick at",
+      "pct": 100,
+      "accuracy": 123,
+      "min": 15,
+      "max": 39,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "long_roll", "pct": 34 }
+  ],
+  "items": [
+    { "item": "drum_cord", "pct": 3 },
+    { "item": "roll_leaf", "pct": 14 },
+    { "item": "unsent_letter", "pct": 14 }
+  ],
+  "cash": { "silver": 20, "gold": 36 },
+  "arrive": "%s comes in from %s.",
+  "death": "The drummer beats three, and stops on the fourth.",
+  "names": { "before": ["grey", "solemn", "shuffling"], "keep": true }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pages_slippers",
+  "like": 1845,
+  "name": "silent slippers",
+  "desc": "Grey velvet, with soles of grey velvet. They have never been heard.",
+  "cost": 700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 25,
+  "abilities": [
+    { "name": "MinLevel", "value": 32 },
+    { "name": "Stealth", "value": 4 }
+  ]
+}

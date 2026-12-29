@@ -3,8 +3,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.winter_march.story.book')
 local cold = sm.require('packs.winter_march.cold')
-for _, f in ipairs{ 'b_people', 'c_field', 'd_halls', 'e_ice', 'f_walls', 'h_country' } do sm.require('packs.winter_march.monsters.' .. f) end
 local story, kill, item, kit, realm = book.story, book.kill, book.item, book.kit, book.realm
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 -- ---------------------------------------------------------------- the Relief
 
@@ -19,7 +19,7 @@ story:quest{
     done = { 'She turns it round to see the letters. She doesn\'t cry. She puts it in the kettle, and gives a stir, and looks into it.', '"He was right, you know," says Marget Sloe. "The other one never did get into the corners."' },
     pay = { exp = 500000, gold = 150 },
 }
-story:giver{ clause = 'winter_march_marget', quests = { 'ladle' }, idle = '"A quart, that holds," says Marget. "He used to say that you could tell a mean cook by his spoon."' }
+M.marget = story:giver{ quests = { 'ladle' }, idle = '"A quart, that holds," says Marget. "He used to say that you could tell a mean cook by his spoon."' }
 kit.find{ room = 'field_kitchens', what = { 'ladle' }, item = 'cooks_ladle', may = function(p) return book.on(p, 'ladle') end,
     line = 'You ease it out from under his apron string. He goes on with what he\'s doing. For some reason you say, "It\'s for Marget."', no = 'It isn\'t yours. He\'s got enough on his mind.' }
 
@@ -35,7 +35,7 @@ story:quest{
     pay = { exp = 500000, gold = 300 },
     again = { exp = 50000, gold = 60, done = '"Nine and a half," says Jonas, "and he wanted them roomy." Five more go into the book.' },
 }
-story:giver{ clause = 'winter_march_jonas', quests = { 'boots' }, idle = '"They were good boots," says Jonas. "It wasn\'t the boots. Old Brannock thinks that it was the boots." He straightens a pair on the shelf.' }
+M.jonas = story:giver{ quests = { 'boots' }, idle = '"They were good boots," says Jonas. "It wasn\'t the boots. Old Brannock thinks that it was the boots." He straightens a pair on the shelf.' }
 
 story:quest{
     key = 'arrears', name = 'Arrears', short = 'Arrears', level = 42, after = { 'boots' },
@@ -48,7 +48,7 @@ story:quest{
     done = { 'Jonas turns the key over. "I went and looked," he says. "I couldn\'t wait. I thought, he\'ll have it shut up in there, all of it." He sits down on a pile of boots.', '"It\'s empty. It\'s got a bit of paper in it. It says, HAVE APPLIED AGAIN." He takes the bill out of his inside pocket, and has a last look, and lights the lamp with it.' },
     pay = { exp = 900000, gold = 400 },
 }
-story:giver{ clause = 'winter_march_jonas_pay', quests = { 'arrears' }, idle = function(p)
+M.jonas_pay = story:giver{ quests = { 'arrears' }, idle = function(p)
     if book.over(p, 'arrears') then return '"Paid," says Jonas Breck. "In full. It\'s a funny feeling. I might go home."' end
     return '"I don\'t like to say it loud," says Jonas. "Not till I know that you\'re a friend to a man\'s BOOTS."'
 end }
@@ -64,7 +64,7 @@ story:quest{
     done = { '"Did they..." says Philippa Rede. "Was there anybody listening?" You tell her about the snow under the tree. It was all quite smooth when you began. When you\'d done with the sixth it was trodden flat, right out as far as you could see.', 'She takes off her eyeshade, and wipes it.' },
     pay = { exp = 700000, gold = 200 },
 }
-story:giver{ clause = 'winter_march_philippa_letters', quests = { 'unsent' }, idle = '"I\'ve been wondering what one would put," says Philippa, "if one were to write back."' }
+M.philippa_letters = story:giver{ quests = { 'unsent' }, idle = '"I\'ve been wondering what one would put," says Philippa, "if one were to write back."' }
 local LETTERS = {
     { '"Dear Mam. We are all well and in good spirits. I have had to put that, the serjeant looks at them. I am not very well. Do not let Dod have my bed. If he\'s had it, he can keep it. It\'s only that I like to think of it with nobody in."' },
     { '"To the Bell and Hatchet, at Fourways. Sir, I went out by your back window on the ninth, owing for two nights and a pie. I enclose nothing as I have not got it. It was a very good pie."' },
@@ -105,7 +105,7 @@ story:quest{
         .. 'He plays it, both halves. He plays it with the window open.' },
     pay = { exp = 700000, gold = 150 },
 }
-story:giver{ clause = 'winter_march_kit', quests = { 'whistle' }, idle = '"I\'ve been and played it him," says Kit. "He didn\'t move. But the man next to him did. I\'d swear. It was round the mouth."' }
+M.kit = story:giver{ quests = { 'whistle' }, idle = '"I\'ve been and played it him," says Kit. "He didn\'t move. But the man next to him did. I\'d swear. It was round the mouth."' }
 sm.command{ word = 'whistle', min = 5, run = function(p)
     if p.map ~= kit.zone.map or p.room ~= kit.zone:room('third_line') then return false end
     p:say_room(('%s whistles, in front of the third line.'):format(p.name))
@@ -131,7 +131,7 @@ story:quest{
     done = { '"Did they take it?" says Brannock. You tell him that it was all gone, when you looked. "Did they blow in your ear?" says the drill-serjeant. "Pigeon used to blow in your ear."', 'He goes and inspects something at the other end of the barn, for quite a while.' },
     pay = { exp = 700000, gold = 150 }, on_finish = function(p) p:take(sm.id.item('nosebag'), 1) end,
 }
-story:giver{ clause = 'winter_march_brannock_horses', quests = { 'nosebag' }, idle = '"There\'s a trick to it," says Brannock. "You hold your hand FLAT."' }
+M.brannock_horses = story:giver{ quests = { 'nosebag' }, idle = '"There\'s a trick to it," says Brannock. "You hold your hand FLAT."' }
 local FED = {
     west_horse_lines = 'You go down the rope with the bag. They\'re as cold as gates. You hold it up to each, and count five, and go on. When you get to the end of the line you look back, and forty heads have come round.',
     east_horse_lines = 'The grey takes a long time over it. You have to reach round the groom. When you take the bag away there\'s breath on your wrist.',
@@ -159,7 +159,7 @@ story:quest{
     done = { 'He\'s in the yard, with his stick under his arm, looking north. There are four yellow sparks in a line, over a mile off, quite steady.', '"There\'s Bert," says Brannock Tew.' },
     pay = { exp = 1000000, gold = 250 },
 }
-story:giver{ clause = 'winter_march_brannock_fires', quests = { 'fires' }, idle = '"It\'ll want doing again tomorrow," says Brannock. "That\'s no reason."' }
+M.brannock_fires = story:giver{ quests = { 'fires' }, idle = '"It\'ll want doing again tomorrow," says Brannock. "That\'s no reason."' }
 
 -- ---------------------------------------------------------------- the hillwoman, and the philosopher
 
@@ -173,7 +173,7 @@ story:quest{
     done = { 'You tell her what he said. She makes you say it twice.', '"Then she did come for him," says Ragna. After a time she gets up, and goes to the door, and shouts across the snow, in the old tongue, a woman\'s name. There\'s a thin girl of thirty-five who comes up from the fold most days with a can of milk. She stays outside. You go by her, on the way down.' },
     pay = { exp = 1200000, gold = 400 },
 }
-story:giver{ clause = 'winter_march_ragna_skarde', quests = { 'skarde' }, idle = function(p)
+M.ragna_skarde = story:giver{ quests = { 'skarde' }, idle = function(p)
     if book.over(p, 'skarde') then return '"The lads have started a roof," says Ragna. "It\'s all crooked. I\'ve not said anything."' end
     return '"That\'s family," says Ragna, and shuts her mouth.'
 end }
@@ -190,7 +190,7 @@ story:quest{
     done = { 'He puts them side by side, and measures them, and his hat falls off. "Four inches! Four! Four! FOUR!" He kisses you. "In nine hundred years they\'ll all walk out at the bottom of the valley, in a row, by the mill!"', 'He sits down on the carpet. "I do hope that there\'ll be somebody there," says Ansel Thwaite.' },
     pay = { exp = 900000, gold = 300 },
 }
-story:giver{ clause = 'winter_march_ansel', quests = { 'rent' }, idle = '"I shall call it Thwaite\'s Constant," says Ansel. "Or do you think that\'s showing off?"' }
+M.ansel = story:giver{ quests = { 'rent' }, idle = '"I shall call it Thwaite\'s Constant," says Ansel. "Or do you think that\'s showing off?"' }
 for _, r in ipairs{
     { 'glass_bridge', 'You unscrew it from the ice. The plank gives a little sigh, and moves four inches.' },
     { 'ice_shaft', 'It comes out with a squeak. You hold quite still. Down in the drain, whatever it is stops breathing, listens, and goes on.' },
@@ -220,7 +220,7 @@ story:quest{
     done = { '"Is she OUT?" says Ansel Thwaite. He gets up off the carpet, for the first time since you\'ve known him. He\'s taller than you\'d thought. "They\'ve all turned over. Did you hear them? They\'re sleeping like tops."', '"It has sped up," he says, looking along his stick. "FIVE inches!"' },
     pay = { exp = 1600000, gold = 600 },
 }
-story:giver{ clause = 'winter_march_ansel_wyrm', quests = { 'wyrm' }, idle = function(p)
+M.ansel_wyrm = story:giver{ quests = { 'wyrm' }, idle = function(p)
     if book.over(p, 'wyrm') then return '"I\'ve moved my bed nearer the wall," says Ansel. "One feels so much more at home."' end
     return '"I\'d rather we talked about RODS," says Ansel, very brightly, and looks at the floor.'
 end }
@@ -236,24 +236,24 @@ story:quest{
     done = { 'He drops them in, one, two, three. He stirs. He tastes it, and stands there with the spoon in his mouth.', 'Then all along the line of boats there\'s a creaking, and men in tarred coats are getting their feet out of the floor. They\'ve each got a tin. They queue. Nobody says a word till the end one gets to the pot, and holds out his tin again.', '"It\'s only stew," says Davy Ferrier. He\'s crying into it. That\'ll be the salt.' },
     pay = { exp = 700000, gold = 200 },
 }
-story:giver{ clause = 'winter_march_davy', quests = { 'salt' }, idle = '"He had SECONDS," says Davy.' }
-sm.clause('winter_march_davy_noon', function(p)
+M.davy = story:giver{ quests = { 'salt' }, idle = '"He had SECONDS," says Davy.' }
+function M.davy_noon(p)
     if realm.has(p, 'sallow_mere:sluice') then
         return kit.tell(p, { 'He puts down the spoon, and listens. "That\'s our bell," says Davy. "That\'s Sallow. It\'s been ringing wrong, all this while, down in the wet. Listen to that. Somebody\'s got it OUT."', '"You\'ve been there? Is there one called Nan? She\'d be old." He rubs his hands down his apron. "You might say that I\'m eating."' })
     end
     kit.tell(p, { 'He puts down the spoon, and listens, with his head on one side. You can\'t hear anything.', '"There\'s a bell, at home," says Davy Ferrier. "It goes at noon. It\'s under the water, I should think, by the sound." He listens till it\'s finished. Then he picks up the spoon.' })
-end)
+end
 
 -- ---------------------------------------------------------------- the smith
 
 local WORKED = { sword = 'A SWORD, then', hammer = 'A HAMMER, then', knife = 'A KNIFE, then', staff = 'A STAFF, then' }
 for w, line in pairs(WORKED) do
-    sm.clause('winter_march_bess_' .. w, function(p)
+    M['bess_' .. w] = function(p)
         if book.over(p, 'forge') then return p:tell('"I only had the one in me," says Bess Oram. "Look after it."') end
         if not book.on(p, 'forge') then return p:tell('She runs a thumb down it, and gives it back. "It\'s good enough," says Bess. "It isn\'t COLD work."') end
         sm.saved(p).forge = w
         p:tell(('"%s," says Bess Oram. She chalks it on the anvil. "Then show me the IRON."'):format(line))
-    end)
+    end
 end
 story:quest{
     key = 'forge', name = 'Cold Iron', short = 'Cold iron', level = 46,
@@ -287,7 +287,7 @@ function story:ready(p, key)
     end
     return ready(self, p, key)
 end
-story:giver{ clause = 'winter_march_bess', quests = { 'forge' }, idle = '"It took," says Bess Oram. "Did you see it? It TOOK."' }
+M.bess = story:giver{ quests = { 'forge' }, idle = '"It took," says Bess Oram. "Did you see it? It TOOK."' }
 
 story:quest{
     key = 'mine', name = 'What\'s Under the Wall', short = 'What\'s under the wall', level = 46,
@@ -300,7 +300,7 @@ story:quest{
     done = { 'She\'s stopped hammering, to listen. There\'s no knocking.', '"He built that wall, you know," says Bess Oram. "Every yard. He\'d go along it of a Sunday, and pat it." She takes up the hammer. "I\'d sooner that it was somebody else who\'d told him that it could stay up."' },
     pay = { exp = 1400000, gold = 500 },
 }
-story:giver{ clause = 'winter_march_bess_mine', quests = { 'mine' }, idle = '"Quiet, isn\'t it?" says Bess.' }
+M.bess_mine = story:giver{ quests = { 'mine' }, idle = '"Quiet, isn\'t it?" says Bess.' }
 
 -- ---------------------------------------------------------------- the hatch
 
@@ -322,7 +322,7 @@ story:quest{
         '"You keep it for her," he says. "Tell her that it\'s to be going on with."' },
     pay = { exp = 800000, gold = 150 }, mark = 'thanks',
 }
-story:giver{ clause = 'winter_march_finch_bread', quests = { 'thanks' }, idle = function(p)
+M.finch_bread = story:giver{ quests = { 'thanks' }, idle = function(p)
     if book.over(p, 'thanks') then return '"Seven loaves," says Will Finch. "Do you know, I can taste it."' end
     return 'He looks straight in front of him.'
 end }
@@ -365,7 +365,7 @@ story:quest{
         'It stops. It gets up out of the chair. "I say. I\'ve been here for forty years," says Edmund Pell. "I ought to let him know."' },
     pay = { exp = 1500000, gold = 400 }, on_finish = function(p) sm.saved(p).edmund = true end,
 }
-story:giver{ clause = 'winter_march_coat', quests = { 'collar' }, idle = '"Edmund Pell," says the coat. It says it a good deal. "Do tell Aldous, if you see him. Tell him that there\'s nothing up here. No, tell him that it\'s very interesting."' }
+M.coat = story:giver{ quests = { 'collar' }, idle = '"Edmund Pell," says the coat. It says it a good deal. "Do tell Aldous, if you see him. Tell him that there\'s nothing up here. No, tell him that it\'s very interesting."' }
 
 story:quest{
     key = 'dinner', name = 'Dinner Is Served', short = 'Dinner is served', level = 49,
@@ -378,11 +378,11 @@ story:quest{
     done = { '"Did they get up?" says the coat. You tell it that they did. They\'d folded their napkins, and pushed in their chairs, and gone out by the front, holding the door for each other.', '"I should have liked to see the soup," it says, after a moment. "Just to know what it was."' },
     pay = { exp = 2000000, gold = 600 },
 }
-story:giver{ clause = 'winter_march_coat_dinner', quests = { 'dinner' }, idle = '"I\'ve taken to having something on a tray," says the coat.' }
+M.coat_dinner = story:giver{ quests = { 'dinner' }, idle = '"I\'ve taken to having something on a tray," says the coat.' }
 
 -- ---------------------------------------------------------------- the post, from Highcrown
 
-sm.clause('winter_march_finch_letter', function(p)
+function M.finch_letter(p)
     if sm.saved(p).posted then return p:tell('"I\'ve got it by heart," says Will Finch. "She\'d drawn the tooth."') end
     local letter = kit.tagged(p, 'post_winter_march')
     if not letter then
@@ -395,6 +395,6 @@ sm.clause('winter_march_finch_letter', function(p)
     realm.mark(p, 'winter_march:post')
     kit.tell(p, { 'You hold it up where he can see it. It\'s been twenty-two years in a gate. The writing goes uphill. You turn it over for him when he\'s done, for there\'s a drawing on the back.',
         'It takes him a while. "She won\'t let it grow," says Will Finch. "Till I\'ve been home, and SEEN it." There\'s a crack in the frost, right down his face, and then there\'s another. "She\'d do it, too," he says. "She\'d sit there with her thumb on it."' }, 'cyan')
-end)
+end
 
-return true
+return M

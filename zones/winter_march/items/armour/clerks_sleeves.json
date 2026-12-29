@@ -1,0 +1,15 @@
+{
+  "id": "clerks_sleeves",
+  "like": 1868,
+  "name": "clerk's oversleeves",
+  "desc": "Black cotton with tapes at the elbow, to save the cuffs. The ink on them is still trying to spell something.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "dr": 8,
+  "abilities": [
+    { "name": "Mana", "value": 16 },
+    { "name": "MinLevel", "value": 46 }
+  ]
+}

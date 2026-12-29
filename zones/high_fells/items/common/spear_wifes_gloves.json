@@ -1,0 +1,15 @@
+{
+  "id": "spear_wifes_gloves",
+  "like": 1850,
+  "name": "spear-wife's gloves",
+  "desc": "Two fingers of a white glove, sewn into two gloves. The wool's so fine that it doesn't seem to be there, till it snows.",
+  "cost": 2400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 38,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 },
+    { "name": "Spellcasting", "value": 1 }
+  ]
+}

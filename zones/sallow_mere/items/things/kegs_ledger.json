@@ -1,0 +1,10 @@
+{
+  "id": "kegs_ledger",
+  "notes": "What READ shows of it is in items/read.lua.",
+  "like": 1100,
+  "name": "Dravitt's tally",
+  "desc": "A string of knots, and a little book for people who can't read knots.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

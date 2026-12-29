@@ -1,0 +1,22 @@
+{
+  "id": "hand_strike",
+  "notes": "Cast by the clerk of the closed hand. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "striking out",
+  "short": "strk",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 45,
+  "maxval": 95,
+  "element": "normal",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s draws a line through your name for %d damage!",
+      "room": "%s draws a line through the name of %s for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

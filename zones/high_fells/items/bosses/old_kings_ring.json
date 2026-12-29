@@ -1,0 +1,16 @@
+{
+  "id": "old_kings_ring",
+  "like": 433,
+  "name": "old orm's ring",
+  "desc": "A plain gold band. There's a dwarf's name on the inside, and a giant's, and a date.",
+  "cost": 18000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "Damage", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ashmane_cloak",
+  "like": 421,
+  "name": "cloak of ashmane",
+  "desc": "A big grey pelt with a red gleam down the spine, like a fire that's been covered up for the night.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 27,
+  "dr": 2,
+  "abilities": [
+    { "name": "AlterHp", "value": 8 },
+    { "name": "HotDefence", "value": 20 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

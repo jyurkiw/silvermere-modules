@@ -1,0 +1,14 @@
+{
+  "id": "conscripts_shield",
+  "like": 857,
+  "name": "conscript's shield",
+  "desc": "A black horse was painted on this, and has been scraped off, and has come back through.",
+  "cost": 1700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 88,
+  "dr": 15,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

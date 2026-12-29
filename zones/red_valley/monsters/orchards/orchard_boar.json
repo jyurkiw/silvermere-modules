@@ -1,0 +1,50 @@
+{
+  "id": "orchard_boar",
+  "name": "orchard boar",
+  "desc": "His grandfather was a pig, and lived in a sty, and had a name. This one has red bristles, yellow tusks and a belly full of windfalls, and he has never been told no.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 480,
+  "maxhp": 128,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 37,
+  "dr": 4,
+  "magicres": 44,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1022,
+  "attacks": [
+    {
+      "name": "gore",
+      "verb": "gores",
+      "miss_verb": "hooks a tusk at",
+      "pct": 70,
+      "accuracy": 88,
+      "min": 10,
+      "max": 29,
+      "energy": 1000
+    },
+    {
+      "name": "charge",
+      "verb": "knocks the legs from under",
+      "miss_verb": "charges past",
+      "pct": 30,
+      "accuracy": 88,
+      "min": 14,
+      "max": 37,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "boar_hide_tunic", "pct": 4 },
+    { "item": "boar_hide_leggings", "pct": 4 }
+  ],
+  "arrive": "%s trots in from %s.",
+  "death": "The orchard boar goes down on his knees, and then his side.",
+  "names": { "before": ["red", "scarred", "heavy"], "keep": true }
+}

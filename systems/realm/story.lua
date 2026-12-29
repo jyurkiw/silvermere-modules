@@ -198,16 +198,17 @@ end
 
 --- The clause of somebody who gives quests and pays for them, in the order of `quests`: the first that isn't finished
 --- is the one they talk about. `starts` and `ends` are for a quest somebody else pays for, or gave. A pay-again quest
---- (`again`) is looked at once every quest is finished.
+--- (`again`) is looked at once every quest is finished. Returns the function too: a person in JSON has it as an
+--- answer's `run`, and then no `clause` is needed.
 function Story:giver(o)
     local list, starts, ends = {}, {}, {}
     for _, key in ipairs(o.quests or {}) do list[#list + 1] = key; starts[key], ends[key] = true, true end
     for _, key in ipairs(o.ends or {}) do list[#list + 1] = key; ends[key] = true end
     for _, key in ipairs(o.starts or {}) do list[#list + 1] = key; starts[key] = true end
     for _, key in ipairs(list) do
-        if not self.by_key[key] then error(('realm.story: %s gives %s, which is no quest'):format(o.clause, key), 2) end
+        if not self.by_key[key] then error(('realm.story: %s gives %s, which is no quest'):format(o.clause or 'a giver', key), 2) end
     end
-    sm.clause(o.clause, function(p)
+    local function run(p)
         local shut
         for _, key in ipairs(list) do
             local q, state = self.by_key[key], self.quests.state(p, key)
@@ -228,7 +229,41 @@ function Story:giver(o)
             end
         end
         tell(p, shut or o.idle)
-    end)
+    end
+    if o.clause then sm.clause(o.clause, run) end
+    return run
+end
+
+-- ---------------------------------------------------------------- what people in JSON are asked
+
+local asked = {}     -- { pack, file, name }
+
+--- For a zone's answers.lua: the functions that its people's JSON files `run`, found when somebody asks. The JSON loads
+--- before the story does, so it can't name the story's own files. `files` = { main = { 'miller', ... } } is
+--- story/main.lua, which returns a table with `miller` in it.
+function M.answers(pack, files)
+    local out = {}
+    for file, names in pairs(files) do
+        for _, name in ipairs(names) do
+            if out[name] then error(('realm.answers: %s has %s twice'):format(pack, name), 2) end
+            asked[#asked + 1] = { pack = pack, file = file, name = name }
+            out[name] = function(p) return sm.require(('packs.%s.story.%s'):format(pack, file))[name](p) end
+        end
+    end
+    return out
+end
+
+--- The answers that no story has, for tests.
+function M.unanswered()
+    local out = {}
+    for _, a in ipairs(asked) do
+        local file = sm.require(('packs.%s.story.%s'):format(a.pack, a.file))
+        if type(file) ~= 'table' or type(file[a.name]) ~= 'function' then
+            out[#out + 1] = ('%s: story/%s.lua returns no function %s'):format(a.pack, a.file, a.name)
+        end
+    end
+    table.sort(out)
+    return out
 end
 
 return M

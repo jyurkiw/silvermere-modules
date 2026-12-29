@@ -1,0 +1,9 @@
+{
+  "id": "slate",
+  "like": 1100,
+  "name": "child's slate",
+  "desc": "A school slate, with a name scratched in the frame. The sum on it is right.",
+  "weight": 20,
+  "cost": 0,
+  "currency": "Gold"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "calling_out",
+  "notes": "Cast by the rime herald. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "calling out",
+  "short": "wmco",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 60,
+  "maxval": 120,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s calls you by your whole name, and it goes in under the ribs, for %d damage!",
+      "room": "%s calls %s by their whole name, for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

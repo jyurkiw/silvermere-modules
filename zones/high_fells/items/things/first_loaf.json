@@ -1,0 +1,10 @@
+{
+  "id": "first_loaf",
+  "like": 486,
+  "name": "first loaf",
+  "desc": "A big brown loaf in a clean cloth. It's come over a bridge. It's still warm, and it goes on being warm.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

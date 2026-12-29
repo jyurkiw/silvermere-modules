@@ -1,0 +1,8 @@
+{
+  "id": "relief_drill",
+  "notes": "Any class, from 40 to 50 (design/realm/README.md, \"Training to 50\").",
+  "name": "Brannock Tew",
+  "minlevel": 40,
+  "maxlevel": 50,
+  "markup": 9000
+}

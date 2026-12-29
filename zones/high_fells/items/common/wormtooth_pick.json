@@ -1,0 +1,18 @@
+{
+  "id": "wormtooth_pick",
+  "like": 1293,
+  "name": "worm-tooth pick",
+  "desc": "One tooth of a great many. It was made for going through rock, and never stopping.",
+  "cost": 6500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 16,
+  "maxdmg": 55,
+  "speed": 3400,
+  "accuracy": 0,
+  "strreq": 100,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 40 }
+  ]
+}

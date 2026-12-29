@@ -1,0 +1,40 @@
+{
+  "id": "heron_man",
+  "name": "heron-man",
+  "desc": "Grey, narrow, hunched, and taller than you, standing on one leg in the shallows. It could be a man in a cloak, until he turns to look at you with the side of his head.",
+  "gender": "he",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 230,
+  "maxhp": 235,
+  "hpregen": 16,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 2,
+  "magicres": 58,
+  "bsdefense": 10,
+  "followpct": 20,
+  "charmlvl": 20,
+  "charmres": 80,
+  "genindex": 2602,
+  "attacks": [
+    {
+      "name": "beak",
+      "verb": "stabs",
+      "miss_verb": "stabs at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 32,
+      "max": 80,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "heron_spear", "pct": 4 },
+    { "item": "heron_cloak", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The heron-man folds up like something put away for the winter.",
+  "names": { "before": ["grey", "patient", "one-eyed"], "keep": true }
+}

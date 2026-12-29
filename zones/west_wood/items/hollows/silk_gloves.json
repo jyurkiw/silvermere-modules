@@ -1,0 +1,14 @@
+{
+  "id": "silk_gloves",
+  "like": 38,
+  "name": "grey silk gloves",
+  "desc": "Thin as breath. Things you've picked up are inclined to stay picked up.",
+  "cost": 700,
+  "currency": "Gold",
+  "ac": 17,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 3 },
+    { "name": "MinLevel", "value": 17 }
+  ]
+}

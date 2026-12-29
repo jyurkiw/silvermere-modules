@@ -1,0 +1,9 @@
+{
+  "id": "poison_vial",
+  "like": 486,
+  "name": "little grey vial",
+  "desc": "It smells of almonds, and faintly of soup.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}
