@@ -4,11 +4,13 @@
 --
 --   areas.arena{ map, room, monsters, always, min, max, per_round, delay }   -- a room's `arena`
 --   areas.den{ map, room, monsters, always, few, count, delay, chance, when }   -- its `den`
+--   areas.lair{ map, room, monsters or band, budget, ... }   -- its `lair`, when that has a budget
 --   areas.room_commands{ map, room, commands }   -- its `commands`
 --
 -- `monsters` is { { monster = n, weight = w }, ... } and `count` { { how_many, weight }, ... }, as JSON can say them.
 
 local spawns = sm.require('packs.commons.spawns')
+local lairs = sm.require('packs.commons.lairs')
 local rooms = sm.require('packs.commons.rooms')
 
 local M = {}
@@ -29,6 +31,16 @@ function M.den(d)
   for _, c in ipairs(d.count) do count[c[1]] = c[2] end
   spawns.den { map = d.map, room = d.room, monsters = draws(d.monsters), always = d.always, few = d.few,
     count = count, delay = d.delay, chance = d.chance, when = d.when }
+end
+
+function M.lair(d)
+  local t = {}
+  for k, v in pairs(d) do t[k] = v end
+  if d.monsters then
+    t.monsters = {}
+    for i, e in ipairs(d.monsters) do t.monsters[i] = { e.monster, weight = e.weight, cost = e.cost, most = e.most } end
+  end
+  lairs.lair(t)
 end
 
 function M.room_commands(d) rooms.commands(d.map, d.room, d.commands) end

@@ -38,6 +38,35 @@ end)
 
 A spell's record, by number: `name`, `short` (the word typed to cast it), `level`, `mana`, `energy`, `diff` (difficulty), `type`, `target` (what it can be cast at), `element`, and `damages` (`true` if it does damage). **Tier:** any.
 
+### `sm.monster_kind(n)`
+
+A kind of monster, by number, whether or not one is alive: `sm.monster_kind(sm.id.monster('orc'))`. `nil` when there's no such kind. **Tier:** any, but not at load.
+
+| Field | What it is |
+|---|---|
+| `number`, `name`, `level`, `exp` | As `sm.define.monster` takes them. A kill pays `exp * level` |
+| `maxhp`, `hpregen`, `energy` | The most hit points it's made with, what it heals each slow tick, its energy a round |
+| `ac`, `dr`, `magicres`, `bsdefense` | Its armour, damage resistance, magic resistance and defence against backstabs |
+| `alignment`, `montype`, `grouprole` | Words: `'ChaoticEvil'`, `'Wanderer'`, `'Leader'` |
+| `group`, `maxfollow`, `followpct` | Its group, how many a leader takes along, and the percent it follows a player |
+| `charmlvl`, `charmres`, `undead` | |
+| `maxalive`, `alive`, `regenhrs`, `genindex` | The most alive at once (0: no limit) and how many are, the hours until a unique one is back, and its place in a room's band |
+| `attacks` | A list, one for each attack it uses |
+| `spells` | A list of what it casts between rounds: `spell`, `pct`, `level`, `min`, `max` |
+
+An attack has `type` (`'normal'`, `'spell'` or `'rob'`), `pct` (how often it's the one chosen), `energy`, and `min` and `max` damage. A normal one has `accuracy`, and `hitspell` when a hit casts something. A spell has `spell` (its number), `chance` (the percent it goes off) and `level`; its `min` and `max` are 0 when it does no damage.
+
+```lua
+local k = sm.monster_kind(m.number)
+if k.regenhrs > 0 then p:tell('This one matters: ' .. k.name) end
+```
+
+A field it doesn't have is an error, so a typing mistake shows.
+
+### `sm.monster_pool(group, minlevel, maxlevel)`
+
+A list of the kinds a room with this `mongroup`, `minlevel` and `maxlevel` draws from, by number. All three are whole numbers: a `group` of -1 is any, and a level of 0 is no limit at that end. They're `genindex` numbers, not characters' levels. **Tier:** any, but not at load.
+
 ## Saved data
 
 Four places to keep something. Pick by how long it should last:

@@ -773,7 +773,7 @@ fn lair_types_and_handlers_are_checked() {
     for (bad, says) in [
         (
             "rooms.lair{ type = 'arena', monsters = { 1 }, min = 1, max = 2 }",
-            "commons.rooms.lair: type is 'basic', 'arena-spawn' or 'den': not arena",
+            "commons.rooms.lair: type is 'basic', 'budget', 'arena-spawn' or 'den': not arena",
         ),
         (
             "rooms.lair{ type = 'arena-spawn', 1, 2, max = 2 }",

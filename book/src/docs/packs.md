@@ -90,6 +90,7 @@ local commons = sm.require('packs.commons.commons').at_least(1)
   - `walk.player(p, dir, { on_done })`.
   - Each answers `true` and the way it went, or `false` and why not, and gives the same to `on_done`. In a blow's hooks, where the engine's walks can't run, the walk is handed to `sm.after_blow`: it answers `nil` and is made once the blow is over, its answer going to `on_done`. That's how a `blow` hook throws the foe out of the room after the hit lands.
   - `walk.way_back(from, to)`: the direction out of room `to` that leads to room `from` (each `{ map = n, room = n }`), or `nil` (exits needn't go both ways). `walk.shuffled_exits(map, room)`: a room's exits in a random order.
+- **`commons.lairs`**: lairs with a budget, that have more in them the more characters walk in.
 - **`commons.spawns`**: a room's own list of monsters, over silvermere's room `tick` hook and `sm.room.spawn`.
   - `spawns.room{ map = m, room = r, monsters = { 50, 6, { 18, weight = 3 } }, max = 5 }`, at load: each combat round, while a player is in the room, it spawns from the list, by weight, until the room holds `max` wild monsters. `rooms = { ... }` gives several rooms, each filled on its own.
   - `per_player = true` fills to one monster a player instead, from `min` (1 when left out) to `max`, as an arena does. `per_round` (1) is the most it spawns in a round, `chance` (100) the percent a round spawns at all, and `delay = true` waits out the room's `regendelay` after a kill, which it skips otherwise.
