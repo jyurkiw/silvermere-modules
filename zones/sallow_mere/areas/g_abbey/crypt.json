@@ -1,0 +1,50 @@
+{
+  "id": "crypt",
+  "map": "sallow_mere",
+  "at": [85, 94, -1],
+  "rows": [
+    "6-b-b",
+    "|   |",
+    "b   6-b",
+    "      |",
+    "  R-6-b"
+  ],
+  "legend": {
+    "6": {
+      "name": "The Candle Cellar",
+      "texts": [
+        "Low, round arches, and it's as warm as a stable. The dead brothers are on shelves, each with his name, and they've all been borrowed from. Tallow's tallow.",
+        "They made the candles here. There are moulds in rows, of tin, in five sizes, and then there's one the size of a man, with a hinge down the side.",
+        "The river's just the other side of this wall. You can hear it go by. Somebody's stuffed the cracks with pages.",
+        "A row of iron-bound chests, for the poor. They're all shut. One's been left with a hand in it, and the lid down."
+      ],
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3602] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "R": {
+      "id": "orrins_bones",
+      "name": "The Saint's Own Tomb",
+      "desc": "He was a ferryman, was Saint Orrin. It's on the stone: his boat, his pole, his lantern, and under that, WHOEVER KNOCKS. There's moss growing on the last word of it. The lid's been moved to one side, from underneath. It's empty.",
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3602, 3602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "b": {
+      "like": "6",
+      "name": "The Crypt",
+      "spawn": { "group": "Group13", "levels": [3600, 3602], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "crypt_3_2", "dir": "up", "to": "high_altar" }
+  ]
+}

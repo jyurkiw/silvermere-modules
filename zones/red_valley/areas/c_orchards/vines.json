@@ -1,0 +1,121 @@
+{
+  "id": "vines",
+  "notes": "the vines",
+  "map": "red_valley",
+  "at": [40, 50, 0],
+  "rows": [
+    ".-.-2   .",
+    "|   |\\  |",
+    "v-.-.-.-.",
+    "|   |X| |",
+    ".-1-.-. 1-.",
+    "  |   |   |",
+    "s .-. .-.-3",
+    "|\\|   |X  |",
+    ".-.-2-.-.-P-.",
+    "|   |     |",
+    ".   .-.-1-.",
+    "     \\ \\| |",
+    "      T . w-m"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Terraces",
+      "details": [
+        "A tendril has found your bootlace.",
+        "It smells of vinegar and hot stones.",
+        "The wire twangs, a long way down the row.",
+        "Something has been wrapped in leaves, and hung up.",
+        "The leaves are red already, on the side that faces you."
+      ],
+      "texts": [
+        "Vines run along wires from post to post, down the hill in steps. They've gone from one row to the next, and shut the way in between, and you go through on hands and knees.",
+        "Black grapes hang here in bunches like fists. The birds haven't touched them. There's a bird in one, held quite gently, round the neck.",
+        "A terrace wall has burst, and the earth has come down with the vines still in it. They've gone on growing, along the ground, and uphill.",
+        "The posts lean in toward you, and the wires hum. A leaf turns over, then the next one to it, then the next, as though someone were looking for a page.",
+        "There's a pruning hook here, in a post, up to the handle. The vine has gone round it nine times, and pulled it tight.",
+        "A boot stands in the row with a vine growing up out of it. You find the other one some way further on."
+      ],
+      "spawn": { "group": "Group13", "levels": [1021, 1024], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1024, 1024] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1023, 1024] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1023, 1024] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "P": {
+      "id": "wine_press",
+      "name": "The Treading Floor",
+      "desc": "Three stone tubs, as big as rooms, for treading grapes. One's brimming. It has gone on filling itself, bunch by bunch, and a trickle runs down a lead spout into a bucket, and the bucket's roots have cracked the floor.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1024, 1024] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "T": {
+      "id": "tuskers_tub",
+      "name": "The Broken Tub",
+      "desc": "A wine tun lies on its side here with its head stove in. It'd hold a coach. The floor's a foot deep in old leaves, and there's a hollow in them, and the staves by the opening are polished with grease and red hair.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1028, 1028] },
+        "most": 1,
+        "cooldown": 10,
+        "group": "Group13"
+      }
+    },
+    "m": {
+      "like": "s",
+      "id": "balustrade",
+      "name": "The Balustrade",
+      "desc": "Stone pears stand along the rail. One has been picked up and put down again, very recently, and there's a clean ring where it was. Steps go down to a gate with a lodge by it, and a lamp in the lodge."
+    },
+    "s": {
+      "id": "vines_stile",
+      "name": "The Foot of the Terraces",
+      "desc": "The first of the wires starts here at a stone post, with a number on it. There's a hut for the vineyard's watchman, no bigger than a cupboard. The vines have put an arm in at the window, and shaken hands.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "v": {
+      "id": "vines_walk",
+      "name": "The Middle Terrace",
+      "desc": "A broad walk of white pebbles goes along the terrace, between lantern hooks. The vines have been cut back from it on both sides, or have drawn back. You wouldn't like to say which. They tremble when you go by.",
+      "spawn": { "group": "Group13", "levels": [1021, 1021], "most": 1, "delay": 2 }
+    },
+    "w": {
+      "like": "s",
+      "id": "the_long_walk",
+      "name": "The Top of the Long Walk",
+      "desc": "The vines stop at a balustrade. A long walk of white pebbles goes away downhill to the east, between dark hedges cut into shapes that you can't quite make out. At the far end's a house with a great many windows, and a light in one of them."
+    }
+  },
+  "links": [
+    { "from": "vines_stile", "dir": "northwest", "to": "orchard_stile" },
+    { "from": "vines_walk", "dir": "west", "to": "supper_bench" },
+    { "from": "balustrade", "dir": "east", "to": "manor_gate" },
+    { "from": "vines_4_0", "dir": "north", "to": "perry_foot" }
+  ]
+}

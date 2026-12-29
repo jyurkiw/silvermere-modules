@@ -1,0 +1,18 @@
+{
+  "id": "ladder_low",
+  "map": "high_fells",
+  "at": [-32, 103, -2],
+  "rows": ["s"],
+  "legend": {
+    "s": {
+      "id": "staples_low",
+      "name": "On the Masons' Ladder",
+      "desc": "The ladder brings you to a slot in the rock, three feet wide, where the masons had iron staples let in for hands and feet. The square stone's sitting here on its ledge, with a chain through it, breathing hard. Down, if you stand on the top rung, the ladder goes. Up, the staples do.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "staples_low", "dir": "down", "to": "far_wall" },
+    { "from": "staples_low", "dir": "up", "to": "staples_high" }
+  ]
+}

@@ -1,7 +1,8 @@
 -- The cold (design/sub_zones.md, "The cold"). One rule: keep moving. Somebody who stands still out of doors goes numb in about a minute, and is hurt by
 -- it a little after, more and more. Walking and fighting keep it off. It's never explained; the hospice has it over the door.
 --
---   cold.outside(ids)        rooms that are out of doors
+-- The rooms that are out of doors have the tag `cold` in their area's drawing.
+--
 --   cold.fire(room, secs)    a fire's lit there
 --   cold.lit(room)
 --   cold.warmed(p, secs)     something hot to drink
@@ -21,8 +22,8 @@ local M = {
 }
 
 local out, fires, storm = {}, {}, false
+for _, id in ipairs(zone:tagged('cold')) do out[zone:room(id)] = true end
 
-function M.outside(ids) for _, id in ipairs(ids) do out[zone:room(id)] = true end end
 function M.is_outside(room) return out[room] == true end
 function M.storm(on) storm = on end
 

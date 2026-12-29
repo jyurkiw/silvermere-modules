@@ -1,0 +1,114 @@
+{
+  "id": "buried_road",
+  "map": "winter_march",
+  "at": [-5, 113, -1],
+  "rows": [
+    "    G",
+    "    |",
+    "  .-;-.",
+    "    |  \\",
+    "  T-;   ,",
+    "    |   |",
+    "  .-;-.-,",
+    "  | |",
+    "  3 ;-,",
+    "    |",
+    "  .-;-3",
+    "    |",
+    "    F",
+    "    |",
+    "  .-;",
+    "    |",
+    "    E"
+  ],
+  "legend": {
+    ",": {
+      "name": "A Hound's Digging",
+      "texts": [
+        "Not a man's work: the floor's all claw marks. It's been dug by something big, and in earnest, and it goes from one wagon to the next. There's a scrap of blanket at each, pulled out as far as the light, and licked.",
+        "Dug out by paws. At the end there's a carter, laid on his back, with snow brushed off his face and an empty little barrel set by his hand. She did her best.",
+        "The digging goes round and round here in a ring, and there's a nest of straw and white hair in the middle. A rope's end has been chewed by a great many small teeth."
+      ],
+      "spawn": { "group": "Group13", "levels": [6000, 6002], "most": 1, "delay": 4 }
+    },
+    ".": {
+      "name": "Beside the Wagons",
+      "texts": [
+        "There's just room to get by between the wheels and the snow. Somebody has gone this way often enough to wear it smooth, sideways, with a lamp. The soot's all along the wall at the height of a man's chin.",
+        "A scrape in the bank, made with a cooking pot, has a boy's cap in it and a ball made of rag. He was somebody's lad, along for the ride. The tunnel that goes on from the scrape is only as wide as a boy, and it goes up. It goes up a long way.",
+        "A barrel of herrings has been opened. They've eaten all of the herrings, and then the brine, and then they've sucked the staves.",
+        "A pack of cards is laid out on a tailboard, four hands, face down. If you turn them up, one of them was winning."
+      ],
+      "spawn": { "group": "Group13", "levels": [6002, 6003], "most": 1, "delay": 4 }
+    },
+    "3": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6002, 6003] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    ";": {
+      "name": "The Buried Road",
+      "details": [
+        "The snow overhead is dented all along, by shovels.",
+        "You can hear a shovel, further up.",
+        "There's a trodden place, where men have stamped to keep warm.",
+        "It smells like a baker's with the fire out.",
+        "A chain moves."
+      ],
+      "texts": [
+        "The north road, as it was on the last night anybody drove on it. The wagons stand nose to tail with the snow for a roof. ROYAL STORES, says the tilt of this one. Its lamp has burned out, and been filled with goose fat, and burned out again.",
+        "A wagon with its pole up. The team went on without it, a little way. It's loaded to the hoops with loaves, square ones, twelve to a tray, and there isn't a spot of mould on any. They'd break your teeth. They'd have done, for somebody, a stew.",
+        "Somebody made a home of it under this wagon, for a while. There's a blanket hung for a wall, and a row of bootnails driven into the axle, one for every day. They're neat, to begin with. There are sixty-one.",
+        "The road's jammed here. Three wagons tried to turn round together. You can read the whole of the quarrel in the ruts, and see the place where they gave it up, and sat down side by side.",
+        "Dead mules stand up to their knees in ice, ears forward. Not one of them has been eaten. The carters must have talked about it. BESSIE, says a bit of slate round one neck, and on the other side of the slate, NO."
+      ],
+      "spawn": { "group": "Group13", "levels": [6002, 6003], "most": 2, "delay": 4 }
+    },
+    "E": {
+      "id": "last_wagon",
+      "name": "The Last Wagon",
+      "desc": "The fortieth wagon has its tailboard down, and a lantern hung from it, so that nothing coming up behind in the dark should run into them. Behind it the snow goes up like the wall of a house. That was the way home.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6003, 6003] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "like": ".",
+      "id": "foot_of_shaft",
+      "name": "The Foot of the Shaft",
+      "desc": "The carters' shaft goes up into the blue from here, and it's all pegged with bits of spoke to climb by. They drew lots for who'd dig. The straws are still in the hat: there's a short one left."
+    },
+    "G": {
+      "id": "lead_wagon",
+      "name": "The Face of the Digging",
+      "desc": "The front of the train. The lead wagon has been stripped to its axles for planks, and past where the mules were there's a tunnel, eleven feet long, as square as a table. The end of it is fresh. Something in the snow overhead shifts, and mutters. You're right underneath her.",
+      "den": "wagon_master"
+    },
+    "T": {
+      "id": "tally_wagon",
+      "name": "The Tally Wagon",
+      "desc": "The quartermaster's own wagon, with a desk let down from the side, a stool, and a good brass inkwell with black ice in it. The waybills are on a spike. The top one's got a black horse on it, and somebody's thumb, in flour.",
+      "spawn": { "group": "Group13", "levels": [6003, 6003], "most": 1, "delay": 4 }
+    }
+  },
+  "links": [
+    { "from": "foot_of_shaft", "dir": "up", "to": "shaft" }
+  ],
+  "dens": {
+    "wagon_master": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "wagon_master" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

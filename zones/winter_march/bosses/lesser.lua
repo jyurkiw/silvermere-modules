@@ -4,7 +4,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.winter_march.bosses.fight')
 local kit = sm.require('packs.winter_march.kit')
-for _, a in ipairs{ 'a_drift', 'c_field', 'd_halls', 'e_ice', 'f_walls', 'g_hall', 'h_country' } do sm.require('packs.winter_march.areas.' .. a) end
 
 -- ---------------------------------------------------------------- Hugh Dray: the roof comes in where he's digging, and his mules
 

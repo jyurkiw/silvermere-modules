@@ -1,0 +1,350 @@
+{
+  "id": "hall",
+  "notes": "The Marshal's Hall (design/sub_zones.md, 7): an old hill-king's hall that Corvane Ash took for his headquarters, kept to the minute by Sefton Grey.",
+  "map": "winter_march",
+  "at": [-10, 180, 0],
+  "rows": [
+    "              N",
+    "              |",
+    "s-s-1   p-p-p-p-p-p-p   2-s-s",
+    "| |     |     |     |     | |",
+    "s-S-s-s-p     A     p-s-s-K-s",
+    "|       |     |     |       |",
+    "3       p-p-p-J-p-p-p       4",
+    "|             |             |",
+    "s-s   g-g-g-g-g-g-g-g-g   s-s",
+    "  |   |       |       |   |",
+    "  s-s-g   5-g-C-g-6   g-s-s",
+    "      |       |       |",
+    "  T-g-g-g-g-g-g-g-g-g-g-g-U",
+    "      |       |       |",
+    "h-h   s   7   g   7   s   o-o",
+    "| |   |   |   |   |   |   | |",
+    "h-H-h-s-s-g-g-g-g-g-s-s-o-O-o",
+    "| |   |       |       |   | |",
+    "h-8   y-y-y-y-y-y-y-y-y   9-o",
+    "      |       |       |",
+    "      y-Q-y-y-y-y-y-R-y",
+    "              |",
+    "              E"
+  ],
+  "legend": {
+    "1": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6062, 6062] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6061] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6060] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6062] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "5": {
+      "like": "g",
+      "lair": {
+        "monsters": ["winter_march_monsters:marshals_own", "winter_march_monsters:staff_clerk"],
+        "always": ["winter_march_monsters:colour_serjeant"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "6": {
+      "like": "g",
+      "lair": {
+        "monsters": ["winter_march_monsters:marshals_own", "winter_march_monsters:horse_lancer"],
+        "always": ["winter_march_monsters:colour_serjeant"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "7": {
+      "like": "g",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6060] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "8": {
+      "like": "h",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6063, 6063] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "9": {
+      "like": "o",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6062, 6062] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "marshals_room",
+      "name": "The Marshal's Room",
+      "desc": "It's a plain square room with a north window, a cot, a table, and a map. There's a hook by the door with nothing on it. On the sill somebody has stood a plum stone in a pot of earth, and there's a bare patch rubbed on the glass above it, at the height of a tall man's forehead.",
+      "arena": { "group": "NPC", "always": ["ash"], "most": 1, "delay": 10 }
+    },
+    "C": {
+      "id": "high_table",
+      "name": "The High Table",
+      "desc": "The Marshal's place is in the middle, on a step, with the same tin plate as everybody. There are two chairs. The other's turned a little toward his, and there's a crown carved on the back with a penknife, by somebody who ought to have been listening to something.",
+      "spawn": { "group": "Group13", "levels": [6064, 6064], "most": 1, "delay": 4 }
+    },
+    "E": {
+      "id": "hall_steps",
+      "name": "The Steps of the Hall",
+      "desc": "Nine broad steps go up to a door with a dragon's jaw for an arch. The hill-kings had that. The banner over it's new: a black horse, rearing, on red. Two guardsmen stand to either side, so still that a wren's walking about on one of their boots.",
+      "tags": ["cold"],
+      "spawn": { "group": "Group13", "levels": [6060, 6060], "most": 2, "delay": 4 }
+    },
+    "H": {
+      "id": "farriers_yard",
+      "name": "The Farrier's Yard",
+      "desc": "Shoes hang on the wall by size. There's a special row for the goat tracks, with a spike at the toe, worn to stumps. Thirty sets have been used up. Nobody's put in a chit for them. It says so on a chit.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6061, 6063] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "J": {
+      "id": "outer_office",
+      "name": "The Outer Office",
+      "desc": "A desk stands square across the way to the last door. It has a pen, a bell, a book, and a slab of felt under the bell. There's a chair for callers, with a very straight back. There's a paper on the desk for tomorrow. It's got NO POST TODAY on it already.",
+      "den": "adjutant"
+    },
+    "K": {
+      "id": "hall_kitchens",
+      "name": "The Kitchens",
+      "desc": "A kitchen for an army, scoured, with coppers all up the wall like suns. There's one onion, on a plate, under a glass dome. It has a sentry.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6060] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "id": "north_door",
+      "name": "The North Door",
+      "desc": "It used to be for bringing in game. It's oak, a foot thick, and it's barred on both sides. The bar on this one's off. A lantern's been stood ready on the floor, with a full pint of oil in it. It's all the oil there is in the house. They've kept it for whoever goes.",
+      "tags": ["cold"],
+      "spawn": { "group": "Group13", "levels": [6060, 6064], "most": 1, "delay": 4 }
+    },
+    "O": {
+      "id": "letter_books",
+      "name": "The Letter Books",
+      "desc": "A copy was taken of everything that he ever wrote. There are nineteen letters here, in a row, each in a frame. The first's four pages, with a list. They get shorter. The nineteenth's one line, and you could read it from across the room.",
+      "spawn": { "group": "Group13", "levels": [6062, 6064], "most": 1, "delay": 4 },
+      "commands": {
+        "look": {
+          "min": 1,
+          "ways": {
+            "frame": {
+              "you": ["\"Aldric, if the answer is no, I can bear it. But say so. C.\""],
+              "room": "%s stops to look."
+            },
+            "letter": {
+              "you": ["\"Aldric, if the answer is no, I can bear it. But say so. C.\""],
+              "room": "%s stops to look."
+            },
+            "letters": {
+              "you": [
+                "The first is about flour. The ninth is about boots. By the fifteenth it's about whether the orchard has done well. The nineteenth: \"Aldric, if the answer is no, I can bear it. But say so. C.\""
+              ],
+              "room": "%s stops to look."
+            }
+          }
+        },
+        "read": {
+          "min": 4,
+          "ways": {
+            "frame": {
+              "you": ["\"Aldric, if the answer is no, I can bear it. But say so. C.\""],
+              "room": "%s stops to look."
+            },
+            "letter": {
+              "you": ["\"Aldric, if the answer is no, I can bear it. But say so. C.\""],
+              "room": "%s stops to look."
+            },
+            "letters": {
+              "you": [
+                "The first is about flour. The ninth is about boots. By the fifteenth it's about whether the orchard has done well. The nineteenth: \"Aldric, if the answer is no, I can bear it. But say so. C.\""
+              ],
+              "room": "%s stops to look."
+            }
+          }
+        }
+      }
+    },
+    "Q": {
+      "like": "2",
+      "id": "west_guardhouse",
+      "name": "The West Guardhouse",
+      "desc": "A stone box with a table and a lantern, and a book for signing in. The last line's in a big plain hand, twenty-two years ago. \"Nobody. On foot. Did not give his name. Shown up to the Marshal.\" In the column for TIME OUT it's blank."
+    },
+    "R": {
+      "id": "east_guardhouse",
+      "name": "The East Guardhouse",
+      "desc": "There's a cell in here with straw in it, and its door's open. A deserter was kept in it, it says on the slate, for one night. Then it says, \"Let him sleep in, C.A.\" There's a dent in the straw.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6060, 6060] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "like": "p",
+      "id": "officers_mess",
+      "name": "The Officers' Mess",
+      "desc": "Red leather chairs are drawn up round a cold grate. They'd a rule: nobody was to talk about food. There's a fines box on the mantelpiece, and it's full to the slot. A colonel's sitting there with a letter that's older than you."
+    },
+    "T": {
+      "id": "west_turret",
+      "name": "The West Turret Stair",
+      "desc": "A stair goes round and up inside the wall. There's a rope for a handrail, and it's been spliced at every place that somebody's hand would go.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "U": {
+      "like": "T",
+      "id": "east_turret",
+      "name": "The East Turret Stair",
+      "desc": "It's a narrow stair with a good many corners. On each there's a small brass dish, for a candle, and a card, CARRY YOUR OWN."
+    },
+    "g": {
+      "name": "The Great Hall",
+      "details": [
+        "Somewhere a clock strikes, and it's right.",
+        "Two guardsmen change places. It takes eleven movements, and neither makes a sound.",
+        "Your boots have left marks on the floor. You feel it.",
+        "A door closes, upstairs, softly.",
+        "It smells of beeswax."
+      ],
+      "texts": [
+        "The hall's a hundred feet long, and there's a fire laid at each end, not lit. The tables are down both sides, set for four hundred, with every knife straight. There's a tin plate at each place. You can see your face in them.",
+        "Pillars go up into the dark, as thick as oaks. They were oaks. The old kings of the hill had their deeds cut round them, and someone's hung a sheet over each with great care, so as not to offend.",
+        "Regimental colours hang from the beams along here, in order of seniority. The frost has made them thick and white. You can still tell which have been in anything by the holes.",
+        "The floor's been scrubbed with sand till the boards are furry. There's a bucket, a brush, and a kneeling mat, and a wet patch a yard wide that's frozen. He's gone to get his supper, by the look of it. That was a while ago.",
+        "There's a notice at the end of this table: MESS BILLS WILL BE SETTLED ON THE FIRST. Names, sums, and a tick by each. Every man of them had settled.",
+        "They'd kept a midwinter here. There's a green bough over the end table, brown now, and forty paper hats laid out on the plates. They're made out of old orders."
+      ],
+      "spawn": { "group": "Group13", "levels": [6060, 6064], "most": 2, "delay": 4 }
+    },
+    "h": {
+      "name": "The Black Stables",
+      "texts": [
+        "Loose boxes, with a brass plate on each and a name. The straw's fresh, and it's green: it's been cut this summer. There's no grass within thirty miles of here. Somebody's horse has been somewhere.",
+        "Forty saddles stand on forty trestles, black, and there's one with orc work on the girth, all teeth and beads. It has been hidden at the back, under a blanket.",
+        "A trough, and a lantern, and a big black head looking at you over a door. It blows down its nose. Its breath is quite cold."
+      ],
+      "spawn": { "group": "Group13", "levels": [6061, 6063], "most": 2, "delay": 4 }
+    },
+    "o": {
+      "name": "The Adjutant's Offices",
+      "texts": [
+        "Desks, in rows, with a clerk's stool at each. They've all been turned to face the door that he comes in by. On every desk there's a stack of clean paper on the left, and on the right a stack that says NO CHANGE.",
+        "Pigeonholes go up to the roof, for the post. They've all got a name under them. Someone's dusted right to the back of every one.",
+        "A map with no pins in it is lying face down. On the front it's the northern command. On the other side somebody has drawn the south road, the west road and a town, in pencil, very lightly, with a date by each, and a sum of money."
+      ],
+      "spawn": { "group": "Group13", "levels": [6062, 6062], "most": 2, "delay": 4 }
+    },
+    "p": {
+      "name": "The Private Passages",
+      "details": [
+        "A pen's scratching, somewhere near.",
+        "Your boot creaks. There's a pause in the scratching.",
+        "Someone has put a wedge under the door so that it won't bang."
+      ],
+      "texts": [
+        "A passage with a strip of carpet down the middle, and felt nailed over the boards on either side. Everybody's asked to walk on the carpet. HE IS WORKING, says a card.",
+        "Doors go off, with names: SIGNALS, SUPPLY, CHAPLAIN. You try SUPPLY. It's a very clean, empty room, with a broom in it.",
+        "A line of pegs with a cloak on each, and under the cloaks a line of boots, polished. The end peg's the Marshal's. There's nothing on it but a scarf that some child made.",
+        "There's a tray outside this door with a covered dish. Somebody's taken off the cover, and put it back. It's a plum. It's made of wax.",
+        "Maps hang all along the wall, in frames. The passage goes north through them, and so do the pins. About two thirds of the way along there aren't any more pins."
+      ],
+      "spawn": { "group": "Group13", "levels": [6060, 6064], "most": 2, "delay": 4 }
+    },
+    "s": {
+      "name": "The Back Passages",
+      "details": [
+        "It's five minutes to something.",
+        "Someone goes by at the end of the passage, at the double, in socks.",
+        "A bell on a spring shivers, but doesn't ring."
+      ],
+      "texts": [
+        "It's where the work gets done: a stone passage, low, with hooks. Lamps stand in a row on a shelf to be filled. They've been trimmed, and there hasn't been any oil in this house for twenty years.",
+        "Brooms, buckets, sand, and a list of who's to do what at which quarter of the hour. It starts at a quarter to five. It's four pages.",
+        "A guardsman's kit is laid out on a blanket on the floor, for inspection. There's one bootlace, the wrong colour. He's put a note by it, to explain.",
+        "A linen room, with sheets to the ceiling, all with the corners square. Between two of the sheets there's a letter: \"Mam, they say not to write that there's no post, so I won't.\"",
+        "The hill-kings had this for a dairy. The slabs are full of maps now, and there's still a row of cream pans, and a carved cow over the door with a black horse pasted on her.",
+        "There's a slate with THINGS HE IS NOT TO BE TOLD on it, in a small grey hand, and a line under it. There isn't anything on the list. It's been rubbed out. It's been rubbed out so many times that the slate's hollow."
+      ],
+      "spawn": { "group": "Group13", "levels": [6060, 6062], "most": 2, "delay": 4 }
+    },
+    "y": {
+      "name": "The Forecourt",
+      "tags": ["cold"],
+      "texts": [
+        "A square of flagstones, swept to the edges. The snow comes down on it, and four men with brooms take it away again. They've got their backs to you. They don't miss a flake.",
+        "Round stones, for the engines, are piled up in pyramids along here, and whitewashed. It'd be a shame to use them.",
+        "A ring of old standing stones goes round the yard. The hill-kings were crowned in it. The army's put a number on each, and hung a fire bucket on the ones with a good ledge.",
+        "A groom's walking a black horse up and down, up and down, with a blanket on, to cool it. It's sweating. It has come a long way."
+      ],
+      "spawn": { "group": "Group13", "levels": [6060, 6063], "most": 2, "delay": 4 }
+    }
+  },
+  "links": [
+    { "from": "hall_steps", "dir": "south", "to": "hall_road" },
+    { "from": "north_door", "dir": "north", "to": "country_edge" },
+    { "from": "west_turret", "dir": "up", "to": "west_landing" },
+    { "from": "east_turret", "dir": "up", "to": "east_landing" }
+  ],
+  "dens": {
+    "adjutant": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "adjutant" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

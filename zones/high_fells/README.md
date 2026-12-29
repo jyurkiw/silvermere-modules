@@ -25,8 +25,7 @@ These give everything away. Whoever wants to play it shouldn't read them.
 
 | Folder | Has |
 |---|---|
-| `areas/` | the rooms, a file for each part, drawn as text |
-| `fells.lua` | the ways a room is filled, and which edge joins which |
+| `areas/` | the rooms, a folder for each part, drawn as text in JSON |
 | `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
 | [`high_fells_monsters`](../../monsters/high_fells_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
 | `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `items/reading.lua` is what READ shows. |

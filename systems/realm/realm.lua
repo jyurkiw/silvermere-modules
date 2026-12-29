@@ -4,7 +4,7 @@
 --   local zone = realm.zone{ pack = 'red_valley', name = 'The Red Valley', road = 'southeast_road' }
 --   local story = realm.story('red_valley')
 --
--- realm.zone (atlas.lua) draws a zone's rooms from text, on one grid all the zones share, and refuses a room that's
+-- realm.zone (atlas.lua) knows a zone's rooms by name, tag and place, on one grid all the zones share, and refuses one that's
 -- outside the zone's own wedge of it or on top of another. realm.story (story.lua) makes quests of kills, things to
 -- bring and places to see, and remembers them for the other zones.
 --

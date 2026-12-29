@@ -5,8 +5,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.west_wood.story.book')
 local zone = sm.require('packs.west_wood.zone')
 local ROOKER = sm.id.monster('gib_rooker')
-local STUMPS = sm.require('packs.west_wood.areas.rides').STUMPS
-sm.require('packs.west_wood.areas.camp')
+local STUMPS = sm.require('packs.west_wood.zone'):tagged('stumps')
 local story, here = book.story, book.here
 local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 

@@ -1,0 +1,108 @@
+{
+  "id": "slip",
+  "notes": "the slip, over the top",
+  "map": "red_valley",
+  "at": [22, 61, 1],
+  "rows": [
+    "r-.-.",
+    " \\|X|",
+    "  .-1 .-.",
+    "    |X| |",
+    "    .-.-2-.",
+    "      |  \\|",
+    "      . .-T",
+    "      |  X|\\",
+    "      3-.-u O",
+    "      |X  |/",
+    "      .-. 4",
+    "         \\|",
+    "          .-."
+  ],
+  "legend": {
+    ".": {
+      "name": "The Slip",
+      "details": [
+        "A kennel lies on its roof, with a chain that goes into the ground.",
+        "Far down, very faint, somebody's knocking in a prop.",
+        "A bone has been carried to the top of a rock, and guarded there.",
+        "Fourways is a smudge of smoke to the northwest.",
+        "There's dog hair on the thorns, red to the root.",
+        "Your foot goes in to the ankle, and it takes some time to get it back.",
+        "A bootlace goes round and round between two trees, at knee height. It has caught something once."
+      ],
+      "texts": [
+        "The hill lies about in lumps, some as big as houses, and grass has grown on them at whatever angle they stopped. You go round, or over, and either way it moves a little.",
+        "Dead trees stick out of the clay upside down, with their roots in the air. Birds nest in the roots. They seem to think that it's quite usual.",
+        "There's a crack in the ground here too long to see the end of and too deep to see the bottom of. A plank goes over it, and the plank has tooth marks in it.",
+        "A flat place, with a hedge across it that begins nowhere and ends in the air. There's a gate in the hedge. It's shut, and somebody has tied it with string.",
+        "Red water stands in the hollows, as still as paint. The rims are printed all over with paws, going down, coming up and standing about.",
+        "The clay has dried into plates with curled edges, and they crunch. There's no walking quietly on it. Something else that's crunching stops when you do.",
+        "Boulders are piled up here like a giant's washing. Wind goes through the gaps, and each gap has its own note, and one of them isn't the wind.",
+        "Half a sheepfold stands on the slope: two walls, a trough and a view. The sheep went down with the other half."
+      ],
+      "spawn": { "group": "Group13", "levels": [1001, 1001], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "name": "A Hollow in the Slip",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1001, 1001] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1001, 1001] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "2",
+      "id": "slip_farmyard",
+      "name": "Somebody's Yard",
+      "desc": "A cobbled yard has come down the hill in one piece, pump and all, like a tray that somebody's carrying. Dogs lie about in it, each in its own place. One's at the back door. There isn't a back door, only the step."
+    },
+    "4": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1001, 1002] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "O": {
+      "like": "r",
+      "id": "slip_lookout",
+      "name": "Looking Down the Valley",
+      "desc": "The clay ends in a cliff, and the whole valley's in front of you: chimneys in a red flood, then miles of trees that used to be in rows. There are kilns smoking in the south. A long way southeast there's a big house with one window lit, and behind it a bald hill."
+    },
+    "T": {
+      "like": ".",
+      "id": "slip_tree",
+      "name": "The Tree That Stayed",
+      "desc": "One great ash tree rode the whole hill down standing up, and it's still growing, with a swing on it. The seat's a wagon board. It's polished, and there's a groove worn in the ground beneath by somebody's heels."
+    },
+    "r": {
+      "id": "slip_rope",
+      "name": "The Top of the Rope",
+      "desc": "A knotted rope is tied to a stump, and goes down a crack in the ground that you could lose a cow in. Beside it there's a tin mug on a nail, a jar of matches and a card that says: IF YOU CAN READ THIS IT HAS GONE AGAIN.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "u": {
+      "like": "r",
+      "id": "slip_ladder",
+      "name": "The Top of the Ladders",
+      "desc": "The ladder comes up through a gap in a buried hedge. A broom stands by it, with a sharpened handle. From here the camp's a handful of pink washing."
+    }
+  },
+  "links": [
+    { "from": "slip_rope", "dir": "down", "to": "side_cut" },
+    { "from": "slip_ladder", "dir": "down", "to": "camp_ladder" }
+  ]
+}

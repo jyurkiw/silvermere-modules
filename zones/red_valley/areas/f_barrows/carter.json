@@ -1,0 +1,54 @@
+{
+  "id": "carter",
+  "notes": "the small ones",
+  "map": "red_valley",
+  "at": [47, 30, -1],
+  "rows": [
+    "1-F",
+    "  |",
+    "  2"
+  ],
+  "legend": {
+    "1": {
+      "name": "Inside the Barrow",
+      "details": [
+        "Something settles itself, on a shelf.",
+        "It's a good deal colder than it was.",
+        "There are eyes in the wall, or it's quartz.",
+        "Your light burns blue."
+      ],
+      "texts": [
+        "The chamber's low, and made of slabs, and there's a shelf on every side with a bed of heather. The heather's been slept in, and it's flattened, and somebody's plaited a bit of it while they lay there.",
+        "Pots stand along the wall, with a skin of dust where the beer was. A bronze pin, a comb, a gaming board set out for two. The bones on the near side have been losing.",
+        "There's a passage here, on hands and knees, over something that rolls. It opens on a second chamber, and you'd have thought that they'd be glad of the company.",
+        "Red paint covers the walls, in swirls, by hand. The hands are there too, all round the edge, dozens of them, held up flat, as if to say stop."
+      ],
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1062, 1062] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1063, 1063] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "id": "carters_grave",
+      "name": "The Carter's Grave",
+      "desc": "A whole cart was buried here, with the horses standing. They still are. The gold has gone, and the harness bells, and there's a neat heap of candle ends. The driver's seat's empty, and it's warm.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1062, 1063], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "carters_grave", "dir": "up", "to": "carters_barrow" }
+  ]
+}

@@ -12,8 +12,8 @@ local realm = sm.require('packs.realm.realm')
 local events = sm.require('packs.events.events')
 local book = sm.require('packs.high_fells.story.book')
 local words = sm.require('packs.high_fells.story.words')
-for _, a in ipairs{ 'a_shelf', 'c_farside', 'j_mines' } do sm.require('packs.high_fells.areas.' .. a) end
 local story, zone = book.story, book.zone
+sm.require('packs.high_fells.story.way_in')   -- it's what gives the zone its `last` room
 
 local LINE, BRIDGE, PIN, ROAD = 'high_fells:line', 'high_fells:bridge', 'high_fells:pin', 'high_fells:road'
 local WINCH, STUMP = zone:room('winch'), zone:room('far_stump')

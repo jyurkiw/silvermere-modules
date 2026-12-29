@@ -8,7 +8,6 @@ local events = sm.require('packs.events.events')
 local dbg = sm.require('packs.debugger.debugger')
 local zone = sm.require('packs.west_wood.zone')
 local WAYWARDEN = sm.id.monster('waywarden')
-sm.require('packs.west_wood.areas.rides')
 
 local MAP, HUB = zone.map, zone:room('seven_rides')
 
@@ -33,7 +32,7 @@ local HOW_FAR = {
 -- by then has got away with it. `came` is who's in one: { [name] = the way they went }.
 local came = {}
 
--- the first room of each, where they're drawn round the fingerpost (areas/rides.lua)
+-- the first room of each, where they're drawn round the fingerpost (areas/rides/rides.json)
 local ARM = { north = 'rides_9_7', northeast = 'rides_10_7', east = 'rides_10_8', southeast = 'rides_10_9', south = 'rides_9_9',
     southwest = 'rides_8_9', west = 'rides_8_8', northwest = 'rides_8_7' }
 local AT = {}

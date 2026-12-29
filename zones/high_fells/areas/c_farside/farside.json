@@ -1,0 +1,108 @@
+{
+  "id": "farside",
+  "notes": "The far side (design/sub_zones.md, 2): the tollhouse, and those who were on the wrong side of the bridge when it went.",
+  "map": "high_fells",
+  "at": [-31, 105, 0],
+  "rows": [
+    "    E G",
+    "    | |",
+    "  B-O-s",
+    "  | |\\|",
+    "P-M-C-T",
+    "| | |/|",
+    "W-y-l-S"
+  ],
+  "legend": {
+    "B": {
+      "id": "bunk_carts",
+      "name": "The Bunk Carts",
+      "desc": "Three carriers' carts have been knocked into one long room, with bunks in it, and a stove at the end that's never been let out. Someone's stitched HOME, SWEET over the door, and stopped, to have a think.",
+      "peaceful": true,
+      "lair": { "monster": "annis_tollen", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "C": {
+      "like": "E",
+      "id": "far_cross",
+      "name": "The Turning Place",
+      "desc": "Carts used to turn here to wait for the bridge. Eleven of them still are. They've had roofs put on, and chimneys, and a street has happened between them, about thirty feet long. Someone's sweeping it."
+    },
+    "E": {
+      "id": "north_hurdle",
+      "name": "The North Hurdle",
+      "desc": "They keep a brazier burning here, and a bell. Past the hurdle the hill goes up, black in some places and purple in others, with a very straight line between the two. Nobody's put a seat so as to look at it. They've put one so as not to.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "G": {
+      "like": "E",
+      "id": "small_graves",
+      "name": "The Other End of the Street",
+      "desc": "Nineteen graves, with white stones off the road at the head of each. They've left space. The last is only a year old. It's got a good view of the gorge, and the road on the other side of it, going home."
+    },
+    "M": {
+      "id": "stotes_cart",
+      "name": "Jess Stote's Cart",
+      "desc": "The side of a cart lets down on chains to make a counter. Grey mail hangs from the hood, hundreds of small rings, and it moves when there isn't any wind. A sign says that credit's for people with a bridge to go home over.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "jess_stote", "most": 1, "delay": 10 },
+      "shop": "stotes_cart"
+    },
+    "O": {
+      "like": "E",
+      "id": "far_street",
+      "name": "The Thirty-Foot Street",
+      "desc": "The carts stand close on both sides with their curtains drawn. There's a boot-scraper and a street lamp, and a small shrine to Saint Somebody with his nose gone. A bucket stands full of arrows, with their points up, like umbrellas."
+    },
+    "P": {
+      "id": "the_pens",
+      "name": "The Pens",
+      "desc": "Hurdles, and then a wall inside of the hurdles, and then a ditch inside the wall. There are forty-one cows in the middle of it, facing outward. They've each got a name on a board, over the manger, and there are forty-nine other boards.",
+      "lair": { "monster": "colm_drover", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "S": {
+      "like": "E",
+      "id": "far_stump",
+      "name": "The Far Stump",
+      "desc": "The road starts again here at a stump of white stone, as if it had only stopped to do up a boot. A brass plate says TOLL. A lamp stands on the other side of the gorge, on a shelf, and there's one on this side as well now, on a pole, but nobody over there could see it for the tollhouse.",
+      "peaceful": true
+    },
+    "T": {
+      "id": "tollhouse",
+      "name": "The Tollhouse",
+      "desc": "It's a square white house with a gate across the front, and the gate's been painted this spring. A table of tolls hangs by it. The king on it's twenty-two years younger. He has a fine moustache, which was put on afterwards by a child.",
+      "peaceful": true,
+      "lair": { "monster": "rafe_tollen", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "W": {
+      "like": "E",
+      "id": "west_hurdle",
+      "name": "The West Hurdle",
+      "desc": "A hurdle on two pegs is all there is between here and the hill. The heather comes down to it, purple and brown, and the wind comes down through the heather. A path goes up northwest. There are cattle tracks on it, going one way."
+    },
+    "l": {
+      "like": "E",
+      "id": "masons_door",
+      "name": "The Masons' Door",
+      "desc": "A low iron door stands open in the side of a bank, with the top of a ladder behind it. NO THROUGH ROAD, it says, on the inside. There's a wheelbarrow growing cabbages."
+    },
+    "s": {
+      "id": "wennas_porch",
+      "name": "Sister Wenna's Porch",
+      "desc": "She has the porch of the tollhouse, with a curtain across it. There are pots of something yellow, and a tin bath. A row of people's eyebrows has been drawn on a card, so as to be able to put them back where they were.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "sister_wenna", "most": 1, "delay": 10 },
+      "shop": "wennas_porch"
+    },
+    "y": {
+      "like": "E",
+      "id": "far_yard",
+      "name": "The Yard",
+      "desc": "Muck, and hens, and a cartwheel being a table. Two gateposts have been put up on the road out west, and there's no gate. There've been six. They were taken off one at a time, neatly, by the hinges."
+    }
+  },
+  "links": [
+    { "from": "masons_door", "dir": "down", "to": "staples_high" },
+    { "from": "far_stump", "dir": "southeast", "to": "bridge_4" },
+    { "from": "north_hurdle", "dir": "northwest", "to": "heather_gate" },
+    { "from": "west_hurdle", "dir": "northwest", "to": "heather_low_gate" }
+  ]
+}

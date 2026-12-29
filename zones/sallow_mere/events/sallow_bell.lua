@@ -5,8 +5,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
-sm.require('packs.sallow_mere.areas.a_landing')
-sm.require('packs.sallow_mere.areas.b_reeds')
 
 local MAP = zone.map
 local LOTS, EACH, ENOUGH = 3, 3, 5       -- parties of them, how many in each, and how many have to get there

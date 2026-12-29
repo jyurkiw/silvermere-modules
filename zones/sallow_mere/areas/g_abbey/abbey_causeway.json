@@ -1,0 +1,38 @@
+{
+  "id": "abbey_causeway",
+  "notes": "Saint Orrin's on the Rock (design/sub_zones.md, 7), for 25 to 27: the causeway and the water below it, the abbey, its crypt, and the tower with the Long Light in.",
+  "map": "sallow_mere",
+  "at": [75, 90, 0],
+  "rows": [
+    "    c",
+    "   /",
+    "  c",
+    " /",
+    "f"
+  ],
+  "legend": {
+    "c": {
+      "name": "The Abbey Causeway",
+      "texts": [
+        "They stood here. You can tell, it's worn. There's a dip in the stones, the whole length of it, as if they'd shuffled a long time in one place. Above you is a door, and there's a light on over it.",
+        "The rock goes up black on one side. Somebody has scratched a line on it, level with your chest, and then a line at your chin, and then a line that you'd have to jump for."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [3500, 3501] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "f": {
+      "id": "causeway_foot",
+      "name": "The Foot of the Abbey Causeway",
+      "desc": "You come up out of the street on to a stone causeway, just wide enough for two. It's got a rail on the left, and the rail's polished. On the right-hand side there are shoes.",
+      "spawn": { "group": "Group13", "levels": [3500, 3501], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "causeway_foot", "dir": "down", "to": "abbey_gate" },
+    { "from": "abbey_causeway_2_0", "dir": "northeast", "to": "abbey_steps" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "bridge",
+  "map": "high_fells",
+  "at": [-27, 101, 0],
+  "rows": [
+    "4      ",
+    " \\     ",
+    "  3    ",
+    "   \\   ",
+    "    2  ",
+    "     \\ ",
+    "      1"
+  ],
+  "legend": {
+    "1": {
+      "like": "4",
+      "id": "bridge_1",
+      "desc": "The new stone's white, and the joints are so fine that you find them with a fingernail. It rises in front of you like the back of something asleep. Nobody's worn a path in it yet. You're doing that."
+    },
+    "2": {
+      "like": "4",
+      "id": "bridge_2",
+      "desc": "There's nothing under you but a yard of stone, and then two hundred yards of morning. The wind leans on the parapet. The parapet leans back. Someone's cut a daisy on the inside of it, and next to it there's a new one, not so good."
+    },
+    "3": {
+      "like": "4",
+      "id": "bridge_3",
+      "name": "The Crown of the Bridge",
+      "desc": "This is the top of the arch, and the stone in the middle's number twenty-one. It was a king's footstool for twenty-two years, and it's a bit polished. If you stand still, you can feel all the others leaning on it."
+    },
+    "4": {
+      "id": "bridge_4",
+      "name": "On Brunna's Bridge",
+      "desc": "The bridge comes down to the far side as neatly as a hand on a table. There's a lamp on a bracket, lit. Below, the river makes a small noise about it. There's a troll down there, looking up, with his mouth open.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "bridge_1", "dir": "southeast", "to": "old_trade_road:northwest_road_20" },
+    { "from": "bridge_4", "dir": "northwest", "to": "far_stump" }
+  ]
+}

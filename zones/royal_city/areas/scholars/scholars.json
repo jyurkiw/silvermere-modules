@@ -1,0 +1,334 @@
+{
+  "id": "scholars",
+  "notes": "The Scholars' (design/sub_zones.md, section 8): the Royal Academy round its quadrangle, the great library behind, and the streets of lodgings and bookshops.",
+  "map": "royal_city",
+  "at": [38, 157, 0],
+  "rows": [
+    "                  x-l-l-L L-l-l",
+    "                        |     |",
+    "              A-s L L-l-l-L L-l s-s-B",
+    "                | |       |   | |",
+    "              C-s l-l l-L l-l L t",
+    "                |   |   |   | | |",
+    "          o-o-t-s L L l l-L L-l s-t-s-E",
+    "                | | | |   |   | |",
+    "              o-s l-l-L-D-l-l-l s",
+    "                |       #       |",
+    "        o-s-s-s-t-s-s-s-s-s-s-t-s-s-s-t-s",
+    "          | | | |   | | | | | | |   |   |",
+    "          o o u s   o H G o I o t   J   s",
+    "                |               |       |",
+    "                s-q-q-q-q-q-q-q-s       t",
+    "                | |     |     | |       |",
+    "        K-s-t-s-s q g-g-g-g-g q s-s-t-s-s",
+    "                | | | | | | | | | | | | |",
+    "                s q g M N O g q s o Q o s",
+    "                | | |       | | |       |",
+    "                s q g-g-g-g-g q t       s",
+    "                | |     |     | |       |",
+    "            P-t-s-q-q-q-q-q-q-q-s u-o-o-s",
+    "                |               |       |",
+    "    R-s-s-s-t-s-s-s-t-s-t-s-s-s-s-s-t-s-s",
+    "        |   | | | |   | | | | | | |   | |",
+    "        s   u S s o   o T o o U t o   V t",
+    "        |       |",
+    "    o-s-s-s-t-s-s",
+    "        |       |",
+    "s-s-t-s-s-s-s-s-s-s-W",
+    "|     | |   | | | |",
+    "t     Y o   t u Z o"
+  ],
+  "legend": {
+    "A": {
+      "id": "provosts_study",
+      "name": "The Provost's Study",
+      "desc": "A fine warm room, with a fire, and the walls are papered with cuttings. There's a desk, with a very sharp little knife on a cushion, and a page he's been writing. \"Why the Gate Is Shut: Eleventh Edition.\"",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4603, 4604] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "id": "observatory",
+      "name": "The Foot of the Observatory",
+      "desc": "A round tower with a stair up it. The door says ASTRONOMY, and under that in chalk, PLEASE, WE'RE STILL LOOKING. A cage of brass rings hangs in the well of the stair, with all the planets on it, and one wall."
+    },
+    "C": {
+      "id": "warrenders_room",
+      "name": "Tib Warrender's Room",
+      "desc": "There's a bed, under some papers, and there's a skylight, with a cat on it. It's a black cat. It's flat. Another looks at it from the wall. A pot of honey stands on the sill, with a guard of forks.",
+      "peaceful": true,
+      "lair": { "monster": "tib_warrender", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "D": {
+      "id": "library_doors",
+      "name": "The Doors of the Library",
+      "desc": "Two doors of green bronze, with all the letters of the alphabet on them. WHAT IS WRITTEN IS KEPT, it says above. Some of the letters have been worn away. You couldn't write \"gate\" with the ones that are left.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4602, 4602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "E": {
+      "like": "o",
+      "id": "paper_mill",
+      "name": "The Paper Mill",
+      "desc": "Vats of grey porridge, and frames to lift it out on. The rags come from the Warrens. You can see a sleeve in a sheet that's hung up to dry, and a button."
+    },
+    "G": {
+      "like": "o",
+      "id": "scriveners",
+      "name": "The Scriveners'",
+      "desc": "Twenty copyists sit at sloping desks, writing the same thing. It's the ration rules. One, at the back, has been putting in a poem, a word to a sheet. It'll be done in the spring."
+    },
+    "H": {
+      "like": "o",
+      "id": "coffee_house",
+      "name": "The Three Opinions",
+      "desc": "It was a coffee house, when there was coffee. They roast acorns, and argue. There's a slate for the subject of the day. It says ACORNS.",
+      "peaceful": true
+    },
+    "I": {
+      "like": "o",
+      "id": "instrument_maker",
+      "name": "The Instrument Maker's",
+      "desc": "Brass circles and glass eyes, all polished. She's got a compass on the counter that points at the gate, and she doesn't know why. She's turned it round. She's moved the shop."
+    },
+    "J": {
+      "like": "o",
+      "id": "physic_garden",
+      "name": "The Physic Garden",
+      "desc": "Beds of herbs, with a slate to each: GOOD FOR LIVER. GOOD FOR SLEEP. The last bed has a railing. GOOD FOR ALDERMEN, says the slate, and there's a skull on it, smiling."
+    },
+    "K": {
+      "id": "kings_archive",
+      "name": "The King's Archive",
+      "desc": "Shelf upon shelf of blue chronicles, a volume for each year, back to the first stone. The last twenty-two are thinner than the rest. A feather's been laid to mark the place in one, and there's a chair drawn up to it, and a rug.",
+      "peaceful": true,
+      "lair": { "monster": "piers_lorimer", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "L": {
+      "like": "l",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4600, 4604] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "M": {
+      "id": "academy_store",
+      "name": "The Academy Store",
+      "desc": "Gowns hang in here in rows, by degree, and staffs stand in a barrel, humming. There's a tray of false beards for first-years.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "bursar_quince", "most": 1, "delay": 10 },
+      "shop": "academy_store"
+    },
+    "N": {
+      "id": "training_hall",
+      "name": "The Hall of the Royal Academy",
+      "desc": "A hall two storeys high with a gallery round it. One end's a fencing floor and the other's a scorched wall with chalk circles on it, and in the middle some priests are lifting a horse. ANY CALLING, it says over the door, TO THE LIMIT.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "academy_master", "most": 1, "delay": 10 },
+      "trainer": "royal_academy"
+    },
+    "O": {
+      "id": "used_scrolls",
+      "name": "Used Scrolls",
+      "desc": "Pigeonholes, and a bucket of sand under every one. A scroll's smoking. The owner puts his hand round it, fondly, till it stops.",
+      "peaceful": true,
+      "spawn": { "group": "NPC", "monster": "scroll_man", "most": 1, "delay": 10 },
+      "shop": "scroll_shop"
+    },
+    "P": {
+      "like": "o",
+      "id": "print_shop",
+      "name": "The Printer's",
+      "desc": "Two presses, one for the council's notices, and one, under a sheet, that's still wet. The printer sits down on the sheet. He gets up with half a poem on his breeches. It's about a road."
+    },
+    "Q": {
+      "id": "debating_hall",
+      "name": "The Debating Hall",
+      "desc": "Two rows of benches face each other. THIS HOUSE BELIEVES THERE IS AN OUTSIDE, says the paper on the door. The voting's in chalk: Ayes 3, Noes 211. The three have been sent down."
+    },
+    "R": {
+      "id": "ink_yard",
+      "name": "The Ink Maker's Yard",
+      "desc": "Oak galls steep in tubs. The ink-maker's arms are black to the shoulder. He'd like it known that what goes on in the library isn't the fault of the ink. It's how it's been brought up.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4600, 4600] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "like": "o",
+      "id": "almanac_office",
+      "name": "The Almanac Office",
+      "desc": "The almanac's made here, every year, with the tides in it for forty harbours. It's all worked out by sums. A boy's adding up a column. \"High water at Silvermere,\" he says, \"if there is one.\""
+    },
+    "T": {
+      "like": "o",
+      "id": "wig_maker",
+      "name": "The Wig Maker's",
+      "desc": "Rows of wooden heads look at you, in judges' wigs, doctors', and one on its own that's just a fringe. It's a good street for wigs. It's the experiments."
+    },
+    "U": {
+      "id": "duelling_court",
+      "name": "The Duelling Court",
+      "desc": "A chalk line, a bucket and two marks to stand on. They use logic here first. There's a good deal of blood round the bucket, for logic.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4601, 4602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "V": {
+      "like": "R",
+      "id": "cat_house",
+      "name": "The House of Cats",
+      "desc": "An old professor's house. She draws cats. She's very good. All her frames are empty, and there are nineteen saucers on the floor."
+    },
+    "W": {
+      "id": "boundary_stone",
+      "name": "The Edge of the World",
+      "desc": "A short street that ends at the city wall. A line of brass has been let into the ground by some geographer, and a plate: HERE IT STOPS. You can hear birds on the other side."
+    },
+    "Y": {
+      "like": "t",
+      "id": "unfinished_college",
+      "name": "The Unfinished College",
+      "desc": "The Marshal gave money for a college here, for soldiers' children. It's got as far as the windows. The founder's name has been knocked off the stone, and nettles have come up through the hall."
+    },
+    "Z": {
+      "like": "o",
+      "id": "model_room",
+      "name": "The Model Room",
+      "desc": "A model of the city takes up the whole floor, every house and chimney, made to scale. The gate's got a handle. The model maker put it on last night, and he's been too frightened to come out."
+    },
+    "g": {
+      "name": "The Royal Academy",
+      "peaceful": true,
+      "texts": [
+        "Oak doors go off down the passage: Rhetoric, Numbers, Swords, The Dead. A smell of chalk comes out of one, and a smell of vinegar from another. Somebody screams in Numbers.",
+        "Forty portraits of former masters hang along the hall. The later ones have been done smaller, to fit. The last's on a button.",
+        "A lecture's going on. \"The world,\" says the lecturer, \"is about two miles across.\" He draws it. A girl at the back has put up her hand, and he isn't looking at her.",
+        "A long practice floor, sprung for fencing, with chalk marks on it for the feet. A line of people in all kinds of armour, and in robes, are taking turns to hit a sack that hits back."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "l": {
+      "name": "The Great Library",
+      "details": [
+        "Somebody says \"Sssh,\" right by your ear.",
+        "Paper rustles, and it isn't paper that you can see.",
+        "There's ink on the ceiling, in the shape of paws.",
+        "A little pearl-handled knife has been left in a spine.",
+        "Brass feet are walking about on the floor above."
+      ],
+      "texts": [
+        "Shelves go up out of the lamplight, four storeys, with ladders on rails. One ladder's rolling along by itself. It stops, and you can hear a book being taken down.",
+        "This bay's all maps. Every drawer has been unlocked and emptied, and the drawers have been put back in the wrong order. There's a corner of blue sea in a hinge.",
+        "The desks here have a lamp each, and a chain, and at one there's a reader with his head down on his arms. He's been there for some time. He's got a date stamp on him.",
+        "Books lie open all over the floor, face down, like birds that have hit a window. The same page is gone from each.",
+        "TRAVEL, says the brass plate. The shelves have been filled up with hymns.",
+        "A gallery of glass cases, with a manuscript in each. The gold's all there. The little beasts in the margins have gone, every one, and left their outlines.",
+        "This bay's walled in with card drawers. A few have been pulled right out. They're labelled ROAD, ROADS, ROADSTEAD, and they've got nothing but dust in them.",
+        "A stuffed bear holds the shelf-marks for Natural History. He's had a page pinned over his eyes. NO SUCH ANIMAL, it says."
+      ],
+      "spawn": { "group": "Group13", "levels": [4600, 4603], "most": 3, "delay": 3 }
+    },
+    "o": {
+      "name": "A Student's Lodging",
+      "texts": [
+        "Seven students share the room and one pair of good trousers. There's a list on the door. Thursday's have been called off, with regret.",
+        "Every inch of wall has been written on, and then the ceiling, and he's started on the landlady's cat.",
+        "An astronomer lives here. She's got a brass tube pointed at the wall. It's the only bit of the north she can't see, she says, so she's drawing it from the back.",
+        "A bookbinder's. The glue pot is on the fire and there's a spoon in it. He says that you get to like it.",
+        "There are twelve hats on the table, and a rabbit. He's getting there, he says. Yesterday it was twelve rabbits.",
+        "The widow who keeps the lodgings has been to so many lectures through the floor that she's a doctor. It's on a card in the window. She does teeth, too."
+      ],
+      "lair": { "levels": [4992, 4995], "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "q": {
+      "name": "The Quadrangle",
+      "peaceful": true,
+      "texts": [
+        "A lawn, as flat as a table, with a gravel walk about it. Only doctors may step on the grass. A row of students stands along the edge with their toes just touching.",
+        "Stone benches are set along the walk, each worn by some particular argument. There's one going on now, about whether it's Tuesday.",
+        "A stair in the corner has a hundred names painted by it in white. A few have been here since before the gate was shut. They'd meant to go home for the summer.",
+        "The Academy's clock has four faces and they've each got their own opinion. Lectures begin when three of them agree.",
+        "An apple tree grows against the wall, tied flat, like a map of itself. Every apple on it's been numbered and has a small lock."
+      ],
+      "spawn": { "group": "NPC", "levels": [4990, 4993], "most": 1, "delay": 6 }
+    },
+    "s": {
+      "name": "A Scholars' Street",
+      "details": [
+        "Somebody is reciting, in a high cracked voice, and gets it wrong, and starts again.",
+        "It smells of glue, cats and lightning.",
+        "A page goes past at head height, against the wind.",
+        "Ink drips from a gutter.",
+        "You can hear armour walking, one street over. It stops when you stop.",
+        "A window goes blue, and there's a bang, and someone says \"Sorry.\"",
+        "SILENCE, says a sign. It's been bitten."
+      ],
+      "texts": [
+        "Bookshops lean on one another along the street, with their boxes out in the rain. Everything's a penny. An old man is eating the binding off one, with a little salt.",
+        "Verses have been chalked down the whole of a wall, in five hands. They're having an argument, about whether there was ever such a thing as a nightingale.",
+        "Black footprints cross the road. They're a cat's, and they're only on the left side.",
+        "A bust of some great thinker stands in a niche, with a hat on. The names of those who've passed have been scratched on his chest. They stop with a very deep scratch.",
+        "The lamps here burn green. It was somebody's experiment. It makes the whole street look like the bottom of a pond, and fish have been drawn on the shutters to go with it.",
+        "A suit of armour stands at the corner, with its visor up. There's nothing in it. There's a suit of armour at the other corner, and there wasn't.",
+        "Papers blow along the gutter, close written, with a red line through every one. IRRELEVANT, says the margin. THERE IS NO SUCH PLACE.",
+        "The street goes up by a stair, with a date cut on every step. The top one's this year. There's a mason's bag on it, and he's looking thoughtful.",
+        "A hole has been burned right through a house, from the front to the back, as round as a coin. Curtains have been hung in it."
+      ],
+      "spawn": { "group": "Group13", "levels": [4600, 4602], "most": 2, "delay": 3 }
+    },
+    "t": {
+      "like": "s",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4600, 4602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "u": {
+      "name": "A Sealed Lecture Room",
+      "texts": [
+        "Benches go up in rings to the roof. Something's been drawn on the blackboard and then rubbed out, and then the board's been scraped, and then somebody has taken an axe to it.",
+        "The furniture's all on the ceiling. It's been there long enough for there to be a carpet. The candles burn downwards.",
+        "Suits of armour sit in rows for a lecture, with a pen stuck in each glove. There are some gaps at the front. The lecturer's still at his desk, and he's got a pen in him as well."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [4600, 4604] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "x": {
+      "id": "index_hall",
+      "name": "The Index",
+      "desc": "A round hall at the bottom of the library, walled from floor to dome with little brass drawers, thousands upon thousands of them. They're opening and shutting, a few at a time, like something breathing through its teeth. A bell rings. One drawer stays open.",
+      "lair": { "monster": "the_index", "most": 1, "delay": 5, "group": "Lair" }
+    }
+  },
+  "ways": { "#": { "door": { "bonus": 20 } } },
+  "links": [
+    { "from": "scholars_0_16", "dir": "south", "to": "crafts_7_0" },
+    { "from": "scholars_6_16", "dir": "south", "to": "crafts_13_0" },
+    { "from": "scholars_16_13", "dir": "south", "to": "warrens_5_0" },
+    { "from": "scholars_20_8", "dir": "east", "to": "heights_0_10" },
+    { "from": "scholars_20_5", "dir": "east", "to": "heights_0_7" },
+    { "from": "observatory", "dir": "up", "to": "observatory_stair" }
+  ]
+}

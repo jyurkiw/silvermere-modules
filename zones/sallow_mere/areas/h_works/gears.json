@@ -1,0 +1,126 @@
+{
+  "id": "gears",
+  "map": "sallow_mere",
+  "at": [87, 83, -1],
+  "rows": [
+    "    3-g-R",
+    "   /    |",
+    "  g   P-g-g-U",
+    "  |   |   |",
+    "  g-g-g-3 g-4",
+    "  |     |   |",
+    "  3     N-g-g",
+    "  |     |   |",
+    "g-g-g-3-g   4",
+    "  |",
+    "  3-4-E"
+  ],
+  "legend": {
+    "3": {
+      "name": "Between Two Wheels",
+      "details": [
+        "You have to shout.",
+        "A tooth goes by, a new one, very yellow.",
+        "There's weed on the steps, combed.",
+        "Something with long feelers touches the back of your neck.",
+        "The lamp flame leans round and round.",
+        "He's down there. You can feel each time he pulls.",
+        "A chain runs out, a long way, and stops with a jerk."
+      ],
+      "detail_pct": 65,
+      "texts": [
+        "You go between wheels. They stand on both sides, twice your height, oak with applewood teeth, and they come together beside your ear with a sound like a big man chewing.",
+        "A gangway of planks, with a rope for a rail, over a drop full of turning things. On the far side somebody's left their lunch. Something's grown up out of it, and is having somebody else's.",
+        "A shaft lies along here at the height of your knee, spinning, wet, and black with grease. There's a stile to go over it by. The stile has a rail on one side, and a boot on the other.",
+        "A cage of oak, floor to roof, with a governor in it: two iron balls, flying round, never quite in and never quite out. Underneath is a little bench, to sit on and watch it. You can see why you might.",
+        "The wall's all water, coming through the joints in fans, thin as glass. There are white things feeling their way about in it.",
+        "Buckets go up on a chain, full, and come down on a chain, empty. Every twentieth one has got something in it. It's looking over the side at you."
+      ],
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3701] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "like": "3",
+      "name": "A Flooded Bay",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3701, 3702] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "E": {
+      "id": "pin_bay",
+      "name": "The Lower Pin Bay",
+      "desc": "Mauls hang here in a rack, three, and two have been taken. There's a stool, a lantern, and a list of who's on and who's off. Everybody's on. The one in the corner looks up, and looks at the clock, and he hopes that it's you.",
+      "light": -60,
+      "lair": {
+        "monsters": ["sallow_mere_monsters:wheel_bound", "sallow_mere_monsters:weed_hag"],
+        "always": ["sallow_mere_monsters:gate_warden"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "id": "chain_room",
+      "name": "The Chain Room",
+      "desc": "The floor's an iron grating, and you can see down through it into the wheel pit, where something very big, and blue, is keeping still. A gate hangs over it, on a chain, and the chain comes up here to a ratchet. PULL, somebody's painted, and an arrow, and MIND OUT BELOW.",
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3702] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "P": {
+      "id": "pin_loft",
+      "name": "The Upper Pin Loft",
+      "desc": "A platform, hung on chains, where they knocked the pins out. There's a beam with three holes in, and beside each of them there's a man's name, and a cross where he'd signed for it.",
+      "light": -60,
+      "lair": {
+        "monsters": ["sallow_mere_monsters:wheel_bound"],
+        "always": ["sallow_mere_monsters:gate_warden"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "R": {
+      "id": "gate_three",
+      "name": "Gate Three",
+      "desc": "The low gate, the big one. It's all under the ground, black and streaming, and it's what the river leans on. NO. 3. NOT TO BE OPENED WITH FOLK BELOW. The crank's as long as an oar, and it's meant for two, or for one that doesn't stop.",
+      "light": -60,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3700] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "U": {
+      "id": "pit_ladder",
+      "name": "The Pit Ladder",
+      "desc": "An iron ladder goes down through a hole into a roar. The rungs are bent in the middle, all of them, by the same boots. Spray stands in the hole like smoke. In the wall somebody has set a saint's lamp, and it's been lit, and it's out.",
+      "light": -60,
+      "spawn": { "group": "Group13", "levels": [3702, 3702], "most": 1, "delay": 5 }
+    },
+    "g": {
+      "like": "3",
+      "name": "The Gear Floor",
+      "spawn": { "group": "Group13", "levels": [3700, 3702], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "gears_1_4", "dir": "up", "to": "works_stair" },
+    { "from": "pit_ladder", "dir": "down", "to": "pits_6_0" }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "moor",
+  "notes": "The Red Barrows (design/sub_zones.md): a bald hill, three small graves, and the big one. Levels 14 to 16. The four rooms with a lamp are the `lamps` quest's (story/main.lua). The last door is the Dame's, and opens to her seal.",
+  "map": "red_valley",
+  "at": [43, 35, 0],
+  "rows": [
+    "              N",
+    "             /|",
+    "            .-.",
+    "           /  |\\",
+    "          .   1-.",
+    "          |  /   \\",
+    "          C-.     .",
+    "          |X|     |",
+    "          .-1-.   L-.",
+    "          |    \\    |",
+    "      .-.-b     h-2-h",
+    "     /    |     |   |",
+    "    .-.-.-1-.   h   e",
+    "    |   |    \\ /   /",
+    "W-.-1   .-.   h   3",
+    "   \\|      \\ / \\  |",
+    "    .-.-.   K   h-h",
+    "    |   |  /|\\ /|",
+    "    M .-h-2-h-h-h-3",
+    "      |  X|X|X|  \\",
+    "      h-h-h-g-h   O",
+    "      |   |\\  |",
+    "      3   h-h-h",
+    "       \\  |X|X|",
+    "        h-2-h-h",
+    "          |/   \\",
+    "          H     P"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Moor",
+      "details": [
+        "A horn blows, or it's the wind. The crows all sit down.",
+        "Dogs are barking under the ground.",
+        "It smells of cold iron, and turf.",
+        "You look back, and there's a grey light in the manor's window.",
+        "Somebody is singing, very low, all on one note.",
+        "A crow walks along beside you for a while, with its hands behind its back."
+      ],
+      "texts": [
+        "Brown grass, black water, and a sky with a good deal in it. The ground quakes when you step on it. It goes on doing it after you've stopped.",
+        "Heather grows here in hummocks, each about as long as a man and about as wide. You can go round them, or you can tell yourself something.",
+        "A sheep track goes along the side of the hill, without any sheep. Tufts of wool are caught in the heather, red to the roots, and they've been there some time.",
+        "Wind comes over the hill with nothing in its way. Flat stones lie about in the grass, face down, as though they'd been turned over so as not to be read.",
+        "There's a cairn here at the side of the path, and a black bird on top. You were taught to add a stone. Everyone before you has done it, and some of them have used two hands.",
+        "Peat has been cut here, in a trench, and the cutter gave up. There's a hand in the end wall, brown as leather, with a ring. The ring finger's crooked, as if to say come here."
+      ],
+      "spawn": { "group": "Group13", "levels": [1060, 1061], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1060, 1060] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "h",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1062, 1062] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "h",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1061, 1061] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "robbers_camp",
+      "name": "A Camp Without a Fire",
+      "desc": "A bit of canvas is stretched between two standing stones, on the side that doesn't show from the hill. There's a bedroll, a turf spade with a muffled blade, and coils of rope, and a circle of salt that someone has taken great trouble over.",
+      "peaceful": true,
+      "den": "sib_crake"
+    },
+    "H": {
+      "id": "red_barrow_door",
+      "name": "The Door of the Red Barrow",
+      "desc": "The biggest mound of all lies along the top of the hill like an upturned ship, and the whole of the front has come off it. Three stones as big as wagons have been pushed over, outward. There's a stair behind them, and a red light at the bottom. A small line of footprints goes in.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1063, 1063] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "K": {
+      "id": "ring_of_stones",
+      "name": "The Moot of Stones",
+      "desc": "Eleven stones stand round in a ring, waist high, and one stands in the middle, a good deal higher. It's a table, or it's a court. The grass is worn away in front of every stone, as though they knelt.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1064, 1064] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "L": {
+      "id": "lamp_east",
+      "name": "The Lady Stone",
+      "desc": "A tall stone leans here with a shawl of moss. On top of it there's an iron LAMP, new, or only twenty-two years old, with a pear tree on the lid. It's one of a set. It has oil in it. From here you can see a line of prints going on, west, and south.",
+      "spawn": { "group": "Group13", "levels": [1061, 1061], "most": 1, "delay": 2 }
+    },
+    "M": {
+      "like": ".",
+      "id": "lamp_west",
+      "name": "The Old Man",
+      "desc": "It's a squat stone with a face, of a sort, and an iron LAMP has been hung round its neck, where the wind can't get it. The lamp's cold. Bits of candle have been laid in a row at the foot, by somebody small who had begun to run out of them."
+    },
+    "N": {
+      "id": "moor_gate",
+      "name": "The Edge of the Moor",
+      "desc": "The garden's gate is behind you, and a single line of footprints goes on in front, small and close together, with the grass growing round them and not in them. She'd stopped, here, to change hands. There's a square dent, from a bag.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "O": {
+      "like": "2",
+      "id": "lamp_far",
+      "name": "The Drowned Cairn",
+      "desc": "The cairn stands in a pool, and there are three stepping stones, and the third one's under water. An iron LAMP hangs from a spear that's been stuck in the top. The spear's bronze. It has been here a great deal longer than the lamp."
+    },
+    "P": {
+      "like": "3",
+      "id": "lamp_south",
+      "name": "The Hanging Thorn",
+      "desc": "One thorn tree grows on the south side of the hill, bent flat by the wind, with rags on it, and an iron LAMP. The ground's dug up all round it by something with claws, that wanted what was in the tree, and couldn't climb."
+    },
+    "W": {
+      "like": "N",
+      "id": "moor_west",
+      "desc": "The red clay stops, and the moor begins, in one step, like the edge of a carpet. There are the prints of flat clay feet along the edge. On this side there are other prints, barefoot, with long nails, and they've stopped just as short."
+    },
+    "b": {
+      "id": "carters_barrow",
+      "name": "The Carter's Barrow",
+      "desc": "This mound has a wheel carved over its door. The slab has been levered out and laid down flat, tidily, and a rope goes over the edge. TAKEN, somebody has chalked on it, and then, in the same hand: ALL BUT HIM.",
+      "spawn": { "group": "Group13", "levels": [1061, 1062], "most": 1, "delay": 2 }
+    },
+    "e": {
+      "like": "b",
+      "id": "twins_barrow",
+      "name": "The Twins' Barrow",
+      "desc": "Two humps, side by side, share one door. There are two small faces over it, and one's smiling. The roof has gone in at the back, and you could let yourself down."
+    },
+    "g": {
+      "like": "b",
+      "id": "singers_barrow",
+      "name": "The Singer's Barrow",
+      "desc": "Someone has plugged the door of this mound with turf, sacking and a good thick blanket, and the hum still comes through. It's in your back teeth. There's a hole at the top where the blanket's been pulled down inside."
+    },
+    "h": {
+      "name": "The Barrow Hill",
+      "details": [
+        "A horn blows, or it's the wind. The crows all sit down.",
+        "Dogs are barking under the ground.",
+        "It smells of cold iron, and turf.",
+        "You look back, and there's a grey light in the manor's window.",
+        "Somebody is singing, very low, all on one note.",
+        "A crow walks along beside you for a while, with its hands behind its back."
+      ],
+      "texts": [
+        "The hill's bald. The grass is as short as a carpet, and red shows through it. It feels warm underfoot, and it goes up and down, about four times a minute.",
+        "A bank and a ditch go round the hill, worn nearly flat, with a gap on one side for a gate. Two holes show where the gate posts were. They're a good deal too far apart.",
+        "Low mounds lie about like sleeping cattle. Each has a stone at the end, and the stones have all moved in their sockets, and leave a crack you could get an arm in. You could get an arm out.",
+        "A slab lies here with cups and rings cut into it, full of rain. There's a fresh daisy in one. In another there's a tooth.",
+        "The turf's been cut and folded back, like the corner of a page. Whoever did it came from below. The spoil's on the outside."
+      ],
+      "spawn": { "group": "Group13", "levels": [1061, 1062], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "moor_gate", "dir": "north", "to": "manor_moor_gate" },
+    { "from": "moor_west", "dir": "west", "to": "pits_moor" },
+    { "from": "carters_barrow", "dir": "down", "to": "carters_grave" },
+    { "from": "twins_barrow", "dir": "down", "to": "twins_grave" },
+    { "from": "singers_barrow", "dir": "down", "to": "singers_grave" },
+    { "from": "red_barrow_door", "dir": "down", "to": "red_stair" }
+  ],
+  "dens": {
+    "sib_crake": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "sib_crake" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "ledges",
+  "map": "high_fells",
+  "at": [-54, 125, 1],
+  "rows": [
+    "W-l-L       l-l-l      ",
+    "    |      /    |      ",
+    "    l-l-l-l   n-l-E-L  ",
+    "      |         |    \\ ",
+    "      B-w       l-l-l-l",
+    "                      |",
+    "                      A"
+  ],
+  "legend": {
+    "A": {
+      "id": "scaffold_top",
+      "name": "The Top of the Scaffold",
+      "desc": "The planks end and the cliff takes over. There's a hut like a sentry box, with a coat in it, a loaf, and a stick with a leather glove on the end. That's for introducing yourself.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "B": {
+      "id": "bone_ledge",
+      "name": "Above the Bones",
+      "desc": "You come up over the edge into a smell. There's a litter of hooves here, sorted from the rest. Something's been trying them on.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5400] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "E": {
+      "like": "n",
+      "id": "east_crack",
+      "name": "The East Crack",
+      "desc": "A crack goes up the cliff here, just the width of somebody with their breath held. Wedges have been knocked in for the feet. It's black inside, and halfway up there's a white hand-print, and it's laughing. You can't say how it is, but it is."
+    },
+    "L": {
+      "like": "l",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5401, 5402] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "W": {
+      "id": "west_crack",
+      "name": "The West Crack",
+      "desc": "Where the cliff's split, giants have hung a rope down, and tied frying pans along it, so they'd know if it was touched. You go up beside it, with great care. One of the pans has an egg on it still.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5401, 5401] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "l": {
+      "name": "The Ledges",
+      "details": [
+        "A stone comes down, takes a big hop over your head, and goes on.",
+        "Something screams, high up, and it's answered.",
+        "A feather comes down past you, turning. It takes a long time.",
+        "Your shadow has a shadow on it.",
+        "The wind's got grit in it.",
+        "You can smell lion, and it smells like a warm cupboard."
+      ],
+      "tags": ["exposed"],
+      "texts": [
+        "The ledge is a yard wide. It's a good yard. There's thrift growing in the cracks, pink, and a chain on pins to hold, and past the thrift there's an eagle, below you, going about its business.",
+        "You shuffle here, with your back to it. The view's magnificent. You can see it all between your toes.",
+        "Someone's cut handholds, and each has been lined with a scrap of sheepskin. It's the kindest thing that anybody's done in weeks.",
+        "There's a cave here, a scrape, just deep enough to be out of the wind. Two people have played noughts and crosses down the wall, for years. No one has ever won.",
+        "A rope comes down here from above, thick as a leg, with knots a long way apart. It's a giant's rope. It's moving, as if there's somebody on the other end of it who's stopped to listen.",
+        "The rock leans out above, and water's falling off it, clear of you, in a long string of beads. Behind the beads there's a face looking at you. It's got a beak. It pulls its head in, embarrassed."
+      ],
+      "spawn": { "group": "Group13", "levels": [5400, 5402], "most": 1, "delay": 3 }
+    },
+    "n": {
+      "id": "old_watch_hole",
+      "name": "The Old Watch-Hole",
+      "desc": "A hole in the cliff, with a stool in it and a shelf, and a window with no glass. You can see the gorge, and both the stumps, as small as teeth. Under the window there's a hook, and a string on it, for a book. It gets the sunset.",
+      "spawn": { "group": "Group13", "levels": [5402, 5402], "most": 1, "delay": 3 }
+    },
+    "w": {
+      "id": "tooth_ledge",
+      "name": "The Tooth",
+      "desc": "One pillar of rock stands out from the cliff by a yard and a half, and someone's laid a plank to it. There's a bench on top. It's where they bring people who say that they'd like to be keepers.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5409] },
+        "most": 1,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "scaffold_top", "dir": "down", "to": "scaffold_foot" },
+    { "from": "bone_ledge", "dir": "down", "to": "bone_fall" },
+    { "from": "west_crack", "dir": "up", "to": "west_eyrie" },
+    { "from": "east_crack", "dir": "up", "to": "east_eyrie" }
+  ]
+}

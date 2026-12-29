@@ -1,0 +1,245 @@
+{
+  "id": "redford",
+  "notes": "Redford (design/sub_zones.md): a village up to its eaves in clay. Its people live in the attics and go about on planks. Under them are the streets, and the others. Levels 10 to 12. Three ways down: the belfry stair, a chimney with a rope in it, and the mill's trap. The puzzle in the chancel is story/stars.lua's. on top",
+  "map": "red_valley",
+  "at": [26, 53, 0],
+  "rows": [
+    "    A",
+    "    |",
+    "  w-b",
+    "    |\\",
+    "    p-p-S",
+    "   /  |",
+    "  p   p-c-1",
+    "  |   |  \\|",
+    "H-p-p-B-p-p-N",
+    "  |   |   |",
+    "  c 2-p-p c-3",
+    "  |   | |  \\|",
+    "  R-c p F-p-p-G",
+    "    |   |   |",
+    "    1   p-p c-c",
+    "    |\\  |  \\|",
+    "    c-c-M   p",
+    "           /",
+    "          t",
+    "          |",
+    "        o-t",
+    "           \\",
+    "            P"
+  ],
+  "legend": {
+    "1": {
+      "like": "c",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1011, 1011] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "c",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1013, 1013] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "c",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1011, 1011] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "redford_track",
+      "name": "The Track to Redford",
+      "desc": "Posts mark the way down over the folds of red clay. Each has a boot nailed to it, for a joke, or so that you'll know what's under you if you step off to the side.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "B": {
+      "id": "belfry",
+      "name": "Redford Belfry",
+      "desc": "You climb in through the louvres. Three bells hang in here with socks on their clappers. Between them there's a bed, a desk, and a great many hymns with writing on the back. A stair goes down into the dark, with a chain across it and a card on the chain: SERVICES AS USUAL.",
+      "den": "brother_marl"
+    },
+    "F": {
+      "id": "redford_maypole",
+      "name": "The Green",
+      "desc": "The top of the maypole stands up out of the clay, as high as your chest, with ribbons on it. They're new. They dance round it every spring, on planks, and they go quietly, on account of the downstairs.",
+      "den": "redforder"
+    },
+    "G": {
+      "like": "A",
+      "id": "redford_ford",
+      "name": "Where the Ford Was",
+      "desc": "The river Red ran here. It goes underground now, at the edge of the clay, with a gulp, and comes up again when it's past the village. You cross by the coping stones of a bridge. East is long grass and the first of the apple trees."
+    },
+    "H": {
+      "id": "hale_attic",
+      "name": "Goody Hale's Attic",
+      "desc": "A rag rug, a kettle, a stuffed owl, and a rocking chair with a view of a chimney. It's as neat as a ship. A trapdoor in the floor has a chest of drawers standing on it, and an anvil standing on that.",
+      "den": "goody_hale"
+    },
+    "M": {
+      "like": "A",
+      "id": "redford_mill",
+      "name": "The Mill Loft",
+      "desc": "The upper half of a wheel stands at the wall outside, and it creaks a hand's breadth round and back again, as if there were still water down there trying. There's a trap in the floor for sacks, with a hoist, and the chain goes down a long way."
+    },
+    "N": {
+      "id": "wrens_roof",
+      "name": "Wren's Roof",
+      "desc": "New yellow thatch, laid by somebody who takes pride in it. A drawer full of tools stands open on the ridge: a real drawer, from a chest, with a blanket still tacked in the bottom and a bit of ribbon.",
+      "den": "wren_dabney"
+    },
+    "P": {
+      "like": "A",
+      "id": "pits_gate",
+      "name": "The Head of the Pits",
+      "desc": "The ground stops. There's a hole in front of you that you could put Redford into, with steps cut round the sides as if for a giant, and smoke going up from three places. It's full of a slow, wet, slapping noise."
+    },
+    "R": {
+      "like": "2",
+      "id": "chimney_rope",
+      "name": "A Chimney with a Rope",
+      "desc": "This chimney's a wide one, from a kitchen, and a rope goes down it, hooked over the rim with a stolen church candlestick. The soot has been rubbed off one side. Whoever comes and goes by it is about your size."
+    },
+    "S": {
+      "id": "redford_forge",
+      "name": "The Hayloft Forge",
+      "desc": "It was the loft over the stables, and you come in by the door they pitched the hay through. The anvil had to be dug up. There are blades along the beam, and mail on pegs, and a horse's halter with nothing in it that nobody has liked to take down.",
+      "arena": { "group": "NPC", "always": ["osric_thorn"], "most": 1, "delay": 10 },
+      "shop": "redford_smithy"
+    },
+    "b": {
+      "id": "redford_sign",
+      "name": "The Edge of Redford",
+      "desc": "A finger of black oak sticks up out of the ground. It's the top of the signpost. REDFORD, it says, PLEASE WALK YOUR HORSES. Beyond it are planks, laid from one rooftop to the next.",
+      "den": "redforder"
+    },
+    "c": {
+      "name": "Redford, Among the Chimneys",
+      "details": [
+        "There are soot handprints going down the inside of a flue.",
+        "A sack lies in the gutter, clinking when you nudge it.",
+        "Bits of shell crunch, brown and shiny, as if someone had broken a bench.",
+        "A name's painted on the slates, and a date.",
+        "The ridge has a groove along it where things drag themselves."
+      ],
+      "texts": [
+        "The planks stop here. The roofs go on without them, stove in and sagging, with the thatch gone black. Things rustle in it, and they aren't small enough to be mice.",
+        "A row of chimneys sticks up out of the mud like the fingers of a glove. Two of them have ropes round them, new ones, and nobody in Redford can afford rope.",
+        "A roof has fallen in, and you can see down into a bedroom, with the bed made. The quilt has been folded back at the corner. It wasn't like that the last time somebody looked, they say.",
+        "Thatch slopes up on both sides and meets overhead, and you go between, bent double. There are holes in it, edged with silk, and each of the holes has a pair of feelers in it.",
+        "The clay has cracked wide open along the line of a wall. A cold breath comes up out of the crack, regular as sleeping.",
+        "Somebody has laid flowers on a ridge tile. They've been laid there every week by the look of it, and every week something has eaten them."
+      ],
+      "spawn": { "group": "Group13", "levels": [1011, 1013], "most": 1, "delay": 2 }
+    },
+    "o": {
+      "id": "redford_graves",
+      "name": "The New Graves",
+      "desc": "Sixty-three wooden crosses stand in rows on a bank, facing the village. There's nobody under them. The names are very well cut. Some of the crosses have been pulled up, and laid down neatly, by somebody who'd come to see if it was theirs.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1010] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      },
+      "commands": {
+        "read": {
+          "usage": "Read what? There are the crosses.",
+          "ways": {
+            "crosses": {
+              "you": "Hale, Thatcher, Pym, Pym, Pym. A cross at the end is smaller than the rest, and says only DABNEY'S CHILD, and somebody has carved a rude face on it, lately.",
+              "room": "%s stops to read."
+            }
+          }
+        }
+      }
+    },
+    "p": {
+      "name": "Redford, on the Planks",
+      "details": [
+        "A weathercock stands on the ground, and hens walk round it.",
+        "Under the planks, something knocks, and waits, and knocks.",
+        "A child's drawing of a street is pinned to a chimney. It has doors in it.",
+        "It smells of peat and drying clay, and of bread.",
+        "Two women are talking from one skylight to another.",
+        "A saucer of milk has been set down beside a crack."
+      ],
+      "texts": [
+        "Planks go from roof to roof over the clay, and they bounce. Smoke comes up out of the ground on either side, from chimneys no higher than your knee.",
+        "This was the street. You can tell by the inn sign, which is at the level of your boots: a pear tree, with a good many swallows' nests on it.",
+        "The clay has set like a red sea with the wind on it. Rooftops ride on it at all angles. Somebody has planted beans along a gutter.",
+        "Washing hangs between two chimneys, and a goat's asleep on a dormer. You have to go round it. It's the goat's dormer.",
+        "A handrail of old bed-ends runs beside the planks. The knobs have been polished by twenty-two years of mittens.",
+        "There's a garden in here, between two gables, with a scarecrow in a good hat. It was somebody's best hat, and nobody says whose."
+      ],
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "t": {
+      "name": "The Pitmen's Path",
+      "texts": [
+        "The path goes down out of the village between banks of nettles. There are broken pots trodden into it all the way, to keep your feet dry, and some of the pots have faces.",
+        "Clay carts went this way for a hundred years, and wore it down till the banks are over your head. Roots hang out of them. Somebody has been along lately in very large flat boots.",
+        "The path crosses the river by a slab. The water's as red as wine and leaves a red line on the stone, and today it's a hand's breadth higher than yesterday's."
+      ],
+      "spawn": { "group": "Group13", "levels": [1011, 1013], "most": 1, "delay": 2 }
+    },
+    "w": {
+      "like": "A",
+      "id": "redford_wash",
+      "name": "The Wash House Roof",
+      "desc": "There's a spring in the wash house, and the clay didn't stop it: it comes up through the ventilator, warm, and the whole of Redford does its shirts here. A tin duck goes round in it."
+    }
+  },
+  "links": [
+    { "from": "redford_track", "dir": "north", "to": "camp_south_gate" },
+    { "from": "belfry", "dir": "down", "to": "nave" },
+    { "from": "chimney_rope", "dir": "down", "to": "thieves_kitchen" },
+    { "from": "redford_mill", "dir": "down", "to": "mill_cellar" },
+    { "from": "redford_ford", "dir": "east", "to": "orchard_ford" },
+    { "from": "pits_gate", "dir": "south", "to": "pits_rim" }
+  ],
+  "dens": {
+    "brother_marl": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "brother_marl" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "goody_hale": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "goody_hale" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "redforder": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "redforder" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "wren_dabney": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "wren_dabney" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

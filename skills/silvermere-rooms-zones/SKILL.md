@@ -12,6 +12,13 @@ Read first: `book/src/tutorials/old-trade-road.md` (maps, rooms, exits, spawns) 
 `book/src/tutorials/newhaven-arena.md` (room hooks). Reference: silvermere-lua's
 `docs/scripting.md#new-rooms-and-maps` and `#room-hooks`.
 
+## New rooms are JSON
+
+Write a new zone's rooms as `areas/<id>.json`, not in Lua: silvermere-lua's `examples/README.md`, "Areas", has the format, a
+drawing or a list. `zones/red_valley/areas/` has drawings, `zones/old_trade_road/areas/road.json` a list. Lua is for what a room
+*does*: find rooms by a `tag` with `sm.area_rooms()`. The zones past Fourways go by `systems/realm/README.md`. The steps
+below are for rooms made in Lua: a changed stock room, or rooms a script works out.
+
 ## Steps
 
 1. **Draw it first.** List the rooms and their exits. For a run of rooms use

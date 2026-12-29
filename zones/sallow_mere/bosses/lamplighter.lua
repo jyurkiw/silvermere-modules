@@ -4,7 +4,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
-sm.require('packs.sallow_mere.areas.b_reeds')
 
 local HEALS, MOST, LIGHTS = 14, 4, 3      -- hit points a round for each lamp; lamps; rounds between two of them
 local COUNT = { 'one lamp', 'two lamps', 'three lamps', 'four lamps' }

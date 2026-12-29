@@ -1,0 +1,234 @@
+{
+  "id": "gorge",
+  "notes": "The gorge (design/sub_zones.md, 1): the river, what fell in it, and the masons' ladder on the far wall. For 33 and 34.",
+  "map": "high_fells",
+  "at": [-34, 109, -3],
+  "rows": [
+    "        f-f-A    ",
+    "        | |/|    ",
+    "        F-r-r    ",
+    "       /| | |    ",
+    "      f-f R-.    ",
+    "      | |/| |\\   ",
+    "      F-r-r .-,  ",
+    "     /| |   |\\|  ",
+    "    f-f-r   .-G  ",
+    "    | |/|  /| |\\ ",
+    "    F-r-R .-,-. b",
+    "   /| |  \\|\\  | |",
+    "  X-f-r-K-.-n-.-.",
+    " /| |\\| |/  | |  ",
+    "F-f-r-r ,-.-. .-.",
+    "    | |   |  \\|\\|",
+    "    P-r-.-,-.-.-L",
+    "        | |/| |  ",
+    "        D .-. c  "
+  ],
+  "legend": {
+    ",": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5000, 5001] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    ".": {
+      "name": "The Bottom of the Gorge",
+      "details": [
+        "It smells of wet slate.",
+        "A button rolls out from under your foot.",
+        "High up, a rope creaks, and somebody whistles.",
+        "There's a print in the shingle that you could have a bath in.",
+        "Something with feathers looks over an edge, and draws its head in.",
+        "A stone goes into the water, some way off. It's a big one, and it was thrown.",
+        "It's cold enough down here to see what you say."
+      ],
+      "texts": [
+        "The floor of the gorge is all boulders on this side, each as big as a cottage, with rooms between them and no doors. Ferns drip. The sky's a grey ribbon that somebody has dropped.",
+        "A cart came down here with the bridge. It landed on its wheels. There's a dead ox in front of it, or the harness of one, still with its feathers on, all ready to be looked at on market day.",
+        "You have to go sideways between two wet rocks. They're smooth on the inside, at about the height of a very big shoulder, as if something else did it too, and oftener.",
+        "A beach of black shingle lies under the wall. Things that fall off a road are laid out along it in rows: hats here, buckets there. A row of left shoes goes by size.",
+        "Water runs down the wall here in a sheet, without a sound, and goes in under the stones. Behind it somebody has scratched a very large bridge, and a stick man under it with a smile.",
+        "Pine trunks have jammed in the rocks, stripped white by the river. There's a nest in the top of the pile, as wide as a bed, made of reins and rope and petticoat.",
+        "The rock's hung with long green weed, up to twice your height, and there are twigs in it. That's how high the river comes. It's not said when.",
+        "Someone has built a wall of river stones across a gap, and roofed it with a flat one. It comes up to your knee. It's a try at something. There are eleven more of them, and they've all fallen in."
+      ],
+      "light": -30,
+      "spawn": { "group": "Group13", "levels": [5000, 5001], "most": 1, "delay": 3 }
+    },
+    "A": {
+      "id": "the_spout",
+      "name": "The Spout",
+      "desc": "The river comes into the gorge here, all at once, out of a slot in the rock that you could put your arms across. It doesn't fall so much as arrive. Behind it, when the wind takes the water aside, there's a shelf, and somebody's bed on it. It's twelve feet long.",
+      "light": -30,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5009, 5009] },
+        "most": 1,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "D": {
+      "like": "G",
+      "id": "undercut_mouth",
+      "name": "A Hole Under the Rocks",
+      "desc": "Cold air comes out from under a slab, and goes in again, slowly, like somebody asleep. You can get down there if you let your legs go first. A child's hoop has been hung up beside the hole, as you'd hang a wreath on a door.",
+      "light": -50
+    },
+    "F": {
+      "like": "f",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5000, 5009] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "goat_foot",
+      "name": "The Foot of the Goat's Way",
+      "desc": "Droppings come down the rock here, one at a time, from a very great height. There's a tuft of white hair on every corner. It's a way up, if you've a use for the outsides of your feet.",
+      "light": -30,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "K": {
+      "like": "G",
+      "id": "whole_span",
+      "name": "The Piece That Didn't Break",
+      "desc": "Seven stones of the arch came down together, and they've stayed together, lying on their backs across the river, still holding hands. You can walk over on them. Underneath each there's a socket cut, three-cornered, narrow at the top and wide at the bottom, so that something could get hold of it.",
+      "light": -20
+    },
+    "L": {
+      "like": "G",
+      "id": "chair_foot",
+      "name": "Where the Chair Comes Down",
+      "desc": "There's a flat rock with a cross on it in whitewash, and a hoop of rope to aim for. It's in sight of the river and well back from it. Above you, the chair turns round slowly at the end of its line. A cord hangs beside it, with a cowbell at the top, very small and far off."
+    },
+    "P": {
+      "id": "ninth_stone",
+      "name": "The Pool Under Nothing",
+      "desc": "The river goes round a deep place here, under a roof that somebody's made from two wagons, a church door and most of a tree. It leaks. Bones are stacked along the back, tidily. In the middle, white and square and very clean, there's a block with a 9 on it, and a dent worn in the top from being sat on.",
+      "light": -60,
+      "lair": { "monster": "under_toll", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "R": {
+      "like": "r",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5002, 5002] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "X": {
+      "like": "G",
+      "id": "far_wall",
+      "name": "Under the Smooth Wall",
+      "desc": "The far wall goes straight up from here, dressed as flat as a table, for sixty feet. There's nothing to climb. An iron chain comes out of a hole in it at about head height, with a ring at the end, and goes back in at another. High up there's a ledge, with a big square stone sitting on it for no reason."
+    },
+    "b": {
+      "id": "shoe_beach",
+      "name": "The Hag's Shop",
+      "desc": "Everything that the road ever dropped is hung up on this bit of wall, from pegs: spoons, a fiddle, a wooden leg with a sock on. Nothing's for sale. The nests are on the ledge above, five of them, and they've all got curtains.",
+      "light": -30,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5001, 5001] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "c": {
+      "like": "G",
+      "id": "masons_works",
+      "name": "The Masons' Trial Piece",
+      "desc": "Cut into the near wall there's a niche, and an iron ladder in it that goes up about ten feet and stops. A chain runs from the ladder, over a wheel, to a lump of rock. Someone small has scratched the wall by the chain with a nail: PULL. And under that: AGAIN. And then: AGAIN GRANDMA."
+    },
+    "f": {
+      "name": "Under the Far Wall",
+      "details": [
+        "It smells of wet slate.",
+        "A button rolls out from under your foot.",
+        "High up, a rope creaks, and somebody whistles.",
+        "There's a print in the shingle that you could have a bath in.",
+        "Something with feathers looks over an edge, and draws its head in.",
+        "A stone goes into the water, some way off. It's a big one, and it was thrown.",
+        "It's cold enough down here to see what you say."
+      ],
+      "texts": [
+        "The far bank's one long slope of broken rock, still settling. You take two steps up it, and it takes you one step down. Goats have made it look easy, and left their opinion.",
+        "There were masons here. You can see the holes for their scaffolding, going up the wall in a line, square and dry, with a wren living in the lowest. Someone's left a wooden mallet, gone soft.",
+        "Giants have been tipping things off the top. There's a hill of bones and broken plates, the plates as big as shields. A cow's skull has been set on it for the look of the thing.",
+        "Alder scrub grows along the foot of the wall. It's been grazed into the shape of a table, and there's a goat on it. He looks at you the way that a landlord does.",
+        "Overhead the wall leans out, so there's a dry strip under it. Something has lived in that for a week, and been too tall. The roof has hair on it."
+      ],
+      "light": -30,
+      "spawn": { "group": "Group13", "levels": [5000, 5001], "most": 1, "delay": 3 }
+    },
+    "n": {
+      "id": "fallen_lamp",
+      "name": "The Lamp at the Bottom",
+      "desc": "One of the bridge's lamps stands here on its post, straight up, between two rocks, as though it had been planned. It's lit. There's a jug of oil by it, and a wreath of ferns. The wreath's fresh. The ferns have been put together by very big fingers.",
+      "light": 60,
+      "spawn": { "group": "Group13", "levels": [5000, 5000], "most": 1, "delay": 3 }
+    },
+    "r": {
+      "name": "In the River",
+      "details": [
+        "The cold comes up through your boots, and stays.",
+        "Something long lets go of a stone downstream, and takes hold of a nearer one.",
+        "There's ice round the edges of everything, in all weathers.",
+        "A number's cut in the block underfoot, and it isn't one of the good ones. That's only the pier.",
+        "A trout looks at you, and is suddenly not there."
+      ],
+      "texts": [
+        "The river comes down through here in steps, white and grey, and loud enough that you see your own feet splash and don't hear them. Bits of dressed stone stick up out of it like a dropped plate.",
+        "You go over from one block to the next, with the water going by between. They're cut on a curve. If you look at them all together you can see which way round they went.",
+        "It's only knee deep, and it wants to have your knees. A row of grey stepping stones goes across, a good deal more regular than you'd expect. One of them has a tail.",
+        "A deep green place, quite still, with the river sliding round the outside of it. A lamp bracket stands up out of the middle. There's a wagtail on it, bowing.",
+        "Spray hangs over the water, and there's a small, perfect rainbow, and under that there's a drowned wagon full of turnips. They've grown.",
+        "Half a parapet lies in the shallows. The masons cut daisies along the inside of it, where only somebody leaning over would ever see them. The river's leaning over now."
+      ],
+      "light": -20,
+      "spawn": { "group": "Group13", "levels": [5002, 5002], "most": 1, "delay": 3 }
+    }
+  },
+  "links": [
+    {
+      "from": "chair_foot",
+      "dir": "up",
+      "to": "winch",
+      "words": ["sit chair", "ring bell", "take chair"],
+      "texts": {
+        "you": "You ring, and hold on. A long way up, somebody starts to turn a handle. The river gets smaller between your boots.",
+        "leaves": "%s goes up into the air in a chair.",
+        "arrives": "%s comes up over the edge in a chair."
+      }
+    },
+    {
+      "from": "goat_foot",
+      "dir": "up",
+      "to": "goat_ledge",
+      "words": ["climb up", "follow goat", "climb path"],
+      "texts": {
+        "you": "You go up where the goat goes. The droppings are the best guide to where there's a foothold.",
+        "leaves": "%s climbs up the rock, where the goat goes.",
+        "arrives": "%s climbs up over the edge, and disappoints a goat."
+      }
+    },
+    { "from": "undercut_mouth", "dir": "down", "to": "undercut_foot" },
+    {
+      "from": "far_wall",
+      "dir": "up",
+      "to": "staples_low",
+      "words": ["pull chain", "pull ring", "haul chain"],
+      "texts": {
+        "you": "You haul. High in the wall a counterweight comes off its ledge, and an iron ladder walks down the rock to meet you, a rung at a time. You climb, and it goes up again behind you.",
+        "leaves": "%s hauls on the chain, and climbs a ladder that wasn't there.",
+        "arrives": "%s climbs up on to the ledge."
+      }
+    }
+  ]
+}

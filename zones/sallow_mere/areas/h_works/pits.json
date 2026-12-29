@@ -1,0 +1,130 @@
+{
+  "id": "pits",
+  "map": "sallow_mere",
+  "at": [87, 82, -2],
+  "rows": [
+    "  7     5-5-p",
+    "  |     |   |",
+    "  a-a   6-p-p",
+    "  |         |",
+    "  7-7-a-V-p-5",
+    "  |         |",
+    "  a         5",
+    "  |",
+    "w-W-e"
+  ],
+  "legend": {
+    "5": {
+      "name": "A Tail Race",
+      "details": [
+        "It's so loud that it's quiet.",
+        "White feelers come round the corner, and wait.",
+        "A wave goes along the race, the wrong way.",
+        "One of the paddles has a brass number on. 14."
+      ],
+      "detail_pct": 60,
+      "texts": [
+        "You're at the bottom of it all, on wet black stone. A wheel goes round in its slot beside you, up into the dark and down again, throwing water. The paddles have been mended with doors.",
+        "A tail race runs along here under a brick arch, waist deep, very fast. Hands have worn a groove in the wall, at one side, all the way.",
+        "A ledge, with bones on it, in heaps: fish, crayfish, cow, and one heap that's been arranged a bit, by somebody with a conscience, with a cross on it, of two spoons.",
+        "The roof drips, and where it drips there are stones like candles, growing up. Something has nibbled the tops."
+      ],
+      "light": -80,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3701, 3702] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "6": {
+      "like": "5",
+      "name": "A Wheel-Slot",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3702] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "7": {
+      "name": "A Capstan",
+      "details": [
+        "He's counting, out loud, in there.",
+        "A coat brushes past you, and there's water in it.",
+        "The wheel slows, and you hold your breath, and it goes on."
+      ],
+      "detail_pct": 60,
+      "texts": [
+        "This is the first of it, two hundred years old, all oak. Shut Wood oak: there are leaves on it, small ones, green, down here. They turn as you go past.",
+        "A line of men are walking round a capstan. They're leaning, and there's nothing in their eyes. One's got a watch chain. When you get in the way they stop, all of them, and look very nearly glad.",
+        "Names have been cut in the beam, hundreds of them, with a wet thumb, deep. HASP ANN. HASP TOM. PYLE. MUNT. He's been trying to get them all, and he always loses his place at the same name, and starts again."
+      ],
+      "light": -80,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3700] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "V": {
+      "id": "undershots_pit",
+      "name": "The Undershot's Pit",
+      "desc": "The big wheel's race, forty feet of it. There's a shell in here, from one wall to the other, and the wheel goes round just over its back, and has worn a shine on it. The way on is past it, by the wall. High up, through a grating, there's a bit of light, and a gate on a chain, hanging.",
+      "light": -40,
+      "den": "the_undershot"
+    },
+    "W": {
+      "id": "wats_wheel",
+      "name": "Under the Sluice House",
+      "desc": "One wheel, three times the height of a man. All the others come down to this. There's a man at it. He's got his back to you, and his feet have worn two holes in the stone. The water's at his ankles. East and west there are arches, with a windlass in each, and there's nobody at either.",
+      "light": -20,
+      "den": "wat_sallow"
+    },
+    "a": {
+      "like": "7",
+      "name": "The Old Works",
+      "spawn": { "group": "Group13", "levels": [3700, 3700], "most": 2, "delay": 5 }
+    },
+    "e": {
+      "like": "w",
+      "id": "windlass_east",
+      "name": "The East Windlass",
+      "desc": "An iron windlass, the twin of the other. It wants grease. Somebody's cut in the arch over it, IF EVER SHE RUNS AWAY WITH YOU, HEAVE HERE & HEAVE THERE & DON'T BE PROUD. A.C."
+    },
+    "p": {
+      "like": "5",
+      "name": "The Wheel Pits",
+      "spawn": { "group": "Group13", "levels": [3700, 3702], "most": 1, "delay": 5 }
+    },
+    "w": {
+      "id": "windlass_west",
+      "name": "The West Windlass",
+      "desc": "An iron windlass, with two handles, under an arch. A notice says THIS TO BE MANNED AT ALL TIMES. There's a chair for whoever it was, and he's put a cushion on it. You can see the wheel from here, and the water round it.",
+      "light": -40,
+      "spawn": { "group": "Group13", "levels": [3700, 3700], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "pits_6_0", "dir": "up", "to": "pit_ladder" }
+  ],
+  "dens": {
+    "the_undershot": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "the_undershot" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "wat_sallow": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "wat_sallow" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

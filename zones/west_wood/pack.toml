@@ -1,5 +1,5 @@
 name = "west_wood"
-version = "0.3.0"
+version = "0.4.0"
 description = "The Shut Wood: the forest that closed on the west road out of Fourways, for levels 15 to 22"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

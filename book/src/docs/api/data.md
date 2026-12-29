@@ -208,6 +208,33 @@ Rolls the table and gives the item to a player. **Returns** the item's number an
 
 Rolls the table and **returns** the entry it picked, giving nothing: for a script that does something else with it. An entry may carry fields of your own for this. **Tier:** any.
 
+## Your pack's rooms
+
+### `sm.area_rooms(pack)`
+
+The rooms of your pack's areas in JSON (`areas/*.json`), so a script can find rooms by what they are and not by a list of names. Works at load and in the game.
+
+- **`pack`** reads another pack's: `sm.area_rooms('red_valley')`.
+- **Returns** a list with a table for each room, in the order they're drawn:
+  - `id` is the room's name in the pack, for `sm.id.room`.
+  - `area` is its area's `id`, and `map` its map's name.
+  - `name` is what players see it called.
+  - `tags` is the list of the `tags` its letter has. The game itself never reads those: they're for this.
+  - `at` is its place in the world, `{ x, y, z }`, or `nil` when the area gives none.
+- **Rooms made in Lua** with `sm.define.room` aren't in it. A pack with no areas gives an empty list.
+
+```lua
+local MAP = sm.id.map('winter_march')
+local cold = {}
+for _, r in ipairs(sm.area_rooms()) do
+  for _, tag in ipairs(r.tags) do
+    if tag == 'cold' then cold[sm.id.room(r.id, MAP)] = true end
+  end
+end
+```
+
+`sm.id.room(r.id, MAP)` turns the name into the number that hooks and `sm.room` take, so `cold[ctx.room.room]` then says whether a room is out of doors.
+
 ## Settings
 
 ### `sm.settings(pack)`

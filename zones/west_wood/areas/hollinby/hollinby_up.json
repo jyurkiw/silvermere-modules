@@ -1,0 +1,46 @@
+{
+  "id": "hollinby_up",
+  "map": "west_wood",
+  "at": [-68, 85, 1],
+  "rows": [
+    "  T",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "L"
+  ],
+  "legend": {
+    "L": {
+      "id": "mill_loft",
+      "name": "The Mill Loft",
+      "desc": "Flour's in the air, and a bed is made up between the sacks. She's papered the wall with sacks, too, and has drawn on them: a street, with people in it, all awake. There's a shutter on the side towards the lane, and it's bolted.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["jennet_pask"], "most": 1, "delay": 10 }
+    },
+    "T": {
+      "id": "the_belfry",
+      "name": "The Belfry",
+      "desc": "One big bell hangs in an oak frame, and the oak has sprouted, and has the sexton in it. You're over the roofs up here. It's all green below, in the shape of a village. The bell's rope is within your reach. It has SEELY MADE ME round the lip, and MIND YOUR HEAD.",
+      "light": -50,
+      "arena": { "group": "NPC", "always": ["sexton_orme"], "most": 1, "delay": 10 }
+    }
+  },
+  "links": [
+    { "from": "the_belfry", "dir": "down", "to": "tower_foot" },
+    { "from": "mill_loft", "dir": "down", "to": "the_mill" }
+  ]
+}

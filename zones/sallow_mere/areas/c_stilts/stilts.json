@@ -1,0 +1,169 @@
+{
+  "id": "stilts",
+  "notes": "The Stilts (design/sub_zones.md, 3): the eel fishers' village, safe in the middle, and the waters round and under it, for 21 to 24.",
+  "map": "sallow_mere",
+  "at": [46, 92, 0],
+  "rows": [
+    "                1-2",
+    "               /   \\",
+    "          2-2-w     w",
+    "         /  |       |",
+    "        U   w   w-2-w",
+    "        |   |  /     \\",
+    "    w-2-w   2-w   V   Y",
+    "   /     \\  |     |  /",
+    "  W       2-w     w-2",
+    "  |       |      /",
+    "  b-b   h-b-H   2",
+    "  |  \\    |     |",
+    "  k   b-b-O-b-b-N",
+    "  |  /    |   |",
+    "  b-b     P   g",
+    "  |",
+    "  A"
+  ],
+  "legend": {
+    "1": {
+      "id": "trap_far",
+      "name": "Perrin's Third Trap",
+      "desc": "A post stands up out of the water here with a red rag on it, and a wet line goes down from the rag. It's the furthest out. There's nothing past here but water, and a wind with the smell of a great deal more of it.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3200, 3202] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "name": "A Wels Hole",
+      "details": [
+        "It goes over your boots.",
+        "Something yawns.",
+        "A line goes past, quickly, with nobody on the end.",
+        "The boards creak overhead. Someone says \"Shh.\"",
+        "There are six wet footprints up a post, and no seventh.",
+        "It's suddenly a good deal colder about the knees."
+      ],
+      "detail_pct": 60,
+      "texts": [
+        "You're down off the boards, wading, with the village standing over you on its thin legs. It's cold, and the bottom's all ropes. Light comes through the cracks in bars.",
+        "The last of the old posts are out here. The houses went, one spring, and the posts didn't. They've been gnawed, about halfway down, all the way round.",
+        "A bank of mussel shells comes up nearly to the top. It crunches. You can see where a boat's been dragged over it in a hurry, and where the boat stopped, and the hurry didn't.",
+        "The channel's marked with corks here, cut to look like ducks. A real duck has joined them. It keeps extremely still.",
+        "Weed, as long as horses' tails, all streaming one way. Then, while you watch it, it streams the other. There's no wind, and it isn't the time for the water to turn.",
+        "There's a drowned orchard here. The boughs come up like hands, and somebody's hung nets in them. In one there's an apple, quite red, out of reach."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [3200, 3202] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "stilt_stair",
+      "name": "The Stair up to the Stilts",
+      "desc": "A stair of split logs goes up out of the reeds, and the bottom six steps can be pulled up. They're down. There's a line of eel skins on the rail, turned inside out, clapping in the wind. A notice says MIND THE GAPS, and there's a gap in it.",
+      "peaceful": true
+    },
+    "H": {
+      "id": "eel_house",
+      "name": "The Eel House",
+      "desc": "A long tank with a lid runs down the middle, and it's full, and all of it's moving. Two women in leather sleeves are sorting, big, small, and \"Oh, put that BACK.\" Supper's laid at the far end on a plank. It's eel.",
+      "peaceful": true
+    },
+    "N": {
+      "id": "east_mooring",
+      "name": "The East Mooring",
+      "desc": "The boards end at a ladder, and the ladder ends at a punt. The mere goes on. From here you can see the roofs of Sallow in a row, like something put away for the winter. Someone's nailed up a card: THE OLD SCHOOL, SOUTH OF EAST, IF THERE'S WATER. DON'T LOITER IN THE MIDDLE.",
+      "peaceful": true
+    },
+    "O": {
+      "id": "the_hearthstone",
+      "name": "The Hearthstone",
+      "desc": "In the middle of the village there's a real stone, as big as a table. They floated it here on nine boats. A fire's always burning on it, and it's the only thing on the Stilts that never moves. People touch it with a foot as they go by. An oak post goes down past it, with nicks cut in it.",
+      "peaceful": true
+    },
+    "P": {
+      "id": "withys_yard",
+      "name": "Withy's Yard",
+      "desc": "Shavings, pitch, and a boat on trestles with a bite out of it. Tools and weapons hang all together on one wall, because out here there isn't a lot of difference. A row of half-models goes along a beam, nine of them. Seven have a black thread round.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["perrin_withy"], "most": 1, "delay": 10 },
+      "shop": "the_boatyard"
+    },
+    "U": {
+      "like": "w",
+      "id": "trap_north",
+      "name": "Perrin's Second Trap",
+      "desc": "A post stands up out of the water here with a red rag on it, and a wet line goes down from the rag. The mud's all dimpled round it, like dough that's had a thumb in it, only the thumb would have been about a yard across."
+    },
+    "V": {
+      "like": "w",
+      "id": "trap_deep",
+      "name": "Perrin's Fourth Trap",
+      "desc": "A post stands up out of the water here with a red rag on it, and a wet line goes down from the rag. It goes down a long way. PLEASE DON'T, says a small board, and it's hard to tell to whom."
+    },
+    "W": {
+      "like": "w",
+      "id": "trap_west",
+      "name": "Perrin's First Trap",
+      "desc": "A post stands up out of the water here with a red rag on it, and a wet line goes down from the rag. It's close in, under the end of the smoke racks. Bits of burnt oak float about, hissing."
+    },
+    "Y": {
+      "like": "w",
+      "id": "trap_east",
+      "name": "Perrin's Fifth Trap",
+      "desc": "A post stands up out of the water here with a red rag on it, and a wet line goes down from the rag. There's a skull on the post, a pike's. You could put your head in it, and somebody has, to see, and has carved his initials."
+    },
+    "b": {
+      "name": "The Boards",
+      "details": [
+        "The boards lift, very slightly, and go down.",
+        "It smells of tar and frying.",
+        "Somebody's singing an eel to sleep.",
+        "All the doors open inwards.",
+        "A cat sits by a hole with one paw out."
+      ],
+      "detail_pct": 60,
+      "peaceful": true,
+      "texts": [
+        "It's a street, eight feet over the water, and made of everything: decks, doors, half a stage, a pew. It dips when anybody walks. People here don't look down when they step over the holes, and they don't raise their voices.",
+        "Houses stand along the boards on legs of their own, tarred black, each with a ladder, a line and a cat. Smoke goes up from the chimneys and straight out sideways.",
+        "A net's been hung right across, for mending, and you duck under. An old man's working along it with a wooden needle. He nods. He points to the floor, and puts a finger on his lips.",
+        "There's a gap here you could lose a cow in, with a rail round three sides. The water below is green and clear, and quite empty. You find that you've been watching it for some while.",
+        "Pots of thyme and onions stand all along the rail. It's real earth, brought from the bank a pocketful at a time. A child's been told that she can put her feet in it, on Sundays."
+      ]
+    },
+    "g": {
+      "id": "gammers_house",
+      "name": "Gammer Hasp's House",
+      "desc": "The room's lined with bread tins, bright as mirrors. They're from her sister's shop, they floated. Thirty-one stools stand round the walls. A string comes up through the floor beside the chair, with a bell on it, and the other end's a long way down, tied on to nobody's quite sure what.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["gammer_hasp"], "most": 1, "delay": 10 }
+    },
+    "h": {
+      "id": "net_loft",
+      "name": "The Net Loft",
+      "desc": "Dry nets are heaped to the rafters, and it's the softest place for miles. Travellers sleep here. A small person has a corner of it, with a pot of ink, a lot of oiled paper, and a chart of the whole mere drawn from guesses. There's a question mark over almost everything.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["minnow"], "most": 1, "delay": 10 }
+    },
+    "k": {
+      "id": "smoke_racks",
+      "name": "The Smoke Racks",
+      "desc": "Eels hang by the hundred, head down, gold and black, over trays of smouldering oak. The smoke makes your eyes run. It keeps off the midges, and one other thing: nobody's ever been taken off this end. A boy with a paddle turns the chips, and doesn't turn his back.",
+      "peaceful": true
+    },
+    "w": {
+      "like": "2",
+      "name": "Among the Posts",
+      "spawn": { "group": "Group13", "levels": [3200, 3202], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "stilt_stair", "dir": "south", "to": "reeds_9_4" },
+    { "from": "east_mooring", "dir": "southeast", "to": "north_water_0_0" },
+    { "from": "stilts_6_4", "dir": "down", "to": "under_2_0" }
+  ]
+}

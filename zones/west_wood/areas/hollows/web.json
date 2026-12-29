@@ -1,0 +1,105 @@
+{
+  "id": "web",
+  "map": "west_wood",
+  "at": [-77, 68, -1],
+  "rows": [
+    "u",
+    "|",
+    "u",
+    "|",
+    "C     1-u",
+    " \\   /  |\\",
+    "  u-u   L u-A",
+    "    |   |  /",
+    "    2   B 1",
+    "     \\  |/",
+    "      u-1"
+  ],
+  "legend": {
+    "1": {
+      "like": "u",
+      "lair": {
+        "band": { "group": "Group13", "levels": [2200, 2201] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "u",
+      "name": "A Weaver's Cell",
+      "lair": {
+        "monsters": ["west_wood_monsters:hollow_spinner", "west_wood_monsters:silk_bound"],
+        "always": ["west_wood_monsters:thrums_daughter"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "web_top",
+      "name": "The Throat",
+      "desc": "You're standing in the neck of something like a funnel, grey all round, with a disc of daylight above no bigger than a shilling. The floor's a slope. There's a rope along it, at a good height for a hand, and it's quivering.",
+      "light": -200,
+      "spawn": { "group": "Group13", "levels": [2200, 2200], "most": 1, "delay": 5 }
+    },
+    "B": {
+      "id": "the_loom",
+      "name": "The Loom",
+      "desc": "It's a web like a wheel, sixty feet from side to side, and hung on it, finished but for one corner, is a cloth. It's got the whole wood in it. There's the camp, with its smoke, and the seven rides, and a tree in the middle with a face. The pattern's still moving.",
+      "light": -200,
+      "den": "thrum"
+    },
+    "C": {
+      "id": "the_larder",
+      "name": "The Larder",
+      "desc": "They've been stood along the walls in order, oldest at the back. The nearest are in blue army coats, twenty or so, wound to the chin, with their eyes shut. Somebody's been brushing the dust off their faces. The draught's from the north, and it smells of cellars.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [2201, 2201] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "L": {
+      "like": "u",
+      "id": "before_the_loom",
+      "name": "Before the Loom",
+      "desc": "The tunnel opens on a hall. You can't see across it, for the threads: they come in from everywhere, up, down and sideways, and draw together to one place in the middle, a little way south. The hum stops while something thinks about you."
+    },
+    "u": {
+      "name": "The Web",
+      "details": [
+        "Something runs along the other side of the wall, keeping up.",
+        "The hum changes, as if it had heard you.",
+        "It's warm.",
+        "You put your hand on the wall, and it takes some getting back."
+      ],
+      "detail_pct": 50,
+      "texts": [
+        "A tunnel of silk, round as a drain, and just high enough. The walls move in and out. It isn't breathing, it's only draughty, and you'd rather it were some other word.",
+        "The silk's thick here, and old, and yellow. Shapes have been worked into it, one above the other: a woman with a pail, a boy, a horse. You know the boots on that one. There's a pair just like it at the Weighing Place.",
+        "Threads cross the tunnel from wall to wall, in hundreds, each with a little bell of dew on it. They all ring when you go through. The note's quite pretty. It goes a long way.",
+        "There's a floor here of old cloth: flags, sheets, a green coat with brass buttons, trodden flat, layer on layer. Somebody's been running short."
+      ],
+      "light": -200,
+      "spawn": { "group": "Group13", "levels": [2200, 2201], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "web_top", "dir": "up", "to": "the_drop" },
+    { "from": "web_0_0", "dir": "north", "to": "silk_door" }
+  ],
+  "dens": {
+    "thrum": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "thrum" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

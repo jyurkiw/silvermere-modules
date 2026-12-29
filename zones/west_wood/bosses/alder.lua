@@ -10,7 +10,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local fight = sm.require('packs.west_wood.bosses.fight')
 local ROOTS = sm.id.spell('west_wood_monsters:root_hold')
-sm.require('packs.west_wood.areas.heart')
 
 local ROOTS_EVERY, SUCKERS_EVERY, MOST, ASKS_EVERY = 5, 7, 4, 6
 local GIVES = 180      -- hit points she has of anybody who stays

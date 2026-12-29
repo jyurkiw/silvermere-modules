@@ -1,5 +1,5 @@
 name = "winter_march"
-version = "0.3.0"
+version = "0.4.0"
 description = "The Winter March: the snowed pass north of Fourways, and what has been waiting on the far side of it. Levels 40 to 50"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

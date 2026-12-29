@@ -11,7 +11,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local fight = sm.require('packs.winter_march.bosses.fight')
 local book = sm.require('packs.winter_march.story.book')
-sm.require('packs.winter_march.areas.i_seat')
 
 local CALL_EVERY, WAITS = 6, 3
 local COAT, LEAST = 900, 90        -- the cold in it, shared; and the least that anybody has of it

@@ -1,0 +1,233 @@
+{
+  "id": "ice",
+  "notes": "Under the Ice (design/sub_zones.md, 5): galleries in a glacier that's going south at four inches a year, with everybody whom it has ever picked up on the way, and below them the hall of somebody who takes a rent for it.",
+  "map": "winter_march",
+  "at": [1, 162, -1],
+  "rows": [
+    "                1",
+    "                |",
+    "                M-.-.-.-.-.",
+    "               /           \\",
+    "              . 3           . 1",
+    "             /   \\           \\|",
+    "            3     .   3       .",
+    "           /       \\ /         \\",
+    "          .         K           P",
+    "          |         |           |",
+    "          .         .           .",
+    "          |         |           |",
+    "          .         .           .",
+    "          |         |           |",
+    "          2         .           .",
+    "          |         |           |",
+    "          W-.-.-1-.-2           V",
+    "         /           \\         /",
+    "        .             3-1   3 2",
+    "       /               \\    |/",
+    "      .                 .   .",
+    "     /                   \\ /",
+    "    H                     B",
+    "    |                     |",
+    "    1                     .",
+    "    |                     |",
+    "O   .         2           .",
+    "|\\  |          \\          |",
+    "1 . .           .         1",
+    "   \\|          /          |\\",
+    "    .-.-.-.-.-.           . 2",
+    "               \\         /",
+    "                .       .",
+    "                 \\     /",
+    "                  A   .",
+    "                   \\ /",
+    "                    .",
+    "                    |",
+    "                    .",
+    "                    |",
+    "                    S-2"
+  ],
+  "legend": {
+    ".": {
+      "like": "1",
+      "spawn": { "group": "Group13", "levels": [6040, 6043], "most": 2, "delay": 4 }
+    },
+    "1": {
+      "name": "Under the Ice",
+      "details": [
+        "The ice says something, a long way down, in a voice like a door.",
+        "Something long goes by inside the wall.",
+        "It ticks.",
+        "There's a scale here, as clear as a watch-glass, and as big as a shield.",
+        "What looked like a web is frost. What looked like frost isn't.",
+        "Your light's gone green.",
+        "A drop falls. It's the only one you've heard.",
+        "It's a good deal warmer than the field was."
+      ],
+      "texts": [
+        "The gallery runs on through ice as green as a bottle. Your light goes into the wall, and a good way further in something with a face turns it round and sends it back.",
+        "A man in furs hangs in the wall with his arms out, running. He's been running since before there were wheels. He's nearly at the other side of the gallery.",
+        "A whole birch wood has been taken down by the ice and folded up small. You go along between the trunks, and there are leaves on them, yellow, that never got to fall.",
+        "A herd of something with too much horn stands in the ice on both hands, looking at you sideways. One of the calves has put its head through into the gallery. Its nose has been worn bright. Somebody pats it.",
+        "The floor's clear. There's another floor below it, and a small light going along down there, quite slowly, stopping now and then. It isn't anyone you came with.",
+        "The walls have been ground into long smooth flutes, all one way. South, that'll be. If you stand still with a hand on either side you can feel yourself being taken home.",
+        "Blue. There's nothing here but blue, over and under. You keep putting out a hand for the edge of it.",
+        "A boat's keel comes down through the roof. It was a small lake, then. A net trails after it with nine fish in it, and the fish have got the look of having been told to wait.",
+        "A crack goes up from here to the day, no wider than a finger. A thread of snow has been falling through it for so long that there's a cone on the floor as high as your waist, as fine as flour.",
+        "Two men have gone into the ice with their hands round each other's necks. It looks a good deal more friendly than it can have been.",
+        "Bubbles in the ice, each as big as a head, and in every one there's a little old air. One's been broken, lately. It smells of summer, and of a wood fire, and somebody's dinner.",
+        "A cart road goes across in front of you, inside the wall, paved, with a signpost. You can make out the one word on it, and it's a word for a place that nobody has heard of.",
+        "Along here the wall's been written on from the inside. The letters are backwards. You'd need a mirror, and you'd need to want to know.",
+        "The gallery widens, with a sort of bench along it. People have sat here. They're still in the wall behind it, mostly, in a row, like a coach party."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [6040, 6042] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6041, 6041] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6042, 6043] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "thwaites_camp",
+      "name": "Thwaite's Camp",
+      "desc": "A tent has been put up in a cave of ice, with a carpet, and a spirit stove, and a row of glass jars with labels. LAST TUESDAY, says one. There's a brass ROD let into the wall, marked in inches, and a string across to another. The kettle's on its side: it's warm. He's put his hat over it.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["ansel"], "most": 1, "delay": 10 },
+      "commands": {
+        "look": {
+          "min": 1,
+          "ways": {
+            "card": { "you": "MIND.", "room": "%s stops to look." },
+            "jar": {
+              "you": "\"Ice, from the time of King Osric. Tastes of tin.\" The level's gone down.",
+              "room": "%s stops to look."
+            }
+          }
+        },
+        "read": {
+          "min": 4,
+          "ways": {
+            "card": { "you": "MIND.", "room": "%s stops to look." },
+            "jar": {
+              "you": "\"Ice, from the time of King Osric. Tastes of tin.\" The level's gone down.",
+              "room": "%s stops to look."
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "like": "M",
+      "id": "glass_bridge",
+      "name": "The Glass Bridge",
+      "desc": "A crevasse cuts across the way with no bottom to it, and somebody's laid a plank. It's on a string at both ends, so as to measure how much it moves. A brass ROD's been driven in beside it. THWAITE, it says. PLEASE DON'T JUMP."
+    },
+    "H": {
+      "id": "hung_garden",
+      "name": "The Hung Garden",
+      "desc": "There's a meadow on the ceiling. It came down whole, turned over, with the grass on, and there are buttercups in it, and a cow. You walk about under it looking up. A bee's stopped, half way to one of the buttercups.",
+      "spawn": { "group": "Group13", "levels": [6042, 6042], "most": 2, "delay": 4 }
+    },
+    "K": {
+      "id": "kings_barge",
+      "name": "The Barge",
+      "desc": "A king's boat stands upright in the ice, with a carved head on it like a horse's. He's sitting in the middle under an awning with a sword across his knees and his hands open. The gold's all there. His eyes have been closed with two river pebbles. All his men have gone from round him.",
+      "lair": {
+        "monsters": ["winter_march_monsters:ice_lodger", "winter_march_monsters:ice_lodger"],
+        "always": ["winter_march_monsters:old_guard"],
+        "min": 2,
+        "most": 3,
+        "cooldown": 8,
+        "group": "Group13"
+      }
+    },
+    "M": {
+      "id": "ice_shaft",
+      "name": "The Drain",
+      "desc": "Water went down here, once, round and round, and it's left a hole like the inside of a shell. There's a brass ROD by the edge of it. A string's been tied to that, and let down. It's been bitten off. Something down there lets out a breath, and a while after that you feel it on your face.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "O": {
+      "like": "M",
+      "id": "old_post",
+      "name": "The Old Post",
+      "desc": "A cairn stands here in a clear cave, as high as your chest. It was at the top of the pass, when there was a pass here. The ice brought it down whole. By it there's a chair, made of three stones, with a hollow in the seat. It's warm. A split stick, as long as your forearm, is standing in the top of the cairn.",
+      "commands": {
+        "look": {
+          "min": 1,
+          "ways": {
+            "cairn": {
+              "you": [
+                "Four hundred small white stones have been set along the foot of it, in tens. They stop in the middle of a ten.",
+                "The STAVE in the top has been cut in two, longways. This is the left half."
+              ],
+              "room": "%s stops to look."
+            }
+          }
+        },
+        "read": {
+          "min": 4,
+          "ways": {
+            "cairn": {
+              "you": [
+                "Four hundred small white stones have been set along the foot of it, in tens. They stop in the middle of a ten.",
+                "The STAVE in the top has been cut in two, longways. This is the left half."
+              ],
+              "room": "%s stops to look."
+            }
+          }
+        }
+      }
+    },
+    "P": {
+      "id": "pontoons",
+      "name": "The Bridging Train",
+      "desc": "A cave as big as a church, and there are boats in it: thirty flat black ones, on wagons, in line. They'd been told there would be a river. A line of men in tarred coats sit on the shafts, up to their knees in the floor. One's standing up. He's got a pot on.",
+      "arena": { "group": "NPC", "always": ["davy"], "most": 1, "delay": 10 }
+    },
+    "S": {
+      "like": "M",
+      "id": "ice_stair",
+      "name": "The Philosopher's Stair",
+      "desc": "Forty steps have been cut down through the ice, each exactly the height of the last, with sand on them and a rope. MIND, says a card on every tenth. The light comes down after you, green, and gives it up at about the thirtieth."
+    },
+    "V": {
+      "id": "spider_hall",
+      "name": "The Lace Hall",
+      "desc": "Rime's been hung from wall to wall and roof to floor, in curtains, in swags, in little scalloped edgings. She's made a bobbin of somebody's shin. It's the most beautiful room that you've ever been in, and you don't care to touch any of it.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [6042, 6042] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "W": {
+      "like": "M",
+      "id": "ice_window",
+      "name": "Under the Wall",
+      "desc": "You can see up, here. Those are feet, a long way overhead, a line of them, all pointing the same way, and a square black weight that must be a tower. The whole wall is standing on this. A brass ROD has been set in the roof with a good deal of care. It's marked in hairs, not in inches."
+    }
+  },
+  "links": [
+    { "from": "ice_stair", "dir": "up", "to": "tarn" },
+    { "from": "ice_shaft", "dir": "down", "to": "foot_of_drain" }
+  ]
+}

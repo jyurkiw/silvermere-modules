@@ -1,0 +1,24 @@
+{
+  "id": "clockwork",
+  "map": "sallow_mere",
+  "at": [87, 95, 2],
+  "rows": ["v"],
+  "legend": {
+    "v": {
+      "id": "light_clockwork",
+      "name": "Under the Long Light",
+      "desc": "Brass wheels as tall as you are walk round each other, and a big weighted chain goes down through the floor. Somebody's hung habits all round the walls, for curtains, with the sleeves pinned over the cracks. There's a ladder. The hatch at the top has a line of white all round it. The light goes by.",
+      "light": 0,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3601, 3602] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "light_clockwork", "dir": "down", "to": "dorter_3_0" },
+    { "from": "light_clockwork", "dir": "up", "to": "the_long_light" }
+  ]
+}

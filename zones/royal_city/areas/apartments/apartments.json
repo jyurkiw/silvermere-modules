@@ -1,0 +1,71 @@
+{
+  "id": "apartments",
+  "notes": "The king's own rooms, up the great stair (design/sub_zones.md, section 10).",
+  "map": "royal_city",
+  "at": [86, 150, 1],
+  "rows": [
+    "B-N-Q",
+    "  |  ",
+    "D-S-W",
+    "|    ",
+    "T    "
+  ],
+  "legend": {
+    "B": {
+      "id": "kings_bedchamber",
+      "name": "The King's Bedchamber",
+      "desc": "A bed like a ship, and a hard little cot in the corner that's the one slept in. On the table a stack of paper has the same three words at the top of each sheet: \"My dear Corvane.\" There isn't any more on any of them."
+    },
+    "D": {
+      "id": "dressing_room",
+      "name": "The King's Wardrobe",
+      "desc": "Robes of state hang on wooden kings along the wall. Behind the last there's a plain brown travelling suit. It's been let out twice, and never worn, and the boots have been broken in.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4802] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "id": "nursery",
+      "name": "The Nursery",
+      "desc": "A room with two small beds in it, and two wooden swords. The rocking horse has been painted black, badly, by two people. One of them did the legs. The paint's gone on the wall, and there's a height chart: A. C. A. C. A."
+    },
+    "Q": {
+      "id": "queens_room",
+      "name": "The Queen's Room",
+      "desc": "Nothing's been moved here since she died. Her picture's over the hearth: a dark woman on a road, laughing at somebody's hat. Whoever told Agnes Lisle to paint out the road never had the face to come in here."
+    },
+    "S": {
+      "id": "royal_landing",
+      "name": "The Royal Landing",
+      "desc": "The stair comes up under a round window, and the window's been papered. Four doors lead off. There's a chair for the guard, and a nail over it for his supper, and a smell of oil paint.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4800, 4804] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "T": {
+      "id": "kings_window",
+      "name": "The North Window",
+      "desc": "A small stair, a small room, a small window. This one was missed. It looks out over the wall, a long way, to white hills. There's a cushion on the sill with two hollows in it, for elbows."
+    },
+    "W": {
+      "id": "west_window",
+      "name": "The Listening Room",
+      "desc": "A cupboard with a chair in it, and brass tubes. The labels say what's on the other end. A book lies on the shelf, with the king's words in it for each day. Mostly it's \"Any post?\"",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4801, 4803] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "royal_landing", "dir": "down", "to": "great_stair" }
+  ]
+}

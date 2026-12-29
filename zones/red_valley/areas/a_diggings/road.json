@@ -1,0 +1,160 @@
+{
+  "id": "road",
+  "notes": "the old road, under it",
+  "map": "red_valley",
+  "at": [20, 61, -1],
+  "rows": [
+    "H .",
+    " \\|",
+    "  .-1",
+    "  |  \\",
+    "  .   .",
+    "  |  /|\\",
+    "  s-. . .",
+    "     \\|X|",
+    "      W-2-.",
+    "      |  \\ \\",
+    "    P-.   . 3",
+    "      |   |/",
+    "      .-Y-.",
+    "        |  \\",
+    "      R-.   4-.",
+    "      |      \\|",
+    "      .       G"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Buried Road",
+      "details": [
+        "Dust comes down in a line, as though something had walked across above you.",
+        "A child's wooden horse is stuck in the wall, up to the saddle.",
+        "A lantern hangs from a shaft. The glass isn't even cracked.",
+        "The air tastes of pennies.",
+        "Something has polished a path along the middle of the cobbles.",
+        "There's a round hole in the wall, and the sides of it are smooth."
+      ],
+      "texts": [
+        "The old road's down here still, with its cobbles and its gutters. The hill made itself a roof out of wagons and tree trunks, and stopped. It could think again at any time.",
+        "You have to stoop. Clay has squeezed between the trunks overhead in long red tongues, and dried. One of them has a hoof in it.",
+        "A wagon stands squashed to half its height, still in line, still waiting for the one in front. The whip's in its socket.",
+        "The gutter runs with a thread of clear water, the first you've seen in this hill. Things with a great many legs come down to it to drink, going by the tracks.",
+        "Sacks of nails have burst here and rusted into one long brown hedgehog. There must be a hundred thousand of them. It's a lot of nails for a small valley.",
+        "A milestone says REDFORD 1. Somebody's hat is on it, set down straight, the way you'd put it there yourself while you had a look at a wheel.",
+        "An ox lies in its yoke. There's nothing left but the hide and the yoke, and the hide has been emptied neatly from one end."
+      ],
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1002, 1003], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1002, 1003] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1003, 1003] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1002, 1002] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1002, 1003] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "moulds_hall",
+      "name": "Where the Road Goes Through",
+      "desc": "The road comes into a round hall that nobody built. The walls are packed as smooth as a pot, by hand, and the prints of the hand are as long as you are. Earth's heaped up on every side but the middle, and the middle has been slept in.",
+      "light": -200,
+      "den": "grandfather_mould"
+    },
+    "H": {
+      "id": "road_head",
+      "name": "The Head of the Line",
+      "desc": "The first wagon of the twelve had nearly got out. Its horses did. The traces have been cut through with one stroke each, and the driver's glove is on the brake, with the hand still in it. A boy's red kite's folded up under the seat.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1003, 1003] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "P": {
+      "like": "H",
+      "id": "toll_house",
+      "name": "The Toll House",
+      "desc": "It's a stone box with a window, and it has held up a good half of the hill for twenty-two years. A bed, a stove, a shelf of jam. The toll book's open at the last day, and the last line says: Wizard, on foot, no charge, agitated."
+    },
+    "R": {
+      "id": "rats_nest",
+      "name": "Under the Nursery Cart",
+      "desc": "It was a load of cradles for the market. They've all been used. There's straw in every one, and wool, and bits of glove, and the biggest cradle's in the middle with its rockers splayed.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1008, 1008] },
+        "most": 1,
+        "cooldown": 10,
+        "group": "Group13"
+      }
+    },
+    "W": {
+      "like": ".",
+      "id": "dabneys_wagon",
+      "name": "A Carter's Wagon",
+      "desc": "A small wagon, very neat, painted yellow under the clay. DABNEY OF REDFORD is on the side in curly letters, and AND CHILD has been added after it, in chalk. The driver's still on the box. He has his arm over his eyes. A tally stick and a bag hang by him on a peg."
+    },
+    "Y": {
+      "id": "road_nine",
+      "name": "The Ninth Wagon",
+      "desc": "Somebody has been living in this one. There's a blanket, a candle, a heap of flattened candlesticks and a sack marked SHARE, and another marked MY SHARE. A pick leans by the way in, where you'd be sure to reach it.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1003, 1003] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "s": {
+      "id": "road_shaft",
+      "name": "The Foot of the Shaft",
+      "desc": "The ladder stands in the bed of a cart. When you step down off the tail, there are cobbles under you, and a gutter, and a dandelion pressed as flat as paper. It's the road. It's been here all this time.",
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [1000, 1002], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "road_shaft", "dir": "up", "to": "working_shaft" }
+  ],
+  "dens": {
+    "grandfather_mould": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "grandfather_mould" }
+      ],
+      "count": { "1": 1 },
+      "delay": 75
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "relief_tower",
+  "map": "winter_march",
+  "at": [-1, 120, 1],
+  "rows": ["T"],
+  "legend": {
+    "T": {
+      "id": "tower_top",
+      "name": "The Horn Tower",
+      "desc": "The great horn lies along the parapet, as long as a boat, with its mouth to the north. From here you can count them. The lines go back and back, a pennon to each company, and beyond them there's a dark place that was a hill with halls on it, and a glitter that's a lake. Then there's a wall. Then a roof with a banner. And then it's white. A very long way off in the white there's a chair.",
+      "peaceful": true,
+      "tags": ["cold"],
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "tower_top", "dir": "down", "to": "tower_foot" }
+  ]
+}

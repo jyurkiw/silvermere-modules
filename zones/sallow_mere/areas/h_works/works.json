@@ -1,0 +1,126 @@
+{
+  "id": "works",
+  "map": "sallow_mere",
+  "at": [84, 82, 0],
+  "rows": [
+    "    b-1     X",
+    "   /        |",
+    "  1   H-2-H-H   b-1",
+    "  |   |   |     |",
+    "B-b-D-H-H-H-2   b",
+    "  |   | |   |   |",
+    "  1   C-S   H   1",
+    "   \\           /",
+    "    b-1-Y-b-1-b"
+  ],
+  "legend": {
+    "1": {
+      "like": "b",
+      "name": "A Slip in the Bank",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3701, 3702] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "H",
+      "name": "A Shaft Room",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3701] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "like": "b",
+      "id": "sluice_bank",
+      "name": "The Sluice Bank",
+      "desc": "You're on top of the bank. Behind you's the mere, and the town, and the reeds, and the river beyond, and all of it's leaning, very slightly, this way. In front there's a square stone house with no windows on the ground floor, and it's shaking."
+    },
+    "C": {
+      "id": "coggs_shop",
+      "name": "Cogg's Shop",
+      "desc": "Shavings to the ankle, and a smell of apple. All the tools hang on the wall in their own painted shadows. Half a wheel's on the bench, every tooth cut by hand, and the door shuts properly. It's quiet in here. He made sure of that.",
+      "peaceful": true,
+      "arena": { "group": "NPC", "always": ["adam_cogg"], "most": 1, "delay": 10 }
+    },
+    "D": {
+      "like": "b",
+      "id": "sluice_door",
+      "name": "At the Sluice-House Door",
+      "desc": "It's iron, with an oak bar on the outside that's been snapped like a biscuit. The keyhole's a square, big enough to put your fist in. Next to it hangs a slate for the day's orders: SHUT 1, 2, 3. It's in one hand. The other hand's rubbed it out, over and over."
+    },
+    "H": {
+      "name": "The Sluice House",
+      "details": [
+        "The floor goes up and down under you like a chest.",
+        "Water comes down the wall in one long sheet.",
+        "Someone goes by, leaning, and doesn't see you, and then does.",
+        "Everything's been greased."
+      ],
+      "detail_pct": 60,
+      "texts": [
+        "It's a great bare room of oak and stone, with shafts coming up out of the floor, turning, and going on through the ceiling. There's a tin mug on a nail. It's been swinging for twenty-two years.",
+        "Forty hats on forty pegs. The first's a boy's cap. There's a watchman's helmet, and a straw one with a ribbon. People came in to help, and they hung up their hats.",
+        "A plan of the whole works is painted on the wall, blue and red. Someone's traced one line with a wet finger, from the town to the river, so many times that it's gone through the plaster.",
+        "A bed, a stove, and a shelf with one plate. The calendar says the 28th. A coat's on the chair back, dry as dust, brushed, with a crown and a ribbon on the breast of it."
+      ],
+      "light": -30,
+      "spawn": { "group": "Group13", "levels": [3700, 3701], "most": 1, "delay": 5 }
+    },
+    "S": {
+      "id": "works_stair",
+      "name": "The Head of the Stair",
+      "desc": "An open stair goes down beside a shaft as thick as a church pillar. MIND YOUR SLEEVES. There's a rag of sleeve on the shaft, and it comes round, and it goes round. A candle's burning on the top step in somebody's cap.",
+      "light": -30,
+      "spawn": { "group": "Group13", "levels": [3700, 3700], "most": 1, "delay": 5 }
+    },
+    "X": {
+      "id": "gate_one",
+      "name": "Gate One",
+      "desc": "An oak gate the size of a barn wall stands in its grooves, halfway up, with the river coming under it. There's a rack and a crank. NO. 1, it says, in white paint, and A. COGG FECIT. The crank's still warm.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3700] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "Y": {
+      "id": "gate_two",
+      "name": "Gate Two",
+      "desc": "This is the one that makes the noise. It's hung a little crooked, and on every turn it catches, and lets go. NO. 2. Somebody's chalked on it, in pencil-neat capitals, I KNOW. A crank sticks out of the wall at the height of a man's chest.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [3700, 3701] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "b": {
+      "name": "Along the Bank",
+      "details": [
+        "Thud, and drag, and thud.",
+        "Your teeth touch.",
+        "The path's worn on one side only.",
+        "A bit of the bank slides, and stops, and thinks."
+      ],
+      "detail_pct": 55,
+      "texts": [
+        "A grass bank, cut like a loaf, with the mere up against one side of it and a long drop on the other. All the daisies here open and shut together, with the thud.",
+        "Weed's been thrown up over the bank in heaps, and has dried in the shapes that it fell in. That's a pity, as one of them's a woman with her arms out.",
+        "Mill-stones stand along here on edge, waiting to be wanted. Each has a mason's mark, and a date. The last's twenty-two years old. Somebody has sat there and eaten an apple every day, and planted the cores.",
+        "An orchard, all applewood for the cogs, and all of it from pips. They're in fruit. Nobody's picked it. The wasps go round over the grass in a big slow wheel."
+      ],
+      "spawn": { "group": "Group13", "levels": [3700, 3702], "most": 1, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "sluice_bank", "dir": "west", "to": "mill_race" },
+    { "from": "sluice_bank", "dir": "down", "to": "race_foot" },
+    { "from": "works_stair", "dir": "down", "to": "gears_1_4" }
+  ]
+}

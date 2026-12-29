@@ -1,0 +1,27 @@
+{
+  "id": "upstairs",
+  "map": "sallow_mere",
+  "at": [74, 59, 1],
+  "rows": ["m"],
+  "legend": {
+    "m": {
+      "id": "molls_room",
+      "name": "The Quarterdeck",
+      "desc": "The whole top floor's one room, with windows all round, and a ship's wheel in the middle of it, that turns, and isn't fixed to anything. There's a table laid for one, a feather bed, and a great many barrels of lamp oil. The floor's sanded. You can see everything from here, and so could she.",
+      "den": "moll_dravitt"
+    }
+  },
+  "links": [
+    { "from": "molls_room", "dir": "down", "to": "dravitts_hall" }
+  ],
+  "dens": {
+    "moll_dravitt": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "moll_dravitt" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

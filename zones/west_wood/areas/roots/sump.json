@@ -1,0 +1,67 @@
+{
+  "id": "sump",
+  "map": "west_wood",
+  "at": [-78, 76, -2],
+  "rows": [
+    "    1-z-z",
+    "   /",
+    "D-z"
+  ],
+  "legend": {
+    "1": {
+      "name": "The Sump",
+      "texts": [
+        "It's black water to your chest, and a roof a foot above it. Hats have collected here. They go round and round in the scum, dozens of them, and every so often two will touch brims.",
+        "A long low cave, half full. The current has sorted what came down: boots on this side, buckles there, and past that the long bones, all pointing downstream.",
+        "There's a beach here, black sand, and drag marks on it. A dozen men got out of the water at this place, and sat in a circle. They're still in it."
+      ],
+      "light": -200,
+      "lair": {
+        "monsters": ["west_wood_monsters:drowned_drover", "west_wood_monsters:blind_lamprey"],
+        "always": ["west_wood_monsters:cap_elder"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "D": {
+      "id": "the_dry_end",
+      "name": "The Dry End",
+      "desc": "The cave ends in a dry shelf, with a wall across it made of saddles. A courier's horse lies behind it. So does the courier, with his back to the rock, and one arm through the strap of a bag that isn't there. He's put his hat over his face.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [2403, 2403] },
+        "most": 4,
+        "cooldown": 3,
+        "group": "Group13"
+      },
+      "commands": {
+        "look": {
+          "min": 1,
+          "ways": {
+            "courier": {
+              "you": "He was about nineteen. The strap's been cut from in front. One of the drowned drovers will have wanted something to carry.",
+              "room": "%s lifts the courier's hat, and puts it back."
+            }
+          }
+        },
+        "read": {
+          "ways": {
+            "courier": {
+              "you": "He was about nineteen. The strap's been cut from in front. One of the drowned drovers will have wanted something to carry.",
+              "room": "%s lifts the courier's hat, and puts it back."
+            }
+          }
+        }
+      }
+    },
+    "z": {
+      "like": "1",
+      "spawn": { "group": "Group13", "levels": [2402, 2403], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "sump_4_0", "dir": "up", "to": "the_sinkhole" }
+  ]
+}

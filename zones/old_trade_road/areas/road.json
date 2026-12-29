@@ -103,7 +103,11 @@
       "at": [-26, 9, 0],
       "exits": { "south": "trade_road_7", "northwest": "trade_road_9" },
       "kind": "trade_road",
-      "lair": { "monster": "old_trade_road_monsters:carniverous_giant_cicada", "most": 1, "delay": 1 }
+      "lair": {
+        "monster": "old_trade_road_monsters:carniverous_giant_cicada",
+        "most": 1,
+        "delay": 1
+      }
     },
     {
       "id": "trade_road_9",
@@ -139,7 +143,10 @@
       "kind": "trade_road",
       "arena": {
         "group": "Wanderer",
-        "always": ["old_trade_road_monsters:giant_poison_toad", "old_trade_road_monsters:goblin_hexer"],
+        "always": [
+          "old_trade_road_monsters:giant_poison_toad",
+          "old_trade_road_monsters:goblin_hexer"
+        ],
         "least": 2,
         "most": 2,
         "per_round": 2,
@@ -310,7 +317,11 @@
       "at": [-30, 20, 0],
       "exits": { "south": "olgam_farmstead_fork", "northwest": "trade_road_21" },
       "kind": "trade_road",
-      "lair": { "monster": "old_trade_road_monsters:carniverous_giant_cicada", "most": 2, "delay": 1 }
+      "lair": {
+        "monster": "old_trade_road_monsters:carniverous_giant_cicada",
+        "most": 2,
+        "delay": 1
+      }
     },
     {
       "id": "trade_road_21",
@@ -324,7 +335,11 @@
       "at": [-32, 21, 0],
       "exits": { "east": "trade_road_21", "west": "trade_road_23" },
       "kind": "trade_road",
-      "lair": { "monster": "old_trade_road_monsters:carniverous_giant_cicada", "most": 2, "delay": 1 }
+      "lair": {
+        "monster": "old_trade_road_monsters:carniverous_giant_cicada",
+        "most": 2,
+        "delay": 1
+      }
     },
     {
       "id": "trade_road_23",

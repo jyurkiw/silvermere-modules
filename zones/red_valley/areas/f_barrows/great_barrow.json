@@ -1,0 +1,129 @@
+{
+  "id": "great_barrow",
+  "notes": "the great one",
+  "map": "red_valley",
+  "at": [45, 22, -1],
+  "rows": [
+    "      S",
+    "      |",
+    "  1-.-.-.-1",
+    "  |  \\|/  |",
+    "  .-2 G 2-.",
+    "      |",
+    "      G",
+    "      |",
+    "    T-A-T",
+    "      s",
+    "      V"
+  ],
+  "legend": {
+    ".": {
+      "like": "1",
+      "spawn": { "group": "Group13", "levels": [1063, 1063], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "name": "The Red Barrow",
+      "details": [
+        "Something settles itself, on a shelf.",
+        "It's a good deal colder than it was.",
+        "There are eyes in the wall, or it's quartz.",
+        "Your light burns blue."
+      ],
+      "texts": [
+        "The way goes on between upright stones, wide enough for two abreast in armour, and somebody in armour's stood here so long that the floor's worn in the shape of his feet.",
+        "Shields hang along the walls, red, with a boar on each. Their straps have been oiled. A place has been left at the end of the row, and there's a nail in it.",
+        "Buckets, spades, a bedstead, a baker's tray, a weathercock. It's all been set out here on the red floor in rows, like treasure. There's a church candlestick on a cushion. All of it's from Redford."
+      ],
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1063, 1063] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "1",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1064, 1064] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "A": {
+      "id": "harls_hall",
+      "name": "Harl's Hall",
+      "desc": "The roof goes up out of the light. A fire's burning in a trench, with nothing under it, and behind it there's a chair, cut out of the one rock, with a wolf's head on each arm. In the wall behind the chair is a small new door, plain oak, with iron on it and red wax on the iron. The chair's been turned to face that.",
+      "light": -50,
+      "den": "harl"
+    },
+    "G": {
+      "name": "The Guardroom",
+      "texts": [
+        "Eleven stone seats are cut into the walls of this place, with a sword's rest beside each. He sent for them when he was buried, and they came. There's a twelfth seat, with nobody's dust on it, and it's about your size.",
+        "Bones have been stacked up here on either side of the way, long ones with long ones and skulls on top, very fair, and there's a gap in the middle for one more. The red light comes from the south. So does a sound, like someone tapping a ring on a chair."
+      ],
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1068, 1068] },
+        "most": 1,
+        "cooldown": 12,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "id": "red_stair",
+      "name": "The Stair in the Red Barrow",
+      "desc": "The stair goes down in long low steps, for a man with a coffin on his shoulder. The roof's made of whole oaks, and they've gone to iron. There's a warm light ahead, and the sound of a fire, and nobody talking.",
+      "light": -120,
+      "spawn": { "group": "Group13", "levels": [1063, 1063], "most": 1, "delay": 2 }
+    },
+    "T": {
+      "name": "Harl's Heap",
+      "texts": [
+        "Gold torcs hang on a rail, and next to them pans. Bronze swords, and pokers. He has had a hill full of things brought in, and has put the whole lot in with his own, and he doesn't seem to have noticed that any of it's different.",
+        "A wooden cradle stands here in the middle of the floor, dug up and brought in, and scrubbed. There's an amber bead on a string hung over it. It's empty. He's kept a guard on it."
+      ],
+      "light": -120,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1063, 1063] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "V": {
+      "id": "dames_chamber",
+      "name": "The Last Room",
+      "desc": "It's no bigger than a pantry: a shelf, a candle end, a pair of grey gloves folded one in the other. The back of the door has been leaned on until there's a hollow in the oak. The WALL's covered in names, scratched with a nail, in a very clear hand, from as high as she could reach down to the floor.",
+      "peaceful": true,
+      "light": -50,
+      "den": "dame_vail"
+    }
+  },
+  "ways": {
+    "s": { "door": { "lock": "locked", "key": "seal_iron", "bonus": -250, "open_steps": 20 } }
+  },
+  "links": [
+    { "from": "red_stair", "dir": "up", "to": "red_barrow_door" }
+  ],
+  "dens": {
+    "dame_vail": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "dame_vail" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "harl": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "harl" }
+      ],
+      "count": { "1": 1 },
+      "delay": 120
+    }
+  }
+}

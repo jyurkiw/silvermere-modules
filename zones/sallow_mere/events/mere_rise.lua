@@ -7,7 +7,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
 local tide = sm.require('packs.sallow_mere.tide')
-sm.require('packs.sallow_mere.areas.a_landing')
 
 local MAP = zone.map
 local HATCHES = { hatch_north = 'north', hatch_middle = 'middle', hatch_south = 'south' }

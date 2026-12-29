@@ -9,7 +9,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.royal_city.zone')
-sm.require('packs.royal_city.areas.market')
 local city = sm.require('packs.royal_city.city')
 local pay = sm.require('packs.royal_city.events.pay')
 
@@ -26,9 +25,7 @@ M.PLACES = {
 M.SHUT_ROOMS = { zone:room('bread_hall'), zone:room('ration_office') }
 
 local MARKET = {}
-for id in pairs(zone.where) do
-    if id:find('^market_%d') then MARKET[#MARKET + 1] = zone:room(id) end
-end
+for _, id in ipairs(zone:tagged('market')) do MARKET[#MARKET + 1] = zone:room(id) end
 
 local function market_hears(text)
     for _, room in ipairs(MARKET) do

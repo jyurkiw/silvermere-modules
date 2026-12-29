@@ -1,0 +1,39 @@
+{
+  "id": "dorter",
+  "map": "sallow_mere",
+  "at": [84, 95, 1],
+  "rows": ["d-7-d-t"],
+  "legend": {
+    "7": {
+      "id": "dorter_night",
+      "name": "The Night Stair",
+      "desc": "A stair used to go down to the church from here, for the night office. It's been filled with tallow, to the brim, and set. There are brothers in it. A few of them have got an arm out, and they're lit.",
+      "light": -30,
+      "lair": {
+        "band": { "group": "Group13", "levels": [3600, 3601] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "d": {
+      "name": "The Dorter",
+      "texts": [
+        "A long loft under the beams, with a bed for every brother, and then, all down the middle, sixty more. They've been made up. There's a sprig of mint on each of the pillows.",
+        "The beds here have run. There's a dent in the wax in every one where somebody lies down at night, and doesn't want to be alone with it, and is."
+      ],
+      "light": -30,
+      "spawn": { "group": "Group13", "levels": [3600, 3601], "most": 2, "delay": 5 }
+    },
+    "t": {
+      "id": "dorter_3_0",
+      "name": "On the Light Stair",
+      "desc": "Round and round. The windows are slits, and each one has a bit of the mere in: reeds, roofs, islands. Every minute the light goes by overhead, and all the cracks between the boards are as white as paper, and you find that you've shut your eyes.",
+      "spawn": { "group": "Group13", "levels": [3601, 3601], "most": 2, "delay": 5 }
+    }
+  },
+  "links": [
+    { "from": "dorter_3_0", "dir": "down", "to": "tower_foot" },
+    { "from": "dorter_3_0", "dir": "up", "to": "light_clockwork" }
+  ]
+}

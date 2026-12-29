@@ -1,0 +1,100 @@
+{
+  "id": "eyries",
+  "map": "high_fells",
+  "at": [-54, 127, 2],
+  "rows": [
+    "e-E-V-e     e-H-E      ",
+    "|     |    /    |      ",
+    "n     e-e-e     e-e-e  ",
+    "|      \\          |    ",
+    "W-e     e-e       F    "
+  ],
+  "legend": {
+    "E": {
+      "like": "e",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5409] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "id": "east_eyrie",
+      "name": "The Weather Ledge",
+      "desc": "The top of the crack's an open shelf, with a wind vane on it and a bit of seaweed on a nail. Clouds come by underneath. There's one that you could have sworn had seen you.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5402, 5402] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "H": {
+      "like": "V",
+      "id": "hook_ledge",
+      "name": "The Hook Ledge",
+      "desc": "Forty iron hooks are driven in along here at shoulder height, and most of them have a glove on. A ladder goes up, bolted to the rock. Each glove has a name inked round the cuff. Some of them have a flower stuck in, too."
+    },
+    "V": {
+      "id": "wind_door",
+      "name": "The Wind's Door",
+      "desc": "There's an arch in the cliff, right through, and all the wind on the fells uses it. You go across on a chain, bent double. A stair's been cut on the other side, going up, very narrow. That's how they used to bring the post.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "W": {
+      "id": "west_eyrie",
+      "name": "The Robbed Ledge",
+      "desc": "You come out of the crack on to a shelf that's had everything taken off it. There are eleven nests in a row, all cold. In the last there's a doll made of feathers, put in where an egg would be. That's a keeper's work.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5401, 5401] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "e": {
+      "name": "The Eyries",
+      "details": [
+        "A stone comes down, takes a big hop over your head, and goes on.",
+        "Something screams, high up, and it's answered.",
+        "A feather comes down past you, turning. It takes a long time.",
+        "Your shadow has a shadow on it.",
+        "The wind's got grit in it.",
+        "You can smell lion, and it smells like a warm cupboard."
+      ],
+      "tags": ["exposed"],
+      "texts": [
+        "It's a nest. It's as big as a cottage, made of whole birches, and the hollow's lined with wool and saddle blankets. Three eggs lie in it, each the size of a bucket. One of them's rocking.",
+        "The top of a stack, flat, and all white with droppings. Bones are piled up along the edge. They're not being tidy. They're to keep the young ones from rolling out.",
+        "There's a row of hollows along the shelf here, one to each bird, and every one of them's worn to the shape of its owner. Somebody has a horse-brass in hers. Somebody's got four.",
+        "This nest's empty. It has a ladle in it, and a footprint across the lining, and there's a feather stuck to the rock with something brown. On the ledge above a hen bird is sitting, with her back to you, and her head down.",
+        "A half-grown one is standing on the edge here with its wings out, jumping up and down. It sees you, and folds up, and pretends that it was having a scratch.",
+        "Up here the wind has a floor to it, and you could nearly step out. That's what it's hoping. Swifts go by, at the level of your knees."
+      ],
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5402] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "n": {
+      "id": "thirtieth_stone",
+      "name": "Primula's Mother's Nest",
+      "desc": "This is the oldest nest on the cliff, and she's built it up year on year, till it's as tall as a barn. She likes a good firm bottom to a nest. There's a block of white stone in it, among the birches, and a 30 on that. She's laid an egg against it.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5400, 5409] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "west_eyrie", "dir": "down", "to": "west_crack" },
+    { "from": "east_eyrie", "dir": "down", "to": "east_crack" },
+    { "from": "hook_ledge", "dir": "up", "to": "perch_ladder" },
+    { "from": "wind_door", "dir": "up", "to": "wind_stair" }
+  ]
+}

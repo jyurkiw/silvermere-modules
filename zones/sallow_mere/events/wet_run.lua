@@ -6,8 +6,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.sallow_mere.zone')
-sm.require('packs.sallow_mere.areas.a_landing')
-sm.require('packs.sallow_mere.areas.d_holms')
 
 local MAP = zone.map
 local PAYS = 60

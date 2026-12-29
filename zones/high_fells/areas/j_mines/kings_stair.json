@@ -1,0 +1,19 @@
+{
+  "id": "kings_stair",
+  "map": "high_fells",
+  "at": [-70, 132, -3],
+  "rows": ["s"],
+  "legend": {
+    "s": {
+      "id": "behind_the_gate",
+      "name": "Behind the Gate",
+      "desc": "There's a landing inside the gate, and then a stair that's cut for giants. Every step comes up to your chest. Next to it there's another, small and neat, with a rail. They were both made at the same time, by the same person. They go up side by side.",
+      "light": -60,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "behind_the_gate", "dir": "south", "to": "last_gate" },
+    { "from": "behind_the_gate", "dir": "up", "to": "stair_head" }
+  ]
+}

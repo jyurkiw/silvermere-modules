@@ -1,0 +1,213 @@
+{
+  "id": "under",
+  "notes": "underneath",
+  "map": "red_valley",
+  "at": [27, 50, -1],
+  "rows": [
+    "  V-C",
+    "    |",
+    "    N-f",
+    "    |",
+    "  h K-.-h",
+    "  |/|  \\",
+    "T-.-.-. .-2",
+    "  | |\\|  \\|",
+    "  1 h .-.-.",
+    "  |   |   |\\",
+    "  .-.-m h-. h",
+    "  |   |   |",
+    "  I-. s-.-1-.",
+    "  |     | |",
+    "  h   h-.-.-2",
+    "        |",
+    "      L-J",
+    "        |",
+    "        Q"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Street Under Redford",
+      "details": [
+        "A door closes softly behind you.",
+        "You can hear somebody humming, with a mouthful of something.",
+        "A dog's lead hangs over a gatepost. The other end goes into the wall.",
+        "Water ticks. It might be a clock.",
+        "A card with a gilt edge has been put through a letterbox, and not taken in.",
+        "There's a smell of cold cabbage."
+      ],
+      "texts": [
+        "The clay never filled the street right up. There's a crawl along under the eaves, roofed with mud, and then it opens, and you're standing between two rows of front doors.",
+        "Cobbles, a gutter, a horse trough with ice on it. The sky's a yard over your head, and it's red, and it has a plough stuck in it.",
+        "Lamps are lit in the windows, very small, and very blue. The curtain moves in one of them. It's only somebody seeing who it is.",
+        "A baker's tray lies here with its loaves on, turned to stone or something like it. One has had a bite taken out. There's a tooth in it.",
+        "The mud has run down the housefronts like candle wax, and people have walked through it, a good many times, to and fro. All the prints have toes.",
+        "Somebody has swept the step, and the path, and the street in front of the path. There's a broom against the wall. It's still swaying."
+      ],
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1010, 1012], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1012] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "h",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1012] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "id": "chancel",
+      "name": "Under the Painted Sky",
+      "desc": "The clay stopped at the hymn board, and the vault's so near that you could touch it. It's painted dark blue, with the winter sky in silver: the PLOUGH, the GOOSE, the LANTERN and the CUP. Children have scratched marks on the wall, in fives. They used to COUNT them.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1010, 1010], "most": 1, "delay": 2 }
+    },
+    "I": {
+      "id": "pear_tree_inn",
+      "name": "The Pear Tree",
+      "desc": "It's a low taproom with a red floor. Five of them sit round a table in their nightshirts with their mugs in front of them, not drinking and not talking. It looks a good deal like any other night at the Pear Tree. Then they all look round.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1010] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "J": {
+      "like": "f",
+      "id": "moot_steps",
+      "name": "The Steps of the Moot Hall",
+      "desc": "There's a queue on the steps, or there was: the clay has kept the places. Each of the hollows has a pair of footprints in it and a small round one beside, where somebody stood a money bag down. A bell on a desk goes *ting*, inside."
+    },
+    "K": {
+      "id": "church_door",
+      "name": "The Church Porch",
+      "desc": "The door has been pushed open against the clay, a little at a time, over a long while. There are notices in the porch. The flower rota goes up to the week that it happened, and then on, in another writing, for twenty-two years.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1010, 1012], "most": 1, "delay": 2 }
+    },
+    "L": {
+      "id": "sextons_shed",
+      "name": "The Sexton's Shed",
+      "desc": "Spades hang on the wall, each with its outline drawn round it. One outline's empty. A plan of the churchyard has been drawn on the door in chalk, with all of the spaces numbered, and there are more numbers than there are people in Redford.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1018, 1018] },
+        "most": 1,
+        "cooldown": 10,
+        "group": "Group13"
+      }
+    },
+    "N": {
+      "like": "C",
+      "id": "nave",
+      "name": "The Nave",
+      "desc": "The stair comes down among the pews, or among their backs, since the clay has filled them as evenly as a cake tin. You could walk on it. It has been walked on. They come in on Sundays, by the marks, and kneel, and then they can't get up."
+    },
+    "Q": {
+      "id": "moot_hall",
+      "name": "The Moot Hall",
+      "desc": "A long room with the king's arms on the wall and a table under them. There's a candle, a slate and a strong box with a slot in the lid. The slate has every house in Redford on it, and what each owes, with twenty-two years of interest. It's all been added up correctly.",
+      "light": -150,
+      "den": "reeve"
+    },
+    "T": {
+      "id": "thieves_kitchen",
+      "name": "The Kitchen Under the Chimney",
+      "desc": "The rope comes down into a wide brick hearth. Spoons are laid out along the dresser in order of size, ready for the sack, and there's a list. They had a system. A bench has been wedged under the door handle.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1013, 1013] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "V": {
+      "id": "vestry",
+      "name": "The Vestry",
+      "desc": "Surplices hang along the wall like a queue. The desk's dry, and there's a tall REGISTER on it under a candlestick, and next to that the PARISH BOOK, which is chained, and open at a page about paint.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1010] },
+        "most": 1,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "f": {
+      "id": "font",
+      "name": "The Font",
+      "desc": "A stone font stands clear in a pit that somebody has kept dug round it. The water in it's clean. There's a hat lying beside it, a curate's, which has been used for something and dried in the shape.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1010] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "h": {
+      "name": "Somebody's House",
+      "texts": [
+        "The table's laid for one, and the chair has been pulled out. Clay fills the hearth and comes halfway across the rug. There's a dent in it, of somebody lying on their side.",
+        "There's a cradle, a clothes-horse and a kettle on the hob. Red water has been poured into four cups. Three have been drunk.",
+        "A bedroom, with the ceiling down as far as the bedposts. The bed's full of clay, and it has been tucked in.",
+        "This was a cobbler's. Boots stand in pairs along the shelves, mended and labelled, and all the pairs have been tried on by something with wet feet.",
+        "Someone's been at the drawers. There's a trail of forks to the window, and at the end of it a chimney thief's glove, and what was in the glove.",
+        "Every chair in the house has been piled against the door, on the inside. It's a stout door. They came through the wall."
+      ],
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1010, 1010] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "m": {
+      "id": "mill_cellar",
+      "name": "The Mill Floor",
+      "desc": "A chain hangs down through a trap in the roof. The millstones are here, and they've ground whatever got between them. The flour has been rained on, and it has set in the shape of the sacks after the sacks went.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1012, 1012], "most": 1, "delay": 2 }
+    },
+    "s": {
+      "id": "mill_race",
+      "name": "The Mill Race",
+      "desc": "The river comes in at one wall and goes out by another, red and quick. It has been carrying the village off, a spoonful at a time. Things have heaped themselves up along the edge, the shape of cupboards, and wait their turn.",
+      "light": -150,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1012, 1012] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "nave", "dir": "up", "to": "belfry" },
+    { "from": "thieves_kitchen", "dir": "up", "to": "chimney_rope" },
+    { "from": "mill_cellar", "dir": "up", "to": "redford_mill" }
+  ],
+  "dens": {
+    "reeve": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "reeve" }
+      ],
+      "count": { "1": 1 },
+      "delay": 80
+    }
+  }
+}

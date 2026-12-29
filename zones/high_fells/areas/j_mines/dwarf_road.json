@@ -1,0 +1,75 @@
+{
+  "id": "dwarf_road",
+  "map": "high_fells",
+  "at": [-66, 135, -3],
+  "rows": [
+    "6",
+    "|",
+    "5",
+    "|",
+    "4",
+    "|",
+    "3",
+    "|",
+    "2",
+    "|",
+    "1"
+  ],
+  "legend": {
+    "1": {
+      "id": "dwarf_road_1",
+      "name": "The Dwarves' Road",
+      "desc": "Nine miles go by, or it might be the same mile. The lamp posts come up, and go by, and come up. Someone's hung a little bell on each tenth one, to say that you're getting on.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5601, 5602] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "id": "barrow_rest",
+      "name": "The Barrow's Rest",
+      "desc": "There's a bench here, made for two sitting and one pushing. Under it's a tin with a lid. It's got a paper in it, NIB'S, KEEP OUT, and four boiled sweets, all run together.",
+      "light": -180,
+      "spawn": { "group": "Group13", "levels": [5602, 5602], "most": 1, "delay": 3 }
+    },
+    "3": {
+      "id": "cold_mile",
+      "name": "The Cold Mile",
+      "desc": "There's frost on the walls now, and under it there are hand-prints, in flour, going along at the height of a tired person's hand. They get closer to the ground.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [5602, 5609] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "id": "scratched_wall",
+      "name": "The Sums",
+      "desc": "Someone's done sums on this wall, with a nail, going along by the light of a lamp. 311 AND 200. 250 AND 200. 150 AND 200. They're all in the same firm hand. There's never a line under the second number, to see if it could be made less.",
+      "light": -200,
+      "spawn": { "group": "Group13", "levels": [5601, 5601], "most": 1, "delay": 3 }
+    },
+    "5": {
+      "id": "door_ward",
+      "name": "The Door-Ward",
+      "desc": "The road opens out into a round room, with stone ledges, and there are straw mats along them, and a stove. The dwarves would warm their hands here before going back. There's a shelf of tin cups, blue, not dwarves' make. There are two hundred. They've been given back washed.",
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [5603, 5603], "most": 1, "delay": 3 }
+    },
+    "6": {
+      "id": "north_door",
+      "name": "The North Door",
+      "desc": "A slab of white stone shuts off the road, bolted top and bottom on this side. There's a hatch in it, a foot wide, and the sill's worn down in a hollow, smooth, as if by a river. It's bitter cold. Someone's cut one line over it: ASK NOBODY'S NAME.",
+      "light": -120,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "dwarf_road_1", "dir": "south", "to": "road_south" }
+  ]
+}

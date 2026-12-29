@@ -1,0 +1,47 @@
+{
+  "id": "tree2",
+  "map": "west_wood",
+  "at": [-93, 78, 2],
+  "rows": [
+    "B",
+    "|",
+    "T"
+  ],
+  "legend": {
+    "B": {
+      "id": "mother_alder",
+      "name": "Mother Alder",
+      "desc": "A round room in the heart of the tree, open to the sky. The wood of the wall has come forward here in the shape of a woman, and there's a good deal of woman left in it. Every root there is comes to this place, and goes out from it. The whole wood bends in to hear her.",
+      "light": 0,
+      "den": "mother_alder"
+    },
+    "T": {
+      "id": "before_her",
+      "name": "The Landing",
+      "desc": "A shelf of wood, with a rail that has grown there for somebody to lean on. You can get your breath here. She's in the next chamber, north. You can hear that she's got no voice left, that it's only the shape of the words, and that everything's listening to it.",
+      "light": -50,
+      "lair": {
+        "monsters": ["west_wood_monsters:alder_ward", "west_wood_monsters:carr_wife"],
+        "always": ["west_wood_monsters:eldest_asker"],
+        "min": 2,
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "mother_alder", "dir": "down", "to": "inside_the_tree" },
+    { "from": "mother_alder", "dir": "up", "to": "the_crown" }
+  ],
+  "dens": {
+    "mother_alder": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "mother_alder" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

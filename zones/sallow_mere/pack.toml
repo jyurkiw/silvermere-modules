@@ -1,5 +1,5 @@
 name = "sallow_mere"
-version = "0.3.0"
+version = "0.4.0"
 description = "The Sallow Mere: a sunk ferry, a marsh that breathes, and a town that went under in one night, for levels 20 to 28"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

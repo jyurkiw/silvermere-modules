@@ -1,0 +1,18 @@
+{
+  "id": "ladder_high",
+  "map": "high_fells",
+  "at": [-30, 103, -1],
+  "rows": ["s"],
+  "legend": {
+    "s": {
+      "id": "staples_high",
+      "name": "The Masons' Half-Way",
+      "desc": "They stopped here for their dinners. There's a bench cut in the rock and a hundred names over it, with a view of the other side: a shelf, and smoke, and a chair going down. Two of the names have a heart round them. One's BRUNNA. The other's been left out, and there's a dash.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    }
+  },
+  "links": [
+    { "from": "staples_high", "dir": "down", "to": "staples_low" },
+    { "from": "staples_high", "dir": "up", "to": "masons_door" }
+  ]
+}

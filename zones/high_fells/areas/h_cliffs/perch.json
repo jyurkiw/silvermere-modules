@@ -1,0 +1,95 @@
+{
+  "id": "perch",
+  "map": "high_fells",
+  "at": [-53, 130, 3],
+  "rows": [
+    "    t-Q-t        ",
+    "    |   |        ",
+    "t-T-t   t-M-W    ",
+    "|       |  \\|    ",
+    "t-t     t-t-R-k  ",
+    "  |         |    ",
+    "  S         U    "
+  ],
+  "legend": {
+    "M": {
+      "id": "the_mews",
+      "name": "The Mews",
+      "desc": "Stalls, with a name over each, and half-doors that have been bitten. In the straw there's a whole row of little ones, all beak, and all asleep in a heap. The heap breathes. There's a cloak being mended on a rail.",
+      "peaceful": true,
+      "lair": { "monster": "fenn", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "Q": {
+      "id": "hasks_camp",
+      "name": "The Breakfast Fire",
+      "desc": "Someone's made a hearth up here with keepers' stools for firewood. There's a crate with straw in it and holes for eggs, twelve by twelve. Most of the holes are full. The pan has been propped up over the flames on two flagpoles, and it's just begun to smoke.",
+      "lair": { "monster": "hask", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "R": {
+      "id": "roost_yard",
+      "name": "The Roost Yard",
+      "desc": "Perches as thick as masts go all round the yard, and there are griffons on them, thirty, asleep on one leg, with brass rings on the other. They wake up in order as you go by, one eye, one eye, one eye, one eye.",
+      "peaceful": true,
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "S": {
+      "id": "wind_stair",
+      "name": "The Post Stair",
+      "desc": "The stair comes out on the top through a little stone porch, with a royal lion on it. There's a letter box in the wall. It's got three letters in it, twenty-two years old, waiting for the next collection.",
+      "spawn": { "group": "Group13", "levels": [5401, 5401], "most": 1, "delay": 3 }
+    },
+    "T": {
+      "like": "t",
+      "lair": {
+        "band": { "group": "Group13", "levels": [5401, 5402] },
+        "most": 2,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "U": {
+      "like": "R",
+      "id": "perch_ladder",
+      "name": "The Head of the Ladder",
+      "desc": "You climb up over the edge into a smell of straw and raw mutton, and a thing like a door slams shut in front of your nose. It was a beak. \"He's only saying hello,\" somebody shouts, from indoors."
+    },
+    "W": {
+      "id": "keepers_hall",
+      "name": "The Keepers' Hall",
+      "desc": "A long low room with a fire, and nine chairs at a table for forty. The other chairs have been pushed in, and they're dusted. Over the mantel are the king's colours, gone pink. The watch bill's chalked up fresh this morning.",
+      "peaceful": true,
+      "lair": { "monster": "marit_wray", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "k": {
+      "id": "keepers_bunks",
+      "name": "The Bunks",
+      "desc": "Bunks go up to the roof, each with a sheepskin, and the ones that are being used are all at the end by the stove. Under the window there's a bed that has a telescope for a neighbour. There's a kettle on. There's always been a kettle on.",
+      "peaceful": true,
+      "lair": { "monster": "old_tobit", "most": 1, "delay": 10, "group": "NPC" }
+    },
+    "t": {
+      "name": "The Tops",
+      "details": [
+        "A stone comes down, takes a big hop over your head, and goes on.",
+        "Something screams, high up, and it's answered.",
+        "A feather comes down past you, turning. It takes a long time.",
+        "Your shadow has a shadow on it.",
+        "The wind's got grit in it.",
+        "You can smell lion, and it smells like a warm cupboard."
+      ],
+      "tags": ["exposed"],
+      "texts": [
+        "This is the top of the cliff, and it's flat turf, bitten close by the wind. You could ride a horse along it. Somebody did: there's a skid, and a horseshoe, and a small tidy cross.",
+        "Kites are flying here, tied to a stake, eight of them, red and yellow. They go up on calm days for the young ones to practise on. One of them has been practised on.",
+        "A long smooth slide goes down the grass to the edge. It's how they learn. At the last yard there's a net, with a griffon in it upside down, being patient.",
+        "The wind's so strong here that the grass has given up standing. You walk leaning. If it stopped you'd be over on your face, and it knows, and now and then it stops.",
+        "You can see the hold from here, away to the west. It's a grey hill with a door in it, and no smoke. Someone has set out a chair to look at it, and there's a pile of knitting by the chair, a long way on."
+      ],
+      "spawn": { "group": "Group13", "levels": [5400, 5402], "most": 1, "delay": 3 }
+    }
+  },
+  "links": [
+    { "from": "perch_ladder", "dir": "down", "to": "hook_ledge" },
+    { "from": "wind_stair", "dir": "down", "to": "wind_door" }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "cellars",
+  "notes": "The council's cellars (design/sub_zones.md, section 10): under the palace, by a stair behind the Chancellor's chair. Everything the king wasn't told is down here, in boxes.",
+  "map": "royal_city",
+  "at": [84, 154, -1],
+  "rows": [
+    "r-R-r",
+    "    |",
+    "r   r",
+    "|   |",
+    "A-r-R-r-r         w-W-S",
+    "        |         |",
+    "        r         w",
+    "        |         |",
+    "        R-r-B-w-W-w-w",
+    "        |     |     |",
+    "        r     w     w-W-C",
+    "        |     |     |",
+    "        r     w-D   w",
+    "        |       |   |",
+    "E-r-R-r-r       w   w-w",
+    "|               |     |",
+    "r               W-w-w W-G",
+    "|               |",
+    "R-r-r           w",
+    "    |           |",
+    "    r-R-r-r-F-w-w-H"
+  ],
+  "legend": {
+    "A": {
+      "id": "marshals_box",
+      "name": "The Marshal's Shelf",
+      "desc": "A shelf by itself, with a lamp left burning on it. It's got a square mark in the dust, the size of a box. Nineteen little pieces of black wax have been swept up on a card. There's a chair. Somebody comes and sits here.",
+      "light": -100,
+      "lair": {
+        "monster": "royal_city_monsters:hand_clerk",
+        "most": 1,
+        "delay": 5,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "id": "five_chairs",
+      "name": "The Second Council Chamber",
+      "desc": "It's the same room as the one upstairs, with the same black table, and five chairs. There isn't a low one. The minutes are on the table. They're quite honest.",
+      "light": -100,
+      "lair": {
+        "band": { "group": "Group13", "levels": [4950, 4952] },
+        "most": 3,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "C": {
+      "like": "R",
+      "id": "forgers",
+      "name": "The Forgers' Bench",
+      "desc": "Good lamps, good pens, and the king's handwriting, in an alphabet, up on the wall. \"I find that I agree with the Council,\" somebody's been practising. It's perfect but for the K."
+    },
+    "D": {
+      "id": "the_works",
+      "name": "The Works Under the Hill",
+      "desc": "Here's what they took the guilds' people for. It's a vault, half dug, with a door on it that has seven locks. The way in's inside. Thirty-eight people have scratched their trades on the stone. There are thirty-eight blankets, too, folded. The far wall's been dug through, from this side, and it's a good job. Craftsmen did it.",
+      "light": -100
+    },
+    "E": {
+      "id": "messengers_rest",
+      "name": "The Messengers' Rest",
+      "desc": "A bench runs round the room, with a messenger in every place, sitting up. Their boots are still muddy. The nearest one's got a hand out. It'd be about how you'd hold a letter.",
+      "light": -100,
+      "lair": {
+        "band": { "group": "Group13", "levels": [4951, 4951] },
+        "most": 3,
+        "cooldown": 4,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "id": "confessional",
+      "name": "The Fifth Box",
+      "desc": "A small black closet with a grille. The council used it to tell each other things. There's a cushion on both sides, and they're both worn, and there's a carving on the ledge where somebody's fingers went: SORRY, very small.",
+      "light": -100
+    },
+    "G": {
+      "like": "R",
+      "id": "founders_cell",
+      "name": "The Old Cell",
+      "desc": "It's much older than the rest, with a ring in the wall. HE KEPT SILENCE AND IT KEPT HIM, says the stone. It was a warning, by the first king, to his own council. A wine rack has been put across it."
+    },
+    "H": {
+      "id": "chancellors_hall",
+      "name": "The Room Without a Door",
+      "desc": "A black hall, with a black throne at the end of it, of just the same height as the king's. In front, on a velvet cushion, under a glass dome, there's an iron ring on a plate, with chisel marks round it. It's the only thing in the room with any dust on. Nobody has dared to touch it.",
+      "light": -100,
+      "lair": { "monster": "chancellor_thane", "most": 1, "delay": 5, "group": "Lair" }
+    },
+    "R": {
+      "like": "r",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4950, 4952] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "S": {
+      "id": "council_stair",
+      "name": "The Council's Stair",
+      "desc": "The stair comes down behind the Chancellor's chair. Black cloaks hang at the bottom, five of them, and five pairs of soft shoes. Three have dust on them."
+    },
+    "W": {
+      "like": "w",
+      "lair": {
+        "band": { "group": "Group13", "levels": [4950, 4952] },
+        "most": 2,
+        "cooldown": 5,
+        "group": "Group13"
+      }
+    },
+    "r": {
+      "name": "The Unanswered Letters",
+      "details": [
+        "A satchel hangs on a nail, with a hand still through the strap.",
+        "Something sealed is trying to speak.",
+        "A pen scratches, behind the boxes, and is put down."
+      ],
+      "texts": [
+        "Shelves of deal boxes, floor to roof. FROM THE PORTER, says one, New Year, and there are twenty-two letters in it. They've never been opened. It's on the lid: \"Harmless.\"",
+        "The boxes here are from the wards. HUNGER, they say, by year. The boxes get bigger, and then there's one that's the size of a room.",
+        "A child's drawings, pinned in a row, all sent to the king. There's a cow in one of them. It's got a red ring round it, and \"Who told her?\"",
+        "A long table, with a kettle for steam and a rack of thin knives. Twenty chairs. A rule's painted on the wall: READ IT. SEAL IT. FORGET IT.",
+        "A bin of torn paper stands as high as your chest. A mouse has been putting some of it back together. It's got as far as \"Dear Sir, I am still\""
+      ],
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [4950, 4951], "most": 3, "delay": 3 }
+    },
+    "w": {
+      "name": "The Closed Hand's Passages",
+      "details": [
+        "Mail clinks, and is held still.",
+        "It smells of sealing wax.",
+        "Someone's knocking, a long way in, on brick. It's a mason's knock.",
+        "A drop of red wax falls from somewhere."
+      ],
+      "texts": [
+        "New brick, laid tight, with a black carpet down the middle. Each door has a word on it: DELAYED. MISLAID. REGRETTED.",
+        "Men in rags stand along the wall here, as still as coats. Their mouths have been sealed. Each has a leather satchel, and the satchels are empty.",
+        "A mason's hammer has been left on a half-built wall. Behind it is a very small room, with a stool. The mortar's wet. There's a list of names on a hook, and it's the guilds'.",
+        "A lamp in a red glass hangs from the vault. Below it there's a tray of seals, copies, every one: the harbour's, the guilds', the king's own.",
+        "The stone sweats. Water has run down the lists pasted to the wall, and the names have come off, and gone along the floor in a thin grey line."
+      ],
+      "light": -100,
+      "spawn": { "group": "Group13", "levels": [4950, 4951], "most": 3, "delay": 3 }
+    }
+  },
+  "links": [
+    { "from": "council_stair", "dir": "up", "to": "council_chamber" },
+    { "from": "cellars_2_10", "dir": "up", "to": "butlers_pantry" }
+  ]
+}

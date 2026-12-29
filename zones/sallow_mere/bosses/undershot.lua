@@ -7,7 +7,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local fight = sm.require('packs.sallow_mere.bosses.fight')
 local zone = sm.require('packs.sallow_mere.zone')
-sm.require('packs.sallow_mere.areas.h_works')
 
 local CLOSES, ROUND, SHUT = 80, 9, 5               -- of damage in a hundred, given back; rounds in a turn, and shut of those
 local HITS, PINNED, WINDS = 260, 8, 60             -- what the gate does; rounds it's open; seconds to wind the gate up again

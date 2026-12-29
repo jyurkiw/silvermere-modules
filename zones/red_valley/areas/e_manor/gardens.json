@@ -1,0 +1,231 @@
+{
+  "id": "gardens",
+  "notes": "Vail Manor (design/sub_zones.md): the gardens, which have got away, then the house, which hasn't. Levels 13 to 16. Two ways in: the front door, which is the steward's key's, and the coal hatch in the kitchen yard, which has to be looked for. The house is four areas, one to a floor. the gardens",
+  "map": "red_valley",
+  "at": [47, 45, 0],
+  "rows": [
+    "  L g-R-g",
+    " /  |X  |",
+    "G-w-w-w-w-w",
+    "  | | |\\  |",
+    "  g-1 g m-m",
+    "  |  \\|X| |",
+    "  g   m-3-m",
+    " /|   |X  |",
+    "p-2-p-m-m g",
+    "|  \\  |  /|",
+    "p-p-p g-B-g-1",
+    "|X| |X| |  \\",
+    "p-2 p-g-t-4-t-t-t-t-t",
+    "  |   |   |",
+    "  p-g-k-k-k",
+    "     \\|",
+    "      k",
+    "      |",
+    "      S"
+  ],
+  "legend": {
+    "1": {
+      "like": "g",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1040, 1040] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": "p",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1041, 1041] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": "m",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1040, 1040] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "4": {
+      "like": "t",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1042, 1042] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "B": {
+      "id": "the_bulls_lawn",
+      "name": "The Bull's Lawn",
+      "desc": "It's a round lawn, as smooth as cloth, in the middle of the maze's south side. There's a ring trodden in it, and a plinth of earth in the centre with four deep holes where the roots were. A pair of garden shears lies here. They've been stepped on.",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1048, 1048] },
+        "most": 1,
+        "cooldown": 10,
+        "group": "Group13"
+      }
+    },
+    "G": {
+      "id": "manor_gate",
+      "name": "The Gate of Vail Manor",
+      "desc": "Two stone pears on two stone posts, and a gate that's been painted this year. It's open. VAIL, it says, and under it on a card, SUPPER AT SEVEN, CARRIAGES NOT REQUIRED. There's a lodge on the left with a lamp in the window, and somebody's looking at you over the top of a book.",
+      "spawn": { "group": "Lair", "levels": [0, 0] }
+    },
+    "L": {
+      "id": "the_lodge",
+      "name": "The Steward's Lodge",
+      "desc": "It's a small brown room, with a clock, a desk and one good chair, and a rail with forty walking sticks in it that visitors have left. The visitors' book lies open on the desk with a ruler across it. From the window you can see the gate, and the hill, and he has turned the chair to the gate.",
+      "peaceful": true,
+      "den": "corbet_lisle"
+    },
+    "R": {
+      "id": "rose_garden",
+      "name": "The Rose Garden",
+      "desc": "Here somebody's winning. The beds are weeded, the paths are swept, and there are roses in every red there is, down to one that's nearly black. All round the edge, the hedge has got its shoulders over the wall.",
+      "den": "amery"
+    },
+    "S": {
+      "like": "G",
+      "id": "manor_moor_gate",
+      "name": "The Garden's End",
+      "desc": "A plain wooden gate goes out of the kitchen garden onto the moor. There's a boot scraper, and a peg with a grey cloak on it, a lady's, for bad weather. It's been hanging there for a while. From the gate, one line of old footprints has been kept clear of grass, all the way up the hill, and there's no line back."
+    },
+    "g": {
+      "name": "The Manor Gardens",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "The lawn has grown up and seeded and fallen over, year on year, until it's like walking across a bed. Croquet hoops catch your feet. A ball rolls out from somewhere, slowly, and stops.",
+        "Marble people stand about in the long grass, with hardly a thing on. Some of the plinths have nobody on them. There's a path from one of those down to the water, of very small deep footprints.",
+        "This was a herb garden, with a box hedge round every bed. The box has gone on without the herbs. There are green dogs asleep all over it, till you see that they're hedge, and till you see that they're asleep.",
+        "A summerhouse leans in the nettles. There's a book face down on the bench, and a cushion with a dent. The dent goes in a little further as you watch, and somebody sighs.",
+        "White feathers lie across the grass, each with an eye at the end. They all look the same way. It's behind you."
+      ],
+      "spawn": { "group": "Group13", "levels": [1040, 1042], "most": 1, "delay": 2 }
+    },
+    "k": {
+      "name": "The Kitchen Garden",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "Cabbages have been let grow here for twenty-two years, and stand up on stalks like palm trees. Somebody has stuck a fork in the ground to dig one row, and it's still digging it.",
+        "A brick wall keeps the wind off this bed. There are pear trees nailed to it with their arms out, all in a line, and they've all pulled one hand free.",
+        "Bell jars stand over the seedlings, and there's a small face in each. They're cauliflowers, on the whole."
+      ],
+      "spawn": { "group": "Group13", "levels": [1040, 1041], "most": 1, "delay": 2 }
+    },
+    "m": {
+      "name": "The Maze",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "It's a maze. It always was, though it had fewer corners in it. The hedge has closed up behind you, not quite all the way, like a door left on the latch.",
+        "Left, or right, or back. There's a glove on the ground, to mark the way, and a yard further on there's another glove, and further on there's what the owner tried after gloves.",
+        "The hedge here has been cut lately: small, quick bites, at the height of your throat. The clippings are swept into a pile.",
+        "A child's hoop hangs in the leaves, higher every year. From here you can hear the fountain, on your left. A step further on it's on your right."
+      ],
+      "spawn": { "group": "Group13", "levels": [1040, 1040], "most": 1, "delay": 2 }
+    },
+    "p": {
+      "name": "The Lily Pool",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "There's a long pool here, with a stone rim to sit on, and lilies as big as tables. A nymph with a jug's meant to be pouring water into it. She has put the jug down.",
+        "Steps go down under the green water, and there's a boat on the bottom of the pool, a pretty one, with cushions. The oars are shipped.",
+        "Reeds stand along the edge of the pool as straight as a guard. The carp come up when they see you. They're used to crumbs, and they're used to being thrown other things."
+      ],
+      "spawn": { "group": "Group13", "levels": [1041, 1042], "most": 1, "delay": 2 }
+    },
+    "t": {
+      "name": "The South Terrace",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "A stone terrace runs along under the south windows, with a view of a bald red hill. The curtains are drawn on the inside. A hand comes through one of them, wipes a pane, and goes in.",
+        "Iron chairs have been put out along the terrace, one to every window, and there's a rug folded on each. It's what you'd do for a lot of old people, on a fine evening, to see the view.",
+        "Vines have come up over the balustrade, and there's a white line painted on the flagstones, and the vines have stopped at that. Somebody has been quite firm with them."
+      ],
+      "spawn": { "group": "Group13", "levels": [1041, 1042], "most": 1, "delay": 2 }
+    },
+    "w": {
+      "name": "The Long Walk",
+      "details": [
+        "A hedge rustles, and the one across from it answers.",
+        "A peacock screams like an aunt who has found a mouse.",
+        "There's a smell of box and cold soup.",
+        "Something wet and stony is walking on gravel.",
+        "A window lights up on the first floor, and goes out.",
+        "A trowel is stuck in the bed. It wasn't there when you looked before."
+      ],
+      "texts": [
+        "The long walk goes on between hedges twice your height. They've been cut into shapes: a chessman, a swan, a lady with a parasol. The lady's facing you. She was facing the other way.",
+        "White pebbles, raked in lines. There are lantern hooks all along on the left side, and on the right there are places in the hedge where something came out, and places where it went back in.",
+        "An urn stands on either side of the walk, full of black soil. Someone has been putting the weeds in and pulling the flowers out.",
+        "A sundial says that it's ten to seven. The sun says otherwise. The shadow on the dial shakes a little when you look at it."
+      ],
+      "spawn": { "group": "Group13", "levels": [1040, 1040], "most": 1, "delay": 2 }
+    }
+  },
+  "links": [
+    { "from": "manor_gate", "dir": "west", "to": "balustrade" },
+    { "from": "gardens_5_1", "dir": "east", "to": "front_steps" },
+    { "from": "gardens_10_6", "dir": "east", "to": "kitchen_yard" },
+    { "from": "manor_moor_gate", "dir": "south", "to": "moor_gate" }
+  ],
+  "dens": {
+    "amery": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "amery" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    },
+    "corbet_lisle": {
+      "group": "Lair",
+      "monsters": [
+        { "monster": "corbet_lisle" }
+      ],
+      "count": { "1": 1 },
+      "delay": 10
+    }
+  }
+}

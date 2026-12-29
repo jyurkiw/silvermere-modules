@@ -1,0 +1,96 @@
+{
+  "id": "drain",
+  "notes": "the drain",
+  "map": "red_valley",
+  "at": [30, 39, -1],
+  "rows": [
+    "    Z-.",
+    "      |",
+    "  1-. .",
+    "   \\|/",
+    "    .",
+    "    |\\",
+    "  2-. .-1",
+    "      |X|",
+    "      .-.",
+    "      |",
+    "      F-.-3",
+    "        |",
+    "        P"
+  ],
+  "legend": {
+    ".": {
+      "name": "The Drain",
+      "details": [
+        "A cough comes along the pipe, and goes by you.",
+        "Your ears pop.",
+        "It ought to smell. It smells of frost.",
+        "Shovels are leaning in a row, as if it was dinner time."
+      ],
+      "texts": [
+        "Brick, all round you, a perfect circle of it, and as tight as the day it was laid. A thread of water runs along the bottom, uphill.",
+        "There are iron rings in the roof every ten paces, for lamps. The lamps are there. They're burning, with water in them.",
+        "Somebody has hung a coat on a nail and a hat on the coat. It drips, and the drips fall sideways, further in.",
+        "The bricks have been marked in chalk, yard by yard, and beside each yard is a sum of money. It's a great deal of money for a yard."
+      ],
+      "light": -150,
+      "spawn": { "group": "Group13", "levels": [1033, 1033], "most": 1, "delay": 2 }
+    },
+    "1": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1033, 1033] },
+        "most": 2,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "2": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1033, 1033] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "3": {
+      "like": ".",
+      "lair": {
+        "band": { "group": "Group13", "levels": [1031, 1031] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    },
+    "F": {
+      "like": ".",
+      "id": "drain_foot",
+      "name": "The Foot of the Ladder",
+      "desc": "The ladder ends in cold water to the ankle. It's a fine wide pipe, big enough to drive a wagon down, and it has rails. No drain has rails. Twelve pairs of boots stand on a ledge, out of the wet.",
+      "light": -120
+    },
+    "P": {
+      "like": "1",
+      "id": "pitmens_bothy",
+      "name": "The Pitmen's Bothy",
+      "desc": "A room for the men to eat in: a bench, a stove, twelve mugs. A pack of cards has been dealt, and one hand's a good one. There's a foreman's PIT-BOOK on a string by the door, with a pencil. It's the only dry thing in here.",
+      "light": -120
+    },
+    "Z": {
+      "id": "drains_end",
+      "name": "The End of the Drain",
+      "desc": "It doesn't come out anywhere. It stops, right under the hill, in a round chamber, and in the middle of the floor there's a silver line set in the bricks, in a ring, with old candle ends. The roof's gone. Where it was there's nothing but clay, going up.",
+      "light": -200,
+      "lair": {
+        "band": { "group": "Group13", "levels": [1033, 1033] },
+        "most": 3,
+        "cooldown": 3,
+        "group": "Group13"
+      }
+    }
+  },
+  "links": [
+    { "from": "drain_foot", "dir": "up", "to": "drain_mouth" }
+  ]
+}

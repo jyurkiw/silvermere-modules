@@ -1,5 +1,5 @@
 name = "red_valley"
-version = "0.3.0"
+version = "0.4.0"
 description = "The Red Valley, levels 10-16: orchards, clay pits and an empty manor behind a landslide, and the level 11 training quest"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
