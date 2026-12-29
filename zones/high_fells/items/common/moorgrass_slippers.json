@@ -1,0 +1,15 @@
+{
+  "id": "moorgrass_slippers",
+  "like": 1848,
+  "name": "moorgrass slippers",
+  "desc": "Plaited out of white grass by somebody who hadn't opened her eyes for years. They're perfect.",
+  "cost": 1400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 30,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "ManaRate", "value": 4 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

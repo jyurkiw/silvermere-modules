@@ -1,0 +1,52 @@
+{
+  "id": "sister_wenna",
+  "name": "Sister Wenna",
+  "desc": "A small brisk woman in a grey veil that has been on fire at least twice. She was on her way to bless a well, twenty-two years ago. She's got very good at burns.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 260,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 90,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "slaps",
+      "miss_verb": "aims a slap at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 8,
+      "max": 22,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Sister Wenna tells you to keep it dry, and to come back if it weeps.",
+  "greeting": "\"Don't touch it,\" says Sister Wenna, \"whatever it is. Let me look. I do cuts and breaks, and BURNS I'll do in my sleep. I'm short of SALVE.\"",
+  "answers": [
+    {
+      "keyword": "SALVE",
+      "text": "Wenna turns a jar upside down, and waits.",
+      "run": { "lua": "answers.wenna", "notes": "Quests (story/side.lua): gives and ends salve." }
+    },
+    {
+      "keyword": "BURN",
+      "text": "\"The little drakes spit. That's nothing, that's a splash. If it's in a straight LINE, and you've no hair, I'd want to sit down first.\""
+    },
+    {
+      "keyword": "LINE",
+      "text": "\"There are some things,\" says Wenna, \"that we don't talk about after dark. Or before it, much.\" She does up a bandage. \"You LIE DOWN, in a wet place. That's all. You lie down, and you think about something small.\""
+    },
+    { "keyword": "WELL", "text": "\"It'll have blessed itself, by now.\"" }
+  ]
+}

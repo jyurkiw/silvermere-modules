@@ -1,0 +1,58 @@
+{
+  "id": "brunna_deepdelve",
+  "name": "Brunna Deepdelve",
+  "desc": "An old dwarf woman of grey stone, on a mason's stool, with her chin up and a mallet by her foot. One hand's shut round an iron pin that goes into the gate. There's no dust on her face.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 3000,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 80,
+  "dr": 30,
+  "magicres": 150,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "strikes",
+      "miss_verb": "reaches for",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 60,
+      "max": 140,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Brunna Deepdelve breaks where she sits. The pin doesn't move at all.",
+  "greeting": "She doesn't answer. She's stone. It's only that you've the feeling she's waiting for the end of the sentence.",
+  "answers": [
+    {
+      "keyword": "PIN",
+      "text": "You ask, and it echoes a bit.",
+      "run": { "lua": "answers.brunna", "notes": "What's said to the stone, and isn't the word." }
+    },
+    {
+      "keyword": "BRIDGE",
+      "text": "You ask, and it echoes a bit.",
+      "run": { "lua": "answers.brunna", "notes": "What's said to the stone, and isn't the word." }
+    },
+    {
+      "keyword": "BREAD",
+      "text": "You ask, and it echoes a bit.",
+      "run": { "lua": "answers.brunna", "notes": "What's said to the stone, and isn't the word." }
+    },
+    {
+      "keyword": "DAGNA",
+      "text": "You ask, and it echoes a bit.",
+      "run": { "lua": "answers.brunna", "notes": "What's said to the stone, and isn't the word." }
+    }
+  ]
+}

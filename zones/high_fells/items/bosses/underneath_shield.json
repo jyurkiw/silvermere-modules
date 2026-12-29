@@ -1,0 +1,15 @@
+{
+  "id": "underneath_shield",
+  "like": 857,
+  "name": "cutwater shield",
+  "desc": "The point of a bridge pier, which split the river in half for sixty years. It makes most things go round you.",
+  "cost": 7000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 102,
+  "dr": 18,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

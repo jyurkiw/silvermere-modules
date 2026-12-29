@@ -1,0 +1,54 @@
+{
+  "id": "ashmane",
+  "notes": "A boss for level 35: design/monsters.md has how its numbers are made.",
+  "name": "Ashmane",
+  "desc": "Something lit this wolf once, and it hasn't gone out. The mane burns low and red, like a peat fire, and all the ground about it is bare. It looks tired of being on fire, and cross.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 7800,
+  "maxhp": 2420,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "mauls",
+      "miss_verb": "lunges at",
+      "pct": 60,
+      "accuracy": 118,
+      "min": 25,
+      "max": 66,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "sears",
+      "miss_verb": "shakes sparks over",
+      "pct": 40,
+      "accuracy": 118,
+      "min": 37,
+      "max": 99,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wolf_pelt", "pct": 100 },
+    { "item": "ashmane_cloak", "pct": 22 },
+    { "item": "emberfang", "pct": 18 },
+    { "item": "cinder_ring", "pct": 16 }
+  ],
+  "cash": { "silver": 30, "gold": 660 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The fire runs down Ashmane's back to the tail, and out. What's left is a big old grey wolf, and it sighs."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "piece_cook",
+  "like": 486,
+  "name": "steel cook",
+  "desc": "A gaming piece of fell steel, a dwarf with a very large spoon.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

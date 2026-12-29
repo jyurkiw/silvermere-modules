@@ -1,0 +1,60 @@
+{
+  "id": "penned_thing",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "penned thing",
+  "desc": "It's goat as far as the shoulders. After that whoever bred it was trying things. There's a number painted on its side, and it's been milked this morning, by somebody brave.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 520,
+  "maxhp": 449,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5205,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "butts",
+      "miss_verb": "puts its horns down at",
+      "pct": 50,
+      "accuracy": 118,
+      "min": 23,
+      "max": 60,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "stings",
+      "miss_verb": "whips a tail at",
+      "pct": 30,
+      "accuracy": 118,
+      "min": 25,
+      "max": 66,
+      "energy": 500
+    },
+    {
+      "name": "blow3",
+      "verb": "chews",
+      "miss_verb": "takes a bite at",
+      "pct": 20,
+      "accuracy": 118,
+      "min": 15,
+      "max": 40,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "thing_wool", "pct": 25 }
+  ],
+  "arrive": "%s gets out of its pen, and in from %s.",
+  "death": "The thing lies down in two or three directions.",
+  "names": { "before": ["bleating", "scaly", "many-toed"], "keep": true }
+}

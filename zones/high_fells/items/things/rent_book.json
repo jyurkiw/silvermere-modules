@@ -1,0 +1,10 @@
+{
+  "id": "rent_book",
+  "like": 486,
+  "name": "giants' rent book",
+  "desc": "A slab of slate, with four hundred midwinters scratched on it, a cask, a cheese and a bird for each. It can be READ.",
+  "weight": 100,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

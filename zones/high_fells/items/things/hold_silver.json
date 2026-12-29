@@ -1,0 +1,10 @@
+{
+  "id": "hold_silver",
+  "like": 486,
+  "name": "looted hold silver",
+  "desc": "Spoons, mostly, and squashed. They've a small arch on the handle.",
+  "weight": 30,
+  "cost": 34,
+  "currency": "Gold",
+  "limit": 0
+}

@@ -1,0 +1,63 @@
+{
+  "id": "old_tobit",
+  "name": "Old Tobit",
+  "desc": "He's in the bunk by the window, with a blanket round him and a spyglass across his knees. He had the watch for forty years. Nobody has liked to tell him that he can come off it.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 300,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "pokes",
+      "miss_verb": "jabs a spyglass at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 6,
+      "max": 16,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Old Tobit says \"All well,\" and shuts the glass up.",
+  "greeting": "\"Two geese and a cloud,\" says Old Tobit. \"I put it all DOWN. You can ask me what I SAW, any night you like. I've seen everything there is, once. I saw a cow fly. That was giants.\"",
+  "answers": [
+    {
+      "keyword": "SAW",
+      "text": "Old Tobit licks his thumb, and turns a page that isn't there.",
+      "run": {
+        "lua": "answers.tobit",
+        "notes": "Quests (story/main.lua): gives and ends seen; gives door."
+      }
+    },
+    {
+      "keyword": "BRUNNA",
+      "text": "Old Tobit licks his thumb, and turns a page that isn't there.",
+      "run": {
+        "lua": "answers.tobit",
+        "notes": "Quests (story/main.lua): gives and ends seen; gives door."
+      }
+    },
+    {
+      "keyword": "DOWN",
+      "text": "\"The log. Every night, sunset to sunup. It's out in the old watch-hole, on the wall. I came in for my tea one day, and my knees said, that's it.\""
+    },
+    {
+      "keyword": "CART",
+      "text": "\"All that winter,\" says Tobit. \"They'd their own mill, but they'd no corn, had they? So what were they carrying about all night, down there, with lamps?\""
+    },
+    { "keyword": "COW", "text": "\"It looked as surprised as I was.\"" }
+  ]
+}

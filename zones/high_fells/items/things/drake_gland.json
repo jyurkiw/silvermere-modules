@@ -1,0 +1,10 @@
+{
+  "id": "drake_gland",
+  "like": 486,
+  "name": "fire gland",
+  "desc": "A thing like a wet fig, and hot. Don't squeeze it.",
+  "weight": 5,
+  "cost": 20,
+  "currency": "Gold",
+  "limit": 0
+}

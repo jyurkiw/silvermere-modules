@@ -1,0 +1,56 @@
+{
+  "id": "hask",
+  "notes": "A boss for level 37: design/monsters.md has how its numbers are made.",
+  "name": "Hask Eggbreaker",
+  "desc": "He's the biggest of the cliff giants, and he ought to have been too big for cliffs. He has an omelette pan in place of a shield. He wears the shells on a string, and there are a good many.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 8700,
+  "maxhp": 2585,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "batters",
+      "miss_verb": "swings an iron pan at",
+      "pct": 60,
+      "accuracy": 122,
+      "min": 40,
+      "max": 106,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "kicks",
+      "miss_verb": "aims a kick at",
+      "pct": 40,
+      "accuracy": 122,
+      "min": 80,
+      "max": 212,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 100 },
+    { "item": "griffon_egg", "pct": 100 },
+    { "item": "omelette_pan", "pct": 20 },
+    { "item": "eggshell_collar", "pct": 18 },
+    { "item": "hasks_rope", "pct": 18 }
+  ],
+  "cash": { "silver": 30, "gold": 800 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Hask steps back to get a proper swing at you, and there isn't any back. It's a long time before you hear him land.",
+  "greeting": "\"They don't FEEL it,\" says Hask. \"They're only eggs.\""
+}

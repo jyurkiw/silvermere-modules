@@ -1,0 +1,99 @@
+{
+  "id": "old_bera",
+  "name": "Old Bera",
+  "desc": "A giantess, sitting. She's been sitting so long that the grass has gone up over her lap. One hand's stone, with lichen on it, and one isn't yet, and there's a wren on that one.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 2500,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 70,
+  "dr": 20,
+  "magicres": 120,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "leans on",
+      "miss_verb": "leans past",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 60,
+      "max": 140,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Old Bera finishes what she was thinking.",
+  "greeting": "\"Sit,\" says Old Bera. A cloud goes over. \"Down,\" she says. \"I'm on a THOUGHT. I can put a finger in it. What did you come up here to ASK?\"",
+  "answers": [
+    {
+      "keyword": "ASK",
+      "text": "Old Bera shuts one eye. It takes some time to arrive.",
+      "run": {
+        "lua": "answers.bera",
+        "notes": "Quests (story/main.lua): gives and ends thirteen."
+      }
+    },
+    {
+      "keyword": "WORK",
+      "text": "Old Bera shuts one eye. It takes some time to arrive.",
+      "run": {
+        "lua": "answers.bera",
+        "notes": "Quests (story/main.lua): gives and ends thirteen."
+      }
+    },
+    {
+      "keyword": "NAME",
+      "text": "The wren gets down, and stands on a stone.",
+      "run": {
+        "lua": "answers.bera_names",
+        "notes": "Quests (story/side.lua): gives and ends names."
+      }
+    },
+    { "keyword": "THOUGHT", "text": "\"It's about cheese,\" says Old Bera. \"Or it was.\"" },
+    {
+      "keyword": "SIT",
+      "text": "\"The Long Sit. When there's nothing to eat, or nothing to say. You go down into it. Stone doesn't get hungry.\" The cloud comes back. \"You need somebody to call you. By your name, somebody you'd get up FOR. Else you stay.\""
+    },
+    {
+      "keyword": "STONE",
+      "text": "\"That's my mother,\" says Bera. \"That's her mother. They're company. Those WALKERS, though, there's nobody in those. They were hit. You mustn't hit people when they're thinking.\""
+    },
+    {
+      "keyword": "WALKER",
+      "text": "\"Hit wrong, woke wrong. It gets up, and it's left you behind.\""
+    },
+    {
+      "keyword": "DWARF",
+      "text": "\"We showed them how. They were very quick at it. They thought it was for old age. I said no, it's for WINTER.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Orm's in the ring with his fathers. He's my husband. He went to think what to do about the rent. I said, go DOWN and ask them, you great lump. He said that he'd think about it.\""
+    },
+    {
+      "keyword": "SKARN",
+      "text": "\"I had him late,\" says Old Bera. \"I ought to have had a dog.\""
+    },
+    {
+      "keyword": "RED",
+      "text": "\"We don't say,\" says Old Bera. The wren has gone in under her hair. \"She was here before the hill.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "The wren sings a bit, and stops.",
+      "run": {
+        "lua": "answers.answer_bera",
+        "notes": "What Bera makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    }
+  ]
+}

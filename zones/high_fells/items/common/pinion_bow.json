@@ -1,0 +1,17 @@
+{
+  "id": "pinion_bow",
+  "like": 1229,
+  "name": "pinion bow",
+  "desc": "The long bone of a griffon's wing, strung with its own sinew. It wants to go up.",
+  "cost": 4200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 24,
+  "speed": 1850,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

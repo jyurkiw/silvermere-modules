@@ -1,0 +1,16 @@
+{
+  "id": "crawlershell_greaves",
+  "like": 1195,
+  "name": "crawler-shell leggings",
+  "desc": "White plates that slide over each other without a sound. They click, very softly, when there's a wall near.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 51,
+  "dr": 6,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 },
+    { "name": "Stealth", "value": 2 }
+  ]
+}

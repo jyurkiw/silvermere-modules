@@ -1,0 +1,51 @@
+{
+  "id": "broken_sleeper",
+  "notes": "A common one for level 39: design/monsters.md has how its numbers are made.",
+  "name": "broken sleeper",
+  "desc": "It's a dwarf, sitting. No: it was sitting. Somebody hit it with a hammer to see if there was gold inside, and it has got up. The face is stone, and there's nobody in it.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 640,
+  "maxhp": 510,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 67,
+  "dr": 9,
+  "magicres": 76,
+  "bsdefense": 35,
+  "followpct": 20,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5501,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "strikes",
+      "miss_verb": "swings a stone fist at",
+      "pct": 75,
+      "accuracy": 126,
+      "min": 25,
+      "max": 67,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "embraces",
+      "miss_verb": "puts out its arms to",
+      "pct": 25,
+      "accuracy": 126,
+      "min": 48,
+      "max": 127,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "beard_bead", "pct": 30 },
+    { "item": "sleepers_gauntlets", "pct": 3 }
+  ],
+  "arrive": "%s walks in from %s, knees bent, as it sat.",
+  "death": "The sleeper sits down again. It puts its hands on its knees.",
+  "names": { "before": ["cracked", "grey", "staring"], "keep": true }
+}

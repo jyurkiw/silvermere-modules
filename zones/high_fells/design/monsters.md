@@ -1,6 +1,6 @@
 # The High Fells: its monsters
 
-A kind gives only what's its own: the numbers come from its tier in `monsters/make.lua`, inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two. Everything here has a genindex of its own, 5000 to 5999; bosses are of the
+A kind's numbers started from its tier, [below](#how-their-numbers-are-made), inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two. Everything here has a genindex of its own, 5000 to 5999; bosses are of the
 type that never wanders.
 
 | Tier | Exp | Hp | AC | DR | MR | Accuracy | Damage a round | Gold, most |
@@ -256,3 +256,27 @@ Each shows what's coming, and a word gets out of the way. What the word is, is i
 | Scathe | the breath | `DUCK`, `LIE` | 290 |
 | | the tail | `JUMP` | 200 |
 | | the wings | `HOLD`, `GRAB` | 120, and out on the beck |
+
+## How their numbers are made
+
+Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+What each column should be is in [numbers.md](../../../design/realm/numbers.md).
+
+| For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |
+|---|---|---|---|---|---|---|---|---|
+| 33 | 4600 | 410 | 60 | 71 | 5 | 115 | 76 | 28 |
+| 35 | 5200 | 440 | 61 | 72 | 6 | 118 | 80 | 33 |
+| 37 | 5800 | 470 | 62 | 74 | 6 | 122 | 86 | 40 |
+| 39 | 6400 | 500 | 63 | 76 | 6 | 126 | 94 | 48 |
+| 41 | 6600 | 560 | 65 | 78 | 7 | 131 | 106 | 60 |
+
+| Times that | exp | hp | damage | gold | Back after | hpregen |
+|---|---|---|---|---|---|---|
+| an elite | 2 | 1.6 | 1.25 | 3 | its room refills | 15 |
+| a part's boss | 15 | 5.5 | 1.7 | 20 | 1 hour | 60 |
+| the zone's own boss | 55 | 12 | 2.4 | 80 | 3 hours | 120 |
+
+- **`level`** is 10 for all of them, so `exp` is a tenth of what a kill gives.
+- **A blow** does from 0.55 to 1.45 of its share of the damage a round. `energy` is 1000 for one blow a round, 500 for two.
+- **`genindex`** is what rooms pick a kind by. Something only a den, an event or a fight brings has 0.
+- **The zone's own:** genindex 5000-5999 is the zone's, a hundred to a sub-zone: 5000 the gorge, 5100 the heather, 5200 the steadings, 5300 the circles, 5400 the cliffs, 5500 the hold, 5600 the mines, 5700 the king's hall. An elite is the 9 at the end of its first ten.

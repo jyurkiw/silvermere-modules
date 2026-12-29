@@ -1,0 +1,17 @@
+{
+  "id": "muck_fork",
+  "like": 1293,
+  "name": "byreman's muck fork",
+  "desc": "Three tines, as long as swords. It's been cleaned. It hasn't been cleaned enough.",
+  "cost": 2200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 45,
+  "speed": 3500,
+  "strreq": 100,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 35 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "watch_log",
+  "like": 486,
+  "name": "keeper's log",
+  "desc": "A fat book with a string through it, swollen with weather. Twenty years of cloud. It can be READ.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rind_breastplate",
+  "like": 1707,
+  "name": "breastplate of rind",
+  "desc": "It's cheese. It's forty years old, and waxed, and swords have been broken on it.",
+  "cost": 21000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 326,
+  "dr": 130,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

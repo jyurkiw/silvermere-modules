@@ -1,0 +1,16 @@
+{
+  "id": "drowned_lamp",
+  "like": 433,
+  "name": "drowned lamp",
+  "desc": "A ring set with a chip of green lamp glass. The lamp was twenty-two years under a river, and it never quite went out.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 34 },
+    { "name": "UserLight", "value": 50 }
+  ]
+}

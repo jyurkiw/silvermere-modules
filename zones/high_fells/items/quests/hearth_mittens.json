@@ -1,0 +1,16 @@
+{
+  "id": "hearth_mittens",
+  "like": 1850,
+  "name": "hearth mittens",
+  "desc": "For getting things out of ovens. A whole hold has been fed with these.",
+  "cost": 4500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 37,
+  "abilities": [
+    { "name": "HotDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

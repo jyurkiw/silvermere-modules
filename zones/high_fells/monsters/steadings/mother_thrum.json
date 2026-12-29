@@ -1,0 +1,55 @@
+{
+  "id": "mother_thrum",
+  "notes": "A boss for level 35: design/monsters.md has how its numbers are made.",
+  "name": "Mother Thrum",
+  "desc": "She's sixteen feet tall and eleven round, in a cap you could camp under. She makes one cheese a year and it takes a cart to move it. The press behind her has a numbered stone on top.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 7800,
+  "maxhp": 2420,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "ladles",
+      "miss_verb": "swings a ladle at",
+      "pct": 65,
+      "accuracy": 118,
+      "min": 37,
+      "max": 99,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "fetches a slap",
+      "miss_verb": "swings a wet cloth at",
+      "pct": 35,
+      "accuracy": 118,
+      "min": 75,
+      "max": 197,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 100 },
+    { "item": "thrums_ladle", "pct": 20 },
+    { "item": "cheesecloth_robe", "pct": 18 },
+    { "item": "rind_breastplate", "pct": 18 }
+  ],
+  "cash": { "silver": 30, "gold": 660 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Mother Thrum leans on the press, and slides down it. \"Turn it on Thursday,\" she says, \"or it'll spoil.\"",
+  "greeting": "\"WIPE YOUR FEET,\" says Mother Thrum."
+}

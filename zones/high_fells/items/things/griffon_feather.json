@@ -1,0 +1,10 @@
+{
+  "id": "griffon_feather",
+  "like": 486,
+  "name": "griffon feather",
+  "desc": "As long as your arm, tawny, with a white bar. It's hard to hold it still.",
+  "weight": 5,
+  "cost": 26,
+  "currency": "Gold",
+  "limit": 0
+}

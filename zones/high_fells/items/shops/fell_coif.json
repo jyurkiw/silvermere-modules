@@ -1,0 +1,15 @@
+{
+  "id": "fell_coif",
+  "like": 1859,
+  "name": "fell-steel coif",
+  "desc": "A hood of grey mail with a hole left in it for a beard.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 77,
+  "dr": 11,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

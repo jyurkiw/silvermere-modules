@@ -1,0 +1,15 @@
+{
+  "id": "skald_breeches",
+  "like": 1849,
+  "name": "skald's breeches",
+  "desc": "Half of one leg of them, taken in. They're purple. He was that kind of a singer.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 48,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

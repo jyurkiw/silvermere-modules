@@ -1,0 +1,118 @@
+{
+  "id": "dagna_deepdelve",
+  "name": "Dagna Deepdelve",
+  "desc": "A dwarf of twenty-eight with small hands, a hard head and a rope burn on every finger. There's chalk behind her ear. She's looking at the far side. She's always got one eye on it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 600,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 55,
+  "dr": 6,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "swings a winch handle into",
+      "miss_verb": "swings a winch handle at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 24,
+      "max": 60,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Dagna Deepdelve sits down with her back against stone thirty-six, and pats it.",
+  "greeting": "\"Mind the edge,\" says Dagna. \"It's been known to go. I've WORK, if you don't mind heights. I don't suppose you know anything about ARCHES? No. Ask me about the BRIDGE, then, or the CHAIR, or the far SIDE.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Dagna puts the brake on, and tests it, and tests it again.",
+      "run": {
+        "lua": "answers.dagna",
+        "notes": "Quests (story/main.lua): gives and ends line, count, bridge, loaf; ends king."
+      }
+    },
+    {
+      "keyword": "STONE",
+      "text": "Dagna runs her eye along the row.",
+      "run": {
+        "lua": "answers.dagna",
+        "notes": "Quests (story/main.lua): gives and ends line, count, bridge, loaf; ends king."
+      }
+    },
+    {
+      "keyword": "PIN",
+      "text": "Dagna holds up a finger and thumb, about so far apart.",
+      "run": {
+        "lua": "answers.dagna_pin",
+        "notes": "The pin of the bridge, before the bridge is up and after."
+      }
+    },
+    {
+      "keyword": "LETTER",
+      "text": "Dagna wipes her hands on her apron, back and front.",
+      "run": {
+        "lua": "answers.letter",
+        "notes": "Takes the letter from royal_city's undelivered post, and reads it."
+      }
+    },
+    {
+      "keyword": "BRIDGE",
+      "text": "\"One arch. Forty-one stones, and no mortar. It was the best thing anybody ever built, and my GRANDMOTHER built it. Then she dropped it in the river, with her on it.\" She blows her nose. \"That's what they say. I've been getting it out again.\""
+    },
+    {
+      "keyword": "GRANDMOTHER",
+      "text": "\"Brunna Deepdelve. Engineer to the HOLD. There were GIANTS coming over, that's what the king told everybody, and she dropped it so as they couldn't. She was the last one across, only she didn't get across.\""
+    },
+    {
+      "keyword": "GIANT",
+      "text": "\"Well, somebody was coming over. You don't knock down a bridge for nothing. I was six. My father wouldn't have her name said.\""
+    },
+    {
+      "keyword": "HOLD",
+      "text": "\"Underfell. I was born in it. There were three hundred and eleven of us, and my father and I were this side with the grain carts, that night. I've lit a lamp here every evening since I was nine. Nobody's ever lit one back.\""
+    },
+    {
+      "keyword": "ARCH",
+      "text": "\"An arch never sleeps, that's what she used to say. All the stones are trying to fall down, and they get in one another's way. It's very like a family.\""
+    },
+    {
+      "keyword": "CHAIR",
+      "text": "\"It goes down, and it comes up. You SIT in it, and I turn the handle. RING when you want fetching. It doesn't go across. For that I'd want a LINE on the far stump, and nobody to tie it.\""
+    },
+    {
+      "keyword": "LINE",
+      "text": "\"I shot one over, once, with a bow. It came back with a note from a man called Tollen, to say that I owed him twopence.\""
+    },
+    {
+      "keyword": "SIDE",
+      "text": "\"There's a tollhouse still, with people in it. There was a masons' LADDER up the far wall, in the old days. It went up into the rock when nobody was using it. Grandmother didn't like a thing left hanging about.\""
+    },
+    {
+      "keyword": "LADDER",
+      "text": "\"I had one like it here. You PULL and it comes down, and there's a lump of rock goes up. It's only weights. Everything's only weights.\""
+    },
+    {
+      "keyword": "GOAT",
+      "text": "\"He goes down on his own feet, round by the ledge, and he comes back for his supper. I've seen people CLIMB after him. When the wind's up it's that or nothing.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Dagna stops the handle.",
+      "run": {
+        "lua": "answers.answer_dagna",
+        "notes": "What Dagna makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    }
+  ]
+}

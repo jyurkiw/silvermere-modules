@@ -1,0 +1,17 @@
+{
+  "id": "stormglass_pendant",
+  "like": 1205,
+  "name": "stormglass pendant",
+  "desc": "Where lightning went into the sand, somebody dug this out. There's still a bit of it in there, walking up and down.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 18,
+  "dr": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 20 },
+    { "name": "MinLevel", "value": 38 },
+    { "name": "ResistLightning", "value": 15 }
+  ]
+}

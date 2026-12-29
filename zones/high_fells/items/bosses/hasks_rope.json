@@ -1,0 +1,16 @@
+{
+  "id": "hasks_rope",
+  "like": 1883,
+  "name": "eggbreaker's rope",
+  "desc": "Sixty feet of rope, worn as a belt. It has let go of somebody once, and it's been careful since.",
+  "cost": 8500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 21,
+  "abilities": [
+    { "name": "Damage", "value": 2 },
+    { "name": "Dodge", "value": 1 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 38 }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "jess_stote",
+  "name": "Jess Stote",
+  "desc": "A lean woman with a cart that has no wheels on it any more. She has a price for everything, and she looks at you first, and then does the sum again.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 300,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "clips",
+      "miss_verb": "swings a tin tray at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Jess Stote says that she'll call it quits.",
+  "greeting": "\"I BUY anything,\" says Jess Stote, \"and I sell what's good. It's all off the hill, or out of it. The mail's DWARF work. I've hammered the dents out, and I don't ask which way they went.\"",
+  "answers": [
+    {
+      "keyword": "BUY",
+      "text": "\"Buckles, horn, hides, silver. I've got a man who takes giants' buckles for barrel hoops. I haven't seen him for twenty-two years. He'll be glad.\""
+    },
+    {
+      "keyword": "DWARF",
+      "text": "\"There's a HOLD up there, past the cliffs, as big as a town. They used to come down of a Friday. Then they stopped coming. Nobody went up to ask. You say that you will, and then it's years.\""
+    },
+    {
+      "keyword": "HOLD",
+      "text": "\"Fell STEEL, that's what you'd want out of it. It doesn't rust, and it doesn't chip. They poured the last of it the winter that the bridge went.\""
+    },
+    {
+      "keyword": "STEEL",
+      "text": "Jess Stote stops doing sums.",
+      "run": { "lua": "answers.jess", "notes": "Quests (story/side.lua): gives and ends steel." }
+    }
+  ]
+}

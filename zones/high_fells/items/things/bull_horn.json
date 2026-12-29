@@ -1,0 +1,10 @@
+{
+  "id": "bull_horn",
+  "like": 486,
+  "name": "fell bull's horn",
+  "desc": "You could sleep a child in it.",
+  "weight": 80,
+  "cost": 30,
+  "currency": "Gold",
+  "limit": 0
+}

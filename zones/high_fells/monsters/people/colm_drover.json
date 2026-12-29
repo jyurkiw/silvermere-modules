@@ -1,0 +1,60 @@
+{
+  "id": "colm_drover",
+  "name": "Colm Garrick",
+  "desc": "He came over with ninety head of cattle on the last day of the bridge, to sell them on the Friday. He's got forty-one. He knows each of them by name, and he doesn't care to talk about the others.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 380,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "whacks",
+      "miss_verb": "swings a drover's stick at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 16,
+      "max": 44,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Colm Garrick falls down among the cows, and they stand round him.",
+  "greeting": "\"Shh,\" says Colm. \"Listen.\" You listen. \"No,\" he says. \"It's only Primrose. I thought that it was a LIFTING. There's BOUNTY on the big ones, if you want it.\"",
+  "answers": [
+    {
+      "keyword": "LIFTING",
+      "text": "\"They come down the drove road, at night, a dozen or so, with sacking on their boots. They think that's quiet! They'll take three or four beasts under each arm. If there's somebody in the road, they'll stop for that. It hurts, stopping them.\""
+    },
+    {
+      "keyword": "BOUNTY",
+      "text": "Colm looks up the hill.",
+      "run": { "lua": "answers.colm", "notes": "Quests (story/side.lua): gives and ends buckles." }
+    },
+    {
+      "keyword": "BUCKLE",
+      "text": "Colm looks up the hill.",
+      "run": { "lua": "answers.colm", "notes": "Quests (story/side.lua): gives and ends buckles." }
+    },
+    {
+      "keyword": "COW",
+      "text": "\"Primrose, Daisy, Duchess, Marigold, the other Daisy,\" says Colm. He'd go on."
+    },
+    {
+      "keyword": "ODD",
+      "text": "\"There's one of them all right. He's a little one, up by the drove. He brought back Buttercup. He'd put a ribbon on her.\""
+    }
+  ]
+}

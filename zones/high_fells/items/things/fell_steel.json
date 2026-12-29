@@ -1,0 +1,12 @@
+{
+  "id": "fell_steel",
+  "notes": "(the Winter March's smith may ask for the tag)",
+  "like": 486,
+  "name": "bar of fell steel",
+  "desc": "A foot of grey steel with an arch stamped on the end. It was the last pouring. It doesn't rust, and it doesn't ring. It hums.",
+  "weight": 60,
+  "cost": 400,
+  "currency": "Gold",
+  "limit": 0,
+  "tags": ["fell_steel"]
+}

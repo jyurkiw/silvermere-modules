@@ -1,0 +1,16 @@
+{
+  "id": "eggshell_collar",
+  "like": 1205,
+  "name": "eggshell collar",
+  "desc": "A string of bits of shell, blue and brown and speckled. He'd been so pleased with them.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 20,
+  "dr": 4,
+  "abilities": [
+    { "name": "Dodge", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 38 }
+  ]
+}

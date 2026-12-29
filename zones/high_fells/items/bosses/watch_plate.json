@@ -1,0 +1,15 @@
+{
+  "id": "watch_plate",
+  "like": 1707,
+  "name": "plate of the long watch",
+  "desc": "Grey plate, with the marks of a stool on the back of the tassets. There's no dust on it at all.",
+  "cost": 26000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 338,
+  "dr": 136,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

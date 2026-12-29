@@ -13,7 +13,6 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
 local words = sm.require('packs.high_fells.story.words')
-sm.require('packs.high_fells.items.shops')
 
 local M = { zone = sm.require('packs.high_fells.zone'), rb = rb }
 local HUNTED, NPC = 'Group13', rb.GROUPS.NPC

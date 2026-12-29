@@ -1,0 +1,18 @@
+{
+  "id": "drovers_goad",
+  "like": 1293,
+  "name": "drove master's goad",
+  "desc": "An ash pole with a ploughshare at the end of it, and notches cut down one side. The last two have been cut with more care than the rest.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 14,
+  "maxdmg": 49,
+  "speed": 3400,
+  "accuracy": 2,
+  "strreq": 100,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

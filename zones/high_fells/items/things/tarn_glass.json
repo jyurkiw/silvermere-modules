@@ -1,0 +1,10 @@
+{
+  "id": "tarn_glass",
+  "like": 486,
+  "name": "tarn glass",
+  "desc": "Sand that got too hot. It has set in the shape of a ripple.",
+  "weight": 20,
+  "cost": 60,
+  "currency": "Gold",
+  "limit": 0
+}

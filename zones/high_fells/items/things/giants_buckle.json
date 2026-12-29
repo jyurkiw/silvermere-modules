@@ -1,0 +1,10 @@
+{
+  "id": "giants_buckle",
+  "like": 486,
+  "name": "giant's buckle",
+  "desc": "A brass buckle the size of a dinner plate. Hoops for four barrels, if you know a cooper.",
+  "weight": 50,
+  "cost": 26,
+  "currency": "Gold",
+  "limit": 0
+}

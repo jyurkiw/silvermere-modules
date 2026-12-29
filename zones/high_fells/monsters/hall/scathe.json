@@ -1,0 +1,65 @@
+{
+  "id": "scathe",
+  "notes": "The zone's own boss for level 41: design/monsters.md has how its numbers are made. Fifteen of its own levels, and nobody's quest.",
+  "name": "Scathe",
+  "desc": "What you took for the far bank opens an eye. She's the red of the inside of a kiln. There's no end to her that you can see from here. She doesn't get up. She's deciding if it's worth it.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 52635,
+  "maxhp": 8064,
+  "hpregen": 120,
+  "energy": 1000,
+  "ac": 72,
+  "dr": 11,
+  "magicres": 78,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 3,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "closes her jaws on the place that isn't",
+      "pct": 45,
+      "accuracy": 138,
+      "min": 77,
+      "max": 203,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "rakes",
+      "miss_verb": "draws a claw through the water at",
+      "pct": 40,
+      "accuracy": 138,
+      "min": 51,
+      "max": 135,
+      "energy": 333
+    },
+    {
+      "name": "blow3",
+      "verb": "lashes",
+      "miss_verb": "brings her tail round over",
+      "pct": 15,
+      "accuracy": 138,
+      "min": 154,
+      "max": 406,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "tarn_glass", "pct": 100 },
+    { "item": "scathes_tooth", "pct": 40 },
+    { "item": "scathes_scale", "pct": 40 },
+    { "item": "scathehide_robe", "pct": 40 },
+    { "item": "warm_stone", "pct": 40 },
+    { "item": "fell_steel", "pct": 100 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Scathe puts her head down on the shingle, and shuts the eye. The tarn goes on steaming for as long as you watch. Behind you, a long way down the hill, a bird tries a note."
+}

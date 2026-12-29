@@ -1,0 +1,17 @@
+{
+  "id": "scathehide_robe",
+  "like": 858,
+  "name": "robe of the warm tarn",
+  "desc": "Soft red skin, off the inside of an elbow. Snow doesn't settle on it.",
+  "cost": 32000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 172,
+  "abilities": [
+    { "name": "HotDefence", "value": 15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 35 },
+    { "name": "MinLevel", "value": 42 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

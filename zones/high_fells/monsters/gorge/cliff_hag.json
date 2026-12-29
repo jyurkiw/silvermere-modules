@@ -1,0 +1,44 @@
+{
+  "id": "cliff_hag",
+  "notes": "A common one for level 33: design/monsters.md has how its numbers are made.",
+  "name": "cliff hag",
+  "desc": "She's a thin old woman as far as the waist, and after that she's mostly feathers. She collects what falls off the road. She doesn't care to wait for it to fall.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 353,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5001,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "rakes",
+      "miss_verb": "drops feet first at",
+      "pct": 100,
+      "accuracy": 115,
+      "min": 17,
+      "max": 44,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "hags_shriek", "pct": 35 }
+  ],
+  "items": [
+    { "item": "hagfeather_boots", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 28 },
+  "arrive": "%s drops in from %s.",
+  "death": "The hag folds up small. A great many buttons roll out of her.",
+  "names": { "before": ["ragged", "shrieking", "long-toed"], "keep": true }
+}

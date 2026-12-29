@@ -1,0 +1,17 @@
+{
+  "id": "thrums_ladle",
+  "like": 875,
+  "name": "mother thrum's ladle",
+  "desc": "Eleven pounds of black iron with a bowl at the end. It has settled a great many arguments about seconds.",
+  "cost": 12000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 13,
+  "maxdmg": 30,
+  "speed": 2250,
+  "accuracy": 8,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

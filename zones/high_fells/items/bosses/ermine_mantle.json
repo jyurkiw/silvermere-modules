@@ -1,0 +1,17 @@
+{
+  "id": "ermine_mantle",
+  "like": 421,
+  "name": "ermine mantle",
+  "desc": "Four hundred stoats. They've all got the same look on their faces.",
+  "cost": 20000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 42,
+  "dr": 2,
+  "abilities": [
+    { "name": "MagicResist", "value": 5 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 25 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

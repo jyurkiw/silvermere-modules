@@ -1,0 +1,10 @@
+{
+  "id": "crawler_shell",
+  "like": 486,
+  "name": "plate of crawler shell",
+  "desc": "White, ridged, and thinner than a cup.",
+  "weight": 30,
+  "cost": 32,
+  "currency": "Gold",
+  "limit": 0
+}

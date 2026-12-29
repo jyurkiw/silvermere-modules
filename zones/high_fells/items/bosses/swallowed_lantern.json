@@ -1,0 +1,16 @@
+{
+  "id": "swallowed_lantern",
+  "like": 433,
+  "name": "swallowed lantern",
+  "desc": "A very small lamp on a ring, burning. It's somebody's. HOB, it says on the bottom, SHIFT THREE.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "ManaRate", "value": 9 },
+    { "name": "MinLevel", "value": 40 },
+    { "name": "UserLight", "value": 75 }
+  ]
+}

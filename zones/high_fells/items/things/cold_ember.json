@@ -1,0 +1,10 @@
+{
+  "id": "cold_ember",
+  "like": 486,
+  "name": "cold ember",
+  "desc": "A lump of black glass that remembers being red.",
+  "weight": 5,
+  "cost": 26,
+  "currency": "Gold",
+  "limit": 0
+}

@@ -1,0 +1,16 @@
+{
+  "id": "snuffer_down",
+  "like": 421,
+  "name": "cloak of snuffer's down",
+  "desc": "Grey, and soft, and weighs nothing. Candles lean away from it.",
+  "cost": 3600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 28,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 39 },
+    { "name": "Stealth", "value": 6 }
+  ]
+}

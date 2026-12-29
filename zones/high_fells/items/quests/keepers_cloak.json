@@ -1,0 +1,16 @@
+{
+  "id": "keepers_cloak",
+  "like": 421,
+  "name": "keeper's feather cloak",
+  "desc": "Moulted feathers, tawny and white, each sewn down by a person who knew whose it was.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 32,
+  "abilities": [
+    { "name": "AlterHp", "value": 5 },
+    { "name": "Dodge", "value": 2 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

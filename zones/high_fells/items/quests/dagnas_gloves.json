@@ -1,0 +1,15 @@
+{
+  "id": "dagnas_gloves",
+  "like": 1852,
+  "name": "winch-hand's gloves",
+  "desc": "Double leather across the palm, and rope-burned right through the first layer. She has small hands. They stretch.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 46,
+  "dr": 5,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 33 }
+  ]
+}

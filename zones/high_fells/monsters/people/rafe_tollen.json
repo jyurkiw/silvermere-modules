@@ -1,0 +1,77 @@
+{
+  "id": "rafe_tollen",
+  "name": "Rafe Tollen",
+  "desc": "A square old man in the king's blue, gone green, with a brass badge that says TOLL. He's got a pike and a cash box. He's taken no money for twenty-two years, and he can tell you how much.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 400,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "hits with a toll pike and fines",
+      "miss_verb": "swings a toll pike at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 20,
+      "max": 48,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Rafe Tollen falls across the gate, and it's shut.",
+  "greeting": "\"Twopence a leg,\" says Rafe Tollen. \"How did YOU get here? There's no bridge. If you came by the river I'll have to look it up.\" He looks as if he'd like to. \"There's WORK, meanwhile, for anybody who's staying.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Rafe shuts the cash box and puts his hand flat on the lid.",
+      "run": { "lua": "answers.rafe", "notes": "Quests (story/main.lua): gives and ends toll." }
+    },
+    {
+      "keyword": "TOLL",
+      "text": "\"King's ordinance. Twopence a leg, foot or hoof, and nothing for a dog. There were a hundred carts a week. I've got the last day's takings here. I'm not going to spend it. It's the KING'S.\""
+    },
+    {
+      "keyword": "BRIDGE",
+      "text": "\"The TRAITOR did it. I saw her. I was stood where you are.\""
+    },
+    {
+      "keyword": "TRAITOR",
+      "text": "\"Deepdelve. She walked out to the middle with a mallet. I said, evening, Mistress Brunna. She said, evening, Rafe, are you clear? And I was, and she went under, and there was one knock. One! And she walked back to THIS side, and it all went down behind her, like a pack of cards. She'd sold it to the giants. There was a PAPER about it.\""
+    },
+    { "keyword": "BRUNNA", "text": "\"We don't say it here. She gave my girl a wooden horse.\"" },
+    {
+      "keyword": "PAPER",
+      "text": "\"The king's man nailed one up on the other stump, and read it out across, very loud. TRAITOR, he said. Then he went off. He never asked if we were all right for flour.\""
+    },
+    { "keyword": "KING", "text": "\"He'll be wondering where his money is,\" says Rafe." },
+    {
+      "keyword": "GIANT",
+      "text": "\"They never troubled us before. They'd their RENT off the hold, and they stopped at home. Now it's cows, and gates. It's the gates that I mind.\""
+    },
+    {
+      "keyword": "RENT",
+      "text": "\"I never knew what it was. Three carts went up every midwinter with a cloth on. You could smell cheese.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Rafe stands up.",
+      "run": {
+        "lua": "answers.answer_rafe",
+        "notes": "What Rafe makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    }
+  ]
+}

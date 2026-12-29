@@ -1,0 +1,37 @@
+{
+  "id": "cinder_thing",
+  "notes": "A common one for level 33: design/monsters.md has how its numbers are made.",
+  "name": "cinder thing",
+  "desc": "It's a bit of the heather that hasn't been told it's dead. It has a middle, and some legs, and they're all on fire. It's looking for more heather.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 276,
+  "maxhp": 246,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "burns",
+      "miss_verb": "jumps at",
+      "pct": 100,
+      "accuracy": 115,
+      "min": 10,
+      "max": 26,
+      "energy": 333
+    }
+  ],
+  "arrive": "%s jumps the path from %s.",
+  "death": "You stamp on it until it's only black.",
+  "names": { "before": ["crackling", "small", "leaping"], "keep": true }
+}

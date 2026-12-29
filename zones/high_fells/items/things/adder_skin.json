@@ -1,0 +1,10 @@
+{
+  "id": "adder_skin",
+  "like": 486,
+  "name": "shed adder skin",
+  "desc": "Eleven feet of it, and so thin that you could read through it. It's cold.",
+  "weight": 5,
+  "cost": 22,
+  "currency": "Gold",
+  "limit": 0
+}

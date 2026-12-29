@@ -1,0 +1,17 @@
+{
+  "id": "wren_brooch",
+  "like": 1205,
+  "name": "wren's feather",
+  "desc": "One small brown feather, with a bit of white lichen for a pin. You feel that you've been told something, and that it'll come back to you.",
+  "cost": 4500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 17,
+  "dr": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 15 },
+    { "name": "ManaRate", "value": 4 },
+    { "name": "MinLevel", "value": 36 }
+  ]
+}

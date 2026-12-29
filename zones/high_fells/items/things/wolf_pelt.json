@@ -1,0 +1,10 @@
+{
+  "id": "wolf_pelt",
+  "like": 486,
+  "name": "singed wolf pelt",
+  "desc": "Half of it's a very good pelt.",
+  "weight": 60,
+  "cost": 28,
+  "currency": "Gold",
+  "limit": 0
+}

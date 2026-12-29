@@ -1,0 +1,60 @@
+{
+  "id": "king_skarn",
+  "notes": "The zone's own boss for level 41: design/monsters.md has how its numbers are made.",
+  "name": "King Skarn",
+  "desc": "Twenty feet of him, on a seat made out of doors. He took this hill off his own father while the old man was thinking. His crown's a cartwheel, gilded. His feet are up on a white stone.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 36300,
+  "maxhp": 6720,
+  "hpregen": 120,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 3,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "smites",
+      "miss_verb": "swings a gate at",
+      "pct": 60,
+      "accuracy": 131,
+      "min": 47,
+      "max": 123,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "stamps on",
+      "miss_verb": "brings his heel down by",
+      "pct": 40,
+      "accuracy": 131,
+      "min": 70,
+      "max": 184,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 100 },
+    { "item": "rent_book", "pct": 100 },
+    { "item": "fell_steel", "pct": 100 },
+    { "item": "skarns_gate", "pct": 25 },
+    { "item": "cartwheel_crown", "pct": 25 },
+    { "item": "kingsmail", "pct": 30 },
+    { "item": "hill_kings_maul", "pct": 25 },
+    { "item": "ermine_mantle", "pct": 25 },
+    { "item": "old_kings_ring", "pct": 25 }
+  ],
+  "cash": { "silver": 30, "gold": 4800 },
+  "arrive": "From %s, %s comes in.",
+  "death": "King Skarn sits down on the seat of doors, and one after another they come open under him. The hill's quiet. It hasn't been quiet for twenty-two years.",
+  "greeting": "\"Rent,\" says King Skarn. \"Twenty-two years of it. Did you bring it, or are you it?\""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "skalds_harpstring",
+  "like": 433,
+  "name": "skald's harpstring",
+  "desc": "Gold wire, wound round and round for a ring. It gives a small sour note if anybody near it is boasting.",
+  "cost": 3800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 12 },
+    { "name": "MinLevel", "value": 41 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

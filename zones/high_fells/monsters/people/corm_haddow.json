@@ -1,0 +1,55 @@
+{
+  "id": "corm_haddow",
+  "name": "Corm Haddow",
+  "desc": "A long, sad man in a leather apron, with curved needles down the front of it in order of size. He was a sailmaker. He can sew anything that'll keep still, and most things that won't.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 260,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "stabs a sail needle into",
+      "miss_verb": "jabs a sail needle at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 12,
+      "max": 30,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Corm Haddow looks at the edges of the wound, and shakes his head at the workmanship.",
+  "greeting": "\"Sit on the barrel,\" says Corm. \"Is it cut, or crushed? If you FELL, I don't want to hear how far. They always say.\"",
+  "answers": [
+    { "keyword": "FELL", "text": "\"The last one bounced. He was very interesting about it.\"" },
+    {
+      "keyword": "CUT",
+      "text": "\"I do herringbone, or I do a flat seam. The flat seam's neater. It'll be five coppers more, and nobody's ever paid it.\""
+    },
+    {
+      "keyword": "CRUSH",
+      "text": "\"That'll be a TROLL. They're only after a roof, poor souls. You were standing up, and they took you for one.\""
+    },
+    {
+      "keyword": "TROLL",
+      "text": "\"Cut one, and it closes. My grandmother did it with a hot iron, after. I've said that to people, and they've said oh yes, and gone down with a sword.\""
+    },
+    {
+      "keyword": "DAGNA",
+      "text": "\"She was here when I came, and I've been here eleven years. She was up to stone twenty.\""
+    }
+  ]
+}

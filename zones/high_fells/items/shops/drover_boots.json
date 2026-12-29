@@ -1,0 +1,15 @@
+{
+  "id": "drover_boots",
+  "like": 1853,
+  "name": "drover's boots",
+  "desc": "Nailed boots with a cuff to turn down. Somebody has scratched LEFT on the right one.",
+  "cost": 3500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 47,
+  "dr": 5,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 33 }
+  ]
+}

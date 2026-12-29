@@ -1,0 +1,10 @@
+{
+  "id": "piece_smith",
+  "like": 486,
+  "name": "steel smith",
+  "desc": "A gaming piece of fell steel, a dwarf with a hammer. Somebody's bitten it. A child, by the size.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

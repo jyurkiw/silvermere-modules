@@ -1,0 +1,81 @@
+{
+  "id": "marit_wray",
+  "name": "Marit Wray",
+  "desc": "The captain of the keepers is forty, and brown, and has one ear. She wears a coat of moulted feathers and thick gloves. She holds quite still when she's talking, out of habit.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 700,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 62,
+  "dr": 6,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "hooks",
+      "miss_verb": "swings a griffon hook at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 26,
+      "max": 66,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Marit Wray says \"Steady,\" to somebody behind you.",
+  "greeting": "\"Don't run,\" says Marit Wray. \"They like it when things run. You came up the ledges? Then you'll do for some WORK. There are nine of us and thirty of them. It used to be the other way about.\"",
+  "answers": [
+    {
+      "keyword": "WORK",
+      "text": "Marit looks over the edge, and spits, and watches where it goes.",
+      "run": {
+        "lua": "answers.marit",
+        "notes": "Quests (story/main.lua): gives and ends keepers."
+      }
+    },
+    {
+      "keyword": "GRIFFON",
+      "text": "\"Sworn ones have a ring on the leg. You feed it out of your hand for a year, and at the end of it you've either sworn it or you've a hook. The ones with no ring are only doing what they do. Watch the shadow, not the bird.\""
+    },
+    { "keyword": "EAR", "text": "\"That was Primula. She was young,\" says Marit. \"So was I.\"" },
+    {
+      "keyword": "KING",
+      "text": "\"We carried the royal post, over the top. When it all shut, there was nobody to tell us if we were still wanted. So we are.\""
+    },
+    {
+      "keyword": "BRUNNA",
+      "text": "\"I was eighteen. TOBIT had the watch that night. You ask him what he saw. He's in the bunks. He never sleeps, and he's never up.\""
+    },
+    {
+      "keyword": "SPRIG",
+      "text": "Marit holds her hand out, flat.",
+      "run": { "lua": "answers.sprig", "notes": "For whoever has west_wood's alder sprig." }
+    },
+    {
+      "keyword": "ALDER",
+      "text": "Marit holds her hand out, flat.",
+      "run": { "lua": "answers.sprig", "notes": "For whoever has west_wood's alder sprig." }
+    },
+    {
+      "keyword": "RED",
+      "text": "\"We don't fly over the heather of an evening,\" says Marit. \"You'll have noticed that they don't, either.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Marit takes her gloves off.",
+      "run": {
+        "lua": "answers.answer_marit",
+        "notes": "What Marit makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    }
+  ]
+}

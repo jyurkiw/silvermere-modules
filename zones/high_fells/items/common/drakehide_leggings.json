@@ -1,0 +1,16 @@
+{
+  "id": "drakehide_leggings",
+  "like": 1195,
+  "name": "drakehide leggings",
+  "desc": "Copper-coloured hide, still warm. The scales all lie the one way, and it's down.",
+  "cost": 2400,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 46,
+  "dr": 5,
+  "abilities": [
+    { "name": "HotDefence", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

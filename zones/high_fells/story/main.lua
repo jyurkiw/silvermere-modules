@@ -11,6 +11,7 @@ sm.require('packs.high_fells.items.reading')
 for _, a in ipairs{ 'b_gorge', 'd_heather', 'e_steadings', 'f_circles', 'h_cliffs', 'i_hold', 'k_kings_hall' } do sm.require('packs.high_fells.areas.' .. a) end
 local story, kill, see, item, items, lent = book.story, book.kill, book.see, book.item, book.items, book.lent
 local SERIES = book.SERIES
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local function gives(...)
     local ids = items(...)
@@ -70,7 +71,7 @@ story:quest{
             .. 'quick. She\'s making cheese with it."' },
     pay = { exp = 400000, gold = 55, items = items('toll_badge') },
 }
-story:giver{ clause = 'high_fells_rafe', quests = { 'toll' }, idle = '"I\'ve got the last day\'s takings here," says Rafe. "I don\'t know as I\'ll send it to him, now. I might ask him for a receipt."' }
+M.rafe = story:giver{ quests = { 'toll' }, idle = '"I\'ve got the last day\'s takings here," says Rafe. "I don\'t know as I\'ll send it to him, now. I might ask him for a receipt."' }
 
 story:quest{
     key = 'press', name = 'The Big Cheese', short = 'Fourteen', series = SERIES, step = 4, level = 34, after = { 'toll' },
@@ -87,7 +88,7 @@ story:quest{
         'He\'s knitted you something. There are bees in it.' },
     pay = { exp = 500000, gold = 60, items = items('odds_scarf') },
 }
-story:giver{ clause = 'high_fells_odd', quests = { 'press' }, idle = '"Gran likes it if you bring her a pie," says Odd. "And there\'s the RENT, and there\'s my CALF, only I\'m not to say about the calf."' }
+M.odd = story:giver{ quests = { 'press' }, idle = '"Gran likes it if you bring her a pie," says Odd. "And there\'s the RENT, and there\'s my CALF, only I\'m not to say about the calf."' }
 
 -- ---------------------------------------------------------------- Old Bera
 
@@ -106,7 +107,7 @@ story:quest{
         '"You go UP. There\'s a white one in a nest. The bird people have a book, where they put who goes by. MARIT, she\'s sensible. Take the wren\'s feather. He says so."' },
     pay = { exp = 600000, gold = 70, items = items('wren_brooch') },
 }
-story:giver{ clause = 'high_fells_bera', quests = { 'thirteen' }, idle = 'You wait. The wren goes off, and comes back with a spider. "No," says Old Bera, at last. "It\'s gone."' }
+M.bera = story:giver{ quests = { 'thirteen' }, idle = 'You wait. The wren goes off, and comes back with a spider. "No," says Old Bera, at last. "It\'s gone."' }
 
 -- ---------------------------------------------------------------- the griffon keepers
 
@@ -124,7 +125,7 @@ story:quest{
         '"That\'s four. Your girl wants twenty-one, and I know where that is. I watched them drag it. It\'s in the giants\' king\'s hall, under his feet, and the only way into that is up through the HOLD. Before that, though, you talk to old TOBIT."' },
     pay = { exp = 700000, gold = 75, items = items('keepers_cloak') },
 }
-story:giver{ clause = 'high_fells_marit', quests = { 'keepers' }, idle = '"There\'s a chair for you," says Marit. "You\'ll have noticed that we\'ve a few."' }
+M.marit = story:giver{ quests = { 'keepers' }, idle = '"There\'s a chair for you," says Marit. "You\'ll have noticed that we\'ve a few."' }
 
 story:quest{
     key = 'seen', name = 'All Well', short = 'The log', series = SERIES, step = 7, level = 36, after = { 'keepers' },
@@ -152,7 +153,7 @@ story:quest{
         '"There\'s three hundred and eleven of us. I\'ve got it written up. I\'m the one. It\'s only that nobody\'s come." He\'s put a bowl in front of you, and a spoon, and he\'s straightened the spoon. "What day is it? No, don\'t. Eat it while it\'s hot."' },
     pay = { exp = 850000, gold = 80 },
 }
-story:giver{ clause = 'high_fells_tobit', quests = { 'seen' }, starts = { 'door' }, idle = '"One traveller," says Tobit, writing. "Good boots. All well."' }
+M.tobit = story:giver{ quests = { 'seen' }, starts = { 'door' }, idle = '"One traveller," says Tobit, writing. "Good boots. All well."' }
 
 -- ---------------------------------------------------------------- Nib, in the kitchen
 
@@ -213,7 +214,7 @@ story:quest{
         'Dagna doesn\'t say anything at all. She goes and looks over the edge for a time. Then she comes back, and rolls up her sleeves.' },
     pay = { exp = 2000000, gold = 135, items = items('deepdelve_signet') },
 }
-story:giver{ clause = 'high_fells_nib', quests = { 'bread', 'sitting', 'north' }, ends = { 'door' }, starts = { 'king' },
+M.nib = story:giver{ quests = { 'bread', 'sitting', 'north' }, ends = { 'door' }, starts = { 'king' },
     idle = 'Nib puts out three hundred and eleven bowls, and looks at them, and gets one more. "There\'s you," he says.' }
 
 -- ---------------------------------------------------------------- the bridge
@@ -272,7 +273,7 @@ words.on{ word = 'break', room = 'long_sit', item = 'first_loaf', what = { 'loaf
     story:deed(p, 'loaf', 'broken')
 end }
 
-story:giver{ clause = 'high_fells_dagna', quests = { 'line', 'count', 'bridge', 'loaf' }, ends = { 'king' },
+M.dagna = story:giver{ quests = { 'line', 'count', 'bridge', 'loaf' }, ends = { 'king' },
     idle = function(p)
         if story:state(p, 'loaf') == 'complete' then
             p:tell('"Gran says that you\'re to have your boots resoled," says Dagna. "She says they\'re a disgrace. She means thank you."')
@@ -281,13 +282,13 @@ story:giver{ clause = 'high_fells_dagna', quests = { 'line', 'count', 'bridge', 
         end
     end }
 
-sm.clause('high_fells_dagna_pin', function(p)
+function M.dagna_pin(p)
     if realm.has(p, 'high_fells:bridge') then return p:tell('"One knock," says Dagna. "It only wanted one knock."') end
     p:tell('"That\'d be the whole trick of it," she says. "Forty-one stones, and one pin. If you had it out, they\'d go. And if you had it, and you\'d all the stones, they\'d go back. She had one made. It isn\'t down there. I\'ve sieved that river."')
-end)
+end
 
-sm.clause('high_fells_brunna', function(p)
+function M.brunna(p)
     p:tell('Nothing. A bit of grit runs down. You\'ve the clear idea that she\'s heard that one, and it\'s not the word that she\'s waiting for. You could always SAY something else.')
-end)
+end
 
-return story
+return M

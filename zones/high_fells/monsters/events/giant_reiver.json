@@ -1,0 +1,41 @@
+{
+  "id": "giant_reiver",
+  "notes": "A common one for level 35: design/monsters.md has how its numbers are made.",
+  "name": "giant reiver",
+  "desc": "He's put soot on his face, and sacking on his boots, and he's still fourteen feet tall. There's a rope over his shoulder with a loop at each end, cow size.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 416,
+  "maxhp": 396,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clubs",
+      "miss_verb": "swings a gatepost at",
+      "pct": 100,
+      "accuracy": 118,
+      "min": 20,
+      "max": 52,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 20 }
+  ],
+  "cash": { "silver": 30, "gold": 33 },
+  "arrive": "%s comes over the rise from %s.",
+  "death": "The reiver drops the rope, and then himself.",
+  "names": { "before": ["blackened", "grinning", "shin-wrapped"], "keep": true }
+}

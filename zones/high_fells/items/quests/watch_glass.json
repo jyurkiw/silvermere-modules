@@ -1,0 +1,16 @@
+{
+  "id": "watch_glass",
+  "like": 433,
+  "name": "old tobit's eyepiece",
+  "desc": "The little lens out of the end of a spyglass, in a brass ring. Everything's slightly clearer than you'd like.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "accuracy": 3,
+  "ac": 13,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 },
+    { "name": "Perception", "value": 10 }
+  ]
+}

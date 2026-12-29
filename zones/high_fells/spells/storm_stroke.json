@@ -1,0 +1,22 @@
+{
+  "id": "storm_stroke",
+  "notes": "Cast by the storm-singer. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "stroke of lightning",
+  "short": "hfsl",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 48,
+  "maxval": 100,
+  "element": "lightning",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s hands you a %s, for %d damage!",
+      "room": "%s hands a %s to %s, for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

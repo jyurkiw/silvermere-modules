@@ -1,0 +1,15 @@
+{
+  "id": "lintel_greaves",
+  "like": 1867,
+  "name": "lintel greaves",
+  "desc": "A pair of stone shells that fit the shin, dressed square at the edges. They don't bend, so you won't either.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 114,
+  "dr": 26,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 37 }
+  ]
+}

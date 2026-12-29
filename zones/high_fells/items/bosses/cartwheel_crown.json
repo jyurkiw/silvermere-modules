@@ -1,0 +1,16 @@
+{
+  "id": "cartwheel_crown",
+  "like": 1866,
+  "name": "cartwheel crown",
+  "desc": "It's a cartwheel, gilded, and it was only ever his little finger's ring until you look at it the right way. It says GARRICK on the hub.",
+  "cost": 20000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 114,
+  "dr": 19,
+  "abilities": [
+    { "name": "AlterHp", "value": 10 },
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 41 }
+  ]
+}

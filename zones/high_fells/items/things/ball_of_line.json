@@ -1,0 +1,10 @@
+{
+  "id": "ball_of_line",
+  "like": 486,
+  "name": "ball of tarred line",
+  "desc": "Eighty yards of thin black line with a lead weight on the end. The other end's round the winch.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

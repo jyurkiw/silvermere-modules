@@ -1,0 +1,15 @@
+{
+  "id": "drover_jack",
+  "like": 854,
+  "name": "drover's jack",
+  "desc": "Bullhide off the high pastures, boiled in tallow. Giants' cattle have thick skins. They need them, with that company.",
+  "cost": 9500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 184,
+  "dr": 19,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}

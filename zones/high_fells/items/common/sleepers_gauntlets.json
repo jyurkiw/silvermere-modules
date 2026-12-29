@@ -1,0 +1,15 @@
+{
+  "id": "sleepers_gauntlets",
+  "like": 1865,
+  "name": "sleeper's gauntlets",
+  "desc": "They're grey, and heavier than steel, and there's a wrinkle over each knuckle.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 80,
+  "dr": 17,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "MinLevel", "value": 39 }
+  ]
+}

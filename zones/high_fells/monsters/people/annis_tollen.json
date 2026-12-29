@@ -1,0 +1,47 @@
+{
+  "id": "annis_tollen",
+  "name": "Annis Tollen",
+  "desc": "Rafe's daughter keeps the bunkhouse. She was eight when the bridge fell. She's got a wooden horse on the shelf over the stove, with its face to the wall.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 300,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 75,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow",
+      "verb": "sweeps",
+      "miss_verb": "swings a broom at",
+      "pct": 100,
+      "accuracy": 100,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Annis Tollen puts out a hand and turns the horse round.",
+  "greeting": "\"Boots off,\" says Annis. \"Any bed that hasn't got somebody in it. Dad'll tell you that it's twopence. It isn't. Don't ask him about the HORSE.\"",
+  "answers": [
+    {
+      "keyword": "HORSE",
+      "text": "\"SHE made it. The engineer. The legs go, look. She went by here that night, after, straight past the window, with a great iron pin on her shoulder, like a spade. She was crying, and she stopped, and she said, it's all right, Annis, it comes apart so that it goes together.\" She turns it round, and back again. \"I told Dad. He said I'd dreamed it.\""
+    },
+    {
+      "keyword": "PIN",
+      "text": "\"As long as your arm. She took it UP the hill. If you'd sold a bridge, you'd go the other way.\""
+    },
+    { "keyword": "BED", "text": "\"There's a draught in the end one. It's where the end was.\"" }
+  ]
+}

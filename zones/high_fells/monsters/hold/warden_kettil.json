@@ -1,0 +1,55 @@
+{
+  "id": "warden_kettil",
+  "notes": "A boss for level 39: design/monsters.md has how its numbers are made.",
+  "name": "Warden Kettil",
+  "desc": "He sat down facing the door, with his axe across his knees and his helmet on, in case. It was the giants' hammers that woke him. He's stone to the eyes, and he's still on watch.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 9600,
+  "maxhp": 2750,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 8,
+  "magicres": 76,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews",
+      "miss_verb": "swings a doorward's axe at",
+      "pct": 70,
+      "accuracy": 126,
+      "min": 44,
+      "max": 116,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "shuts his shield on",
+      "miss_verb": "rams a stone shield at",
+      "pct": 30,
+      "accuracy": 126,
+      "min": 88,
+      "max": 232,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "beard_bead", "pct": 100 },
+    { "item": "wardens_axe", "pct": 20 },
+    { "item": "watch_plate", "pct": 18 },
+    { "item": "fell_steel", "pct": 40 }
+  ],
+  "cash": { "silver": 30, "gold": 960 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Kettil grounds his axe. \"Relieved?\" he says. He looks past you at the door, and there's nobody else to say it. He sits down, and he doesn't get up.",
+  "greeting": "\"WORD,\" says Warden Kettil."
+}

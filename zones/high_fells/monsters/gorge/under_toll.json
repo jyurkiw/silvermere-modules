@@ -1,0 +1,55 @@
+{
+  "id": "under_toll",
+  "notes": "A boss for level 33: design/monsters.md has how its numbers are made.",
+  "name": "Old Underneath",
+  "desc": "He lived under the best bridge in the realm for sixty years and never paid a penny. Then it fell on him. He has the ninth stone of it across his knees, and won't be parted from it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 6900,
+  "maxhp": 2255,
+  "hpregen": 60,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 95,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a fist down on",
+      "miss_verb": "swings a fist at",
+      "pct": 65,
+      "accuracy": 115,
+      "min": 36,
+      "max": 94,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "throws half a lamp post at",
+      "miss_verb": "throws half a lamp post past",
+      "pct": 35,
+      "accuracy": 115,
+      "min": 71,
+      "max": 187,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "troll_slate", "pct": 100 },
+    { "item": "parapet_club", "pct": 22 },
+    { "item": "underneath_shield", "pct": 20 },
+    { "item": "drowned_lamp", "pct": 16 }
+  ],
+  "cash": { "silver": 30, "gold": 560 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Old Underneath lies back in the pool, and it closes over him. It's a sort of roof.",
+  "greeting": "\"It was dry,\" says Old Underneath. \"You wouldn't know what that's like. It was DRY.\""
+}

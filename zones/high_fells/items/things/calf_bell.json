@@ -1,0 +1,10 @@
+{
+  "id": "calf_bell",
+  "like": 486,
+  "name": "calf's bell",
+  "desc": "A bell with a yellow ribbon through the loop. It goes tonk.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold",
+  "limit": 0
+}

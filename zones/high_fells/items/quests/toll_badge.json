@@ -1,0 +1,17 @@
+{
+  "id": "toll_badge",
+  "like": 1205,
+  "name": "toll-keeper's badge",
+  "desc": "TOLL, in brass. You could ask anybody for twopence with this on, and they'd pay before they thought.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 17,
+  "dr": 3,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 34 }
+  ]
+}
