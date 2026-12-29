@@ -140,7 +140,7 @@ The formula's numbers go the same way, in `formula` and `[settings.lair.formula]
 
 ## What it doesn't do
 
-- **Maps don't show a `band` lair's monsters.** `monsters` are told to the tools as a den's are. A band isn't known until the server runs.
+- **Maps show a `band` lair's monsters only when a pack defines them.** One that draws from the stock game's own shows none.
 - **`sm.mock.tick`** doesn't play it: the mock has no costs and nobody walks in.
 - **The game's own rooms** keep the game's own lairs.
 

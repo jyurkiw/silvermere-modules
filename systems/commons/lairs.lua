@@ -505,12 +505,14 @@ function M.lair(t)
   if not l then error(USAGE .. ': ' .. why, 2) end
   l.map, l.room = t.map, t.room
   if at[l.map] and at[l.map][l.room] then error(USAGE .. ': ' .. name(l) .. ' is there already', 2) end
-  -- tools that draw the world are told, for the room's record doesn't say. What's in a band isn't known yet
-  if l.list and sm.define.lair then
+  -- tools that draw the world are told, for the room's record doesn't say
+  if sm.define.lair then
     local kinds = {}
     for i, n in ipairs(l.always) do kinds[i] = n end
-    for _, e in ipairs(l.list) do kinds[#kinds + 1] = e.kind end
-    sm.define.lair{ map = l.map, room = l.room, monsters = kinds, max = l.limit }
+    for _, e in ipairs(l.list or {}) do kinds[#kinds + 1] = e.kind end
+    local b = l.band
+    sm.define.lair{ map = l.map, room = l.room, monsters = kinds, max = l.limit,
+      band = b and { group = b[1], minlevel = b[2], maxlevel = b[3] } or nil }
   end
   if not at[l.map] then
     -- one hook for all of a map's lairs, not one for each
