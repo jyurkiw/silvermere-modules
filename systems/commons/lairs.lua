@@ -294,11 +294,22 @@ local unchecked = {}
 
 local function name(l) return ('the lair in room %d/%d'):format(l.map, l.room) end
 
+-- What's been worked out, by formula and kind: a zone's lairs share their kinds, and mostly their formula
+local known = {}
+
 local function price(l, kind)
   local c = l.costs[kind]
   if not c then
-    c = M.cost(kind, l.formula) or 1
-    l.costs[kind] = c
+    if not l.known then
+      local parts = {}
+      for k, v in pairs(l.formula) do parts[#parts + 1] = k .. '=' .. v end
+      table.sort(parts)
+      local key = table.concat(parts, ' ')
+      known[key] = known[key] or {}
+      l.known = known[key]
+    end
+    c = l.known[kind] or M.cost(kind, l.formula) or 1
+    l.known[kind], l.costs[kind] = c, c
   end
   return c
 end
@@ -557,7 +568,7 @@ end
 -- The spells that lairs' monsters cast and that count for nothing, for neither their records nor M.spell say what
 -- they do: lines, for a pack's tests, and only in a hook. A spell that does no harm is told so, with a 0.
 function M.untold()
-  local out, seen = {}, {}
+  local out, seen, done = {}, {}, {}
   local function look(k, spell, max)
     if not spell or max > 0 or spells[spell] or seen[spell] or (worths[k.number] or {}).cost then return end
     seen[spell] = true
@@ -572,7 +583,8 @@ function M.untold()
           if not e.cost then kinds[#kinds + 1] = e.kind end
         end
         for _, kind in ipairs(kinds) do
-          local k = sm.monster_kind(kind)
+          local k = not done[kind] and sm.monster_kind(kind) or { attacks = {}, spells = {} }
+          done[kind] = true
           for _, a in ipairs(k.attacks) do look(k, a.spell or a.hitspell, a.spell and a.max or 0) end
           for _, s in ipairs(k.spells) do look(k, s.spell, s.max) end
         end
