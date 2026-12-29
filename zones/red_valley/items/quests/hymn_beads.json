@@ -1,0 +1,17 @@
+{
+  "id": "hymn_beads",
+  "like": 165,
+  "name": "curate's beads",
+  "desc": "Beads of baked clay on a bell cord. There are sixty-two and a gap.",
+  "weight": 10,
+  "cost": 200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 8,
+  "dr": 0,
+  "abilities": [
+    { "name": "MagicResist", "value": 3 },
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 10 }
+  ]
+}

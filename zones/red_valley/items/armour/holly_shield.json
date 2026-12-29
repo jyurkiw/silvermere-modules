@@ -1,0 +1,16 @@
+{
+  "id": "holly_shield",
+  "like": 61,
+  "name": "holly shield",
+  "desc": "Boards of box and holly grown together, not nailed. The leaves on the front of it are green, and have a point to make.",
+  "weight": 220,
+  "cost": 650,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 48,
+  "dr": 6,
+  "abilities": [
+    { "name": "MinLevel", "value": 13 },
+    { "name": "Stealth", "value": -5 }
+  ]
+}

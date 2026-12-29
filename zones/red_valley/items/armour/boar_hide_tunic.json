@@ -1,0 +1,15 @@
+{
+  "id": "boar_hide_tunic",
+  "like": 12,
+  "name": "boar-hide tunic",
+  "desc": "Red bristles on the outside, and two thicknesses of hide under them. In the rain it smells of the last owner.",
+  "weight": 400,
+  "cost": 300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 150,
+  "dr": 15,
+  "abilities": [
+    { "name": "MinLevel", "value": 11 }
+  ]
+}

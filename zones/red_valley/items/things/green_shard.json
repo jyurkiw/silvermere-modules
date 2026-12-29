@@ -1,0 +1,9 @@
+{
+  "id": "green_shard",
+  "like": 486,
+  "name": "green-glazed shard",
+  "desc": "A bit of a jug, with a green on it that nobody makes now.",
+  "weight": 5,
+  "cost": 8,
+  "currency": "Gold"
+}

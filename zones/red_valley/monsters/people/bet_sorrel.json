@@ -1,0 +1,47 @@
+{
+  "id": "bet_sorrel",
+  "name": "Bet Sorrel",
+  "desc": "A big woman stirring a bigger pot with what used to be a pit prop. She's got a cleaver in her apron, for the dogs.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 140,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "ladle",
+      "verb": "clouts",
+      "miss_verb": "swings half a pit prop at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 22,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Bet Sorrel goes over with the pot, and the fire goes out.",
+  "greeting": "\"It's stew,\" says Bet. \"It was going to be bacon, only I've had DOGS.\"",
+  "answers": [
+    {
+      "keyword": "DOG",
+      "text": "Bet points the prop at the ladder.",
+      "run": { "lua": "answers.cook", "notes": "Quests (story/side.lua): gives and ends hounds." }
+    },
+    { "keyword": "STEW", "text": "\"There's turnip in it. I'll swear to the turnip.\"" },
+    {
+      "keyword": "BACON",
+      "text": "\"There's any amount of it walking about in the orchards. You go and tell it what it is.\""
+    }
+  ]
+}

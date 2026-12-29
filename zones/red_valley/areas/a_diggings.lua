@@ -7,9 +7,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.diggings')
-local shops = sm.require('packs.red_valley.items.shops')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, D = a.zone, a.rb, a.BAND.DIGGINGS
 
@@ -84,13 +81,13 @@ zone:area {
         m = { id = 'tunnel_7', name = 'The Propped Way', light = -20, spawn = a.NOTHING,
             desc = [[Grey light comes round the corner. A row of hooks has been hammered into the last props for coats, with a name over each. Three of the
               names have a line through them, and nobody has taken those hooks.]] },
-        L = { id = 'daylight', name = 'Daylight', spawn = a.home(people.CORRIE),
+        L = { id = 'daylight', name = 'Daylight', spawn = a.home(sm.id.monster('tam_corrie')),
             desc = [[The tunnel comes out in the open under a beam with a horseshoe on it. Behind you the hill goes up like a wave that has stopped to think.
               In front is a valley, all red and green, a good deal bigger than you'd have guessed.]] },
         C = { id = 'camp_ladder_foot', name = 'The Diggers\' Camp', spawn = a.NOTHING,
             desc = [[Barrows, sieves and boots lie about in the red mud. A row of ladders lashed end to end goes up the face of the slip to the north. There's a
               dog's skull nailed over the bottom rung, looking up.]] },
-        M = { id = 'camp_middle', name = 'The Middle of the Camp', spawn = a.home(people.DIGGER, 2),
+        M = { id = 'camp_middle', name = 'The Middle of the Camp', spawn = a.home(sm.id.monster('digger'), 2),
             desc = [[A dozen huts made of wagon sides stand round a fire pit, and each still says whose wagon it was. It's like living in a street of adverts.
               Washing hangs across from hut to hut. It's all pink.]] },
         V = { id = 'camp_east', name = 'The Diggers\' Camp', spawn = a.NOTHING,
@@ -102,11 +99,11 @@ zone:area {
         U = { id = 'camp_ladder', name = 'On the Ladders', spawn = a.NOTHING,
             desc = [[The ladders lean against the raw face of the slip. They've been tied to a buried tree halfway, and the tree has moved since, so there's a rung
               that you have to do without. Up is the top of the hill. Down there's mud.]] },
-        K = { id = 'cook_fire', name = 'Bet\'s Fire', spawn = a.home(people.COOK),
+        K = { id = 'cook_fire', name = 'Bet\'s Fire', spawn = a.home(sm.id.monster('bet_sorrel')),
             desc = [[The biggest pot you've ever seen hangs over a fire of broken spokes. There's a ring of stones to sit on, and a ring of bones round that, and
               at the edge of the light a ring of eyes that goes out when you look at it.]] },
-        H = { id = 'healer_tent', name = 'Ansa Reed\'s Tent', room_type = 'Shop', shopnum = shops.HEALER, flags = { 'Protected' },
-            spawn = a.keeper(people.HEALER),
+        H = { id = 'healer_tent', name = 'Ansa Reed\'s Tent', room_type = 'Shop', shopnum = sm.id.shop('camp_healer'), flags = { 'Protected' },
+            spawn = a.keeper(sm.id.monster('ansa_reed')),
             desc = [[It's a wagon hood on hazel poles, and it's the only thing in the camp that's white. She boils it. Bandages hang from a line, splints stand in a
               churn, and there are two cots, with a lump of the hill chocking up each short leg.]] },
         Z = { id = 'spoil_heap', name = 'The Spoil Heap', spawn = a.NOTHING,
@@ -115,7 +112,7 @@ zone:area {
         T = { id = 'camp_south', name = 'The Diggers\' Camp', spawn = a.NOTHING,
             desc = [[Shovels stand in a rack here by the hundred, worn down to all sizes, like a family. The track goes down between the huts to the south, and
               the ground shakes, very slightly, every time somebody in the hill drops something.]] },
-        S = { id = 'camp_store', name = 'Dolan\'s Counter', room_type = 'Shop', shopnum = shops.STORE, spawn = a.keeper(people.STOREMAN),
+        S = { id = 'camp_store', name = 'Dolan\'s Counter', room_type = 'Shop', shopnum = sm.id.shop('camp_store'), spawn = a.keeper(sm.id.monster('pike_dolan')),
             desc = [[A tailboard on two barrels makes a counter. Behind it is everything that ever fell off a wagon: hats, hinges, a crate of left boots, a church
               clock's hands. A card says NO QUESTIONS, and under it, NO CREDIT.]] },
         B = { id = 'bunk_house', name = 'The Bunks', flags = { 'Protected' }, spawn = a.NOTHING,
@@ -261,11 +258,11 @@ zone:area {
         R = { id = 'rats_nest', name = 'Under the Nursery Cart', light = -150, spawn = a.lair(D + 8, D + 8, 1, 10),
             desc = [[It was a load of cradles for the market. They've all been used. There's straw in every one, and wool, and bits of glove, and the biggest cradle's in the
               middle with its rockers splayed.]] },
-        G = { id = 'moulds_hall', name = 'Where the Road Goes Through', light = -200, spawn = a.den(kinds.MOULD, 75),
+        G = { id = 'moulds_hall', name = 'Where the Road Goes Through', light = -200, spawn = a.den(sm.id.monster('grandfather_mould'), 75),
             desc = [[The road comes into a round hall that nobody built. The walls are packed as smooth as a pot, by hand, and the prints of the hand are as long as you are. Earth's
               heaped up on every side but the middle, and the middle has been slept in.]],
             on = { tick = tells.boss {
-                kind = kinds.MOULD, every = 4, word = 'jump', damage = { 14, 26 },
+                kind = sm.id.monster('grandfather_mould'), every = 4, word = 'jump', damage = { 14, 26 },
                 warn = 'The ground humps up in a line, and the line\'s running straight for your feet!',
                 room = 'The ground humps up in a line that runs straight at %s!',
                 safe = 'You jump, and the cobbles you were standing on go down a hole.', others = '%s jumps.',

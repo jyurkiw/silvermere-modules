@@ -1,0 +1,53 @@
+{
+  "id": "ansa_reed",
+  "name": "Ansa Reed",
+  "desc": "A thin, freckled woman with splints sticking out of her apron pocket and a row of teeth on a shelf behind her, each with a name on it.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 110,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "splint",
+      "verb": "raps",
+      "miss_verb": "jabs a splint at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 4,
+      "max": 14,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Ansa Reed looks at the wound with interest, and sits down.",
+  "greeting": "\"Crushed, bitten or stung?\" says Ansa. \"Whichever it is, breathe out.\"",
+  "answers": [
+    {
+      "keyword": "STUNG",
+      "text": "\"Vinegar. Then stay out of the orchards. They all come back with a pocketful of apples and a head like a pumpkin.\""
+    },
+    {
+      "keyword": "BIT",
+      "text": "\"By which? The dogs are clean enough. If it was somebody in a NIGHTSHIRT, I want to see it now, please.\""
+    },
+    {
+      "keyword": "NIGHTSHIRT",
+      "text": "\"They don't mean it,\" says Ansa. \"They're looking for the door.\""
+    },
+    {
+      "keyword": "CRUSH",
+      "text": "\"Tam says that it's never happened. I've a jar of what's never happened.\""
+    }
+  ]
+}

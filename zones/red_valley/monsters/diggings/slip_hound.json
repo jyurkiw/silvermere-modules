@@ -1,0 +1,46 @@
+{
+  "id": "slip_hound",
+  "name": "slip hound",
+  "desc": "A lean red dog. It might be a yellow dog under the clay. There's a collar on it, grown into the neck, and it has been its own master for a good many generations.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 310,
+  "maxhp": 92,
+  "hpregen": 9,
+  "energy": 1000,
+  "ac": 34,
+  "dr": 4,
+  "magicres": 40,
+  "bsdefense": 10,
+  "followpct": 70,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1001,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 80,
+      "accuracy": 94,
+      "min": 6,
+      "max": 25,
+      "energy": 1000
+    },
+    {
+      "name": "drag",
+      "verb": "gets a grip on and shakes",
+      "miss_verb": "leaps at",
+      "pct": 20,
+      "accuracy": 94,
+      "min": 13,
+      "max": 32,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s comes slithering down from %s.",
+  "death": "The slip hound lies down in the clay, and is hard to see.",
+  "names": { "before": ["lean", "limping", "grizzled"], "keep": true }
+}

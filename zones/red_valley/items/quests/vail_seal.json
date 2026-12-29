@@ -1,0 +1,19 @@
+{
+  "id": "vail_seal",
+  "like": 163,
+  "name": "Dame Vail's signet",
+  "desc": "An iron ring with a seal on it: a pear tree over a shut gate. If you hold it to the light, the gate's not quite shut.",
+  "weight": 5,
+  "cost": 2500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 14,
+  "dr": 1,
+  "abilities": [
+    { "name": "Dodge", "value": 1 },
+    { "name": "MagicResist", "value": 5 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

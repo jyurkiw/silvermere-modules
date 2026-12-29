@@ -1,0 +1,49 @@
+{
+  "id": "old_gnawer",
+  "name": "toothless gnawer",
+  "desc": "An old rat the size of a sow, grey to the tail. Her teeth went years ago. The others chew her food for her, and she sits on what drops.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 680,
+  "maxhp": 165,
+  "hpregen": 16,
+  "energy": 1000,
+  "ac": 36,
+  "dr": 3,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1008,
+  "attacks": [
+    {
+      "name": "crush",
+      "verb": "sits on",
+      "miss_verb": "tries to sit on",
+      "pct": 40,
+      "accuracy": 88,
+      "min": 13,
+      "max": 34,
+      "energy": 1000
+    },
+    {
+      "name": "claw",
+      "verb": "rakes",
+      "miss_verb": "claws at",
+      "pct": 60,
+      "accuracy": 88,
+      "min": 9,
+      "max": 23,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "wagon_silver", "pct": 50 }
+  ],
+  "arrive": "%s waddles in from %s.",
+  "death": "The toothless gnawer subsides. There were things under her.",
+  "names": { "keep": true }
+}

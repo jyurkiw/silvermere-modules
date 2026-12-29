@@ -1,0 +1,17 @@
+{
+  "id": "rose_cutting",
+  "like": 165,
+  "name": "cutting of Hesper's Pride",
+  "desc": "A dark rose, cut on the slant and tied up in moss, to be worn at the throat. It doesn't wilt.",
+  "weight": 5,
+  "cost": 500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 10,
+  "dr": 0,
+  "abilities": [
+    { "name": "MagicResist", "value": 5 },
+    { "name": "ManaRate", "value": 5 },
+    { "name": "MinLevel", "value": 13 }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ned_garrow",
+  "name": "Ned Garrow",
+  "desc": "An old potter with hands like roots, throwing a jug that he has thrown before. He finishes it, looks at it, and squashes it flat.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 170,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 26,
+  "dr": 2,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "wire",
+      "verb": "takes a cutting wire to",
+      "miss_verb": "whips a cutting wire at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 7,
+      "max": 22,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Ned Garrow's wheel goes round, and round, and stops.",
+  "greeting": "\"If you're here for pots, they've LEFT,\" says Ned. \"If it's about the DRAIN, I don't know anything about a drain.\"",
+  "answers": [
+    {
+      "keyword": "DRAIN",
+      "text": "His foot comes off the treadle.",
+      "run": {
+        "lua": "answers.garrow",
+        "notes": "Quests (story/main.lua): gives gate; ends drain."
+      }
+    },
+    {
+      "keyword": "LEFT",
+      "text": "\"I made a few men, to carry for me. Twenty years on your own, you make what you like. I only ever gave them the one IDEA. Carry it there, put it down, come back for more.\" He looks out at the pit. \"They've had the pit out twice over.\""
+    },
+    {
+      "keyword": "IDEA",
+      "text": "\"You write it on a bit of paper and put it in the mouth. My WIFE showed me. I ought to have written STOP on the back.\""
+    },
+    {
+      "keyword": "WIFE",
+      "text": "He looks toward the kilns.",
+      "run": {
+        "lua": "answers.garrow_kiln",
+        "notes": "Quests (story/side.lua): gives and ends kiln."
+      }
+    },
+    {
+      "keyword": "KILN",
+      "text": "He looks toward the kilns.",
+      "run": {
+        "lua": "answers.garrow_kiln",
+        "notes": "Quests (story/side.lua): gives and ends kiln."
+      }
+    },
+    {
+      "keyword": "SHARD",
+      "text": "\"Green, was it? That's her glaze. Copper and ash, and something she wouldn't tell me.\""
+    }
+  ]
+}

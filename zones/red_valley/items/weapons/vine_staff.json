@@ -1,0 +1,20 @@
+{
+  "id": "vine_staff",
+  "like": 867,
+  "name": "black vine staff",
+  "desc": "A length of old vine, twisted as hard as horn. It's in leaf at the top, and if it's left standing in a corner it leans toward the light.",
+  "cost": 450,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 3,
+  "maxdmg": 13,
+  "speed": 1250,
+  "accuracy": 3,
+  "strreq": 30,
+  "abilities": [
+    { "name": "Mana", "value": 6 },
+    { "name": "MinLevel", "value": 12 },
+    { "name": "Quality", "value": 1 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

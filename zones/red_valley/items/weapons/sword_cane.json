@@ -1,0 +1,21 @@
+{
+  "id": "sword_cane",
+  "like": 633,
+  "name": "under-butler's sword cane",
+  "desc": "An ebony cane with a silver pear for a knob. A quarter turn, and there are three feet of steel in it, very thin and very clean.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 17,
+  "speed": 1350,
+  "accuracy": 5,
+  "strreq": 45,
+  "abilities": [
+    { "name": "BackstabAv", "value": 5 },
+    { "name": "BackstabMax", "value": 6 },
+    { "name": "Critical", "value": 2 },
+    { "name": "MinLevel", "value": 14 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

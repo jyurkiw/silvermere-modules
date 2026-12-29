@@ -8,7 +8,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.red_valley.zone')
-local guests = sm.require('packs.red_valley.monsters.guests')
 
 local MAP = zone.map
 local function at(id) return { map = MAP, room = zone:room(id) } end
@@ -40,8 +39,8 @@ events.define{
     when = { every = { sm.settings().supper_minutes_min or 150, sm.settings().supper_minutes_max or 300 }, players = 1 },
     limit = 60, monsters = 25, first = 'bell',
     sides = {
-        guests = { kinds = { guests.GUEST } },
-        pickers = { kinds = { guests.HUNGRY }, players = true },
+        guests = { kinds = { sm.id.monster('late_guest') } },
+        pickers = { kinds = { sm.id.monster('hungry_picker') }, players = true },
     },
     bands = {
         guests = {
@@ -55,7 +54,7 @@ events.define{
                 if WAITING[room] and not ev.data.met[key] then
                     ev.data.met[key] = true
                     local list = {}
-                    for i = 1, M.PICKERS do list[i] = guests.HUNGRY end
+                    for i = 1, M.PICKERS do list[i] = sm.id.monster('hungry_picker') end
                     ev:band('pickers', list, nil, { map = MAP, room = room })
                     ev:say({ map = MAP, room = room }, 'There\'s a smell of pie, and the trees are full of elbows.', 'red')
                 end
@@ -71,7 +70,7 @@ events.define{
         end, ticks = 2, next = 'walk' },
         walk = { enter = function(ev)
             local list = {}
-            for i = 1, M.GUESTS do list[i] = guests.GUEST end
+            for i = 1, M.GUESTS do list[i] = sm.id.monster('late_guest') end
             if not ev:band('guests', list) then ev:finish('stopped') end
         end, tick = function(ev)
             local _, n = walking(ev)
@@ -103,7 +102,7 @@ events.define{
 
 -- a picker's worth a point to everybody of the killer's who's there
 sm.on('monster_loot', function(m, killer)
-    if m.number ~= guests.HUNGRY or not killer or killer.class == nil then return end
+    if m.number ~= sm.id.monster('hungry_picker') or not killer or killer.class == nil then return end
     local ev = events.running('supper')
     if not ev then return end
     for _, p in ipairs(killer:group()) do

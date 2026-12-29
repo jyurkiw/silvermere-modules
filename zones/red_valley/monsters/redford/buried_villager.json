@@ -1,0 +1,50 @@
+{
+  "id": "buried_villager",
+  "name": "buried villager",
+  "desc": "Somebody in a nightshirt, red from head to foot, with clay where the eyes were. It's looking for something under the furniture. It'll look under you, if you're in the way.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 330,
+  "maxhp": 108,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 31,
+  "dr": 2,
+  "magicres": 42,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1010,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "fists",
+      "verb": "beats on",
+      "miss_verb": "beats at",
+      "pct": 70,
+      "accuracy": 88,
+      "min": 8,
+      "max": 23,
+      "energy": 1000
+    },
+    {
+      "name": "hold",
+      "verb": "takes hold of",
+      "miss_verb": "reaches for",
+      "pct": 30,
+      "accuracy": 88,
+      "min": 11,
+      "max": 28,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "clay_ring", "pct": 6 }
+  ],
+  "arrive": "%s feels its way in from %s.",
+  "death": "The buried villager lies down where it is, and pulls the clay up.",
+  "names": { "before": ["small", "stooping", "barefoot"], "keep": true }
+}

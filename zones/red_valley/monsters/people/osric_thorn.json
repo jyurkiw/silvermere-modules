@@ -1,0 +1,45 @@
+{
+  "id": "osric_thorn",
+  "name": "Osric Thorn",
+  "desc": "A bearded smith at a forge in a hayloft. The horseshoe over the door's at his feet, because that's where the door is.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 3,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "hammer",
+      "verb": "hammers",
+      "miss_verb": "swings a hammer at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 10,
+      "max": 28,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Osric Thorn quenches himself in the trough, and hisses.",
+  "greeting": "\"Iron's from the wagons and the edge is mine,\" says Osric. \"I don't do ploughs. We've nothing left to PLOUGH.\"",
+  "answers": [
+    {
+      "keyword": "PLOUGH",
+      "text": "\"It was thirty acres of beans, where you're standing. About four fathoms down.\""
+    },
+    {
+      "keyword": "WAGON",
+      "text": "\"They'd nails in them for the whole king's army. Somebody was sending somebody a lot of nails.\""
+    }
+  ]
+}

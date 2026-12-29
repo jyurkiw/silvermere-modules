@@ -1,0 +1,16 @@
+{
+  "id": "boar_crest_helm",
+  "like": 36,
+  "name": "boar-crested helm",
+  "desc": "An iron helm with a bronze boar along the top. The boar's back is worn smooth, as if by the hand of somebody who was fond of it.",
+  "weight": 320,
+  "cost": 1000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 82,
+  "dr": 20,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Perception", "value": -5 }
+  ]
+}

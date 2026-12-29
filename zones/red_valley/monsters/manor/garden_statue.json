@@ -1,0 +1,36 @@
+{
+  "id": "garden_statue",
+  "name": "garden nymph",
+  "desc": "A marble girl with a jug. The moss has done nothing for her temper. There's a clean patch on the plinth behind her in the shape of two feet.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 860,
+  "maxhp": 178,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 4,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1041,
+  "attacks": [
+    {
+      "name": "jug",
+      "verb": "swings a stone jug into",
+      "miss_verb": "swings a stone jug at",
+      "pct": 100,
+      "accuracy": 82,
+      "min": 13,
+      "max": 34,
+      "energy": 666
+    }
+  ],
+  "arrive": "%s steps down from a plinth to %s.",
+  "death": "The garden nymph loses her head, and then the rest of herself.",
+  "names": { "before": ["mossy", "chipped"], "keep": true }
+}

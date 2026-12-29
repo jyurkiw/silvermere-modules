@@ -1,0 +1,47 @@
+{
+  "id": "barrow_hound",
+  "name": "barrow hound",
+  "desc": "It was killed to lie at somebody's feet. There's still some hide on it, and a red gold ring through what's left of an ear. It has stopped lying down.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 940,
+  "maxhp": 170,
+  "hpregen": 17,
+  "energy": 1000,
+  "ac": 45,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 70,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1061,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "worries",
+      "miss_verb": "snaps at",
+      "pct": 80,
+      "accuracy": 90,
+      "min": 10,
+      "max": 28,
+      "energy": 500
+    },
+    {
+      "name": "throat",
+      "verb": "goes for the throat of",
+      "miss_verb": "springs at",
+      "pct": 20,
+      "accuracy": 86,
+      "min": 14,
+      "max": 38,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes clicking in from %s.",
+  "death": "The barrow hound falls into its separate bones.",
+  "names": { "before": ["gaunt", "silent"], "keep": true }
+}

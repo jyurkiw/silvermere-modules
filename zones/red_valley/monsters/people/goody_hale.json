@@ -1,0 +1,46 @@
+{
+  "id": "goody_hale",
+  "name": "Goody Hale",
+  "desc": "A very old woman in a rocking chair, in an attic that's her front room now. There are knocks from under the floor, and she raps back with her stick.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 90,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stick",
+      "verb": "raps",
+      "miss_verb": "shakes a stick at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 3,
+      "max": 12,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Goody Hale's chair goes on rocking for a while.",
+  "greeting": "\"Is it about the NOISE?\" says Goody Hale. \"It isn't me, dear. It's downstairs.\"",
+  "answers": [
+    {
+      "keyword": "NOISE",
+      "text": "She raps on the boards. Something raps back, twice.",
+      "run": { "lua": "answers.hale", "notes": "Quests (story/side.lua): gives and ends cellars." }
+    },
+    {
+      "keyword": "SUPPER",
+      "text": "\"I went for the pie. My Walter said that he'd stay and mind the fire.\" She raps. It raps. \"He's minding it.\""
+    }
+  ]
+}

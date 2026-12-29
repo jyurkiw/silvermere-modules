@@ -1,0 +1,9 @@
+{
+  "id": "clay_ring",
+  "like": 486,
+  "name": "ring in a lump of clay",
+  "desc": "It's a thin gold ring, and it's been on somebody's hand. Dolan would take it. You needn't tell him where you had it.",
+  "weight": 5,
+  "cost": 9,
+  "currency": "Gold"
+}

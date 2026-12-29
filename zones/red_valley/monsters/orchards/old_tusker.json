@@ -1,0 +1,50 @@
+{
+  "id": "old_tusker",
+  "name": "old tusker",
+  "desc": "A boar as high as your chest. Both his tusks go right round and point at himself, and he takes that out on other people. Half an arrow sticks out of his shoulder, with moss on it.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 980,
+  "maxhp": 190,
+  "hpregen": 19,
+  "energy": 1000,
+  "ac": 34,
+  "dr": 3,
+  "magicres": 48,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1028,
+  "attacks": [
+    {
+      "name": "gore",
+      "verb": "gores",
+      "miss_verb": "swings his head at",
+      "pct": 65,
+      "accuracy": 88,
+      "min": 7,
+      "max": 22,
+      "energy": 500
+    },
+    {
+      "name": "trample",
+      "verb": "tramples",
+      "miss_verb": "thunders past",
+      "pct": 35,
+      "accuracy": 82,
+      "min": 9,
+      "max": 27,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "boar_hide_tunic", "pct": 15 },
+    { "item": "boar_hide_leggings", "pct": 15 }
+  ],
+  "arrive": "%s shoulders in from %s.",
+  "death": "The old tusker leans on a tree, and the tree goes first.",
+  "names": { "keep": true }
+}

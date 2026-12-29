@@ -1,0 +1,51 @@
+{
+  "id": "amery",
+  "name": "Amery",
+  "desc": "An old gardener, kneeling by a rose bed with a trowel. The roses show through him, a little. He hasn't left any marks where he's kneeling.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 120,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "trowel",
+      "verb": "pokes",
+      "miss_verb": "pokes a trowel at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 4,
+      "max": 14,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Amery goes out like breath off a window.",
+  "greeting": "\"They want CUTTING back,\" says Amery, not looking round. \"I keep saying to the boy.\"",
+  "answers": [
+    {
+      "keyword": "CUT",
+      "text": "Amery sits back on his heels.",
+      "run": { "lua": "answers.amery", "notes": "Quests (story/side.lua): gives and ends roses." }
+    },
+    {
+      "keyword": "ROSE",
+      "text": "\"That's Hesper's Pride, the dark one. She GRAFTED it herself. There was a lady in the west who sent her the stock. They wrote to each other about grafts for years. It's a thing you can say to somebody.\""
+    },
+    {
+      "keyword": "GRAFT",
+      "text": "\"You cut two things and tie them up together in the dark, and you hope. It's mostly the hoping.\""
+    },
+    { "keyword": "BULL", "text": "\"He was going to be a teapot.\"" }
+  ]
+}

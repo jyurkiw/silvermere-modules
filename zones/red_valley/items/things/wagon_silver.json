@@ -1,0 +1,9 @@
+{
+  "id": "wagon_silver",
+  "like": 486,
+  "name": "handful of wagon silver",
+  "desc": "Buckles, harness rings and half a candlestick, all pressed flat.",
+  "weight": 20,
+  "cost": 6,
+  "currency": "Gold"
+}

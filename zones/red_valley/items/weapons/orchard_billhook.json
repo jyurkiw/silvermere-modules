@@ -1,0 +1,19 @@
+{
+  "id": "orchard_billhook",
+  "like": 72,
+  "name": "orchard billhook",
+  "desc": "A hooked blade on a short handle, for branches. It has been kept as sharp as the first day of picking.",
+  "cost": 200,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 4,
+  "maxdmg": 14,
+  "speed": 1400,
+  "accuracy": 2,
+  "strreq": 45,
+  "abilities": [
+    { "name": "BackstabAv", "value": -10 },
+    { "name": "MinLevel", "value": 11 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

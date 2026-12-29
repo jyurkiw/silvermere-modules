@@ -1,0 +1,22 @@
+{
+  "id": "bone_keening",
+  "notes": "Cast by the bone singer. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "verse",
+  "short": "rvbk",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 14,
+  "maxval": 32,
+  "element": "cold",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s sings a %s about you, and it costs you %d!",
+      "room": "%s sings a %s about %s, and it costs them %s!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

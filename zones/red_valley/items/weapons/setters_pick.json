@@ -1,0 +1,17 @@
+{
+  "id": "setters_pick",
+  "like": 936,
+  "name": "prop-setter's pick",
+  "desc": "A short, heavy pick with a new ash handle. Somebody has burned the initials T.C. into it, and somebody else has tried to file them off.",
+  "cost": 60,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 4,
+  "maxdmg": 16,
+  "speed": 1700,
+  "abilities": [
+    { "name": "BackstabAv", "value": -20 },
+    { "name": "MinLevel", "value": 9 },
+    { "name": "Quality", "value": 1 }
+  ]
+}

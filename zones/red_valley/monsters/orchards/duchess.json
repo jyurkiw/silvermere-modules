@@ -1,0 +1,50 @@
+{
+  "id": "duchess",
+  "notes": "The boss of the orchards, for two or three of level 12 or 13. She charges (tells.lua: CLIMB)",
+  "name": "Duchess",
+  "desc": "She won the ribbon at Redford fair as a piglet, and she's still wearing it. She's as big as a hay wain. Every boar in the orchards is a son of hers, or a grandson, or both.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 11000,
+  "maxhp": 720,
+  "hpregen": 25,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 5,
+  "magicres": 52,
+  "bsdefense": 40,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "bite",
+      "verb": "takes a bite out of",
+      "miss_verb": "snaps at",
+      "pct": 60,
+      "accuracy": 82,
+      "min": 5,
+      "max": 13,
+      "energy": 400
+    },
+    {
+      "name": "roll",
+      "verb": "rolls on",
+      "miss_verb": "rolls towards",
+      "pct": 40,
+      "accuracy": 76,
+      "min": 5,
+      "max": 14,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "duchess_ribbon", "pct": 40 },
+    { "item": "boar_hide_tunic", "pct": 40 }
+  ],
+  "arrive": "From %s, %s gets up. It takes a while.",
+  "death": "The Duchess sits down, and then lies down, and a whole row of trees shakes and lets go of its apples."
+}

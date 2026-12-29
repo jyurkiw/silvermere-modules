@@ -1,0 +1,49 @@
+{
+  "id": "topiary_bull",
+  "name": "topiary bull",
+  "desc": "A bull in box and holly, half as big again as a real one. He was the gardener's masterpiece. Nobody has dared to clip him since, and the holly is on the outside.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 1500,
+  "maxhp": 245,
+  "hpregen": 24,
+  "energy": 1000,
+  "ac": 40,
+  "dr": 3,
+  "magicres": 50,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1048,
+  "attacks": [
+    {
+      "name": "horns",
+      "verb": "tosses",
+      "miss_verb": "lowers his horns at",
+      "pct": 60,
+      "accuracy": 88,
+      "min": 11,
+      "max": 29,
+      "energy": 500
+    },
+    {
+      "name": "holly",
+      "verb": "brushes past and tears",
+      "miss_verb": "brushes past",
+      "pct": 40,
+      "accuracy": 90,
+      "min": 8,
+      "max": 21,
+      "energy": 400
+    }
+  ],
+  "items": [
+    { "item": "holly_shield", "pct": 10 }
+  ],
+  "arrive": "%s pushes through from %s.",
+  "death": "The topiary bull topples, and is a pile of hedge.",
+  "names": { "keep": true }
+}

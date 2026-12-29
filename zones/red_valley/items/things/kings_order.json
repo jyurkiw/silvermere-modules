@@ -1,0 +1,9 @@
+{
+  "id": "kings_order",
+  "like": 486,
+  "name": "king's order",
+  "desc": "One sheet of heavy paper, folded small, unfolded, and folded small again, until it has come apart at the corners. It has the king's seal on it, and it could be READ.",
+  "weight": 5,
+  "cost": 0,
+  "currency": "Gold"
+}

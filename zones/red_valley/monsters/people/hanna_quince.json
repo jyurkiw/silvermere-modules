@@ -1,0 +1,90 @@
+{
+  "id": "hanna_quince",
+  "name": "Hanna Quince",
+  "desc": "A round, brown woman like something kept through the winter in straw. She has a mallet, forty barrels and a crossbow, and she knows exactly where each of them is.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 180,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 28,
+  "dr": 2,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "mallet",
+      "verb": "thumps",
+      "miss_verb": "swings a bung mallet at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 8,
+      "max": 24,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Hanna Quince falls against the barrels, and one of them starts to run.",
+  "greeting": "\"It's twenty-two years OLD, it takes the skin off a table, and you're very welcome,\" says Hanna. \"Or have you come about the PIGS, or the WASPS? Or are you one of Marl's, with a QUESTION?\"",
+  "answers": [
+    {
+      "keyword": "QUESTION",
+      "text": "Hanna puts the mallet down.",
+      "run": {
+        "lua": "answers.quince",
+        "notes": "Quests (story/main.lua): gives drain; ends supper."
+      }
+    },
+    {
+      "keyword": "CARD",
+      "text": "Hanna puts the mallet down.",
+      "run": {
+        "lua": "answers.quince",
+        "notes": "Quests (story/main.lua): gives drain; ends supper."
+      }
+    },
+    {
+      "keyword": "SUPPER",
+      "text": "Hanna puts the mallet down.",
+      "run": {
+        "lua": "answers.quince",
+        "notes": "Quests (story/main.lua): gives drain; ends supper."
+      }
+    },
+    {
+      "keyword": "WASP",
+      "text": "She holds up a jar. Something in it hits the lid.",
+      "run": {
+        "lua": "answers.quince_wasps",
+        "notes": "Quests (story/side.lua): gives and ends wasps."
+      }
+    },
+    {
+      "keyword": "PIG",
+      "text": "Hanna looks at her door. It has been a barn door, a cart and a pew, and it has been hit from outside.",
+      "run": {
+        "lua": "answers.quince_sow",
+        "notes": "Quests (story/side.lua): gives and ends sow."
+      }
+    },
+    {
+      "keyword": "OLD",
+      "text": "\"Pressed that autumn. The best there ever was. Dry! It hadn't rained since hay harvest. You'd have thought that the ground was brick.\""
+    },
+    { "keyword": "RAIN", "text": "\"Who told you that? There wasn't a drop.\"" },
+    {
+      "keyword": "JACK",
+      "text": "\"In the big perry pear, top of the wood. He's had my thimble, my buckles and a WIZARD's star. If it shines he'll come for it, and if you're wearing it he'll come for you.\""
+    },
+    {
+      "keyword": "WIZARD",
+      "text": "\"Stout. He went by here in the middle of the night, the wrong way, running, in his slippers.\""
+    }
+  ]
+}

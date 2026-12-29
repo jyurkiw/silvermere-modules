@@ -1,0 +1,16 @@
+{
+  "id": "salamander_gloves",
+  "like": 41,
+  "name": "kiln gauntlets",
+  "desc": "Thick grey gauntlets to the elbow, for taking things out of the fire. The palms are patterned with small scales, and they aren't sewn on.",
+  "weight": 90,
+  "cost": 700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 45,
+  "dr": 6,
+  "abilities": [
+    { "name": "HotDefence", "value": 15 },
+    { "name": "MinLevel", "value": 13 }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bombazine_robe",
+  "like": 289,
+  "name": "black bombazine robe",
+  "desc": "Forty years of black, brushed every night. It stands very straight, and whoever wears it does too.",
+  "weight": 90,
+  "cost": 1300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 95,
+  "dr": 4,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 10 },
+    { "name": "MinLevel", "value": 14 },
+    { "name": "Spellcasting", "value": 5 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aunts_look",
+  "notes": "Cast by the painted aunt. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "look",
+  "short": "rval",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 12,
+  "maxval": 28,
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s gives you a %s that takes %d years off you, or feels like it!",
+      "room": "%s gives a %s to %s, for %s damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

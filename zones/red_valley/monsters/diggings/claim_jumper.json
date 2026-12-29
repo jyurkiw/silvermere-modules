@@ -1,0 +1,52 @@
+{
+  "id": "claim_jumper",
+  "name": "claim jumper",
+  "desc": "A man with a sack, a short pick and a muffler up to his eyes. There are twelve wagons under this hill, and it's his view that they belong to whoever is holding them.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 410,
+  "maxhp": 108,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 38,
+  "dr": 3,
+  "magicres": 45,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 13,
+  "charmres": 65,
+  "genindex": 1003,
+  "attacks": [
+    {
+      "name": "pick",
+      "verb": "swings a pick into",
+      "miss_verb": "swings a pick at",
+      "pct": 70,
+      "accuracy": 90,
+      "min": 10,
+      "max": 27,
+      "energy": 1000
+    },
+    {
+      "name": "boot",
+      "verb": "puts a boot into",
+      "miss_verb": "kicks out at",
+      "pct": 30,
+      "accuracy": 90,
+      "min": 6,
+      "max": 19,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "setters_pick", "pct": 5 },
+    { "item": "diggers_helm", "pct": 6 },
+    { "item": "wagon_silver", "pct": 10 }
+  ],
+  "cash": { "silver": 30, "gold": 3 },
+  "arrive": "%s ducks in from %s.",
+  "death": "The claim jumper drops his sack. It has a kettle in it.",
+  "names": { "before": ["muffled", "broad", "coughing"], "keep": true }
+}

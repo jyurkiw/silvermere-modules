@@ -1,0 +1,17 @@
+{
+  "id": "red_scale_leggings",
+  "like": 25,
+  "name": "red scale leggings",
+  "desc": "Leather sewn with scales of red bronze. They were buried a very long time, and somebody has kept them polished.",
+  "weight": 320,
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 84,
+  "dr": 15,
+  "abilities": [
+    { "name": "Dodge", "value": -3 },
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Stealth", "value": -3 }
+  ]
+}

@@ -6,9 +6,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.redford')
-local shops = sm.require('packs.red_valley.items.shops')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, D = a.zone, a.rb, a.BAND.REDFORD
 
@@ -82,28 +79,28 @@ zone:area {
         A = { id = 'redford_track', name = 'The Track to Redford', spawn = a.NOTHING,
             desc = [[Posts mark the way down over the folds of red clay. Each has a boot nailed to it, for a joke, or so that you'll know what's under you if you step off to
               the side.]] },
-        b = { id = 'redford_sign', name = 'The Edge of Redford', spawn = a.home(people.REDFORDER),
+        b = { id = 'redford_sign', name = 'The Edge of Redford', spawn = a.home(sm.id.monster('redforder')),
             desc = [[A finger of black oak sticks up out of the ground. It's the top of the signpost. REDFORD, it says, PLEASE WALK YOUR HORSES. Beyond it are planks, laid from
               one rooftop to the next.]] },
         w = { id = 'redford_wash', name = 'The Wash House Roof', spawn = a.NOTHING,
             desc = [[There's a spring in the wash house, and the clay didn't stop it: it comes up through the ventilator, warm, and the whole of Redford does its shirts here. A
               tin duck goes round in it.]] },
-        S = { id = 'redford_forge', name = 'The Hayloft Forge', room_type = 'Shop', shopnum = shops.SMITHY, spawn = a.keeper(people.SMITH),
+        S = { id = 'redford_forge', name = 'The Hayloft Forge', room_type = 'Shop', shopnum = sm.id.shop('redford_smithy'), spawn = a.keeper(sm.id.monster('osric_thorn')),
             desc = [[It was the loft over the stables, and you come in by the door they pitched the hay through. The anvil had to be dug up. There are blades along the beam, and
               mail on pegs, and a horse's halter with nothing in it that nobody has liked to take down.]] },
-        H = { id = 'hale_attic', name = 'Goody Hale\'s Attic', spawn = a.home(people.HALE),
+        H = { id = 'hale_attic', name = 'Goody Hale\'s Attic', spawn = a.home(sm.id.monster('goody_hale')),
             desc = [[A rag rug, a kettle, a stuffed owl, and a rocking chair with a view of a chimney. It's as neat as a ship. A trapdoor in the floor has a chest of drawers
               standing on it, and an anvil standing on that.]] },
-        B = { id = 'belfry', name = 'Redford Belfry', spawn = a.home(people.MARL),
+        B = { id = 'belfry', name = 'Redford Belfry', spawn = a.home(sm.id.monster('brother_marl')),
             desc = [[You climb in through the louvres. Three bells hang in here with socks on their clappers. Between them there's a bed, a desk, and a great many hymns with writing
               on the back. A stair goes down into the dark, with a chain across it and a card on the chain: SERVICES AS USUAL.]] },
-        N = { id = 'wrens_roof', name = 'Wren\'s Roof', spawn = a.home(people.WREN),
+        N = { id = 'wrens_roof', name = 'Wren\'s Roof', spawn = a.home(sm.id.monster('wren_dabney')),
             desc = [[New yellow thatch, laid by somebody who takes pride in it. A drawer full of tools stands open on the ridge: a real drawer, from a chest, with a blanket still
               tacked in the bottom and a bit of ribbon.]] },
         R = { id = 'chimney_rope', name = 'A Chimney with a Rope', spawn = a.lair(D + 3, D + 3, 2),
             desc = [[This chimney's a wide one, from a kitchen, and a rope goes down it, hooked over the rim with a stolen church candlestick. The soot has been rubbed off one side. Whoever
               comes and goes by it is about your size.]] },
-        F = { id = 'redford_maypole', name = 'The Green', spawn = a.home(people.REDFORDER),
+        F = { id = 'redford_maypole', name = 'The Green', spawn = a.home(sm.id.monster('redforder')),
             desc = [[The top of the maypole stands up out of the clay, as high as your chest, with ribbons on it. They're new. They dance round it every spring, on planks, and they go
               quietly, on account of the downstairs.]] },
         M = { id = 'redford_mill', name = 'The Mill Loft', spawn = a.NOTHING,
@@ -222,11 +219,11 @@ zone:area {
         J = { id = 'moot_steps', name = 'The Steps of the Moot Hall', light = UNDER, spawn = a.lair(D, D, 2),
             desc = [[There's a queue on the steps, or there was: the clay has kept the places. Each of the hollows has a pair of footprints in it and a small round one beside, where somebody stood
               a money bag down. A bell on a desk goes *ting*, inside.]] },
-        Q = { id = 'moot_hall', name = 'The Moot Hall', light = UNDER, spawn = a.den(kinds.REEVE, 80),
+        Q = { id = 'moot_hall', name = 'The Moot Hall', light = UNDER, spawn = a.den(sm.id.monster('reeve'), 80),
             desc = [[A long room with the king's arms on the wall and a table under them. There's a candle, a slate and a strong box with a slot in the lid. The slate has every house in Redford
               on it, and what each owes, with twenty-two years of interest. It's all been added up correctly.]],
             on = { tick = tells.boss {
-                kind = kinds.REEVE, every = 5, word = 'pay', damage = { 15, 28 },
+                kind = sm.id.monster('reeve'), every = 5, word = 'pay', damage = { 15, 28 },
                 warn = 'The Reeve runs a finger down the slate, stops at your name, and holds out his hand. "Outstanding," he says.',
                 room = 'The Reeve runs a finger down the slate, and holds his hand out to %s.',
                 safe = 'You put five gold crowns in the hand. The Reeve looks about for his pen.', others = '%s pays up.',

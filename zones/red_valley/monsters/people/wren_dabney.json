@@ -1,0 +1,75 @@
+{
+  "id": "wren_dabney",
+  "name": "Wren Dabney",
+  "desc": "A young woman, small and quick, mending a roof that's level with her knees. She has a bit of string round her neck, and whatever's on it is inside her shirt.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 150,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 28,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "mallet",
+      "verb": "raps",
+      "miss_verb": "swings a thatcher's mallet at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 20,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Wren Dabney slides off the roof, which isn't far.",
+  "greeting": "\"Mind where you put your feet, that's the Hales' bedroom,\" says Wren. \"I'm told it used to be a STREET.\"",
+  "answers": [
+    {
+      "keyword": "STREET",
+      "text": "\"I was BORN down there. Best view in Redford, they said. I've only had it from on top.\""
+    },
+    {
+      "keyword": "BORN",
+      "text": "\"The same night. My mother didn't get up. My FATHER was on the road with a wagon, coming home to see me.\" She drives a peg. \"He'd got as far as the cutting.\""
+    },
+    {
+      "keyword": "STAR",
+      "text": "Wren's hand goes to the string.",
+      "run": { "lua": "answers.wren", "notes": "Quests (story/stars.lua): gives and ends cradle." }
+    },
+    {
+      "keyword": "STRING",
+      "text": "Wren's hand goes to it.",
+      "run": { "lua": "answers.wren", "notes": "Quests (story/stars.lua): gives and ends cradle." }
+    },
+    {
+      "keyword": "FATHER",
+      "text": "Wren looks at the hill.",
+      "run": { "lua": "answers.wren", "notes": "Quests (story/stars.lua): gives and ends cradle." }
+    },
+    {
+      "keyword": "NAME",
+      "text": "Wren tests the peg with her thumb.",
+      "run": { "lua": "answers.wren_name", "notes": "Quests (story/main.lua): ends child." }
+    },
+    {
+      "keyword": "LIST",
+      "text": "Wren tests the peg with her thumb.",
+      "run": { "lua": "answers.wren_name", "notes": "Quests (story/main.lua): ends child." }
+    },
+    {
+      "keyword": "VAIL",
+      "text": "\"They say she did for her own village with a mean SUPPER. I say, if you'd been told to come to supper, with no reason given, by her? I'd have stayed in as well.\""
+    },
+    { "keyword": "SUPPER", "text": "\"Half of them won't eat pie to this day.\"" }
+  ]
+}

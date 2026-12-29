@@ -1,0 +1,46 @@
+{
+  "id": "prop_gnawer",
+  "name": "prop gnawer",
+  "desc": "A rat as long as your arm, with orange teeth and sawdust in its whiskers. It isn't hungry. Its teeth grow, and pit props are the right hardness.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 250,
+  "maxhp": 88,
+  "hpregen": 8,
+  "energy": 1000,
+  "ac": 34,
+  "dr": 4,
+  "magicres": 40,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1000,
+  "attacks": [
+    {
+      "name": "gnaw",
+      "verb": "gnaws",
+      "miss_verb": "snaps at",
+      "pct": 75,
+      "accuracy": 95,
+      "min": 6,
+      "max": 19,
+      "energy": 1000
+    },
+    {
+      "name": "run",
+      "verb": "runs up and bites",
+      "miss_verb": "jumps at",
+      "pct": 25,
+      "accuracy": 95,
+      "min": 8,
+      "max": 25,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s scuttles in from %s.",
+  "death": "The prop gnawer rolls over, and its teeth go on for a moment.",
+  "names": { "before": ["fat", "one-eared", "grey"], "keep": true }
+}

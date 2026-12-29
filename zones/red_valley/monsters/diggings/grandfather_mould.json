@@ -1,0 +1,52 @@
+{
+  "id": "grandfather_mould",
+  "notes": "The boss of the buried road, for two of level 11.",
+  "name": "Grandfather Mould",
+  "desc": "A mole, and he fills the road from kerb to kerb. He has no eyes and doesn't miss them. His hands are pink, and each finger ends in a spade. The hill has been his for years, and he can feel you standing on it.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 5200,
+  "maxhp": 470,
+  "hpregen": 20,
+  "energy": 1000,
+  "ac": 38,
+  "dr": 4,
+  "magicres": 50,
+  "bsdefense": 40,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "spade",
+      "verb": "digs a pink hand into",
+      "miss_verb": "shovels a pink hand at",
+      "pct": 70,
+      "accuracy": 76,
+      "min": 5,
+      "max": 14,
+      "energy": 400
+    },
+    {
+      "name": "press",
+      "verb": "leans on",
+      "miss_verb": "leans over",
+      "pct": 30,
+      "accuracy": 72,
+      "min": 6,
+      "max": 18,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "moleskin_gloves", "pct": 35 },
+    { "item": "moleskin_cloak", "pct": 35 },
+    { "item": "wagon_silver", "pct": 100 }
+  ],
+  "cash": { "silver": 60, "gold": 40 },
+  "arrive": "From %s, %s comes up through the floor.",
+  "death": "Grandfather Mould turns over, and a yard of roof comes down on him as if somebody had tucked him in."
+}

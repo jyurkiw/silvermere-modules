@@ -1,0 +1,39 @@
+{
+  "id": "kiln_imp",
+  "name": "kiln imp",
+  "desc": "A thing like a cinder with a grin. Every kiln had one, and the potters left it a crust on the ledge so that nothing would crack. Nobody has left it anything lately.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 560,
+  "maxhp": 112,
+  "hpregen": 11,
+  "energy": 1000,
+  "ac": 43,
+  "dr": 2,
+  "magicres": 52,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 12,
+  "charmres": 65,
+  "genindex": 1032,
+  "attacks": [
+    {
+      "name": "claw",
+      "verb": "scorches",
+      "miss_verb": "grabs at",
+      "pct": 100,
+      "accuracy": 82,
+      "min": 4,
+      "max": 13,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "kiln_spark", "pct": 45 }
+  ],
+  "arrive": "%s hops out of the fire to %s.",
+  "death": "The kiln imp goes out, and leaves a smell of burnt toast.",
+  "names": { "before": ["cackling", "smoking"], "keep": true }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "pike_dolan",
+  "name": "Pike Dolan",
+  "desc": "A narrow man at a counter made of a wagon's tailboard. Everything he sells has been scrubbed, and all of it's still a bit pink.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 120,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 20,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "scales",
+      "verb": "brings the scales down on",
+      "miss_verb": "swings the scales at",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 4,
+      "max": 16,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Pike Dolan dies reaching for the cash box.",
+  "greeting": "\"Dug up or carried in, I BUY it,\" says Dolan. \"I don't ask whose it was. They'd want it back.\"",
+  "answers": [
+    {
+      "keyword": "BUY",
+      "text": "\"Picks, hides, spoons, whatever they had on them. I'm not proud. I'm not dear, either. I'm the only shop on this side of a hill, and I leave you to think about that.\""
+    },
+    {
+      "keyword": "SPOON",
+      "text": "\"Silver, with a pear tree on? That's from the big HOUSE. I've had three. The lad who brought the third had stopped blinking.\""
+    },
+    {
+      "keyword": "HOUSE",
+      "text": "\"South and east, past the apples. They still lay the table.\""
+    }
+  ]
+}

@@ -5,8 +5,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.barrows')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, D = a.zone, a.rb, a.BAND.BARROWS
 
@@ -73,7 +71,7 @@ zone:area {
         W = { id = 'moor_west', name = 'The Edge of the Moor', spawn = a.NOTHING,
             desc = [[The red clay stops, and the moor begins, in one step, like the edge of a carpet. There are the prints of flat clay feet along the edge. On this side there are other prints, barefoot, with long nails, and
               they've stopped just as short.]] },
-        C = { id = 'robbers_camp', name = 'A Camp Without a Fire', flags = { 'Protected' }, spawn = a.home(people.CRAKE),
+        C = { id = 'robbers_camp', name = 'A Camp Without a Fire', flags = { 'Protected' }, spawn = a.home(sm.id.monster('sib_crake')),
             desc = [[A bit of canvas is stretched between two standing stones, on the side that doesn't show from the hill. There's a bedroll, a turf spade with a muffled blade, and coils of rope, and a circle of salt that
               someone has taken great trouble over.]] },
         L = { id = 'lamp_east', name = 'The Lady Stone', spawn = a.wander(D + 1),
@@ -186,24 +184,24 @@ zone:area {
               any of it's different.]],
             [[A wooden cradle stands here in the middle of the floor, dug up and brought in, and scrubbed. There's an amber bead on a string hung over it. It's empty. He's kept a guard on it.]],
         } },
-        A = { id = 'harls_hall', name = 'Harl\'s Hall', light = -50, spawn = a.den(kinds.HARL, 120),
+        A = { id = 'harls_hall', name = 'Harl\'s Hall', light = -50, spawn = a.den(sm.id.monster('harl'), 120),
             desc = [[The roof goes up out of the light. A fire's burning in a trench, with nothing under it, and behind it there's a chair, cut out of the one rock, with a wolf's head on each arm. In the wall behind the chair is a
               small new door, plain oak, with iron on it and red wax on the iron. The chair's been turned to face that.]],
             on = { tick = tells.boss {
-                kind = kinds.HARL, every = 5, word = 'kneel', all = true, damage = { 36, 66 },
+                kind = sm.id.monster('harl'), every = 5, word = 'kneel', all = true, damage = { 36, 66 },
                 warn = 'Harl gets up, takes the horn from the arm of his chair, and fills his chest. All round the hall the dead are getting down on their knees.',
                 safe = 'You get down on your knees. The horn goes over your head like a door off its hinges.', others = '%s kneels.',
                 hit = 'Harl blows the horn, and you\'re the only thing standing up!',
                 phases = {
                     { at = 66, run = function(_, ctx)
-                        a.join(ctx, kinds.THANE, 2, 'Harl raps on the arm of his chair, twice, and two red men step down out of the wall.')
+                        a.join(ctx, sm.id.monster('red_thane'), 2, 'Harl raps on the arm of his chair, twice, and two red men step down out of the wall.')
                     end },
                     { at = 33, run = function(_, ctx)
-                        a.join(ctx, kinds.THANE, 2, '"Mine," says Harl, and two more of them get up off the floor.')
+                        a.join(ctx, sm.id.monster('red_thane'), 2, '"Mine," says Harl, and two more of them get up off the floor.')
                     end },
                 },
             } } },
-        V = { id = 'dames_chamber', name = 'The Last Room', light = -50, flags = { 'Protected' }, spawn = a.home(people.VAIL),
+        V = { id = 'dames_chamber', name = 'The Last Room', light = -50, flags = { 'Protected' }, spawn = a.home(sm.id.monster('dame_vail')),
             desc = [[It's no bigger than a pantry: a shelf, a candle end, a pair of grey gloves folded one in the other. The back of the door has been leaned on until there's a hollow in the oak. The WALL's covered in names, scratched
               with a nail, in a very clear hand, from as high as she could reach down to the floor.]] },
     },

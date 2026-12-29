@@ -1,0 +1,17 @@
+{
+  "id": "camp_store",
+  "notes": "Like the city's armour shop, which adds 100% to a price.",
+  "like": 6,
+  "name": "Dolan's Counter",
+  "items": [
+    { "item": 175, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 176, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 282, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 283, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 570, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 191, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 223, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 269, "stock": 20, "restock": 120, "by": 5 },
+    { "item": 936, "stock": 3, "restock": 240, "by": 1 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "kilnwife",
+  "notes": "The boss of the pits, for three of level 13 or 14. She opens her door (tells.lua: DUCK)",
+  "name": "Kilnwife",
+  "desc": "She was a kiln, round and as tall as a house, and Ned Garrow's wife used to talk to her. She has arms now. Her door's ajar, and it's white inside. She's humming, and she has something for you to get into.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 15500,
+  "maxhp": 780,
+  "hpregen": 30,
+  "energy": 1000,
+  "ac": 42,
+  "dr": 4,
+  "magicres": 55,
+  "bsdefense": 40,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "arm",
+      "verb": "cuffs",
+      "miss_verb": "swings a brick arm at",
+      "pct": 65,
+      "accuracy": 86,
+      "min": 4,
+      "max": 13,
+      "energy": 400
+    },
+    {
+      "name": "coals",
+      "verb": "rakes hot coals over",
+      "miss_verb": "rakes hot coals at",
+      "pct": 35,
+      "accuracy": 80,
+      "min": 4,
+      "max": 11,
+      "energy": 330
+    }
+  ],
+  "items": [
+    { "item": "kiln_iron", "pct": 35 },
+    { "item": "salamander_gloves", "pct": 35 },
+    { "item": "green_shard", "pct": 100 }
+  ],
+  "arrive": "From %s, %s settles onto her bricks.",
+  "death": "The Kilnwife's door falls open. The light in her goes from white to red, and from red to nothing much."
+}

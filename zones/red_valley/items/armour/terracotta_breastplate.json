@@ -1,0 +1,18 @@
+{
+  "id": "terracotta_breastplate",
+  "like": 18,
+  "name": "terracotta breastplate",
+  "desc": "A breastplate of green-glazed clay, as hard as steel, with a thumbprint over the heart. It rings when you tap it.",
+  "weight": 1100,
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 225,
+  "dr": 92,
+  "abilities": [
+    { "name": "Dodge", "value": -12 },
+    { "name": "HotDefence", "value": 10 },
+    { "name": "MinLevel", "value": 13 },
+    { "name": "Stealth", "value": -14 }
+  ]
+}

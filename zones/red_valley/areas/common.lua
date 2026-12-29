@@ -14,7 +14,10 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-local M = { zone = sm.require('packs.red_valley.zone'), rb = rb, BAND = sm.require('packs.red_valley.monsters.common').BAND }
+local M = { zone = sm.require('packs.red_valley.zone'), rb = rb }
+
+-- The first genindex of each sub-zone's monsters (monsters/). The elites are its last, 8 and 9: a room that shouldn't have one stops at 7.
+M.BAND = { DIGGINGS = 1000, REDFORD = 1010, ORCHARDS = 1020, PITS = 1030, GARDENS = 1040, HOUSE = 1050, BARROWS = 1060 }
 
 function M.wander(first, last, n)
     return rb.spawn_group{ group = 'Group13', minlevel = first, maxlevel = last or first, maxmonsters = n or 1, regendelay = 2 }

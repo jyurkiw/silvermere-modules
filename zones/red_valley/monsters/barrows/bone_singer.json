@@ -1,0 +1,44 @@
+{
+  "id": "bone_singer",
+  "name": "bone singer",
+  "desc": "An old woman with a harp strung with hair. She was put in to sing until he slept. She's got as far as the verse with everybody's names in it, and she's looking at you for yours.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 1020,
+  "maxhp": 160,
+  "hpregen": 16,
+  "energy": 1000,
+  "ac": 39,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1064,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "nails",
+      "verb": "plucks at",
+      "miss_verb": "reaches her nails to",
+      "pct": 100,
+      "accuracy": 86,
+      "min": 8,
+      "max": 21,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "bone_keening", "pct": 50 }
+  ],
+  "items": [
+    { "item": "hair_strung_wand", "pct": 4 },
+    { "item": "red_torc", "pct": 8 }
+  ],
+  "arrive": "%s comes in from %s in the middle of a line.",
+  "death": "The bone singer's last string breaks.",
+  "names": { "keep": true }
+}

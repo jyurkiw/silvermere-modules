@@ -6,8 +6,6 @@
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
 local a = sm.require('packs.red_valley.areas.common')
-local people = sm.require('packs.red_valley.monsters.people')
-local kinds = sm.require('packs.red_valley.monsters.manor')
 local tells = sm.require('packs.red_valley.monsters.tells')
 local zone, rb, G, H = a.zone, a.rb, a.BAND.GARDENS, a.BAND.HOUSE
 
@@ -96,10 +94,10 @@ zone:area {
         G = { id = 'manor_gate', name = 'The Gate of Vail Manor', spawn = a.NOTHING,
             desc = [[Two stone pears on two stone posts, and a gate that's been painted this year. It's open. VAIL, it says, and under it on a card, SUPPER AT SEVEN, CARRIAGES NOT REQUIRED. There's a
               lodge on the left with a lamp in the window, and somebody's looking at you over the top of a book.]] },
-        L = { id = 'the_lodge', name = 'The Steward\'s Lodge', flags = { 'Protected' }, spawn = a.home(people.LISLE),
+        L = { id = 'the_lodge', name = 'The Steward\'s Lodge', flags = { 'Protected' }, spawn = a.home(sm.id.monster('corbet_lisle')),
             desc = [[It's a small brown room, with a clock, a desk and one good chair, and a rail with forty walking sticks in it that visitors have left. The visitors' book lies open on the desk with a
               ruler across it. From the window you can see the gate, and the hill, and he has turned the chair to the gate.]] },
-        R = { id = 'rose_garden', name = 'The Rose Garden', spawn = a.home(people.AMERY),
+        R = { id = 'rose_garden', name = 'The Rose Garden', spawn = a.home(sm.id.monster('amery')),
             desc = [[Here somebody's winning. The beds are weeded, the paths are swept, and there are roses in every red there is, down to one that's nearly black. All round the edge, the hedge has got its
               shoulders over the wall.]] },
         B = { id = 'the_bulls_lawn', name = 'The Bull\'s Lawn', spawn = a.lair(G + 8, G + 8, 1, 10),
@@ -183,21 +181,21 @@ zone:area {
         q = { id = 'supper_foot', name = 'The Foot of the Table', spawn = a.NOTHING,
             desc = [[The supper room's laid for two hundred and three. The table goes away from you like a road, with a pie to every six places. There are people in most of the chairs, or there's a way the
               light falls, and they've all got the look of having been told that they mustn't go home yet.]] },
-        Q = { id = 'supper_head', name = 'The Head of the Table', spawn = a.den(kinds.HOUSEKEEPER, 90),
+        Q = { id = 'supper_head', name = 'The Head of the Table', spawn = a.den(sm.id.monster('housekeeper'), 90),
             desc = [[One chair's empty at the head of the table. A tureen as big as a bath is steaming at the sideboard, and beside it a bell rope comes down out of the ceiling, red, with a tassel. There's a
               window, painted over on the inside, on the side that looks to the village.]],
             on = { tick = tells.boss {
-                kind = kinds.HOUSEKEEPER, every = 5, word = 'cut', damage = { 24, 44 },
+                kind = sm.id.monster('housekeeper'), every = 5, word = 'cut', damage = { 24, 44 },
                 warn = 'Mrs Harbottle looks at you, and reaches for the bell rope. It comes down right beside you. "Would somebody," she says, "see to this person?"',
                 room = 'Mrs Harbottle reaches past %s for the bell rope.',
                 safe = 'You cut the bell rope through. She pulls it, and gets a lapful.', others = '%s cuts the bell rope. In a moment there\'s another.',
                 hit = 'The bell rings, and a tray of hot fat comes out of the wall at you, very fast!', element = 'fire',
                 phases = {
                     { at = 70, run = function(_, ctx)
-                        a.join(ctx, kinds.FOOTMAN, 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
+                        a.join(ctx, sm.id.monster('empty_footman'), 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
                     end },
                     { at = 35, run = function(_, ctx)
-                        a.join(ctx, kinds.MAID, 2, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.')
+                        a.join(ctx, sm.id.monster('grey_maid'), 2, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.')
                     end },
                 },
             } } },

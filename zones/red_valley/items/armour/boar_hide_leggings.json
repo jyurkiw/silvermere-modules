@@ -1,0 +1,15 @@
+{
+  "id": "boar_hide_leggings",
+  "like": 23,
+  "name": "boar-hide leggings",
+  "desc": "Leggings of red boar hide, laced up the back with gut. You'd go through brambles in these and not notice.",
+  "weight": 90,
+  "cost": 180,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 36,
+  "dr": 5,
+  "abilities": [
+    { "name": "MinLevel", "value": 11 }
+  ]
+}

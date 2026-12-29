@@ -1,0 +1,17 @@
+{
+  "id": "livery_coat",
+  "like": 289,
+  "name": "plum livery coat",
+  "desc": "A long coat of plum-coloured cloth with pear-tree buttons. The shoulders keep their shape when there's nobody in it, and now and then one of them shrugs.",
+  "weight": 80,
+  "cost": 700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 88,
+  "dr": 2,
+  "abilities": [
+    { "name": "Magical", "value": 1 },
+    { "name": "Mana", "value": 5 },
+    { "name": "MinLevel", "value": 13 }
+  ]
+}

@@ -7,7 +7,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local events = sm.require('packs.events.events')
 local zone = sm.require('packs.red_valley.zone')
-local digs = sm.require('packs.red_valley.monsters.diggings')
 
 local MAP = zone.map
 local WEST, EAST = zone:room('the_wet_place'), zone:room('the_long_props')
@@ -45,7 +44,7 @@ end
 -- something that was in there and didn't care for it
 local function comes_out(room)
     if #sm.room.monsters(MAP, room) >= 3 then return end
-    local kind = math.random(3) == 1 and digs.MUDCREEPER or digs.GNAWER
+    local kind = math.random(3) == 1 and sm.id.monster('mudcreeper') or sm.id.monster('prop_gnawer')
     if sm.room.spawn(MAP, room, { monster = kind, no_delay = true, crowd = true }) then
         sm.room.tell(MAP, room, 'The earth bulges, and something that was in it isn\'t.', 'red')
     end

@@ -175,7 +175,7 @@ fn a_lost_key_is_lent_again() {
             ("packs/zz/pack.toml", ZZ),
             (
                 "packs/zz/zz.lua",
-                "local s = sm.require('packs.red_valley.story.main')
+                "local s = sm.require('packs.red_valley.story.main').story
                 sm.command{ word = 'zzfar', run = function(p)
                     for _, k in ipairs{ 'props', 'wagon', 'names', 'supper', 'drain', 'gate' } do
                         s.quests.start(p, k) s.quests.finish(p, k)

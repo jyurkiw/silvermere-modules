@@ -1,0 +1,17 @@
+{
+  "id": "wolfskin",
+  "like": 56,
+  "name": "red lord's wolfskin",
+  "desc": "A whole wolf, with the head left on for a hood. It's a bigger wolf than there are.",
+  "weight": 200,
+  "cost": 1300,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 28,
+  "dr": 4,
+  "abilities": [
+    { "name": "AlterHp", "value": 6 },
+    { "name": "ColdDefence", "value": 15 },
+    { "name": "MinLevel", "value": 15 }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "grey_maid",
+  "name": "grey maid",
+  "desc": "You can see the wallpaper through her. She's dusting, and wherever the cloth goes there's more dust than before. She'll be in trouble for it, and she knows whose boots those are.",
+  "gender": "she",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 1,
+  "exp": 820,
+  "maxhp": 140,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 41,
+  "dr": 0,
+  "magicres": 55,
+  "bsdefense": 10,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 1051,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "cold",
+      "verb": "puts a cold hand through",
+      "miss_verb": "reaches into",
+      "pct": 100,
+      "accuracy": 86,
+      "min": 7,
+      "max": 20,
+      "energy": 500
+    }
+  ],
+  "spells": [
+    { "spell": "maids_dust", "pct": 45 }
+  ],
+  "items": [
+    { "item": "vail_spoon", "pct": 20 }
+  ],
+  "arrive": "%s comes through the wall from %s.",
+  "death": "The grey maid drops a curtsy, and goes on dropping.",
+  "names": { "before": ["weeping", "silent"], "keep": true }
+}

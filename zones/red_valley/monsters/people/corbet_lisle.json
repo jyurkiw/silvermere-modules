@@ -1,0 +1,109 @@
+{
+  "id": "corbet_lisle",
+  "name": "Corbet Lisle",
+  "desc": "A tall old man in a steward's black coat, brushed until there's more brush than coat. He keeps the lodge, and the gate, and the visitors' book. The last name in the book is the king's messenger's.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 10,
+  "exp": 40,
+  "maxhp": 160,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 1,
+  "magicres": 60,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stick",
+      "verb": "strikes",
+      "miss_verb": "raises a stick to",
+      "pct": 100,
+      "accuracy": 70,
+      "min": 6,
+      "max": 20,
+      "energy": 600
+    }
+  ],
+  "arrive": "From %s, %s walks in.",
+  "death": "Corbet Lisle enters the time in the book, and puts down the pen.",
+  "greeting": "\"Her ladyship isn't receiving,\" says the old man. \"Name? And your BUSINESS?\"",
+  "answers": [
+    {
+      "keyword": "BUSINESS",
+      "text": "Lisle opens the visitors' book, and doesn't dip the pen.",
+      "run": {
+        "lua": "answers.lisle",
+        "notes": "Quests (story/main.lua): gives and ends order, lamps; gives wall; ends gate."
+      }
+    },
+    {
+      "keyword": "ORDER",
+      "text": "Lisle closes the visitors' book.",
+      "run": {
+        "lua": "answers.lisle",
+        "notes": "Quests (story/main.lua): gives and ends order, lamps; gives wall; ends gate."
+      }
+    },
+    {
+      "keyword": "DAME",
+      "text": "Lisle closes the visitors' book.",
+      "run": {
+        "lua": "answers.lisle",
+        "notes": "Quests (story/main.lua): gives and ends order, lamps; gives wall; ends gate."
+      }
+    },
+    {
+      "keyword": "SPOON",
+      "text": "Lisle's eyebrows go up, both together.",
+      "run": {
+        "lua": "answers.lisle_silver",
+        "notes": "Quests (story/side.lua): gives and ends silver."
+      }
+    },
+    {
+      "keyword": "SILVER",
+      "text": "Lisle's eyebrows go up, both together.",
+      "run": {
+        "lua": "answers.lisle_silver",
+        "notes": "Quests (story/side.lua): gives and ends silver."
+      }
+    },
+    {
+      "keyword": "CARD",
+      "text": "\"I wrote them out. A hundred and one households. I handed them to the BOY to take round.\" He straightens the book. \"I ought to have gone myself. People came if I went myself.\""
+    },
+    {
+      "keyword": "BOY",
+      "text": "\"He did as he was told. He said supper, and pie. That's what he'd been told.\""
+    },
+    {
+      "keyword": "HOUSE",
+      "text": "\"Mrs HARBOTTLE has the house in hand. I shouldn't disturb her. It's the evening of the supper, you see. It has been for some time.\""
+    },
+    {
+      "keyword": "HARBOTTLE",
+      "text": "\"Forty years with the family. If she rings, they come. I'd not let her ring.\""
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "Lisle turns back a good many pages.",
+      "run": {
+        "lua": "answers.answer_lisle",
+        "notes": "What Lisle makes of the Marshal's army being relieved (winter_march), or not yet."
+      }
+    },
+    {
+      "keyword": "GARDEN",
+      "text": "\"AMERY has let it get away from him. He was always too fond of it.\""
+    },
+    {
+      "keyword": "AMERY",
+      "text": "\"By the roses. He passed on in the third winter, and I don't believe he's noticed.\""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "redford_smithy",
+  "notes": "Like the city's armour shop, which adds 100% to a price.",
+  "like": 6,
+  "name": "The Hayloft Forge",
+  "items": [
+    { "item": 64, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 65, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 71, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 87, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 91, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 78, "stock": 3, "restock": 180, "by": 1 },
+    { "item": 14, "stock": 2, "restock": 240, "by": 1 },
+    { "item": 24, "stock": 2, "restock": 240, "by": 1 },
+    { "item": 34, "stock": 2, "restock": 240, "by": 1 },
+    { "item": 42, "stock": 2, "restock": 240, "by": 1 },
+    { "item": 50, "stock": 2, "restock": 240, "by": 1 },
+    { "item": 61, "stock": 2, "restock": 240, "by": 1 }
+  ]
+}

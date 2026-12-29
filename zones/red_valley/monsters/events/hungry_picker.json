@@ -1,0 +1,37 @@
+{
+  "id": "hungry_picker",
+  "name": "hungry picker",
+  "desc": "He has been picking for twenty-two years without his dinner. He isn't interested in you. He's interested in what's in the dish.",
+  "gender": "it",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 380,
+  "maxhp": 100,
+  "hpregen": 0,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 42,
+  "bsdefense": 10,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 65,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "hook",
+      "verb": "hooks",
+      "miss_verb": "swings a picking hook at",
+      "pct": 100,
+      "accuracy": 88,
+      "min": 9,
+      "max": 27,
+      "energy": 1000
+    }
+  ],
+  "arrive": "%s drops out of a tree to %s.",
+  "death": "The hungry picker falls down, and his hand goes on reaching.",
+  "names": { "before": ["ragged", "long-armed", "whining"], "keep": true }
+}
