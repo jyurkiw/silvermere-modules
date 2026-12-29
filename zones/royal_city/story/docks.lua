@@ -18,9 +18,9 @@ story:quest{
             .. 'the gate, and tell me if that chain\'s been let down."',
     },
     waiting = '"Lightermen, on the quays and the barges," says Moll Carver. "And the chain house. Don\'t stand on the ledge past it."',
-    objectives = { kill('lighters', 14, 'Night lightermen stopped', 'night_lighterman', 'bargemaster') },
+    objectives = { kill('lighters', 14, 'Night lightermen stopped', 'royal_city_monsters:night_lighterman', 'royal_city_monsters:bargemaster') },
     places = { see('chain', 'chain_house', 'The chain house') },
-    bring = { item('bill_of_lading', 1, 'a bill of lading') },
+    bring = { item('royal_city_monsters:bill_of_lading', 1, 'a bill of lading') },
     done = {
         'She reads the bill at arm\'s length, and then again, up close. "Oranges," she says. "I told a dying man there weren\'t any oranges."',
         '"There\'s somebody out there, selling to us. There\'s farms. There\'s trees with fruit on." She gets the seal out of a sock. "Take it, before I start to '
@@ -37,8 +37,8 @@ story:quest{
     ask = '"They were robbed of them," says Nell. "People take them, off the quay. So they get up. Put them down for me, and bring me what pennies they\'ve got. I\'ll '
         .. 'see that they get back to somebody."',
     waiting = '"They come up by the piers," says Nell. "I leave the lamp."',
-    objectives = { kill('drowned', 12, 'Drowned laid down', 'drowned_man') },
-    bring = { item('river_penny', 6, 'a river penny') },
+    objectives = { kill('drowned', 12, 'Drowned laid down', 'royal_city_monsters:drowned_man') },
+    bring = { item('royal_city_monsters:river_penny', 6, 'a river penny') },
     done = 'She counts them out on the table, two and two and two. "That\'s mine seen to," she says. Then she gets up and turns down the lamp, and sits in the other '
         .. 'chair.',
     pay = { exp = 110000, gold = 20 },

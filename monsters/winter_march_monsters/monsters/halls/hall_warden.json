@@ -1,0 +1,52 @@
+{
+  "id": "hall_warden",
+  "notes": "An elite for level 44: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "hall-warden",
+  "desc": "Each hall had a warden, to stand at the door and ask people their names. There isn't any door. He stands where it was. You can see the hinge-post beside him, and he puts his hand on it, sometimes, to lean.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1440,
+  "maxhp": 920,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 70,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6035,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a two-handed axe down on",
+      "miss_verb": "swings a two-handed axe at",
+      "pct": 75,
+      "accuracy": 128,
+      "min": 38,
+      "max": 100,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "slams a shield into",
+      "miss_verb": "shoves a shield at",
+      "pct": 25,
+      "accuracy": 128,
+      "min": 25,
+      "max": 66,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "wardens_shield", "pct": 5 },
+    { "item": "bearded_axe", "pct": 6 }
+  ],
+  "cash": { "silver": 20, "gold": 132 },
+  "arrive": "%s comes in from %s.",
+  "death": "The warden goes down across the threshold. You'll have to step over him. He'd thought of that.",
+  "names": { "before": ["silver-haired", "broad", "grim"], "keep": true }
+}

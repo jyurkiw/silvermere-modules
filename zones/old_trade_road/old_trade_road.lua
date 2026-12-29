@@ -23,10 +23,7 @@ local M = {}
 -- the map: its number is given the first time and kept in ids.lock
 M.MAP = sm.id.map('old_trade_road')
 
-sm.require('packs.old_trade_road.toad_venom')
-sm.require('packs.old_trade_road.farm.bloods')
 sm.require('packs.old_trade_road.war_shaman_fight')
-sm.require('packs.old_trade_road.berserk')
 local goatpath = sm.require('packs.old_trade_road.goatpath')
 
 -- the corn maze, from its own tables

@@ -192,10 +192,10 @@ zone:area {
                 hit = 'The bell rings, and a tray of hot fat comes out of the wall at you, very fast!', element = 'fire',
                 phases = {
                     { at = 70, run = function(_, ctx)
-                        a.join(ctx, sm.id.monster('empty_footman'), 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
+                        a.join(ctx, sm.id.monster('red_valley_monsters:empty_footman'), 2, '"Footmen!" says Mrs Harbottle. Two coats get up from the table.')
                     end },
                     { at = 35, run = function(_, ctx)
-                        a.join(ctx, sm.id.monster('grey_maid'), 2, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.')
+                        a.join(ctx, sm.id.monster('red_valley_monsters:grey_maid'), 2, '"Girls!" says Mrs Harbottle, and she isn\'t humming any more.')
                     end },
                 },
             } } },

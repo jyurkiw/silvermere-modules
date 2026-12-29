@@ -5,10 +5,10 @@ return {
         '"ROYAL STORES. FOURWAYS TO THE PASS. 40 WAGONS. BREAD, FLOUR, HERRINGS, BOOTS (60 PR). TO BE GIVEN INTO THE HAND OF THE MARSHAL.',
         'NO ORDER RECEIVED FOR THE ABOVE. SENT ON MY OWN WORD, THERE BEING FOUR THOUSAND MEN UP THERE. J. TALLOW, Q\'MASTER."',
         'And under that, in pencil, another hand: "Night coming on. Snow. We can see their fires. Through by morning. H. Dray."' },
-    roll_leaf = {
+    ['winter_march_monsters:roll_leaf'] = {
         'Abel, Jn. Abel, Wm. Acton. Adder. It goes on like that to the foot of the page, and over. Beside each there\'s a village.',
         'Somebody has read down it with a finger, very often, before it was lost. The margin\'s grey.' },
-    unsent_letter = {
+    ['winter_march_monsters:unsent_letter'] = {
         'You could READ it here. But they were hung on a tree, she says, so that somebody would come by and say them out loud. It ought to be there.' },
     half_stave = {
         'It\'s the left half. If you\'ve the other you could read it. You can tell that there were three words, and that they meant them.' },

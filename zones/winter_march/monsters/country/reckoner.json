@@ -42,8 +42,8 @@
     }
   ],
   "items": [
-    { "item": "bailiffs_rod", "pct": 8 },
-    { "item": "white_gloves", "pct": 8 }
+    { "item": "winter_march_monsters:bailiffs_rod", "pct": 8 },
+    { "item": "winter_march_monsters:white_gloves", "pct": 8 }
   ],
   "cash": { "silver": 20, "gold": 192 },
   "arrive": "%s comes in from %s.",

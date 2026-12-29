@@ -1,0 +1,51 @@
+{
+  "id": "gin_bruiser",
+  "notes": "A common one for level 30: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "gin bruiser",
+  "desc": "Nineteen stone of doorman, with a jug on a string round his neck. He doesn't feel much. He's mistaken you for somebody who owes him money.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 420,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4403,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clouts",
+      "miss_verb": "swings a fist like a ham at",
+      "pct": 80,
+      "accuracy": 109,
+      "min": 19,
+      "max": 51,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "smashes a jug on",
+      "miss_verb": "swings a jug at",
+      "pct": 20,
+      "accuracy": 109,
+      "min": 42,
+      "max": 112,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "bruisers_belt", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 22 },
+  "arrive": "%s comes in from %s.",
+  "death": "The bruiser says \"Hang on,\" quite clearly, and falls on his back.",
+  "names": { "before": ["swaying", "purple", "enormous"], "keep": true }
+}

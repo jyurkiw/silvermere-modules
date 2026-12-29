@@ -1,0 +1,5 @@
+name = "old_trade_road_monsters"
+version = "0.1.0"
+description = "The ordinary monsters of the Old Trade Road, with what they drop and cast, for any zone to use"
+requires = ">=1"
+origin = "github.com/jyurkiw/silvermere-modules"

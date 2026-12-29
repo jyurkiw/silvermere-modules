@@ -714,8 +714,9 @@ local ARCHER = monsters.build_monster {
 - **The engineer** adds `answers = { { 'BRIDGE', '...' }, { 'REPAIRS', '...' } }` to its
   `greeting`, and `build_monster` writes the talk block.
 
-In the pack each of them is a JSON file with these same fields, such as
-`monsters/road/royal_army_archer.json`, so the pack editor can open it too. The server reads the JSON
+In the repository each of them is a JSON file with these same fields, such as
+`monsters/old_trade_road_monsters/monsters/road/royal_army_archer.json` (the road's ordinary monsters are
+a pack of their own, so another zone can use them), so the pack editor can open it too. The server reads the JSON
 before any of the Lua, and the Lua asks for the number by the id:
 
 ```lua

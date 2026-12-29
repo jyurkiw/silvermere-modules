@@ -1,0 +1,43 @@
+{
+  "id": "lead_foreman",
+  "notes": "An elite for level 24: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "lead-gang foreman",
+  "desc": "A thief with a gang, and a set of plans. He has the town's roofs drawn out and priced. He's got as far as the moot hall. He has an adze, and lead on his knuckles.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 540,
+  "maxhp": 456,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 999,
+  "charmres": 85,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "chops",
+      "miss_verb": "swings an adze at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 19,
+      "max": 51,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "roof_lead", "pct": 100 },
+    { "item": "thief_line", "pct": 9 },
+    { "item": "gutter_coif", "pct": 6 },
+    { "item": "slaters_hammer", "pct": 9 }
+  ],
+  "cash": { "silver": 20, "gold": 42 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The lead-gang foreman goes through a roof that he took the lead off himself."
+}

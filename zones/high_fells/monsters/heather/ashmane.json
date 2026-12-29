@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "wolf_pelt", "pct": 100 },
+    { "item": "high_fells_monsters:wolf_pelt", "pct": 100 },
     { "item": "ashmane_cloak", "pct": 22 },
     { "item": "emberfang", "pct": 18 },
     { "item": "cinder_ring", "pct": 16 }

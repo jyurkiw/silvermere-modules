@@ -82,6 +82,20 @@ None yet.
 | [renew_buffs](systems/renew_buffs) | Every buff can be cast again before it runs out. The stock game renews most, but the ones that raise a stat or maximum hit points (song of might) fail while they're still on and take the mana anyway; with this their time starts over, and the stat stays what one cast gives. Needs silvermere-lua's `c.renew` on the `cast` hook. |
 | [rng_guard](systems/rng_guard) | RNG_guard: every pack's scripts draw from a random stream of their own, so mods never take the numbers the stock game would have used, and a seeded server (`game.rng_seed`) gives the stock game the same numbers with mods or without. Install it to turn it on, remove it to turn it off; its `seed` setting makes the scripts' stream repeat. Needs silvermere-lua's `silvermere_rng_guard` (the server's `rng_guard` feature, on by default). |
 
+### Monsters
+
+A zone's ordinary monsters, with what they drop and cast, in a pack of their own so that any zone can use them. A zone's bosses, its people and who comes with its events stay with it. Installed alone they put nothing in the world, and a zone's install brings its own.
+
+| Pack | What it adds |
+|---|---|
+| [high_fells_monsters](monsters/high_fells_monsters) | The 38 ordinary monsters of the High Fells, levels 33 to 42. |
+| [old_trade_road_monsters](monsters/old_trade_road_monsters) | The 31 ordinary monsters of the Old Trade Road. |
+| [red_valley_monsters](monsters/red_valley_monsters) | The 36 ordinary monsters of the Red Valley, levels 10 to 16. Needs `commons`. |
+| [royal_city_monsters](monsters/royal_city_monsters) | The 58 ordinary monsters of Highcrown, levels 26 to 34. |
+| [sallow_mere_monsters](monsters/sallow_mere_monsters) | The 33 ordinary monsters of the Sallow Mere, levels 20 to 28. Needs `commons`. |
+| [west_wood_monsters](monsters/west_wood_monsters) | The 31 ordinary monsters of the Shut Wood, levels 15 to 22. Needs `commons`. |
+| [winter_march_monsters](monsters/winter_march_monsters) | The 44 ordinary monsters of the Winter March, levels 40 to 50. |
+
 ### Tools
 
 | Pack | What it adds |
@@ -92,6 +106,8 @@ None yet.
 | [room_command](tools/room_command) | Commands for operators (the sysop or a game operator): `#room` shows the map and room number you stand in. Needs silvermere-lua's PR #38. |
 
 [`tools/zonemap.py`](tools/zonemap.py) isn't a pack: it lays a zone's rooms out on a grid and draws them, so two rooms never land on one spot (`python tools/zonemap.py`).
+
+[`tools/move_monster_ids.py`](tools/move_monster_ids.py) isn't one either. A server that had a zone before its monsters were a pack of their own (zones before 0.3.0, `old_trade_road` before 0.42.0) runs it once on its `ids.lock`, stopped and before updating, so characters keep what those monsters dropped.
 
 ### Zones
 
@@ -149,6 +165,18 @@ silvermere scripts install jyurkiw/silvermere-modules:systems/pets
 silvermere scripts install jyurkiw/silvermere-modules:systems/quest_tracker   # pack tables on PostgreSQL
 silvermere scripts install jyurkiw/silvermere-modules:systems/realm   # with commons, quest_tracker
 silvermere scripts install jyurkiw/silvermere-modules:systems/rng_guard
+```
+
+Monsters, for a pack of your own (a zone brings what it needs):
+
+```bash
+silvermere scripts install jyurkiw/silvermere-modules:monsters/high_fells_monsters
+silvermere scripts install jyurkiw/silvermere-modules:monsters/old_trade_road_monsters
+silvermere scripts install jyurkiw/silvermere-modules:monsters/red_valley_monsters   # with commons
+silvermere scripts install jyurkiw/silvermere-modules:monsters/royal_city_monsters
+silvermere scripts install jyurkiw/silvermere-modules:monsters/sallow_mere_monsters   # with commons
+silvermere scripts install jyurkiw/silvermere-modules:monsters/west_wood_monsters   # with commons
+silvermere scripts install jyurkiw/silvermere-modules:monsters/winter_march_monsters
 ```
 
 Tools:

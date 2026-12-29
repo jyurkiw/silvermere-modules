@@ -188,7 +188,7 @@ local LANDING = zone:area{
             heron has been using the top of the frame to be sick from.]] },
         R = { id = 'hatch_south', name = 'The South Hatch', spawn = HERD, desc = [[The last drain runs out here, through a hatch, into a creek with no other side that you can see. HATCH THREE, it says. RAISE
             IF. Somebody has had the rest of the board for firewood.]] },
-        O = { id = 'bullocks_island', name = 'The Bullocks\' Island', spawn = kit.elite(sm.id.monster('bell_bullock'), { sm.id.monster('bog_bullock') }, 3), desc = [[Here's a hump of dry ground, trodden to powder, the size of a barn floor.
+        O = { id = 'bullocks_island', name = 'The Bullocks\' Island', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:bell_bullock'), { sm.id.monster('sallow_mere_monsters:bog_bullock') }, 3), desc = [[Here's a hump of dry ground, trodden to powder, the size of a barn floor.
             They all stand on it at night, with their tails out and their horns in. There's a drinking trough, and it says SALLOW MARKET on the side. It
             has been filled, by somebody, today.]] },
     },

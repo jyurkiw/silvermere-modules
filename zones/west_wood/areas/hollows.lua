@@ -9,7 +9,7 @@ local rb = kit.rb
 
 local WILD, SPUN = kit.wild(2200, 2202, 1), kit.wild(2200, 2202, 2)
 local SPINNERS, CAUGHT = kit.lair(2200, 2200, 2), kit.lair(2201, 2202, 2)
-local WEAVER = kit.elite(sm.id.monster('thrums_daughter'), { sm.id.monster('hollow_spinner'), sm.id.monster('silk_bound') }, 2)
+local WEAVER = kit.elite(sm.id.monster('west_wood_monsters:thrums_daughter'), { sm.id.monster('west_wood_monsters:hollow_spinner'), sm.id.monster('west_wood_monsters:silk_bound') }, 2)
 local DIM, DARK = -100, -200
 
 zone:area{

@@ -32,8 +32,8 @@
     }
   ],
   "items": [
-    { "item": "eel_skin", "pct": 25 },
-    { "item": "eel_belt", "pct": 5 }
+    { "item": "sallow_mere_monsters:eel_skin", "pct": 25 },
+    { "item": "sallow_mere_monsters:eel_belt", "pct": 5 }
   ],
   "arrive": "From %s, %s comes in.",
   "death": "The river eel goes slack, and the water moves it along."

@@ -27,8 +27,8 @@ M.raiders = {
         -- what lives along the way: the stock gnolls and hobgoblin, the orc sentry and the wild dog, and the road's own.
         -- The war bands round Fourways are of these kinds too
         northern.GNOLL_SCOUT, northern.GNOLL_AXEMAN, northern.HOBGOBLIN, 18, 50,
-        sm.id.monster('goblin_tribesman'), sm.id.monster('goblin_hexer'), sm.id.monster('goblin_stalker'), sm.id.monster('giant_cane_toad'),
-        sm.id.monster('giant_poison_toad'), sm.id.monster('carniverous_giant_cicada'),
+        sm.id.monster('old_trade_road_monsters:goblin_tribesman'), sm.id.monster('old_trade_road_monsters:goblin_hexer'), sm.id.monster('old_trade_road_monsters:goblin_stalker'), sm.id.monster('old_trade_road_monsters:giant_cane_toad'),
+        sm.id.monster('old_trade_road_monsters:giant_poison_toad'), sm.id.monster('old_trade_road_monsters:carniverous_giant_cicada'),
         -- who waits for the supply wagon
         sm.require('packs.old_trade_road.wagon.wagon_monsters').AMBUSHER,
         -- and the tribes, as in the raid

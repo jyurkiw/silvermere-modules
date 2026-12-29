@@ -16,9 +16,9 @@ story:quest{
             .. 'royal granary, that\'s been empty for six years, and tell me what they\'re standing on."',
     },
     waiting = '"The lanes, for the weights," says Joan Tully. "And the threshing floor. It\'s in the middle. Take a good look down."',
-    objectives = { kill('measure', 12, 'Short-measure men stopped', 'measure_man', 'granary_bailiff') },
+    objectives = { kill('measure', 12, 'Short-measure men stopped', 'royal_city_monsters:measure_man', 'royal_city_monsters:granary_bailiff') },
     places = { see('granary', 'granary_floor', 'The threshing floor') },
-    bring = { item('false_weight', 4, 'a false weight') },
+    bring = { item('royal_city_monsters:false_weight', 4, 'a false weight') },
     done = {
         'She puts your weights in one pan and her own in the other. You both watch it go down. Then you tell her about the wheat.',
         '"Six years," she says. "I\'ve stood here and told people it was the weather." She melts the wax herself, and bears down on it with all her weight.',
@@ -34,8 +34,8 @@ story:quest{
     ask = '"They run it down the lanes behind me," says the baker. "I can smell it. It\'s good white flour, with the King\'s lion on it, and it goes up to '
         .. 'the Heights for pastry. If a few sacks fell off somebody..."',
     waiting = '"Lion on the sack," says the baker. "It\'ll be a man with a hatchet, running."',
-    objectives = { kill('runners', 10, 'Bread runners stopped', 'bread_runner') },
-    bring = { item('flour_sack', 5, 'a sack of flour') },
+    objectives = { kill('runners', 10, 'Bread runners stopped', 'royal_city_monsters:bread_runner') },
+    bring = { item('royal_city_monsters:flour_sack', 5, 'a sack of flour') },
     done = 'The baker puts both arms in up to the elbow, and stands there. "Come back Thursday," he says at last. "No. Come back tonight. I\'m not telling '
         .. 'them till it\'s baked."',
     pay = { exp = 100000, gold = 40 },

@@ -1,0 +1,51 @@
+{
+  "id": "troop_horse",
+  "notes": "A common one for level 42: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "dead troop horse",
+  "desc": "A big bay, saddled, with one boot still in the stirrup. It goes along the lines at a walk, putting its nose to one man after another. It's had a long time to look for him, and it's lost its temper.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 630,
+  "maxhp": 562,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 74,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6014,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "strikes out at",
+      "miss_verb": "rears over",
+      "pct": 60,
+      "accuracy": 123,
+      "min": 29,
+      "max": 75,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 40,
+      "accuracy": 123,
+      "min": 19,
+      "max": 50,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "cavalry_girth", "pct": 3 }
+  ],
+  "arrive": "%s comes up at a walk, from %s.",
+  "death": "The horse goes down on its knees, as they're taught to, so that somebody can get off.",
+  "names": { "before": ["saddled", "white-maned", "riderless"], "keep": true }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "wall_bow",
+  "notes": "A common one for level 46: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "wall crossbowman",
+  "desc": "She winds, and lays a bolt, and looks along it, and looses, and winds. The bolt goes out over the white for a quarter of a mile. She's got a heap of notched sticks beside her. She's never missed, she'll tell you that, but she's never been able to find out.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 810,
+  "maxhp": 567,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6051,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "shoots",
+      "miss_verb": "shoots at",
+      "pct": 100,
+      "accuracy": 133,
+      "min": 35,
+      "max": 92,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wall_arbalest", "pct": 3 },
+    { "item": "snapped_sword", "pct": 12 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The crossbow goes off by itself, at the sky. The crossbowman watches it go up.",
+  "names": { "before": ["squinting", "patient", "grey"], "keep": true }
+}

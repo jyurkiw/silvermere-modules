@@ -47,7 +47,7 @@
     { "item": "gate_handle", "pct": 100 },
     { "item": "chancellors_blade", "pct": 30 },
     { "item": "chancellors_plate", "pct": 25 },
-    { "item": "chancellors_robe", "pct": 25 }
+    { "item": "royal_city_monsters:chancellors_robe", "pct": 25 }
   ],
   "cash": { "silver": 20, "gold": 2100 },
   "arrive": "From %s, %s comes in.",

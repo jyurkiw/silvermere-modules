@@ -8,23 +8,23 @@ local TEXTS = {      -- by item id
         'The top one says, in a carrier\'s capitals:',
         '"HIGHCROWN. ALL OF IT. SIX ROADS. GATE SHUT, NOBODY WILL SAY WHY. I HAVE KNOCKED TILL MY HAND BLED. IF YOU\'RE GOING THAT WAY,',
         'POST THEM. THE PORTER HAS A FLAP FOR IT, LOW DOWN ON THE LEFT, BLACK LIKE THE REST. HE\'D GET UP OUT OF HIS GRAVE FOR POST."' },
-    press_list = {
+    ['royal_city_monsters:press_list'] = {
         'It\'s headed "For the Works under the Hill." Locksmiths come first, then masons, then a baker.',
         'At the foot: "They will be told that it is for the king. They will not be told for how long. O.T."' },
-    bill_of_lading = {
+    ['royal_city_monsters:bill_of_lading'] = {
         '"By night boat, for the Lady V.: forty barrels salt beef. Sixty of flour, best white. Oranges, two crates.',
         'Entered in the books as: ballast."' },
-    cut_page = {
+    ['royal_city_monsters:cut_page'] = {
         '"In this month came five letters from the Marshal at the pass, asking for bread; and three asking for men; and one asking only',
         'for an answer. The Council thought it best that the King not be troubled with them. I was told to write that the Marshal had turned.',
         'I have written it. I have also written this. E.S., Provost."' },
-    crow_ledger = {
+    ['royal_city_monsters:crow_ledger'] = {
         'A drawing of a watchman with his eyes shut, and a price. A drawing of a street, and a price.',
         'On the last page there\'s a drawing of a hand, shut. It has no price. Underneath: "paid by. Every month. For keeping it bad."' },
-    verrel_book = {
+    ['royal_city_monsters:verrel_book'] = {
         '"Widows\' pensions, Marshal\'s Army: 4,000 at 2 crowns. Paid out: nil. Cause: no widows, the men having died of plague.',
         'To the Almoner, for finding the plague, 500. To the Provost, for writing it down, 300. To J. Halter, 200. Oranges, 12."' },
-    marshals_letters = {
+    ['royal_city_monsters:marshals_letters'] = {
         'The first asks for bread. It\'s cheerful, and has a joke in it about the cooking.',
         'The ninth asks for men. There\'s no joke.',
         'The last is one line. "Aldric: I don\'t ask you to come. I ask you to answer. Corvane."' },

@@ -78,7 +78,7 @@ local streets = zone:area{
             good loaves they were. There's a pencil and a list. Every name on it has a tick.]] },
         V = { id = 'the_blue_door', name = 'The House with the Blue Door', spawn = kit.wild(3501, 3501, 1), desc = [[One room down and one up, with a door that somebody painted in a hurry, for a surprise, on the wrong day. It's still got a drip in it. There's a cradle by the stove, new, never slept in, and a ribbon's
             tied on the hood. A chair's on the table, under the skylight, and the skylight's broken, outwards.]] },
-        A = { id = 'munts_garden', name = 'Alderman Munt\'s Garden', spawn = kit.elite(sm.id.monster('drowned_alderman'), { sm.id.monster('drowned_townsman'), sm.id.monster('drowned_watchman') }, 3), desc = [[Box hedges, a sundial, and a good carriage with the horses in it. It's loaded with trunks. It was going to go at eleven. It says so on the
+        A = { id = 'munts_garden', name = 'Alderman Munt\'s Garden', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:drowned_alderman'), { sm.id.monster('sallow_mere_monsters:drowned_townsman'), sm.id.monster('sallow_mere_monsters:drowned_watchman') }, 3), desc = [[Box hedges, a sundial, and a good carriage with the horses in it. It's loaded with trunks. It was going to go at eleven. It says so on the
             label: M. MUNT, HIGHCROWN, NOT WANTED ON THE CAUSEWAY. The wheels are up to the axles, in what had been roses.]] },
         q = { name = 'The Moot Square', spawn = kit.wild(3500, 3503, 2), light = -20, detail_pct = 60, texts = {
             [[It's the biggest open place in Sallow, and people have stood in it. They're standing in it now, till you look at them properly. Then it's bollards, and a pump, and
@@ -155,7 +155,7 @@ local under = zone:area{
                 penny now.]],
             [[A chest stands here with its lid up. It's big enough to have held twelve hundred crowns, and the shape of them's still there, in the lining. There's a crown on the lid. There's one on the
                 floor, as well, that rolled.]] } },
-        m = { id = 'moot_cells', name = 'The Lock-Up', spawn = kit.elite(sm.id.monster('drowned_alderman'), { sm.id.monster('drowned_watchman') }, 2), light = -80, desc = [[Two cells, for drunks. A bed in each, with a clean blanket. Alderman Hathersage has got into the left-hand one and shut the door after him, and he'd the only key. He's got a good solid door between
+        m = { id = 'moot_cells', name = 'The Lock-Up', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:drowned_alderman'), { sm.id.monster('sallow_mere_monsters:drowned_watchman') }, 2), light = -80, desc = [[Two cells, for drunks. A bed in each, with a clean blanket. Alderman Hathersage has got into the left-hand one and shut the door after him, and he'd the only key. He's got a good solid door between
             him and everybody. He's looking at you through it, and then the lock clicks.]] },
         P = { id = 'the_strongroom', name = 'The Strongroom', flags = kit.SAFE, desc = [[A small stone room, with a desk and a high stool, and Clerk Pyle on the stool. He's been here since it got in under the door. You can see the ink through him. He's got one finger on the last line of a big sealskin book, holding his
             place, and he's looking up at the ceiling, to where the bell would be.]] },

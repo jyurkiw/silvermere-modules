@@ -138,7 +138,7 @@ for i, c in ipairs(SKY) do
             end
             p:tell('You pick at a star, and it\'s paint, and it comes off, and so does a good deal of the ceiling.')
             p:damage{ amount = math.random(12, 24) }
-            if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('buried_villager'), no_delay = true, crowd = true }) then
+            if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('red_valley_monsters:buried_villager'), no_delay = true, crowd = true }) then
                 sm.room.tell(p.map, p.room, 'The noise gets somebody up from their knees.', 'red')
             end
         end }

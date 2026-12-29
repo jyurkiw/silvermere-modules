@@ -1,0 +1,50 @@
+{
+  "id": "fell_wolf",
+  "notes": "A common one for level 33: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "fell wolf",
+  "desc": "It's up to your chest, and grey, with one side burned bald and shiny. It runs with its head turned, so as to keep an eye on the sky.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 390,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 60,
+  "dr": 5,
+  "magicres": 71,
+  "bsdefense": 35,
+  "followpct": 75,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5100,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "tears at",
+      "miss_verb": "snaps at",
+      "pct": 75,
+      "accuracy": 115,
+      "min": 16,
+      "max": 42,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "drags down",
+      "miss_verb": "springs at",
+      "pct": 25,
+      "accuracy": 115,
+      "min": 43,
+      "max": 112,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "wolf_pelt", "pct": 25 }
+  ],
+  "arrive": "%s lopes in from %s.",
+  "death": "The wolf lies down in the heather, still looking up.",
+  "names": { "before": ["singed", "rangy", "yellow-eyed"], "keep": true }
+}

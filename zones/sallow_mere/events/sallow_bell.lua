@@ -74,7 +74,7 @@ events.define{
             local p = r.player
             if p and p.map == MAP then
                 p:give{ gold = PAYS }
-                for _ = 1, PENNIES do p:give(sm.id.item('grave_penny')) end
+                for _ = 1, PENNIES do p:give(sm.id.item('sallow_mere_monsters:grave_penny')) end
                 p:tell(('There\'s %d gold in your pocket that wasn\'t there, and it\'s wet, and %d pennies, for the ferry.'):format(PAYS, PENNIES), 'yellow')
             end
         end

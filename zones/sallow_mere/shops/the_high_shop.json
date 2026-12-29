@@ -8,7 +8,7 @@
     { "item": "ridge_mace", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
     { "item": "two_hand_oar", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
     { "item": "gutter_mail", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
-    { "item": "gutter_coif", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
+    { "item": "sallow_mere_monsters:gutter_coif", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
     { "item": "attic_gown", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
     { "item": "attic_hose", "stock": 2, "restock": 180, "by": 1, "chance": 50 },
     { "item": "attic_gloves", "stock": 2, "restock": 180, "by": 1, "chance": 50 },

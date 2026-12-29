@@ -9,7 +9,7 @@ local rb = kit.rb
 
 local WILD, OAKS = kit.wild(2500, 2502, 1), kit.wild(2501, 2502, 2)
 local ASKERS = kit.lair(2500, 2500, 2)
-local OAK = kit.elite(sm.id.monster('walking_oak'), { sm.id.monster('mistletoe_sprite') }, 2)
+local OAK = kit.elite(sm.id.monster('west_wood_monsters:walking_oak'), { sm.id.monster('west_wood_monsters:mistletoe_sprite') }, 2)
 local DIM = -50
 
 zone:area{

@@ -1,7 +1,7 @@
 -- The Clay Pits (design/sub_zones.md): the rim, the terraces, the drowned pit in the bottom, Ned Garrow's kilns along the east side, and
 -- the drain that isn't one. Levels 12 to 14.
 --
--- A clayman that's broken leaves something wet behind now and then (monsters/clay.lua).
+-- A clayman that's broken leaves something wet behind now and then (monsters/red_valley_monsters/monsters/clay.lua).
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
@@ -115,7 +115,7 @@ zone:area {
                 safe = 'You duck behind the wall, and the fire goes over like a river.', others = '%s ducks.',
                 hit = 'The fire comes out of her door and all over you!',
                 phases = { { at = 50, run = function(_, ctx)
-                    a.join(ctx, sm.id.monster('kiln_imp'), 2, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.')
+                    a.join(ctx, sm.id.monster('red_valley_monsters:kiln_imp'), 2, 'The Kilnwife rattles her grate, and two imps climb out of it, grinning.')
                 end } },
             } } },
         M = { id = 'drying_shed', name = 'The Drying Shed', spawn = a.lair(D, D, 3),

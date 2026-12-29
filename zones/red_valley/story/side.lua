@@ -15,7 +15,7 @@ story:quest{
     ask = { '"Farm dogs," says Bet. "They were good dogs. They rode down on the hill when their farm went, and they\'ve been waiting for somebody to come and feed them, and now they\'ve found out how to do '
             .. 'it themselves."', '"Up the ladder. Eight of them. I\'ll do you something with an onion in it."' },
     waiting = '"Eight," says Bet. "Mind the big hollows. They sleep three to a bed."',
-    objectives = { { id = 'hounds', kind = 'kill', count = 8, monsters = { sm.id.monster('slip_hound') }, text = 'Slip hounds killed' } },
+    objectives = { { id = 'hounds', kind = 'kill', count = 8, monsters = { sm.id.monster('red_valley_monsters:slip_hound') }, text = 'Slip hounds killed' } },
     done = '"That\'s quieter," says Bet. She gives you a bowl. There\'s an onion in it. You don\'t ask about the rest.',
     pay = { exp = 2500, gold = 20 },
 }
@@ -28,7 +28,7 @@ story:quest{
     ask = { '"It\'s the visiting," says Goody Hale. "Up and down, up and down, borrowing things. The Pyms never could settle. I\'ve banged and banged."',
         '"You go down, dear, and put them back to bed. Ten or so. Be firm. You needn\'t mind my Walter. He only wants to know if I\'ve locked up."' },
     waiting = '"I can still hear the Pyms," says Goody Hale.',
-    objectives = { { id = 'buried', kind = 'kill', count = 10, monsters = { sm.id.monster('buried_villager'), sm.id.monster('buried_sexton') }, text = 'The buried put back to bed' } },
+    objectives = { { id = 'buried', kind = 'kill', count = 10, monsters = { sm.id.monster('red_valley_monsters:buried_villager'), sm.id.monster('red_valley_monsters:buried_sexton') }, text = 'The buried put back to bed' } },
     done = '"Listen to that," says Goody Hale. You listen. There\'s nothing. She raps on the floor with her stick, and waits, and something raps back, very softly, twice. "Night, Walter," she says.',
     pay = { exp = 5000, gold = 30 },
 }
@@ -84,7 +84,7 @@ story:quest{
     ask = '"It\'s the box," says Amery. "I cut it into dogs for Miss Hesper when she was six. It\'s only that nobody told it to stop. Ten of them, off at the root, in a dry week. I keep taking up the shears, and '
         .. 'I don\'t seem to get hold of them."',
     waiting = '"Ten," says Amery. "On the slant."',
-    objectives = { { id = 'box', kind = 'kill', count = 10, monsters = { sm.id.monster('topiary_hound') }, text = 'Topiary hounds cut back' } },
+    objectives = { { id = 'box', kind = 'kill', count = 10, monsters = { sm.id.monster('red_valley_monsters:topiary_hound') }, text = 'Topiary hounds cut back' } },
     done = '"That\'s let the light in," says Amery. He holds something out, and there\'s nothing in his hand. You find it later, in your buttonhole.',
     pay = { exp = 10000, gold = 60, items = { item('rose_cutting') } },
 }
@@ -97,7 +97,7 @@ story:quest{
     ask = '"I signed for it," says Lisle. "Two hundred and four spoons, silver, table. Mrs Harbottle\'s people carry them about. If you were to come by any, I should take them in sixes, and count them, and '
         .. 'I\'d be more obliged than you\'d think."',
     waiting = '"In sixes, if you please," says Lisle.',
-    bring = { { item = item('vail_spoon'), count = 6, text = 'silver spoons' } },
+    bring = { { item = item('red_valley_monsters:vail_spoon'), count = 6, text = 'silver spoons' } },
     done = 'Lisle breathes on each spoon, wipes it, and makes six small ticks. "Thank you," he says. "One hundred and ninety-eight."',
     pay = { exp = 14000, gold = 60 },
     again = { exp = 1400, gold = 30, done = 'Lisle breathes on each spoon, wipes it, and makes six small ticks. He doesn\'t say how many are left. They seem to go back.' },
@@ -111,7 +111,7 @@ story:quest{
     ask = '"I don\'t dig up what\'s lying down," says Sib Crake. "It\'s a rule. What\'s up and walking about is fair. They\'ve torcs on, red gold, the old lads with the axes. Three\'s a load. I pay on the '
         .. 'nail, and I don\'t say where I got them."',
     waiting = '"Three," says Sib Crake.',
-    bring = { { item = item('red_torc'), count = 3, text = 'red gold torcs' } },
+    bring = { { item = item('red_valley_monsters:red_torc'), count = 3, text = 'red gold torcs' } },
     done = 'Sib Crake bites one, and nods, and wipes it, and says sorry to it. "That\'s good red. You\'ve a trade, if you want one. It doesn\'t keep you warm."',
     pay = { exp = 18000, gold = 150 },
     again = { exp = 1800, gold = 60, done = 'Sib Crake bites one, and nods. "Same again," she says.' },

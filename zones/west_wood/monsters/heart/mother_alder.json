@@ -33,7 +33,7 @@
     }
   ],
   "spells": [
-    { "spell": "sap_scald", "pct": 40 }
+    { "spell": "west_wood_monsters:sap_scald", "pct": 40 }
   ],
   "cash": { "gold": 200 },
   "arrive": "From %s, %s comes in.",

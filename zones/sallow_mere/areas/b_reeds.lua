@@ -121,10 +121,10 @@ zone:area{
             details = { 'Something plops.', 'Six ripples go out, one inside another.', 'The bottom\'s further down than it was.', 'Somebody has tied a ribbon of weed round a post.',
                 'You\'re being counted.', 'A tail goes round a corner, not fast.' } },
         ['3'] = { like = 'p', name = 'An Eft Hall', spawn = kit.lair(3102, 3103, 2) },
-        D = { id = 'singing_pool', name = 'The Singing Pool', spawn = kit.elite(sm.id.monster('eft_caller'), { sm.id.monster('eft_spearman'), sm.id.monster('eft_netter') }, 2), desc = [[It's quite round, and you can't see
+        D = { id = 'singing_pool', name = 'The Singing Pool', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:eft_caller'), { sm.id.monster('sallow_mere_monsters:eft_spearman'), sm.id.monster('sallow_mere_monsters:eft_netter') }, 2), desc = [[It's quite round, and you can't see
             the bottom. Shells have been hung over it on strings. When something moves down there, a long way down, they knock together, one after another, from the
             middle out. There's a flat stone at the edge with two worn places for knees.]] },
-        C = { like = 'p', name = 'The Callers\' Steps', spawn = kit.elite(sm.id.monster('eft_caller'), { sm.id.monster('eft_spearman'), sm.id.monster('eft_netter') }, 3) },
+        C = { like = 'p', name = 'The Callers\' Steps', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:eft_caller'), { sm.id.monster('sallow_mere_monsters:eft_spearman'), sm.id.monster('sallow_mere_monsters:eft_netter') }, 3) },
         S = { id = 'old_eft_pool', name = 'An Old Eft\'s Pool', flags = kit.SAFE, spawn = kit.person(sm.id.monster('old_six_spot')), desc = [[A warm, shallow pool with a south wall. An armchair stands in it, up to the
             seat. There's a shelf with a straw hat's box, a clay pipe that he can't have worked out, and a row of six cups. He's polished the handles. He
             doesn't seem to drink from them.]] },

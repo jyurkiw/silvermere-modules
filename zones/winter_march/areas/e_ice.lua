@@ -79,7 +79,7 @@ kit.area{
               { who = 'davy' }),
         B = N('glass_bridge', 'The Glass Bridge', [[A crevasse cuts across the way with no bottom to it, and somebody's laid a plank. It's on a string at both ends, so as to measure how much it moves. A brass ROD's been driven in beside it. THWAITE, it says. PLEASE DON'T JUMP.]]),
         K = N('kings_barge', 'The Barge', [[A king's boat stands upright in the ice, with a carved head on it like a horse's. He's sitting in the middle under an awning with a sword across his knees and his hands open. The gold's all there. His eyes have been closed with two river pebbles. All his men have
-              gone from round him.]], { spawn = kit.elite('old_guard', { 'ice_lodger', 'ice_lodger' }, 3) }),
+              gone from round him.]], { spawn = kit.elite('winter_march_monsters:old_guard', { 'winter_march_monsters:ice_lodger', 'winter_march_monsters:ice_lodger' }, 3) }),
         M = N('ice_shaft', 'The Drain', [[Water went down here, once, round and round, and it's left a hole like the inside of a shell. There's a brass ROD by the edge of it. A string's been tied to that, and let down. It's been bitten off. Something down there lets out a breath, and a while after that you
               feel it on your face.]]),
         W = N('ice_window', 'Under the Wall', [[You can see up, here. Those are feet, a long way overhead, a line of them, all pointing the same way, and a square black weight that must be a tower. The whole wall is standing on this. A brass ROD has been set in the roof with a good deal of care. It's marked in
@@ -135,7 +135,7 @@ kit.area{
             }, details = { 'The breath comes up the gallery, and goes past, and a long time later goes back.', 'A drip has built a white hand up out of the floor.', 'It\'s hard to keep from whispering.', 'There\'s a glow, somewhere, the wrong blue.' } },
         ['4'] = { like = '.', spawn = kit.lair(6043, 6043, 2) },
         ['5'] = { like = '.', spawn = kit.lair(6043, 6044, 3) },
-        ['6'] = { like = '.', spawn = kit.elite('old_guard', { 'ice_lodger', 'frozen_pontooneer' }, 2) },
+        ['6'] = { like = '.', spawn = kit.elite('winter_march_monsters:old_guard', { 'winter_march_monsters:ice_lodger', 'winter_march_monsters:frozen_pontooneer' }, 2) },
         ['~'] = { name = 'The Street', spawn = kit.wild(6043, 6044), texts = {
             [[One wall of this gallery isn't like the other. It's in rows of big smooth plates, each lapped over the next, like slates. You've gone on some way before you see it move. It moves out about a foot, and stops. It moves back.]],
             [[There's a leg here, folded. You took it for a buttress. The claws are as long as you are, and somebody's hung a lantern on one, some time or other, and never come back for it.]],

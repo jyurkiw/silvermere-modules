@@ -25,8 +25,8 @@ story:quest{
         'I\'ve got between me and the lot. And there\'s men digging out there who were at school with me, and beasts that were in our barn. They\'ve',
         'all gone wrong the same way. Thin them. I can\'t do it. I know their names."' },
     waiting = '"READ the POST," says Nan. "See the middle hatch. And I can still hear bullocks, and I can still hear shovels."',
-    objectives = { { id = 'larks', kind = 'kill', count = 8, monsters = { sm.id.monster('mudlark') }, text = 'Mudlarks seen off' },
-        { id = 'beasts', kind = 'kill', count = 8, monsters = { sm.id.monster('bog_bullock'), sm.id.monster('bell_bullock') }, text = 'Bog bullocks put down' } },
+    objectives = { { id = 'larks', kind = 'kill', count = 8, monsters = { sm.id.monster('sallow_mere_monsters:mudlark') }, text = 'Mudlarks seen off' },
+        { id = 'beasts', kind = 'kill', count = 8, monsters = { sm.id.monster('sallow_mere_monsters:bog_bullock'), sm.id.monster('sallow_mere_monsters:bell_bullock') }, text = 'Bog bullocks put down' } },
     places = { { id = 'hatch', room = zone:room('hatch_middle'), text = 'The Middle Hatch seen' } },
     deeds = { { id = 'post', text = 'The nick post read' } },
     done = {
@@ -45,7 +45,7 @@ story:quest{
         'leave the rope. There\'s a man in the REEDS called JORY SEDGE, puts white stones on the track. Go by the stones. Never by a light.',
         'He says it\'s the lantern-men that move them. Put out all you can. He\'ll be in a hide by the track, about halfway, on the straight."' },
     waiting = '"Ten of those lights out," says somebody who\'s keeping count, "and follow the white stones. Jory\'s hide\'s right on the track."',
-    objectives = { { id = 'lights', kind = 'kill', count = 10, monsters = { sm.id.monster('lantern_man') }, text = 'Lantern-men put out' } },
+    objectives = { { id = 'lights', kind = 'kill', count = 10, monsters = { sm.id.monster('sallow_mere_monsters:lantern_man') }, text = 'Lantern-men put out' } },
     places = { { id = 'jory', room = zone:room('jorys_hide'), text = 'Jory\'s hide found' } },
     done = {
         'Jory turns round. It takes him some time. There\'s a bit of black where the lights were, and he looks at it as you\'d look at a dinner.',
@@ -229,7 +229,7 @@ book.act{ words = { { 'lift', 3 }, { 'pull', 3 } }, bare = true, things = { trap
     p:say_room(p.name .. ' hauls up a dripping trap.')
     story:deed(p, 'traps', room)
     if room == 'trap_deep' then
-        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('mud_wels'), no_delay = true, crowd = true })
+        local m = sm.room.spawn(p.map, p.room, { monster = sm.id.monster('sallow_mere_monsters:mud_wels'), no_delay = true, crowd = true })
         if m then m:anger(p) end
     end
 end }

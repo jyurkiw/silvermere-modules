@@ -1,5 +1,7 @@
 # The Winter March: its monsters
 
+The ordinary ones are in [`winter_march_monsters`](../../../monsters/winter_march_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 Forty-four kinds, elites among them, that the rooms make, seven bosses of the parts, the Hollow King, and six kinds that only the events bring. Nobody here is wicked, much. Most of them are waiting for something.
 
 | Part | Common | Elite, one to a den | Boss |
@@ -185,7 +187,7 @@ Ten fights is few: a cell can be out by a quarter.
 
 ## How their numbers are made
 
-Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+Each is a JSON file, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
 What each column should be is in [numbers.md](../../../design/realm/numbers.md).
 
 | For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |

@@ -23,7 +23,7 @@ paper('carters_bag', { 'paper', 'bag', 'order' }, {
     '"BY ORDER. The valley road between Redford and Fourways will be SHUT from tomorrow, until further notice. Carters are to be clear of it by sundown."',
     'It\'s signed for the king by somebody whose name\'s a squiggle, and it\'s dated the day before. Somebody has written on it, in pencil, "Shut how??" and "Home first".',
 })
-paper('supper_card', { 'card' }, {
+paper('red_valley_monsters:supper_card', { 'card' }, {
     '"Dame Hesper Vail requests the company of the whole of your household at supper, TONIGHT, at seven o\'clock. There will be pie."',
     'Under that, in ink, in another hand, it says: "All of you, please. Bring the baby. Bring the dogs. Please."',
 })

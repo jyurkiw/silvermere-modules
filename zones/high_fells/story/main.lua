@@ -63,7 +63,7 @@ story:quest{
         '"And you might do a thing for me. There were some shepherds. Twopence a leg, twice a year, and never once tried to hide a lamb. They were up on the heather when IT went over. They\'re up there yet, whistling. Six of them. Lay them down."' },
     waiting = lent('proclamation', '"Six of the shepherds," says Rafe, "on the burned part. And READ that paper. Look at all of it."', 'He sighs, and gives you the paper again.'),
     on_start = gives('proclamation'),
-    objectives = { kill('shepherds', 6, 'Ash shepherds laid down', 'ash_herd') },
+    objectives = { kill('shepherds', 6, 'Ash shepherds laid down', 'high_fells_monsters:ash_herd') },
     bring = { item('proclamation', 1, 'the king\'s proclamation') },
     done = { 'Rafe takes the paper back, and has the lid half shut, and then he takes it out and holds it at arm\'s length.',
         '"That\'s dated the week before," he says. He counts on his fingers. "No. He\'d have to have known that she would. He\'d have to have TOLD her." He sits down on the cash box.',
@@ -261,7 +261,7 @@ story:quest{
         '"It\'s a hair proud," says the old one.',
         '"It is NOT," says Dagna.',
         'Neither of them looks round. But the old one holds something out to you, sideways, without a word, and it\'s warm from her hand.' },
-    pay = { exp = 1000000, gold = 100, items = items('fell_steel') },
+    pay = { exp = 1000000, gold = 100, items = items('high_fells_monsters:fell_steel') },
 }
 words.on{ word = 'break', room = 'long_sit', item = 'first_loaf', what = { 'loaf', 'bread' }, run = function(p)
     if story:state(p, 'loaf') ~= 'active' then return false end

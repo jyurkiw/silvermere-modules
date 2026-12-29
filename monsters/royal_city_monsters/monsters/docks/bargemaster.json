@@ -1,0 +1,52 @@
+{
+  "id": "bargemaster",
+  "notes": "An elite for level 28: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "bargemaster",
+  "desc": "A captain with no sea. He carries his own anchor, a small one, on six feet of chain. The Harbourmaster's fish is on his cap.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 520,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4304,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings his anchor into",
+      "miss_verb": "swings his anchor at",
+      "pct": 60,
+      "accuracy": 106,
+      "min": 21,
+      "max": 56,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "lashes a chain over",
+      "miss_verb": "lashes a chain at",
+      "pct": 40,
+      "accuracy": 106,
+      "min": 14,
+      "max": 37,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "bill_of_lading", "pct": 80 },
+    { "item": "lightermans_hook", "pct": 6 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The bargemaster drops, and his anchor holds.",
+  "names": { "before": ["grey", "one-armed", "barrel-chested"], "keep": true }
+}

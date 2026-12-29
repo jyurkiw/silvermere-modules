@@ -1,0 +1,41 @@
+{
+  "id": "wall_deserter",
+  "notes": "A common one for level 26: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "wall deserter",
+  "desc": "He left his post on the wall one winter and has never been missed. The royal blue has been turned inside out. The spear is still army issue, and still sharp.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 290,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4002,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "spears",
+      "miss_verb": "thrusts a spear at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 15,
+      "max": 39,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "ward_spear", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The deserter looks up at the wall, and stops.",
+  "names": { "before": ["gaunt", "jumpy", "bearded"], "keep": true }
+}

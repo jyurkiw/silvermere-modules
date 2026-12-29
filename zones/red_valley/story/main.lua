@@ -36,11 +36,11 @@ story:quest{
         '"Kill me half a dozen. And there\'s a shaft at the bottom of the lower working, southwest from the Wet Place. We broke through into something and the lads won\'t go back. '
             .. 'Go down the ladder, and tell me what you\'re standing on."' },
     waiting = '"Half a dozen of the brutes," says Corrie, "and what\'s at the foot of the shaft."',
-    objectives = { { id = 'gnawers', kind = 'kill', count = 6, monsters = { sm.id.monster('prop_gnawer'), sm.id.monster('old_gnawer') }, text = 'Prop gnawers killed' } },
+    objectives = { { id = 'gnawers', kind = 'kill', count = 6, monsters = { sm.id.monster('red_valley_monsters:prop_gnawer'), sm.id.monster('red_valley_monsters:old_gnawer') }, text = 'Prop gnawers killed' } },
     places = { { id = 'shaft', room = room('road_shaft'), text = 'The foot of the shaft' } },
     done = { '"Cobbles?" says Corrie. He sits down on a barrow. "With a gutter?"',
         '"That\'s the road. That\'s the old road, down there. We\'ve been digging twenty-two years to get past it, and it\'s been under us the whole way."' },
-    pay = { exp = 2500, gold = 15, items = { item('diggers_helm') } },
+    pay = { exp = 2500, gold = 15, items = { item('red_valley_monsters:diggers_helm') } },
 }
 
 story:quest{
@@ -97,12 +97,12 @@ story:quest{
         '"The pickers had them too, out in the orchards. The ones who didn\'t come in. I expect they\'re still picking. Try among them, or in the vines. And then show it to HANNA QUINCE, at the cider '
             .. 'house. She baked for it, and she\'s never said one word to me about it that she\'d say in church."' },
     waiting = '"A card, with a gilt edge. The pickers had them. Then Hanna Quince, at the cider house," says Marl.',
-    bring = { { item = item('supper_card'), text = 'a card for the supper' } },
+    bring = { { item = item('red_valley_monsters:supper_card'), text = 'a card for the supper' } },
     done = { 'Hanna reads the card at arm\'s length, and then she turns it round and reads you.',
         '"Forty pies, I did," she says. "Forty! With no notice. She stood in this door in her good boots, and she said, all of them, Hanna, all of them, and the dogs. She\'d been crying. I '
             .. 'thought, well, that\'s it, she\'s going the way of her aunt."',
         '"I was cross. I told the Hales she was off her head, and not to put themselves out." She turns the card over. There\'s nothing on the back. "I told everyone in Church Lane."' },
-    pay = { exp = 8000, gold = 40, items = { item('pickers_gloves') } },
+    pay = { exp = 8000, gold = 40, items = { item('red_valley_monsters:pickers_gloves') } },
 }
 
 M.marl = story:giver{ quests = { 'names' }, starts = { 'supper' },
@@ -125,7 +125,7 @@ story:quest{
         '"It was a drain," he says. "She told me that it was a drain. She paid ten times what a drain costs, and I said, that\'s handsome, and I never..." The jug goes round, and goes wrong. "It goes '
             .. 'uphill. I\'m a potter. I know which way water goes."',
         '"There was a stout man in a dressing gown came to look at it. He went down with some candles. He said that it was a lovely bit of work."' },
-    pay = { exp = 12000, gold = 60, items = { item('pitmans_boots') } },
+    pay = { exp = 12000, gold = 60, items = { item('red_valley_monsters:pitmans_boots') } },
 }
 
 words.find{ room = 'pitmens_bothy', what = { 'book', 'pit-book', 'pitbook' }, item = 'pit_book',
@@ -145,12 +145,12 @@ story:quest{
         '"CORBET LISLE keeps the gate. He\'ll tell you that she isn\'t receiving. Do something about those gardens first, eight or so of whatever\'s walking about in them, and he might look up '
             .. 'from his book."' },
     waiting = '"Eight of what\'s in those gardens," says Ned, "and then you go and be polite to CORBET LISLE."',
-    objectives = { { id = 'garden', kind = 'kill', count = 8, monsters = { sm.id.monster('topiary_hound'), sm.id.monster('garden_statue'), sm.id.monster('white_peacock'), sm.id.monster('topiary_bull') }, text = 'Garden things put down' } },
+    objectives = { { id = 'garden', kind = 'kill', count = 8, monsters = { sm.id.monster('red_valley_monsters:topiary_hound'), sm.id.monster('red_valley_monsters:garden_statue'), sm.id.monster('red_valley_monsters:white_peacock'), sm.id.monster('red_valley_monsters:topiary_bull') }, text = 'Garden things put down' } },
     places = { { id = 'gate', room = room('manor_gate'), text = 'The gate of Vail Manor' } },
     done = { 'The old man looks past you at the garden, where it\'s quiet. He dips his pen. He writes your name in the visitors\' book, under the last one, and blots it.',
         '"The gentleman before you came from the king," he says. "He had been riding for five days. He wouldn\'t sit down. Her ladyship read what he\'d brought, standing up, and sent for her '
             .. 'boots."' },
-    pay = { exp = 14000, gold = 80, items = { item('holly_shield') } },
+    pay = { exp = 14000, gold = 80, items = { item('red_valley_monsters:holly_shield') } },
 }
 
 M.garrow = story:giver{ ends = { 'drain' }, starts = { 'gate' },
@@ -172,7 +172,7 @@ story:quest{
         '"It isn\'t plague," he says. After a time he says, "I dressed her for the road that night, and held the lamp. I said, will your ladyship be long? She said that she would only be as long as it '
             .. 'took." He folds the order along the old folds. "The seal\'s genuine. The hand\'s the king\'s own. He blots."',
         '"She isn\'t in the house. You\'ll have seen that. I\'ve told people for twenty-two years that she isn\'t receiving, and it has been perfectly true."' },
-    pay = { exp = 20000, gold = 120, items = { item('livery_coat') } },
+    pay = { exp = 20000, gold = 120, items = { item('red_valley_monsters:livery_coat') } },
 }
 
 for _, word in ipairs{ 'open', 'search' } do
@@ -213,7 +213,7 @@ for _, id in ipairs{ 'lamp_east', 'lamp_west', 'lamp_far', 'lamp_south' } do
         p:tell('The wick spits, and catches. It\'s a very small light for so much hill.')
         p:say_room(('%s lights the lamp.'):format(p.name))
         story:deed(p, 'lamps', id)
-        if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('barrow_wight'), no_delay = true, crowd = true }) then
+        if sm.room.spawn(p.map, p.room, { monster = sm.id.monster('red_valley_monsters:barrow_wight'), no_delay = true, crowd = true }) then
             sm.room.tell(p.map, p.room, 'The turf at the edge of the light sits up.', 'red')
         end
     end }

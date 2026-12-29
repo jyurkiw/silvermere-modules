@@ -22,7 +22,7 @@ story:quest{
         'things down. When he stops and asks you, there\'s a right answer. You just LOOK at the CLOCK, and SAY it. If you don\'t, he tolls you."' },
     waiting = '"Down the stairs, when it\'s out," says Pip. "In the square. What\'s the hour? he says. And you SAY it. It\'s always the same one."',
     objectives = { { id = 'bellman', kind = 'kill', count = 1, monsters = { sm.id.monster('the_bellman') }, text = 'The Bellman silenced' },
-        { id = 'watch', kind = 'kill', count = 8, monsters = { sm.id.monster('drowned_watchman') }, text = 'Drowned watchmen relieved' } },
+        { id = 'watch', kind = 'kill', count = 8, monsters = { sm.id.monster('sallow_mere_monsters:drowned_watchman') }, text = 'Drowned watchmen relieved' } },
     bring = { { item = sm.id.item('moot_key'), text = 'the moot hall key', take = false } },
     done = {
         '"Paid?" says Pip. "He was PAID? To wait till somebody told him?" He looks down the chimney, for a good while.',
@@ -75,8 +75,8 @@ story:quest{
         'better arrows than I had. I\'ve nearly the whole of it, out of what they say in front of me. I want her boatswain\'s TALLY. He keeps it on him. If you could also see to it',
         'that a dozen or so of these TRADERS weren\'t able to lift anything, it\'d be the first good night that the camp\'s had this year."' },
     waiting = '"The boatswain\'s TALLY," says the Ensign, "and a dozen of the traders. I\'ll carry on here. I\'m up to October."',
-    objectives = { { id = 'traders', kind = 'kill', count = 12, monsters = { sm.id.monster('wet_trader') }, text = 'Wet traders stopped' } },
-    bring = { { item = sm.id.item('kegs_ledger'), text = 'the boatswain\'s tally' } },
+    objectives = { { id = 'traders', kind = 'kill', count = 12, monsters = { sm.id.monster('sallow_mere_monsters:wet_trader') }, text = 'Wet traders stopped' } },
+    bring = { { item = sm.id.item('sallow_mere_monsters:kegs_ledger'), text = 'the boatswain\'s tally' } },
     done = {
         'The Ensign runs the string through his fingers with his lips moving. "It balances," he says. "To the arrow. She\'s scrupulous, you know."',
         'He puts his foot against the tea chest, and pulls, and the staple comes out of the wood like a tooth. He\'s been able to do that for a month.',
@@ -160,7 +160,7 @@ story:quest{
         'not at school then his parents have him. That\'s where I should look. They\'ll have picked up the SLATE. They won\'t want to give it to you, and who could blame them?',
         'I need FIVE. And then I can CALL the ROLL. No. I can\'t. Every time I get to the end of it I start to," and she looks at her cuffs. "Would you CALL it?"' },
     waiting = '"Five slates," says Mistress Crane, "and then, if you\'d be so kind, CALL the ROLL. Clearly. They\'re at the back."',
-    bring = { { item = sm.id.item('slate'), count = 5, text = 'children\'s slates' } },
+    bring = { { item = sm.id.item('sallow_mere_monsters:slate'), count = 5, text = 'children\'s slates' } },
     deeds = { { id = 'called', text = 'The roll called' } },
     done = {
         'There are eighteen empty pegs. The door\'s open, on to the lane, and there\'s a bit of sun in it, that you\'d swear wasn\'t there. You can hear them, going off up the hill.',
@@ -174,7 +174,7 @@ M.crane = story:giver{ quests = { 'roll' }, idle = '"School\'s over," says Mistr
 book.act{ words = { { 'call', 3 }, { 'read', 4 } }, things = { roll = true, names = true, register = true }, rooms = { 'the_school' }, run = function(p, thing)
     if thing == 'register' then return false end
     if story:state(p, 'roll') ~= 'active' then p:tell('"In a moment," says Mistress Crane. "We\'re not all here."') return end
-    if book.has(p, sm.id.item('slate')) < 5 then p:tell('You begin. "Here, miss." "Here, miss." Then there\'s one that doesn\'t say anything, and Mistress Crane puts her hand on your arm. You haven\'t got all the slates.') return end
+    if book.has(p, sm.id.item('sallow_mere_monsters:slate')) < 5 then p:tell('You begin. "Here, miss." "Here, miss." Then there\'s one that doesn\'t say anything, and Mistress Crane puts her hand on your arm. You haven\'t got all the slates.') return end
     if story:did(p, 'roll', 'called') then p:tell('You\'ve called it. They\'ve gone.') return end
     for _, line in ipairs(ROLL) do p:tell(line, 'cyan') end
     p:say_room(p.name .. ' calls a list of children\'s names, and they\'re answered.')

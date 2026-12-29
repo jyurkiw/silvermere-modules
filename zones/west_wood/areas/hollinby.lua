@@ -9,7 +9,7 @@ local rb = kit.rb
 
 local WILD, STREET = kit.wild(2300, 2302, 1), kit.wild(2300, 2302, 2)
 local ABED, HOUNDS = kit.lair(2300, 2301, 2), kit.lair(2302, 2302, 2)
-local WARDENS = kit.elite(sm.id.monster('churchwarden'), { sm.id.monster('rooted_neighbour'), sm.id.monster('ivied_goodwife') }, 2)
+local WARDENS = kit.elite(sm.id.monster('west_wood_monsters:churchwarden'), { sm.id.monster('west_wood_monsters:rooted_neighbour'), sm.id.monster('west_wood_monsters:ivied_goodwife') }, 2)
 local DIM = -50
 
 zone:area{
@@ -194,7 +194,7 @@ zone:area{
             the one roof in the village the wood hasn't come through. It has gone all round. There's a horseshoe over
             the door, a horseshoe on every beam, and a dog under the anvil that isn't wood at all. It's a very old
             dog, and only bones.]] },
-        D = { id = 'tithe_barn', name = 'The Tithe Barn', spawn = kit.elite(sm.id.monster('churchwarden'), { sm.id.monster('hollin_hound'), sm.id.monster('rooted_neighbour') }, 4), light = -100, desc = [[It's
+        D = { id = 'tithe_barn', name = 'The Tithe Barn', spawn = kit.elite(sm.id.monster('west_wood_monsters:churchwarden'), { sm.id.monster('west_wood_monsters:hollin_hound'), sm.id.monster('west_wood_monsters:rooted_neighbour') }, 4), light = -100, desc = [[It's
             as big as a church, and full to the doors with corn, and it's all sprouted. It stands up green in the
             dark, twenty feet high. Something has made lanes in it. A flail's going, slow and steady, somewhere in the
             middle.]] },

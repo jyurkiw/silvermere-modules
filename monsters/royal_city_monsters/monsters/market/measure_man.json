@@ -1,0 +1,52 @@
+{
+  "id": "measure_man",
+  "notes": "A common one for level 26: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "short-measure man",
+  "desc": "He sells by the pound, and there's a thumb in every one of them. The scales on his belt have been sharpened along the edge of the pan.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 290,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4101,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings his scales across",
+      "miss_verb": "swings his scales at",
+      "pct": 65,
+      "accuracy": 102,
+      "min": 15,
+      "max": 39,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "drops a pound weight on",
+      "miss_verb": "throws a pound weight at",
+      "pct": 35,
+      "accuracy": 102,
+      "min": 15,
+      "max": 39,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "false_weight", "pct": 45 },
+    { "item": "bailiffs_flail", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 14 },
+  "arrive": "%s comes in from %s.",
+  "death": "The short-measure man goes down, and weighs less than you'd have thought.",
+  "names": { "before": ["smooth", "oily", "stout"], "keep": true }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "wet_trader",
+  "notes": "A common one for level 24: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "wet trader",
+  "desc": "A man in a jersey with his face blacked, and a keg under one arm. He puts down the keg, quite gently. He'd tell you that nobody gets hurt by it, and then he'd see that you had seen the keg.",
+  "gender": "he",
+  "alignment": "evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 270,
+  "maxhp": 285,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3300,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "slashes",
+      "miss_verb": "swings a cutlass at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 31,
+      "max": 81,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "dry_tea", "pct": 18 },
+    { "item": "trader_cutlass", "pct": 3 },
+    { "item": "trader_seaboots", "pct": 3 },
+    { "item": "oilskin_breeches", "pct": 2 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The wet trader falls over the keg, and it isn't tea.",
+  "names": { "before": ["tattooed", "quiet", "red-haired"], "keep": true }
+}

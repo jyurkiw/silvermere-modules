@@ -102,7 +102,7 @@ zone:area{
             strangers. It's very clear.]] },
         ['2'] = { id = 'refectory_end', name = 'The High Table', spawn = kit.lair(3600, 3600, 3), desc = [[The brothers sit in a row down one side, as in a painting, and all of them are lit. It's quite a cheerful sight, from the door. Then they all turn round, and the shadows go the other
             way.]] },
-        L = { id = 'the_stores', name = 'The Stores', spawn = kit.elite(sm.id.monster('the_cellarer'), { sm.id.monster('tallow_brother') }, 3), desc = [[Flour, hams, cheeses, forty barrels of beer. It's all here still. He never gave any of it out. There's an inventory on the door, in his writing, right up to the last week, and under OPENING
+        L = { id = 'the_stores', name = 'The Stores', spawn = kit.elite(sm.id.monster('sallow_mere_monsters:the_cellarer'), { sm.id.monster('sallow_mere_monsters:tallow_brother') }, 3), desc = [[Flour, hams, cheeses, forty barrels of beer. It's all here still. He never gave any of it out. There's an inventory on the door, in his writing, right up to the last week, and under OPENING
             STOCK and CLOSING STOCK it's the same number.]] },
         h = { name = 'The Abbot\'s Lodging', spawn = HOUSE, texts = {
             [[It's carpeted. There's a good fire, and good chairs, and a map of the abbey as it's going to be, with two more towers. They're marked, in pencil: 100. 150. That leaves fifty.]],

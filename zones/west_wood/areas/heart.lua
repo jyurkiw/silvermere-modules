@@ -9,7 +9,7 @@ local rb = kit.rb
 
 local CARR, SHORE, WAY = kit.wild(2600, 2601, 1), kit.wild(2601, 2602, 1), kit.wild(2600, 2602, 2)
 local STAND = kit.lair(2600, 2601, 2)
-local ELDEST = kit.elite(sm.id.monster('eldest_asker'), { sm.id.monster('alder_ward'), sm.id.monster('carr_wife') }, 2)
+local ELDEST = kit.elite(sm.id.monster('west_wood_monsters:eldest_asker'), { sm.id.monster('west_wood_monsters:alder_ward'), sm.id.monster('west_wood_monsters:carr_wife') }, 2)
 local DIM = -50
 
 zone:area{

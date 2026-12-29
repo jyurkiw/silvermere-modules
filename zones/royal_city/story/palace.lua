@@ -27,7 +27,7 @@ story:quest{
             .. 'doors? I\'m not a brave man," says the herald, and pulls down his tabard. "But I\'m loud."',
     },
     waiting = '"There\'s still a good many sashes," says the herald. "I\'m practising. I\'m doing it with the sock in."',
-    objectives = { kill('sashes', 12, 'Council guards seen off', 'council_halberdier', 'black_rod') },
+    objectives = { kill('sashes', 12, 'Council guards seen off', 'royal_city_monsters:council_halberdier', 'royal_city_monsters:black_rod') },
     done = {
         'The herald throws the sock into the fire. He walks to the Lions\' Door with his chin up and his knees knocking, and he blows that trumpet as if it were the end of the world.',
         '"THE CITY OF HIGHCROWN," bawls Tobias Venn, "TO SEE THE KING!" And the old man in white plate steps out of the way.',
@@ -57,8 +57,8 @@ story:quest{
     },
     waiting = '"Behind the end chair," says the King. "Please be quick. I\'ve begun to remember things."',
     places = { see('shelf', 'marshals_box', 'The shelf with a lamp on it'), see('chairs', 'five_chairs', 'The room with five chairs') },
-    objectives = { kill('hand', 12, 'Servants of the closed hand', 'cellar_guard', 'sealed_dead', 'hand_clerk') },
-    bring = { item('marshals_letters', 1, 'the box of letters') },
+    objectives = { kill('hand', 12, 'Servants of the closed hand', 'royal_city_monsters:cellar_guard', 'royal_city_monsters:sealed_dead', 'royal_city_monsters:hand_clerk') },
+    bring = { item('royal_city_monsters:marshals_letters', 1, 'the box of letters') },
     done = {
         'The King takes the box on his knees. He knows the seal. He reads the first one, and laughs out loud at the joke about the cooking. By the ninth he isn\'t laughing. He reads all of '
             .. 'them, in order. Nobody in the hall moves.',
@@ -181,7 +181,7 @@ story:quest{
     ask = '"It\'s from having the roads painted out," says Agnes Lisle. "They\'ve nothing behind them, so they\'ve come forward. You can\'t hurt them. It\'s linseed. Knock them back into their '
         .. 'frames, and go and see if she\'s all right, would you? The Queen. Up the great stair. I haven\'t dared."',
     waiting = '"They like the long gallery," says Agnes. "They\'ve got the light there."',
-    objectives = { kill('shades', 14, 'Portraits put back', 'portrait_shade') },
+    objectives = { kill('shades', 14, 'Portraits put back', 'royal_city_monsters:portrait_shade') },
     places = { see('queen', 'queens_room', 'The Queen\'s picture') },
     done = '"Still laughing?" says Agnes Lisle. "And the road\'s still there?" She gets a sponge out of the bucket, wrings it, and walks up to the nearest hill. "Right," she says.',
     pay = { exp = 160000, gold = 120 }, mark = 'portraits',
@@ -194,9 +194,9 @@ story:quest{
     ask = '"It isn\'t to kill him," says Martha. "I worked that out. It\'s to keep him comfortable. It\'s those pages, they carry it up their sleeves. I\'ve lost four mice. Bring me what they\'ve '
         .. 'got on them, and look in the still room, off the back passage, and tell me if it\'s jam."',
     waiting = '"Listen for them," says Martha. "You won\'t hear them. That\'s how you\'ll know."',
-    objectives = { kill('pages', 12, 'Silent pages stopped', 'silent_page') },
+    objectives = { kill('pages', 12, 'Silent pages stopped', 'royal_city_monsters:silent_page') },
     places = { see('still', 'poisoners_closet', 'The still room') },
-    bring = { item('poison_vial', 4, 'a little grey vial') },
+    bring = { item('royal_city_monsters:poison_vial', 4, 'a little grey vial') },
     done = 'Martha pours the vials down the sink, and it takes the shine off. She fills a bowl from the tureen, and eats the lot, standing, looking at the clock. "Needs salt," she says, and wipes '
         .. 'her eyes.',
     pay = { exp = 160000, gold = 100 }, mark = 'soup',

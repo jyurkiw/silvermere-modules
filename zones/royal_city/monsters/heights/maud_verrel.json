@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "verrel_book", "pct": 100 },
+    { "item": "royal_city_monsters:verrel_book", "pct": 100 },
     { "item": "verrels_mask", "pct": 20 },
     { "item": "rose_rapier", "pct": 18 }
   ],

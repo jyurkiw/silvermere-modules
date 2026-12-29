@@ -1,0 +1,51 @@
+{
+  "id": "wolf_dam",
+  "notes": "An elite for level 35: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "grey dam",
+  "desc": "She's the size of a pony. The others eat when she's done and sleep where she isn't. There's a giant's thumb-ring grown into the fur at her neck.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1040,
+  "maxhp": 704,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 61,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 60,
+  "followpct": 75,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5109,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "savages",
+      "miss_verb": "goes for",
+      "pct": 70,
+      "accuracy": 118,
+      "min": 18,
+      "max": 48,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "throws down",
+      "miss_verb": "throws her weight at",
+      "pct": 30,
+      "accuracy": 118,
+      "min": 50,
+      "max": 131,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "wolf_pelt", "pct": 100 },
+    { "item": "thumb_ring", "pct": 7 }
+  ],
+  "arrive": "%s walks in from %s, in no hurry at all.",
+  "death": "The dam puts her head down on her paws. Somewhere up the hill, nine voices stop.",
+  "names": { "before": ["scarred"], "keep": true }
+}

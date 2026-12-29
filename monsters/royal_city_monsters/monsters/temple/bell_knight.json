@@ -1,0 +1,42 @@
+{
+  "id": "bell_knight",
+  "notes": "An elite for level 32: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "bell-bound knight",
+  "desc": "A stone knight off the top of a tomb, with his feet still on a small stone dog. He gets up whenever the bell goes. It went, once, all night, and nobody told him to stop.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 800,
+  "maxhp": 656,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 7,
+  "magicres": 69,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4514,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews",
+      "miss_verb": "swings a stone sword at",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 27,
+      "max": 71,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "conscripts_shield", "pct": 8 }
+  ],
+  "cash": { "silver": 20, "gold": 84 },
+  "arrive": "%s comes in from %s.",
+  "death": "The knight lies down again, with his hands on his sword. The small stone dog puts its head on his feet.",
+  "names": { "before": ["kneeling", "crowned", "headless"], "keep": true }
+}

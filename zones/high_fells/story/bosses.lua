@@ -116,7 +116,7 @@ local ALIGHT = { every = 6, rounds = 6, damage = 34, element = 'fire', words = {
     caught = 'Ashmane shakes itself, and %s is on fire!', caught_you = 'Ashmane shakes itself, and your coat\'s caught. You\'re on fire, all down the back!', you = 'You burn, for %d damage!',
     free = '%s isn\'t on fire any more.', you_free = 'You\'re out. You smoke a bit.' }
 function T.ashmane(f, m)
-    if past(f, m, { 75, 50, 25 }) then call_in(f, 'fell_wolf', 2, 'Ashmane puts its head up and howls, and the howl has smoke in it. Two grey shapes come in over the ash.') end
+    if past(f, m, { 75, 50, 25 }) then call_in(f, 'high_fells_monsters:fell_wolf', 2, 'Ashmane puts its head up and howls, and the howl has smoke in it. Two grey shapes come in over the ash.') end
     hold(f, m, ALIGHT)
 end
 
@@ -182,7 +182,7 @@ function T.king_skarn(f, m)
     end
     if f.up and f.round >= f.up then f.up = nil; m:set_bonus(left(m) <= 25 and { damage_pct = 20 } or nil) end
     local at = past(f, m, { 75, 50, 25 })
-    if at == 75 then call_in(f, 'kings_man', 2, '"Do I have to do EVERYTHING?" says King Skarn. Two king\'s men get up from the end of the table, still chewing.')
+    if at == 75 then call_in(f, 'high_fells_monsters:kings_man', 2, '"Do I have to do EVERYTHING?" says King Skarn. Two king\'s men get up from the end of the table, still chewing.')
     elseif at == 50 then
         f.seat, f.answer = { pulls = 0, by = {} }, nil
         say(f, '"A king," says Skarn, "doesn\'t get UP for this." He drops into his chair of doors, and puts both boots up on the white stone. It\'s on a bit of a slope. It\'s got a good edge to it, to get your fingers under.')

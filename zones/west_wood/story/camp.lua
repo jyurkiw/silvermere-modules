@@ -21,7 +21,7 @@ story:quest{
         'Go and LOOK at them. It isn\'t rain does that. And there\'s THORNLINGS about in the coppice, that I never used to see',
         'inside of a mile. You might thin them. Don\'t cut anything that isn\'t trying to cut you."' },
     waiting = '"Seen both hearths?" says Hob. "One\'s south of the camp, and the other\'s past that, by the beck. And I can still hear those thornlings."',
-    objectives = { { id = 'thorns', kind = 'kill', count = 12, monsters = { sm.id.monster('thornling') }, text = 'Thornlings cut back' } },
+    objectives = { { id = 'thorns', kind = 'kill', count = 12, monsters = { sm.id.monster('west_wood_monsters:thornling') }, text = 'Thornlings cut back' } },
     places = { { id = 'cold', room = zone:room('hearth_3'), text = 'The Cold Hearth seen' },
         { id = 'jack', room = zone:room('hearth_4'), text = 'Jack-by-the-Beck seen' } },
     done = {
@@ -145,7 +145,7 @@ story:quest{
     done = {
         'Big Nell turns the tusk over and over. "Eleven little ones, you said? All in a row?" She looks at the pot.',
         '"I\'ll tell you what," she says. "It\'ll be rabbit tonight. And nobody\'s to go down that ride till the spring."' },
-    pay = { exp = 20000, gold = 70, items = { sm.id.item('tusk_charm') } },
+    pay = { exp = 20000, gold = 70, items = { sm.id.item('west_wood_monsters:tusk_charm') } },
 }
 M.nell = story:giver{ quests = { 'sow' }, idle = '"It\'s rabbit," says Big Nell. "Don\'t ask me about bacon. I\'ve gone off it."' }
 

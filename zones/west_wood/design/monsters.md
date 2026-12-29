@@ -1,5 +1,7 @@
 # The Shut Wood: its monsters
 
+The ordinary ones are in [`west_wood_monsters`](../../../monsters/west_wood_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 Twenty-six kinds that a lair or a den makes, seven bosses of the parts, Mother Alder, and what the events and the bosses call. Each boss has a script (`bosses/`), and each of them can be worked out from
 what it says and what's in the room.
 

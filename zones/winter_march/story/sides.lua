@@ -30,7 +30,7 @@ story:quest{
     ask = { '"SIXTY pair," says Jonas. "On a promise. My wife said to me, Jonas, get it in writing. I GOT it in writing. It says so here. It\'s made out to the Paymaster, on presentation of the chits."',
         '"They were each given a chit when they\'d their boots. They\'ll have them on them. You bring me five of those, and at least I\'ll know that they had the wear of them."' },
     waiting = '"Five chits," says Jonas. "They\'re only card. They\'ll be in a pocket."',
-    bring = { item('boot_chit', 5, 'a boot chit') },
+    bring = { item('winter_march_monsters:boot_chit', 5, 'a boot chit') },
     done = { 'He lays them out along the counter. He reads out the name on each. "Size nine," says Jonas. "Him I remember. Feet like punts." He gets out the bill, and looks at the total, and then he crosses off five.', '"If there\'s any more, I\'ll have them," he says gruffly. "I\'ve got a sort of a book going."' },
     pay = { exp = 500000, gold = 300 },
     again = { exp = 50000, gold = 60, done = '"Nine and a half," says Jonas, "and he wanted them roomy." Five more go into the book.' },
@@ -74,11 +74,11 @@ local LETTERS = {
     { '"This is to say that I, Ab. Tanner, leave my knife to Col, my blanket to whoever\'s coldest, and my dog to God, who I hope will throw a stick for him, as he doesn\'t settle otherwise."' },
     { '"Dearest. It\'s got very quiet. The Marshal has been round, and shook hands. We\'re to stand for a bit. It isn\'t so bad, if you all do it. I\'m between Tom and the tall one. I can see right down the road from here. I\'ll see you before you see me."' },
 }
-kit.on{ words = { 'read' }, room = 'letter_tree', item = 'unsent_letter', what = { 'letter', 'letters' }, run = function(p)
+kit.on{ words = { 'read' }, room = 'letter_tree', item = 'winter_march_monsters:unsent_letter', what = { 'letter', 'letters' }, run = function(p)
     local saved = sm.saved(p)
     local n = (saved.letters or 0) % #LETTERS + 1
     saved.letters = n
-    p:take(sm.id.item('unsent_letter'), 1)
+    p:take(sm.id.item('winter_march_monsters:unsent_letter'), 1)
     p:say_room(('%s stands under the thorn tree and reads a letter out loud, to nobody.'):format(p.name))
     kit.tell(p, LETTERS[n])
     p:tell('You hang it on a twig, by its thread.')
@@ -185,7 +185,7 @@ story:quest{
     ask = { '"I\'ve four RODS out," says Ansel. "There\'s one at the glass bridge, and there\'s one at the drain, and one\'s in the roof, underneath that horrible wall. The fourth, well. It was taken. It\'ll be downstairs with the rest of what she\'s been paid."',
         '"It\'s the discovery of the AGE. Everybody in here is going HOME. But I can\'t publish on one rod, and the neighbours have got so difficult. If you\'d thin them out a little, and TAKE the RODS? Don\'t bend them!"' },
     waiting = '"Bridge, drain, under the wall, and downstairs," says Ansel. "I\'d come with you, only, I won\'t."',
-    objectives = { kill('lodgers', 14, 'Difficult neighbours', 'glass_pike', 'ice_lodger', 'hoar_spider', 'cold_drake', 'frozen_pontooneer', 'old_guard') },
+    objectives = { kill('lodgers', 14, 'Difficult neighbours', 'winter_march_monsters:glass_pike', 'winter_march_monsters:ice_lodger', 'winter_march_monsters:hoar_spider', 'winter_march_monsters:cold_drake', 'winter_march_monsters:frozen_pontooneer', 'winter_march_monsters:old_guard') },
     bring = { item('measuring_rod', 4, 'one of his measuring rods') },
     done = { 'He puts them side by side, and measures them, and his hat falls off. "Four inches! Four! Four! FOUR!" He kisses you. "In nine hundred years they\'ll all walk out at the bottom of the valley, in a row, by the mill!"', 'He sits down on the carpet. "I do hope that there\'ll be somebody there," says Ansel Thwaite.' },
     pay = { exp = 900000, gold = 300 },
@@ -232,7 +232,7 @@ story:quest{
     ask = { 'You taste it. There isn\'t anything on the spoon. You both think about it.', '"It wants SALT," says Davy Ferrier. "They sent me up here to row. And the river was hard, and the serjeant said, well, who can cook? And nobody said anything, and I\'d my mouth open." He looks into the pot. "They\'ve been that polite about it."',
         '"There\'s a blue sort, in the ice. The lads have some, down in the low galleries, they\'ve gone a bit wrong with it. Three lumps. I\'d just like the once to see somebody have seconds."' },
     waiting = '"Three lumps," says Davy. "Blue."',
-    bring = { item('blue_salt', 3, 'a lump of blue salt') },
+    bring = { item('winter_march_monsters:blue_salt', 3, 'a lump of blue salt') },
     done = { 'He drops them in, one, two, three. He stirs. He tastes it, and stands there with the spoon in his mouth.', 'Then all along the line of boats there\'s a creaking, and men in tarred coats are getting their feet out of the floor. They\'ve each got a tin. They queue. Nobody says a word till the end one gets to the pot, and holds out his tin again.', '"It\'s only stew," says Davy Ferrier. He\'s crying into it. That\'ll be the salt.' },
     pay = { exp = 700000, gold = 200 },
 }
@@ -276,14 +276,14 @@ story:quest{
     pay = { exp = 1200000, items = { function(p)
         local bar, made = kit.tagged(p, 'fell_steel'), sm.saved(p).forge or 'sword'
         if bar then p:take(bar, 1); return sm.id.item('fell_' .. made) end
-        p:take(sm.id.item('snapped_sword'), 6)
+        p:take(sm.id.item('winter_march_monsters:snapped_sword'), 6)
         return sm.id.item('cold_' .. made)
     end } },
 }
 local ready = story.ready
 function story:ready(p, key)
     if key == 'forge' then
-        return self:state(p, key) == 'active' and sm.saved(p).forge ~= nil and (kit.tagged(p, 'fell_steel') ~= nil or book.holds(p, 'snapped_sword', 6))
+        return self:state(p, key) == 'active' and sm.saved(p).forge ~= nil and (kit.tagged(p, 'fell_steel') ~= nil or book.holds(p, 'winter_march_monsters:snapped_sword', 6))
     end
     return ready(self, p, key)
 end
@@ -359,7 +359,7 @@ story:quest{
     ask = { '"There was a tape," says the coat. "Red, on white. My mother did it. I can remember her biting off the thread, and I can\'t remember what it said." It turns up its collar. There\'s a row of little holes.',
         '"They unpick it, first thing. He doesn\'t ask them to. They think that it\'ll be kinder. And I believe that they keep them, you know, the bailiffs and the coats, they\'ve pockets full. They like to feel them." It leans toward you. "If you should come by some, five, say, I could try them on."' },
     waiting = '"Any five," says the coat. "I\'m sure that I\'d know it. I\'m nearly sure."',
-    bring = { item('name_tape', 5, 'a name tape') },
+    bring = { item('winter_march_monsters:name_tape', 5, 'a name tape') },
     done = { 'It lays them out along its knee, and touches each with a cuff. It isn\'t the first. It isn\'t the second, although it\'s a nice one. It holds the fourth against the collar for some time.',
         '"E. Pell," reads the coat. "Edmund. I\'m EDMUND. I\'d a brother who was going to be a wizard!" All its buttons do themselves up, one after another. "I was to go up the north road, and write and tell him what was there. I had SUCH a lot to..."',
         'It stops. It gets up out of the chair. "I say. I\'ve been here for forty years," says Edmund Pell. "I ought to let him know."' },

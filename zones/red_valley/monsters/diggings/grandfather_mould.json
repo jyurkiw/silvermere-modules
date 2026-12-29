@@ -44,7 +44,7 @@
   "items": [
     { "item": "moleskin_gloves", "pct": 35 },
     { "item": "moleskin_cloak", "pct": 35 },
-    { "item": "wagon_silver", "pct": 100 }
+    { "item": "red_valley_monsters:wagon_silver", "pct": 100 }
   ],
   "cash": { "silver": 60, "gold": 40 },
   "arrive": "From %s, %s comes up through the floor.",

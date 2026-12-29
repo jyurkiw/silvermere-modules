@@ -5,8 +5,8 @@
   "dens": {
     "flock": {
       "monsters": [
-        { "monster": "murder_of_ravens" },
-        { "monster": "plague_of_rats" }
+        { "monster": "old_trade_road_monsters:murder_of_ravens" },
+        { "monster": "old_trade_road_monsters:plague_of_rats" }
       ],
       "count": { "1": 1 },
       "delay": 8,
@@ -14,7 +14,7 @@
     },
     "horse": {
       "monsters": [
-        { "monster": "skeletal_horse" }
+        { "monster": "old_trade_road_monsters:skeletal_horse" }
       ],
       "count": { "1": 1 },
       "delay": 10,

@@ -12,7 +12,7 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local maze = sm.require('packs.old_trade_road.maze.maze')
 local goblins = sm.require('packs.old_trade_road.maze.goblins')
-local SCARECROW = sm.require('packs.old_trade_road.monsters.scarecrow')
+local SCARECROW = sm.require('packs.old_trade_road_monsters.monsters.scarecrow')
 
 local JOIN_PCT = 5        -- each round of a fight, that one turns up
 local GOBLIN_PCT = 25     -- each round with goblins there, that it goes for one

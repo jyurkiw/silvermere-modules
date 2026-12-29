@@ -1,0 +1,39 @@
+{
+  "id": "mob_of_gulls",
+  "notes": "A common one for level 24: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "mob of gulls",
+  "desc": "Black-backed gulls, forty or so, each as big as a goose. They nest in the chimneys. They've had men off these roofs before now, by going for the eyes, and then it's only a matter of waiting.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 243,
+  "maxhp": 228,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 61,
+  "bsdefense": 25,
+  "followpct": 35,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3401,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "peck at",
+      "miss_verb": "swoop at",
+      "pct": 100,
+      "accuracy": 102,
+      "min": 31,
+      "max": 81,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "gull_cloak", "pct": 3 }
+  ],
+  "arrive": "From %s, a %s comes in, screaming.",
+  "death": "The mob of gulls goes up like a burst pillow, and comes down as nine gulls and a lot of feathers."
+}

@@ -40,7 +40,7 @@
       "min": 16,
       "max": 38,
       "energy": 500,
-      "hitspell": "spinner_venom"
+      "hitspell": "west_wood_monsters:spinner_venom"
     }
   ],
   "items": [

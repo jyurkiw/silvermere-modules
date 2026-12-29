@@ -20,9 +20,9 @@ story:quest{
             .. 'whose hand\'s in it."',
     },
     waiting = '"The one with the cane has the book," says Mother Rook. "You\'ll find him in one of the roosts, or up on the roofs."',
-    objectives = { kill('crows', 16, 'Crows brought down', 'crow_boy', 'knife_sister', 'crow_lieutenant') },
+    objectives = { kill('crows', 16, 'Crows brought down', 'royal_city_monsters:crow_boy', 'royal_city_monsters:knife_sister', 'royal_city_monsters:crow_lieutenant') },
     places = { see('roof', 'rookery_foot', 'The top of the Rookery stair') },
-    bring = { item('crow_ledger', 1, 'the Crows\' ledger') },
+    bring = { item('royal_city_monsters:crow_ledger', 1, 'the Crows\' ledger') },
     done = {
         'She holds the book at arm\'s length and turns it the right way up. "A shut hand," she says. "That\'s the council\'s. For keeping it bad."',
         '"Well, I\'m not surprised. I\'d only hoped to be." She takes the seal out of the tea caddy, spits on it, and thumps it down.',
@@ -53,8 +53,8 @@ story:quest{
     ask = '"I want to look inside one," says Doctor Fen. "Several. There\'s a gland behind the jaw. I know how that sounds. If I\'m right then it isn\'t a curse, or '
         .. 'poor morals. It\'s only the water, and one can boil water."',
     waiting = '"They like the alleys near the wells," says Doctor Fen. "They bite. Do wash."',
-    objectives = { kill('pickers', 12, 'Bone-pickers put down', 'bone_picker') },
-    bring = { item('marrow_gland', 4, 'a bone-picker\'s gland') },
+    objectives = { kill('pickers', 12, 'Bone-pickers put down', 'royal_city_monsters:bone_picker') },
+    bring = { item('royal_city_monsters:marrow_gland', 4, 'a bone-picker\'s gland') },
     done = 'He holds one up to the skylight. "Oh, you beauty," says Doctor Fen. He goes to the door and shouts, "BOIL IT!" at the whole of the Warrens. After a bit '
         .. 'somebody shouts back, "BOIL WHAT?"',
     pay = { exp = 120000, gold = 30 },

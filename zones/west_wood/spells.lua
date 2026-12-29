@@ -10,8 +10,7 @@ local function venom(id, min, max, duration)
     lairs.spell(sm.id.spell(id), function() return min * duration, max * duration, duration * 3 / 5 end)
 end
 
-venom('spinner_venom', 4, 7, 20)
 venom('yew_sting', 5, 8, 20)
 
 -- a hold does no damage of its own
-for _, id in ipairs{ 'root_hold', 'silk_hold' } do lairs.spell(sm.id.spell(id), function() return 0 end) end
+lairs.spell(sm.id.spell('silk_hold'), function() return 0 end)

@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "serjeants_halberd", "pct": 6 }
+    { "item": "winter_march_monsters:serjeants_halberd", "pct": 6 }
   ],
   "cash": { "silver": 20, "gold": 132 },
   "arrive": "%s comes in from %s.",

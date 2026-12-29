@@ -35,7 +35,7 @@
     }
   ],
   "spells": [
-    { "spell": "low_verse", "pct": 30 }
+    { "spell": "sallow_mere_monsters:low_verse", "pct": 30 }
   ],
   "items": [
     { "item": "sluice_key", "pct": 100 },

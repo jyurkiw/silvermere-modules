@@ -51,7 +51,7 @@ c.zone:area{
         R = { like = 'r', spawn = c.lair(4950, 4952, 2, 5) },
         S = N('council_stair', 'The Council\'s Stair', [[The stair comes down behind the Chancellor's chair. Black cloaks hang at the bottom, five of them, and five pairs of soft shoes. Three have dust on them.]]),
         A = N('marshals_box', 'The Marshal\'s Shelf', [[A shelf by itself, with a lamp left burning on it. It's got a square mark in the dust, the size of a box. Nineteen little pieces of black wax have been swept up on a card. There's a chair. Somebody comes and
-              sits here.]], { light = DARK, spawn = c.den('hand_clerk', 5, c.HUNTED) }),
+              sits here.]], { light = DARK, spawn = c.den('royal_city_monsters:hand_clerk', 5, c.HUNTED) }),
         B = N('five_chairs', 'The Second Council Chamber', [[It's the same room as the one upstairs, with the same black table, and five chairs. There isn't a low one. The minutes are on the table. They're quite honest.]], { light = DARK, spawn = c.lair(4950, 4952, 3, 5) }),
         C = N('forgers', 'The Forgers\' Bench', [[Good lamps, good pens, and the king's handwriting, in an alphabet, up on the wall. "I find that I agree with the Council," somebody's been practising. It's perfect but for the K.]], { light = DARK, spawn = c.lair(4950, 4952, 2, 5) }),
         D = N('the_works', 'The Works Under the Hill', [[Here's what they took the guilds' people for. It's a vault, half dug, with a door on it that has seven locks. The way in's inside. Thirty-eight people have scratched their trades on the stone. There are thirty-eight blankets,

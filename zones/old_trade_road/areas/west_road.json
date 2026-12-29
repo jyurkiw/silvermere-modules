@@ -18,8 +18,8 @@
     "orcs": {
       "group": "Lair",
       "monsters": [
-        { "monster": "orc_warrior", "weight": 3 },
-        { "monster": "orc_berserker", "weight": 3 },
+        { "monster": "old_trade_road_monsters:orc_warrior", "weight": 3 },
+        { "monster": "old_trade_road_monsters:orc_berserker", "weight": 3 },
         { "monster": 224 }
       ],
       "count": { "2": 1, "3": 1 },

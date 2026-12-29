@@ -9,11 +9,11 @@
     "banner": {
       "group": "Lair",
       "monsters": [
-        { "monster": "orc_berserker", "weight": 3 },
-        { "monster": "orc_warrior", "weight": 2 },
-        { "monster": "orc_mage" }
+        { "monster": "old_trade_road_monsters:orc_berserker", "weight": 3 },
+        { "monster": "old_trade_road_monsters:orc_warrior", "weight": 2 },
+        { "monster": "old_trade_road_monsters:orc_mage" }
       ],
-      "few": ["orc_mage"],
+      "few": ["old_trade_road_monsters:orc_mage"],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5,
       "when": {
@@ -24,19 +24,19 @@
     "barge": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_shaman", "weight": 2 },
-        { "monster": "goblin_warrior", "weight": 2 },
-        { "monster": "orc_priest" }
+        { "monster": "old_trade_road_monsters:goblin_shaman", "weight": 2 },
+        { "monster": "old_trade_road_monsters:goblin_warrior", "weight": 2 },
+        { "monster": "old_trade_road_monsters:orc_priest" }
       ],
-      "few": ["goblin_shaman", "orc_priest"],
+      "few": ["old_trade_road_monsters:goblin_shaman", "old_trade_road_monsters:orc_priest"],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
     },
     "cave": {
       "group": "Lair",
       "monsters": [
-        { "monster": "orc_priest", "weight": 3 },
-        { "monster": "orc_warrior" }
+        { "monster": "old_trade_road_monsters:orc_priest", "weight": 3 },
+        { "monster": "old_trade_road_monsters:orc_warrior" }
       ],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
@@ -44,32 +44,32 @@
     "cook_fires": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_warrior", "weight": 3 },
-        { "monster": "half_orc_mercenary", "weight": 2 },
-        { "monster": "goblin_shaman" }
+        { "monster": "old_trade_road_monsters:goblin_warrior", "weight": 3 },
+        { "monster": "old_trade_road_monsters:half_orc_mercenary", "weight": 2 },
+        { "monster": "old_trade_road_monsters:goblin_shaman" }
       ],
-      "few": ["goblin_shaman"],
+      "few": ["old_trade_road_monsters:goblin_shaman"],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
     },
     "hut": {
       "group": "Lair",
       "monsters": [
-        { "monster": "orc_mage", "weight": 2 },
+        { "monster": "old_trade_road_monsters:orc_mage", "weight": 2 },
         { "monster": 18 }
       ],
-      "few": ["orc_mage"],
+      "few": ["old_trade_road_monsters:orc_mage"],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
     },
     "loner": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_warrior", "weight": 5 },
-        { "monster": "orc_warrior", "weight": 4 },
-        { "monster": "half_orc_mercenary", "weight": 3 },
+        { "monster": "old_trade_road_monsters:goblin_warrior", "weight": 5 },
+        { "monster": "old_trade_road_monsters:orc_warrior", "weight": 4 },
+        { "monster": "old_trade_road_monsters:half_orc_mercenary", "weight": 3 },
         { "monster": 18, "weight": 2 },
-        { "monster": "orc_berserker" }
+        { "monster": "old_trade_road_monsters:orc_berserker" }
       ],
       "count": { "1": 1 },
       "delay": 5
@@ -77,11 +77,11 @@
     "loner_in_peace": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_warrior", "weight": 5 },
-        { "monster": "orc_warrior", "weight": 4 },
-        { "monster": "half_orc_mercenary", "weight": 3 },
+        { "monster": "old_trade_road_monsters:goblin_warrior", "weight": 5 },
+        { "monster": "old_trade_road_monsters:orc_warrior", "weight": 4 },
+        { "monster": "old_trade_road_monsters:half_orc_mercenary", "weight": 3 },
         { "monster": 18, "weight": 2 },
-        { "monster": "orc_berserker" }
+        { "monster": "old_trade_road_monsters:orc_berserker" }
       ],
       "count": { "1": 1 },
       "delay": 5,
@@ -93,18 +93,18 @@
     "overlook": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_warrior", "weight": 2 },
-        { "monster": "goblin_shaman" }
+        { "monster": "old_trade_road_monsters:goblin_warrior", "weight": 2 },
+        { "monster": "old_trade_road_monsters:goblin_shaman" }
       ],
-      "few": ["goblin_shaman"],
+      "few": ["old_trade_road_monsters:goblin_shaman"],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
     },
     "pen": {
       "group": "Lair",
       "monsters": [
-        { "monster": "goblin_warrior" },
-        { "monster": "orc_warrior" }
+        { "monster": "old_trade_road_monsters:goblin_warrior" },
+        { "monster": "old_trade_road_monsters:orc_warrior" }
       ],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5
@@ -112,8 +112,8 @@
     "tents": {
       "group": "Lair",
       "monsters": [
-        { "monster": "orc_warrior", "weight": 2 },
-        { "monster": "orc_berserker" }
+        { "monster": "old_trade_road_monsters:orc_warrior", "weight": 2 },
+        { "monster": "old_trade_road_monsters:orc_berserker" }
       ],
       "count": { "2": 1, "3": 2, "4": 1 },
       "delay": 5

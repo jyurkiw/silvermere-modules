@@ -30,9 +30,7 @@ const BONES: [&str; 5] = [
 fn module(file: &str) -> Table {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let require: Function = sm.get("require").unwrap();
-    require
-        .call(format!("packs.old_trade_road.{file}"))
-        .unwrap()
+    require.call(crate::old_trade_road::module(file)).unwrap()
 }
 
 fn item(name: &str) -> i32 {

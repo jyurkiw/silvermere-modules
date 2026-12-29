@@ -1,0 +1,53 @@
+{
+  "id": "ice_lodger",
+  "notes": "A common one for level 44: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "lodger in the ice",
+  "desc": "He walked out on the ice with a stone axe, before there were kings, and it took him in. He has blue dots on his shins and a bag of sloes. He's cross at being woken, and thinks that it was you.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 720,
+  "maxhp": 604,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6041,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "chops at",
+      "miss_verb": "swings a stone axe at",
+      "pct": 65,
+      "accuracy": 128,
+      "min": 30,
+      "max": 80,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "batters",
+      "miss_verb": "batters at",
+      "pct": 35,
+      "accuracy": 128,
+      "min": 15,
+      "max": 40,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "lodgers_axe", "pct": 3 },
+    { "item": "heart_of_ice", "pct": 25 }
+  ],
+  "cash": { "silver": 20, "gold": 44 },
+  "arrive": "%s comes in from %s.",
+  "death": "The lodger lies back in the wall, and it freezes over him, and he looks a good deal more comfortable.",
+  "names": { "before": ["ancient", "tattooed", "yellow"], "keep": true }
+}

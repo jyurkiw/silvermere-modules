@@ -1,0 +1,50 @@
+{
+  "id": "ward_mastiff",
+  "notes": "A common one for level 26: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "ward mastiff",
+  "desc": "It was bred to guard a gate, and it still has the brass collar with the gate's number on it. Nobody has fed it since its number was struck off.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 240,
+  "maxhp": 267,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 51,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 30,
+  "followpct": 70,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4001,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bites",
+      "miss_verb": "snaps at",
+      "pct": 75,
+      "accuracy": 102,
+      "min": 16,
+      "max": 42,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "bears down on",
+      "miss_verb": "leaps at",
+      "pct": 25,
+      "accuracy": 102,
+      "min": 29,
+      "max": 76,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "mastiff_collar", "pct": 60 }
+  ],
+  "arrive": "%s pads in from %s, head down.",
+  "death": "The mastiff lies down as if it had been told to.",
+  "names": { "before": ["brindled", "torn-eared", "huge"], "keep": true }
+}

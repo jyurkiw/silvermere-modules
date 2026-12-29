@@ -21,8 +21,8 @@ local fighting = fight.on{ boss = sm.id.monster('moll_dravitt'), room = 'molls_r
     for _, at in ipairs{ 0.66, 0.33 } do
         if f:below(at) and f:once(at) then
             f:tell('Moll Dravitt puts two fingers in her mouth, and whistles. There are boots on the red carpet.', 'yellow')
-            f:call(sm.id.monster('wet_trader'), 1)
-            f:call(sm.id.monster('holm_archer'), 1)
+            f:call(sm.id.monster('sallow_mere_monsters:wet_trader'), 1)
+            f:call(sm.id.monster('sallow_mere_monsters:holm_archer'), 1)
             return
         end
     end

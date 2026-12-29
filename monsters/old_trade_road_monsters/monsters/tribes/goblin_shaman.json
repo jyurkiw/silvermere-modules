@@ -1,0 +1,41 @@
+{
+  "id": "goblin_shaman",
+  "notes": "On a par with the black house's dark priest, and falls quickly (zones/old_trade_road/design/goatpath.md, section 4). monsters/tribe_casters.lua has its spell, and casts it at other monsters: a change to its chance here goes there too.",
+  "name": "goblin shaman",
+  "desc": "An old goblin under a goat's skull, hung with teeth and little bells that don't ring. It talks the whole time, and not to you.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 1,
+  "exp": 150,
+  "maxhp": 70,
+  "hpregen": 7,
+  "energy": 1000,
+  "ac": 15,
+  "dr": 1,
+  "magicres": 45,
+  "bsdefense": 0,
+  "followpct": 50,
+  "charmlvl": 10,
+  "charmres": 70,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "stick",
+      "verb": "raps",
+      "miss_verb": "shakes a stick at",
+      "pct": 100,
+      "accuracy": 40,
+      "min": 2,
+      "max": 8,
+      "energy": 1000
+    }
+  ],
+  "spells": [
+    { "spell": "goblin_hex", "pct": 45 }
+  ],
+  "cash": { "silver": 25, "gold": 3 },
+  "arrive": "%s jangles in from %s.",
+  "death": "The goblin shaman's bells ring, once, and it dies.",
+  "names": { "before": ["old", "muttering", "crooked"], "keep": true }
+}

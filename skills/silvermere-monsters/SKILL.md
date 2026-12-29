@@ -25,9 +25,15 @@ understand, then build with the builder of its section 13) and
 spells, `monster_cast`, scripted poison). Reference: `systems/commons/README.md`
 (`monsters.build_monster`) and silvermere-lua's `docs/scripting.md#new-monsters`.
 
-Examples to copy: `zones/old_trade_road/monsters/road/` (goblin_tribesman for a plain one,
-goblin_hexer for a caster, giant_poison_toad for a hit spell, royal_army_engineer for answers) and
-`zones/old_trade_road/toad_venom.lua`.
+Examples to copy: `monsters/old_trade_road_monsters/monsters/road/` (goblin_tribesman for a plain one,
+goblin_hexer for a caster, giant_poison_toad for a hit spell),
+`zones/old_trade_road/monsters/road/royal_army_engineer.json` for answers, and
+`monsters/old_trade_road_monsters/toad_venom.lua`.
+
+A zone's ordinary monsters go in a pack of their own, `monsters/<zone>_monsters/`, with what they drop and
+cast, so other zones can use them; the zone names it in `depends`, and one of them in full:
+`<zone>_monsters:<id>`. Its bosses, whoever can be asked something, and what only an event brings stay in the
+zone. That pack never names the zone's records: `monsters/tests/packs.rs` loads each one by itself.
 
 ## Steps
 

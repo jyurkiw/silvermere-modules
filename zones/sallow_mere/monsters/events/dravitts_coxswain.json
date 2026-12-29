@@ -32,10 +32,10 @@
     }
   ],
   "items": [
-    { "item": "trader_cutlass", "pct": 20 },
-    { "item": "boatswains_call", "pct": 15 },
-    { "item": "holm_crossbow", "pct": 15 },
-    { "item": "dry_tea", "pct": 100 }
+    { "item": "sallow_mere_monsters:trader_cutlass", "pct": 20 },
+    { "item": "sallow_mere_monsters:boatswains_call", "pct": 15 },
+    { "item": "sallow_mere_monsters:holm_crossbow", "pct": 15 },
+    { "item": "sallow_mere_monsters:dry_tea", "pct": 100 }
   ],
   "cash": { "silver": 20, "gold": 63 },
   "arrive": "From %s, %s comes in.",

@@ -1,0 +1,40 @@
+{
+  "id": "snow_tick",
+  "notes": "A common one for level 38: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "snow tick",
+  "desc": "It's white, and as big as a cat, and so flat that you took it for a bit of the wall. It has waited up there since something warm last came by. There's a carter's button in its mouth.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 409,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 58,
+  "dr": 5,
+  "magicres": 70,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6000,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "bores into",
+      "miss_verb": "drops off the roof at",
+      "pct": 100,
+      "accuracy": 114,
+      "min": 22,
+      "max": 57,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "tick_ring", "pct": 3 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The snow tick lets go. It had more blood in it than you'd have thought. Some of it was yours.",
+  "names": { "before": ["pale", "flat", "patient"], "keep": true }
+}

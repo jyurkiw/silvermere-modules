@@ -1,0 +1,51 @@
+{
+  "id": "false_penitent",
+  "notes": "A common one for level 30: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "false penitent",
+  "desc": "He goes on his knees from shrine to shrine, whipping himself, and misses every time. The whip has lead in it. He gets his takings from people who stop to be sorry for him.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 365,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4502,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "whips",
+      "miss_verb": "cracks a leaded whip at",
+      "pct": 80,
+      "accuracy": 109,
+      "min": 15,
+      "max": 39,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "headbutts",
+      "miss_verb": "jerks his head at",
+      "pct": 20,
+      "accuracy": 109,
+      "min": 35,
+      "max": 93,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "penitents_robe", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 22 },
+  "arrive": "%s comes in from %s.",
+  "death": "The penitent falls on his face, and for once he means it.",
+  "names": { "before": ["barefoot", "hooded", "groaning"], "keep": true }
+}

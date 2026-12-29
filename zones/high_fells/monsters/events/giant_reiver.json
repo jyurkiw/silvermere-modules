@@ -32,7 +32,7 @@
     }
   ],
   "items": [
-    { "item": "giants_buckle", "pct": 20 }
+    { "item": "high_fells_monsters:giants_buckle", "pct": 20 }
   ],
   "cash": { "silver": 30, "gold": 33 },
   "arrive": "%s comes over the rise from %s.",

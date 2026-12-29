@@ -1,5 +1,7 @@
 # Highcrown: its monsters
 
+The ordinary ones are in [`royal_city_monsters`](../../../monsters/royal_city_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 A kind's numbers started from its tier, [below](#how-their-numbers-are-made), inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two, and there's at most one to a
 lair now and then. Everything here is in the group `Group13` with a genindex of its own, 4000 to 4999; bosses and those who come with an event are of the type `Lair`, which never wanders.
 
@@ -232,7 +234,7 @@ A file of the called dead, and an agitator with his rioters, are 66% and 83% for
 
 ## How their numbers are made
 
-Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+Each is a JSON file, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
 What each column should be is in [numbers.md](../../../design/realm/numbers.md).
 
 | For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |

@@ -1,0 +1,52 @@
+{
+  "id": "turned_sentry",
+  "notes": "A common one for level 28: zones/royal_city/design/monsters.md has how its numbers are made. The wall's, a little stronger.",
+  "name": "turned sentry",
+  "desc": "A sentry in good mail, better fed than anybody below. There's a second badge under his collar, a shut hand in silver. He's facing in, and not out.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 325,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4010,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hews",
+      "miss_verb": "swings a halberd at",
+      "pct": 70,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "jabs a halberd butt into",
+      "miss_verb": "jabs a halberd butt at",
+      "pct": 30,
+      "accuracy": 106,
+      "min": 14,
+      "max": 36,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "wall_halberd", "pct": 4 },
+    { "item": "sentry_hauberk", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The sentry falls without calling out. Nobody was going to come.",
+  "names": { "before": ["silent", "stiff", "grey"], "keep": true }
+}

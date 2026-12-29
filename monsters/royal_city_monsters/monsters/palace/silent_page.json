@@ -1,0 +1,52 @@
+{
+  "id": "silent_page",
+  "notes": "A common one for level 34: zones/royal_city/design/monsters.md has how its numbers are made.",
+  "name": "silent page",
+  "desc": "He brings the wine, and hears what's said over it. He hasn't any tongue. The council had it out, so that he'd be able to swear to that. There's a wire round his wrist.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 460,
+  "maxhp": 396,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 64,
+  "dr": 6,
+  "magicres": 72,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4801,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "draws a wire across",
+      "miss_verb": "throws a loop of wire at",
+      "pct": 50,
+      "accuracy": 117,
+      "min": 25,
+      "max": 66,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "stabs",
+      "miss_verb": "slides a needle at",
+      "pct": 50,
+      "accuracy": 117,
+      "min": 13,
+      "max": 33,
+      "energy": 250
+    }
+  ],
+  "items": [
+    { "item": "pages_slippers", "pct": 4 },
+    { "item": "poison_vial", "pct": 35 }
+  ],
+  "cash": { "silver": 20, "gold": 35 },
+  "arrive": "%s comes in from %s.",
+  "death": "The page falls on the carpet, and it makes no more noise than he ever did.",
+  "names": { "before": ["pale", "velvet-shod", "soft-handed"], "keep": true }
+}

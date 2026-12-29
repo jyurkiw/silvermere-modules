@@ -18,9 +18,9 @@ story:quest{
             .. 'his hands.',
     },
     waiting = '"The sorting house, and the key," says the porter. "His sergeants keep to the houses off the lanes. I\'ll mind the desk."',
-    objectives = { kill('tollmen', 12, 'Tollmen turned out', 'tollman', 'toll_sergeant') },
+    objectives = { kill('tollmen', 12, 'Tollmen turned out', 'royal_city_monsters:tollman', 'royal_city_monsters:toll_sergeant') },
     places = { see('house', 'sorting_house', 'The sorting house') },
-    bring = { item('sorting_key', 1, 'the sorting-house key') },
+    bring = { item('royal_city_monsters:sorting_key', 1, 'the sorting-house key') },
     done = {
         'The porter turns the key over and over. Then he takes down a round stamp, breathes on it, and stamps the back of his own hand.',
         '"Sorted," he says. "Now listen. There were nineteen letters for the King in the last bags, from the Marshal. I handed them up myself. '
@@ -55,8 +55,8 @@ story:quest{
     ask = '"There were forty, and my husband had the feeding of them," says the widow. "The council struck them off, to save on bones. They '
         .. 'don\'t know anybody now. It\'s no kindness to leave them. But bring me the collars, would you? I had all of them as pups."',
     waiting = '"They lie up under the wall," says the widow. "You\'ll hear them breathing."',
-    objectives = { kill('dogs', 10, 'Ward mastiffs put down', 'ward_mastiff') },
-    bring = { item('mastiff_collar', 5, 'a brass dog collar') },
+    objectives = { kill('dogs', 10, 'Ward mastiffs put down', 'royal_city_monsters:ward_mastiff') },
+    bring = { item('royal_city_monsters:mastiff_collar', 5, 'a brass dog collar') },
     done = 'The widow reads the numbers off the collars with her thumb. "Captain," she says. "Biscuit. Old Mary. Thief. Oh, and Button." She hangs '
         .. 'them by the fire, where it\'s warm.',
     pay = { exp = 90000, gold = 50 },

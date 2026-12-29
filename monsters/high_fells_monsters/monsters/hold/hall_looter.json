@@ -1,0 +1,53 @@
+{
+  "id": "hall_looter",
+  "notes": "A common one for level 39: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "giant looter",
+  "desc": "He's bent double under a ceiling that wasn't made for him, and he's wearing four saucepans and a chandelier. He's bumped his head a hundred times today and you're going to pay for it.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 640,
+  "maxhp": 525,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 63,
+  "dr": 6,
+  "magicres": 76,
+  "bsdefense": 35,
+  "followpct": 40,
+  "charmlvl": 45,
+  "charmres": 95,
+  "genindex": 5500,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clubs",
+      "miss_verb": "swings a table leg at",
+      "pct": 70,
+      "accuracy": 126,
+      "min": 26,
+      "max": 68,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "butts",
+      "miss_verb": "lowers his head at",
+      "pct": 30,
+      "accuracy": 126,
+      "min": 47,
+      "max": 123,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "giants_buckle", "pct": 35 },
+    { "item": "hold_silver", "pct": 25 },
+    { "item": "dwarf_mail_leggings", "pct": 3 }
+  ],
+  "cash": { "silver": 30, "gold": 48 },
+  "arrive": "%s squeezes in from %s.",
+  "death": "The looter falls on his face, and all the saucepans ring.",
+  "names": { "before": ["stooping", "dusty", "clanking"], "keep": true }
+}

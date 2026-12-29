@@ -93,7 +93,7 @@ local fighting = fight.on{ boss = 'hollow_king', room = 'the_seat', round = func
 
     if f:falls(0.5, 0.25) then
         f:tell('Two of the nearest get up off their knees. They look very happy.', 'yellow')
-        return f:call('crownsman', 2)
+        return f:call('winter_march_monsters:crownsman', 2)
     end
     if f:below(0.35) and #f.players > 1 and f:every(TAKES_EVERY, (f.first or f.n)) then
         f.first = f.first or f.n

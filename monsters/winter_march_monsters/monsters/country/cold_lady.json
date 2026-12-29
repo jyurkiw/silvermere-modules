@@ -1,0 +1,52 @@
+{
+  "id": "cold_lady",
+  "notes": "A common one for level 50: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "lady of the cold",
+  "desc": "She'll give you her hand to kiss. She used to be a queen of somewhere. There was a siege, and they sent for help, and nobody came, and then a gentleman did. She's never regretted it. She can't.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1030,
+  "maxhp": 705,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 69,
+  "dr": 8,
+  "magicres": 82,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6082,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "gives her hand to",
+      "miss_verb": "holds out a hand to",
+      "pct": 60,
+      "accuracy": 142,
+      "min": 27,
+      "max": 71,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes with a fan of ice at",
+      "miss_verb": "snaps a fan of ice at",
+      "pct": 40,
+      "accuracy": 142,
+      "min": 40,
+      "max": 106,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "ladys_ring", "pct": 3 },
+    { "item": "ladys_tunic", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 76 },
+  "arrive": "%s comes in from %s.",
+  "death": "The lady looks down at herself. \"Oh,\" she says, \"how long have I...\" and that's all there is of her.",
+  "names": { "before": ["gracious", "white-lipped", "smiling"], "keep": true }
+}

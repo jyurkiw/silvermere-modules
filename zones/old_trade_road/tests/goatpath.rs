@@ -77,7 +77,9 @@ pub fn put_monster(w: &mut World, id: &str, n: u16, key: RoomKey) -> ActiveMonst
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let ids: Table = sm.get("id").unwrap();
     let find: Function = ids.get("monster").unwrap();
-    let kind: i32 = find.call(format!("old_trade_road:{id}")).unwrap();
+    let kind: i32 = find
+        .call(crate::old_trade_road::full("monsters", id))
+        .unwrap();
     let m = combat_flow::spawn(w, MonsterNo(kind), GATE.room.0, n);
     place(w, m, key);
     m
@@ -87,9 +89,7 @@ pub fn put_monster(w: &mut World, id: &str, n: u16, key: RoomKey) -> ActiveMonst
 pub fn set(module: &str, field: &str, value: i64) {
     let sm: Table = lua::host().unwrap().global("sm").unwrap();
     let require: Function = sm.get("require").unwrap();
-    let m: Table = require
-        .call(format!("packs.old_trade_road.{module}"))
-        .unwrap();
+    let m: Table = require.call(crate::old_trade_road::module(module)).unwrap();
     m.set(field, value).unwrap();
 }
 

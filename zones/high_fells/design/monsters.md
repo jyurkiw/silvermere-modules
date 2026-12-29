@@ -1,5 +1,7 @@
 # The High Fells: its monsters
 
+The ordinary ones are in [`high_fells_monsters`](../../../monsters/high_fells_monsters), a pack of their own. The bosses, the people and who comes with an event are in the zone's `monsters/`.
+
 A kind's numbers started from its tier, [below](#how-their-numbers-are-made), inside the ranges of [numbers.md](../../../design/realm/numbers.md). An elite is worth two. Everything here has a genindex of its own, 5000 to 5999; bosses are of the
 type that never wanders.
 
@@ -259,7 +261,7 @@ Each shows what's coming, and a word gets out of the way. What the word is, is i
 
 ## How their numbers are made
 
-Each is a JSON file in `monsters/`, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
+Each is a JSON file, with its own numbers written out. They started from these, by the level a kind is for, and a kind that's frail or quick was then moved a little off them. A new one is best started the same way.
 What each column should be is in [numbers.md](../../../design/realm/numbers.md).
 
 | For level | exp a kill | hp | ac | mr | dr | accuracy | damage a round | most gold |

@@ -32,9 +32,9 @@
     }
   ],
   "items": [
-    { "item": "kern_boots", "pct": 30 },
-    { "item": "thorn_bracers", "pct": 30 },
-    { "item": "hawthorn_spray", "pct": 100 }
+    { "item": "west_wood_monsters:kern_boots", "pct": 30 },
+    { "item": "west_wood_monsters:thorn_bracers", "pct": 30 },
+    { "item": "west_wood_monsters:hawthorn_spray", "pct": 100 }
   ],
   "cash": { "gold": 40 },
   "arrive": "From %s, %s comes in.",

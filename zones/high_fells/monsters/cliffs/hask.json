@@ -43,7 +43,7 @@
     }
   ],
   "items": [
-    { "item": "giants_buckle", "pct": 100 },
+    { "item": "high_fells_monsters:giants_buckle", "pct": 100 },
     { "item": "griffon_egg", "pct": 100 },
     { "item": "omelette_pan", "pct": 20 },
     { "item": "eggshell_collar", "pct": 18 },

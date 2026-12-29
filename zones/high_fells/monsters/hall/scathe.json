@@ -53,12 +53,12 @@
     }
   ],
   "items": [
-    { "item": "tarn_glass", "pct": 100 },
+    { "item": "high_fells_monsters:tarn_glass", "pct": 100 },
     { "item": "scathes_tooth", "pct": 40 },
     { "item": "scathes_scale", "pct": 40 },
     { "item": "scathehide_robe", "pct": 40 },
     { "item": "warm_stone", "pct": 40 },
-    { "item": "fell_steel", "pct": 100 }
+    { "item": "high_fells_monsters:fell_steel", "pct": 100 }
   ],
   "arrive": "From %s, %s comes in.",
   "death": "Scathe puts her head down on the shingle, and shuts the eye. The tarn goes on steaming for as long as you watch. Behind you, a long way down the hill, a bird tries a note."

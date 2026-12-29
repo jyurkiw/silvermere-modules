@@ -1,5 +1,5 @@
 name = "royal_city"
-version = "0.2.0"
+version = "0.3.0"
 description = "Highcrown, the royal capital, past the gate at the end of the northeast road: levels 26 to 34"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
@@ -10,6 +10,7 @@ depends = [
   { name = "old_trade_road", source = "jyurkiw/silvermere-modules:zones/old_trade_road" },
   { name = "quest_tracker", source = "jyurkiw/silvermere-modules:systems/quest_tracker" },
   { name = "realm", source = "jyurkiw/silvermere-modules:systems/realm" },
+  { name = "royal_city_monsters", source = "jyurkiw/silvermere-modules:monsters/royal_city_monsters" },
 ]
 
 # design/story.md

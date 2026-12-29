@@ -13,7 +13,7 @@ local sm = sm or require('tools.mock_sm.mock_sm')
 
 local M = {}
 
-M.STALKER = sm.id.monster('goblin_stalker')
+M.STALKER = sm.id.monster('old_trade_road_monsters:goblin_stalker')
 M.FEWEST, M.MOST = 2, 3
 M.THIRD_AFTER = 5 * 60    -- seconds
 M.STEP_PCT = 35

@@ -39,7 +39,7 @@ M.fighting = fight.on{ boss = sm.id.monster('wat_sallow'), room = 'wats_wheel', 
     for _, at in ipairs{ 0.66, 0.33 } do
         if f:below(at) and f:once(at) then
             f:tell('"There\'s people in there!" shouts Wat Sallow. Men come wading out of the dark, leaning, to help him.', 'yellow')
-            f:call(sm.id.monster('wheel_bound'), 2)
+            f:call(sm.id.monster('sallow_mere_monsters:wheel_bound'), 2)
         end
     end
 end }

@@ -1,0 +1,40 @@
+{
+  "id": "butterbump",
+  "notes": "A common one for level 22: zones/sallow_mere/design/monsters.md has how its numbers are made.",
+  "name": "butterbump",
+  "desc": "A bird the height of a tall man, streaked brown and yellow, with its beak pointed at the sky, so that it should look like reeds. It does. Both its eyes are looking at you round the sides of its neck.",
+  "gender": "it",
+  "alignment": "neutral evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 180,
+  "maxhp": 245,
+  "hpregen": 14,
+  "energy": 1000,
+  "ac": 48,
+  "dr": 3,
+  "magicres": 58,
+  "bsdefense": 25,
+  "followpct": 10,
+  "charmlvl": 34,
+  "charmres": 85,
+  "genindex": 3101,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "spears",
+      "miss_verb": "stabs at",
+      "pct": 100,
+      "accuracy": 98,
+      "min": 28,
+      "max": 75,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "bump_quill", "pct": 22 },
+    { "item": "bump_feather", "pct": 4 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The butterbump folds up like a dropped tent, and booms."
+}

@@ -831,7 +831,8 @@ fn spell_no_of(w: &World, id: &str) -> u16 {
     let sm: silvermere_script::mlua::Table = lua::host().unwrap().global("sm").unwrap();
     let ids: silvermere_script::mlua::Table = sm.get("id").unwrap();
     let f: silvermere_script::mlua::Function = ids.get("spell").unwrap();
-    f.call::<u16>(format!("old_trade_road:{id}")).unwrap()
+    f.call::<u16>(crate::old_trade_road::full("spells", id))
+        .unwrap()
 }
 
 #[test]

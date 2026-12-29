@@ -27,7 +27,7 @@ fn block(marker: &str) -> String {
         .filter(|b| b.contains(marker));
     let code = found.next().expect("the block is there").to_owned();
     assert!(found.next().is_none(), "one block has {marker}");
-    let line = "local G = sm.require('packs.old_trade_road.monsters.maze_goblins')";
+    let line = "local G = sm.require('packs.old_trade_road_monsters.monsters.maze_goblins')";
     assert!(code.contains(line));
     let ours = format!(
         "local G = {{ WARLOCK = {}, TRIBESMAN = {}, HUNTSMAN = {} }}",

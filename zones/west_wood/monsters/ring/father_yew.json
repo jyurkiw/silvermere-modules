@@ -44,7 +44,7 @@
     }
   ],
   "spells": [
-    { "spell": "barbed_word", "pct": 45 }
+    { "spell": "west_wood_monsters:barbed_word", "pct": 45 }
   ],
   "items": [
     { "item": "yew_cup", "pct": 100 },

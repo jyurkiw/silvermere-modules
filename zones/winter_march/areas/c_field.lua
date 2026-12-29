@@ -103,11 +103,11 @@ kit.area{
             'You stamp your feet. Something, not far off, stamps back.', 'The cold smells of tin.', 'There\'s a hoofprint, and a boot beside it. Only the one boot.', 'Boot chits blow about like leaves.' } },
         ['1'] = { like = '.', spawn = kit.lair(6010, 6012, 2) },
         ['2'] = { like = '.', spawn = kit.lair(6011, 6014, 3) },
-        ['3'] = { like = '.', spawn = kit.elite('nameless_serjeant', { 'nameless_pike', 'nameless_bow', 'lost_drummer' }, 3) },
+        ['3'] = { like = '.', spawn = kit.elite('winter_march_monsters:nameless_serjeant', { 'winter_march_monsters:nameless_pike', 'winter_march_monsters:nameless_bow', 'winter_march_monsters:lost_drummer' }, 3) },
         ['4'] = { like = 'r', spawn = kit.lair(6010, 6011, 2) },
         ['5'] = { like = 'r', spawn = kit.lair(6010, 6013, 3) },
         ['6'] = { like = 'r', spawn = kit.lair(6012, 6012, 3) },
-        ['7'] = { like = 'r', spawn = kit.elite('nameless_serjeant', { 'nameless_pike', 'nameless_bow' }, 2) },
+        ['7'] = { like = 'r', spawn = kit.elite('winter_march_monsters:nameless_serjeant', { 'winter_march_monsters:nameless_pike', 'winter_march_monsters:nameless_bow' }, 2) },
         E = N('field_edge', 'The Edge of the Field', [[The swept path ends at a rope, and there's a shovel stuck in the snow beside it. After that it's the field. They begin at once. The nearest has his back to you, about as far off as you'd stand from somebody in a queue.]]),
         f = N('first_pit', 'The First Fire-Pit', [[A pit's been dug beside the road and ringed with black stones, a proper one, for a company to stand about. It's full of old ash. The men on this side of the road are looking north, like the rest. The snow at their heels has been
               turned over, as if they shuffled round, once in a while.]]),

@@ -26,9 +26,9 @@ local dbg = sm.require('packs.debugger.debugger')
 local ambush = sm.require('packs.old_trade_road.ambush')
 local people = sm.require('packs.old_trade_road.caravan.caravan_monsters')
 local sides = sm.require('packs.old_trade_road.caravan.sides')
-local fighters = sm.require('packs.old_trade_road.monsters.tribe_fighters')
-local casters = sm.require('packs.old_trade_road.monsters.tribe_casters')
-local MERCENARY = sm.id.monster('half_orc_mercenary')
+local fighters = sm.require('packs.old_trade_road_monsters.monsters.tribe_fighters')
+local casters = sm.require('packs.old_trade_road_monsters.monsters.tribe_casters')
+local MERCENARY = sm.id.monster('old_trade_road_monsters:half_orc_mercenary')
 sm.require('packs.old_trade_road.caravan.spill')
 
 local M = {}

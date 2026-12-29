@@ -1,0 +1,54 @@
+{
+  "id": "cold_drake",
+  "notes": "A common one for level 46: zones/winter_march/design/monsters.md has how its numbers are made.",
+  "name": "cold drake",
+  "desc": "One of this century's brood: twelve feet from nose to tail, and no wings, for there's nowhere down here to use them. Its breath falls out of its mouth and goes along the floor.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 810,
+  "maxhp": 643,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 7,
+  "magicres": 78,
+  "bsdefense": 40,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 6043,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "mauls",
+      "miss_verb": "lunges at",
+      "pct": 60,
+      "accuracy": 133,
+      "min": 31,
+      "max": 81,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "lashes",
+      "miss_verb": "lashes its tail at",
+      "pct": 40,
+      "accuracy": 133,
+      "min": 20,
+      "max": 54,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "drake_breath", "pct": 28 }
+  ],
+  "items": [
+    { "item": "drakescale_gauntlets", "pct": 3 },
+    { "item": "heart_of_ice", "pct": 35 }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The drake lets its breath go, all of it, and the floor smokes for some time.",
+  "names": { "before": ["young", "milk-white", "quarrelsome"], "keep": true }
+}

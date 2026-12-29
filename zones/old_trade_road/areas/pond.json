@@ -6,8 +6,8 @@
     "toads": {
       "group": "Wanderer",
       "monsters": [
-        { "monster": "giant_cane_toad", "weight": 2 },
-        { "monster": "giant_poison_toad" }
+        { "monster": "old_trade_road_monsters:giant_cane_toad", "weight": 2 },
+        { "monster": "old_trade_road_monsters:giant_poison_toad" }
       ],
       "count": { "2": 2, "3": 1 },
       "delay": 5
@@ -32,7 +32,7 @@
       "spawn": {
         "group": "Wanderer",
         "levels": [4, 4],
-        "monster": "giant_cane_toad",
+        "monster": "old_trade_road_monsters:giant_cane_toad",
         "most": 2,
         "delay": 3
       }

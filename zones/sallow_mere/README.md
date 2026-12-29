@@ -24,8 +24,9 @@ twenty-five minutes low and twelve high, and while it's low you can walk about i
 |---|---|
 | `zone.lua`, `kit.lua`, `tide.lua` | the zone, how a room is filled, and the clock of the water |
 | `areas/` | the rooms, drawn, a file to a part |
-| `monsters/` | the kinds, by where they live, the people and what only an event brings: a JSON file each |
-| `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `items/read.lua` is what READ shows. `spells.lua` is what the lingering ones are worth to a lair. |
+| `monsters/` | the bosses, the people, and who only comes with an event: a JSON file each. |
+| [`sallow_mere_monsters`](../../monsters/sallow_mere_monsters) | a pack of its own: the zone's ordinary monsters, with what they drop and cast, for other zones to use too |
+| `items/`, `spells/`, `shops/` | what's worn, what's carried, the monsters' spells, the shops: a JSON file each. `items/read.lua` is what READ shows. |
 | `story/` | the quests, what's done for them in the rooms, and what a person's `run` calls when they're asked |
 | `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |
 | `bosses/` | what each boss does; `fight.lua` is what they share |

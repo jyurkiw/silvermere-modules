@@ -1,0 +1,51 @@
+{
+  "id": "lintel",
+  "notes": "An elite for level 37: zones/high_fells/design/monsters.md has how its numbers are made.",
+  "name": "lintel",
+  "desc": "Two uprights and one across the top. It was a door for something, once, and it has gone to look for it. It walks like a man carrying a table by himself.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 1160,
+  "maxhp": 752,
+  "hpregen": 15,
+  "energy": 1000,
+  "ac": 65,
+  "dr": 8,
+  "magicres": 74,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 95,
+  "genindex": 5309,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "stamps on",
+      "miss_verb": "brings a leg down by",
+      "pct": 70,
+      "accuracy": 122,
+      "min": 30,
+      "max": 78,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "shuts on",
+      "miss_verb": "steps over",
+      "pct": 30,
+      "accuracy": 122,
+      "min": 59,
+      "max": 156,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "heart_flint", "pct": 100 },
+    { "item": "lintel_greaves", "pct": 7 }
+  ],
+  "arrive": "%s walks over the wall from %s.",
+  "death": "The lintel gets one leg over the other, and that's that.",
+  "names": { "before": ["striding"], "keep": true }
+}
