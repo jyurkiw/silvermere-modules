@@ -24,8 +24,9 @@ use silvermere_engine::player_session::AccountRef;
 use silvermere_engine::world::blank;
 use silvermere_engine::{SeededRng, SessionId, World};
 use silvermere_script::content::Kind as Record;
+use silvermere_script::mlua::IntoLuaMulti;
 use silvermere_script::pack::Manifest;
-use silvermere_script::{Definitions, IdLock, Kind};
+use silvermere_script::{Definitions, IdLock, Kind, Tier};
 use silvermere_testkit::fixtures::base::{enter, test_config, tiny_snapshot};
 use silvermere_testkit::fixtures::casting;
 use silvermere_types::enums::{ExitType, MessageLevel, RoomType, ShopType};
@@ -139,6 +140,24 @@ fn in_order(
     }
 }
 
+/// A pack that says what's wrong with the lairs that have a budget (commons.lairs).
+const LAIRS: [(&str, &str); 2] = [
+    (
+        "packs/lairs_wrong/pack.toml",
+        "name = \"lairs_wrong\"\nversion = \"1.0.0\"\nrequires = \">=1\"\n",
+    ),
+    (
+        "packs/lairs_wrong/lairs_wrong.lua",
+        "sm.on('lairs_wrong', function()
+           local l, out = sm.require('packs.commons.commons').lairs, {}
+           for _, list in ipairs{ l.problems(), l.untold() } do
+             for _, line in ipairs(list) do out[#out + 1] = line end
+           end
+           return table.concat(out, '\\n')
+         end)",
+    ),
+];
+
 impl Zones {
     /// The packs and all they depend on, defined and started.
     pub fn load(packs: &[&str]) -> Zones {
@@ -176,6 +195,7 @@ impl Zones {
             }
         }
         sources.extend(w.pack_stores.at_start_sources());
+        sources.extend(LAIRS.map(|(f, t)| (f.to_string(), t.to_string())));
         sources.extend(
             more.iter()
                 .map(|(f, t)| ((*f).to_string(), (*t).to_string())),
@@ -410,6 +430,12 @@ impl Zones {
             lairs.len(),
             wrong.join("\n")
         );
+        // each one's budget pays for its fewest, and what its monsters' spells do is known
+        let said = lua::fire(&mut self.w, "lairs_wrong", Tier::Action, |_, l| {
+            ().into_lua_multi(l)
+        });
+        let said = said.first().expect("the hook ran").to_string().unwrap();
+        assert!(said.is_empty(), "{pack}'s lairs:\n{said}");
         lairs.len()
     }
 

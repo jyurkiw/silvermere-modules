@@ -134,12 +134,12 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `elver_knot` | 339 | 228 | 56/4 | 24.1 | 47.6 | 2300 |
 | `bell_bullock` | 343 | 344 | 45/3 | 24.3 | 48.4 | 2500 |
 | `mob_of_gulls` | 349 | 228 | 56/4 | 24.1 | 50.4 | 2430 |
-| `mud_wels` | 351 | 314 | 47/4 | 24.4 | 50.4 | 2570 |
 | `drowned_slater` | 355 | 314 | 48/4 | 25.1 | 50.4 | 2840 |
 | `eft_raider` | 355 | 285 | 51/4 | 25 | 50.4 | 2570 |
 | `slate_thief` | 355 | 285 | 51/4 | 25 | 50.4 | 2700 |
 | `wet_trader` | 355 | 285 | 51/4 | 25 | 50.4 | 2700 |
 | `cargo_runner` | 363 | 299 | 51/4 | 26.2 | 50.4 | 2700 |
+| `mud_wels` | 389 | 314 | 47/4 | 24.4 | 62 | 2570 |
 | `holm_crab` | 392 | 299 | 54/6 | 32.2 | 47.6 | 2700 |
 | `drowned_goodwife` | 394 | 282 | 54/4 | 27.5 | 56.5 | 3100 |
 | `tallow_brother` | 416 | 352 | 51/4 | 30.8 | 56.1 | 3260 |
@@ -193,13 +193,13 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `alder_woman` | 209 | 400 | 30/3 | 21.6 | 20.2 | 2000 |
 | `wolf_wife` | 211 | 180 | 44/2 | 11.9 | 37.5 | 1300 |
 | `corpse_moth` | 214 | 150 | 52/1 | 11.9 | 38.5 | 1200 |
-| `hollow_spinner` | 217 | 200 | 46/2 | 13.8 | 34.1 | 1250 |
 | `heath_cat` | 218 | 165 | 48/2 | 12 | 39.6 | 1050 |
 | `hollin_hound` | 221 | 190 | 50/3 | 15.4 | 31.8 | 1350 |
 | `bootlace` | 229 | 200 | 48/3 | 15.3 | 34.5 | 1400 |
 | `ivied_goodwife` | 232 | 215 | 42/2 | 13.5 | 39.8 | 1500 |
 | `hob_tarrant` | 242 | 300 | 40/3 | 19 | 31 | 2000 |
 | `blind_lamprey` | 243 | 190 | 50/2 | 14.7 | 40.1 | 1450 |
+| `hollow_spinner` | 245 | 200 | 46/2 | 13.8 | 43.3 | 1250 |
 | `silk_bound` | 246 | 260 | 40/4 | 17.2 | 35.2 | 1450 |
 | `asker` | 255 | 225 | 46/2 | 15.6 | 41.8 | 1850 |
 | `mistletoe_sprite` | 258 | 175 | 54/1 | 14.9 | 44.6 | 1750 |
@@ -211,8 +211,8 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `kern_sergeant` | 306 | 290 | 46/4 | 22 | 42.5 | 1800 |
 | `sister_elder` | 311 | 380 | 45/3 | 26.8 | 36.1 | 21600 |
 | `pack_leader` | 314 | 300 | 48/3 | 22.9 | 43 | 2100 |
-| `thrums_daughter` | 333 | 320 | 50/3 | 25.9 | 42.7 | 2700 |
 | `heron_man` | 338 | 235 | 56/2 | 22.7 | 50.4 | 2300 |
+| `thrums_daughter` | 367 | 320 | 50/3 | 25.9 | 51.8 | 2700 |
 | `alder_ward` | 369 | 290 | 50/5 | 25.8 | 52.7 | 2200 |
 | `cap_elder` | 369 | 370 | 46/5 | 29.4 | 46.3 | 3400 |
 | `churchwarden` | 385 | 360 | 50/5 | 32.1 | 46.3 | 3200 |
@@ -225,10 +225,10 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `gib_rooker` | 611 | 850 | 50/4 | 72.1 | 51.8 | 18000 |
 | `grey_dam` | 618 | 950 | 50/4 | 80.6 | 47.4 | 26000 |
 | `white_hunger` | 638 | 850 | 50/4 | 72.1 | 56.5 | 14000 |
-| `thrum` | 646 | 1100 | 48/4 | 87.9 | 47.4 | 34000 |
+| `thrum` | 705 | 1100 | 48/4 | 87.9 | 56.6 | 34000 |
 | `bootlace_king` | 789 | 1350 | 48/6 | 119.3 | 52.2 | 46000 |
 | `reeve` | 817 | 1300 | 52/6 | 130.2 | 51.3 | 42000 |
-| `father_yew` | 885 | 1350 | 54/4 | 131.6 | 59.4 | 52000 |
+| `father_yew` | 962 | 1350 | 54/4 | 131.6 | 70.3 | 52000 |
 | `mother_alder` | 1683 | 3000 | 54/6 | 323.3 | 87.6 | 95000 |
 
 ## red_valley
@@ -271,7 +271,6 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `grey_maid` | 153 | 140 | 41/0 | 7.9 | 29.4 | 820 |
 | `sib_crake` | 155 | 190 | 36/2 | 10.7 | 22.6 | 400 |
 | `white_peacock` | 158 | 138 | 45/1 | 8.9 | 27.9 | 740 |
-| `clayman` | 159 | 152 | 39/5 | 10.4 | 24.4 | 620 |
 | `osric_thorn` | 163 | 200 | 30/3 | 10.8 | 24.6 | 400 |
 | `cairn_crow` | 165 | 140 | 45/1 | 9 | 30.1 | 640 |
 | `painted_aunt` | 167 | 150 | 39/2 | 8.9 | 31.5 | 960 |
@@ -280,6 +279,7 @@ Worked out by `commons.lairs.cost` with its usual formula. Written by
 | `tam_corrie` | 171 | 220 | 30/3 | 11.9 | 24.6 | 400 |
 | `bone_singer` | 179 | 160 | 39/1 | 9.1 | 35.3 | 1020 |
 | `garden_statue` | 186 | 178 | 40/4 | 11.8 | 29.4 | 860 |
+| `clayman` | 189 | 152 | 39/5 | 10.4 | 24.4 | 620 |
 | `empty_footman` | 195 | 172 | 45/3 | 12.1 | 31.5 | 880 |
 | `wasp_queen` | 199 | 235 | 45/3 | 16.6 | 23.9 | 1700 |
 | `barrow_hound` | 203 | 170 | 45/3 | 12 | 34.4 | 940 |

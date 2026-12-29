@@ -5,6 +5,7 @@
 
 -- load sm if not the server for testing
 local sm = sm or require('tools.mock_sm.mock_sm')
+local lairs = sm.require('packs.commons.commons').lairs
 
 local M = {}
 
@@ -39,6 +40,8 @@ local function venom(id, name, short, min, max, duration)
         abilities = { { name = 'Poison', value = 0 }, { name = 'DescMsg', value = sm.id.message(id .. '_lines') } },
     }
     M[id:upper()] = sm.id.spell(id)
+    -- for what a lair pays: all of it, over its beats of 3 seconds, in rounds of 5
+    lairs.spell(M[id:upper()], function() return min * duration, max * duration, duration * 3 / 5 end)
 end
 
 venom('spinner_venom', 'spinner venom', 'wspv', 4, 7, 20)
@@ -54,6 +57,7 @@ local function hold(id, name, short, duration, start, stop)
         abilities = { { name = 'HoldPerson', value = 0 }, { name = 'DescMsg', value = sm.id.message(id .. '_lines') } },
     }
     M[id:upper()] = sm.id.spell(id)
+    lairs.spell(M[id:upper()], function() return 0 end)   -- it does no damage of its own
 end
 
 hold('root_hold', 'root hold', 'wrth', 3, 'Roots come up round your ankles, and close!', 'The roots let go of you.')
