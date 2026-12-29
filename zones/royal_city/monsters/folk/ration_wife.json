@@ -1,0 +1,44 @@
+{
+  "id": "ration_wife",
+  "name": "woman with a basket",
+  "desc": "There's a cloth over the basket, and she's holding it down at the corners. It can't be for the sake of the bread. There isn't enough of it to fly away.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 4991,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The basket goes over. There was one turnip in it.",
+  "names": { "before": ["brisk", "elderly", "sharp-eyed"], "keep": true },
+  "greeting": "\"There's a QUEUE at the Bread Hall,\" says the woman. \"I don't know what it's for. I was in it an hour before I asked.\"",
+  "answers": [
+    { "keyword": "QUEUE", "text": "\"You always join it. If it isn't bread, you can swap it.\"" },
+    {
+      "keyword": "GATE",
+      "text": "\"The king's dead, and they daren't say so. They wheel a dummy past the window on feast days. My sister saw the wheels.\""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "masked_footman",
+  "notes": "A common one for level 32: design/monsters.md has how its numbers are made.",
+  "name": "masked footman",
+  "desc": "White gloves, a white wig, and a white face that's been painted on tin. It's got a smile. He's carrying a covered dish. There's a mace under the cover.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 410,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4700,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clubs",
+      "miss_verb": "swings a silver mace at",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 21,
+      "max": 57,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "footmans_coif", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 28 },
+  "arrive": "%s comes in from %s.",
+  "death": "The footman folds up, as he was taught, without a noise. The tin face goes on smiling.",
+  "names": { "before": ["powdered", "silver-masked", "stiff"], "keep": true }
+}

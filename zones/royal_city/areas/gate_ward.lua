@@ -4,8 +4,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 local c = sm.require('packs.royal_city.city')
-sm.require('packs.royal_city.monsters.gate')
-sm.require('packs.royal_city.monsters.folk')
 sm.require('packs.royal_city.story.way_in')   -- the road leads on before the first room leads back
 local N = c.named
 

@@ -1,0 +1,10 @@
+{
+  "id": "letter_red_valley",
+  "like": 486,
+  "name": "letter for the red valley",
+  "desc": "Tam Corrie, at Corries', the Red Valley. By any cart.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_red_valley"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "letter_sallow_mere",
+  "like": 486,
+  "name": "letter for the mere",
+  "desc": "Nan Ferrier, the Ferry House, by Sallow.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_sallow_mere"]
+}

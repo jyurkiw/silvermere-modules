@@ -4,11 +4,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.palace')
-sm.require('packs.royal_city.monsters.below')
-sm.require('packs.royal_city.monsters.heights')
 local story, kill, see, item, zone = book.story, book.kill, book.see, book.item, book.zone
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 local SEALS = { 'market', 'crafts', 'docks', 'temple', 'scholars', 'warrens', 'heights' }
 
@@ -41,7 +38,7 @@ story:quest{
         for _, s in ipairs(SEALS) do p:take(sm.id.item('seal_' .. s), 1) end
     end,
 }
-story:giver{ clause = 'royal_city_venn', quests = { 'petition' }, idle = '"Did you hear the top note?" says Tobias Venn. "I didn\'t know that I\'d got one."' }
+M.venn = story:giver{ quests = { 'petition' }, idle = '"Did you hear the top note?" says Tobias Venn. "I didn\'t know that I\'d got one."' }
 
 -- ---------------------------------------------------------------- the king
 
@@ -73,7 +70,7 @@ story:quest{
     },
     pay = { exp = 1100000, gold = 400, items = { sm.id.item('lion_signet') } }, mark = 'letters',
 }
-story:giver{ clause = 'royal_city_king', quests = { 'cellar' },
+M.king = story:giver{ quests = { 'cellar' },
     idle = 'The King has the letters in his lap, in order. "I keep thinking of what I ought to have said," he tells you. "It\'s very short. I\'ve an ANSWER, if there were anybody to take it."' }
 
 story:quest{
@@ -97,7 +94,7 @@ story:quest{
     on_finish = function(p) p:take(sm.id.item('chancellors_chain'), 1) end,
     pay = { exp = 450000, gold = 800 }, mark = 'handle',
 }
-story:giver{ clause = 'royal_city_king_council', quests = { 'council' },
+M.king_council = story:giver{ quests = { 'council' },
     idle = '"There isn\'t one," says the King. "I\'ve asked a Mrs. Rook to come and see me. And a Miss Tully. They said they were busy. They said Thursday."' }
 
 -- The answer: for Marshal Ash, in the Winter March, which is another pack's (../../../design/realm/README.md). It isn't given out where
@@ -165,7 +162,7 @@ local ANSWER_QUEST = {
     end,
 }
 story:quest(ANSWER_QUEST)
-story:giver{ clause = 'royal_city_king_answer', quests = { 'answer' },
+M.king_answer = story:giver{ quests = { 'answer' },
     idle = 'There\'s a second sword on the arm of the throne, beside the King\'s. He\'s got one hand on it. "We\'re only sitting," he says.' }
 
 sm.room.on('after_enter', { map = zone.map, rooms = { THRONE }, who = 'player' }, function(_, p)
@@ -189,7 +186,7 @@ story:quest{
     done = '"Still laughing?" says Agnes Lisle. "And the road\'s still there?" She gets a sponge out of the bucket, wrings it, and walks up to the nearest hill. "Right," she says.',
     pay = { exp = 160000, gold = 120 }, mark = 'portraits',
 }
-story:giver{ clause = 'royal_city_agnes', quests = { 'portrait' }, idle = '"That\'s Fourways," says Agnes Lisle, with her nose an inch from it. "Look. Somebody\'s left a cart out."' }
+M.agnes = story:giver{ quests = { 'portrait' }, idle = '"That\'s Fourways," says Agnes Lisle, with her nose an inch from it. "Look. Somebody\'s left a cart out."' }
 
 story:quest{
     key = 'kitchen', name = 'A Pinch of Something', short = 'A pinch of something', level = 32,
@@ -204,6 +201,7 @@ story:quest{
         .. 'her eyes.',
     pay = { exp = 160000, gold = 100 }, mark = 'soup',
 }
-story:giver{ clause = 'royal_city_martha', quests = { 'kitchen' }, idle = '"He asked for seconds," says Martha Dunn. "And then he asked what day it was."' }
+M.martha = story:giver{ quests = { 'kitchen' }, idle = '"He asked for seconds," says Martha Dunn. "And then he asked what day it was."' }
 
-return { SEALS = SEALS }
+M.SEALS = SEALS
+return M

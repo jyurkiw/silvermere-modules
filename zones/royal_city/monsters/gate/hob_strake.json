@@ -1,0 +1,54 @@
+{
+  "id": "hob_strake",
+  "notes": "A boss for level 26: design/monsters.md has how its numbers are made.",
+  "name": "Black Hob Strake",
+  "desc": "A man as wide as the door he sits behind, in a mayor's chain made of padlocks. A tin whistle hangs on it. His hands are small and very clean.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 3600,
+  "maxhp": 1595,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 3,
+  "magicres": 62,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a strongbox down on",
+      "miss_verb": "swings a strongbox at",
+      "pct": 40,
+      "accuracy": 102,
+      "min": 25,
+      "max": 67,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "punches",
+      "miss_verb": "throws a punch at",
+      "pct": 60,
+      "accuracy": 102,
+      "min": 17,
+      "max": 44,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "padlock_chain", "pct": 25 },
+    { "item": "strakes_gauntlets", "pct": 20 },
+    { "item": "tollmaster_maul", "pct": 15 }
+  ],
+  "cash": { "silver": 20, "gold": 280 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Black Hob Strake falls across his own counter. The till opens, and rings.",
+  "greeting": "\"It's my gate,\" says Hob Strake. \"It doesn't open, does it? So who else would have it?\""
+}

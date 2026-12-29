@@ -1,0 +1,14 @@
+{
+  "id": "verrels_mask",
+  "like": 1866,
+  "name": "the treasurer's mask",
+  "desc": "A gold face, smiling. On the inside there is another one, and it isn't.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 106,
+  "dr": 17,
+  "abilities": [
+    { "name": "MinLevel", "value": 32 }
+  ]
+}

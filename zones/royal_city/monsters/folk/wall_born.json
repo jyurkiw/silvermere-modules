@@ -1,0 +1,44 @@
+{
+  "id": "wall_born",
+  "name": "wall-born child",
+  "desc": "It's about nine, with a wooden horse in one hand. The horse has five legs. Nobody who made it, or bought it, had anything to go by.",
+  "gender": "it",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 60,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 4995,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s comes in from %s.",
+  "death": "The child falls. The horse stays standing up.",
+  "names": { "before": ["barefoot", "solemn", "freckled"], "keep": true },
+  "greeting": "\"Are you from the SKY?\" says the child. \"Gran says there's nothing past the wall but sky.\"",
+  "answers": [
+    {
+      "keyword": "SKY",
+      "text": "The child looks at your feet for a long time, to see if they touch the floor."
+    },
+    { "keyword": "GATE", "text": "\"It's only painted on,\" says the child. \"I've touched it.\"" }
+  ]
+}

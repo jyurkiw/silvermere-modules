@@ -1,0 +1,70 @@
+{
+  "id": "piers_lorimer",
+  "name": "Archivist Piers Lorimer",
+  "desc": "He's bent nearly double, and has spectacles on his nose, his forehead and a string. He goes round the Archive with a feather, dusting books, and saying good morning to them.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Archivist falls. All along the shelves, books slide out an inch, to look.",
+  "greeting": "\"Hush,\" says the Archivist, to a shelf. \"We've a visitor. Is it the PAGE? You'll have come about the page, or the SEAL. It's the same thing.\"",
+  "answers": [
+    {
+      "keyword": "PAGE",
+      "text": "The Archivist takes down a big blue chronicle, and opens it where it opens by itself.",
+      "run": {
+        "lua": "answers.piers",
+        "notes": "Quests (story/scholars.lua): gives and ends seal_sch."
+      }
+    },
+    {
+      "keyword": "SEAL",
+      "text": "The Archivist takes down a big blue chronicle, and opens it where it opens by itself.",
+      "run": {
+        "lua": "answers.piers",
+        "notes": "Quests (story/scholars.lua): gives and ends seal_sch."
+      }
+    },
+    {
+      "keyword": "PROVOST",
+      "text": "\"Edric Sallis. He was my best pupil. He has a little knife, with a pearl handle. I gave it to him.\" He takes off one pair of spectacles. \"For his pencils.\""
+    },
+    {
+      "keyword": "INDEX",
+      "text": "\"Don't go to it,\" says the Archivist. \"It was a very good index. It's been told so many lies that it has started to check.\"",
+      "run": {
+        "lua": "answers.piers_index",
+        "notes": "Quests (story/scholars.lua): gives and ends index."
+      }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"I've eleven books that say why,\" says the Archivist, \"and they're all by the same man.\""
+    }
+  ]
+}

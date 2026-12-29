@@ -1,0 +1,15 @@
+{
+  "id": "bailiffs_flail",
+  "like": 1069,
+  "name": "bailiff's flail",
+  "desc": "Made for threshing corn. It has been doing the opposite.",
+  "cost": 2500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 25,
+  "speed": 1950,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

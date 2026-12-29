@@ -1,0 +1,11 @@
+{
+  "id": "pawnshop",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Ezra Coin's",
+  "items": [
+    { "item": 175, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 176, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 191, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

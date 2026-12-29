@@ -1,0 +1,16 @@
+{
+  "id": "index_hood",
+  "like": 1875,
+  "name": "hood of the index",
+  "desc": "A hood of thin leather with headings on it, A to Z. You find that you can remember where everything is.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 46,
+  "dr": 5,
+  "abilities": [
+    { "name": "Mana", "value": 25 },
+    { "name": "MinLevel", "value": 31 },
+    { "name": "Spellcasting", "value": 4 }
+  ]
+}

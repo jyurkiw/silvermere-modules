@@ -1,0 +1,14 @@
+{
+  "id": "crow_kings_jack",
+  "like": 854,
+  "name": "crow king's jack",
+  "desc": "Black leather, sewn all over with other people's buttons.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 190,
+  "dr": 20,
+  "abilities": [
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

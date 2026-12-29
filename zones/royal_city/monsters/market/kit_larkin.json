@@ -1,0 +1,71 @@
+{
+  "id": "kit_larkin",
+  "name": "Kit Larkin",
+  "desc": "A thin boy of twenty on a box, with a sheaf of broadsheets under his arm. He's selling yesterday's news, and the day before's, and it's the same news.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Kit Larkin falls off his box, and the news goes all over the square.",
+  "greeting": "\"All six, a penny!\" shouts Kit Larkin. \"All the reasons why the GATE's shut! Choose your favourite! PLAGUE, DEAD, FLOOD, KING, VICTORY, or TAX!\"",
+  "answers": [
+    {
+      "keyword": "GATE",
+      "text": "\"I sell all six,\" says Kit. \"I used to print one that said I didn't know. Nobody bought it.\""
+    },
+    {
+      "keyword": "PLAGUE",
+      "text": "\"Oldest and best! The marshal's men came back with it, and were let in one by one, and buried. Ask at the TEMPLE. They've got the graves.\""
+    },
+    {
+      "keyword": "TEMPLE",
+      "text": "\"Thousands of graves, all in a week,\" says Kit. He frowns. \"Only, my uncle dug there. He said that the boxes were very light.\""
+    },
+    {
+      "keyword": "DEAD",
+      "text": "\"Four thousand of them, on the hills, with frost on! They're the marshal's. You can hear them drill, if the wind's right. I never have.\""
+    },
+    {
+      "keyword": "FLOOD",
+      "text": "\"Water up to the gate, and whales in it. The schools like that one.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Dead, or mad, or a waxwork. That's a penny extra. It's against the law.\""
+    },
+    { "keyword": "VICTORY", "text": "\"We won! They're keeping it for the king's birthday.\"" },
+    {
+      "keyword": "TAX",
+      "text": "\"It's to count us. That's what clever people think.\" He grins. \"You'd be surprised how glum it makes them.\""
+    },
+    {
+      "keyword": "OUTSIDE",
+      "text": "He looks at your boots, and comes down off the box. \"Don't tell me,\" he says. \"If there's only the one, I'm out of work.\" Then: \"Is it true about the sea?\""
+    }
+  ]
+}

@@ -33,9 +33,10 @@ These give everything away. Whoever wants to play it shouldn't read them.
 |---|---|
 | `zone.lua`, `city.lua` | the zone, how a room is filled, and the ways from one ward to the next |
 | `areas/` | the rooms, drawn, a file to a ward, and one each for what's over or under it |
-| `monsters/` | the kinds and the people, by ward; `folk.lua`, the townspeople; `called.lua`, who come with an event; `make.lua` has the numbers of a level |
-| `items/` | what's worn, what's carried and read, and the shops |
+| `monsters/` | the kinds, by where they live, the people, the townspeople (`folk/`) and who only comes with an event: a JSON file each |
+| `items/`, `spells/`, `shops/`, `trainers/` | what's worn, what's carried, the monsters' spells, the shops, where to train: a JSON file each. `items/reading.lua` is what READ shows. |
 | `story/` | the way in, and the quests, a file to a ward; `bosses.lua`, the bosses' tricks |
+| `answers.lua` | what a person's JSON file `run`s when they're asked, and which file of `story/` has it |
 | `events/` | the two events, and what they pay |
 | `tests/` | run with `cargo test --test packs royal_city` |
 

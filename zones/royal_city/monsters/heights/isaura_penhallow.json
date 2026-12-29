@@ -1,0 +1,66 @@
+{
+  "id": "isaura_penhallow",
+  "name": "Lady Isaura Penhallow",
+  "desc": "She's eighty, as thin as a poker, and about as easy to bend. Her chair's by the window. She has an ear trumpet and she uses it to hit people with.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Lady Isaura falls. She doesn't bend, even then.",
+  "greeting": "\"Speak up,\" says Lady Isaura. \"And don't bow, you'll only have to come back up again. Is it the PETITION? High time. I've had the SEAL out since I was sixty.\"",
+  "answers": [
+    {
+      "keyword": "SEAL",
+      "text": "Lady Isaura puts the trumpet to her ear, and then takes it down again, and looks at you.",
+      "run": {
+        "lua": "answers.isaura",
+        "notes": "Quests (story/heights.lua): gives and ends seal_hgt."
+      }
+    },
+    {
+      "keyword": "PETITION",
+      "text": "\"The last one was my grandfather's. It was about geese. It toppled a duke.\""
+    },
+    {
+      "keyword": "VERREL",
+      "text": "\"Maud Verrel, across the way. She gives a ball every night. There's nobody left to ask, so she's got the servants to come as guests.\"",
+      "run": {
+        "lua": "answers.isaura_verrel",
+        "notes": "Quests (story/heights.lua): gives and ends verrel."
+      }
+    },
+    {
+      "keyword": "KING",
+      "text": "\"Aldric? A nice boy. He believes what he's told, if it's said slowly. That's been the whole trouble with him.\" She taps the glass. \"He used to come and look out of this window. You can see the road from here. They told him he'd catch cold.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"Because they were frightened,\" says Lady Isaura. \"Of a bill. It's always a bill.\""
+    }
+  ]
+}

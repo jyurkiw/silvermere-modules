@@ -1,0 +1,41 @@
+{
+  "id": "wall_captain",
+  "notes": "An elite for level 28: design/monsters.md has how its numbers are made.",
+  "name": "wall captain",
+  "desc": "She has twenty years of the king's service on one sleeve, and a silver hand pinned over the top of them. The pay is better. She doesn't look as though she'd slept on it well.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 520,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4012,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "slashes",
+      "miss_verb": "slashes at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 14,
+      "max": 37,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "captains_sabre", "pct": 7 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The captain takes the silver hand off her sleeve as she falls, and drops it over the wall.",
+  "names": { "before": ["scarred", "cold-eyed", "tall"], "keep": true }
+}

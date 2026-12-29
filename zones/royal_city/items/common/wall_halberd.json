@@ -1,0 +1,15 @@
+{
+  "id": "wall_halberd",
+  "like": 1070,
+  "name": "wall halberd",
+  "desc": "A sentry's halberd, bright from use on the side you wouldn't expect.",
+  "cost": 2800,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 33,
+  "speed": 2400,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

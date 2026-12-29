@@ -1,0 +1,10 @@
+{
+  "id": "academy_store",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The Academy Store",
+  "items": [
+    { "item": "scholars_staff", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "scholars_gown", "stock": 2, "restock": 240, "by": 1, "chance": 50 }
+  ]
+}

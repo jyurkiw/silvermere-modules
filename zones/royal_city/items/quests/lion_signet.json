@@ -1,0 +1,15 @@
+{
+  "id": "lion_signet",
+  "like": 433,
+  "name": "lion signet",
+  "desc": "The king's own ring, with a lion on it. It leaves a better mark in wax than any of the council's.",
+  "cost": 4000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 16,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "ManaRate", "value": 3 },
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

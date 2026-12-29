@@ -1,0 +1,13 @@
+{
+  "id": "scholars_hose",
+  "like": 1847,
+  "name": "scholar's hose",
+  "desc": "Blue hose. One leg has a table of planets on it, for consulting under a desk.",
+  "cost": 1200,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 27,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

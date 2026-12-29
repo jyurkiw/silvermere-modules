@@ -1,0 +1,47 @@
+{
+  "id": "topiary_beast",
+  "notes": "A common one for level 32: design/monsters.md has how its numbers are made.",
+  "name": "topiary beast",
+  "desc": "It was a bear, and then a new gardener thought it would look better as a lion, and there's some swan left at the back. It's been clipped every week for eighty years. It's got hold of the shears.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 443,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 6,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4703,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "snips at",
+      "miss_verb": "snaps a pair of shears at",
+      "pct": 60,
+      "accuracy": 113,
+      "min": 14,
+      "max": 38,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "drags thorns over",
+      "miss_verb": "swings a thorny paw at",
+      "pct": 40,
+      "accuracy": 113,
+      "min": 21,
+      "max": 57,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s rustles in from %s.",
+  "death": "The beast lets its shape go. It's a bush, and rather an untidy one.",
+  "names": { "before": ["box", "yew", "holly"], "keep": true }
+}

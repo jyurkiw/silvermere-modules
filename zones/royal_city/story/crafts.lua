@@ -2,9 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.crafts')
 local story, kill, item = book.story, book.kill, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_crf', name = 'Forty-One Aprons', short = 'Forty-one aprons', series = 'The Seals of Highcrown', step = 3, level = 27,
@@ -26,7 +25,7 @@ story:quest{
     },
     pay = { exp = 200000, gold = 90, items = { sm.id.item('seal_crafts') } }, mark = 'press',
 }
-story:giver{ clause = 'royal_city_hild', quests = { 'seal_crf' }, idle = '"I\'ve moved the aprons nearer the fire," says Hild Arkwright. "They\'ll want them warm."' }
+M.hild = story:giver{ quests = { 'seal_crf' }, idle = '"I\'ve moved the aprons nearer the fire," says Hild Arkwright. "They\'ll want them warm."' }
 
 story:quest{
     key = 'golem', name = 'The Wrong Word', short = 'The wrong word', level = 27,
@@ -41,7 +40,7 @@ story:quest{
         .. 'nothing at all, as hard as they could, for years."',
     pay = { exp = 110000, gold = 60, items = { sm.id.item('guild_bracers') } },
 }
-story:giver{ clause = 'royal_city_ned', quests = { 'golem' }, idle = '"I\'m writing toys, now," says Ned. "PLAY. It\'s harder to get wrong."' }
+M.ned = story:giver{ quests = { 'golem' }, idle = '"I\'m writing toys, now," says Ned. "PLAY. It\'s harder to get wrong."' }
 
 story:quest{
     key = 'piece', name = 'The Master\'s Piece', short = 'The master\'s piece', level = 28, after = { 'golem' },
@@ -54,4 +53,6 @@ story:quest{
     done = 'Ned doesn\'t say anything for a bit. "Did it kneel?" he says. "It was meant to kneel, at the end. That was my part."',
     pay = { exp = 160000, gold = 150 }, mark = 'piece',
 }
-story:giver{ clause = 'royal_city_ned_piece', quests = { 'piece' }, idle = '"It\'s very quiet," says Ned.' }
+M.ned_piece = story:giver{ quests = { 'piece' }, idle = '"It\'s very quiet," says Ned.' }
+
+return M

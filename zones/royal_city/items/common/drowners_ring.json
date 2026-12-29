@@ -1,0 +1,14 @@
+{
+  "id": "drowners_ring",
+  "like": 433,
+  "name": "river-pearl ring",
+  "desc": "A grey pearl in a thin band. It's wet. You have dried it twice.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 12,
+  "abilities": [
+    { "name": "AlterHp", "value": 5 },
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

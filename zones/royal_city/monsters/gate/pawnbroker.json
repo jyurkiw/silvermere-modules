@@ -1,0 +1,36 @@
+{
+  "id": "pawnbroker",
+  "name": "Ezra Coin",
+  "desc": "A thin man behind a grille, with a glass screwed into one eye. Everything on his shelves has a ticket on it, and some of the tickets are older than he is.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Ezra Coin falls, and his glass rolls away under the shelves.",
+  "greeting": "\"I buy,\" says Ezra Coin. \"I sell, too, if you're sentimental. Don't tell me the story. They all have a story.\""
+}

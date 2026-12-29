@@ -1,0 +1,14 @@
+{
+  "id": "strakes_gauntlets",
+  "like": 430,
+  "name": "strakebound gauntlets",
+  "desc": "Wagon iron, bent round a very small pair of hands and then hammered out to fit anybody.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 80,
+  "dr": 11,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

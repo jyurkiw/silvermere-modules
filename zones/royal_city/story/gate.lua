@@ -4,9 +4,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.gate')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'post', name = 'The Last Post', short = 'The last post', series = 'The Seals of Highcrown', step = 1, level = 26,
@@ -32,7 +31,7 @@ story:quest{
     },
     pay = { exp = 120000, gold = 60 }, mark = 'gate',
 }
-story:giver{ clause = 'royal_city_quill', quests = { 'post' },
+M.quill = story:giver{ quests = { 'post' },
     idle = '"The Weigh House, the Guildhall, the Harbour Reeve," says the porter, counting on his fingers. "The Temple, the Archive, the Warrens, '
         .. 'the Heights. Then the herald at the palace. If you want to do a kindness, ask me about LETTERS."' }
 
@@ -46,7 +45,7 @@ story:quest{
     done = '"Is it quiet?" says the sergeant. He gets up and opens the window. "It\'s quiet." He takes down his cloak. "I might walk round," he says.',
     pay = { exp = 120000, gold = 150 }, mark = 'strake',
 }
-story:giver{ clause = 'royal_city_colley', quests = { 'strake' },
+M.colley = story:giver{ quests = { 'strake' },
     idle = '"I walked as far as the pump last night," says the sergeant. "There and back."' }
 
 story:quest{
@@ -62,7 +61,7 @@ story:quest{
         .. 'them by the fire, where it\'s warm.',
     pay = { exp = 90000, gold = 50 },
 }
-story:giver{ clause = 'royal_city_hepsy', quests = { 'dogs' }, idle = '"You can stroke Duchess," says the widow. "Not Baron. Baron\'s particular."' }
+M.hepsy = story:giver{ quests = { 'dogs' }, idle = '"You can stroke Duchess," says the widow. "Not Baron. Baron\'s particular."' }
 
 -- ---------------------------------------------------------------- the round: a letter for somebody in each zone
 
@@ -126,11 +125,12 @@ story:quest{
     pay = { exp = 150000, items = { sm.id.item('porters_cape') } }, mark = 'round',
 }
 
-story:giver{ clause = 'royal_city_quill_round', quests = { 'round' }, idle = '"Nothing outstanding," says the porter, and pats the ledger.' }
+M.quill_round = story:giver{ quests = { 'round' }, idle = '"Nothing outstanding," says the porter, and pats the ledger.' }
 
 -- the marks are other packs' to give, so whether they all have been is looked at as the player comes to the desk
 sm.room.on('after_enter', { map = book.zone.map, rooms = { book.zone:room('gatehouse') }, who = 'player' }, function(_, p)
     if story:state(p, 'round') == 'active' and round_done(p) then story:deed(p, 'round', 'round') end
 end)
 
-return { ROUND = ROUND, round_done = round_done, hand_out = hand_out }
+M.ROUND, M.round_done, M.hand_out = ROUND, round_done, hand_out
+return M

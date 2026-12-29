@@ -1,0 +1,13 @@
+{
+  "id": "scholars_gloves",
+  "like": 1846,
+  "name": "archivist's gloves",
+  "desc": "White gloves that no ink will stay on.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 27,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

@@ -2,9 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.heights')
 local story, kill, item, see = book.story, book.kill, book.item, book.see
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_hgt', name = 'What the Treasurer Paid', short = 'What the Treasurer paid', series = 'The Seals of Highcrown', step = 8, level = 31,
@@ -28,7 +27,7 @@ story:quest{
     },
     pay = { exp = 360000, gold = 150, items = { sm.id.item('seal_heights') } }, mark = 'treasurer',
 }
-story:giver{ clause = 'royal_city_isaura', quests = { 'seal_hgt' }, idle = '"I\'ve had the window cleaned," says Lady Isaura. "One would like to see it."' }
+M.isaura = story:giver{ quests = { 'seal_hgt' }, idle = '"I\'ve had the window cleaned," says Lady Isaura. "One would like to see it."' }
 
 story:quest{
     key = 'verrel', name = 'The Last Dance', short = 'The last dance', level = 32, after = { 'seal_hgt' },
@@ -42,7 +41,7 @@ story:quest{
         .. 'collar. "My grandmother wore this to be rude to a king. I\'ve never had the chance."',
     pay = { exp = 230000, gold = 250, items = { sm.id.item('penhallow_fan') } }, mark = 'verrel',
 }
-story:giver{ clause = 'royal_city_isaura_verrel', quests = { 'verrel' }, idle = '"I sleep like a child," says Lady Isaura. "Badly, and with a great many questions."' }
+M.isaura_verrel = story:giver{ quests = { 'verrel' }, idle = '"I sleep like a child," says Lady Isaura. "Badly, and with a great many questions."' }
 
 story:quest{
     key = 'topiary', name = 'A Light Trim', short = 'A light trim', level = 31,
@@ -56,4 +55,6 @@ story:quest{
         .. 'moved. "Well, why not?"',
     pay = { exp = 150000, gold = 90 },
 }
-story:giver{ clause = 'royal_city_silas', quests = { 'topiary' }, idle = '"I\'m not cutting anything today," says Silas Thorne. "I\'m asking."' }
+M.silas = story:giver{ quests = { 'topiary' }, idle = '"I\'m not cutting anything today," says Silas Thorne. "I\'m asking."' }
+
+return M

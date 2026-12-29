@@ -1,0 +1,40 @@
+{
+  "id": "empty_armour",
+  "notes": "A common one for level 32: design/monsters.md has how its numbers are made.",
+  "name": "empty armour",
+  "desc": "The Academy had forty suits of armour to stand in corners and look learned. A second-year taught them to walk, for a bet. Nobody has won the other half of it, which was to make them stop.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 400,
+  "maxhp": 431,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 8,
+  "magicres": 69,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4602,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "cuts at",
+      "miss_verb": "swings a long sword at",
+      "pct": 100,
+      "accuracy": 113,
+      "min": 21,
+      "max": 54,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "warders_plate", "pct": 4 }
+  ],
+  "arrive": "%s clanks in from %s.",
+  "death": "The armour falls down in the right order, and the visor shuts.",
+  "names": { "before": ["creaking", "polished", "dented"], "keep": true }
+}

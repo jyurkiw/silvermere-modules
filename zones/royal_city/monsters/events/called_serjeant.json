@@ -1,0 +1,48 @@
+{
+  "id": "called_serjeant",
+  "notes": "An elite for level 30: design/monsters.md has how its numbers are made.",
+  "name": "called serjeant",
+  "desc": "He walks backwards in front of his men, as serjeants do, looking to see that they're in step. They are. There's a hole in him that you could put a lantern through.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 700,
+  "maxhp": 584,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings a halberd down on",
+      "miss_verb": "swings a halberd at",
+      "pct": 80,
+      "accuracy": 109,
+      "min": 24,
+      "max": 63,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "cracks a pace-stick across",
+      "miss_verb": "swings a pace-stick at",
+      "pct": 20,
+      "accuracy": 109,
+      "min": 19,
+      "max": 51,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s marches in from %s, backwards.",
+  "death": "The serjeant says one word, without any voice, and his men look at one another. It was \"Dismissed\".",
+  "names": { "before": ["grey", "upright", "one-eyed"], "keep": true }
+}

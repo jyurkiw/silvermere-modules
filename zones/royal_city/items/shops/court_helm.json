@@ -1,0 +1,14 @@
+{
+  "id": "court_helm",
+  "like": 1866,
+  "name": "court greathelm",
+  "desc": "A full helm of white steel. There is a place on top for a plume, with a cork in it.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 99,
+  "dr": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

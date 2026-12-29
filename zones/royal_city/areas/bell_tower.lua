@@ -2,7 +2,6 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local c = sm.require('packs.royal_city.city')
-sm.require('packs.royal_city.monsters.temple')
 local N = c.named
 
 c.zone:area{

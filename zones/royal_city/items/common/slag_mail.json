@@ -1,0 +1,14 @@
+{
+  "id": "slag_mail",
+  "like": 1857,
+  "name": "slag-burned mail",
+  "desc": "Mail leggings with drops of iron fused into them.",
+  "cost": 1800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 83,
+  "dr": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

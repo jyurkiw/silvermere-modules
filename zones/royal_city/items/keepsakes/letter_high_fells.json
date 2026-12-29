@@ -1,0 +1,10 @@
+{
+  "id": "letter_high_fells",
+  "like": 486,
+  "name": "letter for the fells",
+  "desc": "Dagna Deepdelve. She's six. Give it to her and not to her father.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_high_fells"]
+}

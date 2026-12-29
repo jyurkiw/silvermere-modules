@@ -1,0 +1,15 @@
+{
+  "id": "cutpurse_gloves",
+  "like": 1852,
+  "name": "cutpurse's gloves",
+  "desc": "Kid gloves with the fingertips cut off.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 39,
+  "dr": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 },
+    { "name": "Stealth", "value": 2 }
+  ]
+}

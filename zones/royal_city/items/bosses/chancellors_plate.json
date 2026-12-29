@@ -1,0 +1,14 @@
+{
+  "id": "chancellors_plate",
+  "like": 1707,
+  "name": "chancellor's plate",
+  "desc": "Black plate, never dented. He'd never been anywhere that he could be hit.",
+  "cost": 26000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 326,
+  "dr": 135,
+  "abilities": [
+    { "name": "MinLevel", "value": 33 }
+  ]
+}

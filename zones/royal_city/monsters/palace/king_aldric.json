@@ -1,0 +1,101 @@
+{
+  "id": "king_aldric",
+  "name": "King Aldric",
+  "desc": "A big, fair man gone grey, with a kind, slow face. The crown's a little too tight. A sword as long as a door leans on the arm of the throne, and he was good with it, once. He looks as if he's been listening for something.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 50,
+  "exp": 6000,
+  "maxhp": 9000,
+  "hpregen": 100,
+  "energy": 1000,
+  "ac": 75,
+  "dr": 9,
+  "magicres": 85,
+  "bsdefense": 80,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "regenhrs": 3,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings the sword of state into",
+      "miss_verb": "swings the sword of state at",
+      "pct": 70,
+      "accuracy": 125,
+      "min": 45,
+      "max": 110,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "strikes",
+      "miss_verb": "strikes at",
+      "pct": 30,
+      "accuracy": 125,
+      "min": 25,
+      "max": 70,
+      "energy": 250
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The King falls down the seven steps of his throne. All over the city, a moment later, the bells begin.",
+  "greeting": "\"You're not from the Council,\" says King Aldric. He sits forward. \"You've got mud on you. That's, forgive me, that's real MUD?\"",
+  "answers": [
+    {
+      "keyword": "MUD",
+      "text": "The King looks at the seven seals, and then for a long time at your boots.",
+      "run": {
+        "lua": "answers.king",
+        "notes": "Quests (story/palace.lua): gives and ends cellar."
+      }
+    },
+    {
+      "keyword": "MARSHAL",
+      "text": "\"Corvane turned,\" says the King. \"He took my army over to the other side. He was at my wedding.\" He's told it so many times that it's gone smooth. \"He never wrote. I'd have thought that he'd WRITE.\""
+    },
+    {
+      "keyword": "WRITE",
+      "text": "\"I asked every morning, for a year,\" says the King. \"Osric always said no. He was very kind about it.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"To keep them safe,\" says the King. \"There's a plague out there, and a traitor, and the sea's come up, I believe. It's all been explained to me.\" He stops. \"It does sound a good deal, doesn't it? When you put it all together.\""
+    },
+    {
+      "keyword": "COUNCIL",
+      "text": "The King lowers his voice.",
+      "run": {
+        "lua": "answers.king_council",
+        "notes": "Quests (story/palace.lua): gives and ends council."
+      }
+    },
+    {
+      "keyword": "THANE",
+      "text": "The King lowers his voice.",
+      "run": {
+        "lua": "answers.king_council",
+        "notes": "Quests (story/palace.lua): gives and ends council."
+      }
+    },
+    {
+      "keyword": "ANSWER",
+      "text": "The King puts a hand inside his coat.",
+      "run": {
+        "lua": "answers.king_answer",
+        "notes": "Quests (story/palace.lua): gives and ends answer."
+      }
+    },
+    {
+      "keyword": "SWORD",
+      "text": "The King puts a hand inside his coat.",
+      "run": {
+        "lua": "answers.king_answer",
+        "notes": "Quests (story/palace.lua): gives and ends answer."
+      }
+    }
+  ]
+}

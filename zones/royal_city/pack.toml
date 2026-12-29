@@ -1,5 +1,5 @@
 name = "royal_city"
-version = "0.1.0"
+version = "0.2.0"
 description = "Highcrown, the royal capital, past the gate at the end of the northeast road: levels 26 to 34"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

@@ -1,0 +1,9 @@
+{
+  "id": "flour_sack",
+  "like": 486,
+  "name": "sack of flour",
+  "desc": "A small sack with a lion on it, and the word SEED.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

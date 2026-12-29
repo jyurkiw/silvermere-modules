@@ -1,0 +1,13 @@
+{
+  "id": "scholars_gown",
+  "like": 853,
+  "name": "scholar's gown",
+  "desc": "A long blue gown with bell sleeves, spangled with little burns. The hem is stiff with old chalk.",
+  "cost": 2500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 105,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

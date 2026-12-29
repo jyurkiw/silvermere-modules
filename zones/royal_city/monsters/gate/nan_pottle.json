@@ -1,0 +1,50 @@
+{
+  "id": "nan_pottle",
+  "name": "Nan Pottle",
+  "desc": "The landlady has a ladle in her belt like a sword. The room behind her has forty hooks for travellers' hats, and she has dusted every one.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Nan Pottle falls behind the bar, and the lamp goes out.",
+  "greeting": "\"A guest!\" says Nan Pottle, and drops the ladle. \"A real one? From OUTSIDE? You can have any room you like. They're all made up.\"",
+  "answers": [
+    {
+      "keyword": "OUTSIDE",
+      "text": "\"Is there still a Silvermere? Is the sea still there? Don't tell me all at once.\" She sits down. \"My boy's nineteen. He thinks that I made up cows.\""
+    },
+    {
+      "keyword": "ROOM",
+      "text": "\"Sit. Rest. Nobody lifts a hand in here. I've told Strake's lot that the ladle's iron, and it is.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"The marshal took the army over to the enemy, and he'll be back for us. That's what the king's crier read out. I had four of that army stay here the night before. One of them did the washing-up.\""
+    }
+  ]
+}

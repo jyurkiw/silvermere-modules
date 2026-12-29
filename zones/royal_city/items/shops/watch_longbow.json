@@ -1,0 +1,16 @@
+{
+  "id": "watch_longbow",
+  "like": 1229,
+  "name": "watch longbow",
+  "desc": "The archers of the watch had these, when there were archers of the watch.",
+  "cost": 2500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 22,
+  "speed": 1850,
+  "accuracy": 13,
+  "abilities": [
+    { "name": "MinLevel", "value": 27 }
+  ]
+}

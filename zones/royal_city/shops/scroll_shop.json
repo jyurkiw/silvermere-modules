@@ -1,0 +1,15 @@
+{
+  "id": "scroll_shop",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Used Scrolls",
+  "items": [
+    { "item": 197, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 198, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 199, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 127, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 298, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 304, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 305, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

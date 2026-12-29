@@ -1,0 +1,11 @@
+{
+  "id": "cutler",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "Harl the Cutler",
+  "items": [
+    { "item": "highcrown_longsword", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "cutlers_poignard", "stock": 2, "restock": 240, "by": 1, "chance": 50 },
+    { "item": "royal_greatsword", "stock": 2, "restock": 240, "by": 1, "chance": 50 }
+  ]
+}

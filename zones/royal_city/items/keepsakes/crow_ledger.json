@@ -1,0 +1,9 @@
+{
+  "id": "crow_ledger",
+  "like": 486,
+  "name": "the crows' ledger",
+  "desc": "A greasy little book. The Crows can't all write, so some of it is drawn.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

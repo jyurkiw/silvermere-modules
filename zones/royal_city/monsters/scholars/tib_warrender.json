@@ -1,0 +1,50 @@
+{
+  "id": "tib_warrender",
+  "name": "Tib Warrender",
+  "desc": "A young man in a gown with a great many burns in it, and a crust behind his ear. He's holding the door shut with his back. Something on the other side of it's purring.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Tib Warrender falls. It'd have got a second.",
+  "greeting": "\"Can you do Bees?\" says Tib Warrender. \"It's my THESIS. It's been eaten. Partly by cats.\"",
+  "answers": [
+    {
+      "keyword": "THESIS",
+      "text": "He counts on his fingers, and goes pale.",
+      "run": {
+        "lua": "answers.tib",
+        "notes": "Quests (story/scholars.lua): gives and ends thesis."
+      }
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"Oh, that's easy,\" says Tib. \"It isn't shut. It's only that nobody's asked. I put it in a paper. They put me on nights.\""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "serpent_bow",
+  "like": 1229,
+  "name": "serpent-rib bow",
+  "desc": "A rib of the thing under the water gate, strung with one of its own whiskers.",
+  "cost": 5000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 9,
+  "maxdmg": 24,
+  "speed": 1850,
+  "accuracy": 14,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

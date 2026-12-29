@@ -1,0 +1,36 @@
+{
+  "id": "apothecary_moss",
+  "name": "Apothecary Moss",
+  "desc": "A woman the colour of her own dried roots, with a different spoon for everything, and all of them on her belt.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "All the spoons ring at once.",
+  "greeting": "\"For the blood, or for the poison?\" says the apothecary. \"I don't have one for the hunger.\""
+}

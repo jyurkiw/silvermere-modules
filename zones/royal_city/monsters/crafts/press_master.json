@@ -1,0 +1,52 @@
+{
+  "id": "press_master",
+  "notes": "An elite for level 28: design/monsters.md has how its numbers are made.",
+  "name": "press-master",
+  "desc": "He used to be bosun of a warship. He keeps his men in line with a rope's end, and keeps his list in a waterproof case. He's ticking you off already.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 560,
+  "maxhp": 520,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 40,
+  "charmlvl": 999,
+  "charmres": 90,
+  "genindex": 4204,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "lays a loaded rope's end across",
+      "miss_verb": "swings a loaded rope's end at",
+      "pct": 70,
+      "accuracy": 106,
+      "min": 14,
+      "max": 37,
+      "energy": 333
+    },
+    {
+      "name": "blow2",
+      "verb": "brings a maul down on",
+      "miss_verb": "swings a maul at",
+      "pct": 30,
+      "accuracy": 106,
+      "min": 43,
+      "max": 112,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "press_list", "pct": 80 },
+    { "item": "press_gang_maul", "pct": 6 }
+  ],
+  "cash": { "silver": 20, "gold": 54 },
+  "arrive": "%s comes in from %s.",
+  "death": "The press-master folds up, and his pencil rolls away.",
+  "names": { "before": ["one-eared", "neat", "soft-spoken"], "keep": true }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "champions_helm",
+  "like": 1866,
+  "name": "champion's helm",
+  "desc": "It has a lady's glove on it. The glove is newer than the helm.",
+  "cost": 3500,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 97,
+  "dr": 15,
+  "abilities": [
+    { "name": "MinLevel", "value": 32 }
+  ]
+}

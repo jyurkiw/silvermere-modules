@@ -1,0 +1,9 @@
+{
+  "id": "seal_scholars",
+  "like": 486,
+  "name": "seal of scholars",
+  "desc": "A disc of blue wax on a ribbon, with an open book on it. It speaks for the whole ward.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

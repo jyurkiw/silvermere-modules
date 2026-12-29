@@ -2,9 +2,8 @@
 
 local sm = sm or require('tools.mock_sm.mock_sm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.scholars')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_sch', name = 'The Cut Page', short = 'The cut page', series = 'The Seals of Highcrown', step = 6, level = 30, after = { 'seal_tmp' },
@@ -29,7 +28,7 @@ story:quest{
     },
     pay = { exp = 300000, gold = 130, items = { sm.id.item('seal_scholars') } }, mark = 'page',
 }
-story:giver{ clause = 'royal_city_piers', quests = { 'seal_sch' }, idle = '"I\'m writing this year\'s," says the Archivist. "It\'s going to be a thick one."' }
+M.piers = story:giver{ quests = { 'seal_sch' }, idle = '"I\'m writing this year\'s," says the Archivist. "It\'s going to be a thick one."' }
 
 story:quest{
     key = 'index', name = 'See Under: Shut', short = 'See under: Shut', level = 31, after = { 'seal_sch' },
@@ -42,7 +41,7 @@ story:quest{
     done = '"It said what?" says the Archivist. He laughs, and it turns into a cough. "See under: Shut. Oh, it knew. It\'d been trying to tell us. It was a very good index."',
     pay = { exp = 210000, gold = 200 }, mark = 'index',
 }
-story:giver{ clause = 'royal_city_piers_index', quests = { 'index' }, idle = '"I\'ve started on the A\'s," says the Archivist. "By hand."' }
+M.piers_index = story:giver{ quests = { 'index' }, idle = '"I\'ve started on the A\'s," says the Archivist. "By hand."' }
 
 story:quest{
     key = 'thesis', name = 'Partly by Cats', short = 'Partly by cats', level = 29,
@@ -55,4 +54,6 @@ story:quest{
     done = 'Tib squares the pages up and weighs them in his hand. "That\'s a pass," he says. He takes the crust from behind his ear, breaks it, and gives you half.',
     pay = { exp = 130000, gold = 10 },
 }
-story:giver{ clause = 'royal_city_tib', quests = { 'thesis' }, idle = '"I\'m a doctor," says Tib Warrender. "Of bees. Have you got a bee?"' }
+M.tib = story:giver{ quests = { 'thesis' }, idle = '"I\'m a doctor," says Tib Warrender. "Of bees. Have you got a bee?"' }
+
+return M

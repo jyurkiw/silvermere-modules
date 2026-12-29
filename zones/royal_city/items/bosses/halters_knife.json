@@ -1,0 +1,16 @@
+{
+  "id": "halters_knife",
+  "like": 1904,
+  "name": "jack halter's knife",
+  "desc": "For cutting people down, he always said.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 25,
+  "speed": 1750,
+  "accuracy": 10,
+  "abilities": [
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

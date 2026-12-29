@@ -1,0 +1,54 @@
+{
+  "id": "bram_colley",
+  "name": "Sergeant Bram Colley",
+  "desc": "A heavy man in the watch's blue, sitting very still, so that the chair won't creak. There are eight pegs for cloaks on the wall behind him, and one cloak.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The sergeant gets up, at last, and falls.",
+  "greeting": "\"Watch,\" says the sergeant. \"All of it. There were forty of us for the ward. If it's about STRAKE, I know. If it's about the WATCH, ask me something easier.\"",
+  "answers": [
+    {
+      "keyword": "STRAKE",
+      "text": "Colley looks at the seven empty pegs.",
+      "run": {
+        "lua": "answers.colley",
+        "notes": "Quests (story/gate.lua): gives and ends strake."
+      }
+    },
+    {
+      "keyword": "WATCH",
+      "text": "\"They pay us to keep the big streets lit, and quiet. So the big streets are quiet. Nobody pays us for the lanes. Somebody pays us not to.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"It's the plague that's out there. That's what my old captain said. He'd a cousin saw a cart.\" He shrugs. \"Twenty-two years. That's a long plague.\""
+    }
+  ]
+}

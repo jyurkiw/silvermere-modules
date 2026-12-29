@@ -1,0 +1,10 @@
+{
+  "id": "apothecary",
+  "notes": "Like a stock shop that adds 200% to a price.",
+  "like": 69,
+  "name": "The Apothecary",
+  "items": [
+    { "item": 223, "stock": 10, "restock": 180, "by": 2, "chance": 60 },
+    { "item": 269, "stock": 10, "restock": 180, "by": 2, "chance": 60 }
+  ]
+}

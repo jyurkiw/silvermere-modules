@@ -1,0 +1,13 @@
+{
+  "id": "scholars_slippers",
+  "like": 1845,
+  "name": "scholar's slippers",
+  "desc": "Soft blue slippers, for libraries.",
+  "cost": 1000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 27,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

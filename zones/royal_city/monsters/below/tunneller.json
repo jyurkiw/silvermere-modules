@@ -1,0 +1,41 @@
+{
+  "id": "tunneller",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "tunneller",
+  "desc": "He went down eleven years ago to dig a way out, and has lost count of the turns. He thinks that he's under the hills by now. He thinks you've come to brick him up.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 325,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4902,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings a pick into",
+      "miss_verb": "swings a pick at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "waders", "pct": 4 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s.",
+  "death": "The tunneller puts his ear to the ground, and smiles.",
+  "names": { "before": ["squinting", "clay-caked", "wild-eyed"], "keep": true }
+}

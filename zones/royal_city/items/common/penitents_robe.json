@@ -1,0 +1,14 @@
+{
+  "id": "penitents_robe",
+  "like": 853,
+  "name": "penitent's robe",
+  "desc": "Rough brown wool, without a pocket in it. The inside is lined with silk.",
+  "cost": 700,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 98,
+  "abilities": [
+    { "name": "ManaRate", "value": 5 },
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

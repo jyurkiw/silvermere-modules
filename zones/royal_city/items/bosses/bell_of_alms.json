@@ -1,0 +1,14 @@
+{
+  "id": "bell_of_alms",
+  "like": 433,
+  "name": "handbell of the poor",
+  "desc": "A ring with a tiny silver bell on it. It is said to ring when somebody is hungry. It has been stopped with wax.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 14,
+  "abilities": [
+    { "name": "ManaRate", "value": 6 },
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

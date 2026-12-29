@@ -1,0 +1,53 @@
+{
+  "id": "almoner_crewe",
+  "notes": "A boss for level 30: design/monsters.md has how its numbers are made.",
+  "name": "Almoner Crewe",
+  "desc": "Anselm Crewe buried four thousand men in a week, and drew their pensions. He's round and pink and kindly, in cloth of silver. Bags of money are sewn along the hem, and he moves like a bell.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 5250,
+  "maxhp": 2008,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 57,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "swings his hem of coin into",
+      "miss_verb": "swings his hem of coin at",
+      "pct": 50,
+      "accuracy": 109,
+      "min": 33,
+      "max": 86,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "lays a burning hand on",
+      "miss_verb": "reaches a burning hand to",
+      "pct": 50,
+      "accuracy": 109,
+      "min": 33,
+      "max": 86,
+      "energy": 500
+    }
+  ],
+  "items": [
+    { "item": "almoners_vestment", "pct": 20 },
+    { "item": "bell_of_alms", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 440 },
+  "arrive": "From %s, %s comes in.",
+  "death": "The Almoner's hem splits. It goes on ringing for a long time, down between the stones.",
+  "greeting": "\"They did die,\" says the Almoner. \"It was only a matter of when. I was a little previous.\""
+}

@@ -1,0 +1,54 @@
+{
+  "id": "tobias_venn",
+  "name": "Herald Tobias Venn",
+  "desc": "The King's Herald is a tubby man in a tabard with a lion on the front and egg on the lion. He has a trumpet. He's stuffed a sock in it, by order.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The herald falls on his trumpet. It says something rude.",
+  "greeting": "\"I announce people,\" says Tobias Venn. \"There's been nobody to announce. If you want the king, it's by APPOINTMENT, and that's the council's book. Unless it was a PETITION.\" He laughs, and then he sees your face.",
+  "answers": [
+    {
+      "keyword": "PETITION",
+      "text": "The herald takes the sock out of his trumpet, very slowly.",
+      "run": {
+        "lua": "answers.venn",
+        "notes": "Quests (story/palace.lua): gives and ends petition."
+      }
+    },
+    {
+      "keyword": "APPOINTMENT",
+      "text": "\"There's a gap in the spring,\" says the herald. \"Not this one.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"The council's word is that it's temporary,\" says the herald. \"I've got it here. It's been framed.\""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pall_robe",
+  "like": 853,
+  "name": "pall-cloth robe",
+  "desc": "It lay over somebody for a long time. It keeps the cold in.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 100,
+  "abilities": [
+    { "name": "Mana", "value": 8 },
+    { "name": "MinLevel", "value": 31 }
+  ]
+}

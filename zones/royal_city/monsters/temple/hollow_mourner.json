@@ -1,0 +1,41 @@
+{
+  "id": "hollow_mourner",
+  "notes": "A common one for level 30: design/monsters.md has how its numbers are made.",
+  "name": "hollow mourner",
+  "desc": "A widow, in black to the ground. She was told to weep at a grave, and did it until there was nothing left inside the dress. There's still the weeping.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 350,
+  "maxhp": 336,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 59,
+  "dr": 5,
+  "magicres": 66,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4501,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "claws",
+      "miss_verb": "claws at",
+      "pct": 100,
+      "accuracy": 109,
+      "min": 13,
+      "max": 34,
+      "energy": 333
+    }
+  ],
+  "spells": [
+    { "spell": "mourners_wail", "pct": 30 }
+  ],
+  "arrive": "%s drifts in from %s.",
+  "death": "The mourner's veil settles on the grass, quite empty, and dry.",
+  "names": { "before": ["veiled", "weeping", "rain-soaked"], "keep": true }
+}

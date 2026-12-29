@@ -1,0 +1,50 @@
+{
+  "id": "map_seller",
+  "name": "Lettice Ash",
+  "desc": "A young woman with ink on her chin, colouring in a coast. She has never seen a coast. She has done the sea in three different blues.",
+  "gender": "she",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 20,
+  "exp": 50,
+  "maxhp": 200,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Lettice Ash falls over her table, and the sea runs into everything.",
+  "greeting": "\"Maps of OUTSIDE,\" says the map seller. \"I copied them from my father's. Have you been there? Is it that colour?\"",
+  "answers": [
+    {
+      "keyword": "OUTSIDE",
+      "text": "\"People buy them for the wall. They put a finger on a place and say that's where they'd go.\" She looks at your boots, and at the mud on them. \"Is that from there?\" she says. \"Could I have it?\""
+    },
+    {
+      "keyword": "ASH",
+      "text": "\"It's only a name. There was a marshal with it. My mother spells it with two esses, now, when they ask.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"The sea came up. That's what they told us at school. There's nothing out there but water, and we're on the top. Then I thought, so why's the wall got a road going to it?\""
+    }
+  ]
+}

@@ -4,9 +4,8 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local realm = sm.require('packs.realm.realm')
 local book = sm.require('packs.royal_city.story.book')
-sm.require('packs.royal_city.items.keepsakes')
-sm.require('packs.royal_city.monsters.warrens')
 local story, kill, see, item = book.story, book.kill, book.see, book.item
+local M = {}      -- by name, what a person's JSON file has them say (answers.lua)
 
 story:quest{
     key = 'seal_war', name = 'Who Pays the Crows', short = 'Who pays the Crows', series = 'The Seals of Highcrown', step = 7, level = 29,
@@ -32,7 +31,7 @@ story:quest{
     },
     pay = { exp = 320000, gold = 120, items = { sm.id.item('seal_warrens') } }, mark = 'crows',
 }
-story:giver{ clause = 'royal_city_mother_rook', quests = { 'seal_war' }, idle = '"Have you eaten?" says Mother Rook.' }
+M.mother_rook = story:giver{ quests = { 'seal_war' }, idle = '"Have you eaten?" says Mother Rook.' }
 
 story:quest{
     key = 'halter', name = 'The Long Drop', short = 'The long drop', level = 30, after = { 'seal_war' },
@@ -46,7 +45,7 @@ story:quest{
         .. 'climber, my Tom," she says.',
     pay = { exp = 210000, gold = 200 }, mark = 'halter',
 }
-story:giver{ clause = 'royal_city_mother_halter', quests = { 'halter' }, idle = '"There\'s washing on that scaffold, now," says Mother Rook. "It gets the sun."' }
+M.mother_halter = story:giver{ quests = { 'halter' }, idle = '"There\'s washing on that scaffold, now," says Mother Rook. "It gets the sun."' }
 
 story:quest{
     key = 'physic', name = 'A Pin for Each Cough', short = 'A pin for each cough', level = 29,
@@ -60,7 +59,7 @@ story:quest{
         .. 'somebody shouts back, "BOIL WHAT?"',
     pay = { exp = 120000, gold = 30 },
 }
-story:giver{ clause = 'royal_city_fen', quests = { 'physic' }, idle = '"Eleven pins out this week," says Doctor Fen. "I\'ve had to buy a box to keep them in."' }
+M.fen = story:giver{ quests = { 'physic' }, idle = '"Eleven pins out this week," says Doctor Fen. "I\'ve had to buy a box to keep them in."' }
 
 -- Her letter is one of Quill's round (gate.lua): the quest is hers once she's been given it.
 local LETTER = sm.id.item('letter_royal_city')
@@ -83,7 +82,7 @@ story:quest{
         .. '\'cause of the drain."',
     pay = { exp = 90000, gold = 5 },
 }
-story:giver{ clause = 'royal_city_tansy', quests = { 'tansy' }, idle = '"He\'ll be late," says Tansy Rook. She sounds quite comfortable about it.' }
+M.tansy = story:giver{ quests = { 'tansy' }, idle = '"He\'ll be late," says Tansy Rook. She sounds quite comfortable about it.' }
 
 sm.room.on('after_enter', { map = book.zone.map, rooms = { book.zone:room('tansys_room') }, who = 'player' }, function(_, p)
     if realm.has(p, 'royal_city:post') then return end
@@ -97,3 +96,5 @@ sm.room.on('after_enter', { map = book.zone.map, rooms = { book.zone:room('tansy
         end
     end
 end)
+
+return M

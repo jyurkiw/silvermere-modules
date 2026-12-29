@@ -1,0 +1,50 @@
+{
+  "id": "mother_suet",
+  "notes": "A boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "Mother Suet",
+  "desc": "A hundred years of roast dinners. She fills the drain to the roof, and has bones in her, and a chandelier, and a cow. She's warm. When a piece of her comes off, it gets up.",
+  "gender": "she",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4200,
+  "maxhp": 1877,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 50,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "folds herself over",
+      "miss_verb": "heaves herself at",
+      "pct": 50,
+      "accuracy": 106,
+      "min": 58,
+      "max": 153,
+      "energy": 1000
+    },
+    {
+      "name": "blow2",
+      "verb": "slaps a wave of hot fat on",
+      "miss_verb": "throws a wave of hot fat at",
+      "pct": 50,
+      "accuracy": 106,
+      "min": 19,
+      "max": 51,
+      "energy": 333
+    }
+  ],
+  "items": [
+    { "item": "suet_boots", "pct": 25 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Mother Suet cools. It takes her a moment to notice. Then she's a wall, with a chandelier in it."
+}

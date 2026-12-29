@@ -1,0 +1,16 @@
+{
+  "id": "rose_rapier",
+  "like": 1904,
+  "name": "rapier of the last rose",
+  "desc": "All the petals are still on it.",
+  "cost": 11000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 26,
+  "speed": 1700,
+  "accuracy": 12,
+  "abilities": [
+    { "name": "MinLevel", "value": 32 }
+  ]
+}

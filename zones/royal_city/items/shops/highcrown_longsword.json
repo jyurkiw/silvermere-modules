@@ -1,0 +1,16 @@
+{
+  "id": "highcrown_longsword",
+  "like": 272,
+  "name": "highcrown longsword",
+  "desc": "A plain, long, beautiful sword. The cutler has put his mark where you would only see it if you were cleaning it.",
+  "cost": 7000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 8,
+  "maxdmg": 25,
+  "speed": 1950,
+  "accuracy": 11,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

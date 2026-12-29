@@ -1,0 +1,9 @@
+{
+  "id": "cut_page",
+  "like": 486,
+  "name": "page from a chronicle",
+  "desc": "One leaf, cut out close to the spine with a very sharp knife.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

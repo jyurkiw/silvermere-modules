@@ -1,0 +1,14 @@
+{
+  "id": "conjurors_hose",
+  "like": 1847,
+  "name": "conjuror's hose",
+  "desc": "One leg is red and one is green, and you can never remember which.",
+  "cost": 900,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 26,
+  "abilities": [
+    { "name": "MinLevel", "value": 32 },
+    { "name": "Spellcasting", "value": 2 }
+  ]
+}

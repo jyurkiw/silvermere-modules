@@ -1,0 +1,15 @@
+{
+  "id": "masterwork_gauntlets",
+  "like": 1865,
+  "name": "masterpiece gauntlets",
+  "desc": "The hands of the guild's masterpiece. They know how everything is made.",
+  "cost": 6000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 85,
+  "dr": 18,
+  "abilities": [
+    { "name": "Damage", "value": 1 },
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

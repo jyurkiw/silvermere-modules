@@ -1,0 +1,53 @@
+{
+  "id": "factor_mould",
+  "notes": "A boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "Factor Mould",
+  "desc": "A long, damp man in a gilded shirt of mail with an apron over it. One arm is a good deal thicker than the other, from the steelyard. He's licking a finger, and turning a page.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4200,
+  "maxhp": 1788,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "brings the steelyard down on",
+      "miss_verb": "swings the steelyard at",
+      "pct": 60,
+      "accuracy": 106,
+      "min": 29,
+      "max": 76,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "slings a sack of wheat into",
+      "miss_verb": "slings a sack at",
+      "pct": 40,
+      "accuracy": 106,
+      "min": 46,
+      "max": 122,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "factors_steelyard", "pct": 20 },
+    { "item": "golden_apron", "pct": 18 }
+  ],
+  "cash": { "silver": 20, "gold": 360 },
+  "arrive": "From %s, %s comes in.",
+  "death": "Factor Mould slides down a hill of wheat, and it closes over him like water.",
+  "greeting": "\"There is no grain,\" says Factor Mould, with his boots in it."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lightermans_hook",
+  "like": 272,
+  "name": "lighterman's hook",
+  "desc": "A hook as long as your arm, for bringing barges to where you are.",
+  "cost": 2600,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 7,
+  "maxdmg": 25,
+  "speed": 2000,
+  "abilities": [
+    { "name": "MinLevel", "value": 28 }
+  ]
+}

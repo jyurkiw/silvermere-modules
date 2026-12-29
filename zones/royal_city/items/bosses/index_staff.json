@@ -1,0 +1,17 @@
+{
+  "id": "index_staff",
+  "like": 871,
+  "name": "librarian's pole",
+  "desc": "A pole with a hook, for getting down whatever is on the top shelf.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 5,
+  "maxdmg": 18,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 30 },
+    { "name": "MinLevel", "value": 31 },
+    { "name": "Spellcasting", "value": 3 }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "masters_piece",
+  "notes": "A boss for level 28: design/monsters.md has how its numbers are made.",
+  "name": "the Master's Piece",
+  "desc": "Eleven guilds made one iron man between them, to show what they could do: twelve feet of plate and rivets with a furnace for a heart. When the guildmaster was taken, nobody was left to tell it to stop.",
+  "gender": "it",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 4200,
+  "maxhp": 1788,
+  "hpregen": 40,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 60,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 90,
+  "regenhrs": 1,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "hammers",
+      "miss_verb": "brings a fist down at",
+      "pct": 70,
+      "accuracy": 106,
+      "min": 29,
+      "max": 76,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "sweeps an iron arm through",
+      "miss_verb": "sweeps an iron arm at",
+      "pct": 30,
+      "accuracy": 106,
+      "min": 52,
+      "max": 138,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "masterwork_gauntlets", "pct": 20 },
+    { "item": "furnace_hammer", "pct": 18 }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "The Master's Piece goes down on one knee, very slowly, as it was made to at the end, and doesn't get up."
+}

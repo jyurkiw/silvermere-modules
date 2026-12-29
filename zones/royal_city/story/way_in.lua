@@ -7,7 +7,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local dbg = sm.require('packs.debugger.debugger')
 local zone = sm.require('packs.royal_city.zone')
-sm.require('packs.royal_city.items.keepsakes')
 
 local OPEN_FOR = 60                       -- seconds the wicket stands open
 local ROAD = sm.id.map('old_trade_road:old_trade_road')

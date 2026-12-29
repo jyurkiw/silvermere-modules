@@ -1,0 +1,10 @@
+{
+  "id": "letter_winter_march",
+  "like": 486,
+  "name": "letter for the winter march",
+  "desc": "Serjeant Will Finch, the Marshal's Own, the Pass. The writing goes uphill.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_winter_march"]
+}

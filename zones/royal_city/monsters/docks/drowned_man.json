@@ -1,0 +1,53 @@
+{
+  "id": "drowned_man",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "drowned man",
+  "desc": "He went into the river with his hands tied, and has worked one of them loose. There's a penny in one eye. Water runs out of his sleeves, and doesn't stop.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Group13",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 351,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 53,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 4301,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "clamps cold hands on",
+      "miss_verb": "reaches for",
+      "pct": 60,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    },
+    {
+      "name": "blow2",
+      "verb": "retches river water over",
+      "miss_verb": "retches river water at",
+      "pct": 40,
+      "accuracy": 106,
+      "min": 31,
+      "max": 81,
+      "energy": 1000
+    }
+  ],
+  "items": [
+    { "item": "river_penny", "pct": 50 },
+    { "item": "drowners_ring", "pct": 3 }
+  ],
+  "cash": { "silver": 20, "gold": 18 },
+  "arrive": "%s comes in from %s, dripping.",
+  "death": "The drowned man lets go his breath, twenty years late, and it bubbles.",
+  "names": { "before": ["swollen", "weed-hung", "pale"], "keep": true }
+}

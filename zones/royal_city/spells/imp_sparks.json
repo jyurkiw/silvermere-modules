@@ -1,0 +1,22 @@
+{
+  "id": "imp_sparks",
+  "notes": "Cast by the furnace imp. A monster casts it at level 0, so its damage is as it says here.",
+  "like": 1,
+  "name": "handful of sparks",
+  "short": "spks",
+  "magic": "Mon-0",
+  "mana": 0,
+  "minval": 24,
+  "maxval": 52,
+  "element": "hot",
+  "texts": {
+    "cast": {
+      "you": "You cast %s at %s for %d damage!",
+      "target": "%s flings a handful of white sparks at you for %d damage!",
+      "room": "%s flings a handful of white sparks at %s for %d damage!"
+    }
+  },
+  "abilities": [
+    { "name": "DamageNoArmour" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "royal_greatsword",
+  "like": 1070,
+  "name": "royal greatsword",
+  "desc": "Made for the King's Lions, who stand behind the throne with their hands on one like it.",
+  "cost": 9000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 11,
+  "maxdmg": 37,
+  "speed": 2400,
+  "accuracy": 4,
+  "abilities": [
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

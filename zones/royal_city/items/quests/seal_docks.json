@@ -1,0 +1,9 @@
+{
+  "id": "seal_docks",
+  "like": 486,
+  "name": "seal of docks",
+  "desc": "A disc of blue wax on a ribbon, with an anchor on it. It speaks for the whole ward.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0
+}

@@ -1,0 +1,14 @@
+{
+  "id": "reavers_coat",
+  "like": 854,
+  "name": "quay reaver's coat",
+  "desc": "Tarred canvas and whalebone. It has been in and out of the river more often than its owners.",
+  "cost": 2800,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 164,
+  "dr": 16,
+  "abilities": [
+    { "name": "MinLevel", "value": 29 }
+  ]
+}

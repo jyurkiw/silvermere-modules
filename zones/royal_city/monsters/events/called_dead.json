@@ -1,0 +1,38 @@
+{
+  "id": "called_dead",
+  "notes": "A common one for level 28: design/monsters.md has how its numbers are made.",
+  "name": "called soldier",
+  "desc": "He's been dead a good while, and he's done up all his buttons. He isn't angry. Somebody called him home, and he's going, and you're standing in the road.",
+  "gender": "he",
+  "alignment": "chaotic evil",
+  "montype": "Lair",
+  "level": 10,
+  "exp": 280,
+  "maxhp": 325,
+  "hpregen": 12,
+  "energy": 1000,
+  "ac": 56,
+  "dr": 4,
+  "magicres": 64,
+  "bsdefense": 30,
+  "followpct": 40,
+  "charmlvl": 40,
+  "charmres": 90,
+  "genindex": 0,
+  "undead": true,
+  "attacks": [
+    {
+      "name": "blow1",
+      "verb": "walks a pike into",
+      "miss_verb": "pushes a pike at",
+      "pct": 100,
+      "accuracy": 106,
+      "min": 17,
+      "max": 45,
+      "energy": 500
+    }
+  ],
+  "arrive": "%s marches in from %s.",
+  "death": "The soldier stops, and listens, and lies down.",
+  "names": { "before": ["patient", "rain-washed", "silent"], "keep": true }
+}

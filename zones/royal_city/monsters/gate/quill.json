@@ -1,0 +1,91 @@
+{
+  "id": "quill",
+  "name": "Porter Quill",
+  "desc": "A tall, stooped old man in a porter's coat with every button polished. He keeps looking at the pigeonholes behind him, and then at your hands, to see if there are any letters in them.",
+  "gender": "he",
+  "alignment": "lawful good",
+  "montype": "NPC",
+  "level": 26,
+  "exp": 50,
+  "maxhp": 500,
+  "hpregen": 10,
+  "energy": 1000,
+  "ac": 30,
+  "dr": 2,
+  "magicres": 70,
+  "bsdefense": 30,
+  "followpct": 0,
+  "charmlvl": 999,
+  "charmres": 100,
+  "genindex": 0,
+  "attacks": [
+    {
+      "name": "fist",
+      "verb": "hits",
+      "miss_verb": "swings at",
+      "pct": 100,
+      "accuracy": 80,
+      "min": 8,
+      "max": 24,
+      "energy": 500
+    }
+  ],
+  "arrive": "From %s, %s comes in.",
+  "death": "Porter Quill puts his cap straight, and dies on duty.",
+  "greeting": "\"Highcrown Gate,\" says the porter, and has to clear his throat. \"Porter Quill. You'll excuse me. I've not had to say it for some while. It's about the POST?\"",
+  "answers": [
+    {
+      "keyword": "POST",
+      "text": "The porter straightens a pen that was straight already.",
+      "run": { "lua": "answers.quill", "notes": "Quests (story/gate.lua): gives and ends post." }
+    },
+    {
+      "keyword": "LETTERS",
+      "text": "The porter looks along the pigeonholes.",
+      "run": {
+        "lua": "answers.quill_round",
+        "notes": "Quests (story/gate.lua): gives and ends round."
+      }
+    },
+    {
+      "keyword": "ROUND",
+      "text": "The porter looks along the pigeonholes.",
+      "run": {
+        "lua": "answers.quill_round",
+        "notes": "Quests (story/gate.lua): gives and ends round."
+      }
+    },
+    {
+      "keyword": "STRAKE",
+      "text": "\"Hob Strake? He used to carry coal for me. Now he has the TOLL House, and the sorting house, and my KEY.\""
+    },
+    {
+      "keyword": "KEY",
+      "text": "\"One of his sergeants has it on a ring. They pass it about. I don't think they know what it's for.\""
+    },
+    {
+      "keyword": "HANDLE",
+      "text": "He holds up his right hand, and closes it on nothing. \"It was on the outside. They took it off with a chisel, by lantern. I asked for a receipt.\""
+    },
+    {
+      "keyword": "GATE",
+      "text": "\"Shut by order. I was told that it was for the night.\" He looks at the calendar on the wall. He's kept it up. \"I expect they'll send word.\""
+    },
+    {
+      "keyword": "PETITION",
+      "text": "\"To put a thing before the king himself? It wants the SEAL of every ward. That's law. It's so old that the council has forgotten to do away with it.\""
+    },
+    {
+      "keyword": "SEAL",
+      "text": "\"Each ward has somebody who keeps it. The Weigh House, for the Market. The Guildhall, the Harbour Reeve, the Temple, the Archive. There's a woman in the Warrens. There's a lady on the Heights. This ward's is mine.\""
+    },
+    {
+      "keyword": "COUNCIL",
+      "text": "\"Five of them. They send me my wages, and a form to say that no post has come. I sign it.\""
+    },
+    {
+      "keyword": "KING",
+      "text": "\"I've written to him every New Year. It goes to the COUNCIL's clerk.\" He thinks about that, not for the first time. \"I've never had an answer.\""
+    }
+  ]
+}

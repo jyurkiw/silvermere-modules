@@ -1,0 +1,15 @@
+{
+  "id": "ward_spear",
+  "like": 1293,
+  "name": "wall spear",
+  "desc": "Army issue, as long as a man and a half. The shaft has a tally of days on it.",
+  "cost": 1500,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 10,
+  "maxdmg": 38,
+  "speed": 3400,
+  "abilities": [
+    { "name": "MinLevel", "value": 26 }
+  ]
+}

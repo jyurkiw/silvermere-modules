@@ -1,0 +1,11 @@
+{
+  "id": "letter_west_wood",
+  "notes": "The Shut Wood's own pack looks for this one by its name.",
+  "like": 486,
+  "name": "letter to Jennet Pask",
+  "desc": "Jennet Pask, the mill loft, Hollinby, by the west road. It has a thumbprint on it, in soot.",
+  "weight": 5,
+  "cost": 0,
+  "limit": 0,
+  "tags": ["post_west_wood"]
+}

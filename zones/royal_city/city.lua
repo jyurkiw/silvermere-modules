@@ -11,7 +11,6 @@
 local sm = sm or require('tools.mock_sm.mock_sm')
 local rb = sm.require('packs.commons.commons').at_least(2).rooms
 
-sm.require('packs.royal_city.items.shops')
 
 local M = { zone = sm.require('packs.royal_city.zone') }
 
@@ -35,7 +34,7 @@ function M.den(kind, delay, group)
     return rb.lair{ group = group or 'Lair', genmonster = sm.id.monster(kind), maxmonsters = 1, regendelay = delay or 5 }
 end
 
--- Townspeople of no particular name (monsters/folk.lua) in the streets and houses that are quiet.
+-- Townspeople of no particular name (monsters/folk/) in the streets and houses that are quiet.
 M.FOLK = rb.spawn_group{ group = M.PEOPLE, minlevel = 4990, maxlevel = 4993, maxmonsters = 1, regendelay = 6 }
 M.HOUSEHOLD = rb.lair{ group = M.PEOPLE, minlevel = 4992, maxlevel = 4995, maxmonsters = 1, regendelay = 10 }
 

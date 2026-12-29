@@ -1,0 +1,15 @@
+{
+  "id": "almoners_vestment",
+  "like": 853,
+  "name": "almoner's vestment",
+  "desc": "Cloth of silver, very heavy at the hem, where the coins are.",
+  "cost": 8000,
+  "currency": "Gold",
+  "limit": 0,
+  "ac": 114,
+  "abilities": [
+    { "name": "Mana", "value": 15 },
+    { "name": "ManaRate", "value": 8 },
+    { "name": "MinLevel", "value": 30 }
+  ]
+}

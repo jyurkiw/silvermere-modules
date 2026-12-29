@@ -1,0 +1,16 @@
+{
+  "id": "scholars_staff",
+  "like": 871,
+  "name": "scholar's staff",
+  "desc": "Seven feet of pale ash with a brass foot. Lines of very small writing go round and round it to the top.",
+  "cost": 3000,
+  "currency": "Gold",
+  "limit": 0,
+  "mindmg": 4,
+  "maxdmg": 15,
+  "speed": 1300,
+  "abilities": [
+    { "name": "Mana", "value": 15 },
+    { "name": "MinLevel", "value": 26 }
+  ]
+}
