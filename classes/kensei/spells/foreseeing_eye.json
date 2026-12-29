@@ -1,0 +1,24 @@
+{
+  "id": "foreseeing_eye",
+  "notes": "What it does is all here.",
+  "like": 37,
+  "name": "foreseeing eye jutsu",
+  "short": "fore",
+  "desc": ["You read every attack before it comes, for a", "few rounds."],
+  "magic": "Kai-1",
+  "level": 21,
+  "mana": 6,
+  "energy": 0,
+  "diff": 100,
+  "duration": 3,
+  "minval": 40,
+  "maxval": 40,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "You see every attack before it comes!",
+    "ends": "Your foresight dims."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

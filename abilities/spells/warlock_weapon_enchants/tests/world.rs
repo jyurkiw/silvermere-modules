@@ -209,16 +209,17 @@ pub fn world_with(pack: &str, files: &[(&str, &str)], extra: &[(&str, &str)]) ->
     entrance.name = "Arena Entrance".into();
     entrance.flags = silvermere_types::flags::RoomFlags::PATROL;
     w.rooms.insert(ARENA_ENTRANCE, entrance);
-    let mut sources = vec![
-        (
-            "packs/warlock_weapon_enchants/pack.toml".to_string(),
-            pack.to_string(),
-        ),
-        (
-            "packs/warlock_weapon_enchants/enchants.lua".to_string(),
-            ENCHANTS.to_string(),
-        ),
-    ];
+    let mut sources = vec![(
+        "packs/warlock_weapon_enchants/pack.toml".to_string(),
+        pack.to_string(),
+    )];
+    sources.extend(crate::support::records(
+        "abilities/spells/warlock_weapon_enchants",
+    ));
+    sources.push((
+        "packs/warlock_weapon_enchants/enchants.lua".to_string(),
+        ENCHANTS.to_string(),
+    ));
     for (path, text) in files {
         sources.push((
             format!("packs/warlock_weapon_enchants/{path}"),

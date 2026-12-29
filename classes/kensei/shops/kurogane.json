@@ -1,0 +1,11 @@
+{
+  "id": "kurogane",
+  "like": 5,
+  "name": "Kurogane's Forge",
+  "items": [
+    { "item": "tanto" },
+    { "item": "kodachi" },
+    { "item": "chokuto" },
+    { "item": "tachi" }
+  ]
+}

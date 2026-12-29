@@ -1,0 +1,21 @@
+{
+  "id": "twelve_ringed_staff",
+  "like": 100,
+  "name": "twelve-ringed staff",
+  "desc": "An abbot's staff, tall as a man and banded in gold, its head a great ring of bronze from which twelve smaller rings hang. When it moves, the air itself seems to ring.",
+  "weight": 130,
+  "cost": 7500,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 11,
+  "maxdmg": 34,
+  "speed": 2400,
+  "accuracy": 8,
+  "strreq": 65,
+  "abilities": [
+    { "name": "MinLevel", "value": 30 },
+    { "name": "Magical", "value": 3 },
+    { "name": "Quality", "value": 4 },
+    { "name": "HitMagical", "value": 3 }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "jutsu",
+  "words": "Jutsu",
+  "text": [
+    "JUTSU (JUT) lists the jutsu you know; INVOKE <jutsu> uses one, paid for in Kai.",
+    "Invoking a jutsu costs none of your round's energy.",
+    "",
+    "  Quick Draw (2)        strike first next round, +20 crit on the first blow",
+    "  Lingering Mind (3)    +10 dodge for 3 minutes",
+    "  Spirit Shout (5)      your foe loses its next attack",
+    "  Returning Blade (7)   answer a dodged blow with a cut, once a round",
+    "  Flowing Water (9)     your blows cost 15% less energy",
+    "  Swallow's Return (12) your next hit is followed by a second cut",
+    "  Eight Directions (15) next round, one blow at every foe in the room",
+    "  Striking Mongoose (16) MONGOOSE <direction> [foe]: dart through the exit,",
+    "                        strike one foe, and dart back; it follows you",
+    "  Steady Breath (18)    heal over time",
+    "  Foreseeing Eye (21)   +40 dodge for 3 rounds",
+    "  Sundering Cut (24)    next round your blows ignore armour, +25 crit",
+    "  Finishing Stroke (27) kill your foe outright below 20% of its health",
+    "  No-Mind (30)          +10 crit, blows cost 25% less energy",
+    "  Dancing Mongoose (32) MONGOOSE <direction> ALL: strike every foe in the",
+    "                        next room, and dart back",
+    "  Peerless Blade (35)   every round a Quick Draw round, for 3 minutes"
+  ]
+}

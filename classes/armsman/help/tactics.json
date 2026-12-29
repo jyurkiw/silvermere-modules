@@ -1,0 +1,19 @@
+{
+  "id": "tactics",
+  "words": "Tactics",
+  "text": [
+    "TACTICS (TAC) lists the tactics you know; TACTIC <name> takes another (once every",
+    "5 rounds).",
+    "  Balanced (1)      no change",
+    "  Aggressive (1)    +20% swing speed, +5 crit, the shield gives no armour but may",
+    "                    knock your foe down (10 x its DR + its AC percent a round)",
+    "  Defensive (1)     shield needed: its armour counts twice; -10% swing speed, no crits",
+    "  Precise (5)       no shield: +50% hit chance, +20% least damage, -10% most damage",
+    "  Threatening (8)   foes are likelier to attack you; Stomp recovers a round sooner",
+    "  Counter (12)      -5/1 armour; 25% chance to strike back when hit, once a round",
+    "  Duck and Cover (15) shield needed: +10 + level resistance to every element",
+    "  Tranquil (20)     +5% hit chance, swing speed, damage and crit; +5/1 armour",
+    "  Destroyer (25)    +20% hit chance; Strike, Sweep and Throw twice before resting",
+    "  Aegis (30)        foes hit 10% less often; Kick and Stomp twice before resting"
+  ]
+}

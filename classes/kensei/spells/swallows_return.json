@@ -1,0 +1,16 @@
+{
+  "id": "swallows_return",
+  "notes": "jutsu.lua does its work.",
+  "like": 37,
+  "name": "swallow's return jutsu",
+  "short": "swal",
+  "desc": ["Your next blow that lands is followed at once", "by a second cut."],
+  "magic": "Kai-1",
+  "level": 12,
+  "mana": 4,
+  "energy": 0,
+  "diff": 100,
+  "duration": 0,
+  "texts": { "cast": { "you": "", "target": "", "room": "" } },
+  "abilities": []
+}

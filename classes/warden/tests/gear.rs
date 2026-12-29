@@ -2,7 +2,7 @@
 //! level, and two-handed and ranged weapons only.
 
 use crate::casting::{druid, plr, world};
-use crate::warden_definitions::{RANGED, WARDEN};
+use crate::warden_definitions::{CLASS, PACK, RANGED, WARDEN};
 
 use std::sync::Arc;
 
@@ -39,6 +39,8 @@ fn setup() -> World {
     w.script_setup = Some(Arc::new(ScriptSetup {
         sources: vec![
             crate::support::help_format(),
+            ("packs/warden/pack.toml".into(), PACK.into()),
+            ("packs/warden/classes/warden.json".into(), CLASS.into()),
             ("packs/warden/warden.lua".into(), WARDEN.into()),
         ],
         memory: 16 * 1024 * 1024,

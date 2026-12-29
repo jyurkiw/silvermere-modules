@@ -1,0 +1,15 @@
+{
+  "id": "metal_staff",
+  "like": 100,
+  "name": "metal staff",
+  "desc": "A long, six-sided staff of solid iron, thickening toward the striking end and set with rows of rounded iron studs. It is heavy enough to break a shield, or the arm beneath it. The merchant calls it a tiebang, an iron rod.",
+  "weight": 280,
+  "cost": 25,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 8,
+  "maxdmg": 26,
+  "speed": 2600,
+  "accuracy": -3,
+  "strreq": 85
+}

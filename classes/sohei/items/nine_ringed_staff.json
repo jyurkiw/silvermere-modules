@@ -1,0 +1,21 @@
+{
+  "id": "nine_ringed_staff",
+  "like": 100,
+  "name": "nine-ringed staff",
+  "desc": "A staff of pale metal-bound wood whose crown is a lotus of bronze holding nine rings. Their chime lingers long after the blow has landed.",
+  "weight": 130,
+  "cost": 4000,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 9,
+  "maxdmg": 28,
+  "speed": 2000,
+  "accuracy": 6,
+  "strreq": 60,
+  "abilities": [
+    { "name": "MinLevel", "value": 20 },
+    { "name": "Magical", "value": 2 },
+    { "name": "Quality", "value": 3 },
+    { "name": "HitMagical", "value": 2 }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "mercy",
+  "notes": "Held by a Dodge of 0; its work is in invisibility.lua.",
+  "like": 129,
+  "name": "mercy",
+  "short": "mrcy",
+  "desc": ["Your god shields you, and monsters turn", "to your companions instead."],
+  "magic": "Priest-3",
+  "level": 14,
+  "mana": 8,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": { "starts": "You are granted divine mercy.", "ends": "The divine mercy leaves you." },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

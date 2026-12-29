@@ -16,14 +16,6 @@ local S = E.settings('shining_strike',
 M.ID = 'shining_strike'
 M.CONFUSION = 63   -- the stock confusion spell
 
-E.define{
-  id = M.ID, name = 'shining strike', short = 'gldf', level = 10, mana = 16, rounds = 60,
-  desc = { 'Polishes your weapon to a mirror, its glare', 'blinding what it strikes.' },
-  on = 'Your weapon gleams like a mirror!',
-  off = 'The gleam fades from your weapon.',
-  cost = 125, currency = 'Gold', shops = {},
-}
-
 -- the blinded monsters, by id: { stacks, left (rounds), by (the player's id) }
 local glared = {}
 M.glared = glared

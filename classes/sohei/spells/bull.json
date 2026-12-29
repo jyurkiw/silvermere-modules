@@ -1,0 +1,25 @@
+{
+  "id": "bull",
+  "notes": "forms.lua does its work, and it's held by a Dodge of 0.",
+  "like": 106,
+  "name": "way of the bull",
+  "short": "bull",
+  "desc": ["The strength of the bull: harder blows, and", "crits rolled twice, the best kept."],
+  "magic": "Kai-1",
+  "level": 2,
+  "mana": 1,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "You lower your head and call upon the strength of the bull!",
+      "target": "",
+      "room": "%s lowers their head, breathing like a charging bull."
+    },
+    "ends": "The strength of the bull leaves you."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

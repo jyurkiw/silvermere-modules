@@ -1,0 +1,26 @@
+{
+  "id": "mountain",
+  "like": 106,
+  "name": "way of the mountain",
+  "short": "moun",
+  "desc": ["A rooted stance: harder to hurt, but your", "blows come slower."],
+  "magic": "Kai-1",
+  "level": 9,
+  "mana": 4,
+  "duration": 45,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "You sink into a stance as rooted as the mountain.",
+      "target": "",
+      "room": "%s sinks into a deep, rooted stance."
+    },
+    "ends": "You rise from your rooted stance."
+  },
+  "abilities": [
+    { "name": "Defence", "value": 10 },
+    { "name": "DamageResist", "value": 2 },
+    { "name": "EnergyUse", "value": 110 }
+  ]
+}

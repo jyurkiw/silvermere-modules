@@ -1,0 +1,21 @@
+{
+  "id": "shining_strike",
+  "notes": "Held by a Dodge of 0; its work is in shining_strike.lua.",
+  "like": 129,
+  "name": "shining strike",
+  "short": "gldf",
+  "desc": ["Polishes your weapon to a mirror, its glare", "blinding what it strikes."],
+  "magic": "Mage-2",
+  "level": 10,
+  "mana": 16,
+  "duration": 60,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "starts": "Your weapon gleams like a mirror!",
+    "ends": "The gleam fades from your weapon."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

@@ -8,13 +8,15 @@ use silvermere_engine::help::matches_any_word;
 
 use crate::support::{help_format, screen_rows, vm};
 
+const PACK: &str = include_str!("../pack.toml");
+const CLASS: &str = include_str!("../classes/armsman.json");
 const ARMSMAN: &str = include_str!("../armsman.lua");
 
 #[test]
 fn help_armsmen_is_the_stock_class_box() {
     let vm = vm();
     let lock = IdLock::parse(
-        "class armsman = 21\nitem throwing_knife = 9000\nitem mjolnir = 9001\n\
+        "class armsman:armsman = 21\nitem throwing_knife = 9000\nitem mjolnir = 9001\n\
          item incineration_gavel = 9002\n",
     )
     .unwrap();
@@ -23,7 +25,9 @@ fn help_armsmen_is_the_stock_class_box() {
         &vm,
         &[
             help_format(),
-            ("classes/armsman.lua".into(), ARMSMAN.into()),
+            ("packs/armsman/pack.toml".into(), PACK.into()),
+            ("packs/armsman/classes/armsman.json".into(), CLASS.into()),
+            ("packs/armsman/armsman.lua".into(), ARMSMAN.into()),
         ],
         &mut SeededRng::new(0),
     )

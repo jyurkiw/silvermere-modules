@@ -52,8 +52,9 @@ pub const BLADES: [i32; 99] = [
 pub fn sources(extra: &[(&str, &str)]) -> Vec<(String, String)> {
     let mut src = crate::commons::sources();
     src.push(crate::support::help_format());
+    src.push(("packs/kensei/pack.toml".into(), PACK.into()));
+    src.extend(crate::support::records("classes/kensei"));
     for (path, text) in [
-        ("packs/kensei/pack.toml", PACK),
         ("packs/kensei/jutsu.lua", JUTSU),
         ("packs/kensei/kensei.lua", KENSEI),
         ("packs/kensei/mongoose.lua", MONGOOSE),
@@ -205,7 +206,7 @@ pub fn world_with(extra: &[(&str, &str)]) -> World {
         sources: sources(extra),
         memory: 16 * 1024 * 1024,
         budgets: Default::default(),
-        lock: IdLock::default(),
+        lock: IdLock::parse("class kensei:kensei = 18\n").unwrap(),
     }));
     lua::define_into_world(&mut w).expect("the Kensei is defined");
     lua::start(&mut w).expect("the Kensei starts");

@@ -1,0 +1,24 @@
+{
+  "id": "flowing_water",
+  "notes": "Its slot is held by a Dodge of 0, and its work is in jutsu.lua.",
+  "like": 37,
+  "name": "flowing water jutsu",
+  "short": "flow",
+  "desc": ["Your blows flow like water: each costs less", "energy."],
+  "magic": "Kai-1",
+  "level": 9,
+  "mana": 3,
+  "energy": 0,
+  "diff": 100,
+  "duration": 40,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": { "you": "You invoke the %s.", "target": "", "room": "%s invokes the %s." },
+    "starts": "Your blade flows like water.",
+    "ends": "Your blade loses its flow."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "shaking_heavens",
+  "notes": "forms.lua does its work, and it's held by a Dodge of 0.",
+  "like": 106,
+  "name": "way of the shaking heavens",
+  "short": "heav",
+  "desc": ["Your crits come often, and find the worst", "of the wound."],
+  "magic": "Kai-1",
+  "level": 30,
+  "mana": 12,
+  "duration": 28,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "You raise your weapon, and the heavens shake!",
+      "target": "",
+      "room": "%s raises their weapon, and the heavens shake!"
+    },
+    "ends": "The heavens grow still."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

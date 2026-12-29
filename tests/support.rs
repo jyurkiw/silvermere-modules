@@ -91,3 +91,28 @@ pub fn definitions(w: &silvermere_engine::World) -> silvermere_script::Definitio
 pub fn declared_lairs(w: &silvermere_engine::World) -> Vec<silvermere_script::ScriptedLair> {
     definitions(w).lairs
 }
+
+/// The JSON records of the pack in `folder` ("classes/kensei"), under the paths a server loads
+/// them by. They go before the pack's Lua.
+pub fn records(folder: &str) -> Vec<(String, String)> {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(folder);
+    let pack = root.file_name().unwrap().to_str().unwrap().to_string();
+    let mut all = Vec::new();
+    for kind in std::fs::read_dir(&root).unwrap().flatten() {
+        let name = kind.file_name().into_string().unwrap();
+        if !kind.path().is_dir() || name == "tests" || name == "design" {
+            continue;
+        }
+        for file in std::fs::read_dir(kind.path()).unwrap().flatten() {
+            let path = file.path();
+            if path.extension().is_some_and(|e| e == "json") {
+                let file = file.file_name().into_string().unwrap();
+                let text = std::fs::read_to_string(&path).unwrap();
+                all.push((format!("packs/{pack}/{name}/{file}"), text));
+            }
+        }
+    }
+    all.sort();
+    assert!(!all.is_empty(), "{folder} has no JSON records");
+    all
+}

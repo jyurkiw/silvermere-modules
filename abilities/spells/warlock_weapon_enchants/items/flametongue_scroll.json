@@ -1,0 +1,11 @@
+{
+  "id": "flametongue_scroll",
+  "like": 373,
+  "name": "scroll of flametongue",
+  "cost": 17,
+  "currency": "Gold",
+  "classes": [11],
+  "abilities": [
+    { "name": "LinkSpell", "value": "flametongue" }
+  ]
+}

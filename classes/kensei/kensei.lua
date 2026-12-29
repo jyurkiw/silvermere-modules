@@ -1,9 +1,11 @@
 -- The Kensei, the Sword Saint (design/kensei.md): a duelist who fights with one blade and
--- spends Kai on jutsu, the sword forms of its school. This file is the class, its weapons,
--- its HELP topics, who learns which Kai powers, and the JUTSU list; the jutsu are in
--- jutsu.lua, the Mongoose's dart in mongoose.lua, the new swords and their shop in swords.lua.
+-- spends Kai on jutsu, the sword forms of its school. The class, the jutsu, the new swords and
+-- their shop are JSON files beside this one. This file is its weapons, its HELP page, who learns
+-- which Kai powers, and the JUTSU list; what the jutsu do is in jutsu.lua, the Mongoose's dart
+-- in mongoose.lua, which weapons are blades and Kurogane's room in swords.lua.
 --
---   * class 18: 4-8 HP a level, 200% experience, Kai-1, fighting 5, Critical 10, Dodge 25
+--   * classes/kensei.json: 4-8 HP a level, 200% experience, Kai-1, fighting 5, Critical 10,
+--     Dodge 25
 --   * weapons: one-handed blades (tagged 'blade'), and the Newhaven club
 --   * armour: leather, by the class record (studded rigid leather and lighter)
 
@@ -12,29 +14,9 @@ local commons = sm.require('packs.commons.commons').at_least(1)
 
 local M = {}
 
-M.CLASS = 18
+M.CLASS = sm.id.class('kensei')
 -- the club sold in the Newhaven Weapon Shop: a new Kensei's free weapon
 M.CLUB = 90
-
-sm.define.class{
-  id = 'kensei', number = M.CLASS, name = 'Kensei',
-  hp = '4-8', exp = 200, magic = 'Kai-1', fighting = 5,
-  -- stock refuses two-handers and shields; can_use below narrows it to blades
-  weapons = 'AnyOneHand', armour = 'StuddedRigidLeather',
-  abilities = {
-    { name = 'Critical', value = 10 }, { name = 'Dodge', value = 25 }, { name = 'Bash', value = 0 },
-  },
-  titles = {
-    { from = 1, title = 'Deshi' }, { from = 2, title = 'Novice Blade' },
-    { from = 5, title = 'Swordsman' }, { from = 10, title = 'Kenshi' },
-    { from = 15, title = 'Duelist' }, { from = 20, title = 'Blade Adept' },
-    { from = 25, title = 'Iai Adept' }, { from = 30, title = 'Wandering Blade' },
-    { from = 35, title = 'Blademaster' }, { from = 40, title = 'Kengo' },
-    { from = 45, title = 'Sword Sage' }, { from = 50, title = 'Master of the Draw' },
-    { from = 55, title = 'Edge of Heaven' }, { from = 60, title = 'Grand Kengo' },
-    { from = 65, title = 'Living Blade' }, { from = 70, title = 'Sword Saint' },
-  },
-}
 
 sm.define.help{
   words = 'Kensei Sword Saints',
@@ -74,7 +56,7 @@ end
 
 -- ---------------------------------------------------------------- the jutsu
 
--- Every jutsu's record name, in level order. jutsu.lua defines them; the list is here so
+-- Every jutsu's record name (spells/*.json), in level order. The list is here so
 -- learns_power can keep them apart whichever file loads first.
 M.JUTSU = {
   'quick_draw', 'lingering_mind', 'spirit_shout', 'returning_blade', 'flowing_water',

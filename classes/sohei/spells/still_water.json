@@ -1,0 +1,22 @@
+{
+  "id": "still_water",
+  "notes": "Takes poison and slow (stock spell 59) off. A spell holds each ability once, so the other slows, the confusions and the stuns can't be listed beside it.",
+  "like": 1268,
+  "name": "way of the still water",
+  "short": "stil",
+  "desc": ["Your mind grows still as water, and poison", "and slowness leave you."],
+  "magic": "Kai-1",
+  "level": 35,
+  "mana": 15,
+  "texts": {
+    "cast": {
+      "you": "Your mind grows as still as water, and your body clears.",
+      "target": "",
+      "room": "%s grows as still as water."
+    }
+  },
+  "abilities": [
+    { "name": "CurePoison" },
+    { "name": "RemoveSpell", "value": 59 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "six_ringed_staff",
+  "like": 100,
+  "name": "six-ringed staff",
+  "desc": "A tall staff shod in bronze at both ends, its head a double loop strung with six rings that hum faintly with a power of their own.",
+  "weight": 130,
+  "cost": 1500,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 7,
+  "maxdmg": 22,
+  "speed": 1700,
+  "accuracy": 5,
+  "strreq": 55,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

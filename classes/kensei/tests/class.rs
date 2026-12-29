@@ -87,10 +87,15 @@ fn topics() -> Vec<(String, String)> {
     for n in [37, 350] {
         stock.add(Kind::Spell, n, "");
     }
+    for n in [64, 65, 67] {
+        stock.add(Kind::Item, n, "stock");
+    }
+    stock.add(Kind::Shop, 5, "stock");
     let col = install(vm.lua(), IdLock::default(), stock).unwrap();
     let mut src = crate::commons::sources();
     src.retain(|(p, _)| p.ends_with(".lua"));
     src.push(crate::support::help_format());
+    src.extend(crate::support::records("classes/kensei"));
     src.push(("packs/kensei/jutsu.lua".into(), JUTSU.into()));
     src.push(("packs/kensei/kensei.lua".into(), KENSEI.into()));
     load_sources(&vm, &src, &mut SeededRng::new(0)).expect("the Kensei loads for definitions");

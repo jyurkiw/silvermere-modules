@@ -1,0 +1,20 @@
+{
+  "id": "dragon_knot_staff",
+  "like": 100,
+  "name": "dragon-knot three-piece staff",
+  "desc": "Three rods of black lacquered wood, each carved with a coiling dragon, joined by links of bright steel. The dragons seem to chase one another when it spins.",
+  "weight": 120,
+  "cost": 1600,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 6,
+  "maxdmg": 21,
+  "speed": 1600,
+  "accuracy": 5,
+  "strreq": 50,
+  "abilities": [
+    { "name": "MinLevel", "value": 15 },
+    { "name": "Magical", "value": 1 },
+    { "name": "Quality", "value": 2 }
+  ]
+}

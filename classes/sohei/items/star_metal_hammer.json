@@ -1,0 +1,20 @@
+{
+  "id": "star_metal_hammer",
+  "like": 100,
+  "name": "star-metal meteor hammer",
+  "desc": "Two weights of dark, faintly glittering metal, said to be forged from a fallen star, joined by a cord of braided silver wire.",
+  "weight": 120,
+  "cost": 5000,
+  "currency": "Gold",
+  "weapon_type": "TwoHandBlunt",
+  "mindmg": 10,
+  "maxdmg": 29,
+  "speed": 2200,
+  "accuracy": 6,
+  "strreq": 60,
+  "abilities": [
+    { "name": "MinLevel", "value": 25 },
+    { "name": "Magical", "value": 3 },
+    { "name": "Quality", "value": 3 }
+  ]
+}

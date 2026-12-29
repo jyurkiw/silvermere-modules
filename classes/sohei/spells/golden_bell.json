@@ -1,0 +1,25 @@
+{
+  "id": "golden_bell",
+  "notes": "forms.lua does its work, and it's held by a Dodge of 0.",
+  "like": 106,
+  "name": "way of the golden bell",
+  "short": "bell",
+  "desc": ["A ringing ward: the next three blows that", "land on you do half their damage."],
+  "magic": "Kai-1",
+  "level": 27,
+  "mana": 8,
+  "duration": 28,
+  "minval": 0,
+  "maxval": 0,
+  "texts": {
+    "cast": {
+      "you": "A golden bell rings out, and its note settles around you.",
+      "target": "",
+      "room": "A golden bell rings out around %s."
+    },
+    "ends": "The golden bell falls silent."
+  },
+  "abilities": [
+    { "name": "Dodge" }
+  ]
+}

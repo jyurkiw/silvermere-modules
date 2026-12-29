@@ -1,7 +1,7 @@
 -- The Warden (design/warden.md): a fighter who tames the beasts around it and fights beside
--- them. This file is the class and its gear; taming is in tame.lua.
+-- them. The class is a JSON file. This one is its help page and its gear; taming is in tame.lua.
 --
---   * class 17: 7-11 HP a level, 140% experience, no magic, fighting 3
+--   * classes/warden.json: 7-11 HP a level, 140% experience, no magic, fighting 3
 --   * armour: leather; chain from level 10; scale from level 20
 --   * weapons: two-handed, and ranged weapons (tagged 'ranged' here) of any kind
 
@@ -9,25 +9,7 @@ local H = sm.require('packs.help_format.help_format')
 
 local M = {}
 
-M.CLASS = 17
-
-sm.define.class{
-  id = 'warden', number = M.CLASS, name = 'Warden',
-  hp = '7-11', exp = 140, magic = 'None', fighting = 3,
-  -- the widest the record allows; can_use below narrows it by level and weapon
-  weapons = 'All', armour = 'Scalemail',
-  abilities = { { name = 'Bash', value = 0 } },
-  titles = {
-    { from = 1, title = 'Cub' }, { from = 2, title = 'Scout' },
-    { from = 5, title = 'Tenderfoot' }, { from = 10, title = 'Venturer' },
-    { from = 15, title = 'Star Scout' }, { from = 20, title = 'Life Scout' },
-    { from = 25, title = 'Explorer' }, { from = 30, title = 'Rover' },
-    { from = 35, title = 'Pioneer' }, { from = 40, title = 'Frontiersman' },
-    { from = 45, title = 'Voyageur' }, { from = 50, title = 'Long Hunter' },
-    { from = 55, title = 'Pathfinder' }, { from = 60, title = 'Bush Ranger' },
-    { from = 65, title = 'High Tracker' }, { from = 70, title = 'Huntsman' },
-  },
-}
+M.CLASS = sm.id.class('warden')
 
 sm.define.help{
   words = 'Wardens',

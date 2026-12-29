@@ -25,15 +25,7 @@ end
 
 M.ID = 'wyrmtongue'
 
-E.define{
-  id = M.ID, name = 'wyrmtongue', short = 'wtng', level = 28, mana = 32, rounds = 100,
-  desc = { 'Your weapon builds heat with every blow,', 'feeding your dragonfire.' },
-  -- the caster's lines name the weapon, so the script says them (below)
-  cast_texts = { '', '%s casts %s upon you!', '%s casts %s on %s!' },
-  on = '',
-  off = 'The heat fades from your weapon.',
-  cost = 25, currency = 'Platinum', shops = { E.AGED_TITAN },
-}
+E.sell(M.ID, { E.AGED_TITAN })
 
 --- The name of the player's weapon, or "weapon" with none in hand.
 local function weapon(p)

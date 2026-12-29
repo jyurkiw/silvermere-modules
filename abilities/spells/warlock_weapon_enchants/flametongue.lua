@@ -15,13 +15,7 @@ local S = E.settings('flametongue', { 'proc_pct', 'proc_rounds', 'bonus_pct' })
 M.ID = 'flametongue'
 M.HEAT = 'flametongue_heat'
 
-E.define{
-  id = M.ID, name = 'flametongue', short = 'ftng', level = 3, mana = 6, rounds = 60,
-  desc = { 'Sheathes your weapon in flame, burning what it', 'strikes and heating the air for frost jet.' },
-  on = 'Your weapon bursts into flame!',
-  off = 'The flames around your weapon die away.',
-  cost = 17, currency = 'Gold', shops = { E.NEWHAVEN },
-}
+E.sell(M.ID, { E.NEWHAVEN })
 
 E.proc_kind(M.HEAT, 'The air around you cools down.')
 
