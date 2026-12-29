@@ -6,8 +6,11 @@
 --
 --   lairs.lair{ map = M.MAP, room = M.HOLE,
 --     monsters = { { GOBLIN, weight = 3 }, { SHAMAN, cost = 60, most = 1 } },
---     budget = 120,          -- what all its monsters may cost together
---     min = 1, most = 2,     -- how many come for each character
+--     budget = 200,          -- what all its monsters may cost together. Left out, it's worked out: see below
+--     min = 1, most = 3,     -- how many come for the first character
+--     shares = { 33, 50, 67, 83, 100 },   -- percent of the budget open to the first, second, ... character
+--     miss = { 0, 25, 0, 25, 0 },         -- percent that the first, second, ... brings none
+--     spend = 40,            -- percent that a character brings all that their share pays for
 --     cooldown = 5,          -- minutes from the first that came until it all starts again
 --     window = 9,            -- seconds from the first in which others bring theirs. false: all the cooldown
 --     auto = 35,             -- percent it fills around those still in it when a cooldown is over
@@ -15,6 +18,12 @@
 --     always = { CHIEF },    -- one of each of these comes before any other
 --     when = function() return not RAID end,   -- it brings monsters only while this is true
 --     formula = { damage = 25 } }              -- numbers of the sum below, for this lair
+--
+-- The first character finds from `min` to `most`. Each one after that rolls for one monster, which may take any
+-- of what's left of the budget; and `spend` times in 100, more until their share of it is used. A monster that
+-- costs more than there is gives way to the next cheaper one.
+--
+-- A budget that's left out is the one of which the first character's monsters are, on average, shares[1] percent.
 --
 -- In place of `monsters`, `band = { group = 18, minlevel = 2000, maxlevel = 2002 }` is what a room with
 -- that `mongroup` and that band of genindex would draw from.
@@ -29,11 +38,13 @@
 -- What a monster costs is what it would do to one fighter, always the same one, before that fighter had
 -- killed it: how many rounds it lasts, by its hit points, AC and DR, times what it does in a round, by the
 -- damage its attacks do for their energy and how often they hit. FORMULA is that fighter. `power` 0.5 is a
--- square root, so a monster twice as tough that hits twice as hard costs twice as much.
+-- square root, so a monster twice as tough that hits twice as hard costs twice as much. What a record doesn't
+-- tell, such as poison, summoning and what scripts do, a pack says with M.worth and M.spell.
 
 local M = {}
 
-M.DEFAULTS = { min = 1, most = 2, cooldown = 5, window = 9, auto = 35, limit = 15 }
+M.DEFAULTS = { min = 1, most = 3, cooldown = 5, window = 9, auto = 35, limit = 15,
+  shares = { 33, 50, 67, 83, 100 }, miss = { 0, 25, 0, 25, 0 }, spend = 40 }
 
 M.FORMULA = {
   attack = 90,    -- the fighter's attack value
@@ -45,11 +56,12 @@ M.FORMULA = {
   scale = 10,     -- only makes the numbers fine enough: a goblin tribesman costs 22
 }
 
-local USAGE = 'commons.lairs.lair{ map, room, monsters or band, budget, min, most, cooldown, window, auto, limit, '
-  .. 'always, when, formula }'
+local USAGE = 'commons.lairs.lair{ map, room, monsters or band, budget, min, most, shares, miss, spend, cooldown, '
+  .. 'window, auto, limit, always, when, formula }'
 
 local FIELDS = { map = true, room = true, monsters = true, band = true, always = true, when = true, formula = true,
-  budget = true, min = true, most = true, cooldown = true, window = true, auto = true, limit = true }
+  budget = true, min = true, most = true, cooldown = true, window = true, auto = true, limit = true,
+  shares = true, miss = true, spend = true }
 
 local function whole(v, low, high)
   return math.type(v) == 'integer' and v >= low and (high == nil or v <= high)
@@ -67,6 +79,15 @@ local function settings()
     for k, v in pairs(s.formula or {}) do formula[k] = v end
   end
   return out, formula
+end
+
+-- A list of percents, each from `low` to `high`.
+local function percents(v, low, high)
+  if type(v) ~= 'table' or #v == 0 then return false end
+  for k, n in pairs(v) do
+    if not whole(k, 1, #v) or not whole(n, low, high) then return false end
+  end
+  return true
 end
 
 local function check_formula(...)
@@ -96,7 +117,7 @@ function M.check(t)
   end
   local set, set_formula = settings()
   local l = { when = t.when }
-  for _, k in ipairs{ 'budget', 'min', 'most', 'cooldown', 'window', 'auto', 'limit' } do
+  for _, k in ipairs{ 'budget', 'min', 'most', 'cooldown', 'window', 'auto', 'limit', 'shares', 'miss', 'spend' } do
     local v = t[k]
     if v == nil then v = set[k] end
     if v == nil then v = M.DEFAULTS[k] end
@@ -137,7 +158,14 @@ function M.check(t)
     if not whole(n, 1) then return nil, ('always[%d]: a monster number'):format(i) end
     l.always[i] = n
   end
-  if not whole(l.budget, 1) then return nil, 'budget is a whole number, 1 or more' end
+  if l.budget ~= nil and not whole(l.budget, 1) then return nil, 'budget is a whole number, 1 or more' end
+  if not percents(l.shares, 1, 100) then return nil, 'shares is a list of percents, from 1 to 100' end
+  for i = 2, #l.shares do
+    if l.shares[i] < l.shares[i - 1] then return nil, 'shares never go down from one character to the next' end
+  end
+  if not percents(l.miss, 0, 100) then return nil, 'miss is a list of percents, from 0 to 100' end
+  if l.miss[1] ~= 0 then return nil, 'miss starts with 0: the first character always brings some' end
+  if not whole(l.spend, 0, 100) then return nil, 'spend is a whole number from 0 to 100' end
   if not whole(l.limit, 1, 15) then return nil, 'limit is a whole number from 1 to 15' end
   if not whole(l.min, 1, l.limit) then return nil, 'min is a whole number from 1 to limit' end
   if not whole(l.most, l.min, l.limit) then return nil, 'most is a whole number from min to limit' end
@@ -161,30 +189,102 @@ local function lands(attack, defence)
   return math.max(10, math.min(99, chance)) / 100
 end
 
--- What a kind of monster costs by its record, with `formula` in place of any of FORMULA's numbers; nil for a
--- kind there isn't. Second, its rounds alive and its damage a round. Only in a hook.
-function M.cost(kind, formula)
+local worths = {}    -- by kind: what M.worth was told
+local spells = {}    -- by spell: what M.spell was told
+
+-- What a spell does by its pack, on average a cast and a round at the most; nil when no pack said.
+local function told(spell, level)
+  local f = spells[spell]
+  if not f then return nil end
+  local low, high, rounds = f(level)
+  high, rounds = high or low, rounds or 1
+  if type(low) ~= 'number' or type(high) ~= 'number' or type(rounds) ~= 'number' or low < 0 or high < low or rounds < 1 then
+    error(('commons.lairs.spell: spell %d at level %d gives least, most and rounds: %s, %s, %s'):format(spell, level,
+      tostring(low), tostring(high), tostring(rounds)), 0)
+  end
+  return (low + high) / 2, (low + high) / 2 / rounds, rounds > 1
+end
+
+-- What a spell does in a round when it's cast `rate` times in one: one that lasts does no more for being cast again.
+local function spell_harm(spell, level, min, max, rate)
+  local cast, round, lasts = told(spell, level)
+  if not cast then return rate * (min + max) / 2 end
+  return lasts and math.min(rate * cast, round) or rate * cast
+end
+
+-- What a kind of monster costs by its record and by what M.worth and M.spell say, with `formula` in place of any
+-- of FORMULA's numbers; nil for a kind there isn't. Second, its rounds alive and its damage a round. Only in a hook.
+function M.cost(kind, formula, _above)
   local f, why = check_formula(formula or {})
   if not f then error('commons.lairs.cost(kind, formula): ' .. why, 2) end
   local k = sm.monster_kind(kind)
   if not k then return nil end
-  local rounds = k.maxhp / (lands(f.attack, k.ac) * math.max(1, f.damage - k.dr))
-  local harm, energy = 0, 0
-  for _, a in ipairs(k.attacks) do
-    local blow = (a.min + a.max) / 2
-    if a.type == 'spell' then
-      blow = blow * a.chance / 100
-    else
-      blow = math.max(0, blow - f.dr) * lands(a.accuracy, f.ac)
-    end
-    harm = harm + a.pct / 100 * blow
-    energy = energy + a.pct / 100 * a.energy
-  end
+  local w = worths[kind] or {}
+  local rounds = (k.maxhp + (w.hp or 0)) / (lands(f.attack, k.ac) * math.max(1, f.damage - k.dr))
+  local energy = 0
+  for _, a in ipairs(k.attacks) do energy = energy + a.pct / 100 * a.energy end
   -- as many blows as its energy pays for
-  local round = energy > 0 and harm * math.max(1, k.energy / energy) or harm
-  for _, s in ipairs(k.spells) do round = round + s.pct / 100 * (s.min + s.max) / 2 end
+  local blows = energy > 0 and math.max(1, k.energy / energy) or 1
+  local round = w.harm or 0
+  for _, a in ipairs(k.attacks) do
+    local rate = blows * a.pct / 100
+    if a.type == 'spell' then
+      round = round + spell_harm(a.spell, a.level, a.min, a.max, rate * a.chance / 100)
+    else
+      local hits = rate * lands(a.accuracy, f.ac)
+      round = round + hits * math.max(0, (a.min + a.max) / 2 - f.dr)
+      if a.hitspell then round = round + spell_harm(a.hitspell, k.level, 0, 0, hits) end
+    end
+  end
+  for _, s in ipairs(k.spells) do round = round + spell_harm(s.spell, s.level, s.min, s.max, s.pct / 100) end
   round = math.max(f.least, round)
-  return math.max(1, math.floor(f.scale * (rounds * round) ^ f.power + 0.5)), rounds, round
+  local cost = w.cost or f.scale * (rounds * round) ^ f.power
+  -- those it calls are paid for with it. One that calls its own kind, or its caller, isn't counted for ever
+  local above = { [kind] = true }
+  for n in pairs(_above or {}) do above[n] = true end
+  for _, s in ipairs(w.summons or {}) do
+    if not above[s[1]] then cost = cost + (s[2] or 1) * (M.cost(s[1], formula, above) or 0) end
+  end
+  return math.max(1, math.floor(cost + 0.5)), rounds, round
+end
+
+-- What a kind of monster is worth beyond its record. While a pack loads, once for a kind:
+--
+--   lairs.worth(SHAMAN, { harm = 12 })                  -- damage a round its script does, on average
+--   lairs.worth(TROLL, { hp = 80 })                     -- hit points it heals back in a fight
+--   lairs.worth(CALLER, { summons = { { IMP, 2 } } })   -- the kinds it calls, and how many of each in a fight
+--   lairs.worth(GHOST, { cost = 150 })                  -- its cost, in place of the sum
+function M.worth(kind, t)
+  local usage = 'commons.lairs.worth(kind, { harm, hp, cost, summons = { { kind, n }, ... } }): '
+  if not whole(kind, 1) or type(t) ~= 'table' then error(usage .. 'a monster number and a table', 2) end
+  for k, v in pairs(t) do
+    if k == 'summons' then
+      if type(v) ~= 'table' then error(usage .. 'summons is a list', 2) end
+      for i, e in ipairs(v) do
+        if type(e) ~= 'table' or not whole(e[1], 1) or not (e[2] == nil or type(e[2]) == 'number' and e[2] > 0) then
+          error(usage .. ('summons[%d] is { monster number, how many }'):format(i), 2)
+        end
+      end
+    elseif k ~= 'harm' and k ~= 'hp' and k ~= 'cost' then
+      error(usage .. ('no field %s'):format(tostring(k)), 2)
+    elseif type(v) ~= 'number' or v < (k == 'cost' and 1 or 0) then
+      error(usage .. k .. ' is a number', 2)
+    end
+  end
+  if worths[kind] then error(usage .. ('monster %d has one already'):format(kind), 2) end
+  worths[kind] = t
+end
+
+-- What a spell does to one it's cast at, by the pack's own sum. While a pack loads, once for a spell:
+--
+--   lairs.spell(BOLT, function(level) return 4 + level, 10 + 2 * level end)   -- least and most, of one cast
+--   lairs.spell(VENOM, function() return 15, 15, 5 end)    -- 15 in all, over 5 rounds
+--   lairs.spell(SLOW, function() return 0 end)             -- nothing that counts
+function M.spell(spell, range)
+  local usage = 'commons.lairs.spell(spell, function(level) return least, most, rounds end): '
+  if not whole(spell, 1) or type(range) ~= 'function' then error(usage .. 'a spell number and a function', 2) end
+  if spells[spell] then error(usage .. ('spell %d has one already'):format(spell), 2) end
+  spells[spell] = range
 end
 
 -- ---------------------------------------------------------------- the lairs
@@ -205,6 +305,7 @@ end
 
 -- What the budget has to pay for at the least: the kinds of `always`, and the cheapest up to `min`.
 local function least(l)
+  -- the first character's `min` counts those of `always`
   local sum, left, have = 0, l.min, {}
   for _, kind in ipairs(l.always) do
     sum, left = sum + price(l, kind), left - 1
@@ -219,6 +320,17 @@ local function least(l)
     sum, left = sum + n * price(l, e.kind), left - n
   end
   return sum, left <= 0
+end
+
+-- The budget of which the first character's monsters are, on average, shares[1] percent.
+local function sized(l)
+  local sum, weights = 0, 0
+  for _, e in ipairs(l.list) do sum, weights = sum + e.weight * price(l, e.kind), weights + e.weight end
+  local count = l.spend / 100 * l.most + (1 - l.spend / 100) * (l.min + l.most) / 2
+  local first = math.max(0, count - #l.always) * sum / weights
+  for _, kind in ipairs(l.always) do first = first + price(l, kind) end
+  -- never less than its dearest, so that each of its kinds can come
+  return math.max(math.ceil(first * 100 / l.shares[1]), price(l, l.list[1].kind), (least(l)))
 end
 
 -- The kinds and their costs, worked out the first time they're needed: while packs load there are no monsters
@@ -243,8 +355,16 @@ local function ready(l)
   for _, kind in ipairs(l.always) do
     if not sm.monster_kind(kind) then return wrong(('there is no monster %d'):format(kind)) end
   end
+  -- from the dearest down, for a monster that costs too much gives way to the next one
+  for i, e in ipairs(l.list) do e.at = i end
+  table.sort(l.list, function(a, b)
+    local x, y = price(l, a.kind), price(l, b.kind)
+    if x ~= y then return x > y end
+    return a.at < b.at
+  end)
   local need, enough = least(l)
   if not enough then return wrong('the `most` of its monsters come to fewer than its `min`') end
+  l.budget = l.budget or sized(l)
   if need > l.budget then
     return wrong(('its budget is %d, and the fewest it may bring cost %d'):format(l.budget, need))
   end
@@ -277,48 +397,63 @@ local function living(l)
   return n, cost, of
 end
 
--- What one character brings, from what's left of the budget in the cycle `c`. How many came.
-local function bring(l, c)
+-- What a character brings, the `n`th to come in the cycle `c`. How many came.
+local function bring(l, c, n)
   local alive, _, of = living(l)
-  local want, made, refused = math.random(l.min, l.most), 0, {}
+  local made, refused = 0, {}
+  local last = #l.shares
+  -- what later characters' shares hold back from this one
+  local back = l.budget - l.budget * l.shares[math.min(n, last)] // 100
 
   local function make(kind)
     local cost = price(l, kind)
-    if cost > c.left or alive >= l.limit or refused[kind] then return end
+    if cost > c.left or alive >= l.limit or refused[kind] then return false end
     -- nil when the kind's own limits refuse: a boss who isn't back yet
     local m = sm.room.spawn(l.map, l.room, { monster = kind, no_delay = true, crowd = true })
     if not m then
       refused[kind] = true
-      return
+      return false
     end
     l.mine[m.id] = m.number
     c.left, alive, made, of[kind] = c.left - cost, alive + 1, made + 1, (of[kind] or 0) + 1
+    return true
   end
 
-  if c.new then
+  -- One of the list by its weights, or the next cheaper that `open` pays for. false when there's none.
+  local function roll(open)
+    while alive < l.limit do
+      local can, total = {}, 0
+      for _, e in ipairs(l.list) do
+        if not refused[e.kind] and (e.most == nil or (of[e.kind] or 0) < e.most) then
+          can[#can + 1], total = e, total + e.weight
+        end
+      end
+      if total == 0 then return false end
+      local r, i = math.random(total), 0
+      repeat
+        i = i + 1
+        r = r - can[i].weight
+      until r <= 0
+      while can[i] and price(l, can[i].kind) > open do i = i + 1 end
+      if not can[i] then return false end
+      if make(can[i].kind) then return true end
+    end
+    return false
+  end
+
+  local all = math.random(100) <= l.spend
+  if n == 1 then
     for _, kind in ipairs(l.always) do
       if not of[kind] then make(kind) end
     end
+    local want = all and l.most or math.random(l.min, l.most)
+    while made < want and roll(c.left) do end
+    return made
   end
-  while made < want and alive < l.limit do
-    local total = 0
-    local function may(e)
-      return not refused[e.kind] and price(l, e.kind) <= c.left and (e.most == nil or (of[e.kind] or 0) < e.most)
-    end
-    for _, e in ipairs(l.list) do
-      if may(e) then total = total + e.weight end
-    end
-    if total == 0 then break end
-    local r = math.random(total)
-    for _, e in ipairs(l.list) do
-      if may(e) then
-        r = r - e.weight
-        if r <= 0 then
-          make(e.kind)
-          break
-        end
-      end
-    end
+  if math.random(100) <= (l.miss[math.min(n, #l.miss)] or 0) then return 0 end
+  -- the first may be any that's left of the budget pays for, so that somebody who's to bring one does
+  if roll(c.left) and all then
+    while roll(c.left - back) do end
   end
   return made
 end
@@ -334,16 +469,15 @@ local function come(l, who)
     if c.seen[who] then return end
     if c.shut and now >= c.shut then c.left = 0 end
     if c.left <= 0 then return end
-    c.seen[who] = true
-    bring(l, c)
+    c.seen[who], c.n = true, c.n + 1
+    bring(l, c, c.n)
     return
   end
   -- those who lived through the last one are paid for out of the new budget
   local _, cost = living(l)
-  c = { left = l.budget - cost, seen = { [who] = true }, over = now + l.cooldown * 60, new = true,
+  c = { left = l.budget - cost, n = 1, seen = { [who] = true }, over = now + l.cooldown * 60,
     shut = l.window and now + l.window or nil }
-  if bring(l, c) > 0 then
-    c.new = nil
+  if bring(l, c, 1) > 0 then
     l.cycle, l.roll = c, c.over
   end
 end
@@ -412,6 +546,35 @@ function M.problems()
   for _, rooms in pairs(at) do
     for _, l in pairs(rooms) do
       if not ready(l) then out[#out + 1] = l.why end
+    end
+  end
+  table.sort(out)
+  return out
+end
+
+-- The spells that lairs' monsters cast and that count for nothing, for neither their records nor M.spell say what
+-- they do: lines, for a pack's tests, and only in a hook. A spell that does no harm is told so, with a 0.
+function M.untold()
+  local out, seen = {}, {}
+  local function look(k, spell, max)
+    if not spell or max > 0 or spells[spell] or seen[spell] or (worths[k.number] or {}).cost then return end
+    seen[spell] = true
+    out[#out + 1] = ('spell %d (%s) of %s does no harm that its record tells: say what it does with lairs.spell'):format(
+      spell, sm.spell(spell).name or '?', k.name)
+  end
+  for _, rooms in pairs(at) do
+    for _, l in pairs(rooms) do
+      if ready(l) then
+        local kinds = { table.unpack(l.always) }
+        for _, e in ipairs(l.list) do
+          if not e.cost then kinds[#kinds + 1] = e.kind end
+        end
+        for _, kind in ipairs(kinds) do
+          local k = sm.monster_kind(kind)
+          for _, a in ipairs(k.attacks) do look(k, a.spell or a.hitspell, a.spell and a.max or 0) end
+          for _, s in ipairs(k.spells) do look(k, s.spell, s.max) end
+        end
+      end
     end
   end
   table.sort(out)

@@ -554,17 +554,21 @@ rooms.existing(g, 'gate', M.GATE, { name = 'Western Gate',
 
 #### Lairs with a budget
 
-`rooms.lair { type = 'budget', ... }` has more in it for a party than for one. Each character who walks in brings
-from `min` to `most` monsters, once, and each monster takes its cost from the lair's budget. When the budget is
-spent, no more come. Nobody's level makes a difference.
+`rooms.lair { type = 'budget', ... }` has more in it for a party than for one. The first character who walks in finds
+from `min` to `most` monsters. Each one after that rolls for one more, or several, once. Each monster takes its cost from
+the lair's budget, and when that's spent no more come. Nobody's level makes a difference. Most lairs need only
+`monsters` and `most`.
 
 | Field | What it is | Left out |
 |---|---|---|
 | `type` | `'budget'` (required). | |
 | `monsters` | The monsters it draws from: numbers, or `{ number, weight = n, cost = n, most = n }`. `weight` is how often against the others, `cost` is used in place of what's worked out, and `most` is the most of that kind alive at once. | give this or `band` |
 | `band` | In place of `monsters`, what the game would draw from: `{ group = 'Group13', minlevel = 2000, maxlevel = 2002 }`. They're `genindex` numbers, not levels. | |
-| `budget` | What all its monsters may cost together (required, here or in the pack's settings). | |
-| `min`, `most` | The fewest and the most that come for each character. | 1, 2 |
+| `budget` | What all its monsters may cost together. | worked out, so that the first character's monsters are on average the first of `shares` |
+| `min`, `most` | The fewest and the most that come for the first character. | 1, 3 |
+| `shares` | Percent of the budget open to the first, the second and each later character. Past the end, the last one counts. The first only sizes a budget that's left out. | `{ 33, 50, 67, 83, 100 }` |
+| `miss` | Percent that the first (always 0), the second and each later character brings none. | `{ 0, 25, 0, 25, 0 }` |
+| `spend` | Percent that a character brings all that their share pays for; the first, `most`. Else the first brings any number from `min` to `most`, and the others one. | 40 |
 | `cooldown` | Minutes from the first that came until the budget is whole again and everybody may bring more. | 5 |
 | `window` | Seconds from the first that came in which other characters bring theirs. Then what's left of the budget is gone until the cooldown is over. `false`: it stays open all the cooldown. | 9 |
 | `auto` | When a cooldown is over with characters still in the room, the percent it fills around them. Tried once a cooldown. 0: never. | 35 |
@@ -579,21 +583,28 @@ rooms.side_room(g, 'path_9', rooms.NE, {
     id = 'goblin_hole', name = 'A Goblin Hole', desc = '...',
     spawn = rooms.lair { type = 'budget',
         monsters = { { TRIBESMAN, weight = 3 }, { SHAMAN, most = 1 } },
-        budget = 150, min = 1, most = 2, cooldown = 5 },
+        most = 2, cooldown = 5 },
 })
 ```
 
-A tribesman costs 22 and a shaman 42. One character finds one or two of them. A party of four that walks in together
-finds from four to eight, or as many as 150 pays for: six tribesmen, or a shaman and four.
+A tribesman costs 22 and a shaman 42. One character finds one or two of them, and the budget comes to 140. A party of
+five that walks in together finds from three to six.
+
+- **A character's roll** may bring any monster that what's left of the whole budget pays for, so somebody who's sure of
+  one gets it. `shares` hold back only what comes after that one.
+- **One that costs too much** gives way to the next cheaper of the list, until one fits or there are none.
 
 - **A budget has to pay for `min` of its cheapest,** and for `always`. One that doesn't leaves the lair empty, and the
-  server's log says which room and why. In a pack's test, `commons.lairs.problems()` lists them, in a hook.
+  server's log says which room and why. In a pack's test, `commons.lairs.problems()` lists them, in a hook. One that's
+  left out always does.
 - **What a monster costs** is what it would do to one weak fighter before that fighter killed it: its hit points, AC
   and DR, times its damage for its energy and how often it hits. Twice as tough and twice as hard is twice the cost. What
-  a script does, poison and summoning aren't counted: give those monsters a `cost`.
+  a script does, poison and summoning aren't in a monster's record. Say what they do with
+  [`lairs.worth` and `lairs.spell`](https://github.com/jyurkiw/silvermere-modules/blob/main/book/src/docs/api/commons.md#commonslairs),
+  or give the monster a `cost` here.
   [Every zone monster's cost](https://github.com/jyurkiw/silvermere-modules/blob/main/design/lairs/costs.md) is listed.
 - **Those still alive when a cooldown ends** are paid for out of the new budget, so it never piles up.
-- **For a boss,** give a budget of its cost: one comes, whoever walks in.
+- **For a boss,** give it `most = 1` in the list: one comes, whoever walks in.
 
 **For a whole pack,** put the numbers most of its lairs share in its `pack.toml`. A lair's own fields go before them:
 

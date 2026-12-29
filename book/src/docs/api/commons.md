@@ -116,13 +116,13 @@ Lairs that grow with the characters who walk in.
 
 ### `lairs.lair{ ... }`
 
-Makes a room a lair with a budget. Each character who walks in brings monsters, once a cooldown, and each monster takes its cost from the budget. Called at load, once for a room.
+Makes a room a lair with a budget. The first character who walks in finds up to `most` monsters, and each one after that brings more, once a cooldown. Each monster takes its cost from the budget. Called at load, once for a room.
 
 The fields are `map` and `room`, and those of [`rooms.lair { type = 'budget' }`](commons-builders.md#lairs-with-a-budget) but `type` and `group`. In `band`, `group` is a number here.
 
 ```lua
 commons.lairs.lair{ map = MAP, room = HOLE,
-  monsters = { { TRIBESMAN, weight = 3 }, { SHAMAN, most = 1 } }, budget = 150 }
+  monsters = { { TRIBESMAN, weight = 3 }, { SHAMAN, most = 1 } }, most = 2 }
 ```
 
 The names are kinds' numbers the pack looked up. For a room you make, `rooms.lair` does this for you. For one of the game's own, set `maxlevel = 0` in the room, or the game goes on making monsters there too.
@@ -130,6 +130,41 @@ The names are kinds' numbers the pack looked up. For a room you make, `rooms.lai
 ### `lairs.cost(kind, formula)`
 
 What a kind of monster costs, by its number, with `formula` in place of any of the usual numbers (or `nil`). **Returns** the cost, the rounds it lasts and its damage a round, or `nil` for a kind there isn't. **Tier:** any, but not at load: there are no monsters then.
+
+### `lairs.worth(kind, { ... })`
+
+Says what a kind of monster is worth beyond its record, for its cost in every lair. Called at load, once for a kind.
+
+| Field | What it is |
+|---|---|
+| `harm` | Damage a round that its scripts do, on average |
+| `hp` | Hit points it heals back in a fight |
+| `summons` | What it calls: a list of `{ kind, how many in a fight }`. Their costs are worked out and added to its own |
+| `cost` | Its cost, in place of what's worked out |
+
+```lua
+commons.lairs.worth(CALLER, { harm = 12, summons = { { SPEARMAN, 2 } } })
+```
+
+The caller's record has its blows. This adds a scripted wave that does 60 every fifth round, which is 12 a round, and the two spearmen who come when it calls.
+
+### `lairs.spell(spell, function(level) ... end)`
+
+Says what one cast of a spell does, by your own sum, in place of what its record tells. The function is given the level it's cast at, and returns the least and the most damage of the whole cast, and how many rounds that takes (1 when it's left out). Called at load, once for a spell.
+
+```lua
+commons.lairs.spell(BOLT, function(level) return 4 + level, 10 + 2 * level end)
+commons.lairs.spell(VENOM, function() return 15, 15, 5 end)
+commons.lairs.spell(SLOW, function() return 0 end)
+```
+
+The bolt does 14 to 30 at level 10. The venom does 15 in all over 5 rounds, and counts as 3 a round however often it's cast, for it doesn't add up. The slow does no damage, and says so.
+
+It's needed for a spell whose damage is a script's, for one that goes on, and for one that a blow sets off (`hitspell`). A plain damage spell's range is in its record.
+
+### `lairs.untold()`
+
+A list of lines, one for each spell that a lair's monster casts and that counts for nothing, for neither its record nor `lairs.spell` says what it does. For a pack's test, which can ask that it's empty. **Tier:** Action, and not at load.
 
 ### `lairs.problems()`
 

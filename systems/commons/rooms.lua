@@ -30,7 +30,7 @@
 --   rooms.spawn_group{ group = 'Wanderer', minlevel = 1, maxlevel = 4 }   -- stock spawning
 --   rooms.lair{ group = 'Group3', minlevel = 2, maxlevel = 5, maxmonsters = 3 }  -- a stock lair
 --   rooms.lair{ type = 'arena-spawn', monsters = { 50, 6 }, min = 2, max = 5 }   -- an arena
---   rooms.lair{ type = 'budget', monsters = { 50, 6 }, budget = 90 }             -- more for more characters
+--   rooms.lair{ type = 'budget', monsters = { 50, 6 }, most = 3 }                -- more for more characters
 --   rooms.lair{ type = 'den', monsters = { 50, 6 }, count = { [2] = 1, [3] = 2 }, delay = 5 }
 --   -- either one as `spawn` on a room, on rooms.existing, on rooms.side_room, or on a path
 --   -- (and by step, in its path_spawn_list)
@@ -275,7 +275,7 @@ local ARENA_FIELDS = { type = true, group = true, monsters = true, min = true, m
 --     turns `delay` on. `always` (optional) lists monsters the room keeps one of each,
 --     spawned before the list's. `group` (optional) is the room's type for wanderers. The room
 --     spawns nothing on its own (no level band) and holds `max`; commons.spawns does the rest.
---   'budget': each character who walks in brings monsters, until its budget is spent. The fields of
+--   'budget': the first character finds up to `most`, and each one after brings more. The fields of
 --     commons.lairs.lair but the room, and `group` as above.
 -- For a room's `spawn`.
 M.lair = public(function(opts)

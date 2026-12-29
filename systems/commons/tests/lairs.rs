@@ -59,8 +59,9 @@ fn lair(fields: &str) -> World {
     .expect("the pack loads")
 }
 
-/// Rats of 10 to a budget of 60, two for each character, and nothing by itself.
-const RATS: &str = "monsters = { { 1, cost = 10 } }, budget = 60, min = 2, most = 2, auto = 0";
+/// Rats of 10 to a budget of 60, and nothing by itself. With nothing left to luck: two for each character.
+const RATS: &str = "monsters = { { 1, cost = 10 } }, budget = 60, min = 2, most = 2, auto = 0,
+    shares = { 34, 67, 100 }, miss = { 0 }, spend = 100";
 
 fn rats(more: &str) -> World {
     assert_eq!(RAT.0, 1);
@@ -240,7 +241,7 @@ fn survivors_are_paid_for_from_the_new_budget() {
 fn a_harder_monster_takes_more_of_the_budget() {
     let mut w = lair(&format!(
         "monsters = {{ {{ {RAT}, cost = 10 }}, {{ {KOBOLD}, cost = 25 }} }}, budget = 60, min = 3, most = 3,
-         auto = 0, window = false",
+         auto = 0, window = false, shares = {{ 100 }}, miss = {{ 0 }}, spend = 100",
         RAT = RAT.0,
         KOBOLD = KOBOLD.0
     ));
@@ -271,8 +272,9 @@ fn a_boss_that_takes_the_whole_budget_comes_alone() {
 }
 
 #[test]
-fn each_character_brings_from_min_to_most() {
-    let mut w = lair("monsters = { { 1, cost = 1 } }, budget = 99, min = 1, most = 3, auto = 0");
+fn the_first_brings_from_min_to_most() {
+    let mut w =
+        lair("monsters = { { 1, cost = 1 } }, budget = 99, min = 1, most = 3, auto = 0, spend = 0");
     let mut seen = [0; 4];
     for _ in 0..300 {
         seen[comes(&mut w, "Ann")] += 1;
@@ -288,7 +290,8 @@ fn each_character_brings_from_min_to_most() {
 fn weight_most_and_always_shape_the_company() {
     let mut w = lair(&format!(
         "monsters = {{ {{ {RAT}, cost = 1, weight = 1 }}, {{ {KOBOLD}, cost = 1, weight = 9, most = 2 }} }},
-         always = {{ {SLIME} }}, budget = 999, min = 5, most = 5, auto = 0",
+         always = {{ {SLIME} }}, budget = 1000, min = 5, most = 5, auto = 0,
+         limit = 10, miss = {{ 0 }}, spend = 100",
         RAT = RAT.0,
         KOBOLD = KOBOLD.0,
         SLIME = SLIME.0
@@ -316,7 +319,7 @@ fn weight_most_and_always_shape_the_company() {
 fn never_more_than_its_limit_nor_fifteen() {
     for (limit, wanted) in [("", 15), (", limit = 4", 4)] {
         let mut w = lair(&format!(
-            "monsters = {{ {{ 1, cost = 1 }} }}, budget = 999, min = 4, most = 4{limit}"
+            "monsters = {{ {{ 1, cost = 1 }} }}, budget = 999, min = 4, most = 4, miss = {{ 0 }}, spend = 100{limit}"
         ));
         let mut last = 0;
         for i in 0..6 {
@@ -336,7 +339,8 @@ fn it_may_fill_around_those_who_stay_once_each_cooldown() {
         (", auto = 0", 0, 0),
     ] {
         let mut w = lair(&format!(
-            "monsters = {{ {{ 1, cost = 10 }} }}, budget = 60, min = 2, most = 2{auto}"
+            "monsters = {{ {{ 1, cost = 10 }} }}, budget = 60, min = 2, most = 2,
+             shares = {{ 34, 67 }}, miss = {{ 0 }}, spend = 100{auto}"
         ));
         assert_eq!(comes(&mut w, "Ann"), 2);
         assert_eq!(comes(&mut w, "Bob"), 4);
@@ -425,11 +429,107 @@ fn a_level_makes_no_difference() {
     }
 }
 
+// ---------------------------------------------------------------- a party's shares
+
+/// What each of six characters leaves alive, in a lair with these fields, over and over: a row a time round.
+fn parties(fields: &str, times: usize) -> (World, Vec<Vec<usize>>) {
+    let mut w = lair(&format!("auto = 0, {fields}"));
+    let mut rows = Vec::new();
+    for _ in 0..times {
+        let names = ["Ann", "Bob", "Cat", "Dan", "Eve", "Fay"];
+        rows.push(names.map(|n| comes(&mut w, n)).to_vec());
+        kill(&mut w, 15);
+        w.wall += 300;
+    }
+    (w, rows)
+}
+
+/// The mean of `f` over rows.
+fn mean(rows: &[Vec<usize>], f: impl Fn(&[usize]) -> f64) -> f64 {
+    rows.iter().map(|r| f(r)).sum::<f64>() / rows.len() as f64
+}
+
+#[test]
+fn a_party_finds_more_with_nothing_said_but_the_monsters() {
+    // the budget is worked out: 2.4 rats on average are 33 percent of 73
+    let (mut w, rows) = parties("monsters = { { 1, cost = 10 } }", 1500);
+    let budget: f64 = run(&mut w, &format!("return lairs.look(1, {ROOM}).budget"))
+        .parse()
+        .unwrap();
+    lua::stop();
+    assert_eq!(budget, 73.0);
+    let share = |i: usize| mean(&rows, |r| r[i] as f64 * 10.0 / budget * 100.0);
+    let none = |i: usize| mean(&rows, |r| f64::from(r[i] == r[i - 1])) * 100.0;
+    println!("shares {:?}", [0, 1, 2, 3, 4, 5].map(|i| share(i).round()));
+    println!("none {:?}", [1, 2, 3, 4, 5].map(|i| none(i).round()));
+    assert!((30.0..=35.0).contains(&share(0)), "the first: {}", share(0));
+    assert!(rows.iter().all(|r| (1..=3).contains(&r[0])));
+    // the second and the fourth sometimes bring none, the third and the fifth never
+    assert!((20.0..=30.0).contains(&none(1)) && (20.0..=30.0).contains(&none(3)));
+    assert_eq!((none(2), none(4)), (0.0, 0.0));
+    // nobody but those who are sure of one goes over their share
+    assert!(
+        rows.iter().all(|r| r[2] <= 5 && r[4] <= 7),
+        "67 and 100 percent"
+    );
+    // some of the budget is left at times, and at times none that would pay for another
+    let all = mean(&rows, |r| f64::from(r[4] == 7));
+    assert!((0.4..0.9).contains(&all), "{all}");
+}
+
+#[test]
+fn how_often_a_character_brings_none_can_be_set() {
+    let fields =
+        "monsters = { { 1, cost = 10 } }, budget = 1000, spend = 0, min = 1, most = 1, limit = 15";
+    for (miss, low, high) in [
+        ("{ 0, 35, 0 }", 0.28, 0.42),
+        ("{ 0, 100, 0 }", 1.0, 1.0),
+        ("{ 0 }", 0.0, 0.0),
+    ] {
+        let (_, rows) = parties(&format!("{fields}, miss = {miss}"), 500);
+        lua::stop();
+        let none = mean(&rows, |r| f64::from(r[1] == r[0]));
+        assert!((low..=high).contains(&none), "{miss}: {none}");
+        assert!(
+            rows.iter().all(|r| r[5] == r[2] + 3),
+            "the rest bring one each"
+        );
+    }
+}
+
+#[test]
+fn a_monster_that_costs_too_much_gives_way_to_the_next_cheaper() {
+    // the kobold nearly always comes up; what's left after one pays for a slime, and then a rat
+    let mut w = lair(&format!(
+        "monsters = {{ {{ {RAT}, cost = 10 }}, {{ {KOBOLD}, cost = 60, weight = 1000000 }}, {{ {SLIME}, cost = 30 }} }},
+         budget = 100, min = 1, most = 1, auto = 0, miss = {{ 0 }}, spend = 0",
+        RAT = RAT.0,
+        KOBOLD = KOBOLD.0,
+        SLIME = SLIME.0
+    ));
+    for (name, wanted) in [("Ann", KOBOLD), ("Bob", SLIME), ("Cat", RAT)] {
+        comes(&mut w, name);
+        assert_eq!(kinds(&w).last(), Some(&wanted), "{name}");
+    }
+    assert_eq!(comes(&mut w, "Dan"), 3, "nothing left");
+    lua::stop();
+}
+
+#[test]
+fn a_budget_thats_left_out_counts_a_boss_and_its_company() {
+    let mut w = lair(
+        "monsters = { { 1, cost = 10 } }, always = { 1 }, min = 2, most = 2, shares = { 40, 100 }",
+    );
+    let budget = run(&mut w, &format!("return lairs.look(1, {ROOM}).budget"));
+    assert_eq!(budget, "50", "two of 10 are 40 percent");
+    lua::stop();
+}
+
 // ---------------------------------------------------------------- what's left out
 
 #[test]
 fn a_pack_sets_its_own_usual_numbers() {
-    let set = "\n[settings.lair]\nmin = 3\nmost = 3\nbudget = 40\ncooldown = 1\nauto = 0\n";
+    let set = "\n[settings.lair]\nmin = 3\nmost = 3\nbudget = 40\ncooldown = 1\nauto = 0\nmiss = [0]\nspend = 0\n";
     let try_it = |fields: &str| {
         try_world(
             &format!("lairs.lair{{ map = 1, room = {ROOM}, monsters = {{ {{ 1, cost = 10 }} }}{fields} }}"),
@@ -454,7 +554,12 @@ fn a_pack_sets_its_own_usual_numbers() {
 fn a_wrong_lair_stops_the_load() {
     for (fields, why) in [
         ("budget = 9", "give monsters or band"),
-        ("monsters = { 1 }", "budget is"),
+        ("monsters = { 1 }, shares = { 50, 40 }", "never go down"),
+        ("monsters = { 1 }, shares = {}", "shares is"),
+        ("monsters = { 1 }, shares = { 101 }", "shares is"),
+        ("monsters = { 1 }, miss = { 10 }", "miss starts with 0"),
+        ("monsters = { 1 }, miss = 25", "miss is"),
+        ("monsters = { 1 }, spend = 101", "spend is"),
         ("monsters = {}, budget = 9", "monsters is a list"),
         ("monsters = { 1 }, budget = 0", "budget is"),
         (
@@ -594,6 +699,102 @@ fn a_caster_costs_for_its_spells() {
 }
 
 #[test]
+fn a_pack_says_what_a_record_doesnt() {
+    const F: &str = "{ scale = 1000, dr = 0 }";
+    let with = |lua: &str| {
+        let mut w = try_world(lua, "").unwrap();
+        made(&mut w, 100, (20, 0), (10, 20), 1000);
+        for kind in [KOBOLD, SLIME] {
+            let mut k = w.monsters[&RAT].clone();
+            k.number = kind;
+            w.monsters.insert(kind, k);
+        }
+        let c = cost(&mut w, F);
+        lua::stop();
+        c
+    };
+    let near = |a: f64, b: f64| (a / b - 1.0).abs() < 0.001;
+    let plain = with("");
+    assert!(near(
+        with("lairs.worth(1, { hp = 100 })"),
+        plain * 2f64.sqrt()
+    ));
+    assert!(with("lairs.worth(1, { harm = 10 })") > plain * 1.1);
+    assert!(near(with("lairs.worth(1, { cost = 50 })"), 50.0));
+    // two that it calls, each like itself
+    let calls = format!(
+        "lairs.worth(1, {{ summons = {{ {{ {}, 2 }} }} }})",
+        KOBOLD.0
+    );
+    assert!(near(with(&calls), plain * 3.0));
+    // and those call too; one that calls its caller doesn't go on for ever
+    let chain = format!(
+        "{calls} lairs.worth({}, {{ summons = {{ {{ {}, 1 }}, {{ 1, 4 }} }} }})",
+        KOBOLD.0, SLIME.0
+    );
+    assert!(near(with(&chain), plain * 5.0));
+    for (bad, why) in [
+        ("lairs.worth(1, { harms = 1 })", "no field harms"),
+        ("lairs.worth(1, { harm = 'x' })", "harm is a number"),
+        ("lairs.worth(1, { summons = { 5 } })", "summons[1]"),
+        ("for _ = 1, 2 do lairs.worth(1, {}) end", "has one already"),
+        ("lairs.spell(1, 5)", "a spell number and a function"),
+        (
+            "for _ = 1, 2 do lairs.spell(1, print) end",
+            "has one already",
+        ),
+    ] {
+        let e = try_world(bad, "").err().unwrap();
+        assert!(e.contains(why), "{e}");
+    }
+}
+
+#[test]
+fn a_spell_does_what_its_pack_says_at_its_level() {
+    let spell = crate::casting::VINE;
+    let with = |lua: &str, level: i16, pct: i16| {
+        let set = format!(
+            "local VINE = {} {lua} lairs.lair{{ map = 1, room = {ROOM}, monsters = {{ 1 }} }}",
+            spell.0
+        );
+        let mut w = try_world(&set, "").unwrap();
+        made(&mut w, 100, (20, 0), (0, 0), 1000);
+        w.spells.get_mut(&spell).unwrap().abilities =
+            [(silvermere_types::enums::Ability::None, 0); 10];
+        w.monsters.get_mut(&RAT).unwrap().spells[0] = silvermere_types::records::MonsterSpell {
+            spell,
+            pct: pct as _,
+            level: level as _,
+        };
+        let harm = run(&mut w, "return select(3, lairs.cost(1))")
+            .parse::<f64>()
+            .unwrap();
+        let untold = run(&mut w, "return table.concat(lairs.untold(), '|')");
+        lua::stop();
+        (harm, untold)
+    };
+    // its record says nothing, and that's told
+    let (harm, untold) = with("", 10, 100);
+    assert!(
+        harm == 1.0 && untold.contains("does no harm"),
+        "{harm} {untold}"
+    );
+    // a range by level
+    const BOLT: &str = "lairs.spell(VINE, function(level) return level, 3 * level end)";
+    assert_eq!(with(BOLT, 10, 100), (20.0, String::new()));
+    assert_eq!(with(BOLT, 20, 50).0, 20.0);
+    // one that lasts does its own a round, however often it's cast, and less when that's seldom
+    const VENOM: &str = "lairs.spell(VINE, function() return 40, 40, 5 end)";
+    assert_eq!(with(VENOM, 10, 100).0, 8.0);
+    assert_eq!(with(VENOM, 10, 10).0, 4.0);
+    // and one that does none is told so
+    assert_eq!(
+        with("lairs.spell(VINE, function() return 0 end)", 10, 100),
+        (1.0, String::new())
+    );
+}
+
+#[test]
 fn the_formula_is_the_packs_to_set() {
     let fields = "monsters = { 1 }, budget = 9999, auto = 0";
     let look = format!("return lairs.look(1, {ROOM}).costs[1]");
@@ -616,7 +817,7 @@ fn the_formula_is_the_packs_to_set() {
 #[test]
 fn a_band_is_what_the_game_would_draw_from() {
     let mut w = lair(
-        "band = { group = 18, minlevel = 30, maxlevel = 31 }, budget = 9999, min = 5, most = 5",
+        "band = { group = 18, minlevel = 30, maxlevel = 31 }, budget = 99999, min = 15, most = 15",
     );
     for (n, genindex) in [(700, 30), (701, 31), (702, 32)] {
         let mut k = w.monsters[&RAT].clone();
@@ -667,6 +868,7 @@ fn an_areas_json_makes_one() {
     let area = format!(
         r#"{{ "id": "hole", "lairs": {{ "rats": {{ "monsters": [{{ "monster": 1, "cost": 10 }}],
                 "budget": 60, "min": 2, "most": 2, "window": false, "auto": 0,
+                "shares": [34, 67], "miss": [0], "spend": 100,
                 "formula": {{ "scale": 2.5 }} }} }},
              "rooms": [{{ "id": "here", "stock": "1/{ROOM}", "lair": "rats" }}] }}"#
     );
@@ -782,7 +984,7 @@ fn a_party_walks_in() {
         rooms.room(g, { id = 'yard', name = 'A Yard', desc = 'A yard.', maxlevel = 0 })
         rooms.side_room(g, 'yard', rooms.N, { id = 'hole', name = 'An Imp Hole', desc = 'A hole.',
           spawn = rooms.lair{ type = 'budget', monsters = { { sm.id.monster('imp'), cost = 20 } }, budget = 100,
-            min = 2, most = 2, auto = 100 } })
+            min = 2, most = 2, auto = 100, shares = { 40, 80, 100 }, miss = { 0 }, spend = 100 } })
         rooms.define(g, { pack = 'user', map = map })";
     let mut z = crate::realm_zones::Zones::load_with(
         &["commons"],
