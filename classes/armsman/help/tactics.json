@@ -1,6 +1,7 @@
 {
   "id": "tactics",
   "words": "Tactics",
+  "about": { "class": "armsman" },
   "text": [
     "TACTICS (TAC) lists the tactics you know; TACTIC <name> takes another (once every",
     "5 rounds).",

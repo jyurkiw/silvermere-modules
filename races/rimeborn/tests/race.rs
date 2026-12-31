@@ -1,4 +1,4 @@
-//! The Rimeborn: the race's numbers (races/rimeborn.json), and its help page (rimeborn.lua).
+//! The Rimeborn: the race's numbers (races/rimeborn.json), and its help page (help/rimeborn.json).
 
 use silvermere_rules::rng::SeededRng;
 use silvermere_script::define::{Definitions, RACE_STATS, Target, install};
@@ -10,6 +10,7 @@ use crate::support::{help_format, screen_rows, vm};
 
 const PACK: &str = include_str!("../pack.toml");
 const RACE: &str = include_str!("../races/rimeborn.json");
+const HELP: &str = include_str!("../help/rimeborn.json");
 const SCRIPT: &str = include_str!("../rimeborn.lua");
 
 fn defined() -> (Definitions, IdLock) {
@@ -23,6 +24,7 @@ fn defined() -> (Definitions, IdLock) {
     for (file, text) in [
         ("pack.toml", PACK),
         ("races/rimeborn.json", RACE),
+        ("help/rimeborn.json", HELP),
         ("rimeborn.lua", SCRIPT),
     ] {
         files.push((format!("packs/rimeborn/{file}"), text.into()));
@@ -70,7 +72,7 @@ fn its_help_page_fits_the_box_and_a_screen() {
     let rows = screen_rows(&defs.help[0].text);
     assert!(rows.len() <= 24, "{} rows", rows.len());
     for r in &rows {
-        assert_eq!(r.chars().count(), 77, "{r}");
+        assert_eq!(r.chars().count(), 78, "{r}");
     }
     assert!(rows[1].starts_with("║ RIMEBORN"), "{}", rows[1]);
     let all = rows.join("\n");
@@ -80,15 +82,11 @@ fn its_help_page_fits_the_box_and_a_screen() {
     for (stat, range) in RACE_STATS.iter().zip(race.stats) {
         let (least, most) = range.unwrap();
         let (first, rest) = stat.split_at(1);
-        says.push(format!("{}{rest}: {least}-{most}", first.to_uppercase()));
+        let stat = format!("{}{rest}", first.to_uppercase());
+        says.push(format!("║ {stat:<10}{least}-{most}"));
     }
-    for &(ability, n) in &race.abilities {
-        says.push(match ability {
-            Ability::Encumbrance => format!("Encumbrance{n:+}%"),
-            Ability::ColdDefence => format!("ColdRes{n:+}"),
-            Ability::HotDefence => format!("FireRes{n:+}"),
-            a => panic!("the help page has no word for {a:?}"),
-        });
+    for part in ["Encumbrance+10%", "ColdRes+10", "FireRes-10", "Clerics and"] {
+        says.push(part.into());
     }
     for s in &says {
         assert!(all.contains(s), "{s}: {all}");

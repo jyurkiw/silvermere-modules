@@ -34,10 +34,12 @@ depends = [
 1. **The class record.** `sm.define.class{ id, number, name, hp, exp, magic, fighting,
    weapons, armour, abilities, titles }`. Pin `number` (War Mage is 16): characters store
    classes by number, so it must never move. Check which numbers the other packs pinned.
-2. **The help topic.** `sm.define.help{ words = 'Kenseis', text = H.class_help{...} }` with
-   `local H = sm.require('packs.help_format.help_format')`. `stats` rows mirror the stock box
-   (`HP/Level`, `Magic`, `Combat`, `Weapons`, `Armour`). Add the class's other words
-   (`HELP ARMSMAN` as well as `Armsmen`).
+2. **The help topic.** `help/<id>.json` with `words`, `"about": { "class": "<id>" }` and a
+   `page` (`title`, `text` paragraphs, `abilities`). `help_format` lays it out, and takes the
+   numbers from the class record: use `stats` only for what the record can't say (the Warden's
+   armour by level). Add the class's other words (`Armsmen Armsman`). Other topics of the
+   class (a list of its powers) are help records with a `text` and the same `about`; only one
+   that quotes a setting needs `sm.define.help` in Lua.
 3. **Gear rules** the record can't say, in `can_use(p, item, how)`: return `false` for the
    stock refusal, a string for your own line, nothing to leave it to the game. Typical: no
    shield (`sm.item(item).worn == 'OffHand'`), weapon types only (`sm.item(item).weapon_type`), armour by level,

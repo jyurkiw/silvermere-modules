@@ -64,7 +64,7 @@ The class record:
 | `exp` | `100` | 200%; placeholder for the sim |
 | abilities | `Critical` 10, `Dodge` 25, `Bash` | the Mystic's and Ninja's crit and dodge. No `ClassStealth`, and no martial arts (`Punch`, `Kick`, `Jumpkick`): in the engine those only give unarmed moves, and don't touch crit or dodge |
 
-Help topic, in our own words, in the stock box (`help_format`'s `class_help`):
+Help topic, in our own words, in the stock box (`help/kensei.json`, laid out by `help_format`):
 
 > Kensei are swordsmen who have given their lives to a single blade. They carry no shield and
 > want none, and they scorn the axe and the mace. Through long discipline they gather Kai and

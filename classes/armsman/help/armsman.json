@@ -1,0 +1,12 @@
+{
+  "id": "armsman",
+  "words": "Armsmen Armsman",
+  "about": { "class": "armsman" },
+  "page": {
+    "title": "Armsmen",
+    "text": [
+      "Armsmen are the front-line fighters of any party: any weapon, any armour, good combat and hit points, and no magic of their own. They fight by stance and by maneuver, and the best of them guard the King."
+    ],
+    "abilities": "Tactics, Maneuvers. (HELP TACTICS, HELP MANEUVERS)"
+  }
+}

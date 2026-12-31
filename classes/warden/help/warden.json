@@ -1,0 +1,16 @@
+{
+  "id": "warden",
+  "words": "Wardens",
+  "about": { "class": "warden" },
+  "page": {
+    "title": "Wardens",
+    "text": [
+      "Wardens live in the wild places, and the beasts there are their allies. A Warden tames a beast to fight beside it, and swings less often than a warrior: the beast makes up the difference. A tamed beast that dies is gone, and a Warden goes out and tames another."
+    ],
+    "stats": [
+      { "label": "Weapons", "value": "Two-handed and ranged" },
+      { "label": "Armour", "value": "Leather; chain from level 10; scale from level 20" }
+    ],
+    "abilities": "Taming. (HELP TAMING, HELP COMPANION)"
+  }
+}

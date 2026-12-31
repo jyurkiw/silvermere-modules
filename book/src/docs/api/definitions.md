@@ -223,3 +223,5 @@ sm.define.map{ map = sm.id.map('old_trade_road'), name = 'The Old Trade Road' }
 ### `sm.define.help{ words, text }`
 
 A HELP topic. `words` is what a player types after HELP. The same words as a stock topic replace it. The [help_format](https://github.com/jyurkiw/silvermere-modules/tree/main/tools/help_format) library draws the stock box around the text.
+
+A topic that Lua doesn't work out is better as a JSON record, `help/<id>.json`: it has the same `words`, and either a `text` or, for a race or class of the pack, a `page` that `help_format` lays out with the record's own numbers ([the War Mage tutorial](../../tutorials/war-mage.md#the-help-topic) has one).

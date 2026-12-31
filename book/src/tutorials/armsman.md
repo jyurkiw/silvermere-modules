@@ -24,7 +24,7 @@ depends = [
 ]
 ```
 
-The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, and `sm.define.help` for "Armsmen" (laid out by `help_format`'s `class_help`), "Tactics" and "Maneuvers".
+The class and its help topics are defined as in [the War Mage tutorial](war-mage.md): `sm.define.class` with `number = 21`, `help/armsman.json` for "Armsmen" (a `page`, laid out by `help_format`), `help/tactics.json` for "Tactics", and `sm.define.help` for "Maneuvers", whose text says the cooldowns the settings give.
 
 ## 1. Tactics as data
 

@@ -1,6 +1,7 @@
 {
   "id": "taming",
   "words": "Taming",
+  "about": { "class": "warden" },
   "text": [
     "TAME <monster> offers a beast your friendship, in place of your attacks this round.",
     "Only some beasts can be tamed, and only at or below your level. The further below",

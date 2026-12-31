@@ -5,30 +5,9 @@
 --   * armour: leather; chain from level 10; scale from level 20
 --   * weapons: two-handed, and ranged weapons (tagged 'ranged' here) of any kind
 
-local H = sm.require('packs.help_format.help_format')
-
 local M = {}
 
 M.CLASS = sm.id.class('warden')
-
-sm.define.help{
-  words = 'Wardens',
-  text = H.class_help{
-    name = 'Wardens', exp = 140,
-    text = {
-      'Wardens live in the wild places, and the beasts there are their allies. A Warden '
-        .. 'tames a beast to fight beside it, and swings less often than a warrior: the beast '
-        .. 'makes up the difference. A tamed beast that dies is gone, and a Warden goes out '
-        .. 'and tames another.',
-    },
-    stats = {
-      { 'HP/Level', '7-11' }, { 'Magic', 'None' }, { 'Combat', 'Average' },
-      { 'Weapons', 'Two-handed and ranged' },
-      { 'Armour', 'Leather; chain from level 10; scale from level 20' },
-    },
-    abilities = 'Taming. (HELP TAMING, HELP COMPANION)',
-  },
-}
 
 local function is_warden(p) return p.class ~= nil and p.class == sm.id.class('warden') end
 M.is_warden = is_warden

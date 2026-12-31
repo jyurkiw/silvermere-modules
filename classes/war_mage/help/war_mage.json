@@ -1,0 +1,13 @@
+{
+  "id": "war_mage",
+  "words": "War Mages",
+  "about": { "class": "war_mage" },
+  "page": {
+    "title": "War Mages",
+    "text": [
+      "The King's Battle-Mage corps has two halves. Warlocks keep a hand free to throw their spells; War Mages hold a blade, or a greatsword in both hands, and drive the spell through it at close range. They can't carry a shield, and their magic is weaker than a warlock's, but they fight as well as any soldier.",
+      "Spellstrike: wielding a weapon, cast a single-target attack spell at a monster in combat and it goes first, in place of your first blow, costing about one blow's energy; the rest of the round you swing as usual."
+    ],
+    "abilities": "Spellstrike."
+  }
+}

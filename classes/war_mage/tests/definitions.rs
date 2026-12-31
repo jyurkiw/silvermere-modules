@@ -10,6 +10,7 @@ use crate::support::{screen_rows, vm};
 
 const PACK: &str = include_str!("../pack.toml");
 const CLASS: &str = include_str!("../classes/war_mage.json");
+const HELP: &str = include_str!("../help/war_mage.json");
 const WAR_MAGE: &str = include_str!("../war_mage.lua");
 
 /// The script loaded in a definitions VM, with a helper file that returns its module.
@@ -22,6 +23,7 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
             crate::support::help_format(),
             ("packs/war_mage/pack.toml".into(), PACK.into()),
             ("packs/war_mage/classes/war_mage.json".into(), CLASS.into()),
+            ("packs/war_mage/help/war_mage.json".into(), HELP.into()),
             ("packs/war_mage/war_mage.lua".into(), WAR_MAGE.into()),
             (
                 "zz_test.lua".into(),

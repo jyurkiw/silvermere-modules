@@ -1,0 +1,15 @@
+{
+  "id": "sohei",
+  "notes": "Its words don't say Warrior Monk: HELP WARRIOR is the stock Warrior's.",
+  "words": "Sohei",
+  "about": { "class": "sohei" },
+  "page": {
+    "text": [
+      "Sohei are the warrior monks of the mountain temples, sworn to guard their gates with staff and club. They wear heavy scale beneath their robes and fight with great two-handed weapons, and through meditation they gather Kai and spend it on the Ways of their order. A Sohei's blows are few but terrible."
+    ],
+    "stats": [
+      { "label": "Weapons", "value": "Two-handed blunt" }
+    ],
+    "abilities": "Kai powers, critical hits."
+  }
+}
