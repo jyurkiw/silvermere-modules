@@ -1,15 +1,14 @@
 -- The Kensei, the Sword Saint (design/kensei.md): a duelist who fights with one blade and
--- spends Kai on jutsu, the sword forms of its school. The class, the jutsu, the new swords and
--- their shop are JSON files beside this one. This file is its weapons, its HELP page, who learns
--- which Kai powers, and the JUTSU list; what the jutsu do is in jutsu.lua, the Mongoose's dart
--- in mongoose.lua, which weapons are blades and Kurogane's room in swords.lua.
+-- spends Kai on jutsu, the sword forms of its school. The class, the jutsu, the new swords,
+-- their shop and the HELP pages are JSON files beside this one. This file is its weapons, who
+-- learns which Kai powers, and the JUTSU list; what the jutsu do is in jutsu.lua, the
+-- Mongoose's dart in mongoose.lua, which weapons are blades and Kurogane's room in swords.lua.
 --
 --   * classes/kensei.json: 4-8 HP a level, 200% experience, Kai-1, fighting 5, Critical 10,
 --     Dodge 25
 --   * weapons: one-handed blades (tagged 'blade'), and the Newhaven club
 --   * armour: leather, by the class record (studded rigid leather and lighter)
 
-local H = sm.require('packs.help_format.help_format')
 local commons = sm.require('packs.commons.commons').at_least(1)
 
 local M = {}
@@ -17,24 +16,6 @@ local M = {}
 M.CLASS = sm.id.class('kensei')
 -- the club sold in the Newhaven Weapon Shop: a new Kensei's free weapon
 M.CLUB = 90
-
-sm.define.help{
-  words = 'Kensei Sword Saints',
-  text = H.class_help{
-    name = 'Kensei', exp = 200,
-    text = {
-      'Kensei are swordsmen who have given their lives to a single blade. They carry no '
-        .. 'shield and want none, and they scorn the axe and the mace. Through long '
-        .. 'discipline they gather Kai and spend it on jutsu, the sword forms of their '
-        .. 'school, striking first and striking true.',
-    },
-    stats = {
-      { 'HP/Level', '4-8' }, { 'Magic', 'Kai' }, { 'Combat', 'Excellent' },
-      { 'Weapons', 'One-handed blades' }, { 'Armour', 'Leather' },
-    },
-    abilities = 'Jutsu, critical hits, dodge. (HELP JUTSU)',
-  },
-}
 
 -- ---------------------------------------------------------------- who is a Kensei
 

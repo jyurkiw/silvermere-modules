@@ -1,5 +1,5 @@
 name = "help_format"
-version = "0.1.0"
-description = "The stock HELP layout for packs: a class topic in the blue box the stock classes use"
+version = "0.2.0"
+description = "The stock HELP layout for packs: race and class pages in the blue boxes the stock ones use"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"

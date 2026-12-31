@@ -1,0 +1,14 @@
+{
+  "id": "kensei",
+  "words": "Kensei Sword Saints",
+  "about": { "class": "kensei" },
+  "page": {
+    "text": [
+      "Kensei are swordsmen who have given their lives to a single blade. They carry no shield and want none, and they scorn the axe and the mace. Through long discipline they gather Kai and spend it on jutsu, the sword forms of their school, striking first and striking true."
+    ],
+    "stats": [
+      { "label": "Weapons", "value": "One-handed blades" }
+    ],
+    "abilities": "Jutsu, critical hits, dodge. (HELP JUTSU)"
+  }
+}

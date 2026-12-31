@@ -1,6 +1,7 @@
 {
   "id": "jutsu",
   "words": "Jutsu",
+  "about": { "class": "kensei" },
   "text": [
     "JUTSU (JUT) lists the jutsu you know; INVOKE <jutsu> uses one, paid for in Kai.",
     "Invoking a jutsu costs none of your round's energy.",

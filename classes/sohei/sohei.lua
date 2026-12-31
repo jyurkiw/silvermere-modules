@@ -7,32 +7,12 @@
 --   * Kai powers of its own, the forms (forms.lua), learned only by the Sohei; it learns no
 --     other class's Kai powers
 
-local H = sm.require('packs.help_format.help_format')
 local forms = sm.require('packs.sohei.forms')
 
 local M = {}
 
 M.CLASS = forms.CLASS
 M.WEAPONS_ONLY = 'Sohei fight with two-handed staves and clubs.'
-
-sm.define.help{
-  -- not "Warrior Monk": HELP WARRIOR is the stock Warrior's
-  words = 'Sohei',
-  text = H.class_help{
-    name = 'Sohei', exp = 180,
-    text = {
-      'Sohei are the warrior monks of the mountain temples, sworn to guard their gates '
-        .. 'with staff and club. They wear heavy scale beneath their robes and fight with '
-        .. 'great two-handed weapons, and through meditation they gather Kai and spend it '
-        .. 'on the Ways of their order. A Sohei\'s blows are few but terrible.',
-    },
-    stats = {
-      { 'HP/Level', '7-11' }, { 'Magic', 'Kai' }, { 'Combat', 'Good' },
-      { 'Weapons', 'Two-handed blunt' }, { 'Armour', 'Scale' },
-    },
-    abilities = 'Kai powers, critical hits.',
-  },
-}
 
 local is_sohei = forms.is_sohei
 

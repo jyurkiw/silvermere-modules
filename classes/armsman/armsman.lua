@@ -5,8 +5,6 @@
 --   * TACTIC: a stance kept with the character, changed at most once every 5 combat rounds
 --   * STRIKE, KICK, STOMP, THROW, SWEEP: maneuvers with cooldowns counted in combat rounds
 
-local H = sm.require('packs.help_format.help_format')
-
 local M = {}
 
 -- debug feeds, when the debugger pack is installed (armsman/debug.md says what each line
@@ -29,23 +27,6 @@ local function log(feed, level, fmt, ...)
   if dbg then dbg.log('armsman', feed, level, fmt, ...) end
 end
 local function wanted(feed) return dbg ~= nil and dbg.wanted('armsman', feed) end
-
-sm.define.help{
-  words = 'Armsmen Armsman',
-  text = H.class_help{
-    name = 'Armsmen', exp = 130,
-    text = {
-      'Armsmen are the front-line fighters of any party: any weapon, any armour, good '
-        .. 'combat and hit points, and no magic of their own. They fight by stance and by '
-        .. 'maneuver, and the best of them guard the King.',
-    },
-    stats = {
-      { 'HP/Level', '6-10' }, { 'Magic', 'None' }, { 'Combat', 'Good' },
-      { 'Weapons', 'Any' }, { 'Armour', 'Any' },
-    },
-    abilities = 'Tactics, Maneuvers. (HELP TACTICS, HELP MANEUVERS)',
-  },
-}
 
 -- pack.toml's [settings]; a script loaded without the pack (the tests) gets the defaults
 local S = sm.settings() or {}

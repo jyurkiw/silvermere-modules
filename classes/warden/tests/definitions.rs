@@ -10,6 +10,7 @@ use crate::support::{screen_rows, vm};
 
 pub const PACK: &str = include_str!("../pack.toml");
 pub const CLASS: &str = include_str!("../classes/warden.json");
+const HELP: &str = include_str!("../help/warden.json");
 pub const WARDEN: &str = include_str!("../warden.lua");
 
 /// The stock bows, crossbows and slings the Warden tags 'ranged'.
@@ -34,6 +35,7 @@ fn loaded() -> (Vm, silvermere_script::Collector) {
             crate::support::help_format(),
             ("packs/warden/pack.toml".into(), PACK.into()),
             ("packs/warden/classes/warden.json".into(), CLASS.into()),
+            ("packs/warden/help/warden.json".into(), HELP.into()),
             ("packs/warden/warden.lua".into(), WARDEN.into()),
             (
                 "zz_test.lua".into(),

@@ -47,33 +47,34 @@ sm.define.class{
 
 ### The help topic
 
-`help warlocks` shows the stock class topic: a 77-column box drawn in blue double lines, with the name and its experience percentage on the top row, then the description, the stats, and the abilities, each ruled off. A new class's topic should look the same. `help_format`'s `class_help` builds that box:
+`help warlocks` shows the stock class topic: a 77-column box drawn in blue double lines, with the name and its experience percentage on the top row, then the description, the stats, and the abilities, each ruled off. A new class's topic should look the same. It's a JSON record, `help/war_mage.json`:
 
-```lua
-local H = sm.require('packs.help_format.help_format')
-
-sm.define.help{
-  words = 'War Mages',
-  text = H.class_help{
-    name = 'War Mages', exp = 220,
-    text = {
-      'The King\'s Battle-Mage corps has two halves. ...',
-      'Spellstrike: wielding a weapon, cast a single-target attack spell ...',
-    },
-    stats = {
-      { 'HP/Level', '5-9' }, { 'Magic', 'Mage-1' }, { 'Combat', 'Good' },
-      { 'Weapons', 'Any' }, { 'Armour', 'Chain' },
-    },
-    abilities = 'Spellstrike.',
-  },
+```json
+{
+  "id": "war_mage",
+  "words": "War Mages",
+  "about": { "class": "war_mage" },
+  "page": {
+    "title": "War Mages",
+    "text": [
+      "The King's Battle-Mage corps has two halves. ...",
+      "Spellstrike: wielding a weapon, cast a single-target attack spell ..."
+    ],
+    "abilities": "Spellstrike."
+  }
 }
 ```
 
+- `words` is what a player types after HELP. The start of it is enough, so `help war mage` finds it too.
+- `about` names the class the page is for. The experience and the stats on the page (HP/Level, Magic, Combat, Weapons, Armour) are read from that class's own record, so they can't fall behind it.
+- `title` is the name on the top row. Without it, the page has the class's name, which is singular.
 - `text` is a list of paragraphs. Each is wrapped to fit the box, with a blank row between them.
-- `stats` is a list of `{ label, value }` pairs, set out like the stock row. A row too long for the box goes on over the next one, as the Warden's armour steps do.
-- The colours, the cleared screen and the line ends are the stock topics', so the topic sits among them unnoticed.
+- `abilities` is the last line. Without it, the page lists the abilities in the class's record.
+- `stats`, which the War Mage doesn't need, is a list of `{ "label": ..., "value": ... }` that puts your words in place of a stat's, or adds one. The Warden's says `Leather; chain from level 10; scale from level 20` for its armour, which its record can't. A row too long for the box goes on over the next one.
 
-A topic that has to break the layout doesn't use `class_help`. It writes its own text, or builds a box from `H.box`, `H.paragraphs`, `H.pairs` and `H.wrap`.
+`help_format` draws the page, which is why the pack depends on it (0.2.0 or later). The colours, the cleared screen and the line ends are the stock topics', so the topic sits among them unnoticed. A race's page is made the same way, with `"about": { "race": ... }`, and gets the stock races' box.
+
+A topic that has to break the layout has a `text` in place of the `page`, and draws itself. One that Lua has to work out uses `sm.define.help`, with `help_format`'s `class_help`, or `H.box`, `H.paragraphs`, `H.pairs` and `H.wrap` for a box of its own.
 
 ## 3. A gear rule: no shield
 

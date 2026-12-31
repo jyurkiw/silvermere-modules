@@ -200,3 +200,110 @@ fn box_takes_any_sections() {
     assert!(rows[1].starts_with("║ TACTICS "));
     assert!(rows[3].starts_with("║ One. ") && rows[5].starts_with("║ Two. "));
 }
+
+/// A race as its JSON has it, in Lua.
+const RACE: &str = "{ name = 'Hiveborn', exp = 20, strength = '30-90', agility = '50-120',
+  health = '30-90', intellect = '40-100', willpower = '50-110', charm = '30-90', hpbonus = -1,
+  abilities = { { name = 'Encumbrance', value = 5 }, { name = 'UserLight', value = 50 } } }";
+
+#[test]
+fn a_race_page_is_the_stock_box() {
+    let vm = loaded();
+    let t = text(
+        &vm,
+        &format!(
+            "return H.page{{ kind = 'race', record = {RACE}, text = {{ 'They live in hollow oaks and hum as \
+             they work, and the humming tells every other Hiveborn near them what is wanted.', 'Dodge them.' }} }}"
+        ),
+    );
+    let wide = |text: &str| format!("║ {text:<75}║");
+    let beside = |left: &str, text: &str| format!("{left} {text:<38}║");
+    assert_eq!(
+        screen_rows(&t),
+        [
+            format!("╔{}╗", "═".repeat(76)),
+            wide(&format!("HIVEBORN{}EXP: +20%", " ".repeat(57))),
+            format!("╠{}╣", "═".repeat(76)),
+            wide("They live in hollow oaks and hum as they work, and the humming tells every"),
+            beside(
+                &format!("╠{}╗", "═".repeat(36)),
+                "other Hiveborn near them what is"
+            ),
+            beside("║ Statistics         Abilities       ║", "wanted."),
+            beside(&format!("╠{}╦{}╣", "═".repeat(18), "═".repeat(17)), ""),
+            beside("║ Strength  30-90  ║ Encumbrance+5%  ║", "Dodge them."),
+            beside("║ Agility   50-120 ║ Night Vision    ║", ""),
+            beside("║ Health    30-90  ║ HP/Level-1      ║", ""),
+            beside("║ Intellect 40-100 ║                 ║", ""),
+            beside("║ Willpower 50-110 ║                 ║", ""),
+            beside("║ Charm     30-90  ║                 ║", ""),
+            format!("╚{}╩{}╩{}╝", "═".repeat(18), "═".repeat(17), "═".repeat(39)),
+        ]
+    );
+    // the least in red and the most in green
+    assert!(
+        t.contains("Strength  \u{1b}[0;31m30\u{1b}[0m-\u{1b}[0;32m90"),
+        "{t:?}"
+    );
+}
+
+#[test]
+fn a_race_page_grows_and_says_what_it_cant_fit() {
+    let vm = loaded();
+    let page = |rest: &str| format!("return H.page{{ kind = 'race', record = {RACE}, {rest} }}");
+    // a long text goes over the tables, ten abilities make them longer, and none says so
+    for (rest, part) in [
+        ("text = { string.rep('word ', 200) }", "word word"),
+        (
+            "text = {}, abilities = { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'Tenth' }",
+            "║                  ║ Tenth           ║",
+        ),
+        ("text = { 'x' }, abilities = {}", "║ None.           ║"),
+        ("text = { string.rep('w', 200) }", "wwww"),
+    ] {
+        let rows = screen_rows(&text(&vm, &page(rest)));
+        assert!(rows.iter().any(|r| r.contains(part)), "{rows:#?}");
+        for r in &rows {
+            assert_eq!(r.chars().count(), 78, "{r}");
+        }
+    }
+    let words = screen_rows(&text(&vm, &page("text = { string.rep('word ', 200) }")));
+    assert_eq!(words.join(" ").matches("word").count(), 200);
+    for (rest, why) in [
+        (
+            "text = {}, abilities = { 'Far too long for it' }",
+            "too long for its column",
+        ),
+        ("text = {}, title = string.rep('n', 80)", "too long"),
+        (
+            "text = {}, stats = { { label = 'a', value = 'b' } }",
+            "for a class",
+        ),
+    ] {
+        let e = run::<String>(&vm, &page(rest)).unwrap_err();
+        assert!(e.contains(why), "{e}");
+    }
+}
+
+#[test]
+fn a_class_page_takes_its_numbers_from_the_record() {
+    let vm = loaded();
+    let t = text(
+        &vm,
+        "return H.page{ kind = 'class', title = 'Keepers', text = { 'Bees.' },
+           stats = { { label = 'weapons', value = 'Smoke' }, { label = 'Bees', value = 'Many' } },
+           record = { name = 'Keeper', exp = 120, hp = '4-8', magic = 'Kai-1', fighting = 2,
+             weapons = 'AnyBlunt', armour = 'Chainmail',
+             abilities = { { name = 'Bash' }, { name = 'Dodge', value = 5 }, { name = 'ClassStealth' } } } }",
+    );
+    let rows = screen_rows(&t);
+    let row = |text: &str| format!("║ {text:<74}║");
+    assert_eq!(rows[1], row(&format!("KEEPERS{}EXP: 120%", " ".repeat(57))));
+    for part in [
+        "HP/Level: 4-8  Magic: Kai  Combat: Fair  Weapons: Smoke  Armour: Chain",
+        "Bees: Many",
+        "Abilities: Dodge+5, Stealth.",
+    ] {
+        assert!(rows.contains(&row(part)), "{part}: {rows:#?}");
+    }
+}

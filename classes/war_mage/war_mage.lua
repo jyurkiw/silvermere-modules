@@ -7,8 +7,6 @@
 --   * Spellstrike: armed, a single-target attack spell in auto-combat against a monster is
 --     cast first, in place of the round's first blow, then the round's blows follow
 
-local H = sm.require('packs.help_format.help_format')
-
 local M = {}
 
 -- debug feeds, when the debugger pack is installed (book: The debugger); without it these
@@ -35,27 +33,6 @@ M.SUCCESS_OFF = 10
 M.FAIL_OFF = 70
 -- the cast chance never goes past this
 M.CAST_CAP = 98
-
-sm.define.help{
-  words = 'War Mages',
-  text = H.class_help{
-    name = 'War Mages', exp = 220,
-    text = {
-      'The King\'s Battle-Mage corps has two halves. Warlocks keep a hand free to throw '
-        .. 'their spells; War Mages hold a blade, or a greatsword in both hands, and drive the '
-        .. 'spell through it at close range. They can\'t carry a shield, and their magic is '
-        .. 'weaker than a warlock\'s, but they fight as well as any soldier.',
-      'Spellstrike: wielding a weapon, cast a single-target attack spell at a monster in '
-        .. 'combat and it goes first, in place of your first blow, costing about one blow\'s '
-        .. 'energy; the rest of the round you swing as usual.',
-    },
-    stats = {
-      { 'HP/Level', '5-9' }, { 'Magic', 'Mage-1' }, { 'Combat', 'Good' },
-      { 'Weapons', 'Any' }, { 'Armour', 'Chain' },
-    },
-    abilities = 'Spellstrike.',
-  },
-}
 
 local function is_war_mage(p)
   return p.class == sm.id.class('war_mage')

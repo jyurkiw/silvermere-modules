@@ -1,4 +1,4 @@
-//! The Armsman's class topic (armsman/armsman.lua): the stock class box, from help_format.
+//! The Armsman's class topic (help/armsman.json): the stock class box, from help_format.
 
 use silvermere_rules::rng::SeededRng;
 use silvermere_script::define::install;
@@ -10,6 +10,7 @@ use crate::support::{help_format, screen_rows, vm};
 
 const PACK: &str = include_str!("../pack.toml");
 const CLASS: &str = include_str!("../classes/armsman.json");
+const HELP: &str = include_str!("../help/armsman.json");
 const ARMSMAN: &str = include_str!("../armsman.lua");
 
 #[test]
@@ -27,6 +28,7 @@ fn help_armsmen_is_the_stock_class_box() {
             help_format(),
             ("packs/armsman/pack.toml".into(), PACK.into()),
             ("packs/armsman/classes/armsman.json".into(), CLASS.into()),
+            ("packs/armsman/help/armsman.json".into(), HELP.into()),
             ("packs/armsman/armsman.lua".into(), ARMSMAN.into()),
         ],
         &mut SeededRng::new(0),
