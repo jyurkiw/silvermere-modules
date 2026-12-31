@@ -1,18 +1,18 @@
 {
-  "id": "rimeborn",
+  "id": "half_dwarf",
   "notes": [
-    "A Human's strength and charm; a Dwarf's health, willpower, agility and intellect.",
+    "A Dwarf's health and willpower. The rest is between a Human's and a Dwarf's.",
     "Carries 10% more, half of what a Dwarf's back is good for.",
     "No night vision and no magic resistance: those stayed with the Dwarves."
   ],
-  "name": "Rimeborn",
+  "name": "Half-dwarf",
   "exp": 20,
-  "strength": "40-100",
-  "agility": "30-90",
+  "strength": "40-110",
+  "agility": "40-90",
   "health": "50-120",
-  "intellect": "30-90",
+  "intellect": "30-100",
   "willpower": "50-120",
-  "charm": "40-100",
+  "charm": "40-90",
   "abilities": [
     { "name": "Encumbrance", "value": 10 },
     { "name": "ColdDefence", "value": 10 },

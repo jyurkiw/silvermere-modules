@@ -60,6 +60,8 @@ mod events;
 mod events_bands;
 #[path = "../tools/feedback/tests/feedback.rs"]
 mod feedback;
+#[path = "../races/half_dwarf/tests/race.rs"]
+mod half_dwarf_race;
 #[path = "../tools/help_format/tests/format.rs"]
 mod help_format;
 #[path = "../zones/high_fells/tests/events.rs"]
@@ -164,8 +166,6 @@ mod reference;
 mod reference_generate;
 #[path = "../systems/renew_buffs/tests/renew.rs"]
 mod renew_buffs;
-#[path = "../races/rimeborn/tests/race.rs"]
-mod rimeborn_race;
 #[path = "../systems/rng_guard/tests/guard.rs"]
 mod rng_guard;
 #[path = "../tools/room_command/tests/room.rs"]

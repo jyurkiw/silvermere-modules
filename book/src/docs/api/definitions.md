@@ -111,7 +111,7 @@ A character class: `name`, `hp` (`'6-10'` a level), `exp` (percent), `magic` (`'
 
 ### `sm.define.race{ ... }`
 
-A race new characters can choose. [The Rimeborn](https://github.com/jyurkiw/silvermere-modules/tree/main/races/rimeborn) is a whole pack that makes one. Its race is a JSON file, `races/rimeborn.json`: the same fields, which the server reads before the pack's Lua.
+A race new characters can choose. [The Half-dwarf](https://github.com/jyurkiw/silvermere-modules/tree/main/races/half_dwarf) is a whole pack that makes one. Its race is a JSON file, `races/half_dwarf.json`: the same fields, which the server reads before the pack's Lua.
 
 | Field | What it is |
 |---|---|
