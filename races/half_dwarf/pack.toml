@@ -1,6 +1,6 @@
-name = "rimeborn"
-version = "0.1.0"
-description = "The Rimeborn: a people of the far north, as strong as Humans and as hardy as Dwarves"
+name = "half_dwarf"
+version = "0.2.0"
+description = "The Half-dwarves: a people of the far north, stronger than Humans and as hardy as Dwarves"
 requires = ">=1"
 origin = "github.com/jyurkiw/silvermere-modules"
 depends = [

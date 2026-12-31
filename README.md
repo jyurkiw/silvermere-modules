@@ -64,7 +64,7 @@ Designs only, not packs yet (no `pack.toml`): [necromancer](classes/necromancer)
 
 | Pack | What it adds |
 |---|---|
-| [rimeborn](races/rimeborn) | The Rimeborn: a people of the far north, as strong as Humans and as hardy as Dwarves. Carries 10% more, resists cold, suffers from fire; +20% experience. Needs `commons` and `help_format`. |
+| [half_dwarf](races/half_dwarf) | The Half-dwarves: a people of the far north, stronger than Humans and as hardy as Dwarves. Carries 10% more, resists cold, suffers from fire; +20% experience. Needs `commons` and `help_format`. |
 
 ### Monsters and quests
 
@@ -153,7 +153,7 @@ silvermere scripts install jyurkiw/silvermere-modules:items/armsman_weapons
 Races:
 
 ```bash
-silvermere scripts install jyurkiw/silvermere-modules:races/rimeborn   # with commons, help_format
+silvermere scripts install jyurkiw/silvermere-modules:races/half_dwarf   # with commons, help_format
 ```
 
 Systems:
