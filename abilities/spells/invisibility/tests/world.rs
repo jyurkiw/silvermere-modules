@@ -25,11 +25,12 @@ pub const MAGE: ClassNo = ClassNo(12);
 pub const WARLOCK: ClassNo = ClassNo(11);
 pub const BLUR: SpellNo = SpellNo(129);
 pub const BLUR_SCROLL: ItemNo = ItemNo(373);
-pub const AIKEN: ShopNo = ShopNo(9);
-pub const HOLY: ShopNo = ShopNo(32);
+pub const JORAH_MAGE: ShopNo = ShopNo(174);
+pub const JORAH_PRIEST: ShopNo = ShopNo(173);
 
-fn shop(n: ShopNo, name: &str) -> Shop {
-    Shop {
+/// A stand-in shop with its first `used` slots taken, as many as the game's own stock takes.
+fn shop(n: ShopNo, name: &str, used: usize) -> Shop {
+    let mut s = Shop {
         number: n,
         name: name.into(),
         desc: Default::default(),
@@ -48,7 +49,11 @@ fn shop(n: ShopNo, name: &str) -> Shop {
             regennum: 0,
             regenpct: 0,
         }; silvermere_types::NSHOPITEMS],
+    };
+    for slot in &mut s.stock[..used] {
+        slot.item = BLUR_SCROLL;
     }
+    s
 }
 
 /// The combat fixture with the stand-ins and the pack, over the manifest `pack`, set up but
@@ -107,8 +112,15 @@ pub fn unstarted(pack: &str) -> World {
     scroll.abilities[0] = (Ability::LinkSpell, BLUR.0);
     scroll.abilities[1] = (Ability::Magical, 1);
     w.items.insert(scroll.number, scroll);
-    for (n, name) in [(AIKEN, "Mage Spell Shop"), (HOLY, "Holy Spell Shop")] {
-        w.shops.insert(n, shop(n, name));
+    // as full as the game's own: 9 and 32 have no slot left, which a pack must not find out on
+    // a real server
+    for (n, name, used) in [
+        (ShopNo(9), "Mage Spell Shop", 20),
+        (ShopNo(32), "Holy Spell Shop", 20),
+        (JORAH_PRIEST, "Jorah's Priest Spells", 14),
+        (JORAH_MAGE, "Jorah's Mage Spells", 15),
+    ] {
+        w.shops.insert(n, shop(n, name, used));
     }
     let mut sources = vec![("packs/invisibility/pack.toml".to_string(), pack.to_string())];
     sources.extend(crate::support::records("abilities/spells/invisibility"));

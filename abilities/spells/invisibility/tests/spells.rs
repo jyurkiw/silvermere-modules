@@ -5,7 +5,8 @@
 use crate::casting::{energy_round, lines, plr, run};
 use crate::combat_flow::{ARENA, RAT, spawn};
 use crate::invis_world::{
-    AIKEN, HOLY, MAGE, PACK, PRIEST, WARLOCK, caster, enchant, item, spell, unstarted, world_with,
+    JORAH_MAGE, JORAH_PRIEST, MAGE, PACK, PRIEST, WARLOCK, caster, enchant, item, spell, unstarted,
+    world_with,
 };
 
 use silvermere_engine::lua;
@@ -18,8 +19,14 @@ use silvermere_types::ids::ActiveMonsterId;
 fn the_spells_and_their_scrolls() {
     let w = world_with(PACK);
     for (short, name, magery, shop, other) in [
-        ("invi", "invisibility", Magery::Mage, AIKEN, HOLY),
-        ("mrcy", "mercy", Magery::Priest, HOLY, AIKEN),
+        (
+            "invi",
+            "invisibility",
+            Magery::Mage,
+            JORAH_MAGE,
+            JORAH_PRIEST,
+        ),
+        ("mrcy", "mercy", Magery::Priest, JORAH_PRIEST, JORAH_MAGE),
     ] {
         let s = &w.spells[&spell(&w, short)];
         assert_eq!(s.name, name);

@@ -1,8 +1,8 @@
 -- The grizzled warlock (design/enchants.md): a spell shop of his own in the Arena Entrance
 -- (1/203), selling the scroll of every warlock weapon enchant.
 --
---   * Aiken, Silvermere's Mage Spell Shop (9), has too few free slots for the enchants'
---     scrolls beside other packs' (a full shop stops the server's start), so the enchants
+--   * Aiken, Silvermere's Mage Spell Shop (9), has no free slot for the enchants'
+--     scrolls (a full shop stops the server's start), so the enchants
 --     sell here instead of there
 --   * the other shops that sell them (Newhaven, the Blue Tower, the aged titan) still do
 

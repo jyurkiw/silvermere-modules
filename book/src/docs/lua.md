@@ -37,7 +37,7 @@ Every `*.lua` file under `scripts.dir` runs, in path order, **twice**:
 sm.define.class{ id = 'warden', name = 'Warden', hp = '6-10', exp = 140, ... }
 sm.define.item{ id = 'throwing_axe', like = 75, name = 'throwing axe', mindmg = 2, maxdmg = 10 }
 sm.define.item{ change = 926, tags = { 'thrown' } }       -- a stock item, tagged
-sm.define.shop{ change = 9, items = { sm.id.item('invisibility_scroll') } }
+sm.define.shop{ change = 174, items = { sm.id.item('invisibility_scroll') } }
 sm.define.spell{ id = 'mercy', like = 129, name = 'mercy', short = 'mrcy', level = 14, mana = 8 }
 sm.define.message{ id = 'mercy_lines', texts = { 'The divine mercy leaves you.', '', 'You are granted divine mercy.' } }
 ```
