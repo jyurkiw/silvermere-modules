@@ -51,13 +51,13 @@ local function define(s)
 end
 
 define{
-  id = 'invisibility', name = 'invisibility', short = 'invi', magery = 'Mage', shop = M.AIKEN,
+  id = 'invisibility', name = 'invisibility', short = 'invi', magery = 'Mage', shop = M.JORAH_MAGE,
   desc = { 'You fade from view, and monsters look past', 'you to your companions.' },
   on = 'You fade from view.', off = 'You fade back into view.',
 }
 
 define{
-  id = 'mercy', name = 'mercy', short = 'mrcy', magery = 'Priest', shop = M.HOLY,
+  id = 'mercy', name = 'mercy', short = 'mrcy', magery = 'Priest', shop = M.JORAH_PRIEST,
   desc = { 'Your god shields you, and monsters turn', 'to your companions instead.' },
   on = 'You are granted divine mercy.', off = 'The divine mercy leaves you.',
 }
@@ -65,6 +65,8 @@ define{
 
 - `magery` and `magelvl` decide who can cast the spell: the Mage or the Priest school, at magic level 3.
 - The spell copies blur, a stock self buff, with its effect zeroed, as [the weapon enchants](weapon-enchants.md#1-a-spell-that-holds-a-slot) explain.
+
+- The shops are Jorah's two in the Blue Tower. A shop has 20 slots, and Silvermere's own spell shops (9 and 32) are full of the game's own scrolls. Adding an item to a full shop stops the server's start, so check that the shop has a free slot first.
 
 ## 3. The effect
 

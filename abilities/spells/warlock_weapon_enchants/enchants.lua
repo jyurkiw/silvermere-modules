@@ -23,7 +23,7 @@ M.NEWHAVEN = 48       -- Newhaven Spell Shop
 M.BLUE_TOWER = 174    -- Jorah's Mage Spells, Blue Tower
 M.AGED_TITAN = 75     -- Very Powerful Spells, the aged titan in the Ancient Keep
 -- the grizzled warlock's own shop, in the Arena Entrance (grizzled_warlock.lua): every
--- enchant's scroll. Aiken (9) is too full for them beside other packs' scrolls.
+-- enchant's scroll. Aiken (9) is full of the game's own.
 M.GRIZZLED_ROOM = { map = 1, room = 203 }
 
 --- Puts enchant `id`'s scroll in those of the game's own shops too.

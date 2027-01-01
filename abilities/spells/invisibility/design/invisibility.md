@@ -6,15 +6,19 @@ Two self spells for the squishy casters in a group. While one is on, monsters ar
 
 ### Invisibility (invi): built
 
-- **Learning it:** level 14, Mage class only (Mage school, magic level 3, so not the Warlock). The scroll is free at Aiken in Silvermere (shop 9).
+- **Learning it:** level 14, Mage class only (Mage school, magic level 3, so not the Warlock). The scroll is free at Jorah's Mage Spells in the Blue Tower (shop 174).
 - **Casting:** 8 mana, on yourself, 3 minutes (60 rounds of lasting spells).
 - **Lines:** "You fade from view." when it starts. "You fade back into view." when it wears off.
 
 ### Mercy (mrcy): built
 
-- **Learning it:** level 14, Priest class only (Priest school, magic level 3). The scroll is free at the Holy Spell Shop (32).
+- **Learning it:** level 14, Priest class only (Priest school, magic level 3). The scroll is free at Jorah's Priest Spells in the Blue Tower (shop 173).
 - **Casting:** 8 mana, on yourself, 3 minutes.
 - **Lines:** "You are granted divine mercy." when it starts. "The divine mercy leaves you." when it wears off.
+
+### Why the Blue Tower
+
+The scrolls were first put at Silvermere's own spell shops, Aiken (9) and the Holy Spell Shop (32). A shop has 20 slots and the game's own stock fills both, and a shop with no slot for a definition's item stops the server's start, so the pack couldn't load at all. Jorah's shops sell to the same two classes and have slots free.
 
 ## What it does
 

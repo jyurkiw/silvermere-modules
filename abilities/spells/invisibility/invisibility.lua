@@ -4,8 +4,9 @@
 --
 --   * level 14, 8 mana, 3 minutes; Invisibility for the Mage class, Mercy for the Priest
 --     class (magic level 3)
---   * the scrolls are free: Invisibility at Aiken in Silvermere, Mercy at the Holy Spell
---     Shop
+--   * the scrolls are free, both in the Blue Tower: Invisibility at Jorah's Mage Spells, Mercy
+--     at Jorah's Priest Spells. Silvermere's own spell shops (9 and 32) have no free slot,
+--     and a full shop stops the server's start
 --   * a monster's roll to attack the caster is halved (under 25, not 50). When no roll
 --     succeeds the monster still attacks the last player it saw, so a caster alone is
 --     still attacked
@@ -17,13 +18,13 @@ if math.type(S.draw) ~= 'integer' or S.draw < 0 or S.draw > 1000 then
   error('invisibility: settings.draw must be a whole number from 0 to 1000', 0)
 end
 
-M.AIKEN = 9           -- Mage Spell Shop, Silvermere
-M.HOLY = 32           -- Holy Spell Shop
+M.JORAH_MAGE = 174    -- Jorah's Mage Spells, Blue Tower
+M.JORAH_PRIEST = 173  -- Jorah's Priest Spells, Blue Tower
 
 -- the spells and their scrolls are JSON files (spells/, items/); the shops of the game's own
 -- that sell them are changed here
-sm.define.shop{ change = M.AIKEN, items = { sm.id.item('invisibility_scroll') } }
-sm.define.shop{ change = M.HOLY, items = { sm.id.item('mercy_scroll') } }
+sm.define.shop{ change = M.JORAH_MAGE, items = { sm.id.item('invisibility_scroll') } }
+sm.define.shop{ change = M.JORAH_PRIEST, items = { sm.id.item('mercy_scroll') } }
 
 local INVISIBILITY, MERCY = sm.id.spell('invisibility'), sm.id.spell('mercy')
 
